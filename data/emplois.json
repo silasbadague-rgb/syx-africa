@@ -1,0 +1,148 @@
+{
+ "liste": [
+  {
+   "nom_fr": "Agences nationales pour l'emploi",
+   "nom_en": "National employment agencies",
+   "categorie_fr": "Afrique francophone",
+   "categorie_en": "French-speaking Africa",
+   "texte_fr": "Chaque pays dispose d'un service public de l'emploi qui inscrit gratuitement les jeunes, relaie des offres et finance des stages, par exemple l'ONAPE au Tchad, le FNE au Cameroun, l'ANPEJ au Sénégal, l'AGEPE en Côte d'Ivoire, l'ANPE au Bénin, au Burkina Faso, au Mali, au Niger et au Togo, l'ACPE au Congo ou l'ONEM en RD Congo.",
+   "texte_en": "Each country has a public employment service that registers young people for free, shares job offers and funds internships, for example ONAPE in Chad, FNE in Cameroon, ANPEJ in Senegal, AGEPE in Côte d'Ivoire, ANPE in Benin, Burkina Faso, Mali, Niger and Togo, ACPE in Congo or ONEM in DR Congo.",
+   "lien": ""
+  },
+  {
+   "nom_fr": "Carrières des Nations unies",
+   "nom_en": "UN Careers",
+   "categorie_fr": "International",
+   "categorie_en": "International",
+   "texte_fr": "Les agences de l'ONU y publient leurs postes et leurs stages, ces derniers demandant souvent d'être inscrit en master ou fraîchement diplômé.",
+   "texte_en": "UN agencies post jobs and internships here, the latter often requiring enrolment in a master's or recent graduation.",
+   "lien": "https://careers.un.org/"
+  },
+  {
+   "nom_fr": "Volontaires des Nations unies (UNV)",
+   "nom_en": "UN Volunteers (UNV)",
+   "categorie_fr": "International",
+   "categorie_en": "International",
+   "texte_fr": "Les missions de volontariat, assorties d'une indemnité, se déroulent dans votre pays ou à l'étranger.",
+   "texte_en": "Volunteer assignments come with an allowance and take place at home or abroad.",
+   "lien": "https://app.unv.org/"
+  },
+  {
+   "nom_fr": "Volontaires unis pour la Francophonie",
+   "nom_en": "Francophonie Volunteers",
+   "categorie_fr": "Francophonie",
+   "categorie_en": "Francophonie",
+   "texte_fr": "L'Organisation internationale de la Francophonie envoie des jeunes en mission rémunérée dans un autre pays francophone, au service de projets locaux.",
+   "texte_en": "The International Organisation of La Francophonie sends young people on paid assignments in another French-speaking country to support local projects.",
+   "lien": "https://jeunesse.francophonie.org/"
+  },
+  {
+   "nom_fr": "Corps des jeunes volontaires de l'Union africaine",
+   "nom_en": "African Union Youth Volunteer Corps",
+   "categorie_fr": "Afrique",
+   "categorie_en": "Africa",
+   "texte_fr": "Pendant un an, de jeunes professionnels africains servent dans un autre pays du continent, au sein d'institutions partenaires de l'Union africaine.",
+   "texte_en": "For one year, young African professionals serve in another country of the continent with African Union partner institutions.",
+   "lien": "https://www.au.int/en/volunteer/african-union-youth-volunteer-corps"
+  },
+  {
+   "nom_fr": "Union africaine",
+   "nom_en": "African Union",
+   "categorie_fr": "Afrique",
+   "categorie_en": "Africa",
+   "texte_fr": "L'Union africaine publie ses offres d'emploi et de stage sur sa page carrières.",
+   "texte_en": "The African Union posts its jobs and internships on its careers page.",
+   "lien": "https://au.int/careers"
+  },
+  {
+   "nom_fr": "Banque africaine de développement",
+   "nom_en": "African Development Bank",
+   "categorie_fr": "Afrique",
+   "categorie_en": "Africa",
+   "texte_fr": "La banque recrute des employés, des stagiaires et, chaque année, de jeunes professionnels.",
+   "texte_en": "The bank recruits staff, interns and, every year, young professionals.",
+   "lien": "https://www.unjobnet.org/career-resources/pathways/young-professionals-programmes/afdb-young-professionals"
+  },
+  {
+   "nom_fr": "ReliefWeb Jobs",
+   "nom_en": "ReliefWeb Jobs",
+   "categorie_fr": "ONG",
+   "categorie_en": "NGOs",
+   "texte_fr": "Les ONG et organisations humanitaires y publient de nombreuses offres, notamment au Sahel et en Afrique centrale.",
+   "texte_en": "NGOs and humanitarian organisations post many jobs here, especially in the Sahel and Central Africa.",
+   "lien": "https://reliefweb.int/jobs"
+  },
+  {
+   "nom_fr": "LinkedIn",
+   "nom_en": "LinkedIn",
+   "categorie_fr": "Réseau",
+   "categorie_en": "Network",
+   "texte_fr": "Un profil complet, avec photo et compétences, permet aux recruteurs de vous trouver directement.",
+   "texte_en": "A full profile with photo and skills lets recruiters find you directly.",
+   "lien": "https://www.linkedin.com/"
+  },
+  {
+   "nom_fr": "Stages du FMI (Fund Internship Program)",
+   "nom_en": "IMF Fund Internship Program",
+   "categorie_fr": "International",
+   "categorie_en": "International",
+   "texte_fr": "Le FMI rémunère des stages d'été à plein temps à Washington, du 7 juin au 27 août 2027 pour l'édition 2027. Ils sont ouverts aux doctorants en macroéconomie proches de la fin de leur thèse, ainsi qu'aux étudiants de master pour les stages spécialisés, à condition d'avoir moins de 32 ans au début du stage.",
+   "texte_en": "The IMF pays for full-time summer internships in Washington, from 7 June to 27 August 2027 for the 2027 round. They are open to PhD students in macroeconomics close to finishing, and to master's students for specialised internships, as long as they are under 32 when the internship starts.",
+   "lien": "https://www.imf.org/en/about/careers/internship-program"
+  },
+  {
+   "nom_fr": "Stages de la FAO",
+   "nom_en": "FAO internships",
+   "categorie_fr": "International",
+   "categorie_en": "International",
+   "texte_fr": "L'organisation de l'ONU pour l'alimentation accueille des stagiaires de 21 à 30 ans, étudiants ou jeunes diplômés, pour trois à onze mois. Il faut répondre aux appels à manifestation d'intérêt publiés sur son portail carrières, avec une lettre de motivation.",
+   "texte_en": "The UN food organisation hosts interns aged 21 to 30, students or recent graduates, for three to eleven months. You apply to the calls for expressions of interest on its careers portal, with a motivation letter.",
+   "lien": "https://www.fao.org/employment/young-talent-programme/internship-programme/en"
+  },
+  {
+   "nom_fr": "Programme Jeunes professionnels de l'ONU",
+   "nom_en": "UN Young Professionals Programme",
+   "categorie_fr": "International",
+   "categorie_en": "International",
+   "texte_fr": "Ce concours d'entrée permet de commencer une carrière au Secrétariat des Nations unies. Il est ouvert chaque année aux ressortissants d'une liste de pays qui change d'une session à l'autre, d'où l'intérêt de vérifier si le vôtre y figure.",
+   "texte_en": "This entry exam is a way to start a career at the UN Secretariat. It opens each year to nationals of a list of countries that changes from one round to the next, so check whether yours is included.",
+   "lien": "https://careers.un.org/young-professionals-programme"
+  },
+  {
+   "nom_fr": "Opportunity Desk et Opportunities for Africans",
+   "nom_en": "Opportunity Desk and Opportunities for Africans",
+   "categorie_fr": "Veille quotidienne",
+   "categorie_en": "Daily watch",
+   "texte_fr": "Ces deux sites publient chaque jour de nouvelles bourses, offres de stage, concours et appels à candidatures pour les jeunes Africains. Vérifiez toujours l'appel sur le site officiel avant de postuler.",
+   "texte_en": "These two sites publish new scholarships, internships, competitions and calls for young Africans every day. Always check the call on the official site before applying.",
+   "lien": "https://www.opportunitiesforafricans.com/"
+  },
+  {
+   "nom_fr": "Programme Jeunes Professionnels de la Banque mondiale",
+   "nom_en": "World Bank Young Professionals Program",
+   "categorie_fr": "International",
+   "categorie_en": "International",
+   "texte_fr": "Ce programme très sélectif recrute chaque année de jeunes titulaires d'un master ou d'un doctorat en économie, finance ou santé, âgés de moins de 32 ans.",
+   "texte_en": "This highly selective programme recruits young master's or PhD holders in economics, finance or health, aged under 32, every year.",
+   "lien": "https://www.worldbank.org/en/about/careers/programs-and-internships/young-professionals-program"
+  },
+  {
+   "nom_fr": "Stages au FMI et à la Banque mondiale",
+   "nom_en": "Internships at the IMF and World Bank",
+   "categorie_fr": "International",
+   "categorie_en": "International",
+   "texte_fr": "Ces deux institutions accueillent chaque année des étudiants en master ou en doctorat pour des stages rémunérés à Washington.",
+   "texte_en": "Both institutions host master's and PhD students every year for paid internships in Washington.",
+   "lien": "https://www.imf.org/en/About/Recruitment"
+  },
+  {
+   "nom_fr": "AIESEC",
+   "nom_en": "AIESEC",
+   "categorie_fr": "Volontariat",
+   "categorie_en": "Volunteering",
+   "texte_fr": "Ce réseau étudiant mondial, présent dans plusieurs pays africains, organise des stages et des missions de volontariat à l'étranger pour les 18 à 30 ans.",
+   "texte_en": "This global student network, present in several African countries, arranges internships and volunteer projects abroad for 18 to 30-year-olds.",
+   "lien": "https://aiesec.org/"
+  }
+ ]
+}

@@ -1,0 +1,451 @@
+{
+ "liste": [
+  {
+   "nom_fr": "Fonds national de l'emploi (FNE)",
+   "nom_en": "National Employment Fund (FNE)",
+   "secteur": "agence",
+   "pays": [
+    "CM"
+   ],
+   "texte_fr": "Le service public de l'emploi du Cameroun publie ses offres en ligne, où l'on comptait 52 annonces pour 80 postes à la mi-décembre 2026, et l'inscription des chercheurs d'emploi y est gratuite.",
+   "texte_en": "Cameroon's public employment service posts its offers online, with 52 ads for 80 posts in mid-December 2026, and job seekers register for free.",
+   "lien": "https://emploi.fnecm.org/offres"
+  },
+  {
+   "nom_fr": "Office national pour la promotion de l'emploi (ONAPE)",
+   "nom_en": "National Employment Promotion Office (ONAPE)",
+   "secteur": "agence",
+   "pays": [
+    "TD"
+   ],
+   "texte_fr": "L'ONAPE publie les offres d'emploi du Tchad sur son site, et les chercheurs d'emploi y créent gratuitement leur compte dans l'espace candidat pour postuler.",
+   "texte_en": "ONAPE posts Chad's job offers on its website, and job seekers create a free account in the candidate area to apply.",
+   "lien": "https://www.onape.td"
+  },
+  {
+   "nom_fr": "Agence Emploi Jeunes (AEJ)",
+   "nom_en": "Youth Employment Agency (AEJ)",
+   "secteur": "agence",
+   "pays": [
+    "CI"
+   ],
+   "texte_fr": "L'agence ivoirienne place les jeunes en emploi direct, finance des formations et soutient la création d'entreprise, et ses offres sont consultables en ligne.",
+   "texte_en": "The Ivorian agency places young people in jobs, funds training and supports new businesses, and its offers can be browsed online.",
+   "lien": "https://agenceemploijeunes.ci/offres-emploi"
+  },
+  {
+   "nom_fr": "Offres d'emploi du gouvernement du Bénin",
+   "nom_en": "Benin government job offers",
+   "secteur": "public",
+   "pays": [
+    "BJ"
+   ],
+   "texte_fr": "Le gouvernement béninois y publie ses recrutements, surtout des contrats à durée déterminée dans les ministères, les agences publiques et les projets financés par les bailleurs, ainsi que de grands recrutements comme ceux des douanes ou de la police municipale.",
+   "texte_en": "Benin's government posts its recruitment here, mostly fixed-term contracts in ministries, public agencies and donor-funded projects, as well as large intakes such as customs or municipal police.",
+   "lien": "https://www.gouv.bj/opportunites/offres-emploi/"
+  },
+  {
+   "nom_fr": "ANAPEC",
+   "nom_en": "ANAPEC",
+   "secteur": "agence",
+   "pays": [
+    "MA"
+   ],
+   "texte_fr": "L'agence marocaine pour l'emploi accompagne gratuitement les chercheurs d'emploi et relaie des offres au Maroc comme à l'international.",
+   "texte_en": "Morocco's employment agency supports job seekers for free and shares offers in Morocco and abroad.",
+   "lien": "https://anapec.ma/accueil/services-aux-chercheurs-demploi/"
+  },
+  {
+   "nom_fr": "Africarrières",
+   "nom_en": "Africarrieres",
+   "secteur": "site",
+   "pays": [
+    "CM"
+   ],
+   "texte_fr": "Ce site panafricain d'offres d'emploi, en ligne depuis 2007, rassemble les annonces des entreprises, des ONG et des organisations internationales au Cameroun, avec des guides sur le marché du travail local.",
+   "texte_en": "This pan-African job site, online since 2007, gathers ads from companies, NGOs and international organisations in Cameroon, with guides to the local job market.",
+   "lien": "https://africarrieres.com/cameroon/fr"
+  },
+  {
+   "nom_fr": "Africarrières",
+   "nom_en": "Africarrieres",
+   "secteur": "site",
+   "pays": [
+    "TD"
+   ],
+   "texte_fr": "Ce site panafricain d'offres d'emploi, en ligne depuis 2007, rassemble les annonces des entreprises, des ONG et des organisations internationales au Tchad, avec des guides sur le marché du travail local.",
+   "texte_en": "This pan-African job site, online since 2007, gathers ads from companies, NGOs and international organisations in Chad, with guides to the local job market.",
+   "lien": "https://africarrieres.com/chad/fr"
+  },
+  {
+   "nom_fr": "Africarrières",
+   "nom_en": "Africarrieres",
+   "secteur": "site",
+   "pays": [
+    "SN"
+   ],
+   "texte_fr": "Ce site panafricain d'offres d'emploi, en ligne depuis 2007, rassemble les annonces des entreprises, des ONG et des organisations internationales au Sénégal, avec des guides sur le marché du travail local.",
+   "texte_en": "This pan-African job site, online since 2007, gathers ads from companies, NGOs and international organisations in Senegal, with guides to the local job market.",
+   "lien": "https://africarrieres.com/senegal/fr"
+  },
+  {
+   "nom_fr": "Africarrières",
+   "nom_en": "Africarrieres",
+   "secteur": "site",
+   "pays": [
+    "CI"
+   ],
+   "texte_fr": "Ce site panafricain d'offres d'emploi, en ligne depuis 2007, rassemble les annonces des entreprises, des ONG et des organisations internationales en Côte d'Ivoire, avec des guides sur le marché du travail local.",
+   "texte_en": "This pan-African job site, online since 2007, gathers ads from companies, NGOs and international organisations in Côte d'Ivoire, with guides to the local job market.",
+   "lien": "https://africarrieres.com/ivory-coast/fr"
+  },
+  {
+   "nom_fr": "Africarrières",
+   "nom_en": "Africarrieres",
+   "secteur": "site",
+   "pays": [
+    "BF"
+   ],
+   "texte_fr": "Ce site panafricain d'offres d'emploi, en ligne depuis 2007, rassemble les annonces des entreprises, des ONG et des organisations internationales au Burkina Faso, avec des guides sur le marché du travail local.",
+   "texte_en": "This pan-African job site, online since 2007, gathers ads from companies, NGOs and international organisations in Burkina Faso, with guides to the local job market.",
+   "lien": "https://africarrieres.com/burkina-faso/fr"
+  },
+  {
+   "nom_fr": "Africarrières",
+   "nom_en": "Africarrieres",
+   "secteur": "site",
+   "pays": [
+    "BJ"
+   ],
+   "texte_fr": "Ce site panafricain d'offres d'emploi, en ligne depuis 2007, rassemble les annonces des entreprises, des ONG et des organisations internationales au Bénin, avec des guides sur le marché du travail local.",
+   "texte_en": "This pan-African job site, online since 2007, gathers ads from companies, NGOs and international organisations in Benin, with guides to the local job market.",
+   "lien": "https://africarrieres.com/benin/fr"
+  },
+  {
+   "nom_fr": "Africarrières",
+   "nom_en": "Africarrieres",
+   "secteur": "site",
+   "pays": [
+    "TG"
+   ],
+   "texte_fr": "Ce site panafricain d'offres d'emploi, en ligne depuis 2007, rassemble les annonces des entreprises, des ONG et des organisations internationales au Togo, avec des guides sur le marché du travail local.",
+   "texte_en": "This pan-African job site, online since 2007, gathers ads from companies, NGOs and international organisations in Togo, with guides to the local job market.",
+   "lien": "https://africarrieres.com/togo/fr"
+  },
+  {
+   "nom_fr": "Africarrières",
+   "nom_en": "Africarrieres",
+   "secteur": "site",
+   "pays": [
+    "ML"
+   ],
+   "texte_fr": "Ce site panafricain d'offres d'emploi, en ligne depuis 2007, rassemble les annonces des entreprises, des ONG et des organisations internationales au Mali, avec des guides sur le marché du travail local.",
+   "texte_en": "This pan-African job site, online since 2007, gathers ads from companies, NGOs and international organisations in Mali, with guides to the local job market.",
+   "lien": "https://africarrieres.com/mali/fr"
+  },
+  {
+   "nom_fr": "Africarrières",
+   "nom_en": "Africarrieres",
+   "secteur": "site",
+   "pays": [
+    "NE"
+   ],
+   "texte_fr": "Ce site panafricain d'offres d'emploi, en ligne depuis 2007, rassemble les annonces des entreprises, des ONG et des organisations internationales au Niger, avec des guides sur le marché du travail local.",
+   "texte_en": "This pan-African job site, online since 2007, gathers ads from companies, NGOs and international organisations in Niger, with guides to the local job market.",
+   "lien": "https://africarrieres.com/niger/fr"
+  },
+  {
+   "nom_fr": "Africarrières",
+   "nom_en": "Africarrieres",
+   "secteur": "site",
+   "pays": [
+    "GN"
+   ],
+   "texte_fr": "Ce site panafricain d'offres d'emploi, en ligne depuis 2007, rassemble les annonces des entreprises, des ONG et des organisations internationales en Guinée, avec des guides sur le marché du travail local.",
+   "texte_en": "This pan-African job site, online since 2007, gathers ads from companies, NGOs and international organisations in Guinea, with guides to the local job market.",
+   "lien": "https://africarrieres.com/guinea/fr"
+  },
+  {
+   "nom_fr": "Africarrières",
+   "nom_en": "Africarrieres",
+   "secteur": "site",
+   "pays": [
+    "CG"
+   ],
+   "texte_fr": "Ce site panafricain d'offres d'emploi, en ligne depuis 2007, rassemble les annonces des entreprises, des ONG et des organisations internationales au Congo, avec des guides sur le marché du travail local.",
+   "texte_en": "This pan-African job site, online since 2007, gathers ads from companies, NGOs and international organisations in Congo, with guides to the local job market.",
+   "lien": "https://africarrieres.com/congo/fr"
+  },
+  {
+   "nom_fr": "Africarrières",
+   "nom_en": "Africarrieres",
+   "secteur": "site",
+   "pays": [
+    "CD"
+   ],
+   "texte_fr": "Ce site panafricain d'offres d'emploi, en ligne depuis 2007, rassemble les annonces des entreprises, des ONG et des organisations internationales en RD Congo, avec des guides sur le marché du travail local.",
+   "texte_en": "This pan-African job site, online since 2007, gathers ads from companies, NGOs and international organisations in DR Congo, with guides to the local job market.",
+   "lien": "https://africarrieres.com/dr-congo/fr"
+  },
+  {
+   "nom_fr": "Africarrières",
+   "nom_en": "Africarrieres",
+   "secteur": "site",
+   "pays": [
+    "GA"
+   ],
+   "texte_fr": "Ce site panafricain d'offres d'emploi, en ligne depuis 2007, rassemble les annonces des entreprises, des ONG et des organisations internationales au Gabon, avec des guides sur le marché du travail local.",
+   "texte_en": "This pan-African job site, online since 2007, gathers ads from companies, NGOs and international organisations in Gabon, with guides to the local job market.",
+   "lien": "https://africarrieres.com/gabon/fr"
+  },
+  {
+   "nom_fr": "Africarrières",
+   "nom_en": "Africarrieres",
+   "secteur": "site",
+   "pays": [
+    "MG"
+   ],
+   "texte_fr": "Ce site panafricain d'offres d'emploi, en ligne depuis 2007, rassemble les annonces des entreprises, des ONG et des organisations internationales à Madagascar, avec des guides sur le marché du travail local.",
+   "texte_en": "This pan-African job site, online since 2007, gathers ads from companies, NGOs and international organisations in Madagascar, with guides to the local job market.",
+   "lien": "https://africarrieres.com/madagascar/fr"
+  },
+  {
+   "nom_fr": "Emploi.ci",
+   "nom_en": "Emploi.ci",
+   "secteur": "site",
+   "pays": [
+    "CI"
+   ],
+   "texte_fr": "Ce site d'emploi ivoirien affichait environ 180 offres à la mi-décembre 2026, surtout à Abidjan.",
+   "texte_en": "This Ivorian job site listed about 180 offers in mid-December 2026, mostly in Abidjan.",
+   "lien": "https://www.emploi.ci/recherche-jobs-cote-ivoire"
+  },
+  {
+   "nom_fr": "Go Africa Online, emplois au Cameroun",
+   "nom_en": "Go Africa Online, jobs in Cameroon",
+   "secteur": "site",
+   "pays": [
+    "CM"
+   ],
+   "texte_fr": "Cet annuaire d'entreprises africain publie aussi des offres d'emploi et de stage, surtout à Douala et Yaoundé.",
+   "texte_en": "This African business directory also posts job and internship offers, mostly in Douala and Yaoundé.",
+   "lien": "https://www.goafricaonline.com/cm/emploi"
+  },
+  {
+   "nom_fr": "Michael Page Africa",
+   "nom_en": "Michael Page Africa",
+   "secteur": "site",
+   "pays": [
+    "CM"
+   ],
+   "texte_fr": "Ce cabinet de recrutement publie les postes de cadres et de profils expérimentés qu'il pourvoit au Cameroun pour le compte de grandes entreprises.",
+   "texte_en": "This recruitment firm posts the managerial and experienced roles it fills in Cameroon for large companies.",
+   "lien": "https://michaelpageafrica.com/fr/jobs/cameroun"
+  },
+  {
+   "nom_fr": "Michael Page Africa",
+   "nom_en": "Michael Page Africa",
+   "secteur": "site",
+   "pays": [
+    "MG"
+   ],
+   "texte_fr": "Ce cabinet de recrutement publie les postes de cadres et de profils expérimentés qu'il pourvoit à Madagascar pour le compte de grandes entreprises.",
+   "texte_en": "This recruitment firm posts the managerial and experienced roles it fills in Madagascar for large companies.",
+   "lien": "https://michaelpageafrica.com/fr/jobs/madagascar"
+  },
+  {
+   "nom_fr": "Michael Page Africa",
+   "nom_en": "Michael Page Africa",
+   "secteur": "site",
+   "pays": [
+    "SN"
+   ],
+   "texte_fr": "Ce cabinet de recrutement publie les postes de cadres et de profils expérimentés qu'il pourvoit au Sénégal pour le compte de grandes entreprises.",
+   "texte_en": "This recruitment firm posts the managerial and experienced roles it fills in Senegal for large companies.",
+   "lien": "https://www.michaelpageafrica.com/jobs/s%C3%A9n%C3%A9gal"
+  },
+  {
+   "nom_fr": "Orange",
+   "nom_en": "Orange",
+   "secteur": "telecom",
+   "pays": [
+    "BF",
+    "CM",
+    "CI",
+    "GN",
+    "MG",
+    "ML",
+    "MA",
+    "CF",
+    "CD",
+    "SN",
+    "TN"
+   ],
+   "texte_fr": "Le groupe recrute dans ses filiales africaines, du Cameroun au Sénégal, des profils techniques, commerciaux et financiers, et chaque pays a sa page d'offres.",
+   "texte_en": "The group hires technical, sales and finance profiles in its African subsidiaries, from Cameroon to Senegal, and each country has its own job page.",
+   "lien": "https://orange.jobs/fr/fr/notre-presence/afrique-moyen-orient"
+  },
+  {
+   "nom_fr": "MTN",
+   "nom_en": "MTN",
+   "secteur": "telecom",
+   "pays": [
+    "CM"
+   ],
+   "texte_fr": "Présent notamment au Cameroun, ce groupe panafricain de télécoms et de paiement mobile publie toutes ses offres sur la page carrières du groupe.",
+   "texte_en": "Present in Cameroon among other countries, this pan-African telecoms and mobile money group posts all its jobs on the group careers page.",
+   "lien": "https://group.mtn.com/vacancies/"
+  },
+  {
+   "nom_fr": "Airtel Africa",
+   "nom_en": "Airtel Africa",
+   "secteur": "telecom",
+   "pays": [
+    "TD"
+   ],
+   "texte_fr": "Présent notamment au Tchad, l'opérateur recrute dans ses filiales et forme ses employés par des programmes internes.",
+   "texte_en": "Present in Chad among other countries, the operator hires in its subsidiaries and trains staff through internal programmes.",
+   "lien": "https://www.airtel.africa/opportunities"
+  },
+  {
+   "nom_fr": "Ecobank",
+   "nom_en": "Ecobank",
+   "secteur": "banque",
+   "pays": [],
+   "texte_fr": "La banque panafricaine propose des postes et des stages de trois à douze mois, et l'on postule en envoyant son CV par e-mail à l'adresse indiquée sur la page, à condition d'avoir déjà le droit de travailler dans le pays visé.",
+   "texte_en": "The pan-African bank offers jobs and internships of three to twelve months, and you apply by emailing your CV to the address on the page, provided you already have the right to work in the country.",
+   "lien": "https://www.ecobank.com/group/about-us/careers"
+  },
+  {
+   "nom_fr": "UBA (United Bank for Africa)",
+   "nom_en": "UBA (United Bank for Africa)",
+   "secteur": "banque",
+   "pays": [
+    "BJ",
+    "BF",
+    "CM",
+    "TD",
+    "CG",
+    "CI",
+    "CD",
+    "GA",
+    "GN",
+    "ML",
+    "SN"
+   ],
+   "texte_fr": "Cette banque d'origine nigériane recrute des diplômés dans ses filiales, notamment dans onze pays francophones dont le Cameroun, le Tchad et le Sénégal.",
+   "texte_en": "This Nigerian-born bank hires graduates in its subsidiaries, including in eleven French-speaking countries such as Cameroon, Chad and Senegal.",
+   "lien": "https://www.ubagroup.com/about-us/careers/"
+  },
+  {
+   "nom_fr": "Bank of Africa",
+   "nom_en": "Bank of Africa",
+   "secteur": "banque",
+   "pays": [
+    "BJ",
+    "BF",
+    "CG",
+    "CI",
+    "GH",
+    "KE",
+    "MG",
+    "ML",
+    "NE",
+    "UG",
+    "CD",
+    "RW",
+    "SN",
+    "TZ",
+    "TG",
+    "MA"
+   ],
+   "texte_fr": "Présent dans 17 pays africains, le groupe publie ses offres en ligne et accepte les candidatures spontanées, en précisant la filiale que l'on souhaite rejoindre.",
+   "texte_en": "Present in 17 African countries, the group posts its offers online and accepts open applications in which you name the subsidiary you want to join.",
+   "lien": "https://bank-of-africa.net/en/work-at-boa/"
+  },
+  {
+   "nom_fr": "Deloitte Afrique francophone",
+   "nom_en": "Deloitte French-speaking Africa",
+   "secteur": "audit",
+   "pays": [
+    "BJ",
+    "CM",
+    "CI",
+    "GA",
+    "MA",
+    "CD",
+    "SN",
+    "TG",
+    "TN"
+   ],
+   "texte_fr": "Le cabinet d'audit et de conseil recrute dans ses bureaux de neuf pays, dont le Cameroun, la Côte d'Ivoire et le Sénégal, et publie ses offres sur sa page carrières.",
+   "texte_en": "The audit and consulting firm hires in its offices in nine countries, including Cameroon, Côte d'Ivoire and Senegal, and posts its offers on its careers page.",
+   "lien": "https://www.deloitte.com/afrique/fr/careers.html"
+  },
+  {
+   "nom_fr": "KPMG Afrique francophone",
+   "nom_en": "KPMG French-speaking Africa",
+   "secteur": "audit",
+   "pays": [
+    "DZ",
+    "MA",
+    "SN",
+    "TN"
+   ],
+   "texte_fr": "Le cabinet propose des stages, de l'alternance et des premiers emplois pour jeunes diplômés en audit, conseil et juridique, notamment au Sénégal et au Maroc.",
+   "texte_en": "The firm offers internships, work-study and first jobs for graduates in audit, advisory and legal, notably in Senegal and Morocco.",
+   "lien": "https://emplois-afrique.kpmg.com/"
+  },
+  {
+   "nom_fr": "Nestlé Afrique centrale et de l'Ouest",
+   "nom_en": "Nestlé Central and West Africa",
+   "secteur": "industrie",
+   "pays": [
+    "CI",
+    "NG"
+   ],
+   "texte_fr": "Nestlé propose aux étudiants et jeunes diplômés le programme de stage Nesternship, en grande partie à distance, ainsi que des centres de formation technique en Côte d'Ivoire et au Nigeria.",
+   "texte_en": "Nestlé offers students and graduates the largely remote Nesternship internship programme, plus technical training centres in Côte d'Ivoire and Nigeria.",
+   "lien": "https://www.nestle-cwa.com/en/jobs/students-graduates"
+  },
+  {
+   "nom_fr": "Unilever, premiers emplois",
+   "nom_en": "Unilever early careers",
+   "secteur": "industrie",
+   "pays": [],
+   "texte_fr": "Le groupe de produits de grande consommation propose des stages et des programmes pour jeunes diplômés, dont le Unilever Future Leaders Programme, selon les pays.",
+   "texte_en": "The consumer goods group offers internships and graduate programmes, including the Unilever Future Leaders Programme, depending on the country.",
+   "lien": "https://careers.unilever.com/early-careers-at-unilever"
+  },
+  {
+   "nom_fr": "Dangote",
+   "nom_en": "Dangote",
+   "secteur": "industrie",
+   "pays": [
+    "NG",
+    "CG"
+   ],
+   "texte_fr": "Ce groupe industriel nigérian, connu pour son ciment et son sucre, publie ses offres au Nigeria et dans ses usines à l'étranger, comme au Congo.",
+   "texte_en": "This Nigerian industrial group, known for cement and sugar, posts jobs in Nigeria and at its plants abroad, such as in Congo.",
+   "lien": "https://careers.dangote.com/go/Jobs-At-Dangote/9056002/"
+  },
+  {
+   "nom_fr": "CFAO",
+   "nom_en": "CFAO",
+   "secteur": "industrie",
+   "pays": [],
+   "texte_fr": "Ce groupe de distribution présent en Afrique recrute dans chacun de ses secteurs, pour la finance, les ressources humaines, le commerce et les métiers techniques, et rappelle qu'il ne demande jamais d'argent aux candidats.",
+   "texte_en": "This distribution group active in Africa hires in each of its sectors, for finance, human resources, sales and technical roles, and reminds candidates that it never asks them for money.",
+   "lien": "https://www.cfaogroup.com/talents/"
+  },
+  {
+   "nom_fr": "TotalEnergies",
+   "nom_en": "TotalEnergies",
+   "secteur": "energie",
+   "pays": [],
+   "texte_fr": "Le groupe énergétique publie ses offres d'emploi et de stage dans le monde entier, avec un filtre par pays dans son moteur de recherche.",
+   "texte_en": "The energy group posts jobs and internships worldwide, with a country filter in its search engine.",
+   "lien": "https://jobs.totalenergies.com/en_US/careers/SearchJobs/"
+  }
+ ]
+}

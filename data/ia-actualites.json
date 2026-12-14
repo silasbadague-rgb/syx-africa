@@ -1,0 +1,248 @@
+{
+ "actif": false,
+ "fournisseur": "anthropic",
+ "modele": "claude-haiku-5-5",
+ "heure": "06:30",
+ "max_par_jour": 8,
+ "publication_directe": false,
+ "flux": [
+  {
+   "nom": "Investir au Cameroun",
+   "site": "https://www.investiraucameroun.com/",
+   "flux_rss": "https://www.investiraucameroun.com/component/obrss/fullrss",
+   "pays": "Cameroun",
+   "rubrique": "eco"
+  },
+  {
+   "nom": "EcoMatin",
+   "site": "https://ecomatin.net/",
+   "flux_rss": "",
+   "pays": "Cameroun",
+   "rubrique": "eco"
+  },
+  {
+   "nom": "Alwihda Info",
+   "site": "https://www.alwihdainfo.com/",
+   "flux_rss": "",
+   "pays": "Tchad",
+   "rubrique": "eco"
+  },
+  {
+   "nom": "Tchadinfos",
+   "site": "https://tchadinfos.com/",
+   "flux_rss": "",
+   "pays": "Tchad",
+   "rubrique": "eco"
+  },
+  {
+   "nom": "Zoom Eco",
+   "site": "https://zoom-eco.net/",
+   "flux_rss": "",
+   "pays": "RD Congo",
+   "rubrique": "eco"
+  },
+  {
+   "nom": "Sika Finance",
+   "site": "https://www.sikafinance.com/",
+   "flux_rss": "",
+   "pays": "UEMOA",
+   "rubrique": "eco"
+  },
+  {
+   "nom": "Agence ivoirienne de presse",
+   "site": "https://www.aip.ci/",
+   "flux_rss": "",
+   "pays": "Côte d'Ivoire",
+   "rubrique": "eco"
+  },
+  {
+   "nom": "KOACI",
+   "site": "https://www.koaci.com/",
+   "flux_rss": "",
+   "pays": "Côte d'Ivoire",
+   "rubrique": "eco"
+  },
+  {
+   "nom": "Le Soleil",
+   "site": "https://lesoleil.sn/",
+   "flux_rss": "",
+   "pays": "Sénégal",
+   "rubrique": "eco"
+  },
+  {
+   "nom": "Socialnetlink",
+   "site": "https://www.socialnetlink.org/",
+   "flux_rss": "",
+   "pays": "Sénégal",
+   "rubrique": "eco"
+  },
+  {
+   "nom": "Bénin Web TV",
+   "site": "https://beninwebtv.com/",
+   "flux_rss": "",
+   "pays": "Bénin",
+   "rubrique": "eco"
+  },
+  {
+   "nom": "BusinessDay",
+   "site": "https://businessday.ng/",
+   "flux_rss": "",
+   "pays": "Nigeria",
+   "rubrique": "eco"
+  },
+  {
+   "nom": "Accra Street Journal",
+   "site": "https://accrastreetjournal.com/",
+   "flux_rss": "",
+   "pays": "Ghana",
+   "rubrique": "eco"
+  },
+  {
+   "nom": "The Star",
+   "site": "https://www.the-star.co.ke/business/",
+   "flux_rss": "",
+   "pays": "Kenya",
+   "rubrique": "eco"
+  },
+  {
+   "nom": "The EastAfrican",
+   "site": "https://www.theeastafrican.co.ke/",
+   "flux_rss": "",
+   "pays": "Afrique de l'Est",
+   "rubrique": "eco"
+  },
+  {
+   "nom": "The Reporter",
+   "site": "https://www.thereporterethiopia.com/",
+   "flux_rss": "",
+   "pays": "Éthiopie",
+   "rubrique": "eco"
+  },
+  {
+   "nom": "Business Report",
+   "site": "https://businessreport.co.za/",
+   "flux_rss": "",
+   "pays": "Afrique du Sud",
+   "rubrique": "eco"
+  },
+  {
+   "nom": "EnterpriseAM",
+   "site": "https://enterpriseam.com/",
+   "flux_rss": "",
+   "pays": "Égypte",
+   "rubrique": "eco"
+  },
+  {
+   "nom": "Le360",
+   "site": "https://fr.le360.ma/economie/",
+   "flux_rss": "",
+   "pays": "Maroc",
+   "rubrique": "eco"
+  },
+  {
+   "nom": "Agence Ecofin",
+   "site": "https://www.agenceecofin.com/",
+   "flux_rss": "",
+   "pays": "Quotidien, FR et EN",
+   "rubrique": "eco"
+  },
+  {
+   "nom": "Financial Afrik",
+   "site": "https://www.financialafrik.com/",
+   "flux_rss": "",
+   "pays": "Quotidien, FR",
+   "rubrique": "eco"
+  },
+  {
+   "nom": "Jeune Afrique, économie",
+   "site": "https://www.jeuneafrique.com/rubriques/economie-entreprises/",
+   "flux_rss": "",
+   "pays": "Hebdomadaire, FR",
+   "rubrique": "eco"
+  },
+  {
+   "nom": "BEAC",
+   "site": "https://www.beac.int/beac/communiques-de-presse/comite-de-politique-monetaire/",
+   "flux_rss": "",
+   "pays": "CEMAC",
+   "rubrique": "eco"
+  },
+  {
+   "nom": "BCEAO",
+   "site": "https://www.bceao.int/",
+   "flux_rss": "",
+   "pays": "UEMOA",
+   "rubrique": "eco"
+  },
+  {
+   "nom": "Réserve fédérale et BCE",
+   "site": "https://www.federalreserve.gov/newsevents.htm",
+   "flux_rss": "",
+   "pays": "Monde",
+   "rubrique": "eco"
+  },
+  {
+   "nom": "Blog du FMI",
+   "site": "https://www.imf.org/en/Blogs",
+   "flux_rss": "",
+   "pays": "FR et EN",
+   "rubrique": "eco"
+  },
+  {
+   "nom": "Blogs de la Banque mondiale",
+   "site": "https://blogs.worldbank.org/",
+   "flux_rss": "",
+   "pays": "FR et EN",
+   "rubrique": "eco"
+  },
+  {
+   "nom": "The Conversation Afrique",
+   "site": "https://theconversation.com/africa",
+   "flux_rss": "",
+   "pays": "FR et EN",
+   "rubrique": "eco"
+  },
+  {
+   "nom": "AFRISTAT",
+   "site": "https://www.afristat.org/",
+   "flux_rss": "",
+   "pays": "Afrique subsaharienne",
+   "rubrique": "eco"
+  },
+  {
+   "nom": "Institut national de la statistique du Cameroun",
+   "site": "https://ins-cameroun.cm/",
+   "flux_rss": "",
+   "pays": "Cameroun",
+   "rubrique": "eco"
+  },
+  {
+   "nom": "Our World in Data",
+   "site": "https://ourworldindata.org/",
+   "flux_rss": "",
+   "pays": "Monde",
+   "rubrique": "eco"
+  },
+  {
+   "nom": "Banque des règlements internationaux (BRI)",
+   "site": "https://www.bis.org/",
+   "flux_rss": "",
+   "pays": "Monde",
+   "rubrique": "eco"
+  },
+  {
+   "nom": "Rapport sur la stabilité financière dans le monde (FMI)",
+   "site": "https://www.imf.org/en/Publications/GFSR",
+   "flux_rss": "",
+   "pays": "Deux fois par an",
+   "rubrique": "eco"
+  },
+  {
+   "nom": "GARP",
+   "site": "https://www.garp.org/",
+   "flux_rss": "",
+   "pays": "Certification FRM",
+   "rubrique": "eco"
+  }
+ ]
+}

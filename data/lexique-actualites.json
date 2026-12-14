@@ -1,0 +1,267 @@
+{
+ "liste": [
+  {
+   "terme_fr": "Croissance économique",
+   "terme_en": "Economic growth",
+   "variantes": [
+    "croissance"
+   ],
+   "definition_fr": "C’est l’augmentation, sur un an, de la valeur de tout ce qu’un pays produit (son PIB). Une croissance de 5 % veut dire que l’économie produit 5 % de plus que l’année précédente, ce qui peut créer des emplois si elle profite à beaucoup de secteurs.",
+   "definition_en": "The increase, over a year, in the value of everything a country produces (its GDP). 5% growth means the economy produces 5% more than the year before, which can create jobs if many sectors benefit.",
+   "origine": "claude",
+   "masquer": false
+  },
+  {
+   "terme_fr": "Banque centrale",
+   "terme_en": "Central bank",
+   "variantes": [
+    "banque centrale",
+    "banques centrales"
+   ],
+   "definition_fr": "C’est l’institution qui émet la monnaie et veille à la stabilité des prix. La BEAC le fait pour l’Afrique centrale et la BCEAO pour l’UEMOA. Elle fixe notamment le taux directeur.",
+   "definition_en": "The institution that issues money and watches over price stability. BEAC does this for Central Africa and BCEAO for WAEMU. It sets the policy rate, among other things.",
+   "origine": "claude",
+   "masquer": false
+  },
+  {
+   "terme_fr": "Politique monétaire",
+   "terme_en": "Monetary policy",
+   "variantes": [
+    "politique monetaire",
+    "comite de politique monetaire"
+   ],
+   "definition_fr": "C’est l’ensemble des décisions de la banque centrale sur les taux d’intérêt et la quantité de monnaie. Son but principal est de garder l’inflation basse tout en laissant l’économie se financer. Le Comité de politique monétaire est la réunion où ces décisions sont prises.",
+   "definition_en": "All the central bank’s decisions on interest rates and the amount of money. Its main goal is to keep inflation low while letting the economy obtain finance. The Monetary Policy Committee is the meeting where these decisions are taken.",
+   "origine": "claude",
+   "masquer": false
+  },
+  {
+   "terme_fr": "Budget de l’État (loi de finances)",
+   "terme_en": "State budget (finance law)",
+   "variantes": [
+    "budget",
+    "loi de finances",
+    "projet de loi de finances"
+   ],
+   "definition_fr": "C’est le texte, voté par le Parlement, qui fixe pour une année ce que l’État prévoit de gagner (impôts, douane, pétrole, dons) et de dépenser (salaires, écoles, routes, dette). On parle de loi de finances, et de loi rectificative quand elle est modifiée en cours d’année.",
+   "definition_en": "The law, voted by Parliament, that sets for one year what the state expects to earn (taxes, customs, oil, grants) and to spend (salaries, schools, roads, debt). A supplementary budget amends it during the year.",
+   "origine": "claude",
+   "masquer": false
+  },
+  {
+   "terme_fr": "Recettes publiques",
+   "terme_en": "Public revenue",
+   "variantes": [
+    "recettes",
+    "recettes fiscales",
+    "recettes petrolieres"
+   ],
+   "definition_fr": "Ce sont les ressources que l’État encaisse, surtout les impôts, les droits de douane et, dans les pays producteurs, les revenus du pétrole ou des mines. Quand elles sont inférieures aux prévisions, l’État doit dépenser moins ou emprunter davantage.",
+   "definition_en": "The money the state collects, mostly taxes, customs duties and, in producer countries, oil or mining income. When it falls short of forecasts, the state must spend less or borrow more.",
+   "origine": "claude",
+   "masquer": false
+  },
+  {
+   "terme_fr": "Dette publique",
+   "terme_en": "Public debt",
+   "variantes": [
+    "dette",
+    "dette publique"
+   ],
+   "definition_fr": "C’est l’ensemble de ce que l’État doit à ses prêteurs, dans le pays ou à l’étranger. Une dette n’est pas mauvaise en soi, mais si les intérêts à payer deviennent trop lourds, il reste moins d’argent pour la santé et l’éducation.",
+   "definition_en": "Everything the state owes its lenders, at home or abroad. Debt is not bad in itself, but if interest payments become too heavy, less money is left for health and education.",
+   "origine": "claude",
+   "masquer": false
+  },
+  {
+   "terme_fr": "Crédit",
+   "terme_en": "Credit",
+   "variantes": [
+    "credit",
+    "credits",
+    "pret",
+    "prets"
+   ],
+   "definition_fr": "C’est de l’argent prêté par une banque ou un service de mobile money, à rembourser plus tard avec des intérêts. Son prix dépend en partie du taux directeur de la banque centrale.",
+   "definition_en": "Money lent by a bank or a mobile money service, to be paid back later with interest. Its price partly depends on the central bank’s policy rate.",
+   "origine": "claude",
+   "masquer": false
+  },
+  {
+   "terme_fr": "FMI et ses programmes",
+   "terme_en": "IMF and its programmes",
+   "variantes": [
+    "fmi",
+    "programme",
+    "facilite elargie de credit",
+    "mecanisme elargi de credit",
+    "revue"
+   ],
+   "definition_fr": "Le Fonds monétaire international prête aux États qui ont des difficultés de financement. En échange, le pays s’engage sur des réformes, et chaque « revue » vérifie ces engagements avant de verser la tranche suivante du prêt.",
+   "definition_en": "The International Monetary Fund lends to states that face financing difficulties. In return, the country commits to reforms, and each “review” checks these commitments before the next tranche of the loan is paid.",
+   "origine": "claude",
+   "masquer": false
+  },
+  {
+   "terme_fr": "UEMOA",
+   "terme_en": "WAEMU",
+   "variantes": [
+    "uemoa"
+   ],
+   "definition_fr": "L’Union économique et monétaire ouest-africaine réunit huit pays qui partagent le franc CFA d’Afrique de l’Ouest, à savoir le Bénin, le Burkina Faso, la Côte d’Ivoire, la Guinée-Bissau, le Mali, le Niger, le Sénégal et le Togo. Leur banque centrale commune est la BCEAO.",
+   "definition_en": "The West African Economic and Monetary Union brings together eight countries that share the West African CFA franc, namely Benin, Burkina Faso, Côte d’Ivoire, Guinea-Bissau, Mali, Niger, Senegal and Togo. Their common central bank is BCEAO.",
+   "origine": "claude",
+   "masquer": false
+  },
+  {
+   "terme_fr": "CEMAC",
+   "terme_en": "CEMAC",
+   "variantes": [
+    "cemac"
+   ],
+   "definition_fr": "La Communauté économique et monétaire de l’Afrique centrale réunit le Cameroun, le Tchad, le Gabon, le Congo, la Centrafrique et la Guinée équatoriale, qui partagent le franc CFA d’Afrique centrale. Leur banque centrale commune est la BEAC.",
+   "definition_en": "The Central African Economic and Monetary Community brings together Cameroon, Chad, Gabon, Congo, the Central African Republic and Equatorial Guinea, which share the Central African CFA franc. Their common central bank is BEAC.",
+   "origine": "claude",
+   "masquer": false
+  },
+  {
+   "terme_fr": "Prévisions économiques",
+   "terme_en": "Economic forecasts",
+   "variantes": [
+    "previsions",
+    "prevision",
+    "perspectives"
+   ],
+   "definition_fr": "Ce sont des estimations de ce qui devrait se passer, par exemple la croissance de l’an prochain. Elles reposent sur des hypothèses, comme le prix du pétrole, et sont souvent révisées, ce qui veut dire que ce ne sont pas des résultats.",
+   "definition_en": "Estimates of what is expected to happen, such as next year’s growth. They rest on assumptions, like the oil price, and are often revised, so they are not results.",
+   "origine": "claude",
+   "masquer": false
+  },
+  {
+   "terme_fr": "Bourse",
+   "terme_en": "Stock exchange or scholarship",
+   "variantes": [
+    "bourse",
+    "bourses"
+   ],
+   "definition_fr": "Le mot a deux sens. En finance, une bourse est un marché où l’on achète et vend des actions d’entreprises, comme la BRVM en Afrique de l’Ouest. Dans l’éducation, une bourse est une aide financière pour étudier.",
+   "definition_en": "In French the word has two meanings. In finance, a “bourse” is a stock exchange where company shares are bought and sold, like the BRVM in West Africa. In education, a “bourse” is a scholarship.",
+   "origine": "claude",
+   "masquer": false
+  },
+  {
+   "terme_fr": "Afrique subsaharienne",
+   "terme_en": "Sub-Saharan Africa",
+   "variantes": [
+    "afrique subsaharienne",
+    "subsaharienne"
+   ],
+   "definition_fr": "C’est l’ensemble des pays africains situés au sud du Sahara. Les institutions comme le FMI ou la Banque mondiale l’utilisent pour leurs statistiques, en mettant à part l’Afrique du Nord.",
+   "definition_en": "All African countries south of the Sahara. Institutions like the IMF and the World Bank use it for their statistics, setting North Africa apart.",
+   "origine": "claude",
+   "masquer": false
+  },
+  {
+   "terme_fr": "PIB",
+   "terme_en": "GDP",
+   "variantes": [
+    "pib",
+    "produit interieur brut"
+   ],
+   "definition_fr": "Le produit intérieur brut mesure la valeur de tout ce qui est produit dans un pays en un an. On l’utilise pour comparer la taille des économies et pour exprimer la dette ou le déficit, par exemple « 3 % du PIB ».",
+   "definition_en": "Gross domestic product measures the value of everything produced in a country in a year. It is used to compare the size of economies and to express debt or deficits, for example “3% of GDP”.",
+   "origine": "claude",
+   "masquer": false
+  },
+  {
+   "terme_fr": "Développement",
+   "terme_en": "Development",
+   "variantes": [
+    "developpement"
+   ],
+   "definition_fr": "En économie, le développement désigne l’amélioration durable des conditions de vie, c’est-à-dire les revenus, la santé, l’éducation et les infrastructures. Les banques de développement, comme la BAD, prêtent pour financer ces progrès.",
+   "definition_en": "In economics, development means a lasting improvement in living conditions, namely income, health, education and infrastructure. Development banks, like the AfDB, lend to finance this progress.",
+   "origine": "claude",
+   "masquer": false
+  },
+  {
+   "terme_fr": "Filiale",
+   "terme_en": "Subsidiary",
+   "variantes": [
+    "filiale",
+    "filiales"
+   ],
+   "definition_fr": "C’est une entreprise contrôlée par une autre, appelée maison mère, qui détient tout ou la majorité de son capital. Une banque ou une compagnie pétrolière crée souvent une filiale dans chaque pays où elle s’installe, avec ses propres comptes et ses propres employés.",
+   "definition_en": "A company controlled by another, called the parent company, which owns all or most of its capital. A bank or an oil company often sets up a subsidiary in each country where it operates, with its own accounts and staff.",
+   "origine": "claude",
+   "masquer": false
+  },
+  {
+   "terme_fr": "Pétrole et recettes pétrolières",
+   "terme_en": "Oil and oil revenue",
+   "variantes": [
+    "petrole",
+    "recettes petrolieres",
+    "production petroliere"
+   ],
+   "definition_fr": "Pour les pays producteurs comme le Tchad, le Congo, le Gabon, le Nigeria ou l’Algérie, le pétrole fournit une grande part des recettes de l’État et des exportations. Ces recettes dépendent à la fois de la quantité produite et du prix du baril, ce qui rend les budgets fragiles quand le prix baisse.",
+   "definition_en": "For producer countries such as Chad, Congo, Gabon, Nigeria or Algeria, oil provides a large share of state revenue and exports. This revenue depends both on the quantity produced and on the barrel price, which makes budgets fragile when the price falls.",
+   "origine": "claude",
+   "masquer": false
+  },
+  {
+   "terme_fr": "Taux directeur",
+   "terme_en": "Policy rate",
+   "variantes": [],
+   "definition_fr": "C’est le taux auquel la banque centrale prête aux banques. Quand il monte, les crédits coûtent plus cher et la hausse des prix ralentit en général. Quand il baisse, emprunter devient plus facile.",
+   "definition_en": "The rate at which the central bank lends to banks. When it rises, loans cost more and price rises usually slow down. When it falls, borrowing becomes easier.",
+   "origine": "claude",
+   "masquer": false
+  },
+  {
+   "terme_fr": "Inflation",
+   "terme_en": "Inflation",
+   "variantes": [],
+   "definition_fr": "C’est la hausse générale des prix sur un an. Une inflation de 10 % signifie qu’un panier qui coûtait 1 000 francs en coûte environ 1 100 un an plus tard, donc que le même salaire achète moins.",
+   "definition_en": "The general rise in prices over a year. 10% inflation means a basket that cost 1,000 francs costs about 1,100 a year later, so the same salary buys less.",
+   "origine": "claude",
+   "masquer": false
+  },
+  {
+   "terme_fr": "Eurobond",
+   "terme_en": "Eurobond",
+   "variantes": [],
+   "definition_fr": "C’est un emprunt qu’un État émet sur les marchés internationaux, souvent en dollars ou en euros. Il apporte des fonds rapidement, mais la dette grossit si la monnaie locale perd de sa valeur.",
+   "definition_en": "A loan a state raises on international markets, often in dollars or euros. It brings money quickly, but the debt grows if the local currency loses value.",
+   "origine": "claude",
+   "masquer": false
+  },
+  {
+   "terme_fr": "Dévaluation",
+   "terme_en": "Devaluation",
+   "variantes": [],
+   "definition_fr": "C’est la baisse officielle de la valeur d’une monnaie face aux autres. Les exportations deviennent moins chères pour l’étranger, mais les produits importés et les dettes en devises coûtent plus cher.",
+   "definition_en": "An official cut in a currency’s value against others. Exports become cheaper for foreign buyers, but imports and foreign-currency debts cost more.",
+   "origine": "claude",
+   "masquer": false
+  },
+  {
+   "terme_fr": "Notation souveraine",
+   "terme_en": "Sovereign rating",
+   "variantes": [],
+   "definition_fr": "C’est une note donnée à un État par des agences comme Moody’s, S&P ou Fitch, selon sa capacité à rembourser. Une meilleure note permet d’emprunter moins cher.",
+   "definition_en": "A grade given to a state by agencies such as Moody’s, S&P or Fitch, based on its ability to repay. A better rating means cheaper borrowing.",
+   "origine": "claude",
+   "masquer": false
+  },
+  {
+   "terme_fr": "Déficit budgétaire",
+   "terme_en": "Budget deficit",
+   "variantes": [],
+   "definition_fr": "C’est l’écart quand un État dépense plus qu’il ne gagne en impôts et recettes sur une année. On le mesure en pourcentage du PIB, et il est en général comblé par de nouveaux emprunts.",
+   "definition_en": "The gap when a state spends more than it earns from taxes and revenue in a year. It is measured as a share of GDP and usually covered by new borrowing.",
+   "origine": "claude",
+   "masquer": false
+  }
+ ]
+}

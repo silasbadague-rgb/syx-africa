@@ -1,0 +1,468 @@
+# Espace d'administration SYX Africa (Decap CMS)
+# Remplacez VOTRE-COMPTE-GITHUB/syx-africa par le nom réel de votre dépôt GitHub.
+# Remplacez aussi https://syxafrica.com plus bas par l'adresse réelle du site, si elle est différente.
+backend:
+  name: github
+  repo: VOTRE-COMPTE-GITHUB/syx-africa
+  branch: main
+  # La connexion passe par le site lui-même (dossier functions/api, hébergement Cloudflare Pages).
+  # base_url est rempli automatiquement avec l'adresse du site dans admin/index.html.
+  auth_endpoint: api/auth
+  commit_messages:
+    create: "Ajout : {{slug}}"
+    update: "Mise à jour : {{slug}}"
+    delete: "Suppression : {{slug}}"
+    uploadMedia: "Document ajouté : {{path}}"
+    deleteMedia: "Document retiré : {{path}}"
+
+# Chaque modification passe par Brouillon, puis En relecture, puis Prêt, avant d'être publiée.
+publish_mode: editorial_workflow
+locale: fr
+site_url: https://syxafrica.com
+display_url: https://syxafrica.com
+logo_url: /logo-syx-africa.png
+media_folder: img/uploads
+public_folder: img/uploads
+
+collections:
+  - name: bourses
+    label: "Bourses"
+    description: "Ajoutez, modifiez ou clôturez une bourse. Le nombre de bourses et les comptes à rebours se mettent à jour tout seuls."
+    files:
+      - name: bourses
+        label: "Bourses"
+        file: data/bourses.json
+        fields:
+          - name: liste
+            label: "Bourses"
+            widget: list
+            summary: "{{fields.nom}}"
+            label_singular: "élément"
+            fields:
+              - {name: nom, label: "Nom de la bourse", widget: string}
+              - {name: destination_fr, label: "Destination (français)", widget: string}
+              - {name: destination_en, label: "Destination (anglais)", widget: string, required: false, hint: "Laissez vide pour reprendre le texte français."}
+              - {name: niveaux, label: "Niveaux", widget: select, multiple: true, options: ["Licence", "Master", "Doctorat", "Leadership", "Lycée"]}
+              - {name: public_fr, label: "Pour qui (français)", widget: string}
+              - {name: public_en, label: "Pour qui (anglais)", widget: string, required: false, hint: "Laissez vide pour reprendre le texte français."}
+              - {name: texte_fr, label: "Description (français)", widget: text}
+              - {name: texte_en, label: "Description (anglais)", widget: text, required: false, hint: "Laissez vide pour reprendre le texte français."}
+              - {name: lien, label: "Lien officiel (page exacte)", widget: string, hint: "Copiez l'adresse de la page officielle qui décrit la bourse."}
+              - {name: periode_fr, label: "Période habituelle (français)", widget: string, required: false}
+              - {name: periode_en, label: "Période habituelle (anglais)", widget: string, required: false, hint: "Laissez vide pour reprendre le texte français."}
+              - {name: domaines, label: "Domaines", widget: select, multiple: true, required: false, options: [{label: "Tous les domaines", value: "*"}, {label: "Sciences et ingénierie", value: "sci"}, {label: "Économie, finance, gestion", value: "eco"}, {label: "Santé", value: "sante"}, {label: "Agriculture et environnement", value: "agri"}, {label: "Développement, droit, politiques", value: "dev"}]}
+              - {name: financement, label: "Financement", widget: select, default: "c", options: [{label: "Entièrement financée", value: "c"}, {label: "Financement partiel", value: "p"}, {label: "Selon le programme", value: "v"}]}
+              - {name: pays_eligibles, label: "Réservée à ces pays", widget: select, multiple: true, required: false, hint: "Laissez vide si la bourse est ouverte à tous.", options: [{label: "Bénin", value: "BJ"}, {label: "Burkina Faso", value: "BF"}, {label: "Burundi", value: "BI"}, {label: "Cameroun", value: "CM"}, {label: "Centrafrique", value: "CF"}, {label: "Comores", value: "KM"}, {label: "Congo", value: "CG"}, {label: "Côte d'Ivoire", value: "CI"}, {label: "Djibouti", value: "DJ"}, {label: "Gabon", value: "GA"}, {label: "Guinée", value: "GN"}, {label: "Guinée équatoriale", value: "GQ"}, {label: "Madagascar", value: "MG"}, {label: "Mali", value: "ML"}, {label: "Maroc", value: "MA"}, {label: "Mauritanie", value: "MR"}, {label: "Niger", value: "NE"}, {label: "RD Congo", value: "CD"}, {label: "Rwanda", value: "RW"}, {label: "Sénégal", value: "SN"}, {label: "Tchad", value: "TD"}, {label: "Togo", value: "TG"}, {label: "Tunisie", value: "TN"}, {label: "Algérie", value: "DZ"}, {label: "Afrique du Sud", value: "ZA"}, {label: "Ghana", value: "GH"}, {label: "Kenya", value: "KE"}, {label: "Nigeria", value: "NG"}, {label: "Tanzanie", value: "TZ"}, {label: "Ouganda", value: "UG"}, {label: "Éthiopie", value: "ET"}, {label: "Zambie", value: "ZM"}, {label: "Zimbabwe", value: "ZW"}, {label: "Autre pays d'Afrique", value: "XX"}]}
+              - {name: date_limite, label: "Date limite exacte", widget: datetime, format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false, picker_utc: true, required: false, hint: "Seulement si elle est publiée officiellement. Le compte à rebours se fait tout seul."}
+              - {name: lien_date_limite, label: "Lien de la page qui donne la date", widget: string, required: false}
+              - {name: cloturee, label: "Clôturée pour cette année", widget: boolean, default: false, required: false}
+              - {name: mois_ouverture, label: "Mois d'ouverture habituel (1 à 12)", widget: number, value_type: int, min: 0, max: 12, required: false}
+              - {name: mois_cloture, label: "Mois de clôture habituel (1 à 12)", widget: number, value_type: int, min: 0, max: 12, required: false}
+              - {name: lien2, label: "Second lien (facultatif)", widget: string, required: false}
+              - {name: lien2_texte_fr, label: "Texte du second lien (français)", widget: string, required: false}
+              - {name: lien2_texte_en, label: "Texte du second lien (anglais)", widget: string, required: false, hint: "Laissez vide pour reprendre le texte français."}
+  - name: formations
+    label: "Formations gratuites"
+    description: "Cours et certificats gratuits."
+    files:
+      - name: formations
+        label: "Formations gratuites"
+        file: data/formations.json
+        fields:
+          - name: liste
+            label: "Formations gratuites"
+            widget: list
+            summary: "{{fields.nom}}"
+            label_singular: "élément"
+            fields:
+              - {name: nom, label: "Nom", widget: string}
+              - {name: categorie_fr, label: "Catégorie (français)", widget: string, hint: "Par exemple Certificats, Informatique, Langues, Agriculture."}
+              - {name: categorie_en, label: "Catégorie (anglais)", widget: string, required: false, hint: "Laissez vide pour reprendre le texte français."}
+              - {name: texte_fr, label: "Description (français)", widget: text}
+              - {name: texte_en, label: "Description (anglais)", widget: text, required: false, hint: "Laissez vide pour reprendre le texte français."}
+              - {name: lien, label: "Lien officiel", widget: string}
+              - {name: langues, label: "Langues", widget: string, required: false, hint: "Par exemple FR, EN"}
+              - {name: niveau_fr, label: "Niveau (français)", widget: string, required: false}
+              - {name: niveau_en, label: "Niveau (anglais)", widget: string, required: false, hint: "Laissez vide pour reprendre le texte français."}
+              - {name: certificat, label: "Certificat", widget: select, required: false, options: [{label: "Certificat gratuit", value: "g"}, {label: "Certificat gratuit avec l'aide financière", value: "a"}, {label: "Cours gratuit, certificat payant", value: "p"}, {label: "Sans certificat", value: "n"}]}
+  - name: ecoles
+    label: "Écoles et universités"
+    description: "Annuaire des écoles. Les onglets par pays, les filtres et le calendrier des concours se remplissent tout seuls à partir de ces fiches."
+    files:
+      - name: ecoles
+        label: "Écoles et universités"
+        file: data/ecoles.json
+        fields:
+          - name: liste
+            label: "Écoles et universités"
+            widget: list
+            summary: "{{fields.nom_fr}} · {{fields.ville}}"
+            label_singular: "élément"
+            fields:
+              - {name: nom_fr, label: "Nom de l'école (français)", widget: string}
+              - {name: nom_en, label: "Nom de l'école (anglais)", widget: string, required: false, hint: "Laissez vide pour reprendre le texte français."}
+              - {name: lieu_fr, label: "Ville et pays (français)", widget: string}
+              - {name: lieu_en, label: "Ville et pays (anglais)", widget: string, required: false, hint: "Laissez vide pour reprendre le texte français."}
+              - {name: pays, label: "Pays", widget: select, options: [{label: "Bénin", value: "BJ"}, {label: "Burkina Faso", value: "BF"}, {label: "Burundi", value: "BI"}, {label: "Cameroun", value: "CM"}, {label: "Centrafrique", value: "CF"}, {label: "Comores", value: "KM"}, {label: "Congo", value: "CG"}, {label: "Côte d'Ivoire", value: "CI"}, {label: "Djibouti", value: "DJ"}, {label: "Gabon", value: "GA"}, {label: "Guinée", value: "GN"}, {label: "Guinée équatoriale", value: "GQ"}, {label: "Madagascar", value: "MG"}, {label: "Mali", value: "ML"}, {label: "Maroc", value: "MA"}, {label: "Mauritanie", value: "MR"}, {label: "Niger", value: "NE"}, {label: "RD Congo", value: "CD"}, {label: "Rwanda", value: "RW"}, {label: "Sénégal", value: "SN"}, {label: "Tchad", value: "TD"}, {label: "Togo", value: "TG"}, {label: "Tunisie", value: "TN"}, {label: "Algérie", value: "DZ"}, {label: "Afrique du Sud", value: "ZA"}, {label: "Ghana", value: "GH"}, {label: "Kenya", value: "KE"}, {label: "Nigeria", value: "NG"}, {label: "Tanzanie", value: "TZ"}, {label: "Ouganda", value: "UG"}, {label: "Éthiopie", value: "ET"}, {label: "Zambie", value: "ZM"}, {label: "Zimbabwe", value: "ZW"}, {label: "Autre pays d'Afrique", value: "XX"}]}
+              - {name: type, label: "Type d'établissement", widget: select, options: [{label: "Université publique", value: "pub"}, {label: "Grande école ou institut", value: "ge"}, {label: "École après la licence", value: "apres"}, {label: "Établissement privé", value: "prive"}, {label: "Concours national", value: "nat"}, {label: "École régionale (CEMAC)", value: "reg"}, {label: "École régionale ou internationale", value: "intl"}]}
+              - {name: domaines, label: "Domaines", widget: select, multiple: true, required: false, options: [{label: "Ingénierie", value: "inge"}, {label: "Santé", value: "sante"}, {label: "Économie et gestion", value: "eco"}, {label: "Enseignement", value: "ens"}, {label: "Agriculture et environnement", value: "agri"}, {label: "Droit et administration", value: "droit"}, {label: "Numérique", value: "num"}, {label: "Lettres, langues et arts", value: "lettres"}]}
+              - {name: admission, label: "Voie d'admission", widget: select, multiple: true, required: false, options: [{label: "Concours", value: "concours"}, {label: "Sur dossier", value: "dossier"}]}
+              - {name: ville, label: "Ville (pour le filtre)", widget: string, required: false}
+              - {name: fiabilite, label: "Fiabilité", widget: select, required: false, options: [{label: "Vérifié pour la session en cours", value: "v"}, {label: "Source secondaire, à recouper", value: "s"}, {label: "À vérifier", value: "a"}], hint: "Ne choisissez « Vérifié » que si l'information vient d'une source officielle de la dernière session."}
+              - {name: texte_fr, label: "Filières et diplômes (français)", widget: text}
+              - {name: texte_en, label: "Filières et diplômes (anglais)", widget: text, required: false, hint: "Laissez vide pour reprendre le texte français."}
+              - {name: presentation_fr, label: "Présentation courte (facultatif) (français)", widget: text, required: false}
+              - {name: presentation_en, label: "Présentation courte (facultatif) (anglais)", widget: text, required: false, hint: "Laissez vide pour reprendre le texte français."}
+              - {name: lien, label: "Site officiel", widget: string, required: false}
+              - {name: lien_admission, label: "Page officielle des admissions", widget: string, required: false}
+              - {name: acces_fr, label: "Voie d'admission (détail) (français)", widget: text, required: false}
+              - {name: acces_en, label: "Voie d'admission (détail) (anglais)", widget: text, required: false, hint: "Laissez vide pour reprendre le texte français."}
+              - {name: statut, label: "Statut", widget: string, required: false}
+              - {name: tutelle, label: "Tutelle ou rattachement", widget: string, required: false}
+              - {name: conditions, label: "Bac et conditions", widget: text, required: false}
+              - {name: calendrier, label: "Calendrier", widget: text, required: false}
+              - {name: date_repere, label: "Date des épreuves (pour le calendrier)", widget: datetime, format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false, picker_utc: true, required: false, hint: "La date des épreuves de la dernière session. Elle classe l'école dans le calendrier des concours."}
+              - {name: annee_dates, label: "Année des dates", widget: number, value_type: int, required: false, hint: "L'année de la session dont viennent les dates. Une fois cette année ou la date des épreuves passée, le site affiche tout seul « Dates à titre indicatif, communiqué de l'année suivante en attente »."}
+              - {name: lien_communique, label: "Lien du communiqué officiel", widget: string, required: false}
+              - {name: pieces, label: "Pièces du dossier", widget: text, required: false}
+              - {name: frais, label: "Frais", widget: text, required: false}
+              - {name: places, label: "Places", widget: string, required: false}
+              - {name: contact, label: "Contact", widget: text, required: false}
+              - {name: a_savoir, label: "À savoir", widget: text, required: false}
+              - {name: sources, label: "Sources", widget: list, required: false, summary: "{{fields.texte_fr}}", fields: [{name: texte_fr, label: "Titre de la source", widget: string}, {name: lien, label: "Lien", widget: string}]}
+              - {name: intitule_a_verifier, label: "Intitulé complet à vérifier", widget: boolean, required: false, default: false}
+              - {name: liens, label: "Liens utiles", widget: list, required: false, summary: "{{fields.texte_fr}}", fields: [{name: texte_fr, label: "Texte (français)", widget: string}, {name: texte_en, label: "Texte (anglais)", widget: string, required: false}, {name: lien, label: "Lien", widget: string}]}
+  - name: concours
+    label: "Concours et prix"
+    description: "Concours d'entrepreneuriat, prix et appels."
+    files:
+      - name: concours
+        label: "Concours et prix"
+        file: data/concours.json
+        fields:
+          - name: liste
+            label: "Concours et prix"
+            widget: list
+            summary: "{{fields.nom}}"
+            label_singular: "élément"
+            fields:
+              - {name: nom, label: "Nom", widget: string}
+              - {name: texte_fr, label: "Description (français)", widget: text}
+              - {name: texte_en, label: "Description (anglais)", widget: text, required: false, hint: "Laissez vide pour reprendre le texte français."}
+              - {name: periode_fr, label: "Période habituelle (français)", widget: string}
+              - {name: periode_en, label: "Période habituelle (anglais)", widget: string, required: false, hint: "Laissez vide pour reprendre le texte français."}
+              - {name: lien, label: "Lien officiel", widget: string}
+              - {name: annee_dates, label: "Année des dates", widget: number, value_type: int, required: false, hint: "L'année de la session dont viennent les dates. Une fois cette année ou la date des épreuves passée, le site affiche tout seul « Dates à titre indicatif, communiqué de l'année suivante en attente »."}
+              - {name: lien_communique, label: "Lien du communiqué officiel", widget: string, required: false}
+  - name: agriculture
+    label: "Agriculture : opportunités vérifiées"
+    description: "Subventions (non remboursables), prêts (à rembourser), concours, incubateurs, formations, bourses et stages agricoles. Une opportunité dont la date limite est passée part toute seule dans les archives."
+    files:
+      - name: agriculture
+        label: "Opportunités agricoles"
+        file: data/agriculture.json
+        fields:
+          - name: liste
+            label: "Opportunités"
+            widget: list
+            summary: "{{fields.nom_fr}} ({{fields.date_limite}})"
+            label_singular: "opportunité"
+            fields:
+              - {name: nom_fr, label: "Nom (français)", widget: string}
+              - {name: nom_en, label: "Nom (anglais)", widget: string, required: false}
+              - {name: organisme, label: "Organisme", widget: string}
+              - {name: type, label: "Type", widget: select, options: [{label: "Subvention (non remboursable)", value: "subvention"}, {label: "Prêt (à rembourser)", value: "pret"}, {label: "Concours ou prix", value: "concours"}, {label: "Incubateur ou accompagnement", value: "incubateur"}, {label: "Formation", value: "formation"}, {label: "Bourse", value: "bourse"}, {label: "Stage", value: "stage"}]}
+              - {name: pays, label: "Pays réservés (codes à deux lettres). Vide = toute l'Afrique", widget: list, required: false}
+              - {name: profils, label: "Profils visés", widget: select, multiple: true, options: [{label: "Étudiant ou jeune diplômé", value: "etu"}, {label: "Porteur de projet", value: "porteur"}, {label: "Entreprise ou coopérative", value: "ent"}, {label: "Chercheur", value: "cher"}]}
+              - {name: femmes, label: "Réservé ou destiné aux femmes", widget: boolean, default: false}
+              - {name: conditions_fr, label: "Conditions (français)", widget: text}
+              - {name: conditions_en, label: "Conditions (anglais)", widget: text, required: false}
+              - {name: ouverture, label: "Date d'ouverture (si pas encore ouverte)", widget: datetime, format: YYYY-MM-DD, date_format: YYYY-MM-DD, time_format: false, required: false}
+              - {name: date_limite, label: "Date limite (vide si en continu ou inconnue)", widget: datetime, format: YYYY-MM-DD, date_format: YYYY-MM-DD, time_format: false, required: false}
+              - {name: en_continu, label: "Candidatures en continu", widget: boolean, default: false}
+              - {name: lien, label: "Lien officiel", widget: string}
+              - {name: verifie_le, label: "Vérifiée le", widget: datetime, format: YYYY-MM-DD, date_format: YYYY-MM-DD, time_format: false}
+              - {name: ajoute_le, label: "Ajoutée le", widget: datetime, format: YYYY-MM-DD, date_format: YYYY-MM-DD, time_format: false, required: false}
+  - name: offres
+    label: "Offres datées (stages, jeunes diplômés, emplois)"
+    description: "Chaque offre doit être vérifiée sur la page officielle. Une offre dont la date limite est passée part toute seule dans les archives du site."
+    files:
+      - name: offres
+        label: "Offres datées"
+        file: data/offres.json
+        fields:
+          - name: liste
+            label: "Offres"
+            widget: list
+            summary: "{{fields.nom_fr}} ({{fields.date_limite}})"
+            label_singular: "offre"
+            fields:
+              - {name: nom_fr, label: "Nom (français)", widget: string}
+              - {name: nom_en, label: "Nom (anglais)", widget: string, required: false}
+              - {name: organisme, label: "Organisme", widget: string}
+              - {name: type, label: "Type", widget: select, default: stage, options: [{label: "Stage", value: "stage"}, {label: "Programme jeunes diplômés", value: "jeunes"}, {label: "Emploi", value: "emploi"}]}
+              - {name: pays, label: "Pays réservés (codes à deux lettres). Vide = toute l'Afrique", widget: list, required: false}
+              - {name: conditions_fr, label: "Conditions (français)", widget: text}
+              - {name: conditions_en, label: "Conditions (anglais)", widget: text, required: false}
+              - {name: date_limite, label: "Date limite (vide si en continu ou inconnue)", widget: datetime, format: YYYY-MM-DD, date_format: YYYY-MM-DD, time_format: false, required: false}
+              - {name: en_continu, label: "Candidatures en continu", widget: boolean, default: false}
+              - {name: lien, label: "Lien officiel", widget: string}
+              - {name: source, label: "Source", widget: select, default: officielle, options: [{label: "Page officielle", value: "officielle"}, {label: "Relais", value: "relais"}]}
+              - {name: ajoute_le, label: "Ajoutée le (pour le badge Nouveau)", widget: datetime, format: YYYY-MM-DD, date_format: YYYY-MM-DD, time_format: false, required: false}
+              - {name: verifie_le, label: "Vérifiée le", widget: datetime, format: YYYY-MM-DD, date_format: YYYY-MM-DD, time_format: false}
+  - name: emplois
+    label: "Stages et emplois"
+    description: "Sites d'offres, agences pour l'emploi, volontariat."
+    files:
+      - name: emplois
+        label: "Stages et emplois"
+        file: data/emplois.json
+        fields:
+          - name: liste
+            label: "Stages et emplois"
+            widget: list
+            summary: "{{fields.nom_fr}}"
+            label_singular: "élément"
+            fields:
+              - {name: nom_fr, label: "Nom (français)", widget: string}
+              - {name: nom_en, label: "Nom (anglais)", widget: string, required: false, hint: "Laissez vide pour reprendre le texte français."}
+              - {name: categorie_fr, label: "Catégorie (français)", widget: string}
+              - {name: categorie_en, label: "Catégorie (anglais)", widget: string, required: false, hint: "Laissez vide pour reprendre le texte français."}
+              - {name: texte_fr, label: "Description (français)", widget: text}
+              - {name: texte_en, label: "Description (anglais)", widget: text, required: false, hint: "Laissez vide pour reprendre le texte français."}
+              - {name: lien, label: "Lien", widget: string, required: false}
+  - name: employeurs
+    label: "Annuaire des employeurs"
+    description: "Entreprises, services publics de l'emploi et sites d'offres, classés par pays, avec leur page officielle de recrutement."
+    files:
+      - name: employeurs
+        label: "Annuaire des employeurs"
+        file: data/employeurs.json
+        fields:
+          - name: liste
+            label: "Annuaire des employeurs"
+            widget: list
+            summary: "{{fields.nom_fr}}"
+            label_singular: "élément"
+            fields:
+              - {name: nom_fr, label: "Nom (français)", widget: string}
+              - {name: nom_en, label: "Nom (anglais)", widget: string, required: false, hint: "Laissez vide pour reprendre le texte français."}
+              - {name: secteur, label: "Secteur", widget: select, default: site, options: [{label: "Service public de l'emploi", value: "agence"}, {label: "Recrutements de l'État", value: "public"}, {label: "Site d'emploi", value: "site"}, {label: "Banque et finance", value: "banque"}, {label: "Télécoms", value: "telecom"}, {label: "Audit et conseil", value: "audit"}, {label: "Industrie et grande consommation", value: "industrie"}, {label: "Énergie", value: "energie"}]}
+              - {name: pays, label: "Pays où il recrute (codes à deux lettres, par exemple CM, TD). Vide = groupe présent dans de nombreux pays", widget: list, required: false}
+              - {name: texte_fr, label: "Description (français)", widget: text}
+              - {name: texte_en, label: "Description (anglais)", widget: text, required: false, hint: "Laissez vide pour reprendre le texte français."}
+              - {name: lien, label: "Page officielle de recrutement", widget: string}
+  - name: actualites
+    label: "Actualités publiées"
+    description: "Voie manuelle : pour ajouter vous-même un article, ouvrez cette liste et cliquez sur « Ajouter un élément ». Rien n'est jamais supprimé, les anciens articles passent dans les archives du site. Un même lien source n'apparaît qu'une fois sur le site."
+    files:
+      - name: actualites
+        label: "Actualités publiées"
+        file: data/actualites.json
+        fields:
+          - name: liste
+            label: "Actualités publiées"
+            widget: list
+            summary: "{{fields.date_fr}} · {{fields.titre_fr}}"
+            label_singular: "élément"
+            fields:
+              - {name: date_fr, label: "Date (français)", widget: string, hint: "Par exemple 9 décembre 2026"}
+              - {name: date_en, label: "Date (anglais)", widget: string, required: false, hint: "Laissez vide pour reprendre le texte français."}
+              - {name: secteur_fr, label: "Secteur (français)", widget: string, hint: "Par exemple Finance mondiale, Économie africaine, Statistique"}
+              - {name: secteur_en, label: "Secteur (anglais)", widget: string, required: false, hint: "Laissez vide pour reprendre le texte français."}
+              - {name: titre_fr, label: "Titre (français)", widget: string}
+              - {name: titre_en, label: "Titre (anglais)", widget: string, required: false, hint: "Laissez vide pour reprendre le texte français."}
+              - {name: texte_fr, label: "Résumé (français)", widget: text}
+              - {name: texte_en, label: "Résumé (anglais)", widget: text, required: false, hint: "Laissez vide pour reprendre le texte français."}
+              - {name: source, label: "Nom de la source", widget: string}
+              - {name: lien, label: "Lien vers l'article", widget: string}
+              - {name: rubrique, label: "Rubrique", widget: select, default: eco, options: [{label: "Économie et finance", value: "eco"}, {label: "Bourses", value: "bourses"}, {label: "Concours", value: "concours"}, {label: "Emplois et stages", value: "emplois"}, {label: "Résultats d'examens", value: "resultats"}, {label: "Alertes arnaques", value: "arnaques"}]}
+              - {name: pays, label: "Pays concernés (codes à deux lettres, par exemple NG, SN). Vide = toute l'Afrique", widget: list, required: false}
+              - {name: date_iso, label: "Date de l'article (pour le tri)", widget: datetime, format: YYYY-MM-DD, date_format: YYYY-MM-DD, time_format: false, required: false}
+              - {name: date_limite, label: "Date limite éventuelle", widget: datetime, format: YYYY-MM-DD, date_format: YYYY-MM-DD, time_format: false, required: false}
+              - {name: dossier, label: "Dossier d'analyse (facultatif)", widget: list, required: false, summary: "{{fields.titre_fr}}", fields: [{name: titre_fr, label: "Titre de la partie (français)", widget: string}, {name: titre_en, label: "Titre (anglais)", widget: string, required: false}, {name: texte_fr, label: "Texte (français)", widget: text}, {name: texte_en, label: "Texte (anglais)", widget: text, required: false}]}
+  - name: actualites_brouillons
+    label: "Actualités à valider"
+    description: "Les articles préparés automatiquement arrivent ici. Relisez le résumé, comparez-le avec la source, puis choisissez « Validé » ou « Rejeté »."
+    files:
+      - name: actualites_brouillons
+        label: "Actualités à valider"
+        file: data/actualites-brouillons.json
+        fields:
+          - name: liste
+            label: "Actualités à valider"
+            widget: list
+            summary: "{{fields.statut}} · {{fields.titre_fr}}"
+            label_singular: "élément"
+            fields:
+              - {name: statut, label: "Décision", widget: select, default: "a_relire", options: [{label: "À relire", value: "a_relire"}, {label: "Validé, à publier", value: "valide"}, {label: "Rejeté", value: "rejete"}], hint: "Choisissez « Validé » : le serveur le déplace dans Actualités publiées à sa prochaine vérification."}
+              - {name: origine, label: "Préparé par", widget: select, default: "ia_serveur", options: [{label: "IA du serveur (clé d'API)", value: "ia_serveur"}, {label: "Claude (tâche quotidienne)", value: "claude"}, {label: "Saisie manuelle", value: "manuel"}]}
+              - {name: date_fr, label: "Date (français)", widget: string, hint: "Par exemple 9 décembre 2026"}
+              - {name: date_en, label: "Date (anglais)", widget: string, required: false, hint: "Laissez vide pour reprendre le texte français."}
+              - {name: secteur_fr, label: "Secteur (français)", widget: string, hint: "Par exemple Finance mondiale, Économie africaine, Statistique"}
+              - {name: secteur_en, label: "Secteur (anglais)", widget: string, required: false, hint: "Laissez vide pour reprendre le texte français."}
+              - {name: titre_fr, label: "Titre (français)", widget: string}
+              - {name: titre_en, label: "Titre (anglais)", widget: string, required: false, hint: "Laissez vide pour reprendre le texte français."}
+              - {name: texte_fr, label: "Résumé (français)", widget: text}
+              - {name: texte_en, label: "Résumé (anglais)", widget: text, required: false, hint: "Laissez vide pour reprendre le texte français."}
+              - {name: source, label: "Nom de la source", widget: string}
+              - {name: lien, label: "Lien vers l'article", widget: string}
+              - {name: rubrique, label: "Rubrique", widget: select, default: eco, options: [{label: "Économie et finance", value: "eco"}, {label: "Bourses", value: "bourses"}, {label: "Concours", value: "concours"}, {label: "Emplois et stages", value: "emplois"}, {label: "Résultats d'examens", value: "resultats"}, {label: "Alertes arnaques", value: "arnaques"}]}
+              - {name: pays, label: "Pays concernés (codes à deux lettres, par exemple NG, SN). Vide = toute l'Afrique", widget: list, required: false}
+              - {name: date_iso, label: "Date de l'article (pour le tri)", widget: datetime, format: YYYY-MM-DD, date_format: YYYY-MM-DD, time_format: false, required: false}
+              - {name: date_limite, label: "Date limite éventuelle", widget: datetime, format: YYYY-MM-DD, date_format: YYYY-MM-DD, time_format: false, required: false}
+              - {name: dossier, label: "Dossier d'analyse (facultatif)", widget: list, required: false, summary: "{{fields.titre_fr}}", fields: [{name: titre_fr, label: "Titre de la partie (français)", widget: string}, {name: titre_en, label: "Titre (anglais)", widget: string, required: false}, {name: texte_fr, label: "Texte (français)", widget: text}, {name: texte_en, label: "Texte (anglais)", widget: text, required: false}]}
+  - name: ia_actualites
+    label: "Réglages de l'IA des actualités"
+    description: "Voie automatique (étape 2). La clé d'API ne se saisit jamais ici : elle se met dans les variables d'environnement de l'hébergeur, sous le nom AI_API_KEY."
+    files:
+      - name: ia
+        label: "Réglages"
+        file: data/ia-actualites.json
+        fields:
+          - {name: actif, label: "Activer la préparation automatique", widget: boolean, default: false}
+          - {name: fournisseur, label: "Fournisseur d'IA", widget: select, default: "anthropic", options: [{label: "Anthropic (Claude)", value: "anthropic"}, {label: "Autre fournisseur compatible", value: "autre"}]}
+          - {name: modele, label: "Modèle", widget: string, default: "claude-haiku-5-5", hint: "Un petit modèle suffit pour résumer et coûte peu."}
+          - {name: heure, label: "Heure de passage (heure du Tchad)", widget: string, default: "06:30"}
+          - {name: max_par_jour, label: "Nombre maximum d'articles préparés par jour", widget: number, value_type: int, default: 8, min: 1, max: 30}
+          - {name: publication_directe, label: "Publier sans relecture", widget: boolean, default: false, hint: "Déconseillé : laissez désactivé pour tout relire avant publication."}
+          - name: flux
+            label: "Sources suivies"
+            widget: list
+            summary: "{{fields.nom}}"
+            fields:
+              - {name: nom, label: "Nom du média ou de l'institution", widget: string}
+              - {name: site, label: "Site du média", widget: string}
+              - {name: flux_rss, label: "Adresse du flux RSS", widget: string, required: false, hint: "Copiez-la depuis le site du média (souvent un lien RSS en bas de page). Sans flux, le serveur ignore cette source."}
+              - {name: pays, label: "Pays principal", widget: string, required: false}
+              - {name: rubrique, label: "Rubrique par défaut", widget: select, default: "eco", options: [{label: "Économie et finance", value: "eco"}, {label: "Bourses", value: "bourses"}, {label: "Concours", value: "concours"}, {label: "Emplois et stages", value: "emplois"}, {label: "Résultats", value: "resultats"}, {label: "Arnaques", value: "arnaques"}]}
+  - name: lexique_actualites
+    label: "Lexique de l'actualité"
+    description: "Les définitions affichées en bas de la page Actualités. Le site compte tout seul combien d'articles emploient chaque terme. Un terme repéré mais absent d'ici apparaît « À définir » sur le site : ajoutez-le ici avec sa définition."
+    files:
+      - name: lexique_actualites
+        label: "Lexique de l'actualité"
+        file: data/lexique-actualites.json
+        fields:
+          - name: liste
+            label: "Lexique de l'actualité"
+            widget: list
+            summary: "{{fields.terme_fr}}"
+            label_singular: "élément"
+            fields:
+              - {name: terme_fr, label: "Terme (français)", widget: string}
+              - {name: terme_en, label: "Terme (anglais)", widget: string, required: false}
+              - {name: variantes, label: "Autres façons de l'écrire", widget: list, required: false, hint: "Par exemple « taux directeurs » pour « Taux directeur ». Sans accents ni majuscules si possible.", field: {name: mot, label: "Variante", widget: string}}
+              - {name: definition_fr, label: "Définition (français)", widget: text, required: false, hint: "Laissez vide si vous voulez seulement que le terme soit suivi : il s'affichera « À définir »."}
+              - {name: definition_en, label: "Définition (anglais)", widget: text, required: false}
+              - {name: origine, label: "Rédigée par", widget: select, default: "manuel", options: [{label: "Saisie manuelle", value: "manuel"}, {label: "Claude (tâche quotidienne)", value: "claude"}, {label: "IA du serveur", value: "ia_serveur"}]}
+              - {name: masquer, label: "Ne pas afficher ce terme", widget: boolean, default: false, required: false}
+  - name: lexique_reglages
+    label: "Réglages du lexique"
+    files:
+      - name: lexique_reglages
+        label: "Seuil et mots ignorés"
+        file: data/lexique-reglages.json
+        fields:
+          - {name: seuil, label: "Seuil du lexique (nombre d'articles minimum)", widget: number, value_type: int, default: 3, min: 1, max: 50, hint: "Un terme s'affiche dès qu'il apparaît dans au moins ce nombre d'articles. Montez-le quand il y aura beaucoup d'articles."}
+          - {name: ignores, label: "Mots à ne jamais afficher", widget: list, required: false, hint: "Des mots courants que le site aurait repérés à tort, par exemple « entreprises ».", field: {name: mot, label: "Mot", widget: string}}
+  - name: citations
+    label: "Citations du jour"
+    description: "Une citation différente s'affiche chaque jour."
+    files:
+      - name: citations
+        label: "Citations du jour"
+        file: data/citations.json
+        fields:
+          - name: liste
+            label: "Citations du jour"
+            widget: list
+            summary: "{{fields.auteur_fr}}"
+            label_singular: "élément"
+            fields:
+              - {name: texte_fr, label: "Citation (français)", widget: text}
+              - {name: texte_en, label: "Citation (anglais)", widget: text, required: false, hint: "Laissez vide pour reprendre le texte français."}
+              - {name: auteur_fr, label: "Auteur (français)", widget: string}
+              - {name: auteur_en, label: "Auteur (anglais)", widget: string, required: false, hint: "Laissez vide pour reprendre le texte français."}
+              - {name: contexte_fr, label: "Où et quand elle a été dite (français)", widget: string, hint: "Une citation doit avoir une source vérifiable."}
+              - {name: contexte_en, label: "Où et quand elle a été dite (anglais)", widget: string, required: false, hint: "Laissez vide pour reprendre le texte français."}
+  - name: gagnants
+    label: "Lettres et CV gagnants"
+    description: "Publiez uniquement des documents réels, anonymisés, avec l'accord écrit de leur auteur."
+    files:
+      - name: gagnants
+        label: "Lettres et CV gagnants"
+        file: data/gagnants.json
+        fields:
+          - name: liste
+            label: "Lettres et CV gagnants"
+            widget: list
+            summary: "{{fields.programme}} · {{fields.annee}}"
+            label_singular: "élément"
+            fields:
+              - {name: document, label: "Document", widget: select, options: [{label: "Lettre de motivation", value: "lettre"}, {label: "CV", value: "cv"}]}
+              - {name: type, label: "Type", widget: select, options: [{label: "Bourse", value: "bourse"}, {label: "Stage ou emploi", value: "stage"}, {label: "Programme", value: "programme"}]}
+              - {name: programme, label: "Programme obtenu", widget: string}
+              - {name: annee, label: "Année", widget: number, value_type: int}
+              - {name: pays, label: "Pays du lauréat", widget: select, options: [{label: "Bénin", value: "BJ"}, {label: "Burkina Faso", value: "BF"}, {label: "Burundi", value: "BI"}, {label: "Cameroun", value: "CM"}, {label: "Centrafrique", value: "CF"}, {label: "Comores", value: "KM"}, {label: "Congo", value: "CG"}, {label: "Côte d'Ivoire", value: "CI"}, {label: "Djibouti", value: "DJ"}, {label: "Gabon", value: "GA"}, {label: "Guinée", value: "GN"}, {label: "Guinée équatoriale", value: "GQ"}, {label: "Madagascar", value: "MG"}, {label: "Mali", value: "ML"}, {label: "Maroc", value: "MA"}, {label: "Mauritanie", value: "MR"}, {label: "Niger", value: "NE"}, {label: "RD Congo", value: "CD"}, {label: "Rwanda", value: "RW"}, {label: "Sénégal", value: "SN"}, {label: "Tchad", value: "TD"}, {label: "Togo", value: "TG"}, {label: "Tunisie", value: "TN"}, {label: "Algérie", value: "DZ"}, {label: "Afrique du Sud", value: "ZA"}, {label: "Ghana", value: "GH"}, {label: "Kenya", value: "KE"}, {label: "Nigeria", value: "NG"}, {label: "Tanzanie", value: "TZ"}, {label: "Ouganda", value: "UG"}, {label: "Éthiopie", value: "ET"}, {label: "Zambie", value: "ZM"}, {label: "Zimbabwe", value: "ZW"}, {label: "Autre pays d'Afrique", value: "XX"}]}
+              - {name: domaine_fr, label: "Domaine d'études (français)", widget: string}
+              - {name: domaine_en, label: "Domaine d'études (anglais)", widget: string, required: false, hint: "Laissez vide pour reprendre le texte français."}
+              - {name: conseil_fr, label: "Conseil du lauréat (français)", widget: text, required: false}
+              - {name: conseil_en, label: "Conseil du lauréat (anglais)", widget: text, required: false, hint: "Laissez vide pour reprendre le texte français."}
+              - {name: fichier, label: "Document PDF anonymisé", widget: file, media_folder: "/docs/gagnants", public_folder: "docs/gagnants", hint: "Seulement après accord écrit de l'auteur et retrait du nom, de l'adresse, du téléphone et des numéros d'identité."}
+  - name: temoignages
+    label: "Témoignages"
+    description: "Publiez uniquement des témoignages réels, avec l'accord de la personne."
+    files:
+      - name: temoignages
+        label: "Témoignages"
+        file: data/temoignages.json
+        fields:
+          - name: liste
+            label: "Témoignages"
+            widget: list
+            summary: "{{fields.prenom}} · {{fields.programme}}"
+            label_singular: "élément"
+            fields:
+              - {name: prenom, label: "Prénom (ou « Anonyme »)", widget: string}
+              - {name: pays, label: "Pays", widget: select, options: [{label: "Bénin", value: "BJ"}, {label: "Burkina Faso", value: "BF"}, {label: "Burundi", value: "BI"}, {label: "Cameroun", value: "CM"}, {label: "Centrafrique", value: "CF"}, {label: "Comores", value: "KM"}, {label: "Congo", value: "CG"}, {label: "Côte d'Ivoire", value: "CI"}, {label: "Djibouti", value: "DJ"}, {label: "Gabon", value: "GA"}, {label: "Guinée", value: "GN"}, {label: "Guinée équatoriale", value: "GQ"}, {label: "Madagascar", value: "MG"}, {label: "Mali", value: "ML"}, {label: "Maroc", value: "MA"}, {label: "Mauritanie", value: "MR"}, {label: "Niger", value: "NE"}, {label: "RD Congo", value: "CD"}, {label: "Rwanda", value: "RW"}, {label: "Sénégal", value: "SN"}, {label: "Tchad", value: "TD"}, {label: "Togo", value: "TG"}, {label: "Tunisie", value: "TN"}, {label: "Algérie", value: "DZ"}, {label: "Afrique du Sud", value: "ZA"}, {label: "Ghana", value: "GH"}, {label: "Kenya", value: "KE"}, {label: "Nigeria", value: "NG"}, {label: "Tanzanie", value: "TZ"}, {label: "Ouganda", value: "UG"}, {label: "Éthiopie", value: "ET"}, {label: "Zambie", value: "ZM"}, {label: "Zimbabwe", value: "ZW"}, {label: "Autre pays d'Afrique", value: "XX"}]}
+              - {name: programme, label: "Programme ou opportunité", widget: string, required: false}
+              - {name: annee, label: "Année", widget: number, value_type: int, required: false}
+              - {name: texte_fr, label: "Témoignage (français)", widget: text}
+              - {name: texte_en, label: "Témoignage (anglais)", widget: text, required: false, hint: "Laissez vide pour reprendre le texte français."}
+              - {name: conseil_fr, label: "Conseil (français)", widget: text, required: false}
+              - {name: conseil_en, label: "Conseil (anglais)", widget: text, required: false, hint: "Laissez vide pour reprendre le texte français."}
+  - name: site
+    label: "Réglages du site"
+    files:
+      - name: site
+        label: "Date de dernière mise à jour"
+        file: data/site.json
+        fields:
+          - {name: mise_a_jour_fr, label: "Dernière mise à jour (français)", widget: string, hint: "Par exemple 13 décembre 2026"}
+          - {name: mise_a_jour_en, label: "Dernière mise à jour (anglais)", widget: string, required: false}
+      - name: ambassadeurs
+        label: "Points et niveaux des ambassadeurs"
+        file: data/ambassadeurs.json
+        fields:
+          - name: points
+            label: "Barème des points"
+            widget: object
+            fields:
+              - {name: inscrit, label: "Étudiant inscrit et actif", widget: number, value_type: int}
+              - {name: contribution, label: "Contribution validée", widget: number, value_type: int}
+              - {name: organisation, label: "Organisation inscrite qui publie au moins une offre validée", widget: number, value_type: int}
+              - {name: partenariat, label: "Partenariat officiel signé avec SYX Africa", widget: number, value_type: int}
+          - name: niveaux
+            label: "Niveaux"
+            widget: list
+            hint: "Dans l'ordre, du premier niveau au plus élevé."
+            fields:
+              - {name: nom_fr, label: "Nom du niveau (français)", widget: string}
+              - {name: nom_en, label: "Nom du niveau (anglais)", widget: string, required: false}
+              - {name: mois, label: "Mois d'activité minimum", widget: number, value_type: int}
+              - {name: points, label: "Points minimum", widget: number, value_type: int}
+              - {name: plus_fr, label: "Ce que le niveau ouvre en plus (français)", widget: text, required: false}
+              - {name: plus_en, label: "Ce que le niveau ouvre en plus (anglais)", widget: text, required: false}
+          - {name: regle_fr, label: "Règle de décompte (français)", widget: text}
+          - {name: regle_en, label: "Règle de décompte (anglais)", widget: text, required: false}

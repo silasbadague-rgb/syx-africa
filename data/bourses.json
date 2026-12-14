@@ -1,0 +1,1634 @@
+{
+ "liste": [
+  {
+   "nom": "Mastercard Foundation Scholars Program",
+   "destination_fr": "Afrique et monde",
+   "destination_en": "Africa and worldwide",
+   "niveaux": [
+    "Licence",
+    "Master"
+   ],
+   "public_fr": "Jeunes Africains talentueux qui manquent de moyens",
+   "public_en": "Talented young Africans who lack the means",
+   "texte_fr": "Le programme finance entièrement des études dans des universités partenaires, en Afrique comme ailleurs, et accompagne chaque boursier pour qu'il serve ensuite le continent. Comme chaque université gère sa propre sélection, il faut consulter la liste des établissements partenaires.",
+   "texte_en": "The programme fully funds study at partner universities in Africa and beyond, and supports each scholar so they can later serve the continent. Since each university runs its own selection, start from the list of partner institutions.",
+   "lien": "https://mastercardfdn.org/en/what-we-do/our-programs/mastercard-foundation-scholars-program/where-to-apply/",
+   "periode_fr": "Variable selon l'université",
+   "periode_en": "Varies by university",
+   "domaines": [
+    "*"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "",
+   "lien_date_limite": "",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 0
+  },
+  {
+   "nom": "Chevening",
+   "destination_fr": "Royaume-Uni",
+   "destination_en": "United Kingdom",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Diplômés ayant au moins deux ans d'expérience professionnelle",
+   "public_en": "Graduates with at least two years' work experience",
+   "texte_fr": "Financé par le gouvernement britannique, Chevening offre un master d'un an au Royaume-Uni. La bourse est ouverte dans la plupart des pays africains, mais un bon niveau d'anglais est exigé.",
+   "texte_en": "Funded by the British government, Chevening offers a one-year master's in the UK. It is open in most African countries, but good English is required.",
+   "lien": "https://www.chevening.org/apply/",
+   "periode_fr": "Ouverture vers août et clôture début octobre",
+   "periode_en": "Opens around August and closes early October",
+   "domaines": [
+    "*"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "",
+   "lien_date_limite": "",
+   "cloturee": true,
+   "mois_ouverture": 7,
+   "mois_cloture": 9
+  },
+  {
+   "nom": "Commonwealth Master's & Shared Scholarships",
+   "destination_fr": "Royaume-Uni",
+   "destination_en": "United Kingdom",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Citoyens des pays du Commonwealth, dont le Cameroun, le Gabon, le Rwanda et le Togo",
+   "public_en": "Citizens of Commonwealth countries, including Cameroon, Gabon, Rwanda and Togo",
+   "texte_fr": "Ces bourses britanniques s'adressent aux candidats qui ne pourraient pas financer seuls un master au Royaume-Uni. Elles ne concernent que les pays membres du Commonwealth.",
+   "texte_en": "These UK scholarships are for candidates who could not otherwise afford a master's in Britain. Only Commonwealth member countries are eligible.",
+   "lien": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-masters-scholarships",
+   "periode_fr": "Généralement d'octobre à décembre",
+   "periode_en": "Usually October to December",
+   "domaines": [
+    "dev",
+    "sante",
+    "agri",
+    "sci",
+    "eco"
+   ],
+   "financement": "c",
+   "pays_eligibles": [
+    "CM",
+    "RW",
+    "GA",
+    "TG",
+    "ZA",
+    "GH",
+    "KE",
+    "NG",
+    "TZ",
+    "UG",
+    "ZM",
+    "XX"
+   ],
+   "date_limite": "",
+   "lien_date_limite": "",
+   "cloturee": true,
+   "mois_ouverture": 9,
+   "mois_cloture": 11
+  },
+  {
+   "nom": "DAAD In-Country/In-Region",
+   "destination_fr": "Afrique subsaharienne",
+   "destination_en": "Sub-Saharan Africa",
+   "niveaux": [
+    "Master",
+    "Doctorat"
+   ],
+   "public_fr": "Diplômés d'Afrique subsaharienne",
+   "public_en": "Graduates from sub-Saharan Africa",
+   "texte_fr": "Grâce à ces bourses allemandes, on étudie dans une université africaine partenaire, dans son propre pays ou dans un pays voisin. La liste des universités change chaque année, c'est pourquoi il faut la vérifier à chaque appel.",
+   "texte_en": "These German scholarships let you study at a partner African university in your own country or a neighbouring one. The list of universities changes every year, so check it with each call.",
+   "lien": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=10000486",
+   "periode_fr": "Souvent d'octobre à novembre",
+   "periode_en": "Often October to November",
+   "domaines": [
+    "*"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "",
+   "lien_date_limite": "",
+   "cloturee": false,
+   "mois_ouverture": 9,
+   "mois_cloture": 10
+  },
+  {
+   "nom": "France Excellence Eiffel",
+   "destination_fr": "France",
+   "destination_en": "France",
+   "niveaux": [
+    "Master",
+    "Doctorat"
+   ],
+   "public_fr": "Étudiants étrangers présentés par un établissement français",
+   "public_en": "International students nominated by a French institution",
+   "texte_fr": "On ne postule pas seul à la bourse Eiffel, car c'est l'établissement français qui vous admet qui présente votre dossier. Il faut donc prendre contact avec lui dès l'automne.",
+   "texte_en": "You cannot apply alone for the Eiffel scholarship, because the French institution that admits you submits your file. Contact it from the autumn.",
+   "lien": "https://www.campusfrance.org/fr/le-programme-de-bourses-d-excellence-eiffel",
+   "periode_fr": "Dossiers déposés par les établissements, en général entre octobre et janvier",
+   "periode_en": "Files submitted by institutions, usually between October and January",
+   "domaines": [
+    "sci",
+    "eco",
+    "dev"
+   ],
+   "financement": "p",
+   "pays_eligibles": [],
+   "date_limite": "2027-01-06",
+   "lien_date_limite": "https://www.campusfrance.org/fr/le-programme-de-bourses-d-excellence-eiffel",
+   "cloturee": false,
+   "mois_ouverture": 9,
+   "mois_cloture": 0
+  },
+  {
+   "nom": "Campus France",
+   "destination_fr": "France",
+   "destination_en": "France",
+   "niveaux": [
+    "Licence",
+    "Master",
+    "Doctorat"
+   ],
+   "public_fr": "Étudiants de tous les pays africains où Campus France est présent",
+   "public_en": "Students in every African country where Campus France operates",
+   "texte_fr": "Chaque espace Campus France gère la procédure « Études en France » et informe sur les bourses de l'ambassade de France. Le site de votre pays reste la porte d'entrée la plus fiable.",
+   "texte_en": "Each Campus France office runs the \"Études en France\" procedure and shares French embassy scholarships. Your country's site is the most reliable starting point.",
+   "lien": "https://www.campusfrance.org/fr",
+   "periode_fr": "Procédure annuelle qui démarre à l'automne",
+   "periode_en": "Yearly procedure starting in the autumn",
+   "domaines": [
+    "*"
+   ],
+   "financement": "v",
+   "pays_eligibles": [],
+   "date_limite": "",
+   "lien_date_limite": "",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 0
+  },
+  {
+   "nom": "Swiss Government Excellence Scholarships",
+   "destination_fr": "Suisse",
+   "destination_en": "Switzerland",
+   "niveaux": [
+    "Doctorat"
+   ],
+   "public_fr": "Chercheurs de nombreux pays, dont la plupart des pays africains",
+   "public_en": "Researchers from many countries, including most African countries",
+   "texte_fr": "La Confédération suisse finance des doctorats et des séjours de recherche dans les universités suisses. Le dossier passe par l'ambassade de Suisse de votre pays, et un professeur d'accueil doit soutenir votre projet.",
+   "texte_en": "Switzerland funds PhDs and research stays at Swiss universities. You apply through the Swiss embassy in your country, and a host professor must support your project.",
+   "lien": "https://www.sbfi.admin.ch/en/swiss-government-excellence-scholarships",
+   "periode_fr": "Ouverture vers août, clôture selon le pays entre octobre et décembre",
+   "periode_en": "Opens around August, closes between October and December depending on country",
+   "domaines": [
+    "*"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "",
+   "lien_date_limite": "",
+   "cloturee": false,
+   "mois_ouverture": 7,
+   "mois_cloture": 11
+  },
+  {
+   "nom": "Bourses ARES de formations internationales",
+   "destination_fr": "Belgique",
+   "destination_en": "Belgium",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Professionnels des pays partenaires de la coopération belge",
+   "public_en": "Professionals from Belgian cooperation partner countries",
+   "texte_fr": "L'ARES finance des masters de spécialisation et des formations courtes en Belgique, en français, pour des professionnels déjà en poste. La liste des pays éligibles figure dans le document d'appel.",
+   "texte_en": "ARES funds specialised master's degrees and short courses in Belgium, taught in French, for working professionals. The list of eligible countries is in the call document.",
+   "lien": "https://ares-ac.be/fr/bourses-de-formations-internationales-2027-2028",
+   "periode_fr": "Appel publié vers août, clôture en général à l'automne",
+   "periode_en": "Call published around August, usually closing in the autumn",
+   "domaines": [
+    "agri",
+    "sante",
+    "dev",
+    "sci"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "",
+   "lien_date_limite": "",
+   "cloturee": false,
+   "mois_ouverture": 7,
+   "mois_cloture": 10
+  },
+  {
+   "nom": "Université Senghor",
+   "destination_fr": "Égypte et campus en Afrique",
+   "destination_en": "Egypt and campuses in Africa",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Ressortissants des pays francophones d'Afrique et d'ailleurs",
+   "public_en": "Nationals of French-speaking countries in Africa and beyond",
+   "texte_fr": "Opérateur de la Francophonie, l'Université Senghor forme les cadres du développement à Alexandrie et dans ses campus africains. Les lauréats du concours d'admission peuvent obtenir une bourse.",
+   "texte_en": "An operator of La Francophonie, Senghor University trains development professionals in Alexandria and on its African campuses. Successful candidates in the entrance exam may receive a scholarship.",
+   "lien": "https://usenghor-francophonie.org/en/formations/masters/20-appels-a-candidature-pour-les-masters-des-campus-senghor-septembre-2026",
+   "periode_fr": "Concours souvent ouvert en début d'année",
+   "periode_en": "Entrance exam often opens early in the year",
+   "domaines": [
+    "dev",
+    "sante",
+    "eco",
+    "agri"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "",
+   "lien_date_limite": "",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 2
+  },
+  {
+   "nom": "IsDB Scholarship Programmes",
+   "destination_fr": "Monde",
+   "destination_en": "Worldwide",
+   "niveaux": [
+    "Licence",
+    "Master",
+    "Doctorat"
+   ],
+   "public_fr": "Ressortissants des pays membres de la Banque islamique de développement",
+   "public_en": "Nationals of Islamic Development Bank member countries",
+   "texte_fr": "La Banque islamique de développement finance des études de licence, de master et de doctorat, surtout en sciences, technologie et santé. De nombreux pays francophones, dont le Tchad, le Cameroun, le Sénégal et le Niger, en sont membres.",
+   "texte_en": "The Islamic Development Bank funds bachelor's, master's and PhD study, mainly in science, technology and health. Many French-speaking countries, including Chad, Cameroon, Senegal and Niger, are members.",
+   "lien": "https://www.isdb.org/scholarships",
+   "periode_fr": "Ces dernières années, clôture en janvier",
+   "periode_en": "In recent years, closing in January",
+   "domaines": [
+    "sci",
+    "sante",
+    "agri"
+   ],
+   "financement": "c",
+   "pays_eligibles": [
+    "BJ",
+    "BF",
+    "CM",
+    "KM",
+    "CI",
+    "DJ",
+    "GA",
+    "GN",
+    "ML",
+    "MA",
+    "MR",
+    "NE",
+    "SN",
+    "TD",
+    "TG",
+    "TN",
+    "DZ",
+    "NG",
+    "UG",
+    "XX"
+   ],
+   "date_limite": "2027-01-08",
+   "lien_date_limite": "https://www.isdb.org/scholarships/call-for-applicants",
+   "cloturee": false,
+   "mois_ouverture": 10,
+   "mois_cloture": 0
+  },
+  {
+   "nom": "Joint Japan/World Bank Graduate Scholarship",
+   "destination_fr": "Monde",
+   "destination_en": "Worldwide",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Professionnels du développement issus de pays en développement",
+   "public_en": "Development professionals from developing countries",
+   "texte_fr": "Financé par le Japon et géré par la Banque mondiale, ce programme paie un master lié au développement dans une université partenaire. Il faut justifier de plusieurs années d'expérience dans ce domaine.",
+   "texte_en": "Funded by Japan and run by the World Bank, this programme pays for a development-related master's at a partner university. Several years of relevant experience are required.",
+   "lien": "https://www.worldbank.org/en/programs/scholarships/jj-wbgsp",
+   "periode_fr": "Voir le calendrier sur le site officiel",
+   "periode_en": "See the calendar on the official website",
+   "domaines": [
+    "dev",
+    "eco",
+    "agri",
+    "sante"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "",
+   "lien_date_limite": "",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 0
+  },
+  {
+   "nom": "Türkiye Burslari",
+   "destination_fr": "Turquie",
+   "destination_en": "Türkiye",
+   "niveaux": [
+    "Licence",
+    "Master",
+    "Doctorat"
+   ],
+   "public_fr": "Étudiants du monde entier",
+   "public_en": "Students worldwide",
+   "texte_fr": "Cette bourse complète du gouvernement turc inclut une année de langue turque, et la candidature en ligne est gratuite.",
+   "texte_en": "This full Turkish government scholarship includes a year of Turkish, and the online application is free.",
+   "lien": "https://turkiyeburslari.gov.tr/",
+   "periode_fr": "En général de janvier à février",
+   "periode_en": "Usually January to February",
+   "domaines": [
+    "*"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "2027-02-20",
+   "lien_date_limite": "https://www.turkiyeburslari.gov.tr/calendar",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 1
+  },
+  {
+   "nom": "Stipendium Hungaricum",
+   "destination_fr": "Hongrie",
+   "destination_en": "Hungary",
+   "niveaux": [
+    "Licence",
+    "Master",
+    "Doctorat"
+   ],
+   "public_fr": "Ressortissants des pays partenaires de la Hongrie",
+   "public_en": "Nationals of Hungary's partner countries",
+   "texte_fr": "Le gouvernement hongrois finance des études complètes, mais votre pays doit figurer parmi ses partenaires et la candidature passe aussi par l'organisme national désigné. L'appel 2027-2028 a été publié en décembre 2026.",
+   "texte_en": "The Hungarian government funds full degrees, but your country must be a partner and you also apply through its designated national body. The 2027-2028 call was published in December 2026.",
+   "lien": "https://stipendiumhungaricum.hu/partners/",
+   "periode_fr": "En général de novembre à janvier",
+   "periode_en": "Usually November to January",
+   "domaines": [
+    "*"
+   ],
+   "financement": "c",
+   "pays_eligibles": [
+    "BF",
+    "BI",
+    "TD",
+    "GQ",
+    "MG",
+    "MA",
+    "DZ",
+    "CD",
+    "RW",
+    "KE",
+    "NG",
+    "TZ",
+    "UG",
+    "ET"
+   ],
+   "date_limite": "2027-01-15",
+   "lien_date_limite": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/BA_MA_OTM_Call_for_Applications_2027_28.pdf",
+   "cloturee": false,
+   "mois_ouverture": 10,
+   "mois_cloture": 0
+  },
+  {
+   "nom": "Pan African University (PAU)",
+   "destination_fr": "Afrique",
+   "destination_en": "Africa",
+   "niveaux": [
+    "Master",
+    "Doctorat"
+   ],
+   "public_fr": "Citoyens africains",
+   "public_en": "African citizens",
+   "texte_fr": "L'Union africaine finance des masters et des doctorats dans ses instituts consacrés aux sciences et technologies, à l'eau et l'énergie, à l'agriculture, à la gouvernance et aux sciences spatiales.",
+   "texte_en": "The African Union funds master's and PhD study at its institutes for science and technology, water and energy, agriculture, governance and space science.",
+   "lien": "https://au.int/en/announcements/20251115/pan-african-university-call-scholarships-applications-academic-year-2026-2027",
+   "periode_fr": "Appel souvent publié en novembre",
+   "periode_en": "Call often published in November",
+   "domaines": [
+    "sci",
+    "agri",
+    "dev"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "",
+   "lien_date_limite": "",
+   "cloturee": false,
+   "mois_ouverture": 10,
+   "mois_cloture": 11
+  },
+  {
+   "nom": "AIMS",
+   "destination_fr": "Cameroun, Sénégal, Ghana, Rwanda…",
+   "destination_en": "Cameroon, Senegal, Ghana, Rwanda…",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Diplômés en mathématiques, physique, informatique ou ingénierie",
+   "public_en": "Graduates in mathematics, physics, computing or engineering",
+   "texte_fr": "L'Institut africain des sciences mathématiques propose un master entièrement financé dans ses centres africains, dont celui de Limbé au Cameroun. Les cours ont lieu en anglais.",
+   "texte_en": "The African Institute for Mathematical Sciences offers a fully funded master's at its African centres, including Limbe in Cameroon. Teaching is in English.",
+   "lien": "https://aims-cameroon.org/application/masters-in-mathematical-sciences-application/",
+   "periode_fr": "Voir la page de candidature",
+   "periode_en": "See the application page",
+   "domaines": [
+    "sci",
+    "eco"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "",
+   "lien_date_limite": "",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 0,
+   "lien2_texte_fr": "Les 4 centres et leurs liens",
+   "lien2_texte_en": "All 4 centres and their links",
+   "lien2": "#ecoles"
+  },
+  {
+   "nom": "AMCI",
+   "destination_fr": "Maroc",
+   "destination_en": "Morocco",
+   "niveaux": [
+    "Licence",
+    "Master"
+   ],
+   "public_fr": "Bacheliers et étudiants des pays partenaires du Maroc",
+   "public_en": "School leavers and students from Morocco's partner countries",
+   "texte_fr": "Le Royaume du Maroc accorde chaque année des bourses de coopération, attribuées par l'intermédiaire du ministère de l'Enseignement supérieur de chaque pays partenaire. Il faut donc suivre les annonces nationales.",
+   "texte_en": "Morocco awards cooperation scholarships every year through each partner country's Ministry of Higher Education, so follow national announcements.",
+   "lien": "https://www.amci.ma/",
+   "periode_fr": "Annonce nationale, souvent en été",
+   "periode_en": "National announcement, often in summer",
+   "domaines": [
+    "*"
+   ],
+   "financement": "p",
+   "pays_eligibles": [],
+   "date_limite": "",
+   "lien_date_limite": "",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 0
+  },
+  {
+   "nom": "Erasmus Mundus",
+   "destination_fr": "Europe",
+   "destination_en": "Europe",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Étudiants du monde entier",
+   "public_en": "Students worldwide",
+   "texte_fr": "Ces masters conjoints se déroulent dans plusieurs pays européens et s'accompagnent de bourses complètes. Comme chaque master suit son propre calendrier, il faut consulter le catalogue.",
+   "texte_en": "These joint master's degrees take place in several European countries and come with full scholarships. Each master's has its own calendar, so browse the catalogue.",
+   "lien": "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en",
+   "periode_fr": "Souvent d'octobre à janvier",
+   "periode_en": "Often October to January",
+   "domaines": [
+    "*"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "",
+   "lien_date_limite": "",
+   "cloturee": false,
+   "mois_ouverture": 9,
+   "mois_cloture": 0
+  },
+  {
+   "nom": "Chinese Government Scholarship (CSC)",
+   "destination_fr": "Chine",
+   "destination_en": "China",
+   "niveaux": [
+    "Licence",
+    "Master",
+    "Doctorat"
+   ],
+   "public_fr": "Étudiants internationaux",
+   "public_en": "International students",
+   "texte_fr": "On postule soit par l'ambassade de Chine de son pays, soit directement auprès de certaines universités chinoises.",
+   "texte_en": "You apply either through the Chinese embassy in your country or directly to some Chinese universities.",
+   "lien": "https://www.campuschina.org/",
+   "periode_fr": "Souvent de janvier à avril",
+   "periode_en": "Often January to April",
+   "domaines": [
+    "*"
+   ],
+   "financement": "v",
+   "pays_eligibles": [],
+   "date_limite": "",
+   "lien_date_limite": "",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 3
+  },
+  {
+   "nom": "Global Korea Scholarship (GKS)",
+   "destination_fr": "Corée du Sud",
+   "destination_en": "South Korea",
+   "niveaux": [
+    "Licence",
+    "Master"
+   ],
+   "public_fr": "Étudiants des pays éligibles de l'année",
+   "public_en": "Students from that year's eligible countries",
+   "texte_fr": "Cette bourse complète comprend un an de coréen, mais la liste des pays éligibles change d'une année à l'autre.",
+   "texte_en": "This full scholarship includes a year of Korean, but the list of eligible countries changes from year to year.",
+   "lien": "https://www.studyinkorea.go.kr/",
+   "periode_fr": "Vers septembre pour la licence et vers février pour le master",
+   "periode_en": "Around September for bachelor's and February for master's",
+   "domaines": [
+    "*"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "",
+   "lien_date_limite": "",
+   "cloturee": false,
+   "mois_ouverture": 1,
+   "mois_cloture": 2
+  },
+  {
+   "nom": "Mandela Washington Fellowship (YALI)",
+   "destination_fr": "États-Unis",
+   "destination_en": "United States",
+   "niveaux": [
+    "Leadership"
+   ],
+   "public_fr": "Jeunes leaders africains de 25 à 35 ans",
+   "public_en": "Young African leaders aged 25 to 35",
+   "texte_fr": "Ce programme du gouvernement américain offre six semaines de formation au leadership dans une université des États-Unis.",
+   "texte_en": "This US government programme offers six weeks of leadership training at an American university.",
+   "lien": "https://mandelawashingtonfellowship.org/",
+   "periode_fr": "Clôture en octobre ces dernières années",
+   "periode_en": "Closed in October in recent years",
+   "domaines": [
+    "dev",
+    "eco"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "",
+   "lien_date_limite": "",
+   "cloturee": true,
+   "mois_ouverture": 8,
+   "mois_cloture": 9
+  },
+  {
+   "nom": "Ibrahim Leadership Fellowships",
+   "destination_fr": "Afrique et international",
+   "destination_en": "Africa and international",
+   "niveaux": [
+    "Leadership"
+   ],
+   "public_fr": "Jeunes professionnels africains au parcours remarquable",
+   "public_en": "Outstanding young African professionals",
+   "texte_fr": "La Fondation Mo Ibrahim place chaque année quelques jeunes Africains dans de grandes institutions comme la Banque africaine de développement, afin de former les dirigeants de demain.",
+   "texte_en": "Each year the Mo Ibrahim Foundation places a few young Africans in major institutions such as the African Development Bank, to train tomorrow's leaders.",
+   "lien": "https://mo.ibrahim.foundation/",
+   "periode_fr": "Clôture en novembre ces dernières années",
+   "periode_en": "Closed in November in recent years",
+   "domaines": [
+    "dev",
+    "eco"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "",
+   "lien_date_limite": "",
+   "cloturee": true,
+   "mois_ouverture": 9,
+   "mois_cloture": 10
+  },
+  {
+   "nom": "Bourses AfOx de la Mastercard Foundation (MBA Oxford)",
+   "destination_fr": "Royaume-Uni",
+   "destination_en": "United Kingdom",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Citoyens africains résidant en Afrique, sans master, engagés pour le développement du continent",
+   "public_en": "African citizens living in Africa, with no prior master's, committed to the continent's development",
+   "texte_fr": "Pour l'année 2027-2028, l'université d'Oxford offre jusqu'à trois bourses AfOx couvrant tous les frais du MBA de la Saïd Business School ainsi qu'une allocation de vie d'au moins 21 805 £, avec un accompagnement avant, pendant et après les études. Il n'y a pas de dossier de bourse séparé, puisqu'il suffit de déposer sa candidature au MBA avant la date limite.",
+   "texte_en": "For 2027-28, the University of Oxford offers up to three AfOx scholarships covering full Saïd Business School MBA fees and a living-cost grant of at least £21,805, with support before, during and after study. There is no separate scholarship form, since you only need to submit your MBA application by the deadline.",
+   "lien": "https://www.sbs.ox.ac.uk/oxford-experience/scholarships-and-funding/afox-graduate-scholarships",
+   "periode_fr": "Clôture le 6 janvier 2027",
+   "periode_en": "Closes 6 January 2027",
+   "domaines": [
+    "eco"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "2027-01-06",
+   "lien_date_limite": "https://www.sbs.ox.ac.uk/oxford-experience/scholarships-and-funding/afox-graduate-scholarships",
+   "cloturee": false
+  },
+  {
+   "nom": "Yale Young African Scholars (YYAS) 2027",
+   "destination_fr": "Rwanda et en ligne",
+   "destination_en": "Rwanda and online",
+   "niveaux": [
+    "Lycée"
+   ],
+   "public_fr": "Élèves de 14 à 18 ans en seconde ou en première (ou équivalent), scolarisés en Afrique",
+   "public_en": "Students aged 14 to 18 in grade 10 or 11 (or equivalent), at school in Africa",
+   "texte_fr": "Ce programme de l'université Yale prépare les lycéens africains aux études supérieures grâce à un atelier en ligne du 15 au 20 juillet 2027, puis à un sommet résidentiel de neuf jours au Rwanda du 7 au 15 août 2027. Les cours, le logement et les repas sont gratuits, mais le voyage reste à la charge de l'élève, sauf obtention d'une aide au transport limitée.",
+   "texte_en": "This Yale University programme prepares African secondary-school students for higher education through an online workshop from 15 to 20 July 2027 and a nine-day residential summit in Rwanda from 7 to 15 August 2027. Tuition, housing and meals are free, but students pay their own travel unless they receive a limited travel grant.",
+   "lien": "https://africanscholars.yale.edu/admissions/application-timeline-deadlines",
+   "periode_fr": "Clôture le 20 janvier 2027 (heure de New York)",
+   "periode_en": "Closes 20 January 2027 (US Eastern Time)",
+   "domaines": [],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "2027-01-20",
+   "lien_date_limite": "https://africanscholars.yale.edu/admissions/application-timeline-deadlines",
+   "cloturee": false
+  },
+  {
+   "nom": "Fulbright Foreign Student Program",
+   "destination_fr": "États-Unis",
+   "destination_en": "United States",
+   "niveaux": [
+    "Master",
+    "Doctorat"
+   ],
+   "public_fr": "Diplômés de la plupart des pays africains, dont le Cameroun et le Tchad",
+   "public_en": "Graduates from most African countries, including Cameroon and Chad",
+   "texte_fr": "Financée par le gouvernement américain, la bourse Fulbright paie un master ou un doctorat aux États-Unis. Le dossier se dépose auprès de l'ambassade des États-Unis ou de la commission Fulbright de votre pays, qui fixe son propre calendrier.",
+   "texte_en": "Funded by the US government, Fulbright pays for a master's or PhD in the United States. You apply through the US embassy or Fulbright commission in your country, which sets its own calendar.",
+   "lien": "https://exchanges.state.gov/non-us/program/fulbright-foreign-student-program/applying",
+   "periode_fr": "Calendrier fixé par chaque ambassade",
+   "periode_en": "Calendar set by each embassy",
+   "domaines": [
+    "*"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "",
+   "lien_date_limite": "",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 0
+  },
+  {
+   "nom": "Lester B. Pearson International Scholarship",
+   "destination_fr": "Canada",
+   "destination_en": "Canada",
+   "niveaux": [
+    "Licence"
+   ],
+   "public_fr": "Élèves de terminale exceptionnels, venus de tous les pays",
+   "public_en": "Outstanding final-year school students from any country",
+   "texte_fr": "L'Université de Toronto couvre pendant quatre ans les frais de scolarité, les livres et le logement d'environ 37 étudiants internationaux remarquables. Il faut être recommandé par son lycée, et l'excellence scolaire ne suffit pas, car l'engagement et le leadership comptent autant.",
+   "texte_en": "The University of Toronto covers tuition, books and housing for four years for about 37 outstanding international students. Your school must nominate you, and grades alone are not enough, because commitment and leadership matter just as much.",
+   "lien": "https://future.utoronto.ca/pearson/about/",
+   "periode_fr": "Clôture début novembre ces dernières années",
+   "periode_en": "Closed in early November in recent years",
+   "domaines": [
+    "*"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "",
+   "lien_date_limite": "",
+   "cloturee": true,
+   "mois_ouverture": 0,
+   "mois_cloture": 0
+  },
+  {
+   "nom": "Gates Cambridge Scholarship",
+   "destination_fr": "Royaume-Uni",
+   "destination_en": "United Kingdom",
+   "niveaux": [
+    "Master",
+    "Doctorat"
+   ],
+   "public_fr": "Étudiants de tous les pays hors Royaume-Uni",
+   "public_en": "Students from any country outside the UK",
+   "texte_fr": "Cette bourse complète finance un master ou un doctorat à l'Université de Cambridge. La candidature se fait en même temps que l'admission à l'université, en cochant la case Gates Cambridge.",
+   "texte_en": "This full scholarship funds a master's or PhD at the University of Cambridge. You apply at the same time as your university application by ticking the Gates Cambridge box.",
+   "lien": "https://www.gatescambridge.org/",
+   "periode_fr": "Octobre à décembre selon la formation",
+   "periode_en": "October to December depending on the course",
+   "domaines": [
+    "*"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "2027-01-06",
+   "lien_date_limite": "https://www.gatescambridge.org/apply/timeline/",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 0
+  },
+  {
+   "nom": "MEXT (bourse du gouvernement japonais)",
+   "destination_fr": "Japon",
+   "destination_en": "Japan",
+   "niveaux": [
+    "Licence",
+    "Master",
+    "Doctorat"
+   ],
+   "public_fr": "Étudiants des pays qui ont une ambassade du Japon",
+   "public_en": "Students from countries with a Japanese embassy",
+   "texte_fr": "Le gouvernement japonais finance les études, le logement et le billet d'avion. La sélection se fait d'abord à l'ambassade du Japon de votre pays, par un examen écrit puis un entretien.",
+   "texte_en": "The Japanese government funds tuition, living costs and flights. Selection starts at the Japanese embassy in your country, with a written exam followed by an interview.",
+   "lien": "https://www.studyinjapan.go.jp/en/",
+   "periode_fr": "Souvent d'avril à juin à l'ambassade",
+   "periode_en": "Often April to June at the embassy",
+   "domaines": [
+    "*"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "",
+   "lien_date_limite": "",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 0
+  },
+  {
+   "nom": "DAAD EPOS",
+   "destination_fr": "Allemagne",
+   "destination_en": "Germany",
+   "niveaux": [
+    "Master",
+    "Doctorat"
+   ],
+   "public_fr": "Professionnels de pays en développement avec deux ans d'expérience",
+   "public_en": "Professionals from developing countries with two years' experience",
+   "texte_fr": "Ces bourses allemandes financent des masters liés au développement, comme l'économie, la santé publique, l'agriculture ou l'ingénierie. Beaucoup de formations sont enseignées en anglais.",
+   "texte_en": "These German scholarships fund development-related master's degrees in economics, public health, agriculture or engineering. Many courses are taught in English.",
+   "lien": "https://daad.de/epos-info",
+   "periode_fr": "Selon la formation, souvent entre août et octobre",
+   "periode_en": "Depends on the course, often August to October",
+   "domaines": [
+    "dev",
+    "eco",
+    "sante",
+    "agri",
+    "sci"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "",
+   "lien_date_limite": "",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 0
+  },
+  {
+   "nom": "Aga Khan Foundation International Scholarship",
+   "destination_fr": "Monde",
+   "destination_en": "Worldwide",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Ressortissants de certains pays, dont le Kenya, la Tanzanie, l'Ouganda, Madagascar et le Mozambique",
+   "public_en": "Nationals of selected countries, including Kenya, Tanzania, Uganda, Madagascar and Mozambique",
+   "texte_fr": "La fondation accorde un financement, moitié bourse et moitié prêt, pour un master dans une bonne université. La liste des pays éligibles est publiée chaque année.",
+   "texte_en": "The foundation provides funding, half grant and half loan, for a master's at a good university. The list of eligible countries is published every year.",
+   "lien": "https://the.akdn/en/international-scholarships",
+   "periode_fr": "Clôture souvent fin mars",
+   "periode_en": "Often closes at the end of March",
+   "domaines": [
+    "*"
+   ],
+   "financement": "p",
+   "pays_eligibles": [],
+   "date_limite": "",
+   "lien_date_limite": "",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 0
+  },
+  {
+   "nom": "DAAD Leadership for Africa",
+   "destination_fr": "Allemagne",
+   "destination_en": "Germany",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Diplômés de licence de certains pays d'Afrique de l'Ouest et du Centre, dont le Cameroun, le Bénin, la Côte d'Ivoire, le Ghana et la Mauritanie lors du dernier appel",
+   "public_en": "Bachelor's graduates from selected West and Central African countries, including Cameroon, Benin, Côte d'Ivoire, Ghana and Mauritania in the latest call",
+   "texte_fr": "Cette bourse finance un master complet dans une université publique allemande, précédé de six mois de cours d'allemand si besoin, ainsi qu'un programme de leadership. La liste des pays éligibles change d'un appel à l'autre, il faut donc la vérifier chaque année.",
+   "texte_en": "This scholarship funds a full master's at a German public university, with up to six months of German classes beforehand and a leadership programme. Eligible countries change between calls, so check the list each year.",
+   "lien": "https://daad.de/en/the-daad/what-we-do/sustainable-development/funding-programmes/funding-programmes-for-students-a-z/leadership-for-africa/scholarship-west-and-central-africa",
+   "periode_fr": "Appel publié en général au printemps, pour une rentrée à l'automne de l'année suivante",
+   "periode_en": "Call usually published in spring, for an autumn start the following year",
+   "domaines": [
+    "*"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "",
+   "lien_date_limite": "",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 0
+  },
+  {
+   "nom": "Bourses d'excellence du Québec (PBEEE)",
+   "destination_fr": "Canada",
+   "destination_en": "Canada",
+   "niveaux": [
+    "Master",
+    "Doctorat"
+   ],
+   "public_fr": "Étudiants étrangers présélectionnés par une université québécoise",
+   "public_en": "International students preselected by a Québec university",
+   "texte_fr": "Le Fonds de recherche du Québec accorde ces bourses aux meilleurs étudiants étrangers en master de recherche ou en doctorat, dans toutes les disciplines, y compris l'économie et la finance. On ne postule pas directement, car c'est l'université québécoise d'accueil qui présente le candidat, souvent dès l'automne.",
+   "texte_en": "The Québec research fund awards these scholarships to top international students in research master's or doctoral programmes, in all fields including economics and finance. You do not apply directly, because the host Québec university nominates you, often from the autumn.",
+   "lien": "https://frq.gouv.qc.ca/app/uploads/2026/07/pbeee_2027-2028_instructions_preselection.pdf",
+   "periode_fr": "La présélection 2027-2028 s'est close le 27 octobre 2026, la prochaine ouvrira vers l'été 2027",
+   "periode_en": "The 2027-2028 preselection closed on 27 October 2026, the next opens around summer 2027",
+   "domaines": [
+    "*"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "",
+   "lien_date_limite": "",
+   "cloturee": true,
+   "mois_ouverture": 0,
+   "mois_cloture": 0
+  },
+  {
+   "nom": "Bourses d'études supérieures du Canada Vanier",
+   "destination_fr": "Canada",
+   "destination_en": "Canada",
+   "niveaux": [
+    "Doctorat"
+   ],
+   "public_fr": "Doctorants canadiens et étrangers, proposés par une université canadienne",
+   "public_en": "Canadian and international doctoral students nominated by a Canadian university",
+   "texte_fr": "Les bourses Vanier récompensent des doctorants d'excellence et sont ouvertes aux étrangers. La candidature passe obligatoirement par l'université canadienne qui vous accueille, et chaque université fixe sa date interne, en général à l'automne.",
+   "texte_en": "Vanier scholarships reward outstanding doctoral students and are open to international students. You must be nominated by your Canadian host university, which sets its own internal deadline, usually in the autumn.",
+   "lien": "https://vanier.gc.ca/en/eligibility-admissibilite.html",
+   "periode_fr": "Dates internes fixées par chaque université, souvent en septembre ou octobre",
+   "periode_en": "Internal dates set by each university, often September or October",
+   "domaines": [
+    "*"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "",
+   "lien_date_limite": "",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 0
+  },
+  {
+   "nom": "Bourses internationales de master de l'Université Paris-Saclay",
+   "destination_fr": "France",
+   "destination_en": "France",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Étrangers de moins de 30 ans admis dans un master de Paris-Saclay, dont la finance quantitative",
+   "public_en": "International students under 30 admitted to a Paris-Saclay master's, including quantitative finance",
+   "texte_fr": "Cette bourse verse 10 000 euros par an, plus une aide au voyage et au visa pouvant atteindre 900 euros. Il faut d'abord être admis dans un master de Paris-Saclay, puis le responsable du master sélectionne les candidats, qui remplissent ensuite le dossier en ligne avec deux lettres de recommandation.",
+   "texte_en": "This scholarship pays 10,000 euros a year, plus up to 900 euros for travel and visa. You must first be admitted to a Paris-Saclay master's, then the programme director selects candidates, who complete an online file with two recommendation letters.",
+   "lien": "https://www.universite-paris-saclay.fr/admission/bourses-et-aides-financieres/bourses-internationales-de-master/programme-de-bourses-internationales-de-master",
+   "periode_fr": "La dernière campagne s'est close le 31 mars 2026, la suivante est attendue vers février et mars 2027",
+   "periode_en": "The last round closed on 31 March 2026, the next is expected around February and March 2027",
+   "domaines": [
+    "*"
+   ],
+   "financement": "p",
+   "pays_eligibles": [],
+   "date_limite": "",
+   "lien_date_limite": "",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 0
+  },
+  {
+   "nom": "Bourses Sophie Germain (Fondation Hadamard)",
+   "destination_fr": "France",
+   "destination_en": "France",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Excellents étudiants en mathématiques, pour le master Mathématiques et applications de Paris-Saclay",
+   "public_en": "Outstanding mathematics students, for Paris-Saclay's Mathematics and Applications master's",
+   "texte_fr": "La Fondation mathématique Jacques Hadamard verse 11 000 euros nets par an à une cinquantaine d'étudiants, avec un studio meublé et jusqu'à 2 000 euros pour le voyage et le visa des étudiants étrangers. Les cours de première année existent en anglais, ce qui ouvre la bourse aux non-francophones.",
+   "texte_en": "The Jacques Hadamard Mathematics Foundation pays 11,000 euros net a year to about fifty students, with a furnished studio and up to 2,000 euros for international students' travel and visa. First-year courses exist in English, opening the scholarship to non-French speakers.",
+   "lien": "https://fondation-hadamard.fr/en/our-programs/transversal-programs/graduate-program/",
+   "periode_fr": "Selon le calendrier publié chaque année par la Fondation",
+   "periode_en": "According to the calendar the Foundation publishes each year",
+   "domaines": [
+    "sci"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "",
+   "lien_date_limite": "",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 0
+  },
+  {
+   "nom": "Bourses d'excellence de l'École d'économie de Paris (PSE)",
+   "destination_fr": "France",
+   "destination_en": "France",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Candidats exceptionnels aux masters de PSE, dont Politiques publiques et développement",
+   "public_en": "Exceptional applicants to PSE master's programmes, including Public Policy and Development",
+   "texte_fr": "PSE accorde 12 000 euros par an, versés à raison de 1 200 euros par mois, à un très petit nombre de candidats. La demande se dépose en même temps que la candidature au master, avec un CV et une lettre de motivation, et la bourse peut être renouvelée en deuxième année.",
+   "texte_en": "PSE grants 12,000 euros a year, paid at 1,200 euros a month, to a very small number of applicants. You apply together with your master's application, with a CV and cover letter, and the award can be renewed for the second year.",
+   "lien": "https://www.parisschoolofeconomics.eu/en/teaching/pse-masters-programs/master-public-policy-and-development/applications",
+   "periode_fr": "En même temps que la candidature au master, en général de février à mars",
+   "periode_en": "Together with the master's application, usually February to March",
+   "domaines": [
+    "eco",
+    "dev"
+   ],
+   "financement": "p",
+   "pays_eligibles": [],
+   "date_limite": "",
+   "lien_date_limite": "",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 0
+  },
+  {
+   "nom": "Contrats doctoraux du CERDI",
+   "destination_fr": "France",
+   "destination_en": "France",
+   "niveaux": [
+    "Doctorat"
+   ],
+   "public_fr": "Titulaires d'un master en économie",
+   "public_en": "Holders of a master's in economics",
+   "texte_fr": "Le CERDI, à l'Université Clermont Auvergne, recrute chaque année des doctorants salariés pendant trois ans en économie du développement, sur des sujets comme les finances publiques, la politique monétaire ou le commerce international. Ce centre forme depuis longtemps de nombreux économistes africains.",
+   "texte_en": "CERDI, at Université Clermont Auvergne, recruits salaried doctoral students for three years each year in development economics, on topics such as public finance, monetary policy and trade. The centre has trained many African economists.",
+   "lien": "https://cerdi.uca.fr/medias/fichier/appels-contrats-doctoraux-2025-2028_1742824723096-pdf",
+   "periode_fr": "Appel publié vers mars, clôture en général fin avril",
+   "periode_en": "Call published around March, usually closing late April",
+   "domaines": [
+    "eco",
+    "dev"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "",
+   "lien_date_limite": "",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 0
+  },
+  {
+   "nom": "Master GPE, gestion de la politique économique (FERDI et CERDI)",
+   "destination_fr": "France",
+   "destination_en": "France",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Économistes et cadres publics de pays en développement, avec un master 1 et trois ans d'expérience",
+   "public_en": "Economists and public officials from developing countries, with a first-year master's and three years' experience",
+   "texte_fr": "Ce master 2 de neuf mois, enseigné en français à Clermont-Ferrand, forme des cadres des ministères des finances, du plan et des banques centrales. La Banque mondiale, le ministère français des Affaires étrangères et l'AFD financent des bourses couvrant les frais de formation et de séjour.",
+   "texte_en": "This nine-month second-year master's, taught in French in Clermont-Ferrand, trains staff from finance and planning ministries and central banks. The World Bank, the French foreign ministry and AFD fund scholarships covering tuition and living costs.",
+   "lien": "https://ferdi.fr/en/training-ihedd/gpe-program",
+   "periode_fr": "Selon l'appel de chaque promotion, publié par la FERDI",
+   "periode_en": "According to each cohort's call, published by FERDI",
+   "domaines": [
+    "eco",
+    "dev"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "",
+   "lien_date_limite": "",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 0
+  },
+  {
+   "nom": "Bourse Advanzia Bank, Université du Luxembourg",
+   "destination_fr": "Luxembourg",
+   "destination_en": "Luxembourg",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Étudiants inscrits au master Quantitative Economics & Finance",
+   "public_en": "Students enrolled in the Quantitative Economics & Finance master's",
+   "texte_fr": "Cette bourse verse 750 euros par mois pendant douze mois aux étudiants du master en économie quantitative et finance, avec de bonnes bases en mathématiques, statistique, informatique et gestion des risques. Elle tient compte des résultats et des besoins financiers.",
+   "texte_en": "This scholarship pays 750 euros a month for twelve months to students on the Quantitative Economics & Finance master's with strong skills in mathematics, statistics, IT and risk management. It considers results and financial need.",
+   "lien": "https://www.uni.lu/fdef-en/scholarships/advanzia-bank-scholarship/",
+   "periode_fr": "La dernière date limite était le 26 avril 2026",
+   "periode_en": "The last deadline was 26 April 2026",
+   "domaines": [
+    "eco",
+    "sci"
+   ],
+   "financement": "p",
+   "pays_eligibles": [],
+   "date_limite": "",
+   "lien_date_limite": "",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 0
+  },
+  {
+   "nom": "Bourses du gouvernement roumain",
+   "destination_fr": "Roumanie",
+   "destination_en": "Romania",
+   "niveaux": [
+    "Licence",
+    "Master",
+    "Doctorat"
+   ],
+   "public_fr": "Citoyens de pays hors Union européenne",
+   "public_en": "Citizens of non-EU countries",
+   "texte_fr": "Le ministère roumain des Affaires étrangères offre chaque année 85 bourses qui couvrent les frais de scolarité, le logement en résidence et l'année préparatoire de roumain. Le dossier se dépose auprès de l'ambassade de Roumanie compétente pour votre pays.",
+   "texte_en": "Romania's foreign ministry offers 85 scholarships each year covering tuition, student housing and the Romanian preparatory year. You apply through the Romanian embassy responsible for your country.",
+   "lien": "https://unibuc.ro/scholarships-for-foreign-citizens/",
+   "periode_fr": "Clôture en général le 30 avril, résultats mi-juillet",
+   "periode_en": "Usually closes 30 April, results mid-July",
+   "domaines": [
+    "*"
+   ],
+   "financement": "p",
+   "pays_eligibles": [],
+   "date_limite": "",
+   "lien_date_limite": "",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 0
+  },
+  {
+   "nom": "Bourses des ambassades de France",
+   "destination_fr": "France",
+   "destination_en": "France",
+   "niveaux": [
+    "Master",
+    "Doctorat"
+   ],
+   "public_fr": "Étudiants de chaque pays, selon le programme de l'ambassade",
+   "public_en": "Students from each country, according to the embassy's programme",
+   "texte_fr": "Chaque ambassade de France gère ses propres bourses, avec ses dates et ses domaines prioritaires. Le moteur Campus Bourses permet de les retrouver par pays et par niveau, et l'espace Campus France de votre pays publie les appels.",
+   "texte_en": "Each French embassy runs its own scholarships, with its own dates and priority fields. The Campus Bourses search engine lists them by country and level, and your country's Campus France office publishes the calls.",
+   "lien": "https://campusbourses.campusfrance.org/",
+   "periode_fr": "Variable selon le pays, souvent entre l'automne et l'hiver",
+   "periode_en": "Varies by country, often between autumn and winter",
+   "domaines": [
+    "*"
+   ],
+   "financement": "v",
+   "pays_eligibles": [],
+   "date_limite": "",
+   "lien_date_limite": "",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 0
+  },
+  {
+   "nom": "Bourses nationales d'études supérieures (DGCOB)",
+   "destination_fr": "Burkina Faso",
+   "destination_en": "Burkina Faso",
+   "niveaux": [
+    "Licence",
+    "Master",
+    "Doctorat"
+   ],
+   "public_fr": "Étudiants burkinabè",
+   "public_en": "Burkinabè students",
+   "texte_fr": "Nouveau régime adopté en Conseil des ministres le 25 juin 2026 : catégories nouvelles dont la bourse patriotique, la bourse d'inscription et la bourse spécifique d'indigence. Le critère du revenu des parents est supprimé. Nombre de bourses pour les nouveaux étudiants porté de 2 300 à 3 000 en 2026. Aides, allocations et prêts gérés par le FOSER. 2026-2027 : dates à vérifier dans les communiqués de la DGCOB.",
+   "texte_en": "Burkina Faso's national higher-education scholarships, reformed in June 2026 (3,000 awards for new students). Applications are fully online; amounts and dates are set by official communiqué.",
+   "lien": "https://campusfaso.bf/",
+   "periode_fr": "Voir l'appel officiel",
+   "periode_en": "See the official call",
+   "domaines": [
+    "*"
+   ],
+   "financement": "v",
+   "pays_eligibles": [
+    "BF"
+   ]
+  },
+  {
+   "nom": "Bourses et aide sociale de l'État nigérien",
+   "destination_fr": "Niger",
+   "destination_en": "Niger",
+   "niveaux": [
+    "Licence",
+    "Master",
+    "Doctorat"
+   ],
+   "public_fr": "Étudiants nigériens",
+   "public_en": "Nigerien students",
+   "texte_fr": "36 368 boursiers et 17 059 bénéficiaires de l'aide sociale en 2023-2024 (annuaire statistique). Bourses de coopération (ex. Maroc : 200 bourses en 2025-2026). À vérifier.",
+   "texte_en": "Niger's State scholarships and social aid (about 36,000 grant holders). No official online procedure found; check with the ministry.",
+   "lien": "https://www.stat-niger.org/wp-content/uploads/publication_sectorielle/annuaire/MESRI/Annuaire_2024_2025.pdf",
+   "periode_fr": "Voir l'appel officiel",
+   "periode_en": "See the official call",
+   "domaines": [
+    "*"
+   ],
+   "financement": "v",
+   "pays_eligibles": [
+    "NE"
+   ]
+  },
+  {
+   "nom": "Bourses de l'État et bourses de coopération relayées par la DGESRS",
+   "destination_fr": "Mali et étranger",
+   "destination_en": "Mali and abroad",
+   "niveaux": [
+    "Licence",
+    "Master",
+    "Doctorat"
+   ],
+   "public_fr": "Étudiants maliens",
+   "public_en": "Malian students",
+   "texte_fr": "La DGESRS publie les offres de bourses étrangères : bourses chinoises de master 2027-2028 (22 places pour le Mali), bourses d'excellence de la Confédération suisse 2027-2028, liste des retenus pour les bourses tunisiennes 2026-2027. Bourses nationales : modalités à vérifier. Voir les appels en cours sur le site.",
+   "texte_en": "Mali's higher-education directorate publishes foreign scholarship calls (China, Switzerland, Tunisia). Follow each call on the DGESRS website.",
+   "lien": "https://dg-enseignementsup.ml/",
+   "periode_fr": "Voir l'appel officiel",
+   "periode_en": "See the official call",
+   "domaines": [
+    "*"
+   ],
+   "financement": "v",
+   "pays_eligibles": [
+    "ML"
+   ]
+  },
+  {
+   "nom": "Bourses nationales et bourses étrangères de l'État du Sénégal",
+   "destination_fr": "Sénégal et étranger",
+   "destination_en": "Senegal and abroad",
+   "niveaux": [
+    "Licence",
+    "Master",
+    "Doctorat"
+   ],
+   "public_fr": "Étudiants sénégalais",
+   "public_en": "Senegalese students",
+   "texte_fr": "Bourses nationales (renouvellement selon le parcours : renouvellement ferme en L1-L2 et M1 sans échec antérieur, sous conditions au-delà) et bourses étrangères pour les étudiants inscrits à l'étranger : bourse socio-pédagogique, bourse de cotutelle, bourse de mobilité. Bourses étrangères 2026/2027 : plateforme ouverte le 10 novembre, clôture le vendredi 11 décembre 2026 à 23 h 59.",
+   "texte_en": "Senegal's national scholarships and grants for Senegalese students abroad. Foreign-study grants are applied for online (free); the 2026/2027 window closed on 11 December 2026.",
+   "lien": "https://boursesetrangeres.campusen.sn",
+   "periode_fr": "Voir l'appel officiel",
+   "periode_en": "See the official call",
+   "domaines": [
+    "*"
+   ],
+   "financement": "v",
+   "pays_eligibles": [
+    "SN"
+   ]
+  },
+  {
+   "nom": "Bourses et secours financiers de l'État ivoirien (DOB)",
+   "destination_fr": "Côte d'Ivoire et étranger",
+   "destination_en": "Côte d'Ivoire and abroad",
+   "niveaux": [
+    "Licence",
+    "Master",
+    "Doctorat"
+   ],
+   "public_fr": "Étudiants des universités publiques, grandes écoles publiques et établissements privés",
+   "public_en": "Étudiants des universités publiques, grandes écoles publiques et établissements privés",
+   "texte_fr": "Attribution et renouvellement de bourses ; secours financiers (procédure distincte) ; bourses et secours hors du pays. Bourses 2026-2027 : attribution et renouvellement du 6 octobre au 16 novembre 2026 (source secondaire). Secours financiers : du 1er avril au 1er mai 2026.",
+   "texte_en": "Ivorian State scholarships and financial aid, managed by the DOB. Apply online on the DOB portal; the 2026-2027 window ran from 6 October to 16 November 2026 (secondary source).",
+   "lien": "https://inscription.mesrs-ci.net/dob/bci",
+   "periode_fr": "Voir l'appel officiel",
+   "periode_en": "See the official call",
+   "domaines": [
+    "*"
+   ],
+   "financement": "v",
+   "pays_eligibles": [
+    "CI"
+   ]
+  },
+  {
+   "nom": "Bourses et aides universitaires (DBAU) et bourses de coopération",
+   "destination_fr": "Bénin, Maroc, Algérie, Russie",
+   "destination_en": "Benin, Morocco, Algeria, Russia",
+   "niveaux": [
+    "Licence",
+    "Master",
+    "Doctorat"
+   ],
+   "public_fr": "Étudiants béninois",
+   "public_en": "Beninese students",
+   "texte_fr": "Bourses dans les universités publiques (candidats « boursiers » lors des choix de filières sur ApresMonBac) et bourses de coopération : Maroc (80 places en 2026-2027 : 65 licence, 3 master, 2 doctorat, 10 spécialisations médicales), Algérie (70 bourses universitaires, 18 en formation professionnelle, 2 masters en 2026-2027), Russie. Maroc 2026-2027 : clôture le vendredi 12 juin 2026 à 12 h. Algérie 2026-2027 : clôture le jeudi 17 septembre 2026 à 12 h. Choix « boursiers » sur ApresMonBac du 14 au 24 août 2026.",
+   "texte_en": "Benin's scholarship directorate (DBAU) manages national grants and cooperation scholarships (Morocco, Algeria, Russia). Paper file at the DBAU in Cotonou plus scanned copies; 5,000 FCFA fee. Families must commit to a 50,000 FCFA monthly top-up.",
+   "lien": "https://bourses.enseignementsuperieur.gouv.bj",
+   "periode_fr": "Voir l'appel officiel",
+   "periode_en": "See the official call",
+   "domaines": [
+    "*"
+   ],
+   "financement": "v",
+   "pays_eligibles": [
+    "BJ"
+   ]
+  },
+  {
+   "nom": "Bourses de l'État guinéen et bourses de coopération",
+   "destination_fr": "Guinée et étranger",
+   "destination_en": "Guinea and abroad",
+   "niveaux": [
+    "Licence",
+    "Master",
+    "Doctorat"
+   ],
+   "public_fr": "Étudiants guinéens",
+   "public_en": "Guinean students",
+   "texte_fr": "Modalités des bourses nationales : à vérifier. Bourses de coopération annoncées : Russie (150 nouvelles bourses pour 2026-2027). À vérifier.",
+   "texte_en": "Guinean State and cooperation scholarships (e.g. 150 Russian scholarships for 2026-2027). No official online procedure found; check with the ministry.",
+   "lien": "https://parcoursupguinee.org",
+   "periode_fr": "Voir l'appel officiel",
+   "periode_en": "See the official call",
+   "domaines": [
+    "*"
+   ],
+   "financement": "v",
+   "pays_eligibles": [
+    "GN"
+   ]
+  },
+  {
+   "nom": "Bourses de l'Agence nationale des bourses du Gabon",
+   "destination_fr": "Gabon et universités africaines",
+   "destination_en": "Gabon and African universities",
+   "niveaux": [
+    "Licence",
+    "Master",
+    "Doctorat"
+   ],
+   "public_fr": "Étudiants gabonais",
+   "public_en": "Gabonese students",
+   "texte_fr": "Changement de politique pour 2026-2027 : plus de nouvelles bourses en France pour les nouveaux bacheliers ; les boursiers de 1re et 2e année doivent poursuivre ailleurs, notamment au Sénégal ou en Côte d'Ivoire ; les cycles d'ingénieur, médecine, doctorat et fins de licence peuvent rester en France. 2026-2027 : à vérifier.",
+   "texte_en": "Gabon's national scholarship agency; from 2026 no new scholarships to France for new bac holders, with a shift towards African universities. Check ANBG communiqués; official website still to be confirmed.",
+   "lien": "https://www.moussonews.com/gabon-les-bourses-detudes-reorientees-vers-les-universites-africaines/",
+   "periode_fr": "Voir l'appel officiel",
+   "periode_en": "See the official call",
+   "domaines": [
+    "*"
+   ],
+   "financement": "v",
+   "pays_eligibles": [
+    "GA"
+   ]
+  },
+  {
+   "nom": "Bourses pour les étudiants centrafricains",
+   "destination_fr": "Russie et autres pays",
+   "destination_en": "Russia and other countries",
+   "niveaux": [
+    "Licence",
+    "Master",
+    "Doctorat"
+   ],
+   "public_fr": "Étudiants centrafricains",
+   "public_en": "Central African students",
+   "texte_fr": "Bourses de coopération : Russie (85 bourses pour 2026/2027, candidatures jusqu'au 15 janvier 2026 sur education-in-russia.com). Attention aux fausses offres de bourses à l'étranger signalées par Radio Ndeke Luka. Russie 2026/2027 : clôture le 15 janvier 2026 ; prochain appel à vérifier.",
+   "texte_en": "Cooperation scholarships for Central African students (e.g. 85 Russian scholarships); beware of fake offers. Apply only through official calls.",
+   "lien": "https://education-in-russia.com",
+   "periode_fr": "Voir l'appel officiel",
+   "periode_en": "See the official call",
+   "domaines": [
+    "*"
+   ],
+   "financement": "v",
+   "pays_eligibles": [
+    "CF"
+   ]
+  },
+  {
+   "nom": "Bourses de coopération espagnole MAEC-AECID (programme Afrique-Méditerranée, master)",
+   "destination_fr": "Espagne",
+   "destination_en": "Spain",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Diplômés de pays d'Afrique, dont la Guinée équatoriale",
+   "public_en": "Graduates from African countries, including Equatorial Guinea",
+   "texte_fr": "Bourses de master en Espagne, programme « África-Med Máster » 2026/2027. Bourses nationales équato-guinéennes : à vérifier. Appel 2026/2027 publié en juillet 2026 ; prochain appel à vérifier.",
+   "texte_en": "Spanish government master's scholarships open to Equatoguinean graduates. Apply online under the annual MAEC-AECID call (2026/2027 call published in July 2026).",
+   "lien": "https://exteriores.gob.es/Embajadas/malabo/es/Comunicacion/Noticias/Paginas/Articulos/20260706_NOT1.aspx",
+   "periode_fr": "Appel publié vers juillet",
+   "periode_en": "Call published around July",
+   "domaines": [
+    "*"
+   ],
+   "financement": "c"
+  },
+  {
+   "nom": "Bourses d'études de troisième cycle (État congolais)",
+   "destination_fr": "RD Congo",
+   "destination_en": "DR Congo",
+   "niveaux": [
+    "Doctorat"
+   ],
+   "public_fr": "Doctorants et chercheurs congolais",
+   "public_en": "Congolese doctoral students and researchers",
+   "texte_fr": "Le gouvernement a fixé les modalités d'octroi de bourses d'études de troisième cycle ; écoles doctorales mises en place pour 2026-2027. Bourses de licence : non trouvées. À vérifier.",
+   "texte_en": "DRC State scholarships for doctoral studies. Details still to be checked with the ministry.",
+   "lien": "https://acp.cd/business/rdc-fixation-des-modalites-doctroi-des-bourses-detudes-de-troisieme-cycle-aux-apprenants/",
+   "periode_fr": "Voir l'appel officiel",
+   "periode_en": "See the official call",
+   "domaines": [
+    "*"
+   ],
+   "financement": "v",
+   "pays_eligibles": [
+    "CD"
+   ]
+  },
+  {
+   "nom": "Bourses d'excellence de l'UEMOA pour la formation et la recherche (édition 2026-2029)",
+   "destination_fr": "Afrique de l'Ouest (UEMOA)",
+   "destination_en": "West Africa (WAEMU)",
+   "niveaux": [
+    "Licence",
+    "Master",
+    "Doctorat"
+   ],
+   "public_fr": "Ressortissants des 8 pays de l'UEMOA",
+   "public_en": "Nationals of the 8 WAEMU countries",
+   "texte_fr": "Licence, master, doctorat, spécialisation en santé humaine ; 10 bourses par État membre. Édition 2026-2029 : clôture le 30 août 2026 (passée). Prochaine édition à surveiller.",
+   "texte_en": "UEMOA excellence scholarships for nationals of its eight member states (10 per country). The 2026-2029 call closed on 30 August 2026; minimum 14/20 and strict age limits.",
+   "lien": "https://www.uemoa.int",
+   "periode_fr": "Appel en été (clôture le 30 août en 2026)",
+   "periode_en": "Summer call (closed 30 August in 2026)",
+   "domaines": [
+    "*"
+   ],
+   "financement": "c",
+   "pays_eligibles": [
+    "BJ",
+    "BF",
+    "CI",
+    "ML",
+    "NE",
+    "SN",
+    "TG",
+    "XX"
+   ],
+   "cloturee": true
+  },
+  {
+   "nom": "Bourses du gouvernement russe (quotas)",
+   "destination_fr": "Russie",
+   "destination_en": "Russia",
+   "niveaux": [
+    "Licence",
+    "Master",
+    "Doctorat"
+   ],
+   "public_fr": "Étudiants des pays qui reçoivent un quota de bourses russes",
+   "public_en": "Students from countries with a Russian scholarship quota",
+   "texte_fr": "Licence, master, doctorat ; quotas par pays (ex. 85 pour la Centrafrique, 150 pour la Guinée en 2026-2027 ; bourses ROSATOM relayées au Burkina Faso). Campagne 2026/2027 : clôture le 15 janvier 2026 en Centrafrique ; campagne 2027/2028 à vérifier.",
+   "texte_en": "Russian government quota scholarships allocated by country. Register on education-in-russia.com; deadlines usually in winter.",
+   "lien": "https://education-in-russia.com",
+   "periode_fr": "Souvent de l'automne à mi-janvier",
+   "periode_en": "Often autumn to mid-January",
+   "domaines": [
+    "*"
+   ],
+   "financement": "c"
+  },
+  {
+   "nom": "Bourses de la coopération algérienne",
+   "destination_fr": "Algérie",
+   "destination_en": "Algeria",
+   "niveaux": [
+    "Licence",
+    "Master"
+   ],
+   "public_fr": "Bacheliers et diplômés des pays partenaires de l'Algérie",
+   "public_en": "School leavers and graduates from Algeria's partner countries",
+   "texte_fr": "Licence, formation professionnelle (bac+2), master professionnel. Bénin 2026-2027 : clôture le 17 septembre 2026.",
+   "texte_en": "Algerian cooperation scholarships allocated through national ministries. Apply through your country's scholarship directorate.",
+   "lien": "https://beninwebtv.bj/benin-lalgerie-offre-88-bourses-et-2-places-de-master-pour-2026-2027/",
+   "periode_fr": "Appel national, souvent en été",
+   "periode_en": "National call, often in summer",
+   "domaines": [
+    "*"
+   ],
+   "financement": "p"
+  },
+  {
+   "nom": "Bourses et aides de l'État togolais et bourses de coopération",
+   "destination_fr": "Togo et étranger",
+   "destination_en": "Togo and abroad",
+   "niveaux": [
+    "Licence",
+    "Master",
+    "Doctorat"
+   ],
+   "public_fr": "Étudiants togolais",
+   "public_en": "Togolese students",
+   "texte_fr": "Bourses et aides universitaires nationales ; les universités relaient aussi des bourses de coopération (par exemple les bourses du gouvernement russe 2026-2027 annoncées par l'Université de Lomé). 2026-2027 : à vérifier.",
+   "texte_en": "Togolese State grants and cooperation scholarships relayed by the universities. Check each official call (for example Russian government scholarships relayed by the University of Lomé).",
+   "lien": "https://univ-lome.tg",
+   "periode_fr": "Voir l'appel officiel",
+   "periode_en": "See the official call",
+   "domaines": [
+    "*"
+   ],
+   "financement": "p",
+   "pays_eligibles": [
+    "TG"
+   ]
+  },
+  {
+   "nom": "Bourses de l'État congolais",
+   "destination_fr": "Congo",
+   "destination_en": "Congo",
+   "niveaux": [
+    "Licence",
+    "Master",
+    "Doctorat"
+   ],
+   "public_fr": "Étudiants congolais",
+   "public_en": "Congolese students",
+   "texte_fr": "Bourses nationales pour les étudiants inscrits dans les établissements publics ; informations publiées par l'université. 2026-2027 : à vérifier.",
+   "texte_en": "Congolese State scholarships for public university students. Procedure and amounts to be checked.",
+   "lien": "https://www.umng.cg/?q=fr%2Fnode%2F61",
+   "periode_fr": "Voir l'appel officiel",
+   "periode_en": "See the official call",
+   "domaines": [
+    "*"
+   ],
+   "financement": "p",
+   "pays_eligibles": [
+    "CG"
+   ]
+  },
+  {
+   "nom": "Bourses nationales et bourses de coopération (Madagascar)",
+   "destination_fr": "Madagascar et étranger",
+   "destination_en": "Madagascar and abroad",
+   "niveaux": [
+    "Licence",
+    "Master",
+    "Doctorat"
+   ],
+   "public_fr": "Étudiants malgaches",
+   "public_en": "Malagasy students",
+   "texte_fr": "Bourses d'études nationales et bourses étrangères relayées par le ministère (par exemple offres de la Turquie en janvier 2026). 2026-2027 : à vérifier.",
+   "texte_en": "Malagasy national grants and foreign scholarships relayed by the ministry. Check each call published by the ministry.",
+   "lien": "https://www.mesupres.gov.mg/",
+   "periode_fr": "Voir l'appel officiel",
+   "periode_en": "See the official call",
+   "domaines": [
+    "*"
+   ],
+   "financement": "p",
+   "pays_eligibles": [
+    "MG"
+   ]
+  },
+  {
+   "nom": "Prêts et bourses de l'État rwandais (HEC)",
+   "destination_fr": "Rwanda et étranger",
+   "destination_en": "Rwanda and abroad",
+   "niveaux": [
+    "Licence",
+    "Master",
+    "Doctorat"
+   ],
+   "public_fr": "Étudiants rwandais",
+   "public_en": "Rwandan students",
+   "texte_fr": "L'État finance les places dans les établissements publics selon les résultats et les domaines prioritaires (16 000 étudiants financés en double rentrée). Prêt d'études pour étudier à l'étranger : appel publié le 2 octobre 2026 pour la rentrée de janvier 2027. Le HEC relaie aussi des bourses étrangères (Chine MOFCOM, Commonwealth). Prêt pour l'étranger : appel du 2 octobre 2026 (rentrée de janvier 2027).",
+   "texte_en": "Rwandan State funding and study loans managed by the Higher Education Council. State-funded places in public institutions; a study-abroad loan call was published on 2 October 2026 for the January 2027 intake.",
+   "lien": "https://www.hec.gov.rw",
+   "periode_fr": "Voir l'appel officiel",
+   "periode_en": "See the official call",
+   "domaines": [
+    "*"
+   ],
+   "financement": "v",
+   "pays_eligibles": [
+    "RW"
+   ]
+  },
+  {
+   "nom": "Bourses de l'État mauritanien",
+   "destination_fr": "Mauritanie et étranger",
+   "destination_en": "Mauritania and abroad",
+   "niveaux": [
+    "Master",
+    "Doctorat"
+   ],
+   "public_fr": "Étudiants mauritaniens",
+   "public_en": "Mauritanian students",
+   "texte_fr": "Depuis 2024, les bourses pour étudier à l'étranger sont réservées au master et au doctorat ; le premier cycle se fait au pays. 2026-2027 : à vérifier.",
+   "texte_en": "Mauritanian State scholarships. Since 2024, scholarships to study abroad are limited to master's and doctoral levels.",
+   "lien": "https://ami.mr/fr/archives/253269",
+   "periode_fr": "Voir l'appel officiel",
+   "periode_en": "See the official call",
+   "domaines": [
+    "*"
+   ],
+   "financement": "p",
+   "pays_eligibles": [
+    "MR"
+   ]
+  },
+  {
+   "nom": "Bourses de l'Agence marocaine de coopération internationale (AMCI)",
+   "destination_fr": "Maroc",
+   "destination_en": "Morocco",
+   "niveaux": [
+    "Licence",
+    "Master",
+    "Doctorat"
+   ],
+   "public_fr": "Étudiants des pays africains partenaires du Maroc",
+   "public_en": "Students from Morocco's African partner countries",
+   "texte_fr": "Bourses pour étudier au Maroc (licence, master, doctorat). Le dossier passe par le ministère de l'Enseignement supérieur du pays d'origine, qui transmet les candidatures. La bourse est une aide d'appoint : elle ne couvre ni tous les frais, ni le logement. 2026-2027 : appels publiés en juin dans les pays (exemple Sénégal : clôture le 14 juillet 2026 ; formulaire AMCI 2026-2027 publié par le Bénin).",
+   "texte_en": "Moroccan government scholarships for students from partner African countries. Applications go through your own country's higher education ministry, usually in June-July.",
+   "lien": "https://www.amci.ma",
+   "periode_fr": "Appels nationaux en juin-juillet",
+   "periode_en": "National calls in June-July",
+   "domaines": [
+    "*"
+   ],
+   "financement": "p"
+  },
+  {
+   "nom": "Programme de bourses DAFI (HCR) pour réfugiés",
+   "destination_fr": "Pays d'asile",
+   "destination_en": "Host country",
+   "niveaux": [
+    "Licence"
+   ],
+   "public_fr": "Réfugiés et demandeurs d'asile",
+   "public_en": "Refugees and asylum seekers",
+   "texte_fr": "Bourse de licence (et BTS/diplôme technique de 2 ans ou plus) pour les réfugiés : peut couvrir frais d'études, matériel, nourriture, transport et logement selon le pays. Pas de master. 2026-2027 (Rwanda) : clôture le 7 août 2026 ; dates propres à chaque pays.",
+   "texte_en": "UNHCR's DAFI scholarship for refugee students admitted to a university in their host country. Apply through the UNHCR call in your host country (Rwanda 2026: closed on 7 August).",
+   "lien": "https://help.unhcr.org/rwanda/2026/07/15/call-for-application-for-dafi-scholarship-programme-for-academic-year-2026-2027/",
+   "periode_fr": "Selon le pays (Rwanda 2026 : clôture le 7 août)",
+   "periode_en": "Depends on the country (Rwanda 2026: closed 7 August)",
+   "domaines": [
+    "*"
+   ],
+   "financement": "c"
+  },
+  {
+   "nom": "Mastercard Foundation Scholars Program, University of Rwanda",
+   "destination_fr": "Rwanda",
+   "destination_en": "Rwanda",
+   "niveaux": [
+    "Licence"
+   ],
+   "public_fr": "Jeunes Africains admis à l'University of Rwanda",
+   "public_en": "Young Africans admitted to the University of Rwanda",
+   "texte_fr": "Bourse complète de licence à l'University of Rwanda. 2026-2027 : appel ouvert en octobre 2026 ; date limite à vérifier.",
+   "texte_en": "Full undergraduate scholarship at the University of Rwanda. Be admitted first, then apply on the programme's recruitment platform (call opened in October 2026).",
+   "lien": "https://mcfsprecruitment.ur.ac.rw/",
+   "periode_fr": "Appel ouvert en octobre 2026",
+   "periode_en": "Call opened in October 2026",
+   "domaines": [
+    "*"
+   ],
+   "financement": "c"
+  },
+  {
+   "nom": "Bourse universitaire tunisienne pour étudiants étrangers",
+   "destination_fr": "Tunisie",
+   "destination_en": "Tunisia",
+   "niveaux": [
+    "Licence",
+    "Master",
+    "Doctorat"
+   ],
+   "public_fr": "Étudiants étrangers inscrits dans le public en Tunisie",
+   "public_en": "Foreign students enrolled in Tunisian public institutions",
+   "texte_fr": "Bourse pour les étrangers déjà inscrits dans un établissement public tunisien, après accord préalable de la direction de la coopération internationale du ministère. 2026-2027 : à vérifier.",
+   "texte_en": "Tunisian grant for foreign students enrolled in a public university. Apply to the university services office after ministry approval.",
+   "lien": "https://idaraty.tn/fr/procedures/obtention-dune-bourse-universitaire-en-tunisie-etranger",
+   "periode_fr": "Pendant l'année d'inscription",
+   "periode_en": "During the year of enrolment",
+   "domaines": [
+    "*"
+   ],
+   "financement": "p"
+  }
+ ]
+}

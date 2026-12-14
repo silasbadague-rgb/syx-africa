@@ -1,0 +1,100 @@
+{
+ "liste": [
+  {
+   "nom": "Tony Elumelu Foundation",
+   "texte_fr": "Ce programme forme, accompagne et finance au démarrage de jeunes entrepreneurs de tous les pays africains, et la candidature en ligne est gratuite.",
+   "texte_en": "This programme trains, mentors and seed-funds young entrepreneurs from every African country, and the online application is free.",
+   "periode_fr": "De janvier à mars ces dernières années",
+   "periode_en": "January to March in recent years",
+   "lien": "https://www.tonyelumelufoundation.org/faqs/2025-tef-programmes-application-faqs"
+  },
+  {
+   "nom": "CAP Innovation (OIF)",
+   "texte_fr": "L'Organisation internationale de la Francophonie soutient de jeunes entrepreneurs francophones porteurs de projets innovants, avec un financement et un accompagnement.",
+   "texte_en": "La Francophonie supports young French-speaking entrepreneurs with innovative projects, through funding and mentoring.",
+   "periode_fr": "Appel au printemps en 2026",
+   "periode_en": "Call in spring in 2026",
+   "lien": "https://jeunesse.francophonie.org/capinnovation"
+  },
+  {
+   "nom": "Prix Orange de l'Entrepreneur Social (POESAM)",
+   "texte_fr": "Orange récompense des projets innovants à impact social en Afrique et au Moyen-Orient, d'abord dans chaque pays puis lors d'une finale internationale.",
+   "texte_en": "Orange rewards innovative social-impact projects in Africa and the Middle East, first in each country and then at an international final.",
+   "periode_fr": "Candidatures au printemps ces dernières années",
+   "periode_en": "Applications in spring in recent years",
+   "lien": "https://poesam.orange.com/en/news/look-out-entrepreneurs-osvp-is-back/"
+  },
+  {
+   "nom": "Africa Prize for Engineering Innovation",
+   "texte_fr": "La Royal Academy of Engineering forme et récompense des innovateurs en ingénierie d'Afrique subsaharienne.",
+   "texte_en": "The Royal Academy of Engineering trains and rewards engineering innovators from sub-Saharan Africa.",
+   "periode_fr": "Clôture en septembre ces dernières années",
+   "periode_en": "Closed in September in recent years",
+   "lien": "https://africaprize.raeng.org.uk/about-the-prize/how-to-apply/"
+  },
+  {
+   "nom": "Anzisha Prize",
+   "texte_fr": "Ce prix distingue de très jeunes entrepreneurs africains, âgés de 15 à 22 ans, qui ont déjà lancé leur activité.",
+   "texte_en": "This prize honours very young African entrepreneurs, aged 15 to 22, who have already started a business.",
+   "periode_fr": "Voir le site officiel",
+   "periode_en": "See the official website",
+   "lien": "https://anzishaprize.org/"
+  },
+  {
+   "nom": "Hult Prize",
+   "texte_fr": "Ce concours mondial d'entrepreneuriat social s'adresse aux étudiants et s'organise souvent directement dans les universités.",
+   "texte_en": "This global social entrepreneurship competition is for students and often runs directly on campuses.",
+   "periode_fr": "Voir le site officiel",
+   "periode_en": "See the official website",
+   "lien": "https://www.hultprize.org/"
+  },
+  {
+   "nom": "MIT Solve",
+   "texte_fr": "Le MIT lance des appels à solutions technologiques face aux grands défis mondiaux, avec financement et accompagnement pour les lauréats.",
+   "texte_en": "MIT runs open calls for tech solutions to global challenges, with funding and support for winners.",
+   "periode_fr": "Voir le site officiel",
+   "periode_en": "See the official website",
+   "lien": "https://solve.mit.edu/"
+  },
+  {
+   "nom": "Queen's Commonwealth Essay Competition",
+   "texte_fr": "Ce concours d'écriture est ouvert aux jeunes des pays du Commonwealth, dont le Cameroun, le Gabon, le Rwanda et le Togo.",
+   "texte_en": "This writing competition is open to young people in Commonwealth countries, including Cameroon, Gabon, Rwanda and Togo.",
+   "periode_fr": "Voir le site officiel",
+   "periode_en": "See the official website",
+   "lien": "https://www.royalcwsociety.org/"
+  },
+  {
+   "nom": "Africa's Business Heroes",
+   "texte_fr": "Créé par la fondation Jack Ma, ce concours distribue chaque année 1,5 million de dollars à des entrepreneurs africains de tous secteurs, avec une formation et une finale télévisée. Les entreprises doivent déjà fonctionner.",
+   "texte_en": "Created by the Jack Ma Foundation, this competition awards 1.5 million dollars every year to African entrepreneurs in every sector, with training and a televised final. Businesses must already be operating.",
+   "periode_fr": "Ouverture souvent en mars",
+   "periode_en": "Often opens in March",
+   "lien": "https://africabusinessheroes.org/"
+  },
+  {
+   "nom": "L'Oréal-UNESCO Jeunes Talents Afrique subsaharienne",
+   "texte_fr": "Ce prix récompense chaque année de jeunes chercheuses africaines en doctorat ou en post-doctorat, avec une dotation et une formation au leadership.",
+   "texte_en": "This prize rewards young African women researchers at PhD or postdoc level every year, with a grant and leadership training.",
+   "periode_fr": "Souvent au premier semestre",
+   "periode_en": "Often in the first half of the year",
+   "lien": "https://www.forwomeninscience.com/"
+  },
+  {
+   "nom": "Huawei ICT Competition",
+   "texte_fr": "Ouvert aux étudiants des universités partenaires, ce concours mondial teste les compétences en réseaux, cloud et intelligence artificielle, avec des étapes nationales puis régionales.",
+   "texte_en": "Open to students at partner universities, this global competition tests skills in networks, cloud and AI, with national then regional rounds.",
+   "periode_fr": "Inscriptions souvent en automne",
+   "periode_en": "Registration often in the autumn",
+   "lien": "https://www.huawei.com/minisite/ict-competition-2025-2026-global/en/"
+  },
+  {
+   "nom": "Concours ISE et ITS",
+   "texte_fr": "Ce concours commun ouvre les portes de l'ISSEA, de l'ENSEA et de l'ENSAE Sénégal. Les avis officiels sont relayés par l'institut national de la statistique de chaque pays, et le centre CAPESA publie les sujets des années passées pour s'entraîner.",
+   "texte_en": "This joint exam opens the doors of ISSEA, ENSEA and ENSAE Senegal. Official notices are relayed by each country's national statistics institute, and the CAPESA centre publishes past papers for practice.",
+   "periode_fr": "Inscriptions souvent de décembre à février, épreuves en avril",
+   "periode_en": "Registration often December to February, exams in April",
+   "lien": "https://capesa.ensai.fr/"
+  }
+ ]
+}

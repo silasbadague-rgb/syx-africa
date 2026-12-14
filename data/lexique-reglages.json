@@ -1,0 +1,18 @@
+{
+ "seuil": 3,
+ "ignores": [
+  "entreprises",
+  "politique",
+  "directeur",
+  "monetaire",
+  "centrale",
+  "comite",
+  "examen",
+  "frais",
+  "dossier",
+  "economie",
+  "sommet",
+  "production",
+  "produits"
+ ]
+}

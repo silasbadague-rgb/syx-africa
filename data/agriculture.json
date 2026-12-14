@@ -1,0 +1,224 @@
+{
+ "liste": [
+  {
+   "nom_fr": "Prix de la FAO : Champion, Réalisation et Innovation",
+   "nom_en": "FAO Awards: Champion, Achievement and Innovation",
+   "organisme": "FAO",
+   "type": "concours",
+   "pays": [],
+   "filiere": "toutes",
+   "profils": [
+    "etu",
+    "porteur",
+    "ent",
+    "cher"
+   ],
+   "femmes": false,
+   "conditions_fr": "Les candidatures sont ouvertes aux personnes, organisations, gouvernements, universités et entreprises du monde entier qui agissent pour l'alimentation et l'agriculture. Le règlement de chaque prix est détaillé sur la page officielle.",
+   "conditions_en": "Open to individuals, organisations, governments, universities and companies worldwide working for food and agriculture. Each award's rules are on the official page.",
+   "date_limite": "2026-12-31",
+   "ouverture": "",
+   "en_continu": false,
+   "lien": "https://www.fao.org/fao-awards/en",
+   "verifie_le": "2026-12-14",
+   "ajoute_le": "2026-12-14"
+  },
+  {
+   "nom_fr": "30e appel à projets du Fonds commun pour les produits de base (CFC)",
+   "nom_en": "Common Fund for Commodities (CFC) 30th call for proposals",
+   "organisme": "Fonds commun pour les produits de base",
+   "type": "pret",
+   "pays": [],
+   "filiere": "toutes",
+   "profils": [
+    "ent"
+   ],
+   "femmes": false,
+   "conditions_fr": "Ce sont des prêts, donc de l'argent à rembourser, jusqu'à 1,5 million de dollars, ou 300 000 dollars en procédure accélérée, pour les PME, coopératives et entreprises sociales des pays membres qui ont au moins trois ans d'activité. Les jeunes pousses ne sont pas financées, et les pays les moins avancés ou enclavés sont prioritaires.",
+   "conditions_en": "These are loans, so money to repay, of up to 1.5 million dollars, or 300,000 dollars under the fast track, for SMEs, cooperatives and social enterprises in member countries with at least three years of activity. Start-ups are not funded, and least developed or landlocked countries get priority.",
+   "date_limite": "2027-04-01",
+   "ouverture": "",
+   "en_continu": false,
+   "lien": "https://www.common-fund.org/call-for-proposals/",
+   "verifie_le": "2026-12-14",
+   "ajoute_le": "2026-12-14"
+  },
+  {
+   "nom_fr": "Seeding The Future Global Food System Challenge 2027",
+   "nom_en": "Seeding The Future Global Food System Challenge 2027",
+   "organisme": "Welthungerhilfe et Seeding The Future Foundation",
+   "type": "subvention",
+   "pays": [],
+   "filiere": "toutes",
+   "profils": [
+    "ent",
+    "cher"
+   ],
+   "femmes": false,
+   "conditions_fr": "Cette subvention non remboursable va de 25 000 à 250 000 dollars et s'adresse aux ONG, universités et jeunes entreprises de tous les pays. Une personne seule ne peut pas postuler, mais un étudiant peut rejoindre l'équipe d'une organisation. Les candidatures ouvrent le 1er janvier 2027.",
+   "conditions_en": "This non-repayable grant ranges from 25,000 to 250,000 dollars for NGOs, universities and early-stage companies in any country. Individuals cannot apply alone, but students can join an organisation's team. Applications open on 1 January 2027.",
+   "date_limite": "2027-02-15",
+   "ouverture": "2027-01-01",
+   "en_continu": false,
+   "lien": "https://www.welthungerhilfe.org/global-food-system-challenge",
+   "verifie_le": "2026-12-14",
+   "ajoute_le": "2026-12-14"
+  },
+  {
+   "nom_fr": "Programme d'entrepreneuriat de la Fondation Tony Elumelu 2027",
+   "nom_en": "Tony Elumelu Foundation Entrepreneurship Programme 2027",
+   "organisme": "Fondation Tony Elumelu",
+   "type": "subvention",
+   "pays": [],
+   "filiere": "toutes",
+   "profils": [
+    "porteur",
+    "ent"
+   ],
+   "femmes": false,
+   "conditions_fr": "Ce programme ouvert à toutes les filières, agriculture comprise, a offert lors des éditions précédentes une formation, un mentorat et, aux lauréats, un capital de départ non remboursable de 5 000 dollars. La presse annonce l'ouverture de l'édition 2027 au 1er janvier, mais le site officiel ne l'a pas encore confirmée. La candidature est gratuite.",
+   "conditions_en": "Open to all sectors including agriculture, past editions offered training, mentoring and, for winners, non-repayable seed capital of 5,000 dollars. The press reports the 2027 edition opens on 1 January, but the official site has not confirmed it yet. Applying is free.",
+   "date_limite": "",
+   "ouverture": "2027-01-01",
+   "en_continu": false,
+   "lien": "https://www.tonyelumelufoundation.org/",
+   "verifie_le": "2026-12-14",
+   "ajoute_le": "2026-12-14"
+  },
+  {
+   "nom_fr": "Bourse de recherche STARS 2027 (Cornell et Banque mondiale)",
+   "nom_en": "STARS 2027 research fellowship (Cornell and World Bank)",
+   "organisme": "Université Cornell (CIDER)",
+   "type": "bourse",
+   "pays": [],
+   "filiere": "toutes",
+   "profils": [
+    "cher"
+   ],
+   "femmes": false,
+   "conditions_fr": "Elle soutient des chercheurs en début de carrière venant de pays à revenu faible ou intermédiaire, sur la transformation agricole et économique. Elle apporte mentorat, formation et réseau de recherche.",
+   "conditions_en": "It supports early-career researchers from low and lower-middle income countries working on agricultural and economic transformation. It offers mentoring, training and a research network.",
+   "date_limite": "2027-01-15",
+   "ouverture": "",
+   "en_continu": false,
+   "lien": "https://business.cornell.edu/centers/cider/stars/",
+   "verifie_le": "2026-12-14",
+   "ajoute_le": "2026-12-14"
+  },
+  {
+   "nom_fr": "AI Diffusion Pathways for Agriculture (agritech et intelligence artificielle)",
+   "nom_en": "AI Diffusion Pathways for Agriculture",
+   "organisme": "AI Hub for Sustainable Development",
+   "type": "incubateur",
+   "pays": [
+    "GH",
+    "KE",
+    "MA",
+    "RW",
+    "TZ",
+    "TN"
+   ],
+   "filiere": "agritech",
+   "profils": [
+    "porteur",
+    "ent"
+   ],
+   "femmes": false,
+   "conditions_fr": "Ce programme d'accompagnement choisit une entreprise agritech par pays et offre jusqu'au 31 juillet 2027 l'accès gratuit à une plateforme d'intelligence artificielle, des ateliers et des sites pilotes. Il n'y a pas d'argent versé, et une personne seule peut postuler avec un projet solide.",
+   "conditions_en": "This support programme picks one agritech venture per country and offers free access to an AI platform until 31 July 2027, workshops and pilot sites. There is no cash, and individuals can apply with a strong plan.",
+   "date_limite": "2026-12-15",
+   "ouverture": "",
+   "en_continu": false,
+   "lien": "https://aihubfordevelopment.org/ai-diffusion-pathways-for-agriculture",
+   "verifie_le": "2026-12-14",
+   "ajoute_le": "2026-12-14"
+  },
+  {
+   "nom_fr": "Académie d'apprentissage en ligne de la FAO",
+   "nom_en": "FAO elearning Academy",
+   "organisme": "FAO",
+   "type": "formation",
+   "pays": [],
+   "filiere": "toutes",
+   "profils": [
+    "etu",
+    "porteur",
+    "ent",
+    "cher"
+   ],
+   "femmes": false,
+   "conditions_fr": "Des cours en ligne en français, en anglais et dans d'autres langues couvrent l'amélioration des cultures, l'élevage, les statistiques agricoles, la gestion des risques et l'investissement responsable. Une certification est proposée, et l'inscription se fait sur le site.",
+   "conditions_en": "Online courses in French, English and other languages cover crop improvement, livestock, agricultural statistics, risk management and responsible investment. Certification is offered, and you sign up on the site.",
+   "date_limite": "",
+   "ouverture": "",
+   "en_continu": true,
+   "lien": "https://elearning.fao.org/course/index.php?lang=fr",
+   "verifie_le": "2026-12-14",
+   "ajoute_le": "2026-12-14"
+  },
+  {
+   "nom_fr": "Stages de la FAO en Afrique",
+   "nom_en": "FAO internships in Africa",
+   "organisme": "FAO, Bureau régional pour l'Afrique",
+   "type": "stage",
+   "pays": [],
+   "filiere": "toutes",
+   "profils": [
+    "etu"
+   ],
+   "femmes": false,
+   "conditions_fr": "La FAO recueille en continu des candidatures pour des stages dans ses bureaux africains, surtout en agriculture, nutrition, environnement et économie. La page officielle n'affiche pas de date limite.",
+   "conditions_en": "FAO collects applications on a rolling basis for internships in its African offices, mainly in agriculture, nutrition, environment and economics. The official page shows no deadline.",
+   "date_limite": "",
+   "ouverture": "",
+   "en_continu": true,
+   "lien": "https://jobs.fao.org/careersection/fao_external/jobdetail.ftl?lang=en&job=2601980",
+   "verifie_le": "2026-12-14",
+   "ajoute_le": "2026-12-14"
+  },
+  {
+   "nom_fr": "Formation en ligne « L'agroécologie pour l'Afrique »",
+   "nom_en": "Online course: Agroecology for Africa",
+   "organisme": "FAO",
+   "type": "formation",
+   "pays": [],
+   "filiere": "toutes",
+   "profils": [
+    "etu",
+    "porteur",
+    "ent",
+    "cher"
+   ],
+   "femmes": false,
+   "conditions_fr": "Ce cours en français, également disponible en anglais, compte quatre leçons pour environ 3 h 45 d'apprentissage. Un badge numérique est délivré à ceux qui réussissent l'examen final avec au moins 75 %.",
+   "conditions_en": "This course in French, also available in English, has four lessons for about 3 h 45 of learning. A digital badge goes to those who pass the final exam with at least 75%.",
+   "date_limite": "",
+   "ouverture": "",
+   "en_continu": true,
+   "lien": "https://elearning.fao.org/course/view.php?id=1285",
+   "verifie_le": "2026-12-14",
+   "ajoute_le": "2026-12-14"
+  },
+  {
+   "nom_fr": "Prix Bayer Foundation des femmes entrepreneures 2027",
+   "nom_en": "Bayer Foundation Women Entrepreneurs Award 2027",
+   "organisme": "Fondation Bayer",
+   "type": "concours",
+   "pays": [],
+   "filiere": "toutes",
+   "profils": [
+    "ent",
+    "porteur"
+   ],
+   "femmes": true,
+   "conditions_fr": "Ce prix de 25 000 euros, avec un accompagnement de six mois, récompense des entreprises dirigées ou détenues par des femmes dans la santé ou la sécurité alimentaire, dans les pays à revenu faible ou intermédiaire, dont l'Afrique. L'entreprise doit déjà proposer une solution qui a fait ses preuves.",
+   "conditions_en": "This 25,000-euro prize, with six months of coaching, rewards women-led or women-owned ventures in health or food security in low and middle income countries, including Africa. The venture must already have a proven solution.",
+   "date_limite": "2027-01-25",
+   "ouverture": "",
+   "en_continu": false,
+   "lien": "https://www.bayer-foundation.com/social-innovation/supporting-women-entrepreneurs",
+   "verifie_le": "2026-12-14",
+   "ajoute_le": "2026-12-14"
+  }
+ ]
+}

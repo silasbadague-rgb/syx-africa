@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Administration · SYX Africa</title>
+</head>
+<body>
+  <!-- Decap CMS : l'espace d'administration se charge ici. La configuration est dans config.yml. -->
+  <script>window.CMS_MANUAL_INIT = true;</script>
+  <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+  <script>
+    /* La connexion GitHub passe par l'adresse du site (functions/api/auth.js), quelle qu'elle soit. */
+    CMS.init({config: {backend: {name: 'github', base_url: location.origin, auth_endpoint: 'api/auth'}}});
+  </script>
+</body>
+</html>
