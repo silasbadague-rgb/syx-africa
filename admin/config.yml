@@ -3,7 +3,7 @@
 # Remplacez aussi https://syxafrica.com plus bas par l'adresse réelle du site, si elle est différente.
 backend:
   name: github
-  repo: VOTRE-COMPTE-GITHUB/syx-africa
+  repo: silasbadague-rgb/syx-africa
   branch: main
   # La connexion passe par le site lui-même (dossier functions/api, hébergement Cloudflare Pages).
   # base_url est rempli automatiquement avec l'adresse du site dans admin/index.html.
