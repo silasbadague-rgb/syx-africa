@@ -1,0 +1,11 @@
+{
+  "name": "SYX Africa",
+  "short_name": "SYX Africa",
+  "description": "Bourses, écoles, emplois et formations pour les jeunes d'Afrique, reliés à leur source officielle.",
+  "lang": "fr",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0b3a78",
+  "icons": [{"src": "logo-syx-africa.png", "sizes": "600x600", "type": "image/png", "purpose": "any"}]
+}

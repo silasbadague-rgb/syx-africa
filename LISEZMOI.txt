@@ -1,0 +1,129 @@
+SYX Africa, fichiers du site
+============================
+
+Ce dossier contient tout le site. Une fois en ligne, vous le faites vivre seul, depuis l'espace d'administration, sans écrire de code et sans passer par Claude.
+
+Ce que contient le dossier
+--------------------------
+index.html
+  La page du site, avec sa mise en page et ses outils.
+
+data/
+  Tous les contenus que vous modifiez : bourses, formations, écoles, stages et emplois, concours, actualités, citations, lettres et CV gagnants, témoignages, et la date de dernière mise à jour. Le site lit ces fichiers à chaque visite, et les compteurs se recalculent tout seuls.
+  Pour que la page s'ouvre vite sur un téléphone, la liste des écoles (ecoles.json) n'est chargée qu'après l'affichage de l'accueil, ou dès qu'on ouvre une page qui en a besoin. Le fichier ecoles-data.js en est une copie de secours, utilisée seulement si ecoles.json ne peut pas être lu (page ouverte sans hébergement, par exemple).
+
+admin/
+  L'espace d'administration (Decap CMS, gratuit). Vous y modifiez les contenus avec des formulaires simples.
+
+docs/gagnants/
+  Les lettres et CV gagnants en PDF, déposés depuis l'administration.
+
+img/
+  Les photos du site, compressées pour les petites connexions. Les images ajoutées depuis l'administration vont dans img/uploads/.
+
+logo-syx-africa.svg / .png / -blanc.png
+  Le logo officiel, en bleu et en blanc.
+
+sw.js / manifest.webmanifest
+  La lecture hors connexion et l'installation sur l'écran d'accueil du téléphone. Les contenus de data/ sont toujours relus en priorité sur Internet, donc vos ajouts apparaissent tout de suite. Si vous changez la mise en page (index.html), passez "syx-africa-v2" à "syx-africa-v3" dans sw.js pour que les visiteurs reçoivent la nouvelle version.
+
+Mettre le site en ligne (Cloudflare Pages) et activer l'administration
+----------------------------------------------------------------------
+Le guide complet, avec les coûts, est dans SYX-Africa-guide-mise-en-ligne.docx. En résumé :
+
+1. Créer un compte GitHub
+  Allez sur https://github.com/signup et créez un compte gratuit. GitHub garde une copie de chaque version du site, ce qui permet de revenir en arrière en cas d'erreur.
+
+2. Déposer le site sur GitHub
+  Cliquez sur « + » en haut à droite, puis « New repository ». Nommez-le syx-africa, choisissez « Private » et cliquez sur « Create repository ». Cliquez ensuite sur « uploading an existing file », glissez tout le contenu du dossier code-du-site (les dossiers admin, data, docs, functions et img compris, ainsi que le fichier _headers) et cliquez sur « Commit changes ».
+
+3. Créer le site sur Cloudflare Pages
+  Créez un compte gratuit sur https://dash.cloudflare.com/sign-up. Dans le menu, ouvrez « Workers & Pages », cliquez sur « Create », choisissez l'onglet « Pages », puis « Connect to Git ». Autorisez GitHub, choisissez le dépôt syx-africa, laissez « Framework preset » sur « None », laissez la commande de build vide, et mettez un point « . » comme dossier de sortie (Build output directory). Cliquez sur « Save and Deploy ». Au bout d'une minute, le site est en ligne à une adresse du type https://syx-africa.pages.dev.
+
+4. Activer l'administration (/admin)
+  Sur GitHub, ouvrez Settings, Developer settings, OAuth Apps, puis « New OAuth App ». Nom : SYX Africa admin. Homepage URL : l'adresse du site (par exemple https://syx-africa.pages.dev). Authorization callback URL : la même adresse suivie de /api/callback. Après la création, copiez le Client ID, puis cliquez sur « Generate a new client secret » et copiez-le. Dans Cloudflare, ouvrez le projet, Settings, Variables and Secrets, et ajoutez GITHUB_CLIENT_ID (le Client ID) et GITHUB_CLIENT_SECRET (le secret, en type « Secret »). Sur GitHub, ouvrez le fichier admin/config.yml, cliquez sur le crayon et remplacez VOTRE-COMPTE-GITHUB par votre nom d'utilisateur GitHub, puis « Commit changes ». Ouvrez enfin l'adresse du site suivie de /admin et cliquez sur « Login with GitHub ».
+
+5. Brancher l'assistant IA
+  Créez un compte sur https://platform.claude.com, ajoutez un petit crédit prépayé (5 dollars suffisent pour commencer) et fixez une limite de dépense mensuelle dans les réglages de facturation. Créez une clé d'API (API Keys, Create Key) et copiez-la. Dans Cloudflare, Settings, Variables and Secrets, ajoutez AI_API_KEY en type « Secret » avec cette clé. Pour réduire fortement le coût, ajoutez aussi AI_MODEL avec la valeur claude-haiku-5-5. Relancez ensuite la publication (Deployments, puis « Retry deployment »). La clé n'apparaît jamais dans le site ni dans /admin. Sans clé, l'assistant reste un assistant de recherche dans les fiches du site.
+
+6. Prendre le nom de domaine
+  Dans Cloudflare, ouvrez « Domain Registration », puis « Register Domains », et cherchez syxafrica.com. Cloudflare vend les domaines à prix coûtant, environ 10 à 11 dollars par an pour un .com. Une fois le domaine acheté, ouvrez le projet Pages, « Custom domains », « Set up a custom domain », et saisissez syxafrica.com. Le HTTPS s'active tout seul. Mettez ensuite à jour la Homepage URL et la callback URL de l'application GitHub de l'étape 4 avec la nouvelle adresse.
+
+7. Garder la mise à jour de chaque matin
+  Aujourd'hui, la vérification de 6 h 54 met à jour la version de démonstration. Pour qu'elle mette à jour le site en ligne, connectez votre compte GitHub à Claude (https://claude.ai/connect-github) et dites-moi le nom du dépôt : la tâche du matin enregistrera alors ses ajouts dans le dépôt, et Cloudflare republiera le site tout seul. Vous pouvez aussi tout faire vous-même dans /admin.
+
+8. L'espace membres, plus tard
+  Les comptes des jeunes, des organisations et des ambassadeurs arrivent à l'étape 2, avec Supabase (gratuit au départ). Rien n'est à faire maintenant : le plan technique est dans le document « Espace membres, plan technique ».
+
+Fichiers propres à l'hébergement :
+  functions/api/assistant.js  l'assistant IA côté serveur (lit la clé AI_API_KEY de Cloudflare, jamais envoyée au navigateur)
+  functions/api/auth.js et callback.js  la connexion à /admin avec GitHub (GITHUB_CLIENT_ID et GITHUB_CLIENT_SECRET)
+  _headers  les règles de cache et de sécurité
+
+Ajouter une bourse
+------------------
+  Ouvrez /admin, puis la rubrique Bourses, et cliquez sur « Ajouter élément » en bas de la liste. Remplissez au minimum le nom, la destination, les niveaux, le public visé, la description et le lien officiel vers la page exacte. Ne mettez une date limite que si elle est publiée officiellement : le compte à rebours et le bandeau des dates proches se feront alors tout seuls. Cochez « Clôturée » quand l'appel est terminé, plutôt que de supprimer la bourse.
+  Cliquez ensuite sur « Enregistrer ». La modification passe en brouillon. Dans l'onglet « Flux éditorial » (Workflow), faites-la glisser vers « Prêt », puis cliquez sur « Publier ». Le site se met à jour en une minute environ, et le nombre de bourses change de lui-même.
+  Les formations, écoles, stages, concours, actualités et citations s'ajoutent exactement de la même façon.
+
+Publier une lettre ou un CV gagnant
+-----------------------------------
+  Avant tout, vérifiez trois choses : l'auteur a donné son accord par écrit, le document est réel, et vous avez retiré le nom, l'adresse, le téléphone, l'e-mail et les numéros d'identité. Enregistrez le document en PDF.
+  Ouvrez ensuite /admin, puis « Lettres et CV gagnants », et cliquez sur « Ajouter élément ». Choisissez le type de document, le type d'opportunité, le programme obtenu, l'année, le pays et le domaine, ajoutez si possible le conseil du lauréat, puis déposez le PDF dans le champ prévu. Enregistrez, passez-le à « Prêt » et publiez. Il apparaît dans la bibliothèque, téléchargeable par tous.
+  Les témoignages se publient de la même façon, dans la rubrique Témoignages, toujours avec l'accord de la personne.
+
+Routine annuelle de mise à jour
+-------------------------------
+Les dates des concours et des appels changent chaque année. Le site vous protège déjà : une fois l'année des dates ou la date des épreuves passée, la fiche et le calendrier des concours affichent tout seuls « Dates 2026 données à titre indicatif, communiqué 2027 en attente ». Il reste à saisir les nouvelles dates quand elles sont publiées.
+
+Quand chercher les nouveaux communiqués
+  Au Cameroun, la décision du MINESUP qui fixe le calendrier de tous les concours paraît en février, et l'arrêté des ENS et ENSET dès janvier, pour des épreuves en mars. Les décisions d'ouverture des grandes écoles sortent ensuite de mai à septembre sur minesup.gov.cm, et l'examen national de médecine ouvre vers juillet-août.
+  Au Tchad, l'ONECS publie son communiqué fin juillet pour des dépôts en août, et les universités ouvrent leurs candidatures en ligne de fin juillet à mi-septembre.
+  Pour les bourses, la nouvelle date limite paraît en général quelques mois avant la clôture, à la même période que l'année précédente (champ « Mois d'ouverture habituel »).
+
+Que modifier dans /admin
+  Pour une école, ouvrez sa fiche dans la rubrique Écoles et mettez à jour le calendrier, la date des épreuves, l'année des dates et le lien du communiqué officiel. Changez la fiabilité en « Vérifié » seulement si la source est officielle.
+  Pour un concours ou un prix, mettez à jour la période, l'année des dates et le lien du communiqué dans la rubrique Concours.
+  Pour une bourse, saisissez la nouvelle date limite et son lien, ou cochez « Clôturée » si l'appel est terminé.
+
+Pour aller plus vite
+  Les ambassadeurs et les écoles peuvent vous signaler les nouveaux communiqués avec le formulaire « Proposer une opportunité ». Une demi-journée par mois de février à septembre suffit en général.
+
+Ce qui fonctionne sans Claude, une fois le site hébergé
+-------------------------------------------------------
+Contenus (bourses, formations, écoles, emplois, concours, actualités)
+  Vous les ajoutez dans /admin. Les mises à jour du lundi et du jeudi faites par Claude ne concernent que la version de démonstration ; une fois le site hébergé, vous pouvez les arrêter, ou garder la veille de Claude comme simple liste de pistes à reporter vous-même.
+Compteurs, comptes à rebours, filtres par pays, recherche
+  Ils se calculent seuls à partir des fichiers de data/.
+Citation du jour
+  Une citation différente s'affiche chaque jour, tirée de la liste que vous enrichissez dans /admin.
+Assistant IA
+  Une fois la clé AI_API_KEY réglée dans Cloudflare (étape 5), c'est un vrai assistant conversationnel, qui passe par functions/api/assistant.js. Sans clé, il reste un assistant de recherche : il trouve dans les fiches du site les bourses, formations ou écoles qui correspondent à la question et donne leurs liens.
+Dictée vocale et lecture à voix haute
+  Elles passent par le navigateur du visiteur (Chrome, Edge, Safari), sans Claude.
+Téléchargements en PDF (plan d'action, favoris, candidatures)
+  Ils se font directement dans le navigateur.
+Favoris, suivi des candidatures, cases à cocher
+  Ils sont gardés dans le téléphone ou l'ordinateur du visiteur.
+Formulaires (contact, témoignage, signalement, recruteurs, ambassadeurs, lettres gagnantes)
+  Ils préparent un e-mail vers votre adresse, avec Gmail, la messagerie du visiteur ou le message à copier.
+Alertes par e-mail
+  Elles arrivent aujourd'hui par e-mail à votre adresse. Pour des envois automatiques à tous les inscrits, créez un formulaire Brevo (gratuit jusqu'à 300 e-mails par jour) et collez son adresse dans NEWSLETTER_URL, dans index.html.
+
+Réglages dans index.html (rechercher ces noms dans le fichier)
+---------------------------------------------------------------
+NOM              nom du site
+TELEGRAM         lien de la chaîne Telegram, quand elle existera
+NEWSLETTER_URL   adresse du formulaire d'inscription Brevo pour les alertes
+MEMBRES_URL      adresse Supabase pour l'espace membres
+MEMBRES_KEY      clé publique Supabase (jamais la clé secrète)
+
+Documents joints
+----------------
+SYX-Africa-dossier-du-site.docx              présentation complète du site
+SYX-Africa-guide-mise-en-ligne.docx          mise en ligne pas à pas, avec les coûts
+SYX-Africa-espace-membres-plan-technique.docx  plan de l'espace membres (étape 2)
+
+Drapeaux
+--------
+Les drapeaux viennent du projet flag-icons (licence MIT, Panayiotis Lipiridis) et sont intégrés dans index.html.
