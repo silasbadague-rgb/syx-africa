@@ -16,7 +16,34 @@
      "met": "Développeur front-end, back-end, full-stack, développeur mobile",
      "b": 2,
      "u": 3,
-     "dem": 3
+     "dem": 3,
+     "d": "On construit ce que les gens utilisent tous les jours : sites de vente, applications de paiement mobile, plateformes de l'administration. Le front-end est la partie visible, le back-end gère les données et la sécurité, le mobile vise Android et iPhone.",
+     "e": "Bac C, D, E ou F. BTS ou licence en informatique (bac + 2 ou 3), puis master ou cycle ingénieur pour viser les postes d'architecte. Beaucoup apprennent aussi en ligne, mais il faut alors un portfolio solide.",
+     "c": "Logique, anglais technique, JavaScript ou Python, bases de données (SQL), Git, et la patience pour corriger ses erreurs.",
+     "o": "Banques, opérateurs télécoms, fintech, agences web, start-up, administrations, et clients étrangers en télétravail.",
+     "k": "Publiez 3 petits projets réels sur GitHub (un site, une application, une API). C'est souvent ce que le recruteur regarde en premier.",
+     "ecs": [
+      "IAI,",
+      "ESMT,",
+      "ESGIS,",
+      "SupNum,",
+      "Ashesi",
+      "ENASTIC,"
+     ],
+     "lk": [
+      [
+       "MDN Web Docs (cours gratuits de Mozilla)",
+       "https://developer.mozilla.org/"
+      ],
+      [
+       "freeCodeCamp (certificats gratuits)",
+       "https://www.freecodecamp.org/"
+      ],
+      [
+       "Android Developers (Google)",
+       "https://developer.android.com/"
+      ]
+     ]
     },
     {
      "n": "Données et intelligence artificielle",
@@ -24,7 +51,34 @@
      "met": "Data analyst, data scientist, ingénieur en IA, ingénieur données",
      "b": 1,
      "u": 3,
-     "dem": 3
+     "dem": 3,
+     "d": "On transforme des chiffres bruts en décisions : prévoir les ventes, détecter la fraude, suivre une épidémie, traduire des langues africaines avec l'IA. Le data analyst explique les chiffres, le data scientist construit des modèles, l'ingénieur données fait circuler les données.",
+     "e": "Bac C ou D de préférence. Licence en informatique, mathématiques ou statistique, puis master en science des données ou cycle ingénieur statisticien (ISE). Les postes en IA demandent souvent bac + 5.",
+     "c": "Mathématiques et statistique, Python, SQL, Excel, visualisation des données, et savoir expliquer un résultat à quelqu'un qui n'est pas technicien.",
+     "o": "Banques, assurances, opérateurs télécoms, instituts de statistique, ONG, organisations internationales, entreprises étrangères à distance.",
+     "k": "Entraînez-vous sur des jeux de données africains (Banque mondiale, instituts nationaux) et publiez vos analyses : cela prouve votre niveau.",
+     "ecs": [
+      "ENSEA,",
+      "ISSEA,",
+      "ENSAE Sénégal",
+      "AIMS,",
+      "CMU-Africa,",
+      "WorldQuant"
+     ],
+     "lk": [
+      [
+       "Kaggle Learn (cours et jeux de données gratuits)",
+       "https://www.kaggle.com/learn"
+      ],
+      [
+       "Deep Learning Indaba (communauté africaine de l'IA)",
+       "https://deeplearningindaba.com/"
+      ],
+      [
+       "Données ouvertes de la Banque mondiale",
+       "https://data.worldbank.org/"
+      ]
+     ]
     },
     {
      "n": "Cybersécurité",
@@ -32,7 +86,29 @@
      "met": "Analyste SOC, pentesteur, responsable sécurité (RSSI)",
      "b": 2,
      "u": 3,
-     "dem": 3
+     "dem": 3,
+     "d": "On protège les systèmes contre les pirates, la fraude au mobile money et les fuites de données. Certains surveillent les alertes 24 h sur 24 (SOC), d'autres testent les failles avec l'accord du client (pentest), d'autres écrivent les règles de sécurité.",
+     "e": "Bac C, D, E ou F. Licence en réseaux ou informatique, puis master ou ingénieur en sécurité. Les certifications reconnues (CompTIA Security+, CEH, ISO 27001) comptent beaucoup à l'embauche.",
+     "c": "Réseaux et systèmes (Linux, Windows), curiosité, rigueur, éthique irréprochable, anglais technique.",
+     "o": "Banques, opérateurs, fintech, administrations, agences nationales de cybersécurité, cabinets d'audit.",
+     "k": "Commencez par les réseaux : on ne protège bien que ce que l'on comprend. Participez à des compétitions légales de type CTF.",
+     "ecs": [
+      "ESMT,",
+      "SUP'PTIC,",
+      "INPT,",
+      "ESI,",
+      "CMU-Africa,"
+     ],
+     "lk": [
+      [
+       "OWASP (référence mondiale de la sécurité web)",
+       "https://owasp.org/"
+      ],
+      [
+       "Cisco Networking Academy (cours de cybersécurité gratuits)",
+       "https://www.netacad.com/"
+      ]
+     ]
     },
     {
      "n": "Réseaux, télécoms et cloud",
@@ -40,7 +116,33 @@
      "met": "Technicien réseau, administrateur systèmes, ingénieur cloud, DevOps",
      "b": 2,
      "u": 3,
-     "dem": 2
+     "dem": 2,
+     "d": "On installe et fait tourner l'infrastructure : réseaux d'entreprise, fibre, antennes, serveurs, et de plus en plus le cloud (serveurs loués chez Amazon, Microsoft ou Google). Le DevOps automatise la mise en ligne des applications.",
+     "e": "Bac C, D, E ou F. BTS ou DUT en réseaux et télécoms pour être technicien, puis licence et master ou ingénieur pour administrer et concevoir. Les certifications (Cisco CCNA, AWS, Azure) sont très demandées.",
+     "c": "Logique, Linux, protocoles réseau, scripts (Bash ou Python), sens du service quand tout tombe en panne.",
+     "o": "Opérateurs télécoms, fournisseurs d'accès, banques, centres de données, intégrateurs, grandes administrations.",
+     "k": "Une certification CCNA ou cloud de niveau débutant, ajoutée à un BTS, ouvre souvent plus de portes qu'une licence seule.",
+     "ecs": [
+      "ESMT,",
+      "SUP'PTIC,",
+      "INPTIC,",
+      "IUT Douala,",
+      "RP,"
+     ],
+     "lk": [
+      [
+       "Cisco Networking Academy (CCNA, cours gratuits)",
+       "https://www.netacad.com/"
+      ],
+      [
+       "AWS Skill Builder (cours cloud gratuits)",
+       "https://skillbuilder.aws/"
+      ],
+      [
+       "Smart Africa (stratégie numérique africaine)",
+       "https://smartafrica.org/"
+      ]
+     ]
     },
     {
      "n": "Design numérique (UX/UI)",
@@ -48,7 +150,27 @@
      "met": "Designer UX/UI, product designer",
      "b": 2,
      "u": 2,
-     "dem": 2
+     "dem": 2,
+     "d": "On rend une application simple et agréable : comprendre l'utilisateur (UX), puis dessiner les écrans, les couleurs et les boutons (UI). Un bon design fait qu'une grand-mère réussit son paiement mobile du premier coup.",
+     "e": "Pas de diplôme unique. Licence en informatique, design graphique ou communication, complétée par des cours spécialisés UX/UI. Le portfolio compte plus que le diplôme.",
+     "c": "Empathie, sens visuel, Figma, notions de psychologie et de code (HTML/CSS), capacité à écouter les critiques.",
+     "o": "Start-up, fintech, agences numériques, banques, opérateurs, et clients étrangers en télétravail.",
+     "k": "Redessinez une application que vous utilisez déjà, en expliquant chaque choix : c'est un excellent premier projet de portfolio.",
+     "ecs": [
+      "Limkokwing",
+      "ESGIS,",
+      "Ashesi"
+     ],
+     "lk": [
+      [
+       "Nielsen Norman Group (articles de référence en UX)",
+       "https://www.nngroup.com/"
+      ],
+      [
+       "Centre d'aide et cours de Figma",
+       "https://help.figma.com/"
+      ]
+     ]
     },
     {
      "n": "Maintenance et support",
@@ -56,7 +178,27 @@
      "met": "Technicien de maintenance, technicien support",
      "b": 1,
      "u": 1,
-     "dem": 2
+     "dem": 2,
+     "d": "On garde les ordinateurs, imprimantes et réseaux en état de marche, et on aide les utilisateurs bloqués. C'est souvent la porte d'entrée la plus rapide vers l'emploi en informatique.",
+     "e": "CAP, BT ou BTS en maintenance informatique (bac ou moins). On peut évoluer vers les réseaux ou la cybersécurité avec une licence ou des certifications (CompTIA A+).",
+     "c": "Patience, pédagogie, bricolage, Windows et bases des réseaux, organisation.",
+     "o": "Entreprises de toutes tailles, écoles, hôpitaux, administrations, boutiques de réparation, son propre atelier.",
+     "k": "Visez une certification reconnue et une spécialisation (réseaux, serveurs) : sans cela, les salaires restent bas.",
+     "ecs": [
+      "IUT Douala,",
+      "ISTA,",
+      "RP,"
+     ],
+     "lk": [
+      [
+       "CompTIA (certification A+ et autres)",
+       "https://www.comptia.org/"
+      ],
+      [
+       "Cisco Networking Academy (IT Essentials)",
+       "https://www.netacad.com/"
+      ]
+     ]
     },
     {
      "n": "Marketing digital",
@@ -64,7 +206,27 @@
      "met": "Community manager, chargé de marketing digital, growth marketer",
      "b": 1,
      "u": 2,
-     "dem": 2
+     "dem": 2,
+     "d": "On fait connaître une marque en ligne : gérer les pages sur les réseaux sociaux, créer du contenu, acheter de la publicité ciblée, améliorer la place d'un site dans Google, mesurer les résultats.",
+     "e": "Bac toutes séries. BTS ou licence en marketing, communication ou commerce, complétés par des certificats gratuits (Google, Meta, HubSpot). On peut commencer en freelance.",
+     "c": "Écriture, créativité, sens des chiffres (taux de clic, ventes), outils de publicité en ligne, régularité.",
+     "o": "Agences de communication, commerçants, marques, start-up, ONG, ou à son compte pour plusieurs clients.",
+     "k": "Gérez la page d'un vrai commerce de votre quartier pendant 3 mois et notez les résultats : c'est votre meilleure référence.",
+     "ecs": [
+      "ESMT,",
+      "U-AUBEN,",
+      "UPSA,"
+     ],
+     "lk": [
+      [
+       "Google Skillshop (certificats gratuits)",
+       "https://skillshop.withgoogle.com/"
+      ],
+      [
+       "HubSpot Academy (cours gratuits de marketing)",
+       "https://academy.hubspot.com/"
+      ]
+     ]
     }
    ],
    "sal": [
@@ -237,7 +399,31 @@
      "met": "Médecin généraliste, chirurgien, pédiatre, gynécologue, radiologue, anesthésiste",
      "b": 0,
      "u": 3,
-     "dem": 3
+     "dem": 3,
+     "d": "Le médecin examine, pose un diagnostic et soigne. Après le tronc commun, on peut rester généraliste ou se spécialiser (pédiatrie, chirurgie, gynécologie, cardiologie…), ce qui prend 4 à 5 ans de plus.",
+     "e": "Bac C ou D avec de très bonnes notes, concours d'entrée en faculté de médecine. Environ 7 ans pour le doctorat en médecine, puis 4 à 5 ans pour une spécialité. Diplômes reconnus dans l'espace CAMES.",
+     "c": "Excellente mémoire, endurance physique et nerveuse, empathie, rigueur, travail en équipe.",
+     "o": "Hôpitaux publics, cliniques privées, ONG, armée, recherche, organisations internationales de santé, cabinet privé.",
+     "k": "Avant de vous engager pour 7 à 12 ans, passez quelques jours dans un centre de santé : le vrai métier est loin des séries télé.",
+     "ecs": [
+      "UCAD,",
+      "UFHB,",
+      "UJKZ,",
+      "USTTB,",
+      "UL, Université de Lomé",
+      "UNIKIN,",
+      "UdM, Université des Montagnes"
+     ],
+     "lk": [
+      [
+       "CAMES (reconnaissance des diplômes)",
+       "https://www.lecames.org/"
+      ],
+      [
+       "OMS Afrique",
+       "https://www.afro.who.int/"
+      ]
+     ]
     },
     {
      "n": "Pharmacie",
@@ -245,7 +431,29 @@
      "met": "Pharmacien d'officine, pharmacien hospitalier, biologiste, délégué médical",
      "b": 0,
      "u": 3,
-     "dem": 2
+     "dem": 2,
+     "d": "Le pharmacien connaît les médicaments : il les délivre et conseille en officine, contrôle leur qualité à l'hôpital, les fabrique ou les distribue dans l'industrie, ou lutte contre les faux médicaments.",
+     "e": "Bac C ou D, concours, environ 6 ans pour le doctorat en pharmacie. Ouvrir une officine demande l'inscription à l'ordre des pharmaciens du pays et souvent une autorisation de l'État.",
+     "c": "Chimie, biologie, mémoire, rigueur, sens du conseil et de la gestion.",
+     "o": "Officines, hôpitaux, laboratoires d'analyses, grossistes, industrie pharmaceutique, agences du médicament.",
+     "k": "Renseignez-vous tôt sur les règles d'installation de votre pays : dans plusieurs pays, ouvrir une officine prend des années.",
+     "ecs": [
+      "UCAD,",
+      "UFHB,",
+      "USTTB,",
+      "UdM, Université des Montagnes",
+      "UNIKIN,"
+     ],
+     "lk": [
+      [
+       "FIP, Fédération internationale pharmaceutique",
+       "https://www.fip.org/"
+      ],
+      [
+       "OMS : médicaments et produits de santé",
+       "https://www.who.int/health-topics/medicines"
+      ]
+     ]
     },
     {
      "n": "Chirurgie dentaire",
@@ -253,7 +461,24 @@
      "met": "Chirurgien-dentiste, orthodontiste",
      "b": 0,
      "u": 3,
-     "dem": 3
+     "dem": 3,
+     "d": "Le chirurgien-dentiste soigne les dents, les gencives et la bouche : caries, extractions, prothèses, orthodontie. Les dentistes sont encore peu nombreux dans beaucoup de pays africains.",
+     "e": "Bac C ou D, concours, environ 6 ans en odonto-stomatologie. S'installer demande du matériel coûteux, souvent financé par crédit.",
+     "c": "Habileté manuelle, précision, patience, sens du contact pour rassurer les patients.",
+     "o": "Cabinets privés, hôpitaux, cliniques, armée, ONG de santé bucco-dentaire.",
+     "k": "Le cabinet coûte cher à équiper : commencez souvent comme assistant dans un cabinet existant pour apprendre et épargner.",
+     "ecs": [
+      "UCAD,",
+      "UFHB,",
+      "USTTB,",
+      "UdM, Université des Montagnes"
+     ],
+     "lk": [
+      [
+       "FDI, Fédération dentaire internationale",
+       "https://www.fdiworlddental.org/"
+      ]
+     ]
     },
     {
      "n": "Soins infirmiers et sage-femme",
@@ -261,7 +486,28 @@
      "met": "Infirmier diplômé d'État, sage-femme, infirmier spécialisé (anesthésie, bloc)",
      "b": 1,
      "u": 2,
-     "dem": 2
+     "dem": 2,
+     "d": "L'infirmier soigne au quotidien : injections, pansements, surveillance, éducation des patients. La sage-femme suit la grossesse et fait les accouchements. Ce sont les métiers les plus présents dans les centres de santé.",
+     "e": "Bac D le plus souvent. Concours d'entrée en école de santé publique ou privée, 3 ans de formation. Le privé coûte cher et tous ses diplômes ne permettent pas d'entrer dans la fonction publique : vérifiez l'agrément.",
+     "c": "Résistance physique, calme dans l'urgence, empathie, rigueur dans les doses et l'hygiène.",
+     "o": "Hôpitaux, centres de santé, maternités, cliniques, ONG, programmes de vaccination, et emplois à l'étranger.",
+     "k": "Le recrutement public passe par des concours ou des vagues de recrutement : suivez les annonces du ministère de la Santé.",
+     "ecs": [
+      "Écoles de santé publiques",
+      "ENASS,",
+      "FHS Buea,",
+      "Écoles nationales de santé publique"
+     ],
+     "lk": [
+      [
+       "CII, Conseil international des infirmières",
+       "https://www.icn.ch/"
+      ],
+      [
+       "ICM, Confédération internationale des sages-femmes",
+       "https://internationalmidwives.org/"
+      ]
+     ]
     },
     {
      "n": "Laboratoire et imagerie",
@@ -269,7 +515,28 @@
      "met": "Technicien de laboratoire, manipulateur en radiologie",
      "b": 1,
      "u": 2,
-     "dem": 2
+     "dem": 2,
+     "d": "Le technicien de laboratoire analyse le sang, les urines et les prélèvements pour aider au diagnostic. Le technicien en imagerie réalise les radios, échographies et scanners.",
+     "e": "Bac C ou D. Licence professionnelle ou diplôme d'État de technicien (3 ans), en école de santé ou à l'université. Master possible pour encadrer un laboratoire.",
+     "c": "Précision, rigueur, goût pour la biologie et les machines, respect strict des règles de sécurité.",
+     "o": "Laboratoires d'hôpitaux et privés, centres d'imagerie, programmes de lutte contre le paludisme et le VIH, recherche.",
+     "k": "Les laboratoires privés recrutent beaucoup en ville : un stage bien réussi y débouche souvent sur un contrat.",
+     "ecs": [
+      "Écoles de santé publiques",
+      "FHS Buea,",
+      "ENASS,",
+      "UHAS,"
+     ],
+     "lk": [
+      [
+       "ASLM, Société africaine de médecine de laboratoire",
+       "https://aslm.org/"
+      ],
+      [
+       "ISRRT, Société internationale des radiographes",
+       "https://www.isrrt.org/"
+      ]
+     ]
     },
     {
      "n": "Santé publique",
@@ -277,7 +544,28 @@
      "met": "Épidémiologiste, gestionnaire de programme, cadre d'ONG ou d'organisation internationale",
      "b": 0,
      "u": 3,
-     "dem": 2
+     "dem": 2,
+     "d": "La santé publique s'occupe de la santé de toute une population : vaccinations, lutte contre les épidémies, nutrition, eau et hygiène, gestion des hôpitaux et des programmes de santé.",
+     "e": "Souvent un master après une licence en santé, biologie, sociologie ou économie, ou après des études de médecine. Les postes de responsable demandent bac + 5.",
+     "c": "Statistique, organisation, rédaction de rapports, travail avec les communautés, anglais pour les projets internationaux.",
+     "o": "Ministères de la Santé, OMS, UNICEF, ONG, projets financés par les bailleurs, instituts de recherche.",
+     "k": "Apprenez à manier un logiciel de données (Excel avancé, DHIS2, Stata) : c'est très demandé dans les programmes de santé.",
+     "ecs": [
+      "Université Senghor",
+      "UGHE,",
+      "CESAG",
+      "Pan African University"
+     ],
+     "lk": [
+      [
+       "Africa CDC (Centres africains de contrôle des maladies)",
+       "https://africacdc.org/"
+      ],
+      [
+       "OMS Afrique",
+       "https://www.afro.who.int/"
+      ]
+     ]
     },
     {
      "n": "Kinésithérapie et rééducation",
@@ -285,7 +573,27 @@
      "met": "Kinésithérapeute, orthophoniste, ergothérapeute",
      "b": 1,
      "u": 2,
-     "dem": 2
+     "dem": 2,
+     "d": "Le kinésithérapeute aide à retrouver le mouvement après un accident, une opération ou un AVC, et accompagne les sportifs et les personnes âgées. Le métier est encore rare et recherché.",
+     "e": "Bac C ou D. Formation de 3 à 5 ans selon les pays, en école de santé ou à l'université. Certains se forment au Maghreb ou à l'étranger.",
+     "c": "Connaissance du corps, force physique, patience, sens de l'encouragement.",
+     "o": "Hôpitaux, centres de rééducation, clubs sportifs, cabinets privés, ONG pour les personnes handicapées.",
+     "k": "Vérifiez que le diplôme visé est reconnu dans votre pays avant de partir étudier à l'étranger.",
+     "ecs": [
+      "Écoles de santé publiques",
+      "UGANC,",
+      "UM, Université de Monastir"
+     ],
+     "lk": [
+      [
+       "World Physiotherapy (fédération mondiale)",
+       "https://world.physio/"
+      ],
+      [
+       "Humanité & Inclusion (rééducation et handicap)",
+       "https://www.hi.org/"
+      ]
+     ]
     }
    ],
    "sal": [
@@ -454,7 +762,34 @@
      "met": "Ingénieur agronome, technicien agricole, conseiller agricole",
      "b": 1,
      "u": 2,
-     "dem": 2
+     "dem": 2,
+     "d": "L'agronome aide à produire plus et mieux : choix des semences, engrais, lutte contre les maladies des plantes, conseil aux producteurs. Il travaille souvent sur le terrain avec les coopératives.",
+     "e": "Bac C ou D. Licence professionnelle (technicien supérieur) ou cycle d'ingénieur agronome (bac + 5) sur concours.",
+     "c": "Biologie, observation, goût du terrain, communication avec les paysans, gestion de projet.",
+     "o": "Sociétés agricoles, coopératives, instituts de recherche, ministères, ONG, projets de développement, sa propre exploitation.",
+     "k": "Un stage de terrain dans une vraie exploitation vaut beaucoup : les employeurs veulent quelqu'un qui connaît la saison des pluies, pas seulement les livres.",
+     "ecs": [
+      "ENSA, École Nationale Supérieure d'Agriculture",
+      "FASA,",
+      "IPR/IFRA,",
+      "INP-HB,",
+      "UNA, Université Nationale d'Agriculture",
+      "SUA,"
+     ],
+     "lk": [
+      [
+       "FAO (Organisation des Nations unies pour l'alimentation et l'agriculture)",
+       "https://www.fao.org/"
+      ],
+      [
+       "CORAF (recherche agricole en Afrique de l'Ouest et du Centre)",
+       "https://www.coraf.org/"
+      ],
+      [
+       "AfricaRice",
+       "https://www.africarice.org/"
+      ]
+     ]
     },
     {
      "n": "Élevage et santé animale",
@@ -462,7 +797,28 @@
      "met": "Zootechnicien, vétérinaire, technicien d'élevage, pisciculteur",
      "b": 1,
      "u": 2,
-     "dem": 2
+     "dem": 2,
+     "d": "On s'occupe des animaux : élevage de volailles, bovins, porcs, poissons, et soins vétérinaires. Le vétérinaire soigne et protège aussi la santé humaine contre les maladies venues des animaux.",
+     "e": "Technicien d'élevage : bac + 2 ou 3. Vétérinaire : bac C ou D, concours, environ 6 ans (par exemple à l'EISMV de Dakar, commune à une quinzaine de pays).",
+     "c": "Amour des animaux, résistance physique, biologie, sens de l'organisation.",
+     "o": "Fermes, élevages industriels, services vétérinaires de l'État, cliniques, industrie des aliments pour bétail, ONG.",
+     "k": "La volaille et la pisciculture permettent de démarrer petit : beaucoup combinent un emploi et un petit élevage.",
+     "ecs": [
+      "EISMV,",
+      "ESMV,",
+      "ENTE,",
+      "Institut National Supérieur Polytechnique d'Élevage"
+     ],
+     "lk": [
+      [
+       "OMSA, Organisation mondiale de la santé animale",
+       "https://www.woah.org/"
+      ],
+      [
+       "ILRI, Institut international de recherche sur l'élevage",
+       "https://www.ilri.org/"
+      ]
+     ]
     },
     {
      "n": "Agro-alimentaire",
@@ -470,7 +826,24 @@
      "met": "Ingénieur agro-alimentaire, responsable qualité, technicien de production",
      "b": 1,
      "u": 2,
-     "dem": 2
+     "dem": 2,
+     "d": "On transforme les produits agricoles : jus, farines, huile, lait, conserves, cacao. On contrôle la qualité et l'hygiène pour que les produits soient sûrs et vendables, y compris à l'export.",
+     "e": "Bac C ou D. BTS ou licence en industries agroalimentaires, puis ingénieur agroalimentaire ou master qualité.",
+     "c": "Chimie et biologie, hygiène, normes de qualité, organisation de la production.",
+     "o": "Usines de transformation, brasseries, laiteries, PME, laboratoires de contrôle, agences de normalisation.",
+     "k": "Les normes de qualité (HACCP, ISO 22000) sont un vrai plus sur un CV : des formations courtes existent.",
+     "ecs": [
+      "ENSAI,",
+      "INSSATA,",
+      "INP-HB,",
+      "ENSAHV,"
+     ],
+     "lk": [
+      [
+       "Codex Alimentarius (normes alimentaires FAO et OMS)",
+       "https://www.fao.org/fao-who-codexalimentarius/"
+      ]
+     ]
     },
     {
      "n": "Génie rural et irrigation",
@@ -478,7 +851,28 @@
      "met": "Ingénieur du génie rural, technicien en machinisme agricole",
      "b": 1,
      "u": 2,
-     "dem": 2
+     "dem": 2,
+     "d": "On aménage les terres : irrigation, barrages, pistes rurales, machines agricoles, stockage. Ce domaine est au cœur de l'adaptation au changement climatique.",
+     "e": "Bac C, D ou E. Technicien supérieur ou ingénieur en génie rural, hydraulique ou machinisme agricole.",
+     "c": "Mathématiques, topographie, hydraulique, conduite de chantier.",
+     "o": "Ministères de l'Agriculture et de l'Eau, bureaux d'études, entreprises de travaux, projets financés par les bailleurs.",
+     "k": "Les logiciels de cartographie (SIG, comme QGIS, gratuit) sont très appréciés : apprenez-les pendant vos études.",
+     "ecs": [
+      "Institut 2iE",
+      "ENSA, École Nationale Supérieure d'Agriculture",
+      "INP-HB,",
+      "IPR/IFRA,"
+     ],
+     "lk": [
+      [
+       "IWMI, Institut international de gestion de l'eau",
+       "https://www.iwmi.org/"
+      ],
+      [
+       "FAO : terres, sols et eau",
+       "https://www.fao.org/land-water/"
+      ]
+     ]
     },
     {
      "n": "Eaux, forêts et environnement",
@@ -486,7 +880,28 @@
      "met": "Ingénieur des eaux et forêts, chargé d'environnement, expert climat",
      "b": 1,
      "u": 2,
-     "dem": 2
+     "dem": 2,
+     "d": "On protège et gère les forêts, les parcs, la faune et l'eau : reboisement, lutte contre la désertification, surveillance des aires protégées, crédits carbone.",
+     "e": "Concours des écoles des eaux et forêts (souvent paramilitaires) ou licence et master en environnement. Ingénieur des eaux et forêts : bac + 5.",
+     "c": "Écologie, résistance physique, cartographie, sens du dialogue avec les communautés.",
+     "o": "Administrations des eaux et forêts, parcs nationaux, ONG de conservation, entreprises forestières, projets climat.",
+     "k": "Les projets climat et carbone se développent vite : ajoutez une formation courte sur le sujet à votre diplôme.",
+     "ecs": [
+      "ENEF,",
+      "ISABEE Bertoua,",
+      "IUT Bois,",
+      "UJLoG,"
+     ],
+     "lk": [
+      [
+       "CIFOR-ICRAF (recherche sur les forêts et l'agroforesterie)",
+       "https://www.cifor-icraf.org/"
+      ],
+      [
+       "UICN, Union internationale pour la conservation de la nature",
+       "https://www.iucn.org/"
+      ]
+     ]
     },
     {
      "n": "Agrobusiness et économie agricole",
@@ -494,7 +909,28 @@
      "met": "Gestionnaire d'exploitation, commercial agro-industrie, chargé de crédit agricole",
      "b": 1,
      "u": 3,
-     "dem": 2
+     "dem": 2,
+     "d": "On gère l'agriculture comme une entreprise : financer, produire, transformer, vendre et exporter. C'est aussi le domaine de ceux qui créent leur propre exploitation ou leur société agricole.",
+     "e": "Licence ou master en économie agricole, agrobusiness ou gestion, ou ingénieur agronome complété par une formation en gestion.",
+     "c": "Gestion, comptabilité, marketing, négociation, connaissance des filières (cacao, coton, anacarde, maraîchage).",
+     "o": "Agro-industries, banques agricoles, coopératives, exportateurs, projets, sa propre entreprise.",
+     "k": "Avant de créer une exploitation, faites un petit essai sur une saison et calculez vos coûts réels : beaucoup échouent faute de plan de vente.",
+     "ecs": [
+      "INP-HB,",
+      "UDOC,",
+      "Egerton",
+      "UDS, University for Development Studies"
+     ],
+     "lk": [
+      [
+       "FIDA, Fonds international de développement agricole",
+       "https://www.ifad.org/"
+      ],
+      [
+       "AGRA (transformation agricole en Afrique)",
+       "https://agra.org/"
+      ]
+     ]
     }
    ],
    "sal": [
@@ -630,7 +1066,26 @@
      "met": "Avocat d'affaires, pénaliste, avocat en droit du travail",
      "b": 0,
      "u": 2,
-     "dem": 2
+     "dem": 2,
+     "d": "L'avocat conseille et défend ses clients devant les tribunaux : particuliers, entreprises, parfois l'État. Il peut plaider (pénal, famille, travail) ou faire surtout du conseil aux entreprises (droit des affaires OHADA).",
+     "e": "Licence et master en droit (bac + 5), puis examen ou concours d'entrée au barreau (CAPA ou équivalent selon le pays) et 2 à 3 ans de stage chez un avocat.",
+     "c": "Expression orale et écrite, logique, mémoire, résistance au stress, sens de l'éthique.",
+     "o": "Cabinets d'avocats, à son compte, services juridiques d'entreprise après quelques années.",
+     "k": "Les premières années sont souvent mal payées : choisissez votre cabinet de stage pour ce qu'il vous apprend, pas seulement pour le salaire.",
+     "ecs": [
+      "UCAD,",
+      "UFHB,",
+      "UY2,",
+      "USJPB,",
+      "UOB,",
+      "UL, Université de Lomé"
+     ],
+     "lk": [
+      [
+       "OHADA (droit des affaires commun à 17 pays)",
+       "https://www.ohada.org/"
+      ]
+     ]
     },
     {
      "n": "Magistrature",
@@ -638,7 +1093,27 @@
      "met": "Juge, procureur, greffier",
      "b": 0,
      "u": 2,
-     "dem": 1
+     "dem": 1,
+     "d": "Le magistrat rend la justice (juge) ou mène les poursuites au nom de la société (procureur). C'est un métier de la fonction publique, avec un statut protégé et de lourdes responsabilités.",
+     "e": "Master en droit, puis concours d'entrée à l'école nationale de la magistrature ou à l'ENA section magistrature, 2 à 3 ans de formation payée.",
+     "c": "Impartialité, rigueur, capacité de travail, écriture juridique, sang-froid.",
+     "o": "Tribunaux, cours d'appel, ministère de la Justice, cours communautaires.",
+     "k": "Les concours sont très sélectifs : préparez-les dès le master, en lisant la jurisprudence et en vous entraînant aux épreuves écrites.",
+     "ecs": [
+      "ENAM,",
+      "ENFJ,",
+      "ENA, École Nationale d'Administration"
+     ],
+     "lk": [
+      [
+       "ERSUMA, École régionale supérieure de la magistrature (OHADA)",
+       "https://www.ohada.org/ersuma-en-bref/"
+      ],
+      [
+       "OHADA",
+       "https://www.ohada.org/"
+      ]
+     ]
     },
     {
      "n": "Notariat et huissier",
@@ -646,7 +1121,24 @@
      "met": "Notaire, clerc de notaire, huissier de justice",
      "b": 1,
      "u": 3,
-     "dem": 1
+     "dem": 1,
+     "d": "Le notaire rédige et garantit les actes importants : ventes de terrains et de maisons, successions, contrats de mariage, création de sociétés. Le commissaire de justice (huissier) fait exécuter les décisions de justice.",
+     "e": "Master en droit (souvent droit privé ou notarial), puis stage de plusieurs années et examen professionnel. Le nombre d'offices est limité par l'État.",
+     "c": "Précision, discrétion, rédaction, connaissance du droit foncier et de la famille.",
+     "o": "Études de notaire et d'huissier, comme clerc d'abord, puis comme titulaire d'un office.",
+     "k": "Commencez comme clerc dans une étude : c'est la voie normale et cela permet de voir si le métier vous plaît.",
+     "ecs": [
+      "UCAD,",
+      "UFHB,",
+      "UY2,",
+      "UAC, Université d'Abomey-Calavi"
+     ],
+     "lk": [
+      [
+       "UINL, Union internationale du notariat",
+       "https://www.uinl.org/"
+      ]
+     ]
     },
     {
      "n": "Juriste d'entreprise et conformité",
@@ -654,7 +1146,28 @@
      "met": "Juriste d'entreprise, chargé de conformité, juriste bancaire",
      "b": 1,
      "u": 3,
-     "dem": 2
+     "dem": 2,
+     "d": "Le juriste d'entreprise sécurise les contrats, les litiges et les règles de l'entreprise. Le chargé de conformité vérifie que la banque ou l'entreprise respecte la loi, notamment contre le blanchiment d'argent.",
+     "e": "Master en droit des affaires, droit bancaire ou droit OHADA. Les certifications en conformité sont un plus.",
+     "c": "Rédaction de contrats, droit OHADA, anglais juridique, rigueur, travail avec les financiers.",
+     "o": "Banques, assurances, télécoms, mines, grandes entreprises, cabinets de conseil.",
+     "k": "La conformité anti-blanchiment recrute beaucoup dans les banques : c'est une bonne porte d'entrée pour un jeune juriste.",
+     "ecs": [
+      "CESAG",
+      "UCAD,",
+      "UY2,",
+      "Strathmore"
+     ],
+     "lk": [
+      [
+       "OHADA",
+       "https://www.ohada.org/"
+      ],
+      [
+       "GIABA (lutte contre le blanchiment en Afrique de l'Ouest)",
+       "https://www.giaba.org/"
+      ]
+     ]
     },
     {
      "n": "Fiscalité et douane",
@@ -662,7 +1175,27 @@
      "met": "Fiscaliste, inspecteur des impôts, inspecteur des douanes",
      "b": 1,
      "u": 3,
-     "dem": 2
+     "dem": 2,
+     "d": "On s'occupe des impôts et des taxes : calculer, contrôler, conseiller. Les douaniers contrôlent les marchandises aux frontières et dans les ports et collectent les droits de douane.",
+     "e": "Licence ou master en droit, économie ou fiscalité. Pour l'État : concours des impôts ou des douanes (niveau bac + 3 ou bac + 5 selon le grade).",
+     "c": "Chiffres et droit, rigueur, intégrité, connaissance des lois de finances.",
+     "o": "Administrations fiscales et douanières, cabinets de conseil fiscal, services financiers des entreprises.",
+     "k": "Le conseil fiscal en cabinet paie bien : un master en fiscalité et un bon niveau d'anglais aident beaucoup.",
+     "ecs": [
+      "ENAM,",
+      "ENA, École Nationale d'Administration",
+      "CESAG"
+     ],
+     "lk": [
+      [
+       "OMD, Organisation mondiale des douanes",
+       "https://www.wcoomd.org/"
+      ],
+      [
+       "ATAF, Forum sur l'administration fiscale africaine",
+       "https://www.ataftax.org/"
+      ]
+     ]
     },
     {
      "n": "Relations internationales et administration",
@@ -670,7 +1203,27 @@
      "met": "Diplomate, administrateur civil, chargé de programme, analyste politique",
      "b": 0,
      "u": 2,
-     "dem": 1
+     "dem": 1,
+     "d": "On travaille sur les relations entre États et organisations : traités, négociations, coopération, droits humains. Les postes se trouvent surtout dans les ministères et les organisations internationales.",
+     "e": "Master en relations internationales, droit international ou science politique. Les grands postes passent souvent par des concours (diplomatie) ou des programmes jeunes professionnels.",
+     "c": "Anglais et français excellents, rédaction, culture générale, diplomatie, patience.",
+     "o": "Ministères des Affaires étrangères, Union africaine, CEDEAO, CEMAC, ONU, ONG, ambassades.",
+     "k": "Le programme des Volontaires des Nations unies et les stages des organisations internationales sont souvent la première marche.",
+     "ecs": [
+      "IRIC,",
+      "Université Senghor",
+      "Pan African University"
+     ],
+     "lk": [
+      [
+       "Union africaine",
+       "https://au.int/"
+      ],
+      [
+       "Volontaires des Nations unies",
+       "https://www.unv.org/"
+      ]
+     ]
     }
    ],
    "sal": [
@@ -806,7 +1359,30 @@
      "met": "Comptable, auditeur, expert-comptable, contrôleur de gestion",
      "b": 1,
      "u": 3,
-     "dem": 2
+     "dem": 2,
+     "d": "Le comptable enregistre les opérations et prépare les comptes. L'auditeur vérifie que ces comptes sont justes. Dans l'espace OHADA, tout le monde utilise le même système comptable, le SYSCOHADA.",
+     "e": "Bac G2 ou toutes séries. BTS en comptabilité (bac + 2), licence puis master en comptabilité-contrôle-audit. Le diplôme d'expert-comptable ou l'ACCA ouvre les meilleurs postes.",
+     "c": "Rigueur, Excel, logiciels comptables, honnêteté, respect des délais.",
+     "o": "Cabinets d'audit, entreprises de toutes tailles, banques, ONG, administrations.",
+     "k": "L'automatisation remplace la saisie simple : visez l'analyse, le contrôle de gestion ou l'audit plutôt que la seule saisie.",
+     "ecs": [
+      "CESAG",
+      "INSG,",
+      "ISCAE,",
+      "ESSEC Douala,",
+      "BAC, Botswana Accountancy College",
+      "ZCASU,"
+     ],
+     "lk": [
+      [
+       "ACCA (certification comptable internationale)",
+       "https://www.accaglobal.com/"
+      ],
+      [
+       "PAFA, Fédération panafricaine des comptables",
+       "https://www.pafa.org.za/"
+      ]
+     ]
     },
     {
      "n": "Banque et assurance",
@@ -814,7 +1390,32 @@
      "met": "Chargé de clientèle, analyste crédit, gestionnaire de risques, actuaire",
      "b": 1,
      "u": 3,
-     "dem": 2
+     "dem": 2,
+     "d": "On vend et gère des produits financiers : comptes, crédits, mobile money, assurances. Les métiers vont du conseiller clientèle à l'analyste crédit, au gestionnaire de risques ou au souscripteur en assurance.",
+     "e": "Licence ou master en banque, finance, assurance ou gestion. Certaines écoles régionales sont liées aux banques centrales (par exemple le CESAG avec la BCEAO).",
+     "c": "Sens commercial, chiffres, réglementation bancaire, présentation soignée, discrétion.",
+     "o": "Banques, microfinances, compagnies d'assurance, fintech, banques centrales (sur concours).",
+     "k": "Les concours des banques centrales (BCEAO, BEAC) sont très recherchés : surveillez leurs annonces chaque année.",
+     "ecs": [
+      "CESAG",
+      "ESSEC Douala,",
+      "IRIC,",
+      "Strathmore"
+     ],
+     "lk": [
+      [
+       "BCEAO (Banque centrale des États de l'Afrique de l'Ouest)",
+       "https://www.bceao.int/"
+      ],
+      [
+       "BEAC (Banque des États de l'Afrique centrale)",
+       "https://www.beac.int/"
+      ],
+      [
+       "CIMA (Conférence interafricaine des marchés d'assurances)",
+       "https://cima-afrique.org/"
+      ]
+     ]
     },
     {
      "n": "Marketing et vente",
@@ -822,7 +1423,24 @@
      "met": "Commercial, chef de produit, responsable marketing",
      "b": 1,
      "u": 2,
-     "dem": 2
+     "dem": 2,
+     "d": "On fait vendre : comprendre les clients, fixer les prix, créer les campagnes, animer une équipe de vendeurs. C'est un domaine où les résultats se voient vite, et souvent payés avec des primes.",
+     "e": "Bac toutes séries. BTS ou licence en marketing ou commerce, master pour les postes de responsable marketing.",
+     "c": "Aisance relationnelle, persuasion, créativité, analyse des ventes, résistance aux refus.",
+     "o": "Brasseries, télécoms, grande distribution, banques, agences, distributeurs, et toutes les entreprises qui vendent.",
+     "k": "Un premier poste de commercial terrain est souvent la meilleure école : on y apprend ce que pensent vraiment les clients.",
+     "ecs": [
+      "ESSEC Douala,",
+      "ESSEC Garoua,",
+      "INSG,",
+      "UPSA,"
+     ],
+     "lk": [
+      [
+       "HubSpot Academy (vente et marketing, gratuit)",
+       "https://academy.hubspot.com/"
+      ]
+     ]
     },
     {
      "n": "Ressources humaines",
@@ -830,7 +1448,23 @@
      "met": "Chargé de recrutement, gestionnaire de paie, responsable RH",
      "b": 1,
      "u": 2,
-     "dem": 1
+     "dem": 1,
+     "d": "On gère les personnes : recrutement, contrats, paie, formation, relations avec les syndicats, bien-être au travail.",
+     "e": "Licence ou master en gestion des ressources humaines, droit social ou psychologie du travail.",
+     "c": "Écoute, discrétion, droit du travail, organisation, Excel et logiciels de paie.",
+     "o": "Entreprises moyennes et grandes, cabinets de recrutement, administrations, ONG.",
+     "k": "La paie et le droit du travail sont les compétences les plus demandées au début : maîtrisez-les avant de viser la stratégie RH.",
+     "ecs": [
+      "CESAG",
+      "INSG,",
+      "MU, Mzumbe University"
+     ],
+     "lk": [
+      [
+       "OIT, Organisation internationale du travail",
+       "https://www.ilo.org/"
+      ]
+     ]
     },
     {
      "n": "Logistique et transport",
@@ -838,7 +1472,27 @@
      "met": "Agent de transit, logisticien, responsable des achats, supply chain manager",
      "b": 1,
      "u": 3,
-     "dem": 2
+     "dem": 2,
+     "d": "On organise le transport et le stockage des marchandises : ports, entrepôts, camions, transit et dédouanement. Avec la ZLECAf, le commerce entre pays africains doit beaucoup augmenter.",
+     "e": "BTS ou licence en logistique, transport ou transit, master pour la gestion de la chaîne d'approvisionnement.",
+     "c": "Organisation, anticipation, Excel, connaissance des procédures douanières, anglais.",
+     "o": "Ports, transitaires, compagnies maritimes, entreprises minières, grande distribution, ONG humanitaires.",
+     "k": "Les ONG humanitaires et les mines ont de grands besoins en logistique : c'est une piste souvent oubliée.",
+     "ecs": [
+      "ESTLC,",
+      "HICM / HITL,",
+      "ENSTMO,"
+     ],
+     "lk": [
+      [
+       "FIATA, Fédération internationale des transitaires",
+       "https://fiata.org/"
+      ],
+      [
+       "ZLECAf, Zone de libre-échange continentale africaine",
+       "https://au-afcfta.org/"
+      ]
+     ]
     },
     {
      "n": "Finance de marché et microfinance",
@@ -846,7 +1500,28 @@
      "met": "Analyste financier, agent de crédit, trésorier",
      "b": 1,
      "u": 3,
-     "dem": 2
+     "dem": 2,
+     "d": "La finance de marché gère l'argent investi en bourse et les emprunts des États et des entreprises. La microfinance prête de petites sommes aux commerçants, aux agriculteurs et aux femmes entrepreneures.",
+     "e": "Master en finance (bac + 5). Pour la finance de marché, un bon niveau en mathématiques et des certifications comme le CFA aident beaucoup.",
+     "c": "Mathématiques financières, Excel avancé, anglais, sang-froid, éthique.",
+     "o": "Sociétés de gestion et d'intermédiation, BRVM et bourses régionales, banques d'affaires, institutions de microfinance.",
+     "k": "Les places sont rares en finance de marché : la microfinance et l'analyse crédit sont des portes d'entrée plus larges.",
+     "ecs": [
+      "CESAG",
+      "WorldQuant",
+      "Strathmore",
+      "ENSEA,"
+     ],
+     "lk": [
+      [
+       "BRVM, Bourse régionale des valeurs mobilières",
+       "https://www.brvm.org/"
+      ],
+      [
+       "CFA Institute (certification en finance)",
+       "https://www.cfainstitute.org/"
+      ]
+     ]
     }
    ],
    "sal": [
@@ -1007,7 +1682,26 @@
      "met": "Ingénieur génie civil, conducteur de travaux, technicien BTP, géomètre",
      "b": 1,
      "u": 2,
-     "dem": 3
+     "dem": 3,
+     "d": "On conçoit et construit routes, ponts, immeubles, barrages et réseaux d'eau. Le technicien suit le chantier, l'ingénieur calcule les structures et dirige les projets.",
+     "e": "Bac C, D ou E. BTS ou DUT en génie civil pour être technicien, cycle d'ingénieur (bac + 5) sur concours pour concevoir.",
+     "c": "Mathématiques, physique, dessin technique, logiciels (AutoCAD), rigueur sur la sécurité.",
+     "o": "Entreprises du BTP, bureaux d'études, ministères des Travaux publics, projets d'infrastructure.",
+     "k": "Les grands chantiers recrutent souvent leurs techniciens parmi leurs stagiaires : visez un stage sur un vrai chantier.",
+     "ecs": [
+      "ENSTP,",
+      "Institut 2iE",
+      "EPT,",
+      "ENI-ABT,",
+      "ENSPY,",
+      "INP-HB,"
+     ],
+     "lk": [
+      [
+       "FIDIC, Fédération internationale des ingénieurs-conseils",
+       "https://fidic.org/"
+      ]
+     ]
     },
     {
      "n": "Électricité et énergies renouvelables",
@@ -1015,7 +1709,29 @@
      "met": "Électricien, ingénieur électricien, technicien solaire, ingénieur énergie",
      "b": 1,
      "u": 3,
-     "dem": 3
+     "dem": 3,
+     "d": "On produit et distribue l'électricité : centrales, lignes, installations dans les usines, et de plus en plus le solaire, l'éolien et les mini-réseaux pour les villages.",
+     "e": "Bac C, E ou F3. BTS ou DUT en électrotechnique, cycle ingénieur en génie électrique ou énergies renouvelables.",
+     "c": "Physique, électricité, sécurité, lecture de schémas, travail en hauteur parfois.",
+     "o": "Sociétés d'électricité, entreprises du solaire, industries, mines, bureaux d'études, projets d'électrification rurale.",
+     "k": "Le solaire hors réseau recrute beaucoup de techniciens : une formation courte certifiée peut suffire pour commencer.",
+     "ecs": [
+      "Institut 2iE",
+      "ENSPM,",
+      "EPT,",
+      "ITO,",
+      "ISTA,"
+     ],
+     "lk": [
+      [
+       "IRENA, Agence internationale pour les énergies renouvelables",
+       "https://www.irena.org/"
+      ],
+      [
+       "Sustainable Energy for All",
+       "https://www.seforall.org/"
+      ]
+     ]
     },
     {
      "n": "Mécanique et maintenance industrielle",
@@ -1023,7 +1739,24 @@
      "met": "Mécanicien, ingénieur maintenance, technicien industriel",
      "b": 1,
      "u": 2,
-     "dem": 2
+     "dem": 2,
+     "d": "On fait fonctionner et on répare les machines : usines, groupes électrogènes, engins de chantier, véhicules, équipements miniers.",
+     "e": "Bac E, F1 ou C. BTS ou DUT en maintenance industrielle ou mécanique, cycle ingénieur pour la conception.",
+     "c": "Mécanique, hydraulique, diagnostic des pannes, sécurité, habileté manuelle.",
+     "o": "Usines, mines, brasseries, cimenteries, ports, sociétés de transport.",
+     "k": "Les mines paient bien les mécaniciens qualifiés : la maîtrise des engins lourds est un vrai atout.",
+     "ecs": [
+      "ITO,",
+      "IUT Douala,",
+      "ISTA,",
+      "ENI-ABT,"
+     ],
+     "lk": [
+      [
+       "ASME (ingénierie mécanique, ressources)",
+       "https://www.asme.org/"
+      ]
+     ]
     },
     {
      "n": "Pétrole, gaz et mines",
@@ -1031,7 +1764,26 @@
      "met": "Ingénieur pétrole, géologue, ingénieur des mines, technicien offshore",
      "b": 2,
      "u": 3,
-     "dem": 1
+     "dem": 1,
+     "d": "On cherche, extrait et transforme les ressources du sous-sol : pétrole, gaz, or, bauxite, manganèse. Les métiers vont du géologue au foreur, à l'ingénieur de production et à l'environnement.",
+     "e": "Bac C ou D. Licence en géologie puis master, ou cycle ingénieur en mines ou pétrole (bac + 5).",
+     "c": "Géologie, physique, chimie, résistance au travail en site isolé, anglais technique.",
+     "o": "Compagnies pétrolières et minières, sous-traitants, ministères des Mines, bureaux d'études environnementales.",
+     "k": "Le secteur dépend des prix mondiaux : gardez une compétence transférable (environnement, maintenance, sécurité).",
+     "ecs": [
+      "EMIG,",
+      "ENSMIP,",
+      "EGEM,",
+      "INSPM,",
+      "UMaT,",
+      "INP-HB,"
+     ],
+     "lk": [
+      [
+       "SPE, Society of Petroleum Engineers",
+       "https://www.spe.org/"
+      ]
+     ]
     },
     {
      "n": "Architecture et urbanisme",
@@ -1039,7 +1791,27 @@
      "met": "Architecte, urbaniste, dessinateur projeteur",
      "b": 1,
      "u": 2,
-     "dem": 2
+     "dem": 2,
+     "d": "L'architecte dessine les bâtiments, l'urbaniste organise la ville : quartiers, transports, espaces publics. Les villes africaines grandissent très vite, ce qui crée des besoins énormes.",
+     "e": "Bac C, D ou E. Environ 5 à 6 ans d'études d'architecture (par exemple à l'EAMAU de Lomé), puis inscription à l'ordre des architectes pour exercer.",
+     "c": "Dessin, créativité, logiciels (AutoCAD, Revit, SketchUp), sens de l'espace, connaissance des normes.",
+     "o": "Cabinets d'architecture, bureaux d'études, mairies, ministères de l'Urbanisme, promoteurs immobiliers.",
+     "k": "Construisez un portfolio dès la première année : maquettes, plans, rendus 3D.",
+     "ecs": [
+      "EAMAU,",
+      "ESSUT,",
+      "ARU,"
+     ],
+     "lk": [
+      [
+       "UIA, Union internationale des architectes",
+       "https://www.uia-architectes.org/"
+      ],
+      [
+       "ONU-Habitat",
+       "https://unhabitat.org/"
+      ]
+     ]
     },
     {
      "n": "Télécoms et électronique",
@@ -1047,7 +1819,25 @@
      "met": "Ingénieur télécoms, technicien radio, électronicien",
      "b": 1,
      "u": 3,
-     "dem": 2
+     "dem": 2,
+     "d": "On conçoit et entretient les équipements électroniques et de télécommunication : antennes, fibre, satellites, objets connectés.",
+     "e": "Bac C, E ou F2. BTS ou DUT en électronique ou télécoms, cycle ingénieur en télécommunications.",
+     "c": "Électronique, physique des ondes, réseaux, programmation de base.",
+     "o": "Opérateurs télécoms, équipementiers, entreprises de maintenance, régulateurs des télécoms.",
+     "k": "Les compétences en fibre optique et en réseaux mobiles 4G/5G sont très recherchées.",
+     "ecs": [
+      "ESMT,",
+      "SUP'PTIC,",
+      "INPTIC,",
+      "SUP'COM,",
+      "INPT,"
+     ],
+     "lk": [
+      [
+       "UIT, Union internationale des télécommunications",
+       "https://www.itu.int/"
+      ]
+     ]
     }
    ],
    "sal": [
@@ -1207,7 +1997,26 @@
      "met": "Instituteur, directeur d'école",
      "b": 1,
      "u": 1,
-     "dem": 2
+     "dem": 2,
+     "d": "L'instituteur apprend aux enfants à lire, écrire et compter. C'est le métier qui touche le plus d'enfants et dont les besoins restent énormes, surtout dans les zones rurales.",
+     "e": "Bac toutes séries (parfois BEPC selon le pays), concours d'entrée en école normale d'instituteurs, 1 à 2 ans de formation. Des recrutements de contractuels existent aussi.",
+     "c": "Patience, autorité bienveillante, clarté, créativité, santé.",
+     "o": "Écoles publiques, écoles privées et confessionnelles, ONG d'éducation, cours de soutien.",
+     "k": "Une affectation en zone rurale est fréquente au début : renseignez-vous sur les primes et les possibilités de mutation.",
+     "ecs": [
+      "Écoles normales supérieures (ENS)",
+      "ENS, École Normale Supérieure"
+     ],
+     "lk": [
+      [
+       "CONFEMEN et PASEC (éducation dans les pays francophones)",
+       "https://www.confemen.org/"
+      ],
+      [
+       "UNESCO : éducation",
+       "https://www.unesco.org/en/education"
+      ]
+     ]
     },
     {
      "n": "Enseignement secondaire",
@@ -1215,7 +2024,29 @@
      "met": "Professeur de collège ou de lycée, professeur d'enseignement technique",
      "b": 1,
      "u": 2,
-     "dem": 2
+     "dem": 2,
+     "d": "Le professeur de collège et de lycée enseigne une matière : mathématiques, français, anglais, SVT, histoire… Les professeurs de sciences et de mathématiques manquent dans beaucoup de pays.",
+     "e": "Licence dans la matière, puis concours d'entrée en école normale supérieure (ENS) pour devenir professeur certifié. Le privé recrute aussi des vacataires.",
+     "c": "Maîtrise de la matière, clarté, gestion d'une classe nombreuse, préparation des cours.",
+     "o": "Collèges et lycées publics et privés, cours du soir, plateformes de soutien en ligne.",
+     "k": "Les professeurs de mathématiques, physique et anglais trouvent le plus facilement des heures dans le privé en plus de leur poste.",
+     "ecs": [
+      "ENS Yaoundé,",
+      "ENSup,",
+      "ENS, École Normale Supérieure",
+      "ENS Maroua,",
+      "Écoles normales supérieures (ENS)"
+     ],
+     "lk": [
+      [
+       "IFADEM (formation des enseignants, Francophonie)",
+       "https://www.ifadem.org/"
+      ],
+      [
+       "Khan Academy (ressources gratuites)",
+       "https://www.khanacademy.org/"
+      ]
+     ]
     },
     {
      "n": "Enseignement supérieur et recherche",
@@ -1223,7 +2054,27 @@
      "met": "Assistant, maître de conférences, professeur, chercheur",
      "b": 0,
      "u": 2,
-     "dem": 1
+     "dem": 1,
+     "d": "L'enseignant-chercheur donne des cours à l'université et fait de la recherche : articles, projets, encadrement de mémoires et de thèses.",
+     "e": "Master puis doctorat (bac + 8), recrutement sur dossier. La carrière avance avec l'inscription sur les listes d'aptitude du CAMES (maître-assistant, maître de conférences, professeur).",
+     "c": "Curiosité, rigueur scientifique, écriture, anglais, persévérance.",
+     "o": "Universités publiques et privées, centres de recherche, organisations internationales.",
+     "k": "Visez une thèse financée (bourse doctorale) : écrire une thèse sans financement est très difficile.",
+     "ecs": [
+      "AIMS,",
+      "Pan African University",
+      "Université Senghor"
+     ],
+     "lk": [
+      [
+       "CAMES (carrières universitaires)",
+       "https://www.lecames.org/"
+      ],
+      [
+       "AUF, Agence universitaire de la Francophonie",
+       "https://www.auf.org/"
+      ]
+     ]
     },
     {
      "n": "Formation professionnelle",
@@ -1231,7 +2082,28 @@
      "met": "Formateur, ingénieur pédagogique",
      "b": 1,
      "u": 2,
-     "dem": 2
+     "dem": 2,
+     "d": "Le formateur enseigne un métier pratique : électricité, couture, mécanique, informatique, agriculture. Ce domaine grandit, car les États veulent plus de jeunes formés à des métiers concrets.",
+     "e": "Une expérience solide dans le métier, plus une formation de formateur. Pour l'État : écoles normales d'enseignement technique (ENSET, ENETP) sur concours.",
+     "c": "Maîtrise pratique du métier, pédagogie, patience, sécurité.",
+     "o": "Lycées techniques, centres de formation professionnelle, entreprises, ONG, projets d'insertion des jeunes.",
+     "k": "Gardez un pied dans la pratique du métier : les apprenants respectent un formateur qui sait vraiment faire.",
+     "ecs": [
+      "ENSET Douala,",
+      "ENETP,",
+      "ENSET, École Normale Supérieure de l'Enseignement Technique",
+      "ENSET Ebolowa,"
+     ],
+     "lk": [
+      [
+       "UNESCO-UNEVOC (enseignement technique et professionnel)",
+       "https://unevoc.unesco.org/"
+      ],
+      [
+       "OIT : compétences et emploi",
+       "https://www.ilo.org/"
+      ]
+     ]
     },
     {
      "n": "Orientation et éducation spécialisée",
@@ -1239,7 +2111,26 @@
      "met": "Conseiller d'orientation, éducateur spécialisé",
      "b": 1,
      "u": 2,
-     "dem": 1
+     "dem": 1,
+     "d": "Le conseiller d'orientation aide les élèves à choisir leur voie. L'éducateur spécialisé accompagne les enfants en difficulté ou en situation de handicap (surdité, cécité, troubles d'apprentissage).",
+     "e": "Licence en psychologie ou sciences de l'éducation, puis concours de conseiller d'orientation ou formation d'éducateur spécialisé (2 à 3 ans).",
+     "c": "Écoute, psychologie, patience, connaissance des études et des métiers.",
+     "o": "Établissements scolaires, centres d'orientation, écoles spécialisées, ONG, services sociaux.",
+     "k": "La langue des signes et le braille sont des compétences rares et très utiles dans ce domaine.",
+     "ecs": [
+      "UPN,",
+      "Écoles normales supérieures (ENS)"
+     ],
+     "lk": [
+      [
+       "UNICEF : éducation",
+       "https://www.unicef.org/education"
+      ],
+      [
+       "Humanité & Inclusion (éducation inclusive)",
+       "https://www.hi.org/"
+      ]
+     ]
     },
     {
      "n": "Éducation numérique",
@@ -1247,7 +2138,28 @@
      "met": "Concepteur de cours en ligne, créateur de contenu éducatif",
      "b": 1,
      "u": 2,
-     "dem": 2
+     "dem": 2,
+     "d": "On crée et gère des cours en ligne, des vidéos et des plateformes d'apprentissage. Le domaine mélange pédagogie et numérique, et s'est beaucoup développé depuis 2020.",
+     "e": "Licence en sciences de l'éducation, en informatique ou en communication, complétée par des formations en ingénierie pédagogique numérique.",
+     "c": "Pédagogie, outils numériques (Moodle, vidéo, Canva), écriture claire, sens de l'organisation.",
+     "o": "Universités numériques, écoles, entreprises de formation, ONG, start-up de l'éducation (edtech).",
+     "k": "Créez un petit cours en ligne gratuit sur un sujet que vous maîtrisez : il servira de vitrine.",
+     "ecs": [
+      "UN-CHK,",
+      "UVCI,",
+      "UV-BF,",
+      "UNT,"
+     ],
+     "lk": [
+      [
+       "UNESCO : technologies et IA dans l'éducation",
+       "https://www.unesco.org/en/digital-education"
+      ],
+      [
+       "Moodle (plateforme libre de cours en ligne)",
+       "https://moodle.org/"
+      ]
+     ]
     }
    ],
    "sal": [
@@ -1395,7 +2307,27 @@
      "met": "Journaliste, reporter, présentateur, rédacteur en chef",
      "b": 1,
      "u": 1,
-     "dem": 1
+     "dem": 1,
+     "d": "Le journaliste cherche, vérifie et raconte l'information, en presse écrite, radio, télévision ou en ligne. La radio reste le média le plus écouté dans beaucoup de pays africains.",
+     "e": "Licence ou master en journalisme (école de journalisme sur concours, comme l'ESSTIC à Yaoundé), ou une autre licence complétée par des stages en rédaction.",
+     "c": "Curiosité, écriture, vérification des faits, courage, aisance à l'oral, culture générale.",
+     "o": "Radios, télévisions, journaux, sites d'information, agences de presse, correspondant pour des médias internationaux.",
+     "k": "Publiez régulièrement (blog, podcast, radio communautaire) : les rédactions recrutent ceux qui ont déjà prouvé qu'ils savent produire.",
+     "ecs": [
+      "ESSTIC / ASMAC,",
+      "RU, Rhodes University",
+      "UMA, Université de la Manouba"
+     ],
+     "lk": [
+      [
+       "CFI, agence française de développement des médias",
+       "https://cfi.fr/"
+      ],
+      [
+       "RSF, Reporters sans frontières",
+       "https://rsf.org/"
+      ]
+     ]
     },
     {
      "n": "Communication d'entreprise",
@@ -1403,7 +2335,23 @@
      "met": "Chargé de communication, attaché de presse, responsable communication",
      "b": 1,
      "u": 2,
-     "dem": 2
+     "dem": 2,
+     "d": "On gère l'image d'une entreprise ou d'une institution : relations avec la presse, événements, journal interne, communication de crise.",
+     "e": "Licence ou master en communication des organisations ou relations publiques.",
+     "c": "Écriture, organisation d'événements, relationnel, réactivité, sens politique.",
+     "o": "Entreprises, banques, télécoms, ministères, ONG, agences de relations publiques.",
+     "k": "Constituez-vous un carnet d'adresses de journalistes et de partenaires dès vos stages : c'est l'outil principal du métier.",
+     "ecs": [
+      "ESSTIC / ASMAC,",
+      "U-AUBEN,",
+      "UPSA,"
+     ],
+     "lk": [
+      [
+       "Global Alliance for Public Relations",
+       "https://www.globalalliancepr.org/"
+      ]
+     ]
     },
     {
      "n": "Communication digitale",
@@ -1411,7 +2359,27 @@
      "met": "Community manager, créateur de contenu, stratège digital",
      "b": 1,
      "u": 2,
-     "dem": 3
+     "dem": 3,
+     "d": "On communique sur Internet : réseaux sociaux, vidéos courtes, influenceurs, sites, newsletters. Les marques et les institutions y consacrent une part croissante de leur budget.",
+     "e": "BTS ou licence en communication ou marketing digital, complétés par des certificats gratuits (Google, Meta).",
+     "c": "Création de contenu, vidéo sur téléphone, écriture courte, analyse des statistiques, réactivité.",
+     "o": "Agences, marques, médias, ONG, personnalités, ou à son compte.",
+     "k": "Vos propres comptes sont votre vitrine : montrez une communauté que vous avez fait grandir.",
+     "ecs": [
+      "ESMT,",
+      "Limkokwing",
+      "U-AUBEN,"
+     ],
+     "lk": [
+      [
+       "Meta Blueprint (formation gratuite à la publicité Facebook et Instagram)",
+       "https://www.facebook.com/business/learn"
+      ],
+      [
+       "Google Skillshop",
+       "https://skillshop.withgoogle.com/"
+      ]
+     ]
     },
     {
      "n": "Audiovisuel et photo",
@@ -1419,7 +2387,27 @@
      "met": "Monteur vidéo, cameraman, photographe, réalisateur",
      "b": 1,
      "u": 2,
-     "dem": 2
+     "dem": 2,
+     "d": "On fabrique des images et des sons : tournage, montage, photo, son, réalisation de clips, de documentaires et de publicités. Nollywood et les plateformes de streaming ouvrent de nouveaux marchés.",
+     "e": "BTS ou licence en audiovisuel, école de cinéma, ou apprentissage auprès de professionnels. Le niveau pratique compte plus que le diplôme.",
+     "c": "Sens de l'image, maîtrise du matériel et des logiciels de montage, créativité, travail en équipe.",
+     "o": "Télévisions, maisons de production, agences, événements, plateformes, à son compte.",
+     "k": "Commencez avec un téléphone et un logiciel de montage gratuit : un court film bien fait vaut mieux que du matériel cher.",
+     "ecs": [
+      "ESSTIC / ASMAC,",
+      "IBA,",
+      "Limkokwing"
+     ],
+     "lk": [
+      [
+       "World Press Photo (photojournalisme)",
+       "https://www.worldpressphoto.org/"
+      ],
+      [
+       "CFI (formations aux médias)",
+       "https://cfi.fr/"
+      ]
+     ]
     },
     {
      "n": "Publicité et graphisme",
@@ -1427,7 +2415,23 @@
      "met": "Graphiste, directeur artistique, concepteur-rédacteur",
      "b": 1,
      "u": 2,
-     "dem": 2
+     "dem": 2,
+     "d": "Le graphiste crée logos, affiches, emballages et visuels. Le publicitaire imagine les campagnes qui font vendre.",
+     "e": "BTS ou licence en graphisme, arts appliqués ou publicité, ou école des beaux-arts. Le portfolio est décisif.",
+     "c": "Créativité, dessin, logiciels (Photoshop, Illustrator, Canva), écoute du client, respect des délais.",
+     "o": "Agences de publicité, imprimeries, médias, entreprises, à son compte, clients en ligne.",
+     "k": "Proposez des affiches gratuites à des associations au début : c'est un bon moyen de remplir un portfolio réel.",
+     "ecs": [
+      "IBA,",
+      "IBAF,",
+      "Limkokwing"
+     ],
+     "lk": [
+      [
+       "Canva Design School (cours gratuits)",
+       "https://www.canva.com/designschool/"
+      ]
+     ]
     }
    ],
    "sal": [
@@ -1547,7 +2551,27 @@
      "met": "Traducteur, interprète de conférence, réviseur",
      "b": 1,
      "u": 3,
-     "dem": 2
+     "dem": 2,
+     "d": "Le traducteur passe un texte d'une langue à une autre, l'interprète le fait à l'oral, en direct, lors de réunions et de conférences. L'Afrique, avec ses organisations régionales bilingues, en a grand besoin.",
+     "e": "Licence en langues, puis master de traduction ou d'interprétation (par exemple à l'ASTI de Buea). Les Nations unies recrutent par concours de langues.",
+     "c": "Excellente maîtrise de deux ou trois langues, culture générale, précision, concentration.",
+     "o": "Organisations internationales, ministères, entreprises, agences de traduction, à son compte.",
+     "k": "Le couple anglais-français est la base ; ajouter le portugais ou l'arabe ouvre beaucoup de portes en Afrique.",
+     "ecs": [
+      "ASTI,",
+      "ULSHB,",
+      "UB, University of Buea"
+     ],
+     "lk": [
+      [
+       "Carrières linguistiques aux Nations unies",
+       "https://languagecareers.un.org/"
+      ],
+      [
+       "AIIC, Association internationale des interprètes de conférence",
+       "https://aiic.org/"
+      ]
+     ]
     },
     {
      "n": "Langues étrangères",
@@ -1555,7 +2579,28 @@
      "met": "Professeur de langue, guide, assistant export, agent de centre d'appels",
      "b": 1,
      "u": 2,
-     "dem": 2
+     "dem": 2,
+     "d": "On étudie une langue étrangère en profondeur (anglais, allemand, espagnol, chinois, arabe…), sa littérature et sa culture. Les débouchés passent souvent par l'enseignement, le tourisme ou les entreprises internationales.",
+     "e": "Licence en langues étrangères appliquées ou en lettres, master pour enseigner au lycée (avec l'ENS) ou travailler en entreprise.",
+     "c": "Mémoire, aisance à l'oral, ouverture aux autres cultures, rédaction.",
+     "o": "Enseignement, centres culturels, tourisme, centres d'appels, entreprises internationales, ambassades.",
+     "k": "Ajoutez une compétence pratique (commerce, tourisme, informatique) : la langue seule ouvre moins de portes.",
+     "ecs": [
+      "ULSHB,",
+      "UCAD,",
+      "UFHB,",
+      "UL, Université de Lomé"
+     ],
+     "lk": [
+      [
+       "British Council",
+       "https://www.britishcouncil.org/"
+      ],
+      [
+       "Goethe-Institut",
+       "https://www.goethe.de/"
+      ]
+     ]
     },
     {
      "n": "Psychologie",
@@ -1563,7 +2608,24 @@
      "met": "Psychologue clinicien, psychologue du travail, conseiller",
      "b": 0,
      "u": 2,
-     "dem": 1
+     "dem": 1,
+     "d": "Le psychologue écoute et accompagne les personnes en souffrance, évalue les difficultés et aide les organisations (recrutement, climat au travail). La santé mentale devient une priorité en Afrique.",
+     "e": "Licence puis master en psychologie (clinique, du travail, de l'éducation). Le titre de psychologue demande en général bac + 5.",
+     "c": "Écoute, discrétion, équilibre personnel, éthique, rédaction de rapports.",
+     "o": "Hôpitaux, ONG, écoles, entreprises, cabinets de recrutement, cabinet privé.",
+     "k": "Le marché est encore petit : la psychologie du travail et l'humanitaire offrent souvent les premiers postes.",
+     "ecs": [
+      "UCAD,",
+      "UFHB,",
+      "UJKZ,",
+      "UL, Université de Lomé"
+     ],
+     "lk": [
+      [
+       "OMS : santé mentale",
+       "https://www.who.int/health-topics/mental-health"
+      ]
+     ]
     },
     {
      "n": "Sociologie et anthropologie",
@@ -1571,7 +2633,28 @@
      "met": "Chargé d'études, sociologue en ONG, enquêteur",
      "b": 0,
      "u": 1,
-     "dem": 1
+     "dem": 1,
+     "d": "On étudie la société : familles, villes, religions, inégalités, migrations. Les sociologues mènent des enquêtes qui aident les projets de développement à mieux comprendre les populations.",
+     "e": "Licence et master en sociologie ou anthropologie, doctorat pour la recherche.",
+     "c": "Enquêtes de terrain, entretiens, statistiques de base, rédaction, curiosité pour les gens.",
+     "o": "ONG, projets de développement, bureaux d'études, instituts de recherche, administrations sociales.",
+     "k": "Apprenez un logiciel d'enquête (KoboToolbox, gratuit) et les statistiques de base : les ONG le demandent presque toujours.",
+     "ecs": [
+      "UCAD,",
+      "UFHB,",
+      "UJKZ,",
+      "ULSHB,"
+     ],
+     "lk": [
+      [
+       "CODESRIA (recherche en sciences sociales en Afrique)",
+       "https://codesria.org/"
+      ],
+      [
+       "KoboToolbox (outil d'enquête gratuit)",
+       "https://www.kobotoolbox.org/"
+      ]
+     ]
     },
     {
      "n": "Histoire, géographie et patrimoine",
@@ -1579,7 +2662,24 @@
      "met": "Professeur, archiviste, cartographe, géomaticien",
      "b": 1,
      "u": 1,
-     "dem": 1
+     "dem": 1,
+     "d": "On étudie le passé et les territoires, et on protège le patrimoine : musées, archives, sites historiques, cartographie.",
+     "e": "Licence en histoire ou géographie, puis master. Les métiers du patrimoine demandent souvent un master spécialisé ; les géographes peuvent se spécialiser en cartographie (SIG).",
+     "c": "Lecture, rédaction, esprit critique, cartographie pour les géographes.",
+     "o": "Enseignement, musées, archives, ministères de la Culture, tourisme, bureaux d'études en aménagement.",
+     "k": "Pour les géographes, la cartographie numérique (SIG) est la compétence qui ouvre le plus d'emplois hors de l'enseignement.",
+     "ecs": [
+      "UCAD,",
+      "UFHB,",
+      "ULSHB,",
+      "Université Senghor"
+     ],
+     "lk": [
+      [
+       "UNESCO : patrimoine mondial",
+       "https://whc.unesco.org/"
+      ]
+     ]
     },
     {
      "n": "Tourisme et hôtellerie",
@@ -1587,7 +2687,22 @@
      "met": "Agent de voyage, réceptionniste, guide, gérant d'hôtel",
      "b": 1,
      "u": 2,
-     "dem": 2
+     "dem": 2,
+     "d": "On accueille les visiteurs : hôtels, restaurants, agences de voyages, guides, événements. Le tourisme africain se développe, du safari au tourisme culturel et d'affaires.",
+     "e": "BTS ou licence en tourisme ou hôtellerie, écoles hôtelières. L'expérience pratique (stages en hôtel) est essentielle.",
+     "c": "Langues étrangères, sens de l'accueil, présentation, organisation, résistance au stress.",
+     "o": "Hôtels, restaurants, agences de voyages, compagnies aériennes, parcs nationaux, offices de tourisme.",
+     "k": "Un stage dans un hôtel de chaîne internationale ouvre souvent des portes dans toute l'Afrique.",
+     "ecs": [
+      "USP,",
+      "HICM / HITL,"
+     ],
+     "lk": [
+      [
+       "ONU Tourisme",
+       "https://www.unwto.org/"
+      ]
+     ]
     }
    ],
    "sal": [
@@ -1712,7 +2827,28 @@
      "met": "Ingénieur statisticien économiste (ISE), ingénieur des travaux statistiques (ITS), data analyst",
      "b": 2,
      "u": 3,
-     "dem": 3
+     "dem": 3,
+     "d": "Le statisticien collecte et analyse les chiffres qui guident les décisions : recensements, enquêtes sur les ménages, prix, emploi, santé. Les ingénieurs statisticiens économistes (ISE) formés en Afrique sont très recherchés par les institutions.",
+     "e": "Bac C ou D avec de bonnes notes en mathématiques. Concours communs des écoles de statistique africaines (ENSEA Abidjan, ISSEA Yaoundé, ENSAE Dakar) : ingénieur des travaux statistiques (bac + 3) ou ingénieur statisticien économiste (bac + 5).",
+     "c": "Mathématiques, logiciels statistiques (R, Stata, Python), rigueur, rédaction de rapports.",
+     "o": "Instituts nationaux de statistique, banques centrales, ministères, Afristat, Banque mondiale, BAD, ONG, banques et assurances.",
+     "k": "Préparez les concours des écoles de statistique dès la terminale ou la licence : les annales sont publiées et l'entraînement fait la différence.",
+     "ecs": [
+      "ENSEA,",
+      "ISSEA,",
+      "ENSAE Sénégal",
+      "IFORD,"
+     ],
+     "lk": [
+      [
+       "Afristat (observatoire statistique de 22 pays africains)",
+       "https://www.afristat.org/"
+      ],
+      [
+       "Données ouvertes de la Banque mondiale",
+       "https://data.worldbank.org/"
+      ]
+     ]
     },
     {
      "n": "Actuariat",
@@ -1720,7 +2856,33 @@
      "met": "Actuaire, analyste risques",
      "b": 0,
      "u": 3,
-     "dem": 2
+     "dem": 2,
+     "d": "L'actuaire calcule les risques avec les mathématiques : combien doit coûter une assurance, combien une caisse de retraite doit mettre de côté, comment une banque se protège. Il y a très peu d'actuaires en Afrique, d'où des salaires élevés.",
+     "e": "Bac C fortement conseillé. Licence en mathématiques ou statistique, puis master en actuariat ou cycle d'ingénieur statisticien avec option actuariat. Le titre d'actuaire qualifié s'obtient ensuite par des examens professionnels internationaux.",
+     "c": "Mathématiques et probabilités très solides, programmation (R, Python, Excel avancé), droit des assurances, anglais.",
+     "o": "Compagnies d'assurance, caisses de retraite et de sécurité sociale, banques, cabinets de conseil, régulateurs (comme la CIMA).",
+     "k": "Les examens professionnels sont longs mais reconnus partout : commencez-les pendant le master pour gagner des années.",
+     "ecs": [
+      "ENSEA,",
+      "ISSEA,",
+      "ENSAE Sénégal",
+      "WorldQuant",
+      "AIMS,"
+     ],
+     "lk": [
+      [
+       "AAI, Association actuarielle internationale",
+       "https://www.actuaries.org/"
+      ],
+      [
+       "Institute and Faculty of Actuaries (examens reconnus)",
+       "https://www.actuaries.org.uk/"
+      ],
+      [
+       "CIMA (régulateur des assurances, 14 pays)",
+       "https://cima-afrique.org/"
+      ]
+     ]
     },
     {
      "n": "Économie",
@@ -1728,7 +2890,33 @@
      "met": "Économiste, analyste en banque centrale, chargé d'études",
      "b": 0,
      "u": 2,
-     "dem": 2
+     "dem": 2,
+     "d": "L'économiste étudie la croissance, les prix, l'emploi, le commerce et les politiques publiques. Il conseille les gouvernements, les banques et les entreprises.",
+     "e": "Licence et master en économie, doctorat pour la recherche et les grands postes internationaux. Les programmes régionaux comme ceux de l'AERC forment beaucoup d'économistes africains.",
+     "c": "Mathématiques, statistique, rédaction, esprit critique, anglais.",
+     "o": "Ministères des Finances et du Plan, banques centrales, BAD, CEA, FMI, Banque mondiale, banques, centres de recherche.",
+     "k": "Ajoutez à votre diplôme la maîtrise d'un logiciel d'analyse (Stata, R, Python) : c'est ce qui sépare les candidats.",
+     "ecs": [
+      "UCAD,",
+      "UFHB,",
+      "UY2,",
+      "UTS,",
+      "CESAG"
+     ],
+     "lk": [
+      [
+       "AERC, Consortium pour la recherche économique en Afrique",
+       "https://aercafrica.org/"
+      ],
+      [
+       "BAD, Banque africaine de développement",
+       "https://www.afdb.org/"
+      ],
+      [
+       "CEA, Commission économique pour l'Afrique",
+       "https://www.uneca.org/"
+      ]
+     ]
     },
     {
      "n": "Mathématiques et physique fondamentales",
@@ -1736,7 +2924,29 @@
      "met": "Enseignant, chercheur, ingénieur après une école",
      "b": 0,
      "u": 2,
-     "dem": 1
+     "dem": 1,
+     "d": "On étudie les mathématiques et la physique pour elles-mêmes, puis on les applique : recherche, enseignement, et de plus en plus finance, données, énergie et intelligence artificielle.",
+     "e": "Bac C. Licence et master en mathématiques ou physique, doctorat pour la recherche. Les instituts AIMS offrent des masters entièrement financés à des étudiants de tout le continent.",
+     "c": "Raisonnement abstrait, persévérance, programmation, anglais scientifique.",
+     "o": "Universités et lycées, recherche, banques et assurances, data science, énergie, météorologie.",
+     "k": "Les masters AIMS sont gratuits et réputés : déposez un dossier en dernière année de licence.",
+     "ecs": [
+      "AIMS,",
+      "UCAD,",
+      "UY1,",
+      "UNSTIM,",
+      "UJKZ,"
+     ],
+     "lk": [
+      [
+       "AIMS, Institut africain des sciences mathématiques",
+       "https://aims.ac/"
+      ],
+      [
+       "ICTP (centre international de physique théorique)",
+       "https://www.ictp.it/"
+      ]
+     ]
     },
     {
      "n": "Économie du développement",
@@ -1744,7 +2954,28 @@
      "met": "Chargé de suivi-évaluation, économiste de projet",
      "b": 0,
      "u": 3,
-     "dem": 2
+     "dem": 2,
+     "d": "On travaille sur la réduction de la pauvreté : conception et évaluation de projets, microfinance, éducation, santé, agriculture. C'est le cœur de métier des bailleurs, des ONG et des agences de l'ONU.",
+     "e": "Master en économie du développement, gestion de projets ou politiques publiques. L'Université Senghor et plusieurs universités africaines proposent des masters dédiés.",
+     "c": "Gestion de projet, suivi-évaluation, statistique, rédaction en anglais et en français.",
+     "o": "PNUD, Banque mondiale, BAD, agences de coopération, ONG, bureaux d'études, ministères du Plan.",
+     "k": "Le suivi-évaluation est un métier très demandé : une formation courte dans ce domaine renforce beaucoup un CV.",
+     "ecs": [
+      "Université Senghor",
+      "CESAG",
+      "Pan African University",
+      "IFORD,"
+     ],
+     "lk": [
+      [
+       "PNUD, Programme des Nations unies pour le développement",
+       "https://www.undp.org/"
+      ],
+      [
+       "CEA, Commission économique pour l'Afrique",
+       "https://www.uneca.org/"
+      ]
+     ]
     }
    ],
    "sal": [
@@ -1878,7 +3109,28 @@
      "met": "Électricien, installateur solaire, technicien de maintenance",
      "b": 2,
      "u": 2,
-     "dem": 3
+     "dem": 3,
+     "d": "L'électricien installe et répare l'électricité des maisons et des bureaux. Le solaire (panneaux, batteries, kits pour les villages) est en pleine croissance et recrute beaucoup.",
+     "e": "CAP, BEP, bac professionnel ou BT en électricité, ou apprentissage. Des formations courtes certifiées en solaire existent dans beaucoup de pays.",
+     "c": "Sécurité avant tout, lecture de schémas, calculs simples, travail soigné, honnêteté avec les clients.",
+     "o": "Entreprises du bâtiment, sociétés solaires, sociétés d'électricité, à son compte.",
+     "k": "Un électricien qui maîtrise aussi le solaire et le dimensionnement des batteries trouve beaucoup plus de chantiers.",
+     "ecs": [
+      "ISTA,",
+      "IUT Douala,",
+      "RP,",
+      "Instituts supérieurs d'enseignement professionnel"
+     ],
+     "lk": [
+      [
+       "GOGLA (association du solaire hors réseau)",
+       "https://www.gogla.org/"
+      ],
+      [
+       "IRENA (énergies renouvelables)",
+       "https://www.irena.org/"
+      ]
+     ]
     },
     {
      "n": "Froid et climatisation",
@@ -1886,7 +3138,23 @@
      "met": "Frigoriste, technicien en climatisation",
      "b": 2,
      "u": 2,
-     "dem": 3
+     "dem": 3,
+     "d": "Le frigoriste installe et entretient climatiseurs, chambres froides et réfrigérateurs. Avec la chaleur et la croissance des villes, la demande est forte et régulière.",
+     "e": "CAP, BT ou BTS en froid et climatisation, ou apprentissage. La manipulation des gaz réfrigérants demande une formation spécifique.",
+     "c": "Électricité, mécanique, diagnostic des pannes, respect des règles sur les gaz.",
+     "o": "Entreprises de climatisation, hôtels, hôpitaux, supermarchés, industrie alimentaire, à son compte.",
+     "k": "Les contrats d'entretien avec les entreprises donnent un revenu régulier : proposez-les en plus des dépannages.",
+     "ecs": [
+      "ISTA,",
+      "IUT Douala,",
+      "ITO,"
+     ],
+     "lk": [
+      [
+       "ONU Environnement OzonAction (bonnes pratiques du froid)",
+       "https://www.unep.org/ozonaction/"
+      ]
+     ]
     },
     {
      "n": "Mécanique auto, moto et engins",
@@ -1894,7 +3162,23 @@
      "met": "Mécanicien, électricien auto, diagnosticien",
      "b": 1,
      "u": 2,
-     "dem": 2
+     "dem": 2,
+     "d": "Le mécanicien entretient et répare voitures, motos, camions et engins. Les véhicules deviennent électroniques : le diagnostic par ordinateur devient indispensable.",
+     "e": "CAP, BT ou bac professionnel en mécanique automobile, ou apprentissage dans un garage. BTS pour l'après-vente et la gestion d'atelier.",
+     "c": "Habileté manuelle, diagnostic, électronique auto, honnêteté, résistance physique.",
+     "o": "Garages, concessionnaires, sociétés de transport, mines, entreprises de location, son propre garage.",
+     "k": "Apprenez la valise de diagnostic électronique : les mécaniciens qui la maîtrisent sont rares et mieux payés.",
+     "ecs": [
+      "ISTA,",
+      "ITO,",
+      "RP,"
+     ],
+     "lk": [
+      [
+       "OIT : apprentissage de qualité",
+       "https://www.ilo.org/"
+      ]
+     ]
     },
     {
      "n": "Bâtiment : maçonnerie, plomberie, carrelage",
@@ -1902,7 +3186,27 @@
      "met": "Maçon, plombier, carreleur, chef de chantier",
      "b": 1,
      "u": 2,
-     "dem": 2
+     "dem": 2,
+     "d": "Maçons, plombiers, carreleurs, peintres construisent et finissent les bâtiments. Les villes grandissent : un artisan sérieux, ponctuel et soigneux ne manque pas de travail.",
+     "e": "CAP ou BT en bâtiment, ou apprentissage auprès d'un patron. Un BTS permet de devenir chef de chantier.",
+     "c": "Force physique, précision, lecture de plans simples, ponctualité, respect des devis.",
+     "o": "Entreprises du BTP, particuliers, promoteurs, à son compte avec une équipe.",
+     "k": "Photographiez chaque chantier terminé et demandez un avis au client : c'est votre meilleure publicité.",
+     "ecs": [
+      "ENSTP,",
+      "ISTA,",
+      "Instituts supérieurs d'enseignement professionnel"
+     ],
+     "lk": [
+      [
+       "OIT : compétences et emploi",
+       "https://www.ilo.org/"
+      ],
+      [
+       "ONU-Habitat (logement et villes)",
+       "https://unhabitat.org/"
+      ]
+     ]
     },
     {
      "n": "Soudure, métallerie et menuiserie",
@@ -1910,7 +3214,23 @@
      "met": "Soudeur, métallier, menuisier, ébéniste",
      "b": 1,
      "u": 2,
-     "dem": 2
+     "dem": 2,
+     "d": "Le soudeur et le métallier fabriquent portails, charpentes métalliques et pièces industrielles. Le menuisier travaille le bois : meubles, portes, charpentes.",
+     "e": "CAP ou BT, ou apprentissage. Les certifications de soudure reconnues permettent de travailler dans le pétrole, les mines et à l'étranger.",
+     "c": "Habileté, précision, sécurité (protection des yeux et des mains), dessin technique.",
+     "o": "Ateliers, chantiers, industrie, mines, pétrole, son propre atelier.",
+     "k": "Une certification de soudeur reconnue internationalement peut multiplier le salaire, surtout dans le pétrole et les mines.",
+     "ecs": [
+      "ISTA,",
+      "IUT Bois,",
+      "ITO,"
+     ],
+     "lk": [
+      [
+       "IIW, Institut international de la soudure",
+       "https://iiwelding.org/"
+      ]
+     ]
     },
     {
      "n": "Couture, mode, coiffure et esthétique",
@@ -1918,7 +3238,22 @@
      "met": "Couturier, styliste, coiffeur, esthéticienne",
      "b": 1,
      "u": 2,
-     "dem": 2
+     "dem": 2,
+     "d": "Couturiers, stylistes, coiffeurs et esthéticiens vivent de leur savoir-faire et de leur clientèle. La mode africaine s'exporte et les réseaux sociaux permettent de vendre loin.",
+     "e": "Apprentissage auprès d'un maître, CAP, ou écoles privées de mode et d'esthétique. Une formation en gestion aide beaucoup pour tenir un salon ou un atelier.",
+     "c": "Créativité, habileté, sens du client, hygiène, gestion de l'argent.",
+     "o": "Ateliers, salons, marques de mode, hôtels et spas, vente en ligne, son propre commerce.",
+     "k": "Une page Instagram ou TikTok avec vos réalisations peut vous apporter plus de clients qu'une boutique bien placée.",
+     "ecs": [
+      "Limkokwing",
+      "IBA,"
+     ],
+     "lk": [
+      [
+       "ITC, Centre du commerce international (soutien aux petites entreprises)",
+       "https://intracen.org/"
+      ]
+     ]
     }
    ],
    "sal": [
@@ -2047,7 +3382,23 @@
      "met": "Administrateur civil, attaché d'administration, secrétaire d'administration",
      "b": 1,
      "u": 2,
-     "dem": 1
+     "dem": 1,
+     "d": "Les administrateurs civils font fonctionner l'État : préfectures, ministères, services publics. Ils préparent les décisions, gèrent le personnel et les budgets.",
+     "e": "Licence ou master (droit, économie, gestion, sciences politiques), puis concours d'entrée à l'école nationale d'administration (ENA ou ENAM). Formation payée de 2 à 3 ans.",
+     "c": "Culture générale, rédaction administrative, droit public, sens du service public.",
+     "o": "Ministères, préfectures, ambassades, établissements publics.",
+     "k": "Les concours administratifs demandent surtout de la méthode : entraînez-vous à la dissertation et à la note de synthèse.",
+     "ecs": [
+      "ENAM,",
+      "ENA, École Nationale d'Administration",
+      "GIMPA,"
+     ],
+     "lk": [
+      [
+       "CAFRAD, Centre africain de formation et de recherche administratives",
+       "https://cafrad.io/"
+      ]
+     ]
     },
     {
      "n": "Régies financières : impôts, douanes, trésor",
@@ -2055,7 +3406,26 @@
      "met": "Inspecteur ou contrôleur des impôts, des douanes, du trésor",
      "b": 2,
      "u": 3,
-     "dem": 1
+     "dem": 1,
+     "d": "Les régies financières collectent l'argent de l'État : impôts, douanes et trésor public. Ce sont des postes recherchés, avec des primes, mais aussi une forte exigence d'intégrité.",
+     "e": "Concours des impôts, des douanes ou du trésor, à différents niveaux (bac, bac + 3, bac + 5), puis formation à l'ENA ou dans les écoles spécialisées.",
+     "c": "Chiffres, droit fiscal et douanier, intégrité, résistance aux pressions.",
+     "o": "Directions des impôts, des douanes et du trésor, services financiers de l'État.",
+     "k": "Le nombre de places varie beaucoup d'une année à l'autre : suivez les communiqués officiels et tentez plusieurs concours.",
+     "ecs": [
+      "ENAM,",
+      "ENA, École Nationale d'Administration"
+     ],
+     "lk": [
+      [
+       "CREDAF (administrations fiscales francophones)",
+       "https://www.credaf.org/"
+      ],
+      [
+       "OMD, Organisation mondiale des douanes",
+       "https://www.wcoomd.org/"
+      ]
+     ]
     },
     {
      "n": "Police et gendarmerie",
@@ -2063,7 +3433,21 @@
      "met": "Gardien de la paix, inspecteur, commissaire, gendarme, officier",
      "b": 1,
      "u": 2,
-     "dem": 2
+     "dem": 2,
+     "d": "Policiers et gendarmes protègent les personnes et les biens, enquêtent et maintiennent l'ordre. Les spécialités vont de la circulation à la police judiciaire et à la cybercriminalité.",
+     "e": "Concours à plusieurs niveaux : agent (BEPC ou bac), inspecteur ou sous-officier (bac), commissaire ou officier (licence ou master). Formation en école de police ou de gendarmerie.",
+     "c": "Condition physique, sang-froid, sens de la justice, discipline, rédaction de procès-verbaux.",
+     "o": "Police nationale, gendarmerie, unités spécialisées, missions de paix internationales.",
+     "k": "Préparez l'épreuve sportive des mois à l'avance : beaucoup de candidats échouent sur le physique.",
+     "ecs": [
+      "EMIA,"
+     ],
+     "lk": [
+      [
+       "INTERPOL",
+       "https://www.interpol.int/"
+      ]
+     ]
     },
     {
      "n": "Armée",
@@ -2071,7 +3455,22 @@
      "met": "Soldat, sous-officier, officier (écoles militaires)",
      "b": 1,
      "u": 2,
-     "dem": 2
+     "dem": 2,
+     "d": "Les militaires défendent le pays et participent aux missions de paix. L'armée forme aussi des médecins, des ingénieurs, des informaticiens et des mécaniciens.",
+     "e": "Engagement comme soldat (niveau variable), concours de sous-officier (bac) ou d'officier (bac C ou D, ou licence) dans les écoles militaires, parfois avec une formation à l'étranger.",
+     "c": "Condition physique, discipline, esprit d'équipe, sens du devoir.",
+     "o": "Armée de terre, de l'air, marine, services de santé des armées, missions de l'ONU et de l'Union africaine.",
+     "k": "Les écoles d'officiers forment aussi un diplôme civil : c'est une façon d'étudier gratuitement, en échange d'années de service.",
+     "ecs": [
+      "EMIA,",
+      "USTS,"
+     ],
+     "lk": [
+      [
+       "Union africaine : paix et sécurité",
+       "https://au.int/"
+      ]
+     ]
     },
     {
      "n": "Diplomatie et relations internationales",
@@ -2079,7 +3478,27 @@
      "met": "Diplomate, secrétaire des affaires étrangères",
      "b": 0,
      "u": 2,
-     "dem": 1
+     "dem": 1,
+     "d": "Le diplomate représente son pays à l'étranger : négocier, protéger les citoyens, développer le commerce et la coopération. Les postes sont peu nombreux et très convoités.",
+     "e": "Master en relations internationales, droit ou économie, puis concours du ministère des Affaires étrangères ou de l'école de diplomatie (par exemple l'IRIC au Cameroun).",
+     "c": "Langues (anglais indispensable), culture générale, négociation, discrétion.",
+     "o": "Ministère des Affaires étrangères, ambassades, consulats, organisations internationales.",
+     "k": "Maîtriser une troisième langue (arabe, portugais, chinois, espagnol) est un vrai avantage au concours et dans la carrière.",
+     "ecs": [
+      "IRIC,",
+      "ENAM,",
+      "ENA, École Nationale d'Administration"
+     ],
+     "lk": [
+      [
+       "Union africaine",
+       "https://au.int/"
+      ],
+      [
+       "OIF, Organisation internationale de la Francophonie",
+       "https://www.francophonie.org/"
+      ]
+     ]
     },
     {
      "n": "Collectivités et développement local",
@@ -2087,7 +3506,27 @@
      "met": "Secrétaire général de mairie, agent de développement local",
      "b": 1,
      "u": 1,
-     "dem": 1
+     "dem": 1,
+     "d": "On fait vivre les communes et les régions : état civil, marchés, voirie, assainissement, projets de développement local. La décentralisation donne de plus en plus de moyens aux collectivités.",
+     "e": "Licence ou master en administration, gestion des collectivités, développement local ou urbanisme. Recrutement par concours ou directement par les communes.",
+     "c": "Gestion de projet, finances locales, dialogue avec les habitants, rédaction administrative.",
+     "o": "Mairies, conseils régionaux, agences de développement local, ONG, projets financés par les bailleurs.",
+     "k": "Les projets de développement local recrutent souvent des jeunes du territoire : faites connaître votre profil à votre mairie.",
+     "ecs": [
+      "ENA, École Nationale d'Administration",
+      "ENAM,",
+      "Université Senghor"
+     ],
+     "lk": [
+      [
+       "CGLU Afrique (Cités et gouvernements locaux unis)",
+       "https://www.uclga.org/"
+      ],
+      [
+       "ONU-Habitat",
+       "https://unhabitat.org/"
+      ]
+     ]
     }
    ],
    "sal": [
