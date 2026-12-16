@@ -7,21 +7,29 @@
 // Variables facultatives :
 //   AI_MODEL       modèle utilisé (par défaut claude-opus-5-5 ; claude-haiku-5-5 coûte environ 40 fois moins cher)
 //   AI_MAX_PER_IP  nombre de questions par visiteur et par heure (par défaut 30)
+//   AI_MAX_PER_DAY nombre de questions par visiteur et par jour (par défaut 80)
+//
+// Protection contre les abus : seules les questions posées depuis la page du site
+// (même adresse, consignes de l'assistant de SYX Africa en tête) sont acceptées,
+// et les réponses sont plafonnées en longueur. La vraie limite de dépense se règle
+// dans la console Claude (Billing > Spend limits).
 
 const API = 'https://api.anthropic.com/v1/messages';
-const MAX_MSGS = 20, MAX_CHARS = 60000;
+const MAX_MSGS = 20, MAX_CHARS = 60000, MAX_OUT = 2000;
+// Début des deux consignes que le site envoie (assistant et explication d'article).
+const PREAMBLES = ["Tu es l'assistant de SYX Africa", 'Tu es le journaliste pédagogue de SYX Africa'];
 const hits = new Map(); // limite simple par adresse IP, gardée en mémoire par chaque serveur
 
 const json = (body, status = 200) => new Response(JSON.stringify(body), {
   status, headers: {'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store'}
 });
 
-const tooMany = (ip, max) => {
-  const now = Date.now(), hour = 3600e3;
-  const list = (hits.get(ip) || []).filter(t => now - t < hour);
+const tooMany = (ip, perHour, perDay) => {
+  const now = Date.now(), hour = 3600e3, day = 24 * hour;
+  const list = (hits.get(ip) || []).filter(t => now - t < day);
   list.push(now); hits.set(ip, list);
   if (hits.size > 5000) hits.clear();
-  return list.length > max;
+  return list.length > perDay || list.filter(t => now - t < hour).length > perHour;
 };
 
 // GET /api/assistant : dit au site si l'assistant intelligent est branché.
@@ -31,9 +39,9 @@ export const onRequestGet = ({env}) => json({ok: Boolean(env.AI_API_KEY)});
 export const onRequestPost = async ({request, env}) => {
   if (!env.AI_API_KEY) return json({error: 'not_granted'}, 503);
   const origin = request.headers.get('origin');
-  if (origin && origin !== new URL(request.url).origin) return json({error: 'forbidden'}, 403);
+  if (!origin || origin !== new URL(request.url).origin) return json({error: 'forbidden'}, 403);
   const ip = request.headers.get('cf-connecting-ip') || 'inconnu';
-  if (tooMany(ip, Number(env.AI_MAX_PER_IP) || 30)) return json({error: 'rate_limited'}, 429);
+  if (tooMany(ip, Number(env.AI_MAX_PER_IP) || 30, Number(env.AI_MAX_PER_DAY) || 80)) return json({error: 'rate_limited'}, 429);
 
   let body;
   try { body = await request.json(); } catch { return json({error: 'bad_request'}, 400); }
@@ -44,11 +52,13 @@ export const onRequestPost = async ({request, env}) => {
   while (clean.length && clean[0].role !== 'user') clean.shift();
   const size = clean.reduce((n, m) => n + m.content.length, 0);
   if (!clean.length || clean[clean.length - 1].role !== 'user' || size > MAX_CHARS) return json({error: 'bad_request'}, 400);
+  // L'assistant ne sert qu'aux questions posées depuis le site, pas de relais vers l'IA pour d'autres usages.
+  if (!PREAMBLES.some(p => clean[0].content.startsWith(p))) return json({error: 'forbidden'}, 403);
 
   const model = env.AI_MODEL || 'claude-opus-5-5';
   const payload = {
     model,
-    max_tokens: 4000,
+    max_tokens: MAX_OUT,
     output_config: {effort: body.tier === 'default' ? 'medium' : 'low'},
     messages: clean
   };
