@@ -1308,13 +1308,42 @@ footer #share:hover{background:#DDA52B!important;color:#102653!important;border-
 .or-quad .q1{border-left:5px solid #0a7d6a}.or-quad .q2{border-left:5px solid #1450b0}.or-quad .q3{border-left:5px solid #e0a100}.or-quad .q4{border-left:5px solid #b42318}
 .or-quad p{margin:0;font-size:15px}
 .or-fn{display:none}
+.or-res2 h5{font-size:15px;margin:18px 0 8px;text-transform:uppercase;letter-spacing:.05em;color:#5b6b85}
+.or-rtop{display:flex;gap:18px;align-items:center}
+.or-rtop>div p{margin:0 0 6px}
+.or-band{font-family:var(--disp);font-stretch:88%;font-weight:800;font-size:24px;line-height:1.1;color:var(--oc)}
+.or-ring{flex:0 0 auto;color:var(--ink)}
+.or-arc{transition:stroke-dashoffset 1.1s cubic-bezier(.2,.8,.2,1)}
+.or-seg{display:flex;gap:2px;height:18px;border-radius:9px;overflow:hidden;clip-path:inset(0 100% 0 0 round 9px);transition:clip-path .9s ease-out}
+.or-seg.on{clip-path:inset(0 0 0 0 round 9px)}
+.or-leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin-top:8px}
+.or-leg span{display:inline-flex;align-items:center;gap:6px}.or-leg i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.or-bars{display:grid;gap:8px}
+.or-bar{display:grid;grid-template-columns:minmax(90px,140px) 1fr 44px;gap:10px;align-items:center;font-size:14px}
+.or-bar.cur span{font-weight:700}
+.or-bar b{height:12px;border-radius:6px;background:#eef2f7;overflow:hidden;display:block}
+.or-bar i{display:block;height:100%;border-radius:0 4px 4px 0;transform:scaleX(0);transform-origin:left;transition:transform .9s ease-out}
+.or-bar i.on{transform:scaleX(1)}
+.or-bar em{font-style:normal;font-weight:700;text-align:right}
+.or-podium{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0 4px}
+.or-podium button{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;font:inherit;background:#fff;border:2px solid var(--oc);border-radius:12px;padding:10px 6px 12px;cursor:pointer;color:var(--ink)}
+.or-podium small{font-weight:800;color:var(--oc);font-size:13px}
+.or-podium b{font-size:14px;line-height:1.25}.or-podium span{font-size:13px;color:var(--oc);font-weight:700;white-space:nowrap}
+.or-res2{animation:orIn .5s ease-out}
+@keyframes orIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.or-radar{width:100%;max-width:480px;display:block;margin:0 auto;color:var(--ink)}
+.or-poly{transform-origin:170px 150px;animation:orPop .9s cubic-bezier(.2,.8,.2,1)}
+@keyframes orPop{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
+.or-tbl summary{cursor:pointer;color:var(--link);font-size:15px;margin-top:6px}
+@media (prefers-reduced-motion:reduce){.or-arc,.or-seg,.or-bar i{transition:none}.or-poly,.or-res2{animation:none}}
+@media (max-width:520px){.or-rtop{flex-direction:column;align-items:flex-start}.or-podium{gap:6px}.or-podium b{font-size:13px}}
 .or-guide{background:#102653;color:#fff;border-radius:14px;margin:0 0 28px;overflow:hidden}
 .or-guide>summary{list-style:none;cursor:pointer;padding:18px clamp(16px,3vw,26px);display:flex;flex-direction:column;gap:4px}
 .or-guide>summary::-webkit-details-marker{display:none}
 .or-guide>summary b{font-family:var(--disp);font-stretch:88%;font-size:clamp(21px,2.6vw,27px);line-height:1.15}
 .or-guide>summary b::after{content:" →";color:#f2c14e}
 .or-guide[open]>summary b::after{content:" ↓"}
-.or-guide>summary span{opacity:.9;font-size:16px}
+.or-guide>summary>span{opacity:.9;font-size:16px;font-weight:400}
 .or-guide .or-test{margin:0;border-radius:0;color:var(--ink)}
 .or-top{display:grid;gap:10px;margin:10px 0}
 .or-top button{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;font:inherit;background:#fff;border:2px solid var(--oc);border-radius:10px;padding:12px 14px;cursor:pointer;color:var(--ink)}
@@ -4650,7 +4679,7 @@ const io = ('IntersectionObserver' in window) ? new IntersectionObserver(es => e
 const countUp = el => { const b = el.querySelector('b'); const m = b && b.textContent.match(/^(\d+)(.*)$/); if (!m || RM) return; const end = +m[1], rest = m[2], t0 = performance.now(), d = 1100; const step = now => { const k = Math.min(1, (now - t0) / d), v = Math.round(end * (1 - Math.pow(1 - k, 3))); b.textContent = v + rest; if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); };
 const reveal = () => {
   if (!io) return;
-  document.querySelectorAll('.view.on .row, .view.on .grp, .view.on .figs > div, .view.on .idx a, .view.on .team > div, .view.on .jl a, .view.on .perks li, .view.on .login, .view.on .gd > ol > li, .view.on .gd h2, .view.on .tpl, .view.on .cpf, .view.on .pgrid > div, .view.on .mo, .view.on .pk-step, .view.on .pv-c, .view.on .pe > div, .view.on .hp-c, .view.on .jobs, .view.on .note:not(aside .note), .view.on .hcard, .view.on .feat, .view.on .ambkpi > div, .view.on .tools3 > *, .view.on .calw, .view.on #offres > h2, .view.on .ofil, .view.on #emp-dir > h2, .view.on .aht, .view.on .asteps > li, .view.on .asim, .view.on #agri-opps > h2, .view.on #agri-projet > h2, .view.on #agri-gain h2').forEach(el => {
+  document.querySelectorAll('.view.on .or-grid > li, .view.on .or-guide, .view.on .or-fh, .view.on .or-sub, .view.on .or-steps li, .view.on .or-ladder li, .view.on .or-pl > div, .view.on .or-ver, .view.on .or-day, .view.on .or-now > div, .view.on .or-cmpw, .view.on .or-quad > div, .view.on .or-next, .view.on .row, .view.on .grp, .view.on .figs > div, .view.on .idx a, .view.on .team > div, .view.on .jl a, .view.on .perks li, .view.on .login, .view.on .gd > ol > li, .view.on .gd h2, .view.on .tpl, .view.on .cpf, .view.on .pgrid > div, .view.on .mo, .view.on .pk-step, .view.on .pv-c, .view.on .pe > div, .view.on .hp-c, .view.on .jobs, .view.on .note:not(aside .note), .view.on .hcard, .view.on .feat, .view.on .ambkpi > div, .view.on .tools3 > *, .view.on .calw, .view.on #offres > h2, .view.on .ofil, .view.on #emp-dir > h2, .view.on .aht, .view.on .asteps > li, .view.on .asim, .view.on #agri-opps > h2, .view.on #agri-projet > h2, .view.on #agri-gain h2').forEach(el => {
     if (el.dataset.rv) return; el.dataset.rv = 1;
     if (el.matches('.figs > div')) el.dataset.cnt = 1;
     if (RM) { el.classList.add('in'); return; }
@@ -5511,7 +5540,16 @@ try { drawLex(); } catch (e) {}
     const band = s >= 12 ? [L('Forte affinité', 'Strong match'), L('Vos réponses montrent un vrai goût pour ce domaine et pour ses contraintes. Passez à l\'étape suivante : parlez à deux professionnels de la filière et visez un stage ou un projet concret dès cette année.', 'Your answers show a real taste for this field and its constraints. Take the next step: talk to two professionals in the field and aim for an internship or a concrete project this year.')]
       : s >= 7 ? [L('Affinité à confirmer', 'Match to confirm'), L('Le domaine vous attire, mais certains côtés du métier vous conviennent moins. Avant de vous engager, testez-le : une formation gratuite, un stage d\'observation, ou une discussion avec quelqu\'un qui l\'exerce. Faites aussi le test d\'une ou deux autres filières pour comparer.', 'The field attracts you, but some sides of the job suit you less. Before committing, test it: a free course, job shadowing, or a talk with someone who does it. Take the test for one or two other fields too, to compare.')]
       : [L('Peu d\'affinité', 'Weak match'), L('Vos réponses suggèrent que le quotidien de ce métier risque de vous peser. Ce n\'est pas un jugement sur vos capacités. Regardez les fiches d\'autres filières, ou un sous-domaine plus proche de ce que vous aimez.', 'Your answers suggest the day-to-day reality of this job may weigh on you. This is not a judgement of your abilities. Look at other fields, or at a sub-field closer to what you enjoy.')];
-    form.querySelector('.or-out').innerHTML = `<div class="or-res"><h4>${esc(band[0])}${L(' :', ':')} ${s}/16</h4><div class="or-meter"><b style="width:${Math.round(s / 16 * 100)}%"></b></div><p>${esc(band[1])}</p>${weak.length ? `<p style="margin-bottom:4px"><b>${L('Les points à vérifier avant de choisir', 'Points to check before choosing')}${L(' :', ':')}</b></p><ul>${weak.map(q => `<li>${esc(q)}</li>`).join('')}</ul>` : ''}<p class="muted sm" style="margin:8px 0 0">${L('Ce test n\'est pas un examen scientifique : c\'est un miroir pour réfléchir. Votre score reste sur votre appareil.', 'This test is not a scientific assessment: it is a mirror to think with. Your score stays on your device.')}</p></div>`;
+    const cnt = [0, 0, 0]; f.test.forEach((q, i) => { cnt[2 - +fd.get('q' + i)]++; });
+    const sc = scores(), done = FIL.filter(x => sc[x.id] != null).sort((x, y) => sc[y.id] - sc[x.id]);
+    const seg = [[cnt[0], L('Oui', 'Yes'), 1], [cnt[1], L('Un peu', 'Somewhat'), .5], [cnt[2], L('Pas vraiment', 'Not really'), 0]];
+    form.querySelector('.or-out').innerHTML = `<div class="or-res or-res2"><div class="or-rtop">${ring(s / 16, f.c, s + '/16', L('votre score', 'your score'))}<div><p class="or-band" style="--oc:${f.c}">${esc(band[0])}</p><p>${esc(band[1])}</p></div></div>
+      <h5>${L('Vos 8 réponses', 'Your 8 answers')}</h5><div class="or-seg" role="img" aria-label="${seg.map(x => x[0] + ' ' + x[1]).join(', ')}">${seg.filter(x => x[0]).map(x => `<i style="flex:${x[0]};background:${x[2] ? f.c : '#c9d2df'};opacity:${x[2] === .5 ? .55 : 1}" title="${esc(x[1])} : ${x[0]}"></i>`).join('')}</div>
+      <div class="or-leg">${seg.map(x => `<span><i style="background:${x[2] ? f.c : '#c9d2df'};opacity:${x[2] === .5 ? .55 : 1}"></i>${esc(x[1])} <b>${x[0]}</b></span>`).join('')}</div>
+      ${weak.length ? `<h5>${L('Les points à vérifier avant de choisir', 'Points to check before choosing')}</h5><ul>${weak.map(q => `<li>${esc(q)}</li>`).join('')}</ul>` : ''}
+      ${done.length > 1 ? `<h5>${L('Vos tests comparés', 'Your tests compared')}</h5><div class="or-bars">${done.map(x => `<div class="or-bar${x.id === f.id ? ' cur' : ''}"><span>${esc(T(SHORT[x.id] || [x.nom, x.nom]))}</span><b><i style="width:${Math.round(sc[x.id] / 16 * 100)}%;background:${x.c}"></i></b><em>${sc[x.id]}/16</em></div>`).join('')}</div>` : `<p class="muted sm">${L('Faites le test d\'une autre filière : vos résultats s\'afficheront ici côte à côte.', 'Take the test for another field: your results will appear here side by side.')}</p>`}
+      <p class="muted sm" style="margin:10px 0 0">${L('Ce test n\'est pas un examen scientifique : c\'est un miroir pour réfléchir. Votre score reste sur votre appareil.', 'This test is not a scientific assessment: it is a mirror to think with. Your score stays on your device.')}</p></div>`;
+    animate(form.querySelector('.or-out'));
     drawGrid();
   };
   const CMPF = [['tous', ['Tout', 'All']], ['bac', ['Bien payés dès bac + 2 ou 3', 'Well paid from 2-3 years']], ['univ', ['Bien payés après bac + 5', 'Well paid after 5 years']], ['moins', ['Moins payants au début', 'Lower starting pay']], ['dem', ['Forte demande', 'Strong demand']]];
@@ -5525,6 +5563,18 @@ try { drawLex(); } catch (e) {}
     rows.sort((a, b) => (b.s.u + b.s.b * .5 + b.s.dem * .3) - (a.s.u + a.s.b * .5 + a.s.dem * .3));
     $('#or-cmp-t').innerHTML = `<thead><tr><th>${L('Sous-domaine', 'Sub-field')}</th><th>${L('Filière', 'Field')}</th><th>${L('Bac + 2/3', '2-3 yrs')}</th><th>${L('Bac + 5', '5 yrs')}</th><th>${L('Demande', 'Demand')}</th></tr></thead><tbody>${rows.map(({f, s}) => `<tr style="--oc:${f.c}"><td><b>${esc(s.n)}</b><a class="or-fn" href="#filiere-${f.id}">${esc(f.nom)}</a></td><td><a href="#filiere-${f.id}">${esc(f.nom)}</a></td><td>${dots(s.b)}</td><td>${dots(s.u)}</td><td>${dem(s.dem)}</td></tr>`).join('')}</tbody>`;
   };
+  const SHORT = {informatique: ['Informatique', 'Computing'], sante: ['Santé', 'Health'], agriculture: ['Agriculture', 'Farming'], droit: ['Droit', 'Law'], gestion: ['Gestion', 'Business'], ingenierie: ['Ingénierie', 'Engineering'], enseignement: ['Enseignement', 'Teaching'], communication: ['Communication', 'Media'], lettres: ['Lettres', 'Humanities'], economie: ['Économie', 'Economics'], techniques: ['Métiers techniques', 'Trades'], fonctionpublique: ['Fonction publique', 'Civil service']};
+  const ring = (v, col, big, small, sz = 132) => { const r = 52, C = 2 * Math.PI * r; return `<svg class="or-ring" width="${sz}" height="${sz}" viewBox="0 0 132 132" role="img" aria-label="${esc(big)}"><circle cx="66" cy="66" r="${r}" fill="none" stroke="#e1e7f0" stroke-width="14"/><circle class="or-arc" cx="66" cy="66" r="${r}" fill="none" stroke="${col}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${C.toFixed(1)}" data-off="${(C * (1 - Math.max(.01, Math.min(1, v)))).toFixed(1)}" transform="rotate(-90 66 66)"/><text x="66" y="${small ? 68 : 74}" text-anchor="middle" font-size="${big.length > 5 ? 24 : 28}" font-weight="800" fill="currentColor">${esc(big)}</text>${small ? `<text x="66" y="88" text-anchor="middle" font-size="12" fill="#5b6b85">${esc(small)}</text>` : ''}</svg>`; };
+  const radar = all => {
+    const n = all.length, cx = 170, cy = 150, R = 100, pt = (i, k) => { const a = -Math.PI / 2 + 2 * Math.PI * i / n; return [cx + Math.cos(a) * R * k, cy + Math.sin(a) * R * k]; };
+    const grid = [.25, .5, .75, 1].map(k => `<polygon points="${all.map((_, i) => pt(i, k).join(',')).join(' ')}" fill="none" stroke="#e1e7f0" stroke-width="1"/>`).join('');
+    const axes = all.map((_, i) => `<line x1="${cx}" y1="${cy}" x2="${pt(i, 1)[0]}" y2="${pt(i, 1)[1]}" stroke="#e1e7f0"/>`).join('');
+    const poly = all.map((x, i) => pt(i, Math.max(.03, x.p / 100)).join(',')).join(' ');
+    const lab = all.map((x, i) => { const [lx, ly] = pt(i, 1.17), anc = Math.abs(lx - cx) < 8 ? 'middle' : lx > cx ? 'start' : 'end'; return `<text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="${anc}" font-size="11.5" fill="currentColor">${esc(T(SHORT[x.f.id]))}</text>`; }).join('');
+    const dots = all.map((x, i) => { const [px, py] = pt(i, Math.max(.03, x.p / 100)); return `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="4.5" fill="${x.f.c}" stroke="#fff" stroke-width="2"><title>${esc(x.f.nom)} : ${x.p} %</title></circle>`; }).join('');
+    return `<svg class="or-radar" viewBox="-40 -6 420 312" role="img" aria-label="${esc(all.map(x => T(SHORT[x.f.id]) + ' ' + x.p + ' %').join(', '))}">${grid}${axes}<polygon class="or-poly" points="${poly}" fill="#102653" fill-opacity=".16" stroke="#102653" stroke-width="2" stroke-linejoin="round"/>${dots}${lab}</svg>`;
+  };
+  const animate = box => { requestAnimationFrame(() => requestAnimationFrame(() => { box.querySelectorAll('.or-arc').forEach(c => { c.style.strokeDashoffset = c.dataset.off; }); box.querySelectorAll('.or-bar i, .or-seg').forEach(b => b.classList.add('on')); })); const r = box.querySelector('.or-res'); if (r && r.scrollIntoView) r.scrollIntoView({block: 'nearest', behavior: 'smooth'}); };
   const drawGuide = () => {
     const fm = $('#or-gform'); if (!fm || !G) return; const keep = new FormData(fm);
     const opts = [[2, L('Oui', 'Yes')], [1, L('Un peu', 'Somewhat')], [0, L('Non', 'No')]];
@@ -5534,10 +5584,16 @@ try { drawLex(); } catch (e) {}
     const fd = new FormData(fm), tot = {}, max = {};
     G.q.forEach((q, i) => { const v = +fd.get('g' + i); Object.entries(q[1]).forEach(([k, w]) => { tot[k] = (tot[k] || 0) + v * w; max[k] = (max[k] || 0) + 2 * w; }); });
     const top = FIL.map(f => ({f, p: max[f.id] ? Math.round(100 * tot[f.id] / max[f.id]) : 0})).sort((a, b) => b.p - a.p).slice(0, 3);
-    fm.querySelector('.or-gout').innerHTML = `<div class="or-res" style="--oc:#102653"><h4>${L('Les filières qui vous ressemblent le plus', 'The fields that suit you best')}</h4><div class="or-top">${top.map(t => `<button type="button" data-or-top="${t.f.id}" style="--oc:${t.f.c}"><b>${esc(t.f.nom)}</b><span>${t.p} % →</span></button>`).join('')}</div><p>${L('Ouvrez chaque fiche, lisez les limites et faites son mini-test : c\'est la meilleure façon de confirmer. Ce test vous donne des pistes, il ne décide pas à votre place.', 'Open each profile, read its limits and take its mini-test: that is the best way to confirm. This test gives you leads, it does not decide for you.')}</p></div>`;
+    const all = FIL.map(f => ({f, p: max[f.id] ? Math.round(100 * tot[f.id] / max[f.id]) : 0}));
+    fm.querySelector('.or-gout').innerHTML = `<div class="or-res or-res2" style="--oc:#102653"><h4>${L('Les filières qui vous ressemblent le plus', 'The fields that suit you best')}</h4>
+      <div class="or-podium">${top.map((t, i) => `<button type="button" data-or-top="${t.f.id}" style="--oc:${t.f.c}"><small>${['1er', '2e', '3e'][i] && L(['1er', '2e', '3e'][i], ['1st', '2nd', '3rd'][i])}</small>${ring(t.p / 100, t.f.c, t.p + ' %', '', 92)}<b>${esc(t.f.nom)}</b><span>${L('Voir la fiche', 'See profile')} →</span></button>`).join('')}</div>
+      <h5>${L('Votre profil sur les 12 filières', 'Your profile across the 12 fields')}</h5>${radar(all)}
+      <p>${L('Plus la forme s\'étend vers une filière, plus vos réponses lui correspondent. Ouvrez les fiches de vos 3 premières, lisez leurs limites et faites leur mini-test pour confirmer. Ce test vous donne des pistes, il ne décide pas à votre place.', 'The further the shape reaches towards a field, the more your answers match it. Open your top 3 profiles, read their limits and take their mini-tests to confirm. This test gives you leads, it does not decide for you.')}</p>
+      <details class="or-tbl"><summary>${L('Voir tous les scores en tableau', 'See all scores as a table')}</summary><table class="or-tab">${[...all].sort((x, y) => y.p - x.p).map(x => `<tr><td>${esc(x.f.nom)}</td><td>${x.p} %</td></tr>`).join('')}</table></details></div>`;
+    animate(fm.querySelector('.or-gout'));
   };
-  const draw = () => { if (!FIL || !$('#or-grid')) return; applyLang(); drawGrid(); drawFiche(); drawCmp(); drawGuide(); };
-  const open = (id, scroll) => { cur = id; drawGrid(); drawFiche(); if (scroll) { const el = $('#or-f-' + id); if (el) { el.scrollIntoView({block: 'start'}); el.focus({preventScroll: true}); } } };
+  const draw = () => { if (!FIL || !$('#or-grid')) return; applyLang(); drawGrid(); drawFiche(); drawCmp(); drawGuide(); try { setTimeout(reveal, 30); } catch (e) {} };
+  const open = (id, scroll) => { cur = id; drawGrid(); drawFiche(); try { setTimeout(reveal, 30); } catch (e) {} if (scroll) { const el = $('#or-f-' + id); if (el) { el.scrollIntoView({block: 'start'}); el.focus({preventScroll: true}); } } };
   document.addEventListener('click', e => {
     const c = e.target.closest('[data-or]'); if (c) { open(c.dataset.or === cur ? null : c.dataset.or, c.dataset.or !== cur); return; }
     const g = e.target.closest('[data-or-go]'); if (g) { e.preventDefault(); const t = document.getElementById(g.dataset.orGo); if (t) t.scrollIntoView({block: 'start'}); return; }
