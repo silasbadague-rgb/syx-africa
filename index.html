@@ -724,6 +724,12 @@ body.lite .lead.hero h1 mark{-webkit-text-fill-color:#b57e0c;color:#b57e0c;backg
 #v-formations .pagehead{--g1:#08402a;--g2:#10613c;--g3:#1a7d4c;--acc2:#b4f2cc;--sec:#1a7d4c}
 #v-actualites .pagehead{--g1:#4a0c1c;--g2:#72172f;--g3:#962544;--acc2:#ffc9d6;--sec:#962544}
 #v-parcours .pagehead{--g1:#2a1460;--g2:#432591;--g3:#5c38bb;--acc2:#e0d2ff;--sec:#5c38bb}
+#v-filieres .pagehead{--g1:#7c2d12;--g2:#c2410c;--g3:#f97316;--acc2:#ffe3b5;--sec:#c2410c}
+#v-filieres .pagehead .dek,#v-filieres .pagehead .dek span{color:#fff1e3}
+#v-filieres .pagehead .or-hub .btn.ghost{border-color:rgba(255,255,255,.7);color:#fff}
+#v-filieres .or-pic{position:relative}
+#v-filieres .or-pic figcaption{position:absolute;right:8px;bottom:8px;font-size:11px;line-height:1.3;color:#fff;background:rgba(0,0,0,.45);padding:3px 8px;border-radius:6px}
+#v-filieres .or-pic figcaption a{color:#fff;text-decoration:underline}
 #v-preparer .pagehead{--g1:#5a240f;--g2:#80361a;--g3:#a44b24;--acc2:#ffd5bf;--sec:#a44b24}
 #v-eligibilite .pagehead{--g1:#073757;--g2:#0b5585;--g3:#126fa8;--acc2:#bfe6ff;--sec:#126fa8}
 #v-entreprendre .pagehead,#v-reseaux .pagehead{--g1:#18205f;--g2:#28358f;--g3:#3a4bb3;--acc2:#cdd6ff;--sec:#3a4bb3}
@@ -1383,7 +1389,7 @@ footer #share:hover{background:#DDA52B!important;color:#102653!important;border-
 .or-tbl summary{cursor:pointer;color:var(--link);font-size:15px;margin-top:6px}
 @media (prefers-reduced-motion:reduce){.or-arc,.or-seg,.or-bar i{transition:none}.or-poly,.or-res2{animation:none}}
 @media (max-width:520px){.or-rtop{flex-direction:column;align-items:flex-start}.or-podium{gap:6px}.or-podium b{font-size:13px}}
-.or-guide{background:#102653;color:#fff;border-radius:14px;margin:0 0 28px;overflow:hidden}
+.or-guide{background:linear-gradient(120deg,#0f766e 0%,#0891b2 55%,#4f46e5 100%);color:#fff;border-radius:14px;margin:0 0 28px;overflow:hidden}
 .or-guide>summary{list-style:none;cursor:pointer;padding:18px clamp(16px,3vw,26px);display:flex;flex-direction:column;gap:4px}
 .or-guide>summary::-webkit-details-marker{display:none}
 .or-guide>summary b{font-family:var(--disp);font-stretch:88%;font-size:clamp(21px,2.6vw,27px);line-height:1.15}
@@ -2213,8 +2219,8 @@ footer #share:hover{background:#DDA52B!important;color:#102653!important;border-
 </section>
 <!-- ================= CHOISIR SA FILIÈRE ================= -->
 <section class="view" id="v-filieres">
- <div class="w pagehead"><p class="kick"><span class="fr">Orientation</span><span class="en">Guidance</span></p><h1><span class="fr">Choisir sa filière</span><span class="en">Choose your field</span></h1><p class="dek"><span class="fr">Avant de vous inscrire, regardez où chaque filière peut vraiment vous mener : ses métiers, ce qu'elle paie après le bac et après l'université, jusqu'où on peut monter, ses portes et ses limites. Puis faites le mini-test pour voir si elle vous ressemble.</span><span class="en">Before you enrol, see where each field can really take you: its jobs, what it pays after secondary school and after university, how far you can rise, its openings and its limits. Then take the mini-test to see if it suits you.</span></p>
-  <p class="or-hub"><a class="btn" href="#or-list" data-or-go="or-list"><span class="fr">Les 12 filières</span><span class="en">The 12 fields</span></a> <a class="btn ghost" href="#or-cmp" data-or-go="or-cmp"><span class="fr">Ce qui paie, ce qui paie moins</span><span class="en">What pays, what pays less</span></a> <a class="btn ghost" href="#or-pas" data-or-go="or-pas"><span class="fr">Passion ou salaire ?</span><span class="en">Passion or salary?</span></a> <a class="btn ghost" href="#or-meth" data-or-go="or-meth"><span class="fr">Notre méthode</span><span class="en">Our method</span></a></p></div>
+ <div class="w pagehead haspic"><div class="phtxt"><p class="kick"><span class="fr">Orientation</span><span class="en">Guidance</span></p><h1><span class="fr">Choisir sa filière</span><span class="en">Choose your field</span></h1><p class="dek"><span class="fr">Avant de vous inscrire, regardez où chaque filière peut vraiment vous mener : ses métiers, ce qu'elle paie après le bac et après l'université, jusqu'où on peut monter, ses portes et ses limites. Puis faites le mini-test pour voir si elle vous ressemble.</span><span class="en">Before you enrol, see where each field can really take you: its jobs, what it pays after secondary school and after university, how far you can rise, its openings and its limits. Then take the mini-test to see if it suits you.</span></p>
+  <p class="or-hub"><a class="btn" href="#or-list" data-or-go="or-list"><span class="fr">Les 12 filières</span><span class="en">The 12 fields</span></a> <a class="btn ghost" href="#or-cmp" data-or-go="or-cmp"><span class="fr">Ce qui paie, ce qui paie moins</span><span class="en">What pays, what pays less</span></a> <a class="btn ghost" href="#or-pas" data-or-go="or-pas"><span class="fr">Passion ou salaire ?</span><span class="en">Passion or salary?</span></a> <a class="btn ghost" href="#or-meth" data-or-go="or-meth"><span class="fr">Notre méthode</span><span class="en">Our method</span></a></p></div><figure class="pimg or-pic"><img src="img/eleve-orientation-720.webp" srcset="img/eleve-orientation-720.webp 720w, img/eleve-orientation-1200.webp 1200w" sizes="(max-width:820px) 100vw, 45vw" width="1200" height="750" alt="Un jeune étudiant souriant travaille sur son ordinateur portable, assis devant son école" decoding="async"><figcaption>Photo : Hassane Adam, <a href="https://commons.wikimedia.org/wiki/File:African_boys.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, CC BY-SA 4.0</figcaption></figure></div>
  <div class="w sec" style="padding-top:24px">
   <p class="or-en en">The field profiles below are in French for now. The English version is being written.</p>
   <details class="or-guide" id="or-guide"><summary><b><span class="fr">Vous ne savez pas encore ? Faites le test d'orientation</span><span class="en">Not sure yet? Take the guidance test</span></b><span class="fr">14 questions, 3 minutes : nous vous montrons les 3 filières qui vous ressemblent le plus.</span><span class="en">14 questions, 3 minutes: we show you the 3 fields that suit you best.</span></summary><form class="or-test" id="or-gform"></form></details>
