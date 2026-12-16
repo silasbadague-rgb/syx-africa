@@ -1263,7 +1263,29 @@ footer #share:hover{background:#DDA52B!important;color:#102653!important;border-
 .or-two{display:grid;grid-template-columns:1fr 1fr;gap:12px 28px}
 .or-two p{margin:0}
 .or-subs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
-.or-sub{border:1px solid #e3e9f1;border-radius:10px;padding:14px;background:#fbfcfe}
+.or-sub{border:1px solid #e3e9f1;border-radius:12px;padding:0;background:#fbfcfe;border-top:4px solid var(--oc,#1d4ed8);transition:box-shadow .2s,transform .2s}
+.or-sub>summary{list-style:none;cursor:pointer;padding:14px;display:block}.or-sub>summary::-webkit-details-marker{display:none}
+.or-sub:hover{box-shadow:0 6px 18px rgba(16,38,83,.10);transform:translateY(-1px)}
+.or-sub[open]{grid-column:1/-1;background:#fff;box-shadow:0 10px 28px rgba(16,38,83,.12)}
+.or-more{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-size:14px;font-weight:600;color:#fff;background:var(--oc,#1d4ed8);padding:6px 12px;border-radius:999px}
+.or-more::after{content:"▾";transition:transform .2s}.or-sub[open] .or-more::after{transform:rotate(180deg)}
+.or-subi{font-size:15px;color:var(--soft);margin:-4px 0 12px}
+.or-sx{padding:4px 16px 16px;border-top:1px dashed #dbe3ee;animation:orsx .35s ease}
+@keyframes orsx{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.or-sd{font-size:16px;margin:12px 0}
+.or-sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:0 0 12px}
+.or-sg>div{background:color-mix(in srgb,var(--oc,#1d4ed8) 7%,#fff);border-radius:10px;padding:12px}
+.or-sg h5,.or-sx>h5{margin:0 0 6px;font-size:15px}.or-sg p{margin:0;font-size:15px}
+.or-sx>h5{margin-top:16px}
+.or-tip{background:#fff8e6;border-left:4px solid #f59e0b;border-radius:8px;padding:10px 12px;font-size:15px}
+.or-tip b{display:block;margin-bottom:2px}
+.or-ecs,.or-lk{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px}
+.or-ecs a,.or-lk li{display:flex;flex-direction:column;gap:2px;border:1px solid #e3e9f1;border-radius:10px;padding:9px 12px;background:#fff;text-decoration:none;height:100%;box-sizing:border-box}
+.or-ecs a:hover,.or-lk li:hover{border-color:var(--oc,#1d4ed8)}
+.or-ecs b{color:var(--oc,#1d4ed8);font-size:15px}.or-ecs span,.or-lk small{font-size:13px;color:var(--soft);overflow-wrap:anywhere}
+.or-lk a{font-weight:600;font-size:14.5px}.or-lk a::after{content:" ↗"}
+.or-ecw{font-size:14px;color:var(--soft)}
+.or-small{font-size:13.5px;color:var(--soft);margin:8px 0 0}
 .or-sub h4{margin:0 0 6px;font-size:17px;line-height:1.25}
 .or-sub p{margin:0 0 8px;font-size:15px}
 .or-sub .or-met{font-size:14px;color:var(--soft)}
@@ -5582,8 +5604,32 @@ try { drawLex(); } catch (e) {}
   const RELL = [, ['Guide salarial ou enquête publiée', 'Published salary guide or survey'], ['Article spécialisé ou presse', 'Specialist article or press'], ['Estimation SYX Africa', 'SYX Africa estimate']];
   const relTag = (f, i) => { const r = (f.rel || [])[i]; if (!r) return ''; const src = r.s != null && f.src[r.s]; return `<span class="or-rel"><i class="l${r.n}">${esc(T(RELL[r.n]))}</i>${src ? ` <a href="${esc(src[1])}" target="_blank" rel="noopener">${esc(src[0].split(',')[0])}, ${esc(T(r.p))}, ${r.y}</a>` : ''}</span>`; };
   const list = a => `<ul>${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+  const ecsHtml = s => {
+    if (!s.ecs || !s.ecs.length) return '';
+    if (typeof ecState === 'undefined' || ecState !== 2 || !ECOLES.length) return `<li class="or-ecw">${L('Chargement des écoles…', 'Loading schools…')}</li>`;
+    const seen = new Set(), out = [];
+    s.ecs.forEach(p => ECOLES.forEach((e, i) => { if (!seen.has(i) && (e.n[0] || '').startsWith(p)) { seen.add(i); out.push(`<li><a href="#ecole-${i}"><b>${esc(T(e.n).split(',')[0])}</b><span>${esc([T(e.n).includes(',') ? T(e.n).split(',').slice(1).join(',').trim() : '', T(e.l)].filter(Boolean).join(' · '))}</span></a></li>`); } }));
+    return out.join('');
+  };
+  const subBody = (f, s, si) => `<div class="or-sx">
+    <p class="or-sd">${esc(s.d)}</p>
+    <div class="or-sg">
+      <div><h5><span aria-hidden="true">🎓</span> ${L('Les études', 'Studies')}</h5><p>${esc(s.e)}</p></div>
+      <div><h5><span aria-hidden="true">🧠</span> ${L('Les compétences utiles', 'Useful skills')}</h5><p>${esc(s.c)}</p></div>
+      <div><h5><span aria-hidden="true">🏢</span> ${L('Où travailler', 'Where to work')}</h5><p>${esc(s.o)}</p></div>
+    </div>
+    <p class="or-tip"><b>${L('Notre conseil', 'Our advice')}</b> ${esc(s.k)}</p>
+    ${s.ecs && s.ecs.length ? `<h5>${L('Des écoles présentées sur SYX Africa', 'Schools listed on SYX Africa')}</h5><ul class="or-ecs" data-or-ecs="${si}">${ecsHtml(s)}</ul><p class="or-small">${L('Ce ne sont que des exemples. ', 'These are only examples. ')}<a href="#ecoles" data-or-ec="${f.ec}">${L('Voir toutes les écoles de ce domaine', 'See all schools in this field')}</a></p>` : ''}
+    ${s.lk && s.lk.length ? `<h5>${L('Sites officiels pour aller plus loin', 'Official websites to go further')}</h5><ul class="or-lk">${s.lk.map(l => `<li><a href="${esc(l[1])}" target="_blank" rel="noopener">${esc(l[0])}</a><small>${esc(l[1].replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''))}</small></li>`).join('')}</ul>` : ''}
+    <p class="or-small">${L('Les salaires de ce domaine sont dans le tableau « Combien on gagne » plus bas, avec leurs sources.', 'Salaries for this field are in the pay table below, with their sources.')}</p>
+  </div>`;
+  const fillEcs = () => {
+    const f = FIL && FIL.find(x => x.id === cur); if (!f) return;
+    document.querySelectorAll('#or-fiche [data-or-ecs]').forEach(u => { const s = f.sous[+u.dataset.orEcs]; if (s) u.innerHTML = ecsHtml(s); });
+  };
   const drawFiche = () => {
     const box = $('#or-fiche'); const f = FIL.find(x => x.id === cur);
+    if (f && typeof ecState !== 'undefined' && ecState !== 2) { try { needEcoles(); } catch (x) {} const w = () => { if (ecState === 2) fillEcs(); else if (ecState === 1) setTimeout(w, 300); }; setTimeout(w, 300); }
     if (!f) { box.innerHTML = ''; return; }
     const opts = [[2, L('Oui', 'Yes')], [1, L('Un peu', 'Somewhat')], [0, L('Pas vraiment', 'Not really')]];
     box.innerHTML = `<article class="or-fiche" style="--oc:${f.c}" id="or-f-${f.id}" tabindex="-1">
@@ -5592,7 +5638,7 @@ try { drawLex(); } catch (e) {}
       <div class="or-two" style="margin-top:18px"><p><b>${L('Pour qui ?', 'Who is it for?')}</b> ${esc(f.pour)}</p><p><b>${L('Quel bac ?', 'Which stream?')}</b> ${esc(f.bac)}</p></div>
       ${f.etapes ? `<h3>${L('Le parcours pas à pas, du bac au premier emploi', 'Step by step, from secondary school to first job')}</h3><ol class="or-steps">${f.etapes.map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : ''}
       <h3>${L('Les sous-domaines et leurs métiers', 'Sub-fields and their jobs')}</h3>
-      <div class="or-subs">${f.sous.map(s => `<div class="or-sub"><h4>${esc(s.n)}</h4><p>${esc(s.quoi)}</p><p class="or-met"><b>${L('Métiers', 'Jobs')}${L(' :', ':')}</b> ${esc(s.met)}</p><div class="or-lv"><span>${L('Après bac + 2 ou 3', 'After 2-3 yrs')} ${dots(s.b)}</span><span>${L('Après bac + 5', 'After 5 yrs')} ${dots(s.u)}</span><span>${L('Demande', 'Demand')} ${dem(s.dem)}</span></div></div>`).join('')}</div>
+      <p class="or-subi">${L('Touchez un sous-domaine pour tout savoir : études, compétences, où travailler, écoles et sites officiels.', 'Tap a sub-field for everything: studies, skills, where to work, schools and official websites.')}</p><div class="or-subs">${f.sous.map((s, si) => `<details class="or-sub" style="--oc:${f.c}" data-or-si="${si}"><summary><h4>${esc(s.n)}</h4><p>${esc(s.quoi)}</p><p class="or-met"><b>${L('Métiers', 'Jobs')}${L(' :', ':')}</b> ${esc(s.met)}</p><div class="or-lv"><span>${L('Après bac + 2 ou 3', 'After 2-3 yrs')} ${dots(s.b)}</span><span>${L('Après bac + 5', 'After 5 yrs')} ${dots(s.u)}</span><span>${L('Demande', 'Demand')} ${dem(s.dem)}</span></div>${s.d ? `<span class="or-more">${L('Tout savoir sur ce sous-domaine', 'Everything about this sub-field')}</span>` : ''}</summary>${s.d ? subBody(f, s, si) : ''}</details>`).join('')}</div>
       <div class="or-dem"><b>${L('D\'où viennent ces points ?', 'Where do these dots come from?')}</b> ${L('Les points de salaire et de demande sont une appréciation de SYX Africa, établie à partir du tableau des salaires ci-dessous et des études citées.', 'The salary and demand dots are an assessment by SYX Africa, based on the salary table below and the studies cited.')} ${f.demtxt ? esc(f.demtxt) + ' ' + (f.demsrc || []).map(k => f.src[k]).filter(Boolean).map(x => `<a href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])}</a>`).join(' · ') : L('Aucune étude fiable ne mesure la demande pour ces métiers dans nos pays : c\'est une appréciation à partir des offres d\'emploi publiées.', 'No reliable study measures demand for these jobs in our countries: it is an assessment based on published job offers.')} <br><a href="#or-meth" data-or-go="or-meth">${L('Lire notre méthode', 'Read our method')} →</a></div>
       <h3>${L('Combien ça paie ?', 'How much does it pay?')}</h3>
       <div class="or-cmpw"><table class="or-tab"><thead><tr><th>${L('Parcours', 'Path')}</th><th>${L('Au début', 'Starting')}</th><th>${L('Après 5 à 10 ans', 'After 5-10 years')}</th></tr></thead><tbody>${f.sal.map((r, i) => `<tr><td>${esc(r[0])}${relTag(f, i)}</td><td>${nb(r[1])}</td><td>${nb(r[2])}</td></tr>`).join('')}</tbody></table></div>
