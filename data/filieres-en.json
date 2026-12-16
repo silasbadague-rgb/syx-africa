@@ -22,25 +22,140 @@
    "pour": "People who like understanding how things work, solving logical problems and staying focused in front of a screen for a long time.",
    "bac": "Science or technical streams (C, D, E, F2, F3, TI or equivalent). Good maths helps a lot, especially for data and cybersecurity.",
    "sous": [
-    {"n": "Web and mobile development", "quoi": "Building websites, apps and online services (mobile payments, commerce, government).", "met": "Front-end, back-end, full-stack and mobile developer"},
-    {"n": "Data and artificial intelligence", "quoi": "Collecting, cleaning and analysing data to support decisions, or building AI models.", "met": "Data analyst, data scientist, AI engineer, data engineer"},
-    {"n": "Cybersecurity", "quoi": "Protecting banks, telecom operators and the state against hacking and fraud.", "met": "SOC analyst, penetration tester, chief information security officer"},
-    {"n": "Networks, telecoms and cloud", "quoi": "Installing and running networks, servers and online infrastructure.", "met": "Network technician, systems administrator, cloud engineer, DevOps"},
-    {"n": "Digital design (UX/UI)", "quoi": "Making an app simple and pleasant to use, from sketch to mock-up.", "met": "UX/UI designer, product designer"},
-    {"n": "Maintenance and support", "quoi": "Repairing computers, helping users and managing a company's IT equipment.", "met": "Maintenance technician, support technician"},
-    {"n": "Digital marketing", "quoi": "Promoting a brand online: social media, online ads, search engines.", "met": "Community manager, digital marketing officer, growth marketer"}
+    {
+     "n": "Web and mobile development",
+     "quoi": "Building websites, apps and online services (mobile payments, commerce, government).",
+     "met": "Front-end, back-end, full-stack and mobile developer"
+    },
+    {
+     "n": "Data and artificial intelligence",
+     "quoi": "Collecting, cleaning and analysing data to support decisions, or building AI models.",
+     "met": "Data analyst, data scientist, AI engineer, data engineer"
+    },
+    {
+     "n": "Cybersecurity",
+     "quoi": "Protecting banks, telecom operators and the state against hacking and fraud.",
+     "met": "SOC analyst, penetration tester, chief information security officer"
+    },
+    {
+     "n": "Networks, telecoms and cloud",
+     "quoi": "Installing and running networks, servers and online infrastructure.",
+     "met": "Network technician, systems administrator, cloud engineer, DevOps"
+    },
+    {
+     "n": "Digital design (UX/UI)",
+     "quoi": "Making an app simple and pleasant to use, from sketch to mock-up.",
+     "met": "UX/UI designer, product designer"
+    },
+    {
+     "n": "Maintenance and support",
+     "quoi": "Repairing computers, helping users and managing a company's IT equipment.",
+     "met": "Maintenance technician, support technician"
+    },
+    {
+     "n": "Digital marketing",
+     "quoi": "Promoting a brand online: social media, online ads, search engines.",
+     "met": "Community manager, digital marketing officer, growth marketer"
+    }
    ],
-   "sal": [["Technician (2-year diploma: BTS, DUT, HND)", "150,000 – 300,000", "300,000 – 500,000"], ["Developer or analyst (bachelor's)", "250,000 – 500,000", "500,000 – 1,000,000"], ["Engineer (5-year degree)", "350,000 – 700,000", "700,000 – 1,500,000"], ["Cybersecurity, cloud, senior project manager", "450,000 – 700,000", "1,200,000 – 3,000,000"]],
-   "plaf": ["Junior developer or technician", "Experienced developer, team lead", "Software architect, security lead, project manager", "Chief technology officer, start-up founder, international consultant"],
-   "ouv": ["You can work remotely for companies in Europe, America or Asia, paid in foreign currency.", "Banks, telecom operators, governments and start-ups hire in every country.", "You can train for free online and prove your level with projects, without waiting for a degree.", "It combines with everything: health, farming, finance, law."],
-   "lim": ["Technology changes every two or three years: stop learning and you fall behind fast.", "Many private schools award degrees with no real practice, and recruiters know it.", "Basic maintenance and support are crowded and poorly paid.", "Remote work needs a good connection, a reliable computer and often English."],
+   "sal": [
+    [
+     "Technician (2-year diploma: BTS, DUT, HND)",
+     "150,000 – 300,000",
+     "300,000 – 500,000"
+    ],
+    [
+     "Developer or analyst (bachelor's)",
+     "250,000 – 500,000",
+     "500,000 – 1,000,000"
+    ],
+    [
+     "Engineer (5-year degree)",
+     "350,000 – 700,000",
+     "700,000 – 1,500,000"
+    ],
+    [
+     "Cybersecurity, cloud, senior project manager",
+     "450,000 – 700,000",
+     "1,200,000 – 3,000,000"
+    ]
+   ],
+   "plaf": [
+    "Junior developer or technician",
+    "Experienced developer, team lead",
+    "Software architect, security lead, project manager",
+    "Chief technology officer, start-up founder, international consultant"
+   ],
+   "ouv": [
+    "You can work remotely for companies in Europe, America or Asia, paid in foreign currency.",
+    "Banks, telecom operators, governments and start-ups hire in every country.",
+    "You can train for free online and prove your level with projects, without waiting for a degree.",
+    "It combines with everything: health, farming, finance, law."
+   ],
+   "lim": [
+    "Technology changes every two or three years: stop learning and you fall behind fast.",
+    "Many private schools award degrees with no real practice, and recruiters know it.",
+    "Basic maintenance and support are crowded and poorly paid.",
+    "Remote work needs a good connection, a reliable computer and often English."
+   ],
    "verite": "High salaries go to people who can really deliver. Two graduates of the same school can earn one to four times as much as each other. From your first year, build a portfolio on GitHub and do internships.",
-   "test": ["When a device or an app does not work, I want to understand why.", "I can spend two hours on a problem without giving up, even if I do not find the answer straight away.", "I like maths or logic, or at least I do not run away from them.", "I have already tried to create something on a computer or phone (website, game, video edit, spreadsheet).", "I am ready to learn on my own, with videos and online courses, often in English.", "Sitting in front of a screen for a long time does not bother me.", "I accept that my job will change often and that I will have to relearn regularly.", "I prefer building something that works to talking about it."],
-   "etapes": ["Science or technical stream at secondary school, taking maths seriously", "2-3 year diploma or bachelor's in computing, or an engineering school entrance exam", "Internships from the 2nd year, and 3 to 5 real projects published online", "First job, or a 5-year degree in a specialty (data, security, cloud)", "Recognised certifications (Cisco, AWS, security) to move up faster"],
+   "test": [
+    "When a device or an app does not work, I want to understand why.",
+    "I can spend two hours on a problem without giving up, even if I do not find the answer straight away.",
+    "I like maths or logic, or at least I do not run away from them.",
+    "I have already tried to create something on a computer or phone (website, game, video edit, spreadsheet).",
+    "I am ready to learn on my own, with videos and online courses, often in English.",
+    "Sitting in front of a screen for a long time does not bother me.",
+    "I accept that my job will change often and that I will have to relearn regularly.",
+    "I prefer building something that works to talking about it."
+   ],
+   "etapes": [
+    "Science or technical stream at secondary school, taking maths seriously",
+    "2-3 year diploma or bachelor's in computing, or an engineering school entrance exam",
+    "Internships from the 2nd year, and 3 to 5 real projects published online",
+    "First job, or a 5-year degree in a specialty (data, security, cloud)",
+    "Recognised certifications (Cisco, AWS, security) to move up faster"
+   ],
    "jour": "In the morning, a short team meeting to share out the work. Then several hours writing code or configuring servers, finding out why something does not work, and testing. In the afternoon, fixing bugs reported by users and learning a new tool. Lots of concentration, little travel.",
-   "comp": ["The basics of a simple language such as Python or JavaScript", "Spreadsheets (Excel or Google Sheets) and logic", "Technical English, to read documentation", "Fast typing and knowing how to search for a solution online"],
-   "res": [["freeCodeCamp, learn to code for free", "https://www.freecodecamp.org/"], ["Khan Academy, computing and maths", "https://www.khanacademy.org/"], ["Cisco Networking Academy, networks and cybersecurity", "https://www.netacad.com/"]],
-   "src": [["Africarrières, salary grid for Cameroon, August 2026 (in French)", "https://africarrieres.com/cameroun/fr/guide/marche-emploi/grille-salaires"], ["Kolonell, tech salary grid for Senegal, 2026", "https://kolonell.com/en/blog/tech-salary-grid-senegal-complete-2026"], ["Le360 Afrique, salaries for a master's graduate in Senegal, November 2023 (in French)", "https://afrique.le360.ma/economie/recruteur-informaticien-marketeur-auditeur-quel-salaire-pour-un-bac5-en-afrique_PYJG5L5RCFFCNK2PMXE6MD5RZE"]]
+   "comp": [
+    "The basics of a simple language such as Python or JavaScript",
+    "Spreadsheets (Excel or Google Sheets) and logic",
+    "Technical English, to read documentation",
+    "Fast typing and knowing how to search for a solution online"
+   ],
+   "res": [
+    [
+     "freeCodeCamp, learn to code for free",
+     "https://www.freecodecamp.org/"
+    ],
+    [
+     "Khan Academy, computing and maths",
+     "https://www.khanacademy.org/"
+    ],
+    [
+     "Cisco Networking Academy, networks and cybersecurity",
+     "https://www.netacad.com/"
+    ]
+   ],
+   "src": [
+    [
+     "Africarrières, salary grid for Cameroon, August 2026 (in French)",
+     "https://africarrieres.com/cameroun/fr/guide/marche-emploi/grille-salaires"
+    ],
+    [
+     "Kolonell, tech salary grid for Senegal, 2026",
+     "https://kolonell.com/en/blog/tech-salary-grid-senegal-complete-2026"
+    ],
+    [
+     "Le360 Afrique, salaries for a master's graduate in Senegal, November 2023 (in French)",
+     "https://afrique.le360.ma/economie/recruteur-informaticien-marketeur-auditeur-quel-salaire-pour-un-bac5-en-afrique_PYJG5L5RCFFCNK2PMXE6MD5RZE"
+    ]
+   ],
+   "rt": [
+    "You have the profile of someone who can go far in digital. Start with web development or data, which hire the most, and publish your first project online before the end of the year.",
+    "Computing appeals to you, but check that you really enjoy patient work at a screen. Take a month of free lessons on freeCodeCamp: if you want to keep going, that is a good sign. If not, digital design or digital marketing need less coding.",
+    "Day-to-day coding may weigh on you. If it is mostly technology or the salary that attracts you, look at technical trades (solar, telecoms), business or statistics, which use computers without making them the core of the job."
+   ]
   },
   "sante": {
    "nom": "Health",
@@ -48,25 +163,140 @@
    "pour": "People who can cope with others' suffering, blood and night shifts, and who like biology.",
    "bac": "Science stream (C or D), with good marks in biology, chemistry and maths. Medicine often requires an entrance exam or a national exam.",
    "sous": [
-    {"n": "Medicine", "quoi": "Diagnosing and treating. About 7 years to become a general practitioner, then 4 to 5 more for a specialty.", "met": "General practitioner, surgeon, paediatrician, gynaecologist, radiologist, anaesthetist"},
-    {"n": "Pharmacy", "quoi": "Preparing and dispensing medicines, checking their quality, working in industry.", "met": "Community pharmacist, hospital pharmacist, biologist, medical representative"},
-    {"n": "Dentistry", "quoi": "Treating teeth and the mouth. Africa has very few dentists.", "met": "Dental surgeon, orthodontist"},
-    {"n": "Nursing and midwifery", "quoi": "Caring for, monitoring and supporting patients every day, following pregnancies and deliveries.", "met": "Registered nurse, midwife, specialised nurse (anaesthesia, theatre)"},
-    {"n": "Laboratory and imaging", "quoi": "Running blood tests and scans (X-ray, ultrasound) that guide the doctor.", "met": "Laboratory technician, radiographer"},
-    {"n": "Public health", "quoi": "Organising the health of a population: vaccination, epidemics, programmes, statistics.", "met": "Epidemiologist, programme manager, NGO or international organisation officer"},
-    {"n": "Physiotherapy and rehabilitation", "quoi": "Helping patients recover movement after an accident or illness.", "met": "Physiotherapist, speech therapist, occupational therapist"}
+    {
+     "n": "Medicine",
+     "quoi": "Diagnosing and treating. About 7 years to become a general practitioner, then 4 to 5 more for a specialty.",
+     "met": "General practitioner, surgeon, paediatrician, gynaecologist, radiologist, anaesthetist"
+    },
+    {
+     "n": "Pharmacy",
+     "quoi": "Preparing and dispensing medicines, checking their quality, working in industry.",
+     "met": "Community pharmacist, hospital pharmacist, biologist, medical representative"
+    },
+    {
+     "n": "Dentistry",
+     "quoi": "Treating teeth and the mouth. Africa has very few dentists.",
+     "met": "Dental surgeon, orthodontist"
+    },
+    {
+     "n": "Nursing and midwifery",
+     "quoi": "Caring for, monitoring and supporting patients every day, following pregnancies and deliveries.",
+     "met": "Registered nurse, midwife, specialised nurse (anaesthesia, theatre)"
+    },
+    {
+     "n": "Laboratory and imaging",
+     "quoi": "Running blood tests and scans (X-ray, ultrasound) that guide the doctor.",
+     "met": "Laboratory technician, radiographer"
+    },
+    {
+     "n": "Public health",
+     "quoi": "Organising the health of a population: vaccination, epidemics, programmes, statistics.",
+     "met": "Epidemiologist, programme manager, NGO or international organisation officer"
+    },
+    {
+     "n": "Physiotherapy and rehabilitation",
+     "quoi": "Helping patients recover movement after an accident or illness.",
+     "met": "Physiotherapist, speech therapist, occupational therapist"
+    }
    ],
-   "sal": [["Nurse, midwife, technician (3-year degree)", "120,000 – 280,000", "250,000 – 450,000"], ["General practitioner, public hospital (with allowances)", "200,000 – 500,000", "400,000 – 600,000"], ["General practitioner, private clinic", "500,000 – 900,000", "600,000 – 1,200,000"], ["Specialist doctor or private practice", "900,000 – 1,800,000", "1,500,000 – 5,000,000"]],
-   "plaf": ["Junior doctor or newly qualified nurse", "General practitioner or head nurse", "Specialist, head of department, owner of a clinic or pharmacy", "Professor, hospital director, WHO or NGO expert"],
-   "ouv": ["There is work everywhere, in cities and rural areas, in every country.", "Doctors and nurses can also practise abroad after their diploma is recognised.", "You can open your own practice, clinic, laboratory or pharmacy.", "NGOs and international organisations hire in public health."],
-   "lim": ["Medical studies last 7 to 12 years, without income for much of that time.", "Public-sector pay is often low at first, and state recruitment is irregular.", "In some countries, private nursing schools have trained more graduates than there are jobs.", "Fatigue, night shifts, stress and a heavy moral responsibility."],
+   "sal": [
+    [
+     "Nurse, midwife, technician (3-year degree)",
+     "120,000 – 280,000",
+     "250,000 – 450,000"
+    ],
+    [
+     "General practitioner, public hospital (with allowances)",
+     "200,000 – 500,000",
+     "400,000 – 600,000"
+    ],
+    [
+     "General practitioner, private clinic",
+     "500,000 – 900,000",
+     "600,000 – 1,200,000"
+    ],
+    [
+     "Specialist doctor or private practice",
+     "900,000 – 1,800,000",
+     "1,500,000 – 5,000,000"
+    ]
+   ],
+   "plaf": [
+    "Junior doctor or newly qualified nurse",
+    "General practitioner or head nurse",
+    "Specialist, head of department, owner of a clinic or pharmacy",
+    "Professor, hospital director, WHO or NGO expert"
+   ],
+   "ouv": [
+    "There is work everywhere, in cities and rural areas, in every country.",
+    "Doctors and nurses can also practise abroad after their diploma is recognised.",
+    "You can open your own practice, clinic, laboratory or pharmacy.",
+    "NGOs and international organisations hire in public health."
+   ],
+   "lim": [
+    "Medical studies last 7 to 12 years, without income for much of that time.",
+    "Public-sector pay is often low at first, and state recruitment is irregular.",
+    "In some countries, private nursing schools have trained more graduates than there are jobs.",
+    "Fatigue, night shifts, stress and a heavy moral responsibility."
+   ],
    "verite": "Choosing medicine only for the money is a risky bet: you have to last ten years of studies and night shifts. Those who do best are often specialists and those who open their own practice. For nursing, check that the school is approved by the Ministry of Health.",
-   "test": ["Seeing blood, a wound or someone in pain does not make me run away.", "I like biology and understand how the human body works.", "I am ready for long studies, 7 years or more if needed.", "I can stay calm when someone panics or shouts.", "Working nights, weekends or holidays does not put me off.", "I have already helped care for someone in my family and liked doing it.", "I accept a heavy responsibility: a mistake can cost a life.", "Even with an average salary, I would be proud to do this job."],
-   "etapes": ["Science stream with good marks in biology and chemistry", "Entrance or national exam for medicine, pharmacy or dentistry, or exam for a nursing school", "7 years for a medical degree (3 years for nursing or midwifery), with many hospital placements", "Registration with the professional council, then a first post in a hospital, clinic or rural area", "4 to 5 years of specialisation for doctors who want it"],
+   "test": [
+    "Seeing blood, a wound or someone in pain does not make me run away.",
+    "I like biology and understand how the human body works.",
+    "I am ready for long studies, 7 years or more if needed.",
+    "I can stay calm when someone panics or shouts.",
+    "Working nights, weekends or holidays does not put me off.",
+    "I have already helped care for someone in my family and liked doing it.",
+    "I accept a heavy responsibility: a mistake can cost a life.",
+    "Even with an average salary, I would be proud to do this job."
+   ],
+   "etapes": [
+    "Science stream with good marks in biology and chemistry",
+    "Entrance or national exam for medicine, pharmacy or dentistry, or exam for a nursing school",
+    "7 years for a medical degree (3 years for nursing or midwifery), with many hospital placements",
+    "Registration with the professional council, then a first post in a hospital, clinic or rural area",
+    "4 to 5 years of specialisation for doctors who want it"
+   ],
    "jour": "Ward rounds in the morning, consultations, test results to read, files to fill in. Some days, a 24-hour shift. You stand for long periods, talk a lot with patients and families, and must decide fast when an emergency arrives.",
-   "comp": ["Secondary-school biology and chemistry, thoroughly", "First aid", "Listening and staying calm with a frightened person", "A good memory and regular revision habits"],
-   "res": [["OpenWHO, free WHO courses", "https://openwho.org/"], ["Red Cross, first aid training (ask your national Red Cross)", "https://www.ifrc.org/"], ["Khan Academy, biology", "https://www.khanacademy.org/"]],
-   "src": [["Le Fisk, doctors' salaries in Cameroon, 2026 (in French)", "https://lefisk.cm/blog/salaire-medecin-cameroun-2026-fonction-publique-prive-liberal"], ["Le Fisk, contract nurses' salaries in Cameroon, 2026 (in French)", "https://lefisk.cm/blog/salaire-infirmier-contractuel-cameroun-2026-grille-primes"], ["Le360 Afrique, recruitment of 10,000 health workers in Cameroon (in French)", "https://afrique.le360.ma/politique/cameroun-10000-personnels-de-sante-recrutes-dici-5-ans-pas-suffisant-repondent-les-professionnels_GLG5STWDMFFE5E5PLL3NZJ3L2Y/"]]
+   "comp": [
+    "Secondary-school biology and chemistry, thoroughly",
+    "First aid",
+    "Listening and staying calm with a frightened person",
+    "A good memory and regular revision habits"
+   ],
+   "res": [
+    [
+     "OpenWHO, free WHO courses",
+     "https://openwho.org/"
+    ],
+    [
+     "Red Cross, first aid training (ask your national Red Cross)",
+     "https://www.ifrc.org/"
+    ],
+    [
+     "Khan Academy, biology",
+     "https://www.khanacademy.org/"
+    ]
+   ],
+   "src": [
+    [
+     "Le Fisk, doctors' salaries in Cameroon, 2026 (in French)",
+     "https://lefisk.cm/blog/salaire-medecin-cameroun-2026-fonction-publique-prive-liberal"
+    ],
+    [
+     "Le Fisk, contract nurses' salaries in Cameroon, 2026 (in French)",
+     "https://lefisk.cm/blog/salaire-infirmier-contractuel-cameroun-2026-grille-primes"
+    ],
+    [
+     "Le360 Afrique, recruitment of 10,000 health workers in Cameroon (in French)",
+     "https://afrique.le360.ma/politique/cameroun-10000-personnels-de-sante-recrutes-dici-5-ans-pas-suffisant-repondent-les-professionnels_GLG5STWDMFFE5E5PLL3NZJ3L2Y/"
+    ]
+   ],
+   "rt": [
+    "You have the heart and resilience health needs. Aim for the exam that matches your marks: medicine if you are among the best in biology and chemistry, otherwise nursing, laboratory or physiotherapy. Prepare for the exams from your final year.",
+    "Health appeals to you, but part of the reality worries you, perhaps the long studies or contact with suffering. Ask to spend a day in a health centre. Laboratory work, imaging or public health offer other ways to care, with fewer night shifts.",
+    "The day-to-day life of carers may weigh on you. If you mainly love biology, agronomy, livestock or science teaching use that interest without night shifts or emergencies."
+   ]
   },
   "agriculture": {
    "nom": "Farming, livestock and agro-industry",
@@ -74,24 +304,123 @@
    "pour": "People who love nature, fieldwork and animals, and have the patience to wait for a harvest.",
    "bac": "Science or agricultural stream. Agronomy schools mostly recruit by entrance exam.",
    "sous": [
-    {"n": "Agronomy and crop production", "quoi": "Improving crops, seeds, soils and yields.", "met": "Agronomist, agricultural technician, farm adviser"},
-    {"n": "Livestock and animal health", "quoi": "Producing meat, milk, eggs or fish, and treating animals.", "met": "Animal scientist, vet, livestock technician, fish farmer"},
-    {"n": "Food processing", "quoi": "Turning farm produce into juices, flours, oils and preserves, and checking their quality.", "met": "Food engineer, quality manager, production technician"},
-    {"n": "Rural engineering and irrigation", "quoi": "Designing irrigation, rural roads, storage and farm machinery.", "met": "Rural engineer, farm machinery technician"},
-    {"n": "Water, forests and environment", "quoi": "Managing forests, parks and wildlife, and fighting deforestation and climate change.", "met": "Forestry engineer, environment officer, climate expert"},
-    {"n": "Agribusiness and farm economics", "quoi": "Financing, selling and exporting, and running farms as businesses.", "met": "Farm manager, agro-industry sales officer, agricultural loan officer"}
+    {
+     "n": "Agronomy and crop production",
+     "quoi": "Improving crops, seeds, soils and yields.",
+     "met": "Agronomist, agricultural technician, farm adviser"
+    },
+    {
+     "n": "Livestock and animal health",
+     "quoi": "Producing meat, milk, eggs or fish, and treating animals.",
+     "met": "Animal scientist, vet, livestock technician, fish farmer"
+    },
+    {
+     "n": "Food processing",
+     "quoi": "Turning farm produce into juices, flours, oils and preserves, and checking their quality.",
+     "met": "Food engineer, quality manager, production technician"
+    },
+    {
+     "n": "Rural engineering and irrigation",
+     "quoi": "Designing irrigation, rural roads, storage and farm machinery.",
+     "met": "Rural engineer, farm machinery technician"
+    },
+    {
+     "n": "Water, forests and environment",
+     "quoi": "Managing forests, parks and wildlife, and fighting deforestation and climate change.",
+     "met": "Forestry engineer, environment officer, climate expert"
+    },
+    {
+     "n": "Agribusiness and farm economics",
+     "quoi": "Financing, selling and exporting, and running farms as businesses.",
+     "met": "Farm manager, agro-industry sales officer, agricultural loan officer"
+    }
    ],
-   "sal": [["Agricultural technician (2-year diploma)", "120,000 – 250,000", "200,000 – 400,000"], ["Newly qualified agronomist", "250,000 – 380,000", "400,000 – 650,000"], ["Manager in agro-industry or an international project", "400,000 – 700,000", "800,000 – 1,500,000"], ["Farming entrepreneur", "Very variable, often low for the first 2 years", "From nothing to several million a year depending on size"]],
-   "plaf": ["Field technician or adviser", "Farm or production manager", "Factory director, FAO, IFAD or NGO project manager", "Owner of a farm or processing business that employs others"],
-   "ouv": ["Many funding programmes target young farmers (see our Agriculture page).", "FAO, IFAD, World Bank and NGO projects hire agronomists.", "Processing (juice, flour, oil, animal feed) adds a lot of value to raw produce.", "Food needs in Africa will rise sharply by 2050."],
-   "lim": ["Starting pay in the public sector is modest.", "A farm needs capital, land, and two to three years before it pays.", "Weather, diseases and market prices create real risks.", "Many jobs are in rural areas, far from big cities."],
+   "sal": [
+    [
+     "Agricultural technician (2-year diploma)",
+     "120,000 – 250,000",
+     "200,000 – 400,000"
+    ],
+    [
+     "Newly qualified agronomist",
+     "250,000 – 380,000",
+     "400,000 – 650,000"
+    ],
+    [
+     "Manager in agro-industry or an international project",
+     "400,000 – 700,000",
+     "800,000 – 1,500,000"
+    ],
+    [
+     "Farming entrepreneur",
+     "Very variable, often low for the first 2 years",
+     "From nothing to several million a year depending on size"
+    ]
+   ],
+   "plaf": [
+    "Field technician or adviser",
+    "Farm or production manager",
+    "Factory director, FAO, IFAD or NGO project manager",
+    "Owner of a farm or processing business that employs others"
+   ],
+   "ouv": [
+    "Many funding programmes target young farmers (see our Agriculture page).",
+    "FAO, IFAD, World Bank and NGO projects hire agronomists.",
+    "Processing (juice, flour, oil, animal feed) adds a lot of value to raw produce.",
+    "Food needs in Africa will rise sharply by 2050."
+   ],
+   "lim": [
+    "Starting pay in the public sector is modest.",
+    "A farm needs capital, land, and two to three years before it pays.",
+    "Weather, diseases and market prices create real risks.",
+    "Many jobs are in rural areas, far from big cities."
+   ],
    "verite": "Farming pays mostly those who run it as a business. A degree in agronomy plus basic management and sales skills is worth far more than the degree alone. Start small, with a crop or livestock that sells fast, before investing big.",
-   "test": ["I like being outdoors, in the field, rather than in an office all day.", "I am interested in plants, animals or how food is produced.", "I am patient: waiting months to see the result of my work does not put me off.", "Living or working part of the time outside the big city suits me.", "I have already grown, raised or sold a farm product, even on a small scale.", "Setting up my own farm or business one day appeals to me.", "I am ready to learn management, sales and numbers as well as technique.", "Heat, mud or smells do not really bother me."],
-   "etapes": ["Science or agricultural stream", "Agronomy school entrance exam or 2-3 year agricultural diploma", "Placements on farms, in food factories or in projects", "First job, or launching a small farming project with youth funding", "Engineering degree (5 years), then a specialty: processing, livestock, irrigation, agribusiness"],
+   "test": [
+    "I like being outdoors, in the field, rather than in an office all day.",
+    "I am interested in plants, animals or how food is produced.",
+    "I am patient: waiting months to see the result of my work does not put me off.",
+    "Living or working part of the time outside the big city suits me.",
+    "I have already grown, raised or sold a farm product, even on a small scale.",
+    "Setting up my own farm or business one day appeals to me.",
+    "I am ready to learn management, sales and numbers as well as technique.",
+    "Heat, mud or smells do not really bother me."
+   ],
+   "etapes": [
+    "Science or agricultural stream",
+    "Agronomy school entrance exam or 2-3 year agricultural diploma",
+    "Placements on farms, in food factories or in projects",
+    "First job, or launching a small farming project with youth funding",
+    "Engineering degree (5 years), then a specialty: processing, livestock, irrigation, agribusiness"
+   ],
    "jour": "Leaving early for the field to visit plots or herds, observe plants and animals, and advise producers. Back at the office to record results and prepare orders or reports. Depending on the season, some very busy weeks, in sun and rain.",
-   "comp": ["Growing a small vegetable garden or keeping a few animals at home", "Simple cost and profit calculations", "Life and earth sciences", "Talking with producers to understand their problems"],
-   "res": [["FAO eLearning Academy, free courses on farming", "https://elearning.fao.org/"], ["SYX Africa Agriculture page: funding and training", "#agriculture"]],
-   "src": [["Africarrières, salary grid for Cameroon, August 2026 (in French)", "https://africarrieres.com/cameroun/fr/guide/marche-emploi/grille-salaires"]]
+   "comp": [
+    "Growing a small vegetable garden or keeping a few animals at home",
+    "Simple cost and profit calculations",
+    "Life and earth sciences",
+    "Talking with producers to understand their problems"
+   ],
+   "res": [
+    [
+     "FAO eLearning Academy, free courses on farming",
+     "https://elearning.fao.org/"
+    ],
+    [
+     "SYX Africa Agriculture page: funding and training",
+     "#agriculture"
+    ]
+   ],
+   "src": [
+    [
+     "Africarrières, salary grid for Cameroon, August 2026 (in French)",
+     "https://africarrieres.com/cameroun/fr/guide/marche-emploi/grille-salaires"
+    ]
+   ],
+   "rt": [
+    "You have the temperament of an agripreneur. Choose a course in agronomy or food processing, and start a small project that sells fast right now (vegetables, poultry, processing). See our Agriculture page for youth funding.",
+    "Farming speaks to you, but fieldwork or waiting for harvests makes you hesitate. Food processing, agribusiness or agricultural credit happen more in town and in offices. Do a one-season internship before choosing.",
+    "Fieldwork may weigh on you. If it is the idea of running a business that you like, business studies or technical trades give you the same chance to start your own venture."
+   ]
   },
   "droit": {
    "nom": "Law and political science",
@@ -99,24 +428,132 @@
    "pour": "People who like reading a lot, writing, arguing, defending a position, and who have a good memory.",
    "bac": "Any stream, especially arts and economics. Excellent French or English is essential.",
    "sous": [
-    {"n": "Lawyer", "quoi": "Advising and defending people or companies before the courts.", "met": "Business lawyer, criminal lawyer, employment lawyer"},
-    {"n": "Judiciary", "quoi": "Judging or prosecuting on behalf of the state. Entry is by a very selective exam.", "met": "Judge, prosecutor, court clerk"},
-    {"n": "Notaries and bailiffs", "quoi": "Drawing up official deeds (land sales, inheritances) or enforcing court decisions.", "met": "Notary, notary's clerk, bailiff"},
-    {"n": "In-house counsel and compliance", "quoi": "Securing contracts and enforcing rules in a bank, telecom operator or mine.", "met": "In-house lawyer, compliance officer, banking lawyer"},
-    {"n": "Tax and customs", "quoi": "Calculating and checking taxes, advising companies, managing trade.", "met": "Tax adviser, tax inspector, customs inspector"},
-    {"n": "International relations and administration", "quoi": "Working for the state, diplomacy, international organisations or NGOs.", "met": "Diplomat, civil administrator, programme officer, political analyst"}
+    {
+     "n": "Lawyer",
+     "quoi": "Advising and defending people or companies before the courts.",
+     "met": "Business lawyer, criminal lawyer, employment lawyer"
+    },
+    {
+     "n": "Judiciary",
+     "quoi": "Judging or prosecuting on behalf of the state. Entry is by a very selective exam.",
+     "met": "Judge, prosecutor, court clerk"
+    },
+    {
+     "n": "Notaries and bailiffs",
+     "quoi": "Drawing up official deeds (land sales, inheritances) or enforcing court decisions.",
+     "met": "Notary, notary's clerk, bailiff"
+    },
+    {
+     "n": "In-house counsel and compliance",
+     "quoi": "Securing contracts and enforcing rules in a bank, telecom operator or mine.",
+     "met": "In-house lawyer, compliance officer, banking lawyer"
+    },
+    {
+     "n": "Tax and customs",
+     "quoi": "Calculating and checking taxes, advising companies, managing trade.",
+     "met": "Tax adviser, tax inspector, customs inspector"
+    },
+    {
+     "n": "International relations and administration",
+     "quoi": "Working for the state, diplomacy, international organisations or NGOs.",
+     "met": "Diplomat, civil administrator, programme officer, political analyst"
+    }
    ],
-   "sal": [["Legal assistant, clerk (2-3 year diploma)", "100,000 – 200,000", "150,000 – 300,000"], ["Trainee lawyer (about 2 years)", "Often low or irregular", "Depends on the firm"], ["In-house lawyer (master's)", "250,000 – 450,000", "500,000 – 1,000,000"], ["Judge, tax or customs inspector", "State pay scale, plus allowances", "Good progression with seniority"], ["Law firm partner, established notary", "—", "1,000,000 – several million"]],
-   "plaf": ["Legal assistant or trainee lawyer", "Experienced lawyer or member of the bar", "Head of legal, partner, senior judge", "Partner in a major firm, high court judge, minister, international judge"],
-   "ouv": ["OHADA business law is shared by 17 African countries, so you can work across the zone.", "State exams (judiciary, tax, customs, administration) offer job security.", "Banks, mines and telecoms look for specialised lawyers.", "Law combines well with digital, tax, environment or business."],
-   "lim": ["Law faculties train far more graduates than the market can absorb.", "A general law bachelor's rarely leads to a good job without a master's or a state exam.", "Lawyer training lasts about two years, often poorly paid.", "Judiciary and notary exams have very few places."],
+   "sal": [
+    [
+     "Legal assistant, clerk (2-3 year diploma)",
+     "100,000 – 200,000",
+     "150,000 – 300,000"
+    ],
+    [
+     "Trainee lawyer (about 2 years)",
+     "Often low or irregular",
+     "Depends on the firm"
+    ],
+    [
+     "In-house lawyer (master's)",
+     "250,000 – 450,000",
+     "500,000 – 1,000,000"
+    ],
+    [
+     "Judge, tax or customs inspector",
+     "State pay scale, plus allowances",
+     "Good progression with seniority"
+    ],
+    [
+     "Law firm partner, established notary",
+     "—",
+     "1,000,000 – several million"
+    ]
+   ],
+   "plaf": [
+    "Legal assistant or trainee lawyer",
+    "Experienced lawyer or member of the bar",
+    "Head of legal, partner, senior judge",
+    "Partner in a major firm, high court judge, minister, international judge"
+   ],
+   "ouv": [
+    "OHADA business law is shared by 17 African countries, so you can work across the zone.",
+    "State exams (judiciary, tax, customs, administration) offer job security.",
+    "Banks, mines and telecoms look for specialised lawyers.",
+    "Law combines well with digital, tax, environment or business."
+   ],
+   "lim": [
+    "Law faculties train far more graduates than the market can absorb.",
+    "A general law bachelor's rarely leads to a good job without a master's or a state exam.",
+    "Lawyer training lasts about two years, often poorly paid.",
+    "Judiciary and notary exams have very few places."
+   ],
    "verite": "In law, specialisation is everything. From your bachelor's, aim for a precise area (business, tax, banking, digital) and prepare for state exams at the same time. The best incomes come with experience and reputation, rarely before 8 to 10 years.",
-   "test": ["I like reading long texts and remembering the details.", "I like debating and convincing with arguments, not with volume.", "I write easily, without many mistakes.", "I care about justice and people's rights.", "I am ready to prepare for hard exams, sometimes several years in a row.", "Learning texts and rules by heart does not scare me.", "I can defend someone even if public opinion is against them.", "Earning little in my first years is acceptable if the future is solid."],
-   "etapes": ["Any stream, with good French or English", "Law bachelor's (3 years), choosing early between private and public law", "Specialised master's (2 years): business, tax, banking, digital", "Bar exam, or state exams for the judiciary, tax, customs or administration", "About 2 years of lawyer training, or a state training school"],
+   "test": [
+    "I like reading long texts and remembering the details.",
+    "I like debating and convincing with arguments, not with volume.",
+    "I write easily, without many mistakes.",
+    "I care about justice and people's rights.",
+    "I am ready to prepare for hard exams, sometimes several years in a row.",
+    "Learning texts and rules by heart does not scare me.",
+    "I can defend someone even if public opinion is against them.",
+    "Earning little in my first years is acceptable if the future is solid."
+   ],
+   "etapes": [
+    "Any stream, with good French or English",
+    "Law bachelor's (3 years), choosing early between private and public law",
+    "Specialised master's (2 years): business, tax, banking, digital",
+    "Bar exam, or state exams for the judiciary, tax, customs or administration",
+    "About 2 years of lawyer training, or a state training school"
+   ],
    "jour": "Lots of reading: contracts, laws, court decisions. Meetings with clients, letters and submissions to write, sometimes a court hearing. Deadlines are strict, and a misplaced comma can be costly.",
-   "comp": ["Reading a lot and summarising what you read", "Writing clearly, in order, without mistakes", "Speaking in public and debating", "Following political and economic news"],
-   "res": [["OHADA, the business law texts shared by 17 countries", "https://www.ohada.org/"], ["Coursera, law courses from universities worldwide", "https://www.coursera.org/"]],
-   "src": [["Le360 Afrique, the legal profession in Cameroon, March 2026 (in French)", "https://afrique.le360.ma/societe/cameroun-la-profession-davocat-attire-mais-pas-toujours-pour-les-bonnes-raisons_MB7TYKKWPJF73BX5YSJAG5D56M/"], ["Cameroon Bar, 2026 aptitude exam (in French)", "https://barreaucameroun.org/fr/wp-content/uploads/2026/02/COMMUNIQUE-EASA-2026-FRE.pdf"]]
+   "comp": [
+    "Reading a lot and summarising what you read",
+    "Writing clearly, in order, without mistakes",
+    "Speaking in public and debating",
+    "Following political and economic news"
+   ],
+   "res": [
+    [
+     "OHADA, the business law texts shared by 17 countries",
+     "https://www.ohada.org/"
+    ],
+    [
+     "Coursera, law courses from universities worldwide",
+     "https://www.coursera.org/"
+    ]
+   ],
+   "src": [
+    [
+     "Le360 Afrique, the legal profession in Cameroon, March 2026 (in French)",
+     "https://afrique.le360.ma/societe/cameroun-la-profession-davocat-attire-mais-pas-toujours-pour-les-bonnes-raisons_MB7TYKKWPJF73BX5YSJAG5D56M/"
+    ],
+    [
+     "Cameroon Bar, 2026 aptitude exam (in French)",
+     "https://barreaucameroun.org/fr/wp-content/uploads/2026/02/COMMUNIQUE-EASA-2026-FRE.pdf"
+    ]
+   ],
+   "rt": [
+    "You have a lawyer's qualities. From the first year, aim for a specialty that hires (business, tax, banking, digital) and note the dates of the exams that interest you: judiciary, tax, customs, the bar.",
+    "Law interests you, but the heavy reading, the exams or the low early pay make you hesitate. Attend a public court hearing and read a whole contract. Business law in a company pays sooner than the bar.",
+    "Legal day-to-day work may weigh on you. If it is justice or the state that attracts you, look at the civil service. If it is the art of persuasion, communication may suit you better."
+   ]
   },
   "gestion": {
    "nom": "Business, management and finance",
@@ -124,24 +561,127 @@
    "pour": "People who like numbers, money, organisation, selling or dealing with customers.",
    "bac": "Economics, science or commerce streams. Accounting and finance require being comfortable with numbers.",
    "sous": [
-    {"n": "Accounting and audit", "quoi": "Keeping accounts, preparing financial statements and checking that a company's figures are right.", "met": "Accountant, auditor, chartered accountant, management controller"},
-    {"n": "Banking and insurance", "quoi": "Managing clients, loans, risks and insurance contracts.", "met": "Relationship manager, credit analyst, risk manager, actuary"},
-    {"n": "Marketing and sales", "quoi": "Promoting and selling products, negotiating with clients.", "met": "Salesperson, product manager, marketing manager"},
-    {"n": "Human resources", "quoi": "Recruiting, paying and training staff, managing labour relations.", "met": "Recruiter, payroll officer, HR manager"},
-    {"n": "Logistics and transport", "quoi": "Organising the purchase, storage and transport of goods, from port to customer.", "met": "Freight forwarder, logistician, purchasing manager, supply chain manager"},
-    {"n": "Finance and microfinance", "quoi": "Investing money, financing projects, lending to small traders.", "met": "Financial analyst, loan officer, treasurer"}
+    {
+     "n": "Accounting and audit",
+     "quoi": "Keeping accounts, preparing financial statements and checking that a company's figures are right.",
+     "met": "Accountant, auditor, chartered accountant, management controller"
+    },
+    {
+     "n": "Banking and insurance",
+     "quoi": "Managing clients, loans, risks and insurance contracts.",
+     "met": "Relationship manager, credit analyst, risk manager, actuary"
+    },
+    {
+     "n": "Marketing and sales",
+     "quoi": "Promoting and selling products, negotiating with clients.",
+     "met": "Salesperson, product manager, marketing manager"
+    },
+    {
+     "n": "Human resources",
+     "quoi": "Recruiting, paying and training staff, managing labour relations.",
+     "met": "Recruiter, payroll officer, HR manager"
+    },
+    {
+     "n": "Logistics and transport",
+     "quoi": "Organising the purchase, storage and transport of goods, from port to customer.",
+     "met": "Freight forwarder, logistician, purchasing manager, supply chain manager"
+    },
+    {
+     "n": "Finance and microfinance",
+     "quoi": "Investing money, financing projects, lending to small traders.",
+     "met": "Financial analyst, loan officer, treasurer"
+    }
    ],
-   "sal": [["Accountant or bank clerk (2-year diploma)", "120,000 – 250,000", "200,000 – 400,000"], ["Relationship manager, salesperson (bachelor's)", "200,000 – 400,000", "350,000 – 700,000"], ["Auditor, management controller (5-year degree)", "300,000 – 500,000", "900,000 – 1,600,000"], ["Branch manager, finance director", "—", "1,000,000 – 2,500,000"]],
-   "plaf": ["Accounting assistant, field salesperson, teller", "Chief accountant, account manager, sales manager", "Finance director, branch manager, chartered accountant", "Managing director, firm partner, company founder"],
-   "ouv": ["Every company, NGO and administration needs these skills.", "Recognised certifications (chartered accountant, ACCA, CFA) raise your salary.", "It is the best foundation for starting and running your own business.", "Mobile banking and microfinance create many new jobs."],
-   "lim": ["These are the most popular fields: competition for jobs is very strong.", "A general 'management' degree with no specialty or internships carries little weight.", "Sales often pays partly on commission, so irregularly.", "The first years in audit firms involve very long hours."],
+   "sal": [
+    [
+     "Accountant or bank clerk (2-year diploma)",
+     "120,000 – 250,000",
+     "200,000 – 400,000"
+    ],
+    [
+     "Relationship manager, salesperson (bachelor's)",
+     "200,000 – 400,000",
+     "350,000 – 700,000"
+    ],
+    [
+     "Auditor, management controller (5-year degree)",
+     "300,000 – 500,000",
+     "900,000 – 1,600,000"
+    ],
+    [
+     "Branch manager, finance director",
+     "—",
+     "1,000,000 – 2,500,000"
+    ]
+   ],
+   "plaf": [
+    "Accounting assistant, field salesperson, teller",
+    "Chief accountant, account manager, sales manager",
+    "Finance director, branch manager, chartered accountant",
+    "Managing director, firm partner, company founder"
+   ],
+   "ouv": [
+    "Every company, NGO and administration needs these skills.",
+    "Recognised certifications (chartered accountant, ACCA, CFA) raise your salary.",
+    "It is the best foundation for starting and running your own business.",
+    "Mobile banking and microfinance create many new jobs."
+   ],
+   "lim": [
+    "These are the most popular fields: competition for jobs is very strong.",
+    "A general 'management' degree with no specialty or internships carries little weight.",
+    "Sales often pays partly on commission, so irregularly.",
+    "The first years in audit firms involve very long hours."
+   ],
    "verite": "The best salaries go to accounting and audit, banking and logistics, provided you have serious internships. Marketing and HR are more crowded. A second skill (management plus IT, management plus farming) makes you stand out.",
-   "test": ["I am comfortable with numbers, percentages and calculations.", "I like order: filing, checking, leaving no errors.", "I like convincing someone to buy something or support an idea.", "I am interested in money, prices, companies and the economy.", "I have already sold something or kept the accounts of an activity.", "I can do repetitive work carefully for hours.", "One day I want to manage or start a business.", "I am ready to take certifications on top of my degree."],
-   "etapes": ["Economics, science or commerce stream", "2-year diploma or bachelor's in accounting, finance, marketing, logistics or HR", "Internships every summer, ideally in a bank, a firm or a large company", "Specialised master's or certification (chartered accountancy, ACCA, CFA depending on the path)", "First job, then moving up to chief accountant, account manager or department head"],
+   "test": [
+    "I am comfortable with numbers, percentages and calculations.",
+    "I like order: filing, checking, leaving no errors.",
+    "I like convincing someone to buy something or support an idea.",
+    "I am interested in money, prices, companies and the economy.",
+    "I have already sold something or kept the accounts of an activity.",
+    "I can do repetitive work carefully for hours.",
+    "One day I want to manage or start a business.",
+    "I am ready to take certifications on top of my degree."
+   ],
+   "etapes": [
+    "Economics, science or commerce stream",
+    "2-year diploma or bachelor's in accounting, finance, marketing, logistics or HR",
+    "Internships every summer, ideally in a bank, a firm or a large company",
+    "Specialised master's or certification (chartered accountancy, ACCA, CFA depending on the path)",
+    "First job, then moving up to chief accountant, account manager or department head"
+   ],
    "jour": "Spreadsheets, invoices, reports, meetings with clients or other departments. At month-end and year-end the workload explodes. Salespeople spend the day out visiting clients.",
-   "comp": ["Excel or Google Sheets, up to pivot tables", "Mental arithmetic and percentages", "Selling something, even small, to learn how to convince", "Keeping a personal accounts book"],
-   "res": [["Khan Academy, finance and economics", "https://www.khanacademy.org/"], ["Coursera, accounting and finance (financial aid available)", "https://www.coursera.org/"]],
-   "src": [["Africarrières, salary grid for Cameroon, August 2026 (in French)", "https://africarrieres.com/cameroun/fr/guide/marche-emploi/grille-salaires"], ["Le360 Afrique, salaries for a master's graduate in Senegal, November 2023 (in French)", "https://afrique.le360.ma/economie/recruteur-informaticien-marketeur-auditeur-quel-salaire-pour-un-bac5-en-afrique_PYJG5L5RCFFCNK2PMXE6MD5RZE"]]
+   "comp": [
+    "Excel or Google Sheets, up to pivot tables",
+    "Mental arithmetic and percentages",
+    "Selling something, even small, to learn how to convince",
+    "Keeping a personal accounts book"
+   ],
+   "res": [
+    [
+     "Khan Academy, finance and economics",
+     "https://www.khanacademy.org/"
+    ],
+    [
+     "Coursera, accounting and finance (financial aid available)",
+     "https://www.coursera.org/"
+    ]
+   ],
+   "src": [
+    [
+     "Africarrières, salary grid for Cameroon, August 2026 (in French)",
+     "https://africarrieres.com/cameroun/fr/guide/marche-emploi/grille-salaires"
+    ],
+    [
+     "Le360 Afrique, salaries for a master's graduate in Senegal, November 2023 (in French)",
+     "https://afrique.le360.ma/economie/recruteur-informaticien-marketeur-auditeur-quel-salaire-pour-un-bac5-en-afrique_PYJG5L5RCFFCNK2PMXE6MD5RZE"
+    ]
+   ],
+   "rt": [
+    "You have a head for numbers and business. Target a precise specialty, accounting and audit, banking or logistics, which pay best, and land an internship every summer. A recognised certification will then make the difference.",
+    "Business appeals to you, but you are torn between numbers and customer contact. Try both: keep the accounts of a small activity for a month, then sell a product. You will soon know whether you are more accountant or more salesperson.",
+    "Repetitive office work or selling may weigh on you. If you like numbers, statistics is less crowded. If you want to start a business, a technical trade or farming can be a better starting point."
+   ]
   },
   "ingenierie": {
    "nom": "Engineering, construction and energy",
@@ -149,24 +689,127 @@
    "pour": "People who like maths and physics, building and repairing, and seeing the concrete result of their work.",
    "bac": "Mainly science or technical streams (C, E; D or F for technicians). Engineering schools recruit by entrance exam.",
    "sous": [
-    {"n": "Civil engineering and construction", "quoi": "Designing and building buildings, roads, bridges and water networks.", "met": "Civil engineer, site manager, construction technician, surveyor"},
-    {"n": "Electricity and renewable energy", "quoi": "Producing and distributing electricity, installing solar, maintaining networks.", "met": "Electrician, electrical engineer, solar technician, energy engineer"},
-    {"n": "Mechanical and industrial maintenance", "quoi": "Keeping machines running in factories, mines and transport.", "met": "Mechanic, maintenance engineer, industrial technician"},
-    {"n": "Oil, gas and mining", "quoi": "Finding and extracting oil, gas and minerals.", "met": "Petroleum engineer, geologist, mining engineer, offshore technician"},
-    {"n": "Architecture and urban planning", "quoi": "Designing buildings and organising cities.", "met": "Architect, urban planner, draughtsperson"},
-    {"n": "Telecoms and electronics", "quoi": "Installing and maintaining antennas, fibre and electronic equipment.", "met": "Telecoms engineer, radio technician, electronics technician"}
+    {
+     "n": "Civil engineering and construction",
+     "quoi": "Designing and building buildings, roads, bridges and water networks.",
+     "met": "Civil engineer, site manager, construction technician, surveyor"
+    },
+    {
+     "n": "Electricity and renewable energy",
+     "quoi": "Producing and distributing electricity, installing solar, maintaining networks.",
+     "met": "Electrician, electrical engineer, solar technician, energy engineer"
+    },
+    {
+     "n": "Mechanical and industrial maintenance",
+     "quoi": "Keeping machines running in factories, mines and transport.",
+     "met": "Mechanic, maintenance engineer, industrial technician"
+    },
+    {
+     "n": "Oil, gas and mining",
+     "quoi": "Finding and extracting oil, gas and minerals.",
+     "met": "Petroleum engineer, geologist, mining engineer, offshore technician"
+    },
+    {
+     "n": "Architecture and urban planning",
+     "quoi": "Designing buildings and organising cities.",
+     "met": "Architect, urban planner, draughtsperson"
+    },
+    {
+     "n": "Telecoms and electronics",
+     "quoi": "Installing and maintaining antennas, fibre and electronic equipment.",
+     "met": "Telecoms engineer, radio technician, electronics technician"
+    }
    ],
-   "sal": [["Technician (2-year diploma)", "120,000 – 300,000", "250,000 – 500,000"], ["Newly qualified engineer (civil, electrical)", "250,000 – 600,000", "600,000 – 1,200,000"], ["Renewable energy engineer", "450,000 – 750,000", "800,000 – 1,500,000"], ["Petroleum or mining engineer", "800,000 – 1,500,000", "1,500,000 and more"]],
-   "plaf": ["Technician or site engineer", "Works supervisor, project manager", "Technical director, site director", "Head of a construction company, international expert, founder of an engineering firm"],
-   "ouv": ["Major projects (roads, energy, housing) are multiplying across the continent.", "Off-grid solar creates jobs and businesses in rural areas.", "A good engineer can open a design office or a construction company.", "Degrees from Africa's top engineering schools are recognised internationally."],
-   "lim": ["Maths and physics are heavy throughout the studies.", "Construction depends on public contracts, sometimes with long payment delays.", "Oil and mining hire few people, on remote sites, depending on world prices.", "Starting salaries vary hugely by employer: a small firm sometimes pays less than 200,000 CFA."],
+   "sal": [
+    [
+     "Technician (2-year diploma)",
+     "120,000 – 300,000",
+     "250,000 – 500,000"
+    ],
+    [
+     "Newly qualified engineer (civil, electrical)",
+     "250,000 – 600,000",
+     "600,000 – 1,200,000"
+    ],
+    [
+     "Renewable energy engineer",
+     "450,000 – 750,000",
+     "800,000 – 1,500,000"
+    ],
+    [
+     "Petroleum or mining engineer",
+     "800,000 – 1,500,000",
+     "1,500,000 and more"
+    ]
+   ],
+   "plaf": [
+    "Technician or site engineer",
+    "Works supervisor, project manager",
+    "Technical director, site director",
+    "Head of a construction company, international expert, founder of an engineering firm"
+   ],
+   "ouv": [
+    "Major projects (roads, energy, housing) are multiplying across the continent.",
+    "Off-grid solar creates jobs and businesses in rural areas.",
+    "A good engineer can open a design office or a construction company.",
+    "Degrees from Africa's top engineering schools are recognised internationally."
+   ],
+   "lim": [
+    "Maths and physics are heavy throughout the studies.",
+    "Construction depends on public contracts, sometimes with long payment delays.",
+    "Oil and mining hire few people, on remote sites, depending on world prices.",
+    "Starting salaries vary hugely by employer: a small firm sometimes pays less than 200,000 CFA."
+   ],
    "verite": "A well-trained electrician or solar technician often finds work faster than a general engineer. Oil is a dream but employs few people. The best salaries go to engineers who add project management and English.",
-   "test": ["I like maths and physics, and I get good marks in them.", "I like taking apart, repairing or making things.", "Seeing a building, road or machine I helped build would make me proud.", "Working on a site, in sun or rain, does not bother me.", "I am ready to prepare for a demanding engineering school exam.", "I like drawing plans or using design software.", "I can follow strict safety rules without cutting corners.", "Working far from home, on a site, is possible for me."],
-   "etapes": ["Science or technical stream (C or E; F for technicians)", "Polytechnic or engineering school entrance exam, or a 2-3 year technical diploma", "Placements on sites, in factories or in a design office", "Engineering degree (5 years), or a vocational bachelor's for technicians", "First job, then project management and registration with the engineering council where it exists"],
+   "test": [
+    "I like maths and physics, and I get good marks in them.",
+    "I like taking apart, repairing or making things.",
+    "Seeing a building, road or machine I helped build would make me proud.",
+    "Working on a site, in sun or rain, does not bother me.",
+    "I am ready to prepare for a demanding engineering school exam.",
+    "I like drawing plans or using design software.",
+    "I can follow strict safety rules without cutting corners.",
+    "Working far from home, on a site, is possible for me."
+   ],
+   "etapes": [
+    "Science or technical stream (C or E; F for technicians)",
+    "Polytechnic or engineering school entrance exam, or a 2-3 year technical diploma",
+    "Placements on sites, in factories or in a design office",
+    "Engineering degree (5 years), or a vocational bachelor's for technicians",
+    "First job, then project management and registration with the engineering council where it exists"
+   ],
    "jour": "Between the office and the field: calculations and plans on the computer in the morning, a site or factory visit in the afternoon to check the work and solve a problem with a team or supplier. Safety is a priority at every moment.",
-   "comp": ["Secondary-school maths and physics, with no gaps", "Technical drawing or free design software", "Tinkering, taking apart and repairing simple objects", "Technical English"],
-   "res": [["Khan Academy, physics and maths", "https://www.khanacademy.org/"], ["edX, free engineering courses in audit mode", "https://www.edx.org/"]],
-   "src": [["Africarrières, salary grid for Cameroon, August 2026 (in French)", "https://africarrieres.com/cameroun/fr/guide/marche-emploi/grille-salaires"], ["Paylab Cameroon, civil engineer salary (survey)", "https://www.paylab.com/cm/salaryinfo/construction-real-estate/civil-engineer?lang=en"]]
+   "comp": [
+    "Secondary-school maths and physics, with no gaps",
+    "Technical drawing or free design software",
+    "Tinkering, taking apart and repairing simple objects",
+    "Technical English"
+   ],
+   "res": [
+    [
+     "Khan Academy, physics and maths",
+     "https://www.khanacademy.org/"
+    ],
+    [
+     "edX, free engineering courses in audit mode",
+     "https://www.edx.org/"
+    ]
+   ],
+   "src": [
+    [
+     "Africarrières, salary grid for Cameroon, August 2026 (in French)",
+     "https://africarrieres.com/cameroun/fr/guide/marche-emploi/grille-salaires"
+    ],
+    [
+     "Paylab Cameroon, civil engineer salary (survey)",
+     "https://www.paylab.com/cm/salaryinfo/construction-real-estate/civil-engineer?lang=en"
+    ]
+   ],
+   "rt": [
+    "You have an engineer's profile. Prepare seriously for polytechnic and engineering school exams, and choose a specialty that hires: civil engineering, electricity and renewable energy. English and project management will help you rise fast.",
+    "Engineering appeals to you, but the maths, the exams or the fieldwork make you hesitate. A 2-year technical diploma is a very good way in: you start working sooner, and you can become an engineer later through a bridge programme.",
+    "Long science studies may weigh on you. If you like concrete work, technical trades get you working in two or three years. If you like logic without fieldwork, look at computing."
+   ]
   },
   "enseignement": {
    "nom": "Teaching and education",
@@ -174,24 +817,127 @@
    "pour": "People who like explaining, passing on knowledge, being patient with children or young people, and speaking in front of a group.",
    "bac": "Any stream, depending on the subject you want to teach. Teacher training colleges recruit by entrance exam.",
    "sous": [
-    {"n": "Primary teaching", "quoi": "Teaching children to read, write and count.", "met": "Primary teacher, head teacher"},
-    {"n": "Secondary teaching", "quoi": "Teaching a subject in secondary school, after a teacher training college.", "met": "Secondary school teacher, technical education teacher"},
-    {"n": "Higher education and research", "quoi": "Teaching at university and doing research, after a PhD.", "met": "Assistant lecturer, senior lecturer, professor, researcher"},
-    {"n": "Vocational training", "quoi": "Training adults and young people in a trade (tailoring, electricity, computing).", "met": "Trainer, instructional designer"},
-    {"n": "Guidance and special education", "quoi": "Helping pupils choose their path, or supporting children with difficulties or disabilities.", "met": "Careers adviser, special needs educator"},
-    {"n": "Digital education", "quoi": "Creating online courses, videos and learning apps.", "met": "Online course designer, educational content creator"}
+    {
+     "n": "Primary teaching",
+     "quoi": "Teaching children to read, write and count.",
+     "met": "Primary teacher, head teacher"
+    },
+    {
+     "n": "Secondary teaching",
+     "quoi": "Teaching a subject in secondary school, after a teacher training college.",
+     "met": "Secondary school teacher, technical education teacher"
+    },
+    {
+     "n": "Higher education and research",
+     "quoi": "Teaching at university and doing research, after a PhD.",
+     "met": "Assistant lecturer, senior lecturer, professor, researcher"
+    },
+    {
+     "n": "Vocational training",
+     "quoi": "Training adults and young people in a trade (tailoring, electricity, computing).",
+     "met": "Trainer, instructional designer"
+    },
+    {
+     "n": "Guidance and special education",
+     "quoi": "Helping pupils choose their path, or supporting children with difficulties or disabilities.",
+     "met": "Careers adviser, special needs educator"
+    },
+    {
+     "n": "Digital education",
+     "quoi": "Creating online courses, videos and learning apps.",
+     "met": "Online course designer, educational content creator"
+    }
    ],
-   "sal": [["Part-time or contract teacher", "50,000 – 150,000", "Often unstable"], ["Permanent primary teacher", "120,000 – 250,000", "200,000 – 350,000"], ["Secondary teacher from a teacher training college (with allowances)", "220,000 – 320,000", "300,000 – 500,000"], ["University lecturer", "350,000 – 700,000", "500,000 – 2,000,000 depending on the country"]],
-   "plaf": ["Newly qualified teacher", "Permanent teacher, head of department", "Deputy head, head teacher, school inspector", "University professor, head of a teacher training college, ministry or UNESCO official"],
-   "ouv": ["In several countries, graduating from a teacher training college leads almost directly to a state post.", "Private tutoring and exam preparation bring extra income.", "You can open a private school, a training centre or online courses.", "Job security and school holidays are real advantages."],
-   "lim": ["Public pay is low compared with other jobs at the same level of education.", "Part-time and contract teachers sometimes wait a long time for pay or a permanent post.", "New teachers are often posted far away, in rural areas.", "Very large classes, sometimes over 80 pupils."],
+   "sal": [
+    [
+     "Part-time or contract teacher",
+     "50,000 – 150,000",
+     "Often unstable"
+    ],
+    [
+     "Permanent primary teacher",
+     "120,000 – 250,000",
+     "200,000 – 350,000"
+    ],
+    [
+     "Secondary teacher from a teacher training college (with allowances)",
+     "220,000 – 320,000",
+     "300,000 – 500,000"
+    ],
+    [
+     "University lecturer",
+     "350,000 – 700,000",
+     "500,000 – 2,000,000 depending on the country"
+    ]
+   ],
+   "plaf": [
+    "Newly qualified teacher",
+    "Permanent teacher, head of department",
+    "Deputy head, head teacher, school inspector",
+    "University professor, head of a teacher training college, ministry or UNESCO official"
+   ],
+   "ouv": [
+    "In several countries, graduating from a teacher training college leads almost directly to a state post.",
+    "Private tutoring and exam preparation bring extra income.",
+    "You can open a private school, a training centre or online courses.",
+    "Job security and school holidays are real advantages."
+   ],
+   "lim": [
+    "Public pay is low compared with other jobs at the same level of education.",
+    "Part-time and contract teachers sometimes wait a long time for pay or a permanent post.",
+    "New teachers are often posted far away, in rural areas.",
+    "Very large classes, sometimes over 80 pupils."
+   ],
    "verite": "People choose teaching for stability and meaning, not to get rich. Those who earn well usually add something: private lessons, private schools, books, online courses. University pay varies a lot: in Senegal it is far higher than in Cameroon.",
-   "test": ["I like explaining an idea to someone until they understand.", "I stay patient when someone does not understand the first time.", "Speaking in front of a group does not freeze me.", "I get on well with children or teenagers.", "Being posted to a town or village far from home is acceptable.", "A modest but stable salary suits me.", "I love my subject enough to want to study it all my life.", "Seeing a pupil succeed thanks to me would make me really happy."],
-   "etapes": ["Secondary stream matching the subject you want to teach", "Teacher training college entrance exam, or a bachelor's followed by an exam, depending on the country", "2 to 5 years of training with classroom placements", "Posting by the state, often outside big cities at first", "Progression through seniority, internal exams, or a PhD for university"],
+   "test": [
+    "I like explaining an idea to someone until they understand.",
+    "I stay patient when someone does not understand the first time.",
+    "Speaking in front of a group does not freeze me.",
+    "I get on well with children or teenagers.",
+    "Being posted to a town or village far from home is acceptable.",
+    "A modest but stable salary suits me.",
+    "I love my subject enough to want to study it all my life.",
+    "Seeing a pupil succeed thanks to me would make me really happy."
+   ],
+   "etapes": [
+    "Secondary stream matching the subject you want to teach",
+    "Teacher training college entrance exam, or a bachelor's followed by an exam, depending on the country",
+    "2 to 5 years of training with classroom placements",
+    "Posting by the state, often outside big cities at first",
+    "Progression through seniority, internal exams, or a PhD for university"
+   ],
    "jour": "Several hours of lessons with sometimes very large classes, then marking, preparing lessons in the evening, meetings and talks with parents. Lots of voice, lots of patience, and the joy of seeing pupils progress.",
-   "comp": ["Tutoring younger pupils", "Speaking clearly in front of a group", "Mastering your favourite subject completely", "Organising your time and preparing ahead"],
-   "res": [["Khan Academy, to revise every subject", "https://www.khanacademy.org/"], ["Coursera, courses on teaching and pedagogy", "https://www.coursera.org/"]],
-   "src": [["Cameroon Desk, salaries of ENS and ENSET teachers in Cameroon, April 2026 (in French)", "https://www.cameroondesks.com/2026/04/salaire-ens-enset-cameroun-sty.html"], ["AllAfrica (Camer.be), university teachers' salaries by country, August 2026 (in French)", "https://fr.allafrica.com/stories/202608260520.html"]]
+   "comp": [
+    "Tutoring younger pupils",
+    "Speaking clearly in front of a group",
+    "Mastering your favourite subject completely",
+    "Organising your time and preparing ahead"
+   ],
+   "res": [
+    [
+     "Khan Academy, to revise every subject",
+     "https://www.khanacademy.org/"
+    ],
+    [
+     "Coursera, courses on teaching and pedagogy",
+     "https://www.coursera.org/"
+    ]
+   ],
+   "src": [
+    [
+     "Cameroon Desk, salaries of ENS and ENSET teachers in Cameroon, April 2026 (in French)",
+     "https://www.cameroondesks.com/2026/04/salaire-ens-enset-cameroun-sty.html"
+    ],
+    [
+     "AllAfrica (Camer.be), university teachers' salaries by country, August 2026 (in French)",
+     "https://fr.allafrica.com/stories/202608260520.html"
+    ]
+   ],
+   "rt": [
+    "You have a teacher's calling. Find out now about your country's teacher training college exams and their dates, and start tutoring: it is experience that counts and a first income.",
+    "Teaching appeals to you, but the pay or remote postings make you hesitate. Vocational training, guidance or online courses let you teach differently. Give a few tutoring lessons to test yourself.",
+    "Classroom life may weigh on you. If you mainly love your subject, research, humanities or communication can use it in other ways."
+   ]
   },
   "communication": {
    "nom": "Communication, journalism and media",
@@ -199,23 +945,113 @@
    "pour": "People who like writing, speaking, filming, creating, telling stories and following the news.",
    "bac": "Any stream, often arts or economics. Excellent written and spoken expression matters more than the stream.",
    "sous": [
-    {"n": "Journalism", "quoi": "Investigating, checking and reporting the news on radio, TV, in print or online.", "met": "Journalist, reporter, presenter, editor-in-chief"},
-    {"n": "Corporate communication", "quoi": "Managing the image of a company, NGO or institution.", "met": "Communication officer, press officer, head of communication"},
-    {"n": "Digital communication", "quoi": "Running social media, creating content and online campaigns.", "met": "Community manager, content creator, digital strategist"},
-    {"n": "Audiovisual and photography", "quoi": "Filming, editing, photographing, directing music videos and ads.", "met": "Video editor, camera operator, photographer, director"},
-    {"n": "Advertising and graphic design", "quoi": "Creating posters, logos and advertising campaigns.", "met": "Graphic designer, art director, copywriter"}
+    {
+     "n": "Journalism",
+     "quoi": "Investigating, checking and reporting the news on radio, TV, in print or online.",
+     "met": "Journalist, reporter, presenter, editor-in-chief"
+    },
+    {
+     "n": "Corporate communication",
+     "quoi": "Managing the image of a company, NGO or institution.",
+     "met": "Communication officer, press officer, head of communication"
+    },
+    {
+     "n": "Digital communication",
+     "quoi": "Running social media, creating content and online campaigns.",
+     "met": "Community manager, content creator, digital strategist"
+    },
+    {
+     "n": "Audiovisual and photography",
+     "quoi": "Filming, editing, photographing, directing music videos and ads.",
+     "met": "Video editor, camera operator, photographer, director"
+    },
+    {
+     "n": "Advertising and graphic design",
+     "quoi": "Creating posters, logos and advertising campaigns.",
+     "met": "Graphic designer, art director, copywriter"
+    }
    ],
-   "sal": [["Junior or freelance journalist", "50,000 – 200,000", "150,000 – 400,000"], ["Communication officer (bachelor's, master's)", "200,000 – 400,000", "400,000 – 800,000"], ["Head of communication at a bank or telecom operator", "—", "800,000 – 1,500,000"], ["Freelance content creator or graphic designer", "Very variable", "Depends on clients"]],
-   "plaf": ["Intern, freelancer, communication assistant", "Experienced journalist, communication officer", "Editor-in-chief, communication director", "Media owner, agency founder, institutional spokesperson"],
-   "ouv": ["Companies, NGOs and institutions all need communicators.", "Remote and freelance work is possible for design, video and social media.", "International media hire African correspondents.", "You can launch your own media outlet or online channel."],
-   "lim": ["Many junior journalists are paid little, late, or not at all.", "The field is very crowded and networks matter enormously.", "Press freedom is fragile in several countries.", "Freelance income is irregular."],
+   "sal": [
+    [
+     "Junior or freelance journalist",
+     "50,000 – 200,000",
+     "150,000 – 400,000"
+    ],
+    [
+     "Communication officer (bachelor's, master's)",
+     "200,000 – 400,000",
+     "400,000 – 800,000"
+    ],
+    [
+     "Head of communication at a bank or telecom operator",
+     "—",
+     "800,000 – 1,500,000"
+    ],
+    [
+     "Freelance content creator or graphic designer",
+     "Very variable",
+     "Depends on clients"
+    ]
+   ],
+   "plaf": [
+    "Intern, freelancer, communication assistant",
+    "Experienced journalist, communication officer",
+    "Editor-in-chief, communication director",
+    "Media owner, agency founder, institutional spokesperson"
+   ],
+   "ouv": [
+    "Companies, NGOs and institutions all need communicators.",
+    "Remote and freelance work is possible for design, video and social media.",
+    "International media hire African correspondents.",
+    "You can launch your own media outlet or online channel."
+   ],
+   "lim": [
+    "Many junior journalists are paid little, late, or not at all.",
+    "The field is very crowded and networks matter enormously.",
+    "Press freedom is fragile in several countries.",
+    "Freelance income is irregular."
+   ],
    "verite": "The degree matters less than the portfolio: published articles, videos, accounts you have grown. Corporate and digital communication pay better than the press. Start producing in your first year.",
-   "test": ["I like writing, and people say I write well.", "I follow the news every day, out of curiosity.", "Talking to strangers to ask them questions does not bother me.", "I have already created content (video, page, poster, article) that others have seen.", "I can take public criticism of my work.", "I can work fast, with very short deadlines.", "Irregular income at first does not scare me.", "I know how to build a network and keep in touch with people."],
-   "etapes": ["Any stream, with very good expression", "Journalism or communication school exam, or a communication bachelor's", "Internships in newsrooms, agencies or communication departments from the 1st year", "A solid portfolio: articles, videos, campaigns, accounts you run", "First job, freelance work or self-employment, then specialisation"],
+   "test": [
+    "I like writing, and people say I write well.",
+    "I follow the news every day, out of curiosity.",
+    "Talking to strangers to ask them questions does not bother me.",
+    "I have already created content (video, page, poster, article) that others have seen.",
+    "I can take public criticism of my work.",
+    "I can work fast, with very short deadlines.",
+    "Irregular income at first does not scare me.",
+    "I know how to build a network and keep in touch with people."
+   ],
+   "etapes": [
+    "Any stream, with very good expression",
+    "Journalism or communication school exam, or a communication bachelor's",
+    "Internships in newsrooms, agencies or communication departments from the 1st year",
+    "A solid portfolio: articles, videos, campaigns, accounts you run",
+    "First job, freelance work or self-employment, then specialisation"
+   ],
    "jour": "An editorial meeting in the morning, then fieldwork: interviews, filming, photos. In the afternoon, writing, editing, publishing and answering messages. Hours change with the news, and you often have to deliver within the hour.",
-   "comp": ["Writing a short article every week, even on a blog", "Filming and editing videos with your phone", "Running a social media page", "Checking information before sharing it"],
-   "res": [["Knight Center, free online journalism courses", "https://journalismcourses.org/"], ["Coursera, communication and digital marketing", "https://www.coursera.org/"]],
-   "est": "No reliable salary survey is published for these jobs in our countries. The ranges above are estimated by SYX Africa from published job offers: treat them with caution."
+   "comp": [
+    "Writing a short article every week, even on a blog",
+    "Filming and editing videos with your phone",
+    "Running a social media page",
+    "Checking information before sharing it"
+   ],
+   "res": [
+    [
+     "Knight Center, free online journalism courses",
+     "https://journalismcourses.org/"
+    ],
+    [
+     "Coursera, communication and digital marketing",
+     "https://www.coursera.org/"
+    ]
+   ],
+   "est": "No reliable salary survey is published for these jobs in our countries. The ranges above are estimated by SYX Africa from published job offers: treat them with caution.",
+   "rt": [
+    "You have a communicator's profile. Start your portfolio today: articles, videos, a page you grow. Corporate and digital communication pay better than the press, keep them in mind.",
+    "Media appeals to you, but irregular income or deadline pressure make you hesitate. Create content for a month on a topic you like. In-house communication in a company offers more stability than journalism.",
+    "The pace of media may weigh on you. If you like writing, languages or translation may suit you better. If you like persuading, look at marketing and sales."
+   ]
   },
   "lettres": {
    "nom": "Languages, humanities and social sciences",
@@ -223,25 +1059,124 @@
    "pour": "People who love languages, reading, history, and understanding societies and human behaviour.",
    "bac": "Any stream, especially arts. For translation, you must already master at least two languages very well.",
    "sous": [
-    {"n": "Translation and interpreting", "quoi": "Translating documents or interpreting live in meetings and conferences.", "met": "Translator, conference interpreter, reviser"},
-    {"n": "Foreign languages", "quoi": "Mastering English, Arabic, Chinese, German or Spanish to teach or work internationally.", "met": "Language teacher, guide, export assistant, call centre agent"},
-    {"n": "Psychology", "quoi": "Listening to, assessing and supporting people in difficulty.", "met": "Clinical psychologist, work psychologist, counsellor"},
-    {"n": "Sociology and anthropology", "quoi": "Studying societies to help design projects and policies.", "met": "Research officer, NGO sociologist, survey interviewer"},
-    {"n": "History, geography and heritage", "quoi": "Teaching, preserving heritage, mapping and planning.", "met": "Teacher, archivist, cartographer, GIS specialist"},
-    {"n": "Tourism and hospitality", "quoi": "Welcoming and organising travel, running hotels and tourist sites.", "met": "Travel agent, receptionist, guide, hotel manager"}
+    {
+     "n": "Translation and interpreting",
+     "quoi": "Translating documents or interpreting live in meetings and conferences.",
+     "met": "Translator, conference interpreter, reviser"
+    },
+    {
+     "n": "Foreign languages",
+     "quoi": "Mastering English, Arabic, Chinese, German or Spanish to teach or work internationally.",
+     "met": "Language teacher, guide, export assistant, call centre agent"
+    },
+    {
+     "n": "Psychology",
+     "quoi": "Listening to, assessing and supporting people in difficulty.",
+     "met": "Clinical psychologist, work psychologist, counsellor"
+    },
+    {
+     "n": "Sociology and anthropology",
+     "quoi": "Studying societies to help design projects and policies.",
+     "met": "Research officer, NGO sociologist, survey interviewer"
+    },
+    {
+     "n": "History, geography and heritage",
+     "quoi": "Teaching, preserving heritage, mapping and planning.",
+     "met": "Teacher, archivist, cartographer, GIS specialist"
+    },
+    {
+     "n": "Tourism and hospitality",
+     "quoi": "Welcoming and organising travel, running hotels and tourist sites.",
+     "met": "Travel agent, receptionist, guide, hotel manager"
+    }
    ],
-   "sal": [["Tourism or call centre agent (2-year diploma)", "80,000 – 200,000", "150,000 – 350,000"], ["Humanities or social science bachelor's", "Mostly teaching (see that profile)", "—"], ["Qualified translator (master's)", "250,000 – 500,000", "500,000 – 1,000,000"], ["Conference interpreter, international organisation", "—", "Among the best paid on the continent"]],
-   "plaf": ["Teacher, receptionist or survey interviewer", "Research officer, experienced translator", "NGO project manager, recognised freelance translator or interpreter", "Interpreter at the African Union or the UN, recognised researcher, hotel director"],
-   "ouv": ["French-English bilingualism is highly sought after (Cameroon, international organisations).", "NGOs and development projects hire sociologists and survey staff.", "Geography leads to GIS (digital mapping), which is hiring.", "Tourism is growing in several countries."],
-   "lim": ["A general bachelor's in humanities opens few jobs outside teaching.", "Psychology is still little recognised and poorly paid in many countries.", "Translation and interpreting schools are very selective.", "Tourism is vulnerable to crises and insecurity."],
+   "sal": [
+    [
+     "Tourism or call centre agent (2-year diploma)",
+     "80,000 – 200,000",
+     "150,000 – 350,000"
+    ],
+    [
+     "Humanities or social science bachelor's",
+     "Mostly teaching (see that profile)",
+     "—"
+    ],
+    [
+     "Qualified translator (master's)",
+     "250,000 – 500,000",
+     "500,000 – 1,000,000"
+    ],
+    [
+     "Conference interpreter, international organisation",
+     "—",
+     "Among the best paid on the continent"
+    ]
+   ],
+   "plaf": [
+    "Teacher, receptionist or survey interviewer",
+    "Research officer, experienced translator",
+    "NGO project manager, recognised freelance translator or interpreter",
+    "Interpreter at the African Union or the UN, recognised researcher, hotel director"
+   ],
+   "ouv": [
+    "French-English bilingualism is highly sought after (Cameroon, international organisations).",
+    "NGOs and development projects hire sociologists and survey staff.",
+    "Geography leads to GIS (digital mapping), which is hiring.",
+    "Tourism is growing in several countries."
+   ],
+   "lim": [
+    "A general bachelor's in humanities opens few jobs outside teaching.",
+    "Psychology is still little recognised and poorly paid in many countries.",
+    "Translation and interpreting schools are very selective.",
+    "Tourism is vulnerable to crises and insecurity."
+   ],
    "verite": "These fields pay well when you add a rare skill: a third language, digital, project management or statistics. If you love these subjects, choose from the start the specialty that leads to a clear job.",
-   "test": ["I read a lot, even when nobody makes me.", "I learn languages easily and enjoy it.", "I often wonder about society, history or how people behave.", "I listen to others carefully, without judging.", "I am ready to learn a practical skill as well (rare language, computing, management).", "I like writing long, well-structured texts.", "I know I may have to teach, and that does not bother me.", "Working with foreigners or internationally appeals to me."],
-   "etapes": ["Any stream, especially arts", "Bachelor's in languages, literature, psychology, sociology, history or geography", "Choose early a specialty with a clear job: translation, GIS, clinical psychology, tourism", "Master's or entrance exam for a translation and interpreting school", "First job in an NGO, a company, teaching or internationally"],
+   "test": [
+    "I read a lot, even when nobody makes me.",
+    "I learn languages easily and enjoy it.",
+    "I often wonder about society, history or how people behave.",
+    "I listen to others carefully, without judging.",
+    "I am ready to learn a practical skill as well (rare language, computing, management).",
+    "I like writing long, well-structured texts.",
+    "I know I may have to teach, and that does not bother me.",
+    "Working with foreigners or internationally appeals to me."
+   ],
+   "etapes": [
+    "Any stream, especially arts",
+    "Bachelor's in languages, literature, psychology, sociology, history or geography",
+    "Choose early a specialty with a clear job: translation, GIS, clinical psychology, tourism",
+    "Master's or entrance exam for a translation and interpreting school",
+    "First job in an NGO, a company, teaching or internationally"
+   ],
    "jour": "Depending on the job: translating documents all day, running surveys and interviews in the field, seeing patients, guiding tourists or preparing lessons. Lots of reading and writing in almost every case.",
-   "comp": ["Reading one book a month and summarising it", "Practising a foreign language every day", "Learning office software and digital basics", "Listening to others and asking good questions"],
-   "res": [["Duolingo, learn a language for free", "https://www.duolingo.com/"], ["Coursera, psychology and social sciences", "https://www.coursera.org/"]],
-   "src": [["ILO, labour market transitions of young people in sub-Saharan Africa, 2014", "https://www.ilo.org/resource/news/does-investing-education-pay-african-youth"]],
-   "est": "No reliable salary survey is published for these jobs in our countries. The ranges above are estimated by SYX Africa from published job offers: treat them with caution."
+   "comp": [
+    "Reading one book a month and summarising it",
+    "Practising a foreign language every day",
+    "Learning office software and digital basics",
+    "Listening to others and asking good questions"
+   ],
+   "res": [
+    [
+     "Duolingo, learn a language for free",
+     "https://www.duolingo.com/"
+    ],
+    [
+     "Coursera, psychology and social sciences",
+     "https://www.coursera.org/"
+    ]
+   ],
+   "src": [
+    [
+     "ILO, labour market transitions of young people in sub-Saharan Africa, 2014",
+     "https://www.ilo.org/resource/news/does-investing-education-pay-african-youth"
+    ]
+   ],
+   "est": "No reliable salary survey is published for these jobs in our countries. The ranges above are estimated by SYX Africa from published job offers: treat them with caution.",
+   "rt": [
+    "You have a real feel for languages and humanities. Choose from the start a specialty with a clear job (translation, GIS, psychology, tourism) and add a rare skill, such as a third language or digital skills.",
+    "You enjoy these subjects but doubt the job prospects, and you are right to think about it. Aim for a specialty that hires, and test yourself: translate a page a day for two weeks, or take an online psychology course.",
+    "Long reading and writing may weigh on you. If you mainly like speaking and persuading, communication may suit you better. If you like passing on knowledge, look at teaching."
+   ]
   },
   "economie": {
    "nom": "Economics, statistics and mathematics",
@@ -249,24 +1184,119 @@
    "pour": "People who really love maths and want to understand the economy through numbers.",
    "bac": "Preferably the maths stream (C), or D with very good maths. Regional statistics schools recruit by entrance exam.",
    "sous": [
-    {"n": "Statistics", "quoi": "Designing surveys and analysing figures on population, employment and health.", "met": "Statistician economist engineer (ISE), statistical works engineer (ITS), data analyst"},
-    {"n": "Actuarial science", "quoi": "Calculating risks and prices for insurance and pensions.", "met": "Actuary, risk analyst"},
-    {"n": "Economics", "quoi": "Analysing growth, prices and money, and advising governments or companies.", "met": "Economist, central bank analyst, research officer"},
-    {"n": "Pure mathematics and physics", "quoi": "Deepening the sciences for research, teaching or engineering schools.", "met": "Teacher, researcher, engineer after a school"},
-    {"n": "Development economics", "quoi": "Designing and evaluating projects for NGOs, donors and governments.", "met": "Monitoring and evaluation officer, project economist"}
+    {
+     "n": "Statistics",
+     "quoi": "Designing surveys and analysing figures on population, employment and health.",
+     "met": "Statistician economist engineer (ISE), statistical works engineer (ITS), data analyst"
+    },
+    {
+     "n": "Actuarial science",
+     "quoi": "Calculating risks and prices for insurance and pensions.",
+     "met": "Actuary, risk analyst"
+    },
+    {
+     "n": "Economics",
+     "quoi": "Analysing growth, prices and money, and advising governments or companies.",
+     "met": "Economist, central bank analyst, research officer"
+    },
+    {
+     "n": "Pure mathematics and physics",
+     "quoi": "Deepening the sciences for research, teaching or engineering schools.",
+     "met": "Teacher, researcher, engineer after a school"
+    },
+    {
+     "n": "Development economics",
+     "quoi": "Designing and evaluating projects for NGOs, donors and governments.",
+     "met": "Monitoring and evaluation officer, project economist"
+    }
    ],
-   "sal": [["Statistical technician (3-year degree)", "250,000 – 450,000", "400,000 – 800,000"], ["Statistician engineer, actuary (5-year degree)", "450,000 – 900,000", "900,000 – 2,000,000"], ["Economist in a ministry or university", "State pay scale", "Slow progression"], ["Central bank, international organisation", "—", "Among the best salaries"]],
-   "plaf": ["Research officer or analyst", "Experienced statistician or economist", "Head of department at the statistics institute, the central bank or a bank", "Director, expert at the World Bank, IMF or AfDB"],
-   "ouv": ["Statistics institutes, central banks (BEAC, BCEAO), banks and insurers hire.", "International organisations and NGOs need monitoring and evaluation specialists.", "Statistics leads directly to data science, which is in high demand.", "Regional statistics schools are recognised across French-speaking Africa."],
-   "lim": ["You need a real taste for maths: the studies are abstract and demanding.", "Statistics and actuarial school exams have few places.", "A general economics bachelor's without maths or tools is far less sought after.", "The jobs are often at a desk and a computer."],
+   "sal": [
+    [
+     "Statistical technician (3-year degree)",
+     "250,000 – 450,000",
+     "400,000 – 800,000"
+    ],
+    [
+     "Statistician engineer, actuary (5-year degree)",
+     "450,000 – 900,000",
+     "900,000 – 2,000,000"
+    ],
+    [
+     "Economist in a ministry or university",
+     "State pay scale",
+     "Slow progression"
+    ],
+    [
+     "Central bank, international organisation",
+     "—",
+     "Among the best salaries"
+    ]
+   ],
+   "plaf": [
+    "Research officer or analyst",
+    "Experienced statistician or economist",
+    "Head of department at the statistics institute, the central bank or a bank",
+    "Director, expert at the World Bank, IMF or AfDB"
+   ],
+   "ouv": [
+    "Statistics institutes, central banks (BEAC, BCEAO), banks and insurers hire.",
+    "International organisations and NGOs need monitoring and evaluation specialists.",
+    "Statistics leads directly to data science, which is in high demand.",
+    "Regional statistics schools are recognised across French-speaking Africa."
+   ],
+   "lim": [
+    "You need a real taste for maths: the studies are abstract and demanding.",
+    "Statistics and actuarial school exams have few places.",
+    "A general economics bachelor's without maths or tools is far less sought after.",
+    "The jobs are often at a desk and a computer."
+   ],
    "verite": "Few school leavers know these fields, so they are less crowded. If you are good at maths, look into the statistics school exams (ISSEA in Yaoundé, ENSEA in Abidjan, ENSAE in Dakar) from your final year.",
-   "test": ["Maths is one of my favourite subjects.", "A table of numbers intrigues me more than it bores me.", "I am interested in prices, unemployment, poverty and their causes.", "I am ready to learn programming to analyse data.", "I like reasoning rigorously, step by step.", "I am ready to prepare for a very selective regional exam.", "Working mostly in an office, at a computer, suits me.", "I prefer proving an idea with numbers rather than opinions."],
-   "etapes": ["Maths stream, or D with very good maths", "Preparatory classes or a bachelor's in maths, economics or statistics", "Entrance exam for a regional statistics school (ISSEA in Yaoundé, ENSEA in Abidjan, ENSAE in Dakar)", "Statistical works engineer diploma (3 years) or statistician economist engineer diploma (5 years)", "First job at the statistics institute, in a bank, an insurer or an international project"],
+   "test": [
+    "Maths is one of my favourite subjects.",
+    "A table of numbers intrigues me more than it bores me.",
+    "I am interested in prices, unemployment, poverty and their causes.",
+    "I am ready to learn programming to analyse data.",
+    "I like reasoning rigorously, step by step.",
+    "I am ready to prepare for a very selective regional exam.",
+    "Working mostly in an office, at a computer, suits me.",
+    "I prefer proving an idea with numbers rather than opinions."
+   ],
+   "etapes": [
+    "Maths stream, or D with very good maths",
+    "Preparatory classes or a bachelor's in maths, economics or statistics",
+    "Entrance exam for a regional statistics school (ISSEA in Yaoundé, ENSEA in Abidjan, ENSAE in Dakar)",
+    "Statistical works engineer diploma (3 years) or statistician economist engineer diploma (5 years)",
+    "First job at the statistics institute, in a bank, an insurer or an international project"
+   ],
    "jour": "Preparing surveys, cleaning and analysing data on a computer, writing notes and reports that explain the figures, and presenting results to decision-makers. Some field trips to supervise survey teams.",
-   "comp": ["Secondary-school maths, thoroughly, especially probability and statistics", "Excel, then software such as R or Python", "Reading economic news", "Explaining a chart simply"],
-   "res": [["Khan Academy, statistics and probability", "https://www.khanacademy.org/"], ["R for Data Science, free online book", "https://r4ds.hadley.nz/"]],
-   "src": [["Le360 Afrique, more graduates than jobs in Cameroon, January 2026 (in French)", "https://afrique.le360.ma/societe/cameroun-plus-de-diplomes-moins-demplois-lequation-que-le-gouvernement-ne-parvient-pas-a-resoudre_X7DRFRQWJRBT5ANHJ2AFP4GONA/"]],
-   "est": "No reliable salary survey is published for these jobs in our countries. The ranges above are estimated by SYX Africa from published job offers: treat them with caution."
+   "comp": [
+    "Secondary-school maths, thoroughly, especially probability and statistics",
+    "Excel, then software such as R or Python",
+    "Reading economic news",
+    "Explaining a chart simply"
+   ],
+   "res": [
+    [
+     "Khan Academy, statistics and probability",
+     "https://www.khanacademy.org/"
+    ],
+    [
+     "R for Data Science, free online book",
+     "https://r4ds.hadley.nz/"
+    ]
+   ],
+   "src": [
+    [
+     "Le360 Afrique, more graduates than jobs in Cameroon, January 2026 (in French)",
+     "https://afrique.le360.ma/societe/cameroun-plus-de-diplomes-moins-demplois-lequation-que-le-gouvernement-ne-parvient-pas-a-resoudre_X7DRFRQWJRBT5ANHJ2AFP4GONA/"
+    ]
+   ],
+   "est": "No reliable salary survey is published for these jobs in our countries. The ranges above are estimated by SYX Africa from published job offers: treat them with caution.",
+   "rt": [
+    "You have the rare, sought-after profile of a statistician or economist. Look into the ISSEA, ENSEA and ENSAE exams from your final year, and start learning Excel, then R or Python.",
+    "Numbers interest you, but the abstraction or the selective exams make you hesitate. Try a free statistics course on Khan Academy. Business and finance use numbers in a more concrete way.",
+    "Abstract maths may weigh on you. If you like the real economy, business suits you better. If you like data, computing offers more practical jobs."
+   ]
   },
   "techniques": {
    "nom": "Technical trades and crafts",
@@ -274,24 +1304,118 @@
    "pour": "People who like working with their hands, seeing a concrete result, and want to earn a living fairly quickly.",
    "bac": "You do not always need to finish secondary school: many courses start after lower secondary (CAP), others after a technical or general secondary diploma (BTS).",
    "sous": [
-    {"n": "Building electrics and solar", "quoi": "Installing and repairing electrics in homes and businesses, fitting solar panels.", "met": "Electrician, solar installer, maintenance technician"},
-    {"n": "Refrigeration and air conditioning", "quoi": "Installing and repairing air conditioners, fridges and cold rooms.", "met": "Refrigeration technician, air conditioning technician"},
-    {"n": "Car, motorbike and machinery mechanics", "quoi": "Diagnosing and repairing vehicles, more and more with electronic tools.", "met": "Mechanic, auto electrician, diagnostic technician"},
-    {"n": "Building: masonry, plumbing, tiling", "quoi": "Building and finishing houses, installing water and sanitation.", "met": "Mason, plumber, tiler, site foreman"},
-    {"n": "Welding, metalwork and carpentry", "quoi": "Making gates, frames, furniture and custom parts.", "met": "Welder, metalworker, carpenter, cabinet maker"},
-    {"n": "Tailoring, fashion, hairdressing and beauty", "quoi": "Creating clothes and caring for clients' appearance.", "met": "Tailor, fashion designer, hairdresser, beautician"}
+    {
+     "n": "Building electrics and solar",
+     "quoi": "Installing and repairing electrics in homes and businesses, fitting solar panels.",
+     "met": "Electrician, solar installer, maintenance technician"
+    },
+    {
+     "n": "Refrigeration and air conditioning",
+     "quoi": "Installing and repairing air conditioners, fridges and cold rooms.",
+     "met": "Refrigeration technician, air conditioning technician"
+    },
+    {
+     "n": "Car, motorbike and machinery mechanics",
+     "quoi": "Diagnosing and repairing vehicles, more and more with electronic tools.",
+     "met": "Mechanic, auto electrician, diagnostic technician"
+    },
+    {
+     "n": "Building: masonry, plumbing, tiling",
+     "quoi": "Building and finishing houses, installing water and sanitation.",
+     "met": "Mason, plumber, tiler, site foreman"
+    },
+    {
+     "n": "Welding, metalwork and carpentry",
+     "quoi": "Making gates, frames, furniture and custom parts.",
+     "met": "Welder, metalworker, carpenter, cabinet maker"
+    },
+    {
+     "n": "Tailoring, fashion, hairdressing and beauty",
+     "quoi": "Creating clothes and caring for clients' appearance.",
+     "met": "Tailor, fashion designer, hairdresser, beautician"
+    }
    ],
-   "sal": [["Qualified worker or apprentice (CAP)", "60,000 – 150,000", "100,000 – 250,000"], ["Employed technician (2-year diploma)", "150,000 – 300,000", "250,000 – 500,000"], ["Independent craftsperson with good clients", "Variable at first", "200,000 – 800,000 and more"], ["Owner of a workshop or small business with staff", "—", "Depending on size, often more than a manager"]],
-   "plaf": ["Apprentice or worker", "Skilled worker or technician", "Team leader, site foreman, established craftsperson", "Owner of a service company or workshop that trains apprentices in turn"],
-   "ouv": ["Short training: you can earn a living in two or three years.", "Solar and air conditioning are booming with the heat and power shortages.", "With little capital, you can open your own workshop.", "Certifications (electrics, welding, refrigeration) let you work on major sites and abroad."],
-   "lim": ["Families often look down on these trades, wrongly.", "The work is physical, sometimes dangerous without safety equipment.", "In the informal sector, income is irregular and without social protection.", "You must keep up: cars, air conditioners and installations are becoming electronic."],
+   "sal": [
+    [
+     "Qualified worker or apprentice (CAP)",
+     "60,000 – 150,000",
+     "100,000 – 250,000"
+    ],
+    [
+     "Employed technician (2-year diploma)",
+     "150,000 – 300,000",
+     "250,000 – 500,000"
+    ],
+    [
+     "Independent craftsperson with good clients",
+     "Variable at first",
+     "200,000 – 800,000 and more"
+    ],
+    [
+     "Owner of a workshop or small business with staff",
+     "—",
+     "Depending on size, often more than a manager"
+    ]
+   ],
+   "plaf": [
+    "Apprentice or worker",
+    "Skilled worker or technician",
+    "Team leader, site foreman, established craftsperson",
+    "Owner of a service company or workshop that trains apprentices in turn"
+   ],
+   "ouv": [
+    "Short training: you can earn a living in two or three years.",
+    "Solar and air conditioning are booming with the heat and power shortages.",
+    "With little capital, you can open your own workshop.",
+    "Certifications (electrics, welding, refrigeration) let you work on major sites and abroad."
+   ],
+   "lim": [
+    "Families often look down on these trades, wrongly.",
+    "The work is physical, sometimes dangerous without safety equipment.",
+    "In the informal sector, income is irregular and without social protection.",
+    "You must keep up: cars, air conditioners and installations are becoming electronic."
+   ],
    "verite": "A serious, punctual and honest craftsperson quickly makes a name, because the competition is often unreliable. Add a little management and WhatsApp marketing, and your workshop can become a real business.",
-   "test": ["I like working with my hands and seeing the result straight away.", "I often take apart or repair things at home.", "Earning a living quickly matters a lot to me.", "Physical work, standing, sometimes outdoors, does not bother me.", "I follow safety rules, even when they are a nuisance.", "Having my own workshop one day appeals to me.", "I am punctual and keep my word with clients.", "What others think of manual work does not stop me."],
-   "etapes": ["After lower secondary: CAP or vocational training (2 to 3 years), or a technical secondary diploma", "After secondary school: BTS or a qualifying course in an approved centre", "Apprenticeship with a master craftsperson or a company, for practice", "Recognised certifications in your specialty", "Employee, then independent craftsperson, then workshop owner"],
+   "test": [
+    "I like working with my hands and seeing the result straight away.",
+    "I often take apart or repair things at home.",
+    "Earning a living quickly matters a lot to me.",
+    "Physical work, standing, sometimes outdoors, does not bother me.",
+    "I follow safety rules, even when they are a nuisance.",
+    "Having my own workshop one day appeals to me.",
+    "I am punctual and keep my word with clients.",
+    "What others think of manual work does not stop me."
+   ],
+   "etapes": [
+    "After lower secondary: CAP or vocational training (2 to 3 years), or a technical secondary diploma",
+    "After secondary school: BTS or a qualifying course in an approved centre",
+    "Apprenticeship with a master craftsperson or a company, for practice",
+    "Recognised certifications in your specialty",
+    "Employee, then independent craftsperson, then workshop owner"
+   ],
    "jour": "You head to the client or the site in the morning with your tools, diagnose the fault, make a quote, then repair or install. In the evening you buy parts for the next day and answer client calls. Long days, but concrete ones.",
-   "comp": ["Watching a craftsperson at work during the holidays", "Basic electricity and mechanics at school", "Making a simple quote and counting your money", "Presenting yourself politely and meeting deadlines"],
-   "res": [["Coursera and edX, free courses in electricity and solar energy (audit mode)", "https://www.edx.org/"], ["SYX Africa Business page", "#entreprendre"]],
-   "est": "These trades are often practised informally, and no reliable survey exists: the ranges are estimated by SYX Africa from published job offers and craftspeople's accounts. Treat them with caution."
+   "comp": [
+    "Watching a craftsperson at work during the holidays",
+    "Basic electricity and mechanics at school",
+    "Making a simple quote and counting your money",
+    "Presenting yourself politely and meeting deadlines"
+   ],
+   "res": [
+    [
+     "Coursera and edX, free courses in electricity and solar energy (audit mode)",
+     "https://www.edx.org/"
+    ],
+    [
+     "SYX Africa Business page",
+     "#entreprendre"
+    ]
+   ],
+   "est": "These trades are often practised informally, and no reliable survey exists: the ranges are estimated by SYX Africa from published job offers and craftspeople's accounts. Treat them with caution.",
+   "rt": [
+    "You have everything to succeed in a technical trade. Choose a growing specialty, such as solar electrics or air conditioning, find an approved training centre and a serious master for your apprenticeship, then aim for your own workshop.",
+    "Manual work appeals to you, but you hesitate, perhaps because of what others think or the physical effort. Spend a week with a craftsperson during the holidays. A 2-year technical diploma also leads to more comfortable technician jobs.",
+    "Physical work may weigh on you. If you like technology without the fieldwork, look at engineering or computing. If it is the idea of a business that you like, modern farming is another path."
+   ]
   },
   "fonctionpublique": {
    "nom": "Civil service, defence and security",
@@ -299,24 +1423,118 @@
    "pour": "People who want to serve their country, like discipline and organisation, and prefer stability to risk.",
    "bac": "Any stream depending on the exam. Some exams are taken after secondary school, others after a bachelor's or master's, often with an age limit.",
    "sous": [
-    {"n": "General administration", "quoi": "Running state services, ministries and regions.", "met": "Civil administrator, administrative attaché, administrative secretary"},
-    {"n": "Revenue services: tax, customs, treasury", "quoi": "Collecting taxes and duties, checking goods, managing public money.", "met": "Tax, customs or treasury inspector or controller"},
-    {"n": "Police and gendarmerie", "quoi": "Protecting people and property, investigating, keeping order.", "met": "Police officer, inspector, superintendent, gendarme, officer"},
-    {"n": "Armed forces", "quoi": "Defending the country, in very varied jobs: health, engineering, signals, aviation.", "met": "Soldier, non-commissioned officer, officer (military academies)"},
-    {"n": "Diplomacy and international relations", "quoi": "Representing the country abroad and negotiating with other states.", "met": "Diplomat, foreign affairs secretary"},
-    {"n": "Local government and development", "quoi": "Running municipalities: civil registry, planning, basic services.", "met": "Town clerk, local development officer"}
+    {
+     "n": "General administration",
+     "quoi": "Running state services, ministries and regions.",
+     "met": "Civil administrator, administrative attaché, administrative secretary"
+    },
+    {
+     "n": "Revenue services: tax, customs, treasury",
+     "quoi": "Collecting taxes and duties, checking goods, managing public money.",
+     "met": "Tax, customs or treasury inspector or controller"
+    },
+    {
+     "n": "Police and gendarmerie",
+     "quoi": "Protecting people and property, investigating, keeping order.",
+     "met": "Police officer, inspector, superintendent, gendarme, officer"
+    },
+    {
+     "n": "Armed forces",
+     "quoi": "Defending the country, in very varied jobs: health, engineering, signals, aviation.",
+     "met": "Soldier, non-commissioned officer, officer (military academies)"
+    },
+    {
+     "n": "Diplomacy and international relations",
+     "quoi": "Representing the country abroad and negotiating with other states.",
+     "met": "Diplomat, foreign affairs secretary"
+    },
+    {
+     "n": "Local government and development",
+     "quoi": "Running municipalities: civil registry, planning, basic services.",
+     "met": "Town clerk, local development officer"
+    }
    ],
-   "sal": [["Grade C or B officer (after secondary school)", "80,000 – 200,000", "150,000 – 300,000"], ["Grade A officer (bachelor's or master's)", "200,000 – 400,000", "350,000 – 700,000"], ["Revenue services (tax, customs, treasury)", "State pay scale, plus large allowances", "Among the best paid in the public sector"], ["Army officer or police superintendent", "Special pay scale", "Housing, healthcare and other benefits on top"]],
-   "plaf": ["Officer or trainee at a state school", "Manager, head of office, junior officer", "Director, head of department, senior officer", "Secretary general of a ministry, ambassador, general, prefect"],
-   "ouv": ["Job security, a pension and often benefits (housing, healthcare).", "Exams can be retaken: many succeed after two or three attempts.", "State schools often train and pay their students during training.", "The army trains people in technical trades useful after their career."],
-   "lim": ["Very few places for tens of thousands of candidates.", "Strict age limits: do not wait to apply.", "Fake exams and middlemen asking for money are common.", "Postings can be anywhere in the country, and the army and police impose strict discipline."],
+   "sal": [
+    [
+     "Grade C or B officer (after secondary school)",
+     "80,000 – 200,000",
+     "150,000 – 300,000"
+    ],
+    [
+     "Grade A officer (bachelor's or master's)",
+     "200,000 – 400,000",
+     "350,000 – 700,000"
+    ],
+    [
+     "Revenue services (tax, customs, treasury)",
+     "State pay scale, plus large allowances",
+     "Among the best paid in the public sector"
+    ],
+    [
+     "Army officer or police superintendent",
+     "Special pay scale",
+     "Housing, healthcare and other benefits on top"
+    ]
+   ],
+   "plaf": [
+    "Officer or trainee at a state school",
+    "Manager, head of office, junior officer",
+    "Director, head of department, senior officer",
+    "Secretary general of a ministry, ambassador, general, prefect"
+   ],
+   "ouv": [
+    "Job security, a pension and often benefits (housing, healthcare).",
+    "Exams can be retaken: many succeed after two or three attempts.",
+    "State schools often train and pay their students during training.",
+    "The army trains people in technical trades useful after their career."
+   ],
+   "lim": [
+    "Very few places for tens of thousands of candidates.",
+    "Strict age limits: do not wait to apply.",
+    "Fake exams and middlemen asking for money are common.",
+    "Postings can be anywhere in the country, and the army and police impose strict discipline."
+   ],
    "verite": "Never put all your hopes on a single exam. Prepare it seriously, but follow a course that gives you a real trade at the same time. And never pay anyone to 'pass' an exam: real results are published in the official gazette or on the ministry's website.",
-   "test": ["Serving my country and the public interest matters a lot to me.", "I accept discipline, orders and hierarchy.", "Job stability matters more to me than a big salary.", "I am ready to prepare for an exam for several years if needed.", "Being posted anywhere in the country does not scare me.", "I am physically fit, or ready to become so.", "I stay honest even when someone offers me money.", "I like organisation, clear rules and procedures."],
-   "etapes": ["Secondary diploma, and check early the age limits of the exams you aim for", "Bachelor's or master's depending on the exam (administration, law, economics)", "Exam preparation: past papers, general knowledge, sport for uniformed services", "Passing the exam and training at a state school (1 to 3 years)", "First posting, then promotion through seniority and internal exams"],
+   "test": [
+    "Serving my country and the public interest matters a lot to me.",
+    "I accept discipline, orders and hierarchy.",
+    "Job stability matters more to me than a big salary.",
+    "I am ready to prepare for an exam for several years if needed.",
+    "Being posted anywhere in the country does not scare me.",
+    "I am physically fit, or ready to become so.",
+    "I stay honest even when someone offers me money.",
+    "I like organisation, clear rules and procedures."
+   ],
+   "etapes": [
+    "Secondary diploma, and check early the age limits of the exams you aim for",
+    "Bachelor's or master's depending on the exam (administration, law, economics)",
+    "Exam preparation: past papers, general knowledge, sport for uniformed services",
+    "Passing the exam and training at a state school (1 to 3 years)",
+    "First posting, then promotion through seniority and internal exams"
+   ],
    "jour": "Depending on the service: files and meetings in a ministry, checks at the border or port for a customs officer, patrols and investigations for a police officer, training and missions for a soldier. Fixed hours in administration, shifts in uniformed services.",
-   "comp": ["General knowledge: read a newspaper every day", "Regular sport, for uniformed service exams", "Writing a clear note or summary", "Working with past exam papers"],
-   "res": [["Exam calendar on SYX Africa", "#calendrier"], ["Guide for new bac holders on SYX Africa", "#bachelier"]],
-   "est": "Civil service pay follows official scales that differ between countries and services. The ranges above are rough estimates by SYX Africa. Check your country's pay scale with the Ministry of Public Service."
+   "comp": [
+    "General knowledge: read a newspaper every day",
+    "Regular sport, for uniformed service exams",
+    "Writing a clear note or summary",
+    "Working with past exam papers"
+   ],
+   "res": [
+    [
+     "Exam calendar on SYX Africa",
+     "#calendrier"
+    ],
+    [
+     "Guide for new bac holders on SYX Africa",
+     "#bachelier"
+    ]
+   ],
+   "est": "Civil service pay follows official scales that differ between countries and services. The ranges above are rough estimates by SYX Africa. Check your country's pay scale with the Ministry of Public Service.",
+   "rt": [
+    "You have a public-service mindset. Note now the age limits and dates of the exams you aim for, practise on past papers and, at the same time, follow a course that gives you a real trade.",
+    "Serving the state appeals to you, but the discipline, postings or waiting for exams make you hesitate. Talk to a serving civil servant. Revenue services or administration involve fewer physical constraints than the army or police.",
+    "Hierarchy and discipline may weigh on you. If it is justice that attracts you, business law gives you more freedom. If it is job security, teaching offers it too."
+   ]
   }
  }
 }
