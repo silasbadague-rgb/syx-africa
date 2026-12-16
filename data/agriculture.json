@@ -20,7 +20,7 @@
    "ouverture": "",
    "en_continu": false,
    "lien": "https://www.fao.org/fao-awards/en",
-   "verifie_le": "2026-12-14",
+   "verifie_le": "2026-12-15",
    "ajoute_le": "2026-12-14"
   },
   {
@@ -40,7 +40,7 @@
    "ouverture": "",
    "en_continu": false,
    "lien": "https://www.common-fund.org/call-for-proposals/",
-   "verifie_le": "2026-12-14",
+   "verifie_le": "2026-12-15",
    "ajoute_le": "2026-12-14"
   },
   {
@@ -61,7 +61,7 @@
    "ouverture": "2027-01-01",
    "en_continu": false,
    "lien": "https://www.welthungerhilfe.org/global-food-system-challenge",
-   "verifie_le": "2026-12-14",
+   "verifie_le": "2026-12-15",
    "ajoute_le": "2026-12-14"
   },
   {
@@ -82,7 +82,7 @@
    "ouverture": "2027-01-01",
    "en_continu": false,
    "lien": "https://www.tonyelumelufoundation.org/",
-   "verifie_le": "2026-12-14",
+   "verifie_le": "2026-12-15",
    "ajoute_le": "2026-12-14"
   },
   {
@@ -102,7 +102,7 @@
    "ouverture": "",
    "en_continu": false,
    "lien": "https://business.cornell.edu/centers/cider/stars/",
-   "verifie_le": "2026-12-14",
+   "verifie_le": "2026-12-15",
    "ajoute_le": "2026-12-14"
   },
   {
@@ -130,7 +130,7 @@
    "ouverture": "",
    "en_continu": false,
    "lien": "https://aihubfordevelopment.org/ai-diffusion-pathways-for-agriculture",
-   "verifie_le": "2026-12-14",
+   "verifie_le": "2026-12-15",
    "ajoute_le": "2026-12-14"
   },
   {
@@ -153,7 +153,7 @@
    "ouverture": "",
    "en_continu": true,
    "lien": "https://elearning.fao.org/course/index.php?lang=fr",
-   "verifie_le": "2026-12-14",
+   "verifie_le": "2026-12-15",
    "ajoute_le": "2026-12-14"
   },
   {
@@ -173,7 +173,7 @@
    "ouverture": "",
    "en_continu": true,
    "lien": "https://jobs.fao.org/careersection/fao_external/jobdetail.ftl?lang=en&job=2601980",
-   "verifie_le": "2026-12-14",
+   "verifie_le": "2026-12-15",
    "ajoute_le": "2026-12-14"
   },
   {
@@ -196,7 +196,7 @@
    "ouverture": "",
    "en_continu": true,
    "lien": "https://elearning.fao.org/course/view.php?id=1285",
-   "verifie_le": "2026-12-14",
+   "verifie_le": "2026-12-15",
    "ajoute_le": "2026-12-14"
   },
   {
@@ -217,8 +217,49 @@
    "ouverture": "",
    "en_continu": false,
    "lien": "https://www.bayer-foundation.com/social-innovation/supporting-women-entrepreneurs",
-   "verifie_le": "2026-12-14",
+   "verifie_le": "2026-12-15",
    "ajoute_le": "2026-12-14"
+  },
+  {
+   "nom_fr": "Groupe des jeunes scientifiques du Forum mondial de l'alimentation 2027-2029",
+   "nom_en": "World Food Forum Young Scientists Group 2027-2029",
+   "organisme": "FAO, Forum mondial de l'alimentation",
+   "type": "formation",
+   "pays": [],
+   "filiere": "toutes",
+   "profils": [
+    "etu",
+    "cher"
+   ],
+   "femmes": false,
+   "conditions_fr": "Le groupe réunit pour deux ans des jeunes de 18 à 35 ans, diplômés ou inscrits en master ou en doctorat, qui travaillent sur l'agriculture et l'alimentation. Les membres conseillent les initiatives jeunesse de la FAO et rédigent un rapport scientifique, ce qui demande environ 20 heures par mois et un bon niveau d'anglais.",
+   "conditions_en": "The group brings together, for two years, people aged 18 to 35 who hold a degree or are enrolled in graduate studies and work on agriculture and food. Members advise FAO's youth initiatives and write a scientific report, which takes about 20 hours a month and good English.",
+   "date_limite": "2027-01-29",
+   "ouverture": "",
+   "en_continu": false,
+   "lien": "https://youth.world-food-forum.org/youth-advisory-bodies/young-scientists-group/fr",
+   "verifie_le": "2026-12-15",
+   "ajoute_le": "2026-12-15"
+  },
+  {
+   "nom_fr": "Programme de stages du FIDA",
+   "nom_en": "IFAD internship programme",
+   "organisme": "FIDA (Fonds international de développement agricole)",
+   "type": "stage",
+   "pays": [],
+   "filiere": "toutes",
+   "profils": [
+    "etu"
+   ],
+   "femmes": false,
+   "conditions_fr": "Le FIDA, l'agence des Nations unies qui finance le développement rural, accueille pour six mois des étudiants ou jeunes diplômés de moins de 30 ans qui parlent couramment anglais. Les stagiaires reçoivent une allocation mensuelle, plus élevée pour ceux qui viennent de pays en développement.",
+   "conditions_en": "IFAD, the UN agency that finances rural development, hosts students or recent graduates under 30 who speak fluent English for six months. Interns receive a monthly allowance, higher for those from developing countries.",
+   "date_limite": "",
+   "ouverture": "",
+   "en_continu": false,
+   "lien": "https://www.ifad.org/en/internship-programme",
+   "verifie_le": "2026-12-16",
+   "ajoute_le": "2026-12-16"
   }
  ]
 }
