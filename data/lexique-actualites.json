@@ -1,6 +1,18 @@
 {
  "liste": [
   {
+   "terme_fr": "Mobile Money",
+   "terme_en": "Mobile money",
+   "variantes": [
+    "mobile money",
+    "monnaie mobile"
+   ],
+   "definition_fr": "Le Mobile Money est un service qui permet de garder de l'argent sur un compte lié à son numéro de téléphone, puis d'envoyer, de recevoir ou de payer sans compte bancaire. Il est proposé par les opérateurs télécoms ou des sociétés spécialisées, et chaque opération est protégée par un code secret que l'on ne doit jamais communiquer.",
+   "definition_en": "Mobile money is a service that lets people keep money in an account linked to their phone number, then send, receive or pay without a bank account. It is offered by telecom operators or specialised companies, and each transaction is protected by a secret code that must never be shared.",
+   "origine": "claude",
+   "masquer": false
+  },
+  {
    "terme_fr": "Croissance économique",
    "terme_en": "Economic growth",
    "variantes": [
