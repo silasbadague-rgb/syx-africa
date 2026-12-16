@@ -1308,6 +1308,15 @@ footer #share:hover{background:#DDA52B!important;color:#102653!important;border-
 .or-quad .q1{border-left:5px solid #0a7d6a}.or-quad .q2{border-left:5px solid #1450b0}.or-quad .q3{border-left:5px solid #e0a100}.or-quad .q4{border-left:5px solid #b42318}
 .or-quad p{margin:0;font-size:15px}
 .or-fn{display:none}
+.or-rel{display:block;font-size:12.5px;margin-top:4px;line-height:1.4}
+.or-rel i{font-style:normal;font-weight:700;display:inline-block;padding:1px 7px;border-radius:999px;font-size:11.5px}
+.or-rel i.l1,.or-lvl .l1{background:#dff3ec;color:#0a5c4b}.or-rel i.l2,.or-lvl .l2{background:#e5edf9;color:#1f4f96}.or-rel i.l3,.or-lvl .l3{background:#fdf0d5;color:#7a4a00}
+.or-dem{font-size:14.5px;background:#f4f7fb;border-radius:10px;padding:12px 14px;margin:12px 0 0;line-height:1.5}
+.or-meth{background:#fff;border:1px solid #dfe6ef;border-radius:14px;padding:20px clamp(16px,3vw,28px);margin-top:32px}
+.or-meth h2{margin-top:0}.or-meth h3{font-size:19px;margin:20px 0 8px}
+.or-lvl{list-style:none;padding:0;margin:0;display:grid;gap:8px}.or-lvl li{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.or-lvl b{flex:0 0 auto;font-size:12.5px;padding:2px 9px;border-radius:999px;margin-top:3px}
+.or-meth ul.or-srcs{font-size:15px;padding-left:20px}.or-meth ul.or-srcs li{margin:0 0 5px}
 .or-adv{background:color-mix(in srgb,var(--oc) 9%,#fff);border-left:4px solid var(--oc);border-radius:8px;padding:12px 14px;margin:14px 0 0}.or-adv b{display:block;margin-bottom:4px;color:var(--oc)}.or-adv p{margin:0}
 .or-ok{list-style:none;padding:0;margin:0}.or-ok li{position:relative;padding-left:26px;margin:0 0 6px}.or-ok li::before{content:"✓";position:absolute;left:0;top:0;width:18px;height:18px;border-radius:50%;background:#0a7d6a;color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:3px}
 .or-res2 .or-steps li{background:#f4f7fb}
@@ -2171,7 +2180,7 @@ footer #share:hover{background:#DDA52B!important;color:#102653!important;border-
 <!-- ================= CHOISIR SA FILIÈRE ================= -->
 <section class="view" id="v-filieres">
  <div class="w pagehead"><p class="kick"><span class="fr">Orientation</span><span class="en">Guidance</span></p><h1><span class="fr">Choisir sa filière</span><span class="en">Choose your field</span></h1><p class="dek"><span class="fr">Avant de vous inscrire, regardez où chaque filière peut vraiment vous mener : ses métiers, ce qu'elle paie après le bac et après l'université, jusqu'où on peut monter, ses portes et ses limites. Puis faites le mini-test pour voir si elle vous ressemble.</span><span class="en">Before you enrol, see where each field can really take you: its jobs, what it pays after secondary school and after university, how far you can rise, its openings and its limits. Then take the mini-test to see if it suits you.</span></p>
-  <p class="or-hub"><a class="btn" href="#or-list" data-or-go="or-list"><span class="fr">Les 12 filières</span><span class="en">The 12 fields</span></a> <a class="btn ghost" href="#or-cmp" data-or-go="or-cmp"><span class="fr">Ce qui paie, ce qui paie moins</span><span class="en">What pays, what pays less</span></a> <a class="btn ghost" href="#or-pas" data-or-go="or-pas"><span class="fr">Passion ou salaire ?</span><span class="en">Passion or salary?</span></a></p></div>
+  <p class="or-hub"><a class="btn" href="#or-list" data-or-go="or-list"><span class="fr">Les 12 filières</span><span class="en">The 12 fields</span></a> <a class="btn ghost" href="#or-cmp" data-or-go="or-cmp"><span class="fr">Ce qui paie, ce qui paie moins</span><span class="en">What pays, what pays less</span></a> <a class="btn ghost" href="#or-pas" data-or-go="or-pas"><span class="fr">Passion ou salaire ?</span><span class="en">Passion or salary?</span></a> <a class="btn ghost" href="#or-meth" data-or-go="or-meth"><span class="fr">Notre méthode</span><span class="en">Our method</span></a></p></div>
  <div class="w sec" style="padding-top:24px">
   <p class="or-en en">The field profiles below are in French for now. The English version is being written.</p>
   <details class="or-guide" id="or-guide"><summary><b><span class="fr">Vous ne savez pas encore ? Faites le test d'orientation</span><span class="en">Not sure yet? Take the guidance test</span></b><span class="fr">14 questions, 3 minutes : nous vous montrons les 3 filières qui vous ressemblent le plus.</span><span class="en">14 questions, 3 minutes: we show you the 3 fields that suit you best.</span></summary><form class="or-test" id="or-gform"></form></details>
@@ -2233,7 +2242,60 @@ footer #share:hover{background:#DDA52B!important;color:#102653!important;border-
    <h3>What if I got it wrong?</h3>
    <p>It is common, and it is not a failure. Many universities have bridges between fields, and a vocational degree can put you back on a promising path in one or two years. The <a href="#parcours">path simulator</a> helps you see the possible routes.</p>
   </div>
-  <div class="note" style="margin-top:28px"><p class="fr"><b>D'où viennent les salaires ?</b> Ce sont des ordres de grandeur en FCFA par mois, nets, pour un emploi déclaré dans une grande ville d'Afrique centrale ou de l'Ouest (Cameroun, Côte d'Ivoire, Sénégal surtout). Nous les avons arrondis à partir des grilles de la fonction publique, des guides de salaires de cabinets de recrutement, d'enquêtes et d'offres d'emploi publiées en 2025 et 2026, cités sous chaque fiche. Il n'existe pas de statistique officielle par métier dans la plupart de nos pays : les montants varient du simple au triple selon le pays, la ville, l'employeur et votre niveau réel. Ils servent à comparer les filières entre elles, pas à prévoir votre salaire exact.</p><p class="en"><b>Where do the salaries come from?</b> They are rough monthly net amounts in CFA francs for a declared job in a large city in Central or West Africa (mainly Cameroon, Côte d'Ivoire and Senegal). We rounded them from civil service pay scales, recruitment firms' salary guides, surveys and job offers published in 2025 and 2026, cited under each profile. Most of our countries publish no official statistics by occupation: amounts vary threefold by country, city, employer and your real level. Use them to compare fields, not to predict your exact salary.</p></div>
+  <div class="or-meth" id="or-meth">
+   <div class="fr">
+    <h2>Notre méthode</h2>
+    <p>Nous voulons que vous puissiez nous croire, alors nous vous disons exactement d'où vient chaque chiffre, et ce que nous ne savons pas.</p>
+    <h3>Ce que nous ne savons pas</h3>
+    <p>Dans la plupart des pays d'Afrique centrale et de l'Ouest, aucune statistique officielle ne publie les salaires métier par métier. Personne ne peut donc donner un salaire exact. Nous donnons des ordres de grandeur, en FCFA par mois et nets, pour un emploi déclaré dans une grande ville, surtout au Cameroun, en Côte d'Ivoire et au Sénégal. Selon le pays, la ville, l'employeur et votre niveau réel, un même métier peut payer du simple au triple.</p>
+    <h3>Nos trois niveaux de fiabilité</h3>
+    <p>Chaque ligne des tableaux de salaires porte l'une de ces étiquettes, avec sa source, son pays et son année quand elle existe.</p>
+    <ul class="or-lvl">
+     <li><b class="l1">Guide salarial ou enquête publiée</b><span>Le chiffre vient d'un guide de salaires d'un cabinet de recrutement ou d'une enquête auprès des salariés. C'est notre meilleur niveau, mais ces guides ne publient pas toujours leur méthode.</span></li>
+     <li><b class="l2">Article spécialisé ou presse</b><span>Le chiffre vient d'un article qui cite des grilles de l'État, des bulletins de paie ou des annonces. Il est utile, mais à recouper.</span></li>
+     <li><b class="l3">Estimation SYX Africa</b><span>Aucune source fiable n'existe pour ce métier. Nous avons estimé une fourchette à partir d'offres d'emploi publiées et de métiers comparables. Prenez-la avec prudence.</span></li>
+    </ul>
+    <h3>Les points de salaire et de demande</h3>
+    <p>Les points (modeste, correct, élevé) sont une appréciation de SYX Africa. Pour le salaire, nous comparons les fourchettes des tableaux. Pour la demande, nous nous appuyons quand c'est possible sur des études internationales, citées sous chaque fiche, puis sur les offres d'emploi que nous suivons chaque jour pour le site. Ces points servent à comparer les filières entre elles, pas à prévoir votre avenir.</p>
+    <h3>Nos principales sources</h3>
+    <ul class="or-srcs">
+     <li><a href="https://www.weforum.org/stories/2025/01/future-of-jobs-report-2025-the-fastest-growing-and-declining-jobs/" target="_blank" rel="noopener">Forum économique mondial, Future of Jobs Report, janvier 2025</a> : les métiers qui progressent et qui reculent d'ici 2030.</li>
+     <li><a href="https://afro.who.int/health-topics/health-workforce" target="_blank" rel="noopener">OMS Afrique</a> : le manque prévu de 6,1 millions de personnels de santé d'ici 2030.</li>
+     <li><a href="https://news.un.org/fr/story/2024/02/1143617" target="_blank" rel="noopener">UNESCO, rapport mondial sur les enseignants, février 2024</a> : 15 millions d'enseignants nécessaires en Afrique subsaharienne d'ici 2030.</li>
+     <li><a href="https://www.ifc.org/en/pressroom/2019/ifc-report-finds-130-billion-opportunity-in-digital-skills-across-sub-saharan-africa" target="_blank" rel="noopener">IFC, groupe Banque mondiale, 2019</a> : 230 millions d'emplois qui demanderont des compétences numériques d'ici 2030.</li>
+     <li><a href="https://www.ilo.org/resource/news/does-investing-education-pay-african-youth" target="_blank" rel="noopener">Organisation internationale du travail</a> : l'insertion des jeunes diplômés en Afrique subsaharienne.</li>
+     <li>Guides et enquêtes de salaires : Africarrières (Cameroun, 2026), Kolonell (Sénégal, 2026), Paylab (Cameroun). Articles spécialisés : Le Fisk, Cameroon Desk, Le360 Afrique, AllAfrica. Chaque fiche renvoie vers la page exacte.</li>
+    </ul>
+    <h3>Mise à jour et corrections</h3>
+    <p>Dernière mise à jour : 16 décembre 2026. Nous revoyons ces chiffres quand de nouvelles études paraissent. Si vous travaillez dans un de ces métiers et qu'un chiffre vous paraît faux, dites-le-nous sur la page <a href="#signaler">Signaler un problème</a> : votre témoignage nous aide à corriger.</p>
+   </div>
+   <div class="en">
+    <h2>Our method</h2>
+    <p>We want you to be able to trust us, so we tell you exactly where each figure comes from, and what we do not know.</p>
+    <h3>What we do not know</h3>
+    <p>In most countries of Central and West Africa, no official statistics publish salaries job by job. So nobody can give an exact salary. We give rough monthly net amounts in CFA francs for a declared job in a large city, mainly in Cameroon, Côte d'Ivoire and Senegal. Depending on the country, city, employer and your real level, the same job can pay up to three times more or less.</p>
+    <h3>Our three reliability levels</h3>
+    <p>Each row of the salary tables carries one of these labels, with its source, country and year where there is one.</p>
+    <ul class="or-lvl">
+     <li><b class="l1">Published salary guide or survey</b><span>The figure comes from a recruitment firm's salary guide or an employee survey. This is our best level, but these guides do not always publish their method.</span></li>
+     <li><b class="l2">Specialist article or press</b><span>The figure comes from an article citing state pay scales, payslips or job ads. Useful, but to be cross-checked.</span></li>
+     <li><b class="l3">SYX Africa estimate</b><span>No reliable source exists for this job. We estimated a range from published job offers and comparable jobs. Treat it with caution.</span></li>
+    </ul>
+    <h3>The salary and demand dots</h3>
+    <p>The dots (modest, fair, high) are an assessment by SYX Africa. For salary, we compare the ranges in the tables. For demand, we rely where possible on international studies, cited under each profile, then on the job offers we track every day for the site. The dots help you compare fields, not predict your future.</p>
+    <h3>Our main sources</h3>
+    <ul class="or-srcs">
+     <li><a href="https://www.weforum.org/stories/2025/01/future-of-jobs-report-2025-the-fastest-growing-and-declining-jobs/" target="_blank" rel="noopener">World Economic Forum, Future of Jobs Report, January 2025</a>: jobs growing and declining to 2030.</li>
+     <li><a href="https://afro.who.int/health-topics/health-workforce" target="_blank" rel="noopener">WHO Africa</a>: a projected shortage of 6.1 million health workers by 2030.</li>
+     <li><a href="https://news.un.org/en/story/2024/02/1147067" target="_blank" rel="noopener">UNESCO global report on teachers, February 2024</a>: 15 million teachers needed in sub-Saharan Africa by 2030.</li>
+     <li><a href="https://www.ifc.org/en/pressroom/2019/ifc-report-finds-130-billion-opportunity-in-digital-skills-across-sub-saharan-africa" target="_blank" rel="noopener">IFC, World Bank Group, 2019</a>: 230 million jobs requiring digital skills by 2030.</li>
+     <li><a href="https://www.ilo.org/resource/news/does-investing-education-pay-african-youth" target="_blank" rel="noopener">International Labour Organization</a>: young graduates' entry into work in sub-Saharan Africa.</li>
+     <li>Salary guides and surveys: Africarrières (Cameroon, 2026), Kolonell (Senegal, 2026), Paylab (Cameroon). Specialist articles: Le Fisk, Cameroon Desk, Le360 Afrique, AllAfrica. Each profile links to the exact page.</li>
+    </ul>
+    <h3>Updates and corrections</h3>
+    <p>Last updated: 16 December 2026. We review these figures when new studies appear. If you work in one of these jobs and a figure looks wrong, tell us on the <a href="#signaler">Report a problem</a> page: your account helps us correct it.</p>
+   </div>
+  </div>
  </div>
 </section>
 <section class="view" id="v-preparer">
@@ -5505,6 +5567,8 @@ try { drawLex(); } catch (e) {}
     $('#or-grid').innerHTML = FIL.map(f => `<li><button type="button" class="or-card" data-or="${f.id}" style="--oc:${f.c}" aria-expanded="${cur === f.id}"><b>${esc(f.nom)}</b><span>${esc(f.acc.split('. ')[0].replace(/\.$/, ''))}.</span>${sc[f.id] != null ? `<span><span class="or-sc">${L('Mon test', 'My test')}${L(' :', ':')} ${sc[f.id]}/16</span></span>` : ''}<i>${L('Voir la fiche et le test', 'See profile and test')} →</i></button></li>`).join('');
   };
   const nb = t => esc(t).replace(/(\d) (?=\d)/g, '$1\u00a0');
+  const RELL = [, ['Guide salarial ou enquête publiée', 'Published salary guide or survey'], ['Article spécialisé ou presse', 'Specialist article or press'], ['Estimation SYX Africa', 'SYX Africa estimate']];
+  const relTag = (f, i) => { const r = (f.rel || [])[i]; if (!r) return ''; const src = r.s != null && f.src[r.s]; return `<span class="or-rel"><i class="l${r.n}">${esc(T(RELL[r.n]))}</i>${src ? ` <a href="${esc(src[1])}" target="_blank" rel="noopener">${esc(src[0].split(',')[0])}, ${esc(T(r.p))}, ${r.y}</a>` : ''}</span>`; };
   const list = a => `<ul>${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
   const drawFiche = () => {
     const box = $('#or-fiche'); const f = FIL.find(x => x.id === cur);
@@ -5517,9 +5581,10 @@ try { drawLex(); } catch (e) {}
       ${f.etapes ? `<h3>${L('Le parcours pas à pas, du bac au premier emploi', 'Step by step, from secondary school to first job')}</h3><ol class="or-steps">${f.etapes.map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : ''}
       <h3>${L('Les sous-domaines et leurs métiers', 'Sub-fields and their jobs')}</h3>
       <div class="or-subs">${f.sous.map(s => `<div class="or-sub"><h4>${esc(s.n)}</h4><p>${esc(s.quoi)}</p><p class="or-met"><b>${L('Métiers', 'Jobs')}${L(' :', ':')}</b> ${esc(s.met)}</p><div class="or-lv"><span>${L('Après bac + 2 ou 3', 'After 2-3 yrs')} ${dots(s.b)}</span><span>${L('Après bac + 5', 'After 5 yrs')} ${dots(s.u)}</span><span>${L('Demande', 'Demand')} ${dem(s.dem)}</span></div></div>`).join('')}</div>
+      <div class="or-dem"><b>${L('D\'où viennent ces points ?', 'Where do these dots come from?')}</b> ${L('Les points de salaire et de demande sont une appréciation de SYX Africa, établie à partir du tableau des salaires ci-dessous et des études citées.', 'The salary and demand dots are an assessment by SYX Africa, based on the salary table below and the studies cited.')} ${f.demtxt ? esc(f.demtxt) + ' ' + (f.demsrc || []).map(k => f.src[k]).filter(Boolean).map(x => `<a href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])}</a>`).join(' · ') : L('Aucune étude fiable ne mesure la demande pour ces métiers dans nos pays : c\'est une appréciation à partir des offres d\'emploi publiées.', 'No reliable study measures demand for these jobs in our countries: it is an assessment based on published job offers.')} <br><a href="#or-meth" data-or-go="or-meth">${L('Lire notre méthode', 'Read our method')} →</a></div>
       <h3>${L('Combien ça paie ?', 'How much does it pay?')}</h3>
-      <div class="or-cmpw"><table class="or-tab"><thead><tr><th>${L('Parcours', 'Path')}</th><th>${L('Au début', 'Starting')}</th><th>${L('Après 5 à 10 ans', 'After 5-10 years')}</th></tr></thead><tbody>${f.sal.map(r => `<tr><td>${esc(r[0])}</td><td>${nb(r[1])}</td><td>${nb(r[2])}</td></tr>`).join('')}</tbody></table></div>
-      <p class="or-est">${L('En FCFA par mois, nets, ordres de grandeur pour un emploi déclaré en grande ville. ', 'CFA francs per month, net, rough amounts for a declared job in a large city. ')}${f.est ? esc(f.est) + ' ' : ''}<a href="#or-pas" data-or-go="or-pas">${L('D\'où viennent ces chiffres ?', 'Where do these figures come from?')}</a></p>
+      <div class="or-cmpw"><table class="or-tab"><thead><tr><th>${L('Parcours', 'Path')}</th><th>${L('Au début', 'Starting')}</th><th>${L('Après 5 à 10 ans', 'After 5-10 years')}</th></tr></thead><tbody>${f.sal.map((r, i) => `<tr><td>${esc(r[0])}${relTag(f, i)}</td><td>${nb(r[1])}</td><td>${nb(r[2])}</td></tr>`).join('')}</tbody></table></div>
+      <p class="or-est">${L('En FCFA par mois, nets, ordres de grandeur pour un emploi déclaré en grande ville. ', 'CFA francs per month, net, rough amounts for a declared job in a large city. ')}${f.est ? esc(f.est) + ' ' : ''}<a href="#or-meth" data-or-go="or-meth">${L('Notre méthode et nos niveaux de fiabilité', 'Our method and reliability levels')}</a></p>
       <h3>${L('Jusqu\'où ça peut mener', 'How far it can take you')}</h3>
       <ol class="or-ladder">${f.plaf.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
       <div class="or-two or-pl" style="margin-top:20px"><div class="or-plus"><h4>${L('Les portes que ça ouvre', 'Doors it opens')}</h4>${list(f.ouv)}</div><div class="or-moins"><h4>${L('Les limites à connaître', 'Limits to know')}</h4>${list(f.lim)}</div></div>

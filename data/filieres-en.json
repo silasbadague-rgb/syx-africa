@@ -143,19 +143,28 @@
      "https://africarrieres.com/cameroun/fr/guide/marche-emploi/grille-salaires"
     ],
     [
-     "Kolonell, tech salary grid for Senegal, 2026",
-     "https://kolonell.com/en/blog/tech-salary-grid-senegal-complete-2026"
+     "Kolonell, grille des salaires tech au Sénégal, 2026",
+     "https://kolonell.com/fr/blog/grille-salaires-metiers-tech-senegal-complete-2026"
     ],
     [
      "Le360 Afrique, salaries for a master's graduate in Senegal, November 2023 (in French)",
      "https://afrique.le360.ma/economie/recruteur-informaticien-marketeur-auditeur-quel-salaire-pour-un-bac5-en-afrique_PYJG5L5RCFFCNK2PMXE6MD5RZE"
+    ],
+    [
+     "World Economic Forum, Future of Jobs Report, January 2025",
+     "https://www.weforum.org/stories/2025/01/future-of-jobs-report-2025-the-fastest-growing-and-declining-jobs/"
+    ],
+    [
+     "IFC (World Bank Group), Digital Skills in Sub-Saharan Africa, 2019",
+     "https://www.ifc.org/en/pressroom/2019/ifc-report-finds-130-billion-opportunity-in-digital-skills-across-sub-saharan-africa"
     ]
    ],
    "rt": [
     "You have the profile of someone who can go far in digital. Start with web development or data, which hire the most, and publish your first project online before the end of the year.",
     "Computing appeals to you, but check that you really enjoy patient work at a screen. Take a month of free lessons on freeCodeCamp: if you want to keep going, that is a good sign. If not, digital design or digital marketing need less coding.",
     "Day-to-day coding may weigh on you. If it is mostly technology or the salary that attracts you, look at technical trades (solar, telecoms), business or statistics, which use computers without making them the core of the job."
-   ]
+   ],
+   "demtxt": "The World Economic Forum ranks data, AI and security specialists and software developers among the fastest-growing jobs worldwide to 2030. In sub-Saharan Africa, the IFC estimates that 230 million jobs will require digital skills by 2030."
   },
   "sante": {
    "nom": "Health",
@@ -202,8 +211,8 @@
    "sal": [
     [
      "Nurse, midwife, technician (3-year degree)",
-     "120,000 – 280,000",
-     "250,000 – 450,000"
+     "100,000 – 290,000 in the public sector, often less in private",
+     "250,000 – 400,000"
     ],
     [
      "General practitioner, public hospital (with allowances)",
@@ -237,7 +246,8 @@
     "Medical studies last 7 to 12 years, without income for much of that time.",
     "Public-sector pay is often low at first, and state recruitment is irregular.",
     "In some countries, private nursing schools have trained more graduates than there are jobs.",
-    "Fatigue, night shifts, stress and a heavy moral responsibility."
+    "Fatigue, night shifts, stress and a heavy moral responsibility.",
+    "In Cameroon's private sector, some nursing job ads offer barely more than the minimum wage (Le Fisk, 2026)."
    ],
    "verite": "Choosing medicine only for the money is a risky bet: you have to last ten years of studies and night shifts. Those who do best are often specialists and those who open their own practice. For nursing, check that the school is approved by the Ministry of Health.",
    "test": [
@@ -290,13 +300,18 @@
     [
      "Le360 Afrique, recruitment of 10,000 health workers in Cameroon (in French)",
      "https://afrique.le360.ma/politique/cameroun-10000-personnels-de-sante-recrutes-dici-5-ans-pas-suffisant-repondent-les-professionnels_GLG5STWDMFFE5E5PLL3NZJ3L2Y/"
+    ],
+    [
+     "WHO Africa, health workforce",
+     "https://afro.who.int/health-topics/health-workforce"
     ]
    ],
    "rt": [
     "You have the heart and resilience health needs. Aim for the exam that matches your marks: medicine if you are among the best in biology and chemistry, otherwise nursing, laboratory or physiotherapy. Prepare for the exams from your final year.",
     "Health appeals to you, but part of the reality worries you, perhaps the long studies or contact with suffering. Ask to spend a day in a health centre. Laboratory work, imaging or public health offer other ways to care, with fewer night shifts.",
     "The day-to-day life of carers may weigh on you. If you mainly love biology, agronomy, livestock or science teaching use that interest without night shifts or emergencies."
-   ]
+   ],
+   "demtxt": "WHO projects a shortage of 6.1 million health workers in the African region by 2030. The need is real, but it does not always turn into paid posts: governments hire according to their budgets."
   },
   "agriculture": {
    "nom": "Farming, livestock and agro-industry",
@@ -627,6 +642,7 @@
     "Mobile banking and microfinance create many new jobs."
    ],
    "lim": [
+    "Simple bookkeeping, cashier and secretarial tasks are among the jobs declining most worldwide, as they are automated (World Economic Forum, 2025).",
     "These are the most popular fields: competition for jobs is very strong.",
     "A general 'management' degree with no specialty or internships carries little weight.",
     "Sales often pays partly on commission, so irregularly.",
@@ -675,13 +691,18 @@
     [
      "Le360 Afrique, salaries for a master's graduate in Senegal, November 2023 (in French)",
      "https://afrique.le360.ma/economie/recruteur-informaticien-marketeur-auditeur-quel-salaire-pour-un-bac5-en-afrique_PYJG5L5RCFFCNK2PMXE6MD5RZE"
+    ],
+    [
+     "World Economic Forum, Future of Jobs Report, January 2025",
+     "https://www.weforum.org/stories/2025/01/future-of-jobs-report-2025-the-fastest-growing-and-declining-jobs/"
     ]
    ],
    "rt": [
     "You have a head for numbers and business. Target a precise specialty, accounting and audit, banking or logistics, which pay best, and land an internship every summer. A recognised certification will then make the difference.",
     "Business appeals to you, but you are torn between numbers and customer contact. Try both: keep the accounts of a small activity for a month, then sell a product. You will soon know whether you are more accountant or more salesperson.",
     "Repetitive office work or selling may weigh on you. If you like numbers, statistics is less crowded. If you want to start a business, a technical trade or farming can be a better starting point."
-   ]
+   ],
+   "demtxt": "Note: the World Economic Forum ranks cashiers, administrative assistants, accountants and auditors among jobs declining worldwide to 2030, as simple tasks are automated. The roles that hold up require analysis, advice and digital tools."
   },
   "ingenierie": {
    "nom": "Engineering, construction and energy",
@@ -728,8 +749,8 @@
     ],
     [
      "Newly qualified engineer (civil, electrical)",
-     "250,000 – 600,000",
-     "600,000 – 1,200,000"
+     "150,000 – 450,000",
+     "350,000 – 900,000"
     ],
     [
      "Renewable energy engineer",
@@ -803,13 +824,18 @@
     [
      "Paylab Cameroon, civil engineer salary (survey)",
      "https://www.paylab.com/cm/salaryinfo/construction-real-estate/civil-engineer?lang=en"
+    ],
+    [
+     "World Economic Forum, Future of Jobs Report, January 2025",
+     "https://www.weforum.org/stories/2025/01/future-of-jobs-report-2025-the-fastest-growing-and-declining-jobs/"
     ]
    ],
    "rt": [
     "You have an engineer's profile. Prepare seriously for polytechnic and engineering school exams, and choose a specialty that hires: civil engineering, electricity and renewable energy. English and project management will help you rise fast.",
     "Engineering appeals to you, but the maths, the exams or the fieldwork make you hesitate. A 2-year technical diploma is a very good way in: you start working sooner, and you can become an engineer later through a bridge programme.",
     "Long science studies may weigh on you. If you like concrete work, technical trades get you working in two or three years. If you like logic without fieldwork, look at computing."
-   ]
+   ],
+   "demtxt": "The World Economic Forum places renewable energy and environmental engineers among the fastest-growing jobs worldwide to 2030."
   },
   "enseignement": {
    "nom": "Teaching and education",
@@ -931,13 +957,18 @@
     [
      "AllAfrica (Camer.be), university teachers' salaries by country, August 2026 (in French)",
      "https://fr.allafrica.com/stories/202608260520.html"
+    ],
+    [
+     "UN News, UNESCO global report on teachers, February 2024",
+     "https://news.un.org/fr/story/2024/02/1143617"
     ]
    ],
    "rt": [
     "You have a teacher's calling. Find out now about your country's teacher training college exams and their dates, and start tutoring: it is experience that counts and a first income.",
     "Teaching appeals to you, but the pay or remote postings make you hesitate. Vocational training, guidance or online courses let you teach differently. Give a few tutoring lessons to test yourself.",
     "Classroom life may weigh on you. If you mainly love your subject, research, humanities or communication can use it in other ways."
-   ]
+   ],
+   "demtxt": "UNESCO estimates that sub-Saharan Africa will need 15 million new teachers by 2030. The need is very strong, but it depends on state recruitment, and pay stays low."
   },
   "communication": {
    "nom": "Communication, journalism and media",
@@ -1051,7 +1082,8 @@
     "You have a communicator's profile. Start your portfolio today: articles, videos, a page you grow. Corporate and digital communication pay better than the press, keep them in mind.",
     "Media appeals to you, but irregular income or deadline pressure make you hesitate. Create content for a month on a topic you like. In-house communication in a company offers more stability than journalism.",
     "The pace of media may weigh on you. If you like writing, languages or translation may suit you better. If you like persuading, look at marketing and sales."
-   ]
+   ],
+   "src": []
   },
   "lettres": {
    "nom": "Languages, humanities and social sciences",
@@ -1289,6 +1321,10 @@
     [
      "Le360 Afrique, more graduates than jobs in Cameroon, January 2026 (in French)",
      "https://afrique.le360.ma/societe/cameroun-plus-de-diplomes-moins-demplois-lequation-que-le-gouvernement-ne-parvient-pas-a-resoudre_X7DRFRQWJRBT5ANHJ2AFP4GONA/"
+    ],
+    [
+     "World Economic Forum, Future of Jobs Report, January 2025",
+     "https://www.weforum.org/stories/2025/01/future-of-jobs-report-2025-the-fastest-growing-and-declining-jobs/"
     ]
    ],
    "est": "No reliable salary survey is published for these jobs in our countries. The ranges above are estimated by SYX Africa from published job offers: treat them with caution.",
@@ -1296,7 +1332,8 @@
     "You have the rare, sought-after profile of a statistician or economist. Look into the ISSEA, ENSEA and ENSAE exams from your final year, and start learning Excel, then R or Python.",
     "Numbers interest you, but the abstraction or the selective exams make you hesitate. Try a free statistics course on Khan Academy. Business and finance use numbers in a more concrete way.",
     "Abstract maths may weigh on you. If you like the real economy, business suits you better. If you like data, computing offers more practical jobs."
-   ]
+   ],
+   "demtxt": "The World Economic Forum ranks data specialists among the fastest-growing jobs to 2030, which benefits statisticians. For actuarial science and economics, the demand rating is an assessment by SYX Africa."
   },
   "techniques": {
    "nom": "Technical trades and crafts",
@@ -1415,6 +1452,13 @@
     "You have everything to succeed in a technical trade. Choose a growing specialty, such as solar electrics or air conditioning, find an approved training centre and a serious master for your apprenticeship, then aim for your own workshop.",
     "Manual work appeals to you, but you hesitate, perhaps because of what others think or the physical effort. Spend a week with a craftsperson during the holidays. A 2-year technical diploma also leads to more comfortable technician jobs.",
     "Physical work may weigh on you. If you like technology without the fieldwork, look at engineering or computing. If it is the idea of a business that you like, modern farming is another path."
+   ],
+   "demtxt": "The World Economic Forum places renewable energy jobs among the fastest-growing to 2030. For other technical trades there is no country study: the demand rating is an assessment by SYX Africa.",
+   "src": [
+    [
+     "World Economic Forum, Future of Jobs Report, January 2025",
+     "https://www.weforum.org/stories/2025/01/future-of-jobs-report-2025-the-fastest-growing-and-declining-jobs/"
+    ]
    ]
   },
   "fonctionpublique": {
@@ -1534,7 +1578,8 @@
     "You have a public-service mindset. Note now the age limits and dates of the exams you aim for, practise on past papers and, at the same time, follow a course that gives you a real trade.",
     "Serving the state appeals to you, but the discipline, postings or waiting for exams make you hesitate. Talk to a serving civil servant. Revenue services or administration involve fewer physical constraints than the army or police.",
     "Hierarchy and discipline may weigh on you. If it is justice that attracts you, business law gives you more freedom. If it is job security, teaching offers it too."
-   ]
+   ],
+   "src": []
   }
  }
 }
