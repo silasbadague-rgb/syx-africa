@@ -1,0 +1,2309 @@
+{
+ "maj": "2026-12-16",
+ "filieres": [
+  {
+   "id": "informatique",
+   "nom": "Informatique et numérique",
+   "ec": "num",
+   "c": "#1450b0",
+   "acc": "La filière la plus porteuse du moment, à condition d'aimer apprendre seul toute sa vie. Le diplôme ouvre la porte, mais ce sont vos projets réels qui font votre salaire.",
+   "pour": "Ceux qui aiment comprendre comment les choses marchent, résoudre des problèmes logiques et rester longtemps concentrés devant un écran.",
+   "bac": "Bac C, D, E, F (F2, F3) ou TI. Un bon niveau en mathématiques aide beaucoup, surtout pour les données et la cybersécurité.",
+   "sous": [
+    {
+     "n": "Développement web et mobile",
+     "quoi": "Créer des sites, des applications et des services en ligne (paiement mobile, commerce, administration).",
+     "met": "Développeur front-end, back-end, full-stack, développeur mobile",
+     "b": 2,
+     "u": 3,
+     "dem": 3
+    },
+    {
+     "n": "Données et intelligence artificielle",
+     "quoi": "Collecter, nettoyer et analyser des données pour aider à décider, ou construire des modèles d'IA.",
+     "met": "Data analyst, data scientist, ingénieur en IA, ingénieur données",
+     "b": 1,
+     "u": 3,
+     "dem": 3
+    },
+    {
+     "n": "Cybersécurité",
+     "quoi": "Protéger les banques, les opérateurs et l'État contre le piratage et la fraude.",
+     "met": "Analyste SOC, pentesteur, responsable sécurité (RSSI)",
+     "b": 2,
+     "u": 3,
+     "dem": 3
+    },
+    {
+     "n": "Réseaux, télécoms et cloud",
+     "quoi": "Installer et faire tourner les réseaux, les serveurs et les infrastructures en ligne.",
+     "met": "Technicien réseau, administrateur systèmes, ingénieur cloud, DevOps",
+     "b": 2,
+     "u": 3,
+     "dem": 2
+    },
+    {
+     "n": "Design numérique (UX/UI)",
+     "quoi": "Rendre une application simple et agréable à utiliser, du croquis à la maquette.",
+     "met": "Designer UX/UI, product designer",
+     "b": 2,
+     "u": 2,
+     "dem": 2
+    },
+    {
+     "n": "Maintenance et support",
+     "quoi": "Réparer les ordinateurs, aider les utilisateurs, gérer le parc informatique d'une entreprise.",
+     "met": "Technicien de maintenance, technicien support",
+     "b": 1,
+     "u": 1,
+     "dem": 2
+    },
+    {
+     "n": "Marketing digital",
+     "quoi": "Faire connaître une marque sur Internet : réseaux sociaux, publicité en ligne, référencement.",
+     "met": "Community manager, chargé de marketing digital, growth marketer",
+     "b": 1,
+     "u": 2,
+     "dem": 2
+    }
+   ],
+   "sal": [
+    [
+     "Technicien (BTS, DUT, HND)",
+     "150 000 – 300 000",
+     "300 000 – 500 000"
+    ],
+    [
+     "Développeur ou analyste (licence)",
+     "250 000 – 500 000",
+     "500 000 – 1 000 000"
+    ],
+    [
+     "Ingénieur (bac + 5)",
+     "350 000 – 700 000",
+     "700 000 – 1 500 000"
+    ],
+    [
+     "Cybersécurité, cloud, chef de projet senior",
+     "450 000 – 700 000",
+     "1 200 000 – 3 000 000"
+    ]
+   ],
+   "plaf": [
+    "Développeur ou technicien junior",
+    "Développeur confirmé, chef d'équipe",
+    "Architecte logiciel, responsable sécurité, chef de projet",
+    "Directeur technique (CTO), fondateur de start-up, consultant international"
+   ],
+   "ouv": [
+    "On peut travailler à distance pour des entreprises d'Europe, d'Amérique ou d'Asie, payées en devises.",
+    "Les banques, les opérateurs télécoms, l'État et les start-up recrutent dans tous les pays.",
+    "On peut se former gratuitement en ligne et prouver son niveau par des projets, sans attendre le diplôme.",
+    "C'est une compétence qui se combine avec tout : santé, agriculture, finance, droit."
+   ],
+   "lim": [
+    "La technologie change tous les deux ou trois ans : celui qui arrête d'apprendre décroche vite.",
+    "Beaucoup d'écoles privées délivrent des diplômes sans pratique réelle, et les recruteurs le savent.",
+    "La maintenance et le support simples sont saturés et mal payés.",
+    "Le travail à distance demande une bonne connexion, un ordinateur fiable et souvent l'anglais."
+   ],
+   "verite": "Les salaires élevés vont à ceux qui savent vraiment produire. Deux diplômés de la même école peuvent gagner du simple au quadruple. Dès la première année, montez un portfolio sur GitHub et faites des stages.",
+   "test": [
+    "Quand un appareil ou une application ne marche pas, j'ai envie de comprendre pourquoi.",
+    "Je peux rester deux heures sur un problème sans abandonner, même si je ne trouve pas tout de suite.",
+    "J'aime les mathématiques ou la logique, ou au moins je ne les fuis pas.",
+    "J'ai déjà essayé de créer quelque chose sur ordinateur ou téléphone (site, jeu, montage, tableau Excel).",
+    "Je suis prêt à apprendre seul, avec des vidéos et des cours en ligne, souvent en anglais.",
+    "Travailler longtemps assis devant un écran ne me dérange pas.",
+    "J'accepte que mon métier change souvent et qu'il faille réapprendre régulièrement.",
+    "Je préfère construire quelque chose qui marche plutôt que d'en parler."
+   ],
+   "src": [
+    [
+     "Africarrières, grille des salaires au Cameroun, août 2026",
+     "https://africarrieres.com/cameroun/fr/guide/marche-emploi/grille-salaires"
+    ],
+    [
+     "Kolonell, grille des salaires tech au Sénégal, 2026",
+     "https://kolonell.com/fr/blog/grille-salaires-metiers-tech-senegal-complete-2026"
+    ],
+    [
+     "Le360 Afrique, salaires d'un bac + 5 au Sénégal, novembre 2023",
+     "https://afrique.le360.ma/economie/recruteur-informaticien-marketeur-auditeur-quel-salaire-pour-un-bac5-en-afrique_PYJG5L5RCFFCNK2PMXE6MD5RZE"
+    ],
+    [
+     "Forum économique mondial, Future of Jobs Report, janvier 2025",
+     "https://www.weforum.org/stories/2025/01/future-of-jobs-report-2025-the-fastest-growing-and-declining-jobs/"
+    ],
+    [
+     "IFC (Banque mondiale), Digital Skills in Sub-Saharan Africa, 2019",
+     "https://www.ifc.org/en/pressroom/2019/ifc-report-finds-130-billion-opportunity-in-digital-skills-across-sub-saharan-africa"
+    ]
+   ],
+   "bd": "sci",
+   "etapes": [
+    "Bac C, D, E, F ou TI, en soignant les maths",
+    "BTS, DUT ou licence en informatique (2 à 3 ans), ou concours d'une école d'ingénieurs",
+    "Stages dès la 2e année, et 3 à 5 projets réels publiés en ligne",
+    "Premier emploi, ou bac + 5 dans une spécialité (données, sécurité, cloud)",
+    "Certifications reconnues (Cisco, AWS, sécurité) pour monter plus vite"
+   ],
+   "jour": "Le matin, une courte réunion avec l'équipe pour se répartir le travail. Ensuite, plusieurs heures à écrire du code ou à configurer des serveurs, à chercher pourquoi quelque chose ne marche pas, et à tester. L'après-midi, on corrige les erreurs signalées par les utilisateurs et on apprend un nouvel outil. Beaucoup de concentration, peu de déplacements.",
+   "comp": [
+    "Les bases d'un langage simple comme Python ou JavaScript",
+    "Le tableur (Excel ou Google Sheets) et la logique",
+    "L'anglais technique, pour lire la documentation",
+    "Taper vite au clavier et savoir chercher une solution en ligne"
+   ],
+   "res": [
+    [
+     "freeCodeCamp, apprendre à coder gratuitement",
+     "https://www.freecodecamp.org/"
+    ],
+    [
+     "Khan Academy, informatique et maths",
+     "https://fr.khanacademy.org/"
+    ],
+    [
+     "Cisco Networking Academy, réseaux et cybersécurité",
+     "https://www.netacad.com/"
+    ]
+   ],
+   "alt": [
+    "economie",
+    "ingenierie"
+   ],
+   "rt": [
+    "Vous avez le profil de quelqu'un qui peut aller loin dans le numérique. Commencez par le développement web ou les données, qui recrutent le plus, et publiez votre premier projet en ligne avant la fin de l'année.",
+    "L'informatique vous attire, mais vérifiez que vous aimez vraiment le travail patient devant l'écran. Suivez un mois de cours gratuit sur freeCodeCamp : si vous avez envie de continuer, c'est bon signe. Sinon, le design numérique ou le marketing digital demandent moins de code.",
+    "Le quotidien du code risque de vous peser. Si c'est surtout la technologie ou le salaire qui vous attire, regardez les métiers techniques (solaire, télécoms), la gestion ou la statistique, qui utilisent l'informatique sans en faire le cœur du métier."
+   ],
+   "demtxt": "Le Forum économique mondial classe les spécialistes des données, de l'IA, de la cybersécurité et les développeurs parmi les métiers qui progressent le plus vite dans le monde d'ici 2030. En Afrique subsaharienne, l'IFC estime que 230 millions d'emplois demanderont des compétences numériques d'ici 2030.",
+   "demsrc": [
+    3,
+    4
+   ],
+   "rel": [
+    {
+     "n": 1,
+     "s": 0,
+     "p": [
+      "Cameroun",
+      "Cameroon"
+     ],
+     "y": 2026
+    },
+    {
+     "n": 1,
+     "s": 1,
+     "p": [
+      "Sénégal",
+      "Senegal"
+     ],
+     "y": 2026
+    },
+    {
+     "n": 1,
+     "s": 0,
+     "p": [
+      "Cameroun",
+      "Cameroon"
+     ],
+     "y": 2026
+    },
+    {
+     "n": 1,
+     "s": 1,
+     "p": [
+      "Sénégal",
+      "Senegal"
+     ],
+     "y": 2026
+    }
+   ]
+  },
+  {
+   "id": "sante",
+   "nom": "Santé",
+   "ec": "sante",
+   "c": "#0a7d6a",
+   "acc": "Un métier utile, respecté et qui ne manque jamais de malades. Mais les études sont longues, l'entrée est sélective, et le salaire du public est souvent faible au début.",
+   "pour": "Ceux qui supportent la souffrance des autres, le sang, les nuits de garde, et qui aiment la biologie.",
+   "bac": "Bac C ou D, avec de bonnes notes en biologie, chimie et mathématiques. La médecine passe souvent par un concours ou un examen national.",
+   "sous": [
+    {
+     "n": "Médecine",
+     "quoi": "Diagnostiquer et soigner. Environ 7 ans pour être généraliste, puis 4 à 5 ans de plus pour une spécialité.",
+     "met": "Médecin généraliste, chirurgien, pédiatre, gynécologue, radiologue, anesthésiste",
+     "b": 0,
+     "u": 3,
+     "dem": 3
+    },
+    {
+     "n": "Pharmacie",
+     "quoi": "Préparer et délivrer les médicaments, contrôler leur qualité, travailler dans l'industrie.",
+     "met": "Pharmacien d'officine, pharmacien hospitalier, biologiste, délégué médical",
+     "b": 0,
+     "u": 3,
+     "dem": 2
+    },
+    {
+     "n": "Chirurgie dentaire",
+     "quoi": "Soigner les dents et la bouche. Il y a très peu de dentistes en Afrique.",
+     "met": "Chirurgien-dentiste, orthodontiste",
+     "b": 0,
+     "u": 3,
+     "dem": 3
+    },
+    {
+     "n": "Soins infirmiers et sage-femme",
+     "quoi": "Soigner, surveiller et accompagner les patients au quotidien, suivre les grossesses et les accouchements.",
+     "met": "Infirmier diplômé d'État, sage-femme, infirmier spécialisé (anesthésie, bloc)",
+     "b": 1,
+     "u": 2,
+     "dem": 2
+    },
+    {
+     "n": "Laboratoire et imagerie",
+     "quoi": "Faire les analyses de sang et les examens (radio, échographie) qui guident le médecin.",
+     "met": "Technicien de laboratoire, manipulateur en radiologie",
+     "b": 1,
+     "u": 2,
+     "dem": 2
+    },
+    {
+     "n": "Santé publique",
+     "quoi": "Organiser la santé d'une population : vaccination, épidémies, programmes, statistiques.",
+     "met": "Épidémiologiste, gestionnaire de programme, cadre d'ONG ou d'organisation internationale",
+     "b": 0,
+     "u": 3,
+     "dem": 2
+    },
+    {
+     "n": "Kinésithérapie et rééducation",
+     "quoi": "Aider les patients à retrouver leurs mouvements après un accident ou une maladie.",
+     "met": "Kinésithérapeute, orthophoniste, ergothérapeute",
+     "b": 1,
+     "u": 2,
+     "dem": 2
+    }
+   ],
+   "sal": [
+    [
+     "Infirmier, sage-femme, technicien (bac + 3)",
+     "100 000 – 290 000 dans le public, souvent moins dans le privé",
+     "250 000 – 400 000"
+    ],
+    [
+     "Médecin généraliste, hôpital public (avec primes)",
+     "200 000 – 500 000",
+     "400 000 – 600 000"
+    ],
+    [
+     "Médecin généraliste, clinique privée",
+     "500 000 – 900 000",
+     "600 000 – 1 200 000"
+    ],
+    [
+     "Médecin spécialiste ou cabinet libéral",
+     "900 000 – 1 800 000",
+     "1 500 000 – 5 000 000"
+    ]
+   ],
+   "plaf": [
+    "Interne ou infirmier débutant",
+    "Médecin généraliste ou infirmier chef",
+    "Spécialiste, chef de service, propriétaire de clinique ou d'officine",
+    "Professeur agrégé, directeur d'hôpital, expert OMS ou ONG"
+   ],
+   "ouv": [
+    "On trouve du travail partout, en ville comme en zone rurale, et dans tous les pays.",
+    "Les médecins et les infirmiers peuvent aussi exercer à l'étranger après équivalence.",
+    "On peut ouvrir son propre cabinet, sa clinique, son laboratoire ou sa pharmacie.",
+    "Les ONG et les organisations internationales recrutent en santé publique."
+   ],
+   "lim": [
+    "Les études de médecine durent 7 à 12 ans, sans revenu pendant une grande partie.",
+    "Le salaire du public est souvent bas au début, et les recrutements de l'État sont irréguliers.",
+    "Beaucoup d'écoles privées d'infirmiers ont formé plus de diplômés que de postes dans certains pays.",
+    "Fatigue, gardes de nuit, stress et responsabilité morale lourde.",
+    "Dans le privé au Cameroun, des annonces pour infirmiers proposent à peine plus que le salaire minimum (Le Fisk, 2026)."
+   ],
+   "verite": "Choisir médecine seulement pour l'argent est un pari risqué : il faut tenir dix ans d'études et de gardes. Ceux qui réussissent le mieux sont souvent les spécialistes et ceux qui ouvrent leur propre structure. Pour les infirmiers, vérifiez que l'école est agréée par le ministère de la Santé.",
+   "test": [
+    "Voir du sang, une plaie ou une personne qui souffre ne me fait pas fuir.",
+    "J'aime la biologie et je comprends bien le fonctionnement du corps humain.",
+    "Je suis prêt à faire des études longues, de 7 ans ou plus si nécessaire.",
+    "Je peux garder mon calme quand quelqu'un panique ou crie.",
+    "Travailler la nuit, le week-end ou les jours de fête ne me décourage pas.",
+    "J'ai déjà aidé à soigner quelqu'un de ma famille et j'ai aimé le faire.",
+    "J'accepte une grande responsabilité : une erreur peut coûter une vie.",
+    "Même avec un salaire moyen, je serais fier de faire ce métier."
+   ],
+   "src": [
+    [
+     "Le Fisk, salaire des médecins au Cameroun, 2026",
+     "https://lefisk.cm/blog/salaire-medecin-cameroun-2026-fonction-publique-prive-liberal"
+    ],
+    [
+     "Le Fisk, salaire des infirmiers contractuels au Cameroun, 2026",
+     "https://lefisk.cm/blog/salaire-infirmier-contractuel-cameroun-2026-grille-primes"
+    ],
+    [
+     "Le360 Afrique, recrutement de 10 000 personnels de santé au Cameroun",
+     "https://afrique.le360.ma/politique/cameroun-10000-personnels-de-sante-recrutes-dici-5-ans-pas-suffisant-repondent-les-professionnels_GLG5STWDMFFE5E5PLL3NZJ3L2Y/"
+    ],
+    [
+     "OMS Afrique, personnels de santé",
+     "https://afro.who.int/health-topics/health-workforce"
+    ]
+   ],
+   "bd": "sante",
+   "etapes": [
+    "Bac C ou D avec de bonnes notes en biologie et en chimie",
+    "Concours ou examen national de médecine, pharmacie ou dentaire, ou concours d'une école paramédicale",
+    "7 ans pour le doctorat en médecine (3 ans pour infirmier ou sage-femme), avec beaucoup de stages à l'hôpital",
+    "Inscription à l'Ordre, puis premier poste à l'hôpital, en clinique ou en zone rurale",
+    "Spécialisation de 4 à 5 ans pour les médecins qui le souhaitent"
+   ],
+   "jour": "La visite des malades le matin, les consultations, les examens à lire, les dossiers à remplir. Certains jours, une garde de 24 heures. On reste debout longtemps, on parle beaucoup avec les patients et les familles, et il faut décider vite quand une urgence arrive.",
+   "comp": [
+    "La biologie et la chimie du lycée, à fond",
+    "Les gestes de premiers secours",
+    "L'écoute et le calme face à une personne qui a peur",
+    "Une bonne mémoire et des habitudes de révision régulières"
+   ],
+   "res": [
+    [
+     "OpenWHO, cours gratuits de l'OMS",
+     "https://openwho.org/"
+    ],
+    [
+     "Croix-Rouge, formation aux premiers secours (renseignez-vous auprès de la Croix-Rouge de votre pays)",
+     "https://www.ifrc.org/"
+    ],
+    [
+     "Khan Academy, biologie",
+     "https://fr.khanacademy.org/"
+    ]
+   ],
+   "alt": [
+    "agriculture",
+    "enseignement"
+   ],
+   "rt": [
+    "Vous avez le cœur et la résistance qu'il faut pour la santé. Visez le concours qui correspond à vos notes : médecine si vous êtes parmi les meilleurs en biologie et en chimie, soins infirmiers, laboratoire ou kinésithérapie sinon. Préparez les épreuves dès la terminale.",
+    "La santé vous attire, mais une partie de la réalité vous inquiète, peut-être les études longues ou le contact avec la souffrance. Demandez à passer une journée dans un centre de santé. Le laboratoire, l'imagerie ou la santé publique offrent d'autres façons de soigner, avec moins de gardes.",
+    "Le quotidien des soignants risque de vous peser. Si vous aimez surtout la biologie, l'agronomie, l'élevage ou l'enseignement des sciences utilisent ce goût sans les gardes ni les urgences."
+   ],
+   "demtxt": "L'OMS prévoit un manque de 6,1 millions de personnels de santé dans la région Afrique d'ici 2030. Le besoin est donc réel, mais il ne se traduit pas toujours en postes payés : les États recrutent selon leur budget.",
+   "demsrc": [
+    3
+   ],
+   "rel": [
+    {
+     "n": 2,
+     "s": 1,
+     "p": [
+      "Cameroun",
+      "Cameroon"
+     ],
+     "y": 2026
+    },
+    {
+     "n": 2,
+     "s": 0,
+     "p": [
+      "Cameroun",
+      "Cameroon"
+     ],
+     "y": 2026
+    },
+    {
+     "n": 2,
+     "s": 0,
+     "p": [
+      "Cameroun",
+      "Cameroon"
+     ],
+     "y": 2026
+    },
+    {
+     "n": 2,
+     "s": 0,
+     "p": [
+      "Cameroun",
+      "Cameroon"
+     ],
+     "y": 2026
+    }
+   ]
+  },
+  {
+   "id": "agriculture",
+   "nom": "Agriculture, élevage et agro-industrie",
+   "ec": "agri",
+   "c": "#4b7a12",
+   "acc": "L'Afrique a les terres, la demande alimentaire grandit, et l'agriculture moderne manque de techniciens. Le salaire de départ est moyen, mais l'entrepreneur agricole bien formé peut aller très loin.",
+   "pour": "Ceux qui aiment la nature, le terrain, les animaux, et qui ont la patience d'attendre une récolte.",
+   "bac": "Bac C, D ou série agricole. Les écoles d'agronomie recrutent surtout par concours.",
+   "sous": [
+    {
+     "n": "Agronomie et production végétale",
+     "quoi": "Améliorer les cultures, les semences, les sols et les rendements.",
+     "met": "Ingénieur agronome, technicien agricole, conseiller agricole",
+     "b": 1,
+     "u": 2,
+     "dem": 2
+    },
+    {
+     "n": "Élevage et santé animale",
+     "quoi": "Produire de la viande, du lait, des œufs ou du poisson, et soigner les animaux.",
+     "met": "Zootechnicien, vétérinaire, technicien d'élevage, pisciculteur",
+     "b": 1,
+     "u": 2,
+     "dem": 2
+    },
+    {
+     "n": "Agro-alimentaire",
+     "quoi": "Transformer les produits agricoles : jus, farines, huiles, conserves, et contrôler leur qualité.",
+     "met": "Ingénieur agro-alimentaire, responsable qualité, technicien de production",
+     "b": 1,
+     "u": 2,
+     "dem": 2
+    },
+    {
+     "n": "Génie rural et irrigation",
+     "quoi": "Concevoir l'irrigation, les pistes, les magasins et les machines agricoles.",
+     "met": "Ingénieur du génie rural, technicien en machinisme agricole",
+     "b": 1,
+     "u": 2,
+     "dem": 2
+    },
+    {
+     "n": "Eaux, forêts et environnement",
+     "quoi": "Gérer les forêts, les parcs, la faune et lutter contre la déforestation et le changement climatique.",
+     "met": "Ingénieur des eaux et forêts, chargé d'environnement, expert climat",
+     "b": 1,
+     "u": 2,
+     "dem": 2
+    },
+    {
+     "n": "Agrobusiness et économie agricole",
+     "quoi": "Financer, vendre, exporter et gérer des exploitations comme des entreprises.",
+     "met": "Gestionnaire d'exploitation, commercial agro-industrie, chargé de crédit agricole",
+     "b": 1,
+     "u": 3,
+     "dem": 2
+    }
+   ],
+   "sal": [
+    [
+     "Technicien agricole (BTS, bac + 2)",
+     "120 000 – 250 000",
+     "200 000 – 400 000"
+    ],
+    [
+     "Ingénieur agronome débutant",
+     "250 000 – 380 000",
+     "400 000 – 650 000"
+    ],
+    [
+     "Cadre en agro-industrie ou projet international",
+     "400 000 – 700 000",
+     "800 000 – 1 500 000"
+    ],
+    [
+     "Entrepreneur agricole",
+     "Très variable, souvent faible les 2 premières années",
+     "De rien à plusieurs millions par an selon la taille"
+    ]
+   ],
+   "plaf": [
+    "Technicien ou conseiller de terrain",
+    "Chef d'exploitation ou responsable de production",
+    "Directeur d'usine, chef de projet FAO, FIDA ou ONG",
+    "Propriétaire d'une ferme ou d'une entreprise de transformation qui emploie"
+   ],
+   "ouv": [
+    "Beaucoup de programmes de financement visent les jeunes agriculteurs (voir notre page Agriculture).",
+    "Les projets de la FAO, du FIDA, de la Banque mondiale et des ONG recrutent des agronomes.",
+    "La transformation (jus, farine, huile, aliments pour bétail) ajoute beaucoup de valeur au produit brut.",
+    "Les besoins en alimentation vont fortement augmenter en Afrique d'ici 2050."
+   ],
+   "lim": [
+    "Le salaire des débutants dans le public reste modeste.",
+    "Une ferme demande du capital, de la terre, et deux à trois ans avant d'être rentable.",
+    "Le climat, les maladies et les prix du marché font courir de vrais risques.",
+    "Beaucoup de postes sont en zone rurale, loin des grandes villes."
+   ],
+   "verite": "L'agriculture paie surtout ceux qui la gèrent comme une entreprise. Un diplôme en agronomie plus des notions de gestion et de vente vaut beaucoup plus qu'un diplôme seul. Commencez petit, sur une culture ou un élevage qui se vend vite, avant d'investir gros.",
+   "test": [
+    "J'aime être dehors, sur le terrain, plutôt que dans un bureau toute la journée.",
+    "Je m'intéresse aux plantes, aux animaux ou à la façon dont on produit la nourriture.",
+    "Je suis patient : attendre plusieurs mois pour voir le résultat de mon travail ne me décourage pas.",
+    "Vivre ou travailler une partie du temps hors de la grande ville me convient.",
+    "J'ai déjà cultivé, élevé ou vendu un produit agricole, même à petite échelle.",
+    "Monter un jour ma propre ferme ou entreprise m'attire.",
+    "Je suis prêt à apprendre la gestion, la vente et les chiffres en plus de la technique.",
+    "La chaleur, la boue ou les odeurs ne me dérangent pas vraiment."
+   ],
+   "src": [
+    [
+     "Africarrières, grille des salaires au Cameroun, août 2026",
+     "https://africarrieres.com/cameroun/fr/guide/marche-emploi/grille-salaires"
+    ]
+   ],
+   "bd": "agri",
+   "etapes": [
+    "Bac C, D ou série agricole",
+    "Concours d'une école d'agronomie ou BTS agricole (2 à 3 ans)",
+    "Stages en exploitation, en usine agro-alimentaire ou dans un projet",
+    "Premier emploi ou lancement d'un petit projet agricole avec un financement jeune",
+    "Ingénieur (bac + 5), puis spécialisation : transformation, élevage, irrigation, agrobusiness"
+   ],
+   "jour": "Départ tôt sur le terrain pour visiter les parcelles ou les élevages, observer les plantes et les animaux, conseiller les producteurs. Retour au bureau pour noter les résultats, préparer les commandes ou les rapports. Selon la saison, des semaines très chargées, au soleil comme sous la pluie.",
+   "comp": [
+    "Cultiver un petit potager ou suivre un petit élevage chez soi",
+    "Les calculs simples de coûts et de bénéfices",
+    "Les sciences de la vie et de la terre",
+    "Parler avec des producteurs pour comprendre leurs problèmes"
+   ],
+   "res": [
+    [
+     "FAO eLearning Academy, cours gratuits sur l'agriculture",
+     "https://elearning.fao.org/"
+    ],
+    [
+     "Page Agriculture de SYX Africa : financements et formations",
+     "#agriculture"
+    ]
+   ],
+   "alt": [
+    "gestion",
+    "techniques"
+   ],
+   "rt": [
+    "Vous avez le tempérament d'un agripreneur. Choisissez une formation en agronomie ou en agro-alimentaire, et lancez dès maintenant un petit projet qui se vend vite (maraîchage, volaille, transformation). Consultez notre page Agriculture pour les financements jeunes.",
+    "L'agriculture vous parle, mais le terrain ou l'attente des récoltes vous fait hésiter. L'agro-alimentaire, l'agrobusiness ou le crédit agricole se passent davantage en ville et au bureau. Faites un stage d'une saison avant de choisir.",
+    "Le travail de terrain risque de vous peser. Si c'est l'idée d'entreprendre qui vous plaît, la gestion ou les métiers techniques vous donneront les mêmes possibilités de créer votre affaire."
+   ],
+   "rel": [
+    {
+     "n": 3
+    },
+    {
+     "n": 1,
+     "s": 0,
+     "p": [
+      "Cameroun",
+      "Cameroon"
+     ],
+     "y": 2026
+    },
+    {
+     "n": 1,
+     "s": 0,
+     "p": [
+      "Cameroun",
+      "Cameroon"
+     ],
+     "y": 2026
+    },
+    {
+     "n": 3
+    }
+   ]
+  },
+  {
+   "id": "droit",
+   "nom": "Droit et sciences politiques",
+   "ec": "droit",
+   "c": "#7a1a3a",
+   "acc": "Un domaine prestigieux qui ouvre beaucoup de portes, mais très encombré. La licence seule mène rarement loin : ce sont les concours, le barreau et les spécialités qui font la différence.",
+   "pour": "Ceux qui aiment lire beaucoup, écrire, argumenter, défendre une position et qui ont une bonne mémoire.",
+   "bac": "Toutes séries, surtout A, B ou ES. Un très bon niveau en français ou en anglais est indispensable.",
+   "sous": [
+    {
+     "n": "Avocat",
+     "quoi": "Conseiller et défendre des personnes ou des entreprises devant la justice.",
+     "met": "Avocat d'affaires, pénaliste, avocat en droit du travail",
+     "b": 0,
+     "u": 2,
+     "dem": 2
+    },
+    {
+     "n": "Magistrature",
+     "quoi": "Juger ou poursuivre au nom de l'État. On y entre par un concours très sélectif (ENAM, ENM).",
+     "met": "Juge, procureur, greffier",
+     "b": 0,
+     "u": 2,
+     "dem": 1
+    },
+    {
+     "n": "Notariat et huissier",
+     "quoi": "Rédiger les actes officiels (ventes de terrain, successions) ou faire exécuter les décisions.",
+     "met": "Notaire, clerc de notaire, huissier de justice",
+     "b": 1,
+     "u": 3,
+     "dem": 1
+    },
+    {
+     "n": "Juriste d'entreprise et conformité",
+     "quoi": "Sécuriser les contrats et faire respecter les règles dans une banque, un opérateur ou une mine.",
+     "met": "Juriste d'entreprise, chargé de conformité, juriste bancaire",
+     "b": 1,
+     "u": 3,
+     "dem": 2
+    },
+    {
+     "n": "Fiscalité et douane",
+     "quoi": "Calculer et contrôler les impôts, conseiller les entreprises, gérer les échanges.",
+     "met": "Fiscaliste, inspecteur des impôts, inspecteur des douanes",
+     "b": 1,
+     "u": 3,
+     "dem": 2
+    },
+    {
+     "n": "Relations internationales et administration",
+     "quoi": "Travailler pour l'État, la diplomatie, les organisations internationales ou les ONG.",
+     "met": "Diplomate, administrateur civil, chargé de programme, analyste politique",
+     "b": 0,
+     "u": 2,
+     "dem": 1
+    }
+   ],
+   "sal": [
+    [
+     "Assistant juridique, clerc (bac + 2 ou 3)",
+     "100 000 – 200 000",
+     "150 000 – 300 000"
+    ],
+    [
+     "Avocat stagiaire (2 ans de stage)",
+     "Souvent faible ou irrégulier",
+     "Selon le cabinet"
+    ],
+    [
+     "Juriste d'entreprise (master)",
+     "250 000 – 450 000",
+     "500 000 – 1 000 000"
+    ],
+    [
+     "Magistrat, inspecteur des impôts ou des douanes",
+     "Grille de l'État, plus primes",
+     "Bonne progression avec l'ancienneté"
+    ],
+    [
+     "Avocat associé, notaire installé",
+     "—",
+     "1 000 000 – plusieurs millions"
+    ]
+   ],
+   "plaf": [
+    "Assistant juridique ou avocat stagiaire",
+    "Juriste confirmé ou avocat inscrit au barreau",
+    "Directeur juridique, avocat associé, magistrat confirmé",
+    "Associé d'un grand cabinet, haut magistrat, ministre, juge international"
+   ],
+   "ouv": [
+    "Le droit OHADA est commun à 17 pays africains, ce qui permet de travailler dans toute la zone.",
+    "Les concours de l'État (magistrature, impôts, douanes, administration) offrent la sécurité de l'emploi.",
+    "Les banques, les mines et les télécoms recherchent des juristes spécialisés.",
+    "Le droit se combine bien avec le numérique, la fiscalité, l'environnement ou les affaires."
+   ],
+   "lim": [
+    "Les facultés de droit forment beaucoup plus de diplômés que le marché n'en absorbe.",
+    "Une licence de droit générale débouche rarement sur un bon emploi sans master ou concours.",
+    "Le stage d'avocat dure environ deux ans, souvent peu payé.",
+    "Les concours de magistrature et de notariat ont très peu de places."
+   ],
+   "verite": "En droit, la spécialisation est tout. Visez dès la licence un domaine précis (affaires, fiscalité, banque, numérique) et préparez les concours en parallèle. Les meilleurs revenus viennent avec l'expérience et la réputation, rarement avant 8 à 10 ans.",
+   "test": [
+    "J'aime lire de longs textes et en retenir les détails.",
+    "J'aime débattre et convaincre avec des arguments, pas avec la voix.",
+    "J'écris facilement, sans trop de fautes.",
+    "Je me sens concerné par la justice et les droits des personnes.",
+    "Je suis prêt à préparer des concours difficiles, parfois plusieurs années de suite.",
+    "Apprendre par cœur des textes et des règles ne me fait pas peur.",
+    "Je peux défendre quelqu'un même si l'opinion publique est contre lui.",
+    "Gagner peu pendant mes premières années est acceptable si l'avenir est solide."
+   ],
+   "src": [
+    [
+     "Le360 Afrique, la profession d'avocat au Cameroun, mars 2026",
+     "https://afrique.le360.ma/societe/cameroun-la-profession-davocat-attire-mais-pas-toujours-pour-les-bonnes-raisons_MB7TYKKWPJF73BX5YSJAG5D56M/"
+    ],
+    [
+     "Barreau du Cameroun, examen d'aptitude au stage 2026",
+     "https://barreaucameroun.org/fr/wp-content/uploads/2026/02/COMMUNIQUE-EASA-2026-FRE.pdf"
+    ]
+   ],
+   "bd": "dev",
+   "etapes": [
+    "Bac de n'importe quelle série, avec un bon niveau en français ou en anglais",
+    "Licence en droit (3 ans), en choisissant tôt entre droit privé et droit public",
+    "Master spécialisé (2 ans) : affaires, fiscalité, banque, numérique",
+    "Examen du barreau, concours de la magistrature, des impôts, des douanes ou de l'administration",
+    "Stage d'avocat d'environ 2 ans, ou école de formation de l'État"
+   ],
+   "jour": "Beaucoup de lecture : contrats, lois, décisions de justice. Des rendez-vous avec les clients, des courriers et des conclusions à rédiger, parfois une audience au tribunal. Les délais sont stricts et une virgule mal placée peut coûter cher.",
+   "comp": [
+    "Lire beaucoup et résumer ce qu'on a lu",
+    "Écrire sans fautes, de façon claire et ordonnée",
+    "Prendre la parole en public et débattre",
+    "Suivre l'actualité politique et économique"
+   ],
+   "res": [
+    [
+     "OHADA, textes du droit des affaires commun à 17 pays",
+     "https://www.ohada.org/"
+    ],
+    [
+     "Coursera, cours de droit d'universités du monde entier",
+     "https://www.coursera.org/"
+    ]
+   ],
+   "alt": [
+    "fonctionpublique",
+    "communication"
+   ],
+   "rt": [
+    "Vous avez les qualités d'un juriste. Dès la première année, visez une spécialité qui recrute (affaires, fiscalité, banque, numérique) et notez les dates des concours qui vous intéressent : magistrature, impôts, douanes, barreau.",
+    "Le droit vous intéresse, mais la lecture intense, les concours ou les débuts mal payés vous font hésiter. Assistez à une audience publique au tribunal et lisez un contrat en entier. Le droit des affaires en entreprise offre un salaire plus rapide que le barreau.",
+    "Le quotidien juridique risque de vous peser. Si c'est la justice ou l'État qui vous attire, regardez la fonction publique. Si c'est l'art de convaincre, la communication vous ira peut-être mieux."
+   ],
+   "rel": [
+    {
+     "n": 3
+    },
+    {
+     "n": 3
+    },
+    {
+     "n": 3
+    },
+    {
+     "n": 3
+    },
+    {
+     "n": 3
+    }
+   ]
+  },
+  {
+   "id": "gestion",
+   "nom": "Commerce, gestion et finance",
+   "ec": "eco",
+   "c": "#9a6612",
+   "acc": "Toutes les entreprises ont besoin de comptables, de commerciaux et de financiers. C'est une filière sûre pour trouver un emploi, mais tellement de jeunes la choisissent que le diplôme seul ne suffit plus.",
+   "pour": "Ceux qui aiment les chiffres, l'argent, l'organisation, la vente ou le contact avec les clients.",
+   "bac": "Bac B, C, D, G (G1, G2, G3) ou ES. La comptabilité et la finance demandent de l'aisance avec les chiffres.",
+   "sous": [
+    {
+     "n": "Comptabilité et audit",
+     "quoi": "Tenir les comptes, préparer les bilans et vérifier que les chiffres d'une entreprise sont justes.",
+     "met": "Comptable, auditeur, expert-comptable, contrôleur de gestion",
+     "b": 1,
+     "u": 3,
+     "dem": 2
+    },
+    {
+     "n": "Banque et assurance",
+     "quoi": "Gérer les clients, les crédits, les risques et les contrats d'assurance.",
+     "met": "Chargé de clientèle, analyste crédit, gestionnaire de risques, actuaire",
+     "b": 1,
+     "u": 3,
+     "dem": 2
+    },
+    {
+     "n": "Marketing et vente",
+     "quoi": "Faire connaître et vendre les produits, négocier avec les clients.",
+     "met": "Commercial, chef de produit, responsable marketing",
+     "b": 1,
+     "u": 2,
+     "dem": 2
+    },
+    {
+     "n": "Ressources humaines",
+     "quoi": "Recruter, payer et former le personnel, gérer les relations sociales.",
+     "met": "Chargé de recrutement, gestionnaire de paie, responsable RH",
+     "b": 1,
+     "u": 2,
+     "dem": 1
+    },
+    {
+     "n": "Logistique et transport",
+     "quoi": "Organiser l'achat, le stockage et le transport des marchandises, du port au client.",
+     "met": "Agent de transit, logisticien, responsable des achats, supply chain manager",
+     "b": 1,
+     "u": 3,
+     "dem": 2
+    },
+    {
+     "n": "Finance de marché et microfinance",
+     "quoi": "Placer l'argent, financer des projets, prêter aux petits commerçants.",
+     "met": "Analyste financier, agent de crédit, trésorier",
+     "b": 1,
+     "u": 3,
+     "dem": 2
+    }
+   ],
+   "sal": [
+    [
+     "Comptable ou agent de banque (BTS, bac + 2)",
+     "120 000 – 250 000",
+     "200 000 – 400 000"
+    ],
+    [
+     "Chargé de clientèle, commercial (licence)",
+     "200 000 – 400 000",
+     "350 000 – 700 000"
+    ],
+    [
+     "Auditeur, contrôleur de gestion (bac + 5)",
+     "300 000 – 500 000",
+     "900 000 – 1 600 000"
+    ],
+    [
+     "Directeur d'agence, directeur financier",
+     "—",
+     "1 000 000 – 2 500 000"
+    ]
+   ],
+   "plaf": [
+    "Assistant comptable, commercial terrain, guichetier",
+    "Chef comptable, chargé d'affaires, responsable commercial",
+    "Directeur financier, directeur d'agence, expert-comptable inscrit",
+    "Directeur général, associé d'un cabinet, fondateur d'entreprise"
+   ],
+   "ouv": [
+    "Chaque entreprise, ONG et administration a besoin de ces compétences.",
+    "Les certifications reconnues (expert-comptable, ACCA, CFA) font grimper le salaire.",
+    "C'est la meilleure base pour créer et gérer sa propre entreprise.",
+    "La banque mobile et la microfinance créent beaucoup de postes nouveaux."
+   ],
+   "lim": [
+    "Les tâches simples de saisie comptable, de caisse et de secrétariat font partie des emplois qui reculent le plus dans le monde, car elles s'automatisent (Forum économique mondial, 2025).",
+    "Ce sont les filières les plus choisies : la concurrence à l'embauche est très forte.",
+    "Un diplôme de « gestion » général, sans spécialité ni stage, pèse peu.",
+    "Le commerce paie souvent en partie à la commission, donc de façon irrégulière.",
+    "Les débuts dans les cabinets d'audit sont très chargés en heures."
+   ],
+   "verite": "Les meilleurs salaires vont à la comptabilité-audit, à la banque et à la logistique, à condition d'avoir des stages sérieux. Le marketing et les RH sont plus encombrés. Une double compétence (gestion + informatique, gestion + agriculture) vous démarque.",
+   "test": [
+    "Je suis à l'aise avec les chiffres, les pourcentages et les calculs.",
+    "J'aime l'ordre : classer, vérifier, ne pas laisser d'erreur.",
+    "J'aime convaincre quelqu'un d'acheter ou d'adhérer à une idée.",
+    "Je m'intéresse à l'argent, aux prix, aux entreprises et à l'économie.",
+    "J'ai déjà vendu quelque chose ou tenu les comptes d'une activité.",
+    "Je peux faire un travail répétitif avec soin pendant des heures.",
+    "Je veux un jour gérer ou créer une entreprise.",
+    "Je suis prêt à passer des certifications en plus de mon diplôme."
+   ],
+   "src": [
+    [
+     "Africarrières, grille des salaires au Cameroun, août 2026",
+     "https://africarrieres.com/cameroun/fr/guide/marche-emploi/grille-salaires"
+    ],
+    [
+     "Le360 Afrique, salaires d'un bac + 5 au Sénégal, novembre 2023",
+     "https://afrique.le360.ma/economie/recruteur-informaticien-marketeur-auditeur-quel-salaire-pour-un-bac5-en-afrique_PYJG5L5RCFFCNK2PMXE6MD5RZE"
+    ],
+    [
+     "Forum économique mondial, Future of Jobs Report, janvier 2025",
+     "https://www.weforum.org/stories/2025/01/future-of-jobs-report-2025-the-fastest-growing-and-declining-jobs/"
+    ]
+   ],
+   "bd": "eco",
+   "etapes": [
+    "Bac B, C, D, G ou ES",
+    "BTS ou licence en comptabilité, finance, marketing, logistique ou ressources humaines",
+    "Stages pendant chaque été, idéalement en banque, en cabinet ou en grande entreprise",
+    "Master spécialisé ou certification (DSCG, ACCA, CFA selon la voie)",
+    "Premier poste, puis montée vers chef comptable, chargé d'affaires ou responsable"
+   ],
+   "jour": "Des tableaux de chiffres, des factures, des rapports, des réunions avec les clients ou avec les autres services. En fin de mois et en fin d'année, la charge de travail explose. Les commerciaux, eux, passent la journée dehors à visiter des clients.",
+   "comp": [
+    "Excel ou Google Sheets, jusqu'aux tableaux croisés",
+    "Le calcul mental et les pourcentages",
+    "Vendre quelque chose, même petit, pour apprendre à convaincre",
+    "Tenir un cahier de comptes personnel"
+   ],
+   "res": [
+    [
+     "Khan Academy, finance et économie",
+     "https://fr.khanacademy.org/"
+    ],
+    [
+     "Coursera, comptabilité et finance (aide financière possible)",
+     "https://www.coursera.org/"
+    ]
+   ],
+   "alt": [
+    "economie",
+    "informatique"
+   ],
+   "rt": [
+    "Vous avez l'esprit des chiffres et des affaires. Ciblez une spécialité précise, comptabilité-audit, banque ou logistique, qui paient le mieux, et décrochez un stage chaque été. Une certification reconnue fera ensuite la différence.",
+    "La gestion vous attire, mais vous hésitez entre les chiffres et le contact client. Essayez les deux : tenez les comptes d'une petite activité pendant un mois, puis vendez un produit. Vous saurez vite si vous êtes plutôt comptable ou plutôt commercial.",
+    "Le travail de bureau répétitif ou la vente risquent de vous peser. Si vous aimez les chiffres, la statistique est moins encombrée. Si vous voulez entreprendre, un métier technique ou l'agriculture peuvent être un meilleur point de départ."
+   ],
+   "demtxt": "Attention : le Forum économique mondial classe les caissiers, les assistants administratifs, les comptables et les auditeurs parmi les métiers qui reculent dans le monde d'ici 2030, car les tâches simples s'automatisent. Les postes qui résistent sont ceux qui demandent de l'analyse, du conseil et des outils numériques.",
+   "demsrc": [
+    2
+   ],
+   "rel": [
+    {
+     "n": 1,
+     "s": 0,
+     "p": [
+      "Cameroun",
+      "Cameroon"
+     ],
+     "y": 2026
+    },
+    {
+     "n": 1,
+     "s": 0,
+     "p": [
+      "Cameroun",
+      "Cameroon"
+     ],
+     "y": 2026
+    },
+    {
+     "n": 2,
+     "s": 1,
+     "p": [
+      "Sénégal",
+      "Senegal"
+     ],
+     "y": 2023
+    },
+    {
+     "n": 1,
+     "s": 0,
+     "p": [
+      "Cameroun",
+      "Cameroon"
+     ],
+     "y": 2026
+    }
+   ]
+  },
+  {
+   "id": "ingenierie",
+   "nom": "Ingénierie, BTP et énergie",
+   "ec": "inge",
+   "c": "#2f5d8f",
+   "acc": "Routes, barrages, électricité, mines, pétrole : l'Afrique construit, et elle a besoin d'ingénieurs. Les études sont exigeantes, mais les grandes écoles d'ingénieurs restent parmi les meilleurs investissements.",
+   "pour": "Ceux qui aiment les maths, la physique, construire, réparer et voir le résultat concret de leur travail.",
+   "bac": "Bac C ou E surtout, D ou F (F1 à F4) pour les techniciens. L'entrée en école d'ingénieurs se fait par concours.",
+   "sous": [
+    {
+     "n": "Génie civil et BTP",
+     "quoi": "Concevoir et construire les bâtiments, les routes, les ponts et les réseaux d'eau.",
+     "met": "Ingénieur génie civil, conducteur de travaux, technicien BTP, géomètre",
+     "b": 1,
+     "u": 2,
+     "dem": 3
+    },
+    {
+     "n": "Électricité et énergies renouvelables",
+     "quoi": "Produire et distribuer l'électricité, installer le solaire, entretenir les réseaux.",
+     "met": "Électricien, ingénieur électricien, technicien solaire, ingénieur énergie",
+     "b": 1,
+     "u": 3,
+     "dem": 3
+    },
+    {
+     "n": "Mécanique et maintenance industrielle",
+     "quoi": "Faire tourner les machines des usines, des mines et des transports.",
+     "met": "Mécanicien, ingénieur maintenance, technicien industriel",
+     "b": 1,
+     "u": 2,
+     "dem": 2
+    },
+    {
+     "n": "Pétrole, gaz et mines",
+     "quoi": "Trouver et exploiter le pétrole, le gaz et les minerais.",
+     "met": "Ingénieur pétrole, géologue, ingénieur des mines, technicien offshore",
+     "b": 2,
+     "u": 3,
+     "dem": 1
+    },
+    {
+     "n": "Architecture et urbanisme",
+     "quoi": "Dessiner les bâtiments et organiser les villes.",
+     "met": "Architecte, urbaniste, dessinateur projeteur",
+     "b": 1,
+     "u": 2,
+     "dem": 2
+    },
+    {
+     "n": "Télécoms et électronique",
+     "quoi": "Installer et entretenir les antennes, la fibre et les équipements électroniques.",
+     "met": "Ingénieur télécoms, technicien radio, électronicien",
+     "b": 1,
+     "u": 3,
+     "dem": 2
+    }
+   ],
+   "sal": [
+    [
+     "Technicien (BTS, DUT, bac + 2)",
+     "120 000 – 300 000",
+     "250 000 – 500 000"
+    ],
+    [
+     "Ingénieur débutant (génie civil, électricité)",
+     "150 000 – 450 000",
+     "350 000 – 900 000"
+    ],
+    [
+     "Ingénieur énergies renouvelables",
+     "450 000 – 750 000",
+     "800 000 – 1 500 000"
+    ],
+    [
+     "Ingénieur pétrole ou mines",
+     "800 000 – 1 500 000",
+     "1 500 000 et plus"
+    ]
+   ],
+   "plaf": [
+    "Technicien ou ingénieur de chantier",
+    "Conducteur de travaux, chef de projet",
+    "Directeur technique, directeur de site",
+    "Directeur d'une entreprise de BTP, expert international, créateur de bureau d'études"
+   ],
+   "ouv": [
+    "Les grands chantiers (routes, énergie, logements) se multiplient sur tout le continent.",
+    "Le solaire hors réseau crée des emplois et des entreprises dans les zones rurales.",
+    "Un bon ingénieur peut ouvrir son bureau d'études ou son entreprise de travaux.",
+    "Les diplômes des grandes écoles d'ingénieurs africaines sont reconnus à l'international."
+   ],
+   "lim": [
+    "Les maths et la physique sont lourdes pendant toutes les études.",
+    "Le BTP dépend des marchés publics, avec parfois de longs retards de paiement.",
+    "Le pétrole et les mines recrutent peu, sur des sites éloignés, et selon les prix mondiaux.",
+    "Les salaires des débutants varient énormément selon l'employeur : une petite entreprise paie parfois moins de 200 000 FCFA."
+   ],
+   "verite": "Un technicien bien formé en électricité ou en solaire trouve souvent du travail plus vite qu'un ingénieur généraliste. Le pétrole fait rêver mais emploie peu de monde. Les meilleurs salaires vont aux ingénieurs qui ajoutent la gestion de projet et l'anglais.",
+   "test": [
+    "J'aime les mathématiques et la physique, et j'y ai de bonnes notes.",
+    "J'aime démonter, réparer ou fabriquer des objets.",
+    "Voir un bâtiment, une route ou une machine que j'ai aidé à construire me rendrait fier.",
+    "Travailler sur un chantier, au soleil ou sous la pluie, ne me dérange pas.",
+    "Je suis prêt à préparer un concours d'école d'ingénieurs exigeant.",
+    "J'aime dessiner des plans ou utiliser des logiciels de dessin.",
+    "Je peux respecter des règles de sécurité strictes, sans prendre de raccourci.",
+    "Partir travailler loin de chez moi, sur un site, est possible pour moi."
+   ],
+   "src": [
+    [
+     "Africarrières, grille des salaires au Cameroun, août 2026",
+     "https://africarrieres.com/cameroun/fr/guide/marche-emploi/grille-salaires"
+    ],
+    [
+     "Paylab Cameroun, salaire d'un ingénieur en génie civil (enquête)",
+     "https://www.paylab.com/cm/salaryinfo/construction-real-estate/civil-engineer?lang=en"
+    ],
+    [
+     "Forum économique mondial, Future of Jobs Report, janvier 2025",
+     "https://www.weforum.org/stories/2025/01/future-of-jobs-report-2025-the-fastest-growing-and-declining-jobs/"
+    ]
+   ],
+   "bd": "sci",
+   "etapes": [
+    "Bac C ou E (F pour les techniciens)",
+    "Concours d'une école polytechnique ou d'ingénieurs, ou BTS, DUT ou HND (2 à 3 ans)",
+    "Stages sur chantier, en usine ou dans un bureau d'études",
+    "Diplôme d'ingénieur (bac + 5), ou licence professionnelle pour les techniciens",
+    "Premier poste, puis gestion de projet et inscription à l'ordre des ingénieurs selon le pays"
+   ],
+   "jour": "Entre le bureau et le terrain : calculs et plans sur ordinateur le matin, visite de chantier ou d'usine l'après-midi pour vérifier les travaux, régler un problème avec une équipe ou un fournisseur. La sécurité est une priorité de chaque instant.",
+   "comp": [
+    "Les maths et la physique du lycée, sans faire d'impasse",
+    "Le dessin technique ou un logiciel de dessin gratuit",
+    "Bricoler, démonter, réparer des objets simples",
+    "L'anglais technique"
+   ],
+   "res": [
+    [
+     "Khan Academy, physique et maths",
+     "https://fr.khanacademy.org/"
+    ],
+    [
+     "edX, cours d'ingénierie gratuits en mode audit",
+     "https://www.edx.org/"
+    ]
+   ],
+   "alt": [
+    "techniques",
+    "informatique"
+   ],
+   "rt": [
+    "Vous avez le profil d'un ingénieur. Préparez sérieusement les concours des écoles polytechniques ou d'ingénieurs, et choisissez une spécialité qui recrute : génie civil, électricité et énergies renouvelables. L'anglais et la gestion de projet vous feront monter vite.",
+    "L'ingénierie vous attire, mais les maths, les concours ou le terrain vous font hésiter. Un BTS ou un DUT technique est une très bonne porte d'entrée : vous travaillez plus vite, et vous pouvez devenir ingénieur ensuite par une passerelle.",
+    "Les longues études scientifiques risquent de vous peser. Si vous aimez le concret, les métiers techniques vous mettent au travail en deux ou trois ans. Si vous aimez la logique sans le terrain, l'informatique est à regarder."
+   ],
+   "demtxt": "Le Forum économique mondial place les ingénieurs en énergies renouvelables et en environnement parmi les métiers qui progressent le plus vite dans le monde d'ici 2030.",
+   "demsrc": [
+    2
+   ],
+   "rel": [
+    {
+     "n": 1,
+     "s": 0,
+     "p": [
+      "Cameroun",
+      "Cameroon"
+     ],
+     "y": 2026
+    },
+    {
+     "n": 1,
+     "s": 1,
+     "p": [
+      "Cameroun",
+      "Cameroon"
+     ],
+     "y": 2026
+    },
+    {
+     "n": 1,
+     "s": 0,
+     "p": [
+      "Cameroun",
+      "Cameroon"
+     ],
+     "y": 2026
+    },
+    {
+     "n": 1,
+     "s": 0,
+     "p": [
+      "Cameroun",
+      "Cameroon"
+     ],
+     "y": 2026
+    }
+   ]
+  },
+  {
+   "id": "enseignement",
+   "nom": "Enseignement et éducation",
+   "ec": "ens",
+   "c": "#80361a",
+   "acc": "Le métier qui forme tous les autres. Dans le public, c'est souvent la voie la plus sûre pour avoir un emploi stable, mais le salaire reste modeste, sauf à l'université et dans quelques pays.",
+   "pour": "Ceux qui aiment expliquer, transmettre, la patience avec les enfants ou les jeunes, et parler devant un groupe.",
+   "bac": "Toutes séries, selon la matière que l'on veut enseigner. Les écoles normales (ENS, ENSET, ENI) recrutent par concours.",
+   "sous": [
+    {
+     "n": "Enseignement primaire",
+     "quoi": "Apprendre à lire, écrire et compter aux enfants.",
+     "met": "Instituteur, directeur d'école",
+     "b": 1,
+     "u": 1,
+     "dem": 2
+    },
+    {
+     "n": "Enseignement secondaire",
+     "quoi": "Enseigner une matière au collège et au lycée, après une école normale supérieure.",
+     "met": "Professeur de collège ou de lycée, professeur d'enseignement technique",
+     "b": 1,
+     "u": 2,
+     "dem": 2
+    },
+    {
+     "n": "Enseignement supérieur et recherche",
+     "quoi": "Enseigner à l'université et faire de la recherche, après un doctorat.",
+     "met": "Assistant, maître de conférences, professeur, chercheur",
+     "b": 0,
+     "u": 2,
+     "dem": 1
+    },
+    {
+     "n": "Formation professionnelle",
+     "quoi": "Former des adultes et des jeunes à un métier (couture, électricité, informatique).",
+     "met": "Formateur, ingénieur pédagogique",
+     "b": 1,
+     "u": 2,
+     "dem": 2
+    },
+    {
+     "n": "Orientation et éducation spécialisée",
+     "quoi": "Aider les élèves à choisir leur voie, ou accompagner les enfants en difficulté ou handicapés.",
+     "met": "Conseiller d'orientation, éducateur spécialisé",
+     "b": 1,
+     "u": 2,
+     "dem": 1
+    },
+    {
+     "n": "Éducation numérique",
+     "quoi": "Créer des cours en ligne, des vidéos et des applications pour apprendre.",
+     "met": "Concepteur de cours en ligne, créateur de contenu éducatif",
+     "b": 1,
+     "u": 2,
+     "dem": 2
+    }
+   ],
+   "sal": [
+    [
+     "Enseignant vacataire ou contractuel",
+     "50 000 – 150 000",
+     "Souvent instable"
+    ],
+    [
+     "Instituteur titulaire",
+     "120 000 – 250 000",
+     "200 000 – 350 000"
+    ],
+    [
+     "Professeur de lycée sorti d'ENS (avec primes)",
+     "220 000 – 320 000",
+     "300 000 – 500 000"
+    ],
+    [
+     "Enseignant-chercheur à l'université",
+     "350 000 – 700 000",
+     "500 000 – 2 000 000 selon le pays"
+    ]
+   ],
+   "plaf": [
+    "Enseignant débutant",
+    "Professeur titulaire, chef de département",
+    "Censeur, proviseur, inspecteur pédagogique",
+    "Professeur d'université, directeur d'école normale, cadre du ministère ou de l'UNESCO"
+   ],
+   "ouv": [
+    "Dans plusieurs pays, sortir d'une école normale mène presque directement à un poste de l'État.",
+    "Les cours de soutien et la préparation aux examens apportent un revenu en plus.",
+    "On peut créer son école privée, son centre de formation ou ses cours en ligne.",
+    "La sécurité de l'emploi et les vacances scolaires sont de vrais avantages."
+   ],
+   "lim": [
+    "Les salaires du public sont bas comparés aux autres métiers de même niveau d'études.",
+    "Les vacataires et contractuels attendent parfois longtemps leur paie ou leur intégration.",
+    "Les nouveaux enseignants sont souvent affectés loin, en zone rurale.",
+    "Des classes très chargées, parfois plus de 80 élèves."
+   ],
+   "verite": "On choisit l'enseignement pour la stabilité et le sens, pas pour devenir riche. Ceux qui gagnent bien leur vie y ajoutent souvent autre chose : cours privés, écoles privées, livres, formations en ligne. Les salaires du supérieur varient beaucoup : au Sénégal ils sont nettement plus élevés qu'au Cameroun.",
+   "test": [
+    "J'aime expliquer une notion à quelqu'un jusqu'à ce qu'il comprenne.",
+    "Je reste patient quand quelqu'un ne comprend pas du premier coup.",
+    "Parler devant un groupe ne me paralyse pas.",
+    "Je m'entends bien avec les enfants ou les adolescents.",
+    "Être affecté dans une ville ou un village loin de chez moi est acceptable.",
+    "Un salaire modeste mais stable me convient.",
+    "J'aime ma matière au point de vouloir l'étudier toute ma vie.",
+    "Voir un élève réussir grâce à moi me rendrait vraiment heureux."
+   ],
+   "src": [
+    [
+     "Cameroon Desk, salaire des enseignants ENS et ENSET au Cameroun, avril 2026",
+     "https://www.cameroondesks.com/2026/04/salaire-ens-enset-cameroun-sty.html"
+    ],
+    [
+     "AllAfrica (Camer.be), salaires des enseignants du supérieur par pays, août 2026",
+     "https://fr.allafrica.com/stories/202608260520.html"
+    ],
+    [
+     "ONU Info, rapport mondial de l'UNESCO sur les enseignants, février 2024",
+     "https://news.un.org/fr/story/2024/02/1143617"
+    ]
+   ],
+   "bd": "Tous",
+   "etapes": [
+    "Bac dans la série de la matière que vous voulez enseigner",
+    "Concours d'une école normale (ENI, ENS, ENSET), ou licence puis concours après la licence selon le pays",
+    "2 à 5 ans de formation avec des stages en classe",
+    "Affectation par l'État, souvent d'abord hors des grandes villes",
+    "Évolution par l'ancienneté, les concours internes, ou le doctorat pour l'université"
+   ],
+   "jour": "Plusieurs heures de cours devant des classes parfois très chargées, puis les corrections de copies, la préparation des leçons le soir, les réunions et les rencontres avec les parents. Beaucoup de voix, beaucoup de patience, et la joie de voir des élèves progresser.",
+   "comp": [
+    "Donner des cours de soutien à des plus jeunes",
+    "Parler clairement devant un groupe",
+    "Maîtriser parfaitement sa matière préférée",
+    "Organiser son temps et préparer à l'avance"
+   ],
+   "res": [
+    [
+     "Khan Academy, pour réviser toutes les matières",
+     "https://fr.khanacademy.org/"
+    ],
+    [
+     "Coursera, cours sur l'enseignement et la pédagogie",
+     "https://www.coursera.org/"
+    ]
+   ],
+   "alt": [
+    "lettres",
+    "communication"
+   ],
+   "rt": [
+    "Vous avez la fibre de l'enseignant. Repérez dès maintenant les concours des écoles normales de votre pays et leurs dates, et commencez à donner des cours de soutien : c'est une expérience qui compte et un premier revenu.",
+    "Transmettre vous plaît, mais le salaire ou les affectations lointaines vous font hésiter. La formation professionnelle, l'orientation ou les cours en ligne permettent d'enseigner autrement. Donnez quelques cours de soutien pour vous tester.",
+    "La vie de classe risque de vous peser. Si vous aimez surtout votre matière, la recherche, les lettres ou la communication peuvent l'utiliser autrement."
+   ],
+   "demtxt": "L'UNESCO estime que l'Afrique subsaharienne aura besoin de 15 millions de nouveaux enseignants d'ici 2030. Le besoin est très fort, mais il dépend des recrutements de l'État, et les salaires restent bas.",
+   "demsrc": [
+    2
+   ],
+   "rel": [
+    {
+     "n": 3
+    },
+    {
+     "n": 3
+    },
+    {
+     "n": 2,
+     "s": 0,
+     "p": [
+      "Cameroun",
+      "Cameroon"
+     ],
+     "y": 2026
+    },
+    {
+     "n": 2,
+     "s": 1,
+     "p": [
+      "Cameroun, Sénégal",
+      "Cameroon, Senegal"
+     ],
+     "y": 2026
+    }
+   ]
+  },
+  {
+   "id": "communication",
+   "nom": "Communication, journalisme et médias",
+   "ec": "lettres",
+   "c": "#72172f",
+   "acc": "Un domaine vivant, où le numérique a créé beaucoup de nouveaux métiers. Mais la presse paie mal, et ce sont la qualité du travail, le réseau et la réputation qui font tout.",
+   "pour": "Ceux qui aiment écrire, parler, filmer, créer, raconter des histoires et suivre l'actualité.",
+   "bac": "Toutes séries, souvent A ou B. Une excellente expression écrite et orale compte plus que la série.",
+   "sous": [
+    {
+     "n": "Journalisme",
+     "quoi": "Enquêter, vérifier et raconter l'actualité à la radio, à la télé, dans la presse ou en ligne.",
+     "met": "Journaliste, reporter, présentateur, rédacteur en chef",
+     "b": 1,
+     "u": 1,
+     "dem": 1
+    },
+    {
+     "n": "Communication d'entreprise",
+     "quoi": "Gérer l'image d'une entreprise, d'une ONG ou d'une institution.",
+     "met": "Chargé de communication, attaché de presse, responsable communication",
+     "b": 1,
+     "u": 2,
+     "dem": 2
+    },
+    {
+     "n": "Communication digitale",
+     "quoi": "Animer les réseaux sociaux, créer des contenus et des campagnes en ligne.",
+     "met": "Community manager, créateur de contenu, stratège digital",
+     "b": 1,
+     "u": 2,
+     "dem": 3
+    },
+    {
+     "n": "Audiovisuel et photo",
+     "quoi": "Filmer, monter, photographier, réaliser des clips et des publicités.",
+     "met": "Monteur vidéo, cameraman, photographe, réalisateur",
+     "b": 1,
+     "u": 2,
+     "dem": 2
+    },
+    {
+     "n": "Publicité et graphisme",
+     "quoi": "Créer des affiches, des logos et des campagnes publicitaires.",
+     "met": "Graphiste, directeur artistique, concepteur-rédacteur",
+     "b": 1,
+     "u": 2,
+     "dem": 2
+    }
+   ],
+   "sal": [
+    [
+     "Journaliste débutant ou pigiste",
+     "50 000 – 200 000",
+     "150 000 – 400 000"
+    ],
+    [
+     "Chargé de communication (licence, master)",
+     "200 000 – 400 000",
+     "400 000 – 800 000"
+    ],
+    [
+     "Responsable communication d'une banque ou d'un opérateur",
+     "—",
+     "800 000 – 1 500 000"
+    ],
+    [
+     "Créateur de contenu, graphiste indépendant",
+     "Très variable",
+     "Selon la clientèle"
+    ]
+   ],
+   "plaf": [
+    "Stagiaire, pigiste, assistant de communication",
+    "Journaliste confirmé, chargé de communication",
+    "Rédacteur en chef, directeur de la communication",
+    "Patron de média, d'agence de communication, porte-parole d'institution"
+   ],
+   "ouv": [
+    "Les entreprises, les ONG et les institutions ont toutes besoin de communicants.",
+    "Le travail à distance et l'indépendance sont possibles pour le graphisme, la vidéo et les réseaux sociaux.",
+    "Les médias internationaux recrutent des correspondants africains.",
+    "On peut lancer son propre média ou sa chaîne en ligne."
+   ],
+   "lim": [
+    "Beaucoup de journalistes débutants sont payés peu, en retard, ou pas du tout.",
+    "Le métier est très encombré et le réseau compte énormément.",
+    "La liberté de la presse est fragile dans plusieurs pays.",
+    "Les revenus des indépendants sont irréguliers."
+   ],
+   "verite": "Le diplôme compte moins que le portfolio : articles publiés, vidéos, comptes que vous avez fait grandir. La communication d'entreprise et le digital paient mieux que la presse. Commencez à produire dès la première année.",
+   "test": [
+    "J'aime écrire, et les gens disent que j'écris bien.",
+    "Je suis l'actualité tous les jours, par curiosité.",
+    "Parler à des inconnus pour leur poser des questions ne me gêne pas.",
+    "J'ai déjà créé du contenu (vidéo, page, affiche, article) que d'autres ont vu.",
+    "Je supporte la critique publique de mon travail.",
+    "Je peux travailler vite, avec des délais très courts.",
+    "Des revenus irréguliers au début ne me font pas peur.",
+    "Je sais me faire un réseau et garder le contact avec les gens."
+   ],
+   "src": [],
+   "est": "Aucune enquête salariale fiable n'est publiée pour ces métiers dans nos pays. Les fourchettes ci-dessus sont estimées par SYX Africa à partir d'offres d'emploi publiées : prenez-les avec prudence.",
+   "bd": "Tous",
+   "etapes": [
+    "Bac de n'importe quelle série, avec une très bonne expression",
+    "Concours d'une école de journalisme ou de communication, ou licence en communication",
+    "Stages en rédaction, en agence ou en service communication dès la 1re année",
+    "Portfolio solide : articles, vidéos, campagnes, comptes animés",
+    "Premier emploi, piges ou activité indépendante, puis spécialisation"
+   ],
+   "jour": "Une conférence de rédaction ou une réunion le matin, puis du terrain : interviews, tournage, photos. L'après-midi, écriture, montage, publication et réponses aux messages. Les horaires changent avec l'actualité, et il faut souvent livrer dans l'heure.",
+   "comp": [
+    "Écrire un court article par semaine, même sur un blog",
+    "Filmer et monter des vidéos avec son téléphone",
+    "Animer une page sur les réseaux sociaux",
+    "Vérifier une information avant de la partager"
+   ],
+   "res": [
+    [
+     "Knight Center, cours de journalisme gratuits en ligne",
+     "https://journalismcourses.org/"
+    ],
+    [
+     "Coursera, communication et marketing digital",
+     "https://www.coursera.org/"
+    ]
+   ],
+   "alt": [
+    "lettres",
+    "gestion"
+   ],
+   "rt": [
+    "Vous avez le profil d'un communicant. Commencez votre portfolio dès aujourd'hui : articles, vidéos, une page que vous faites grandir. La communication d'entreprise et le digital paient mieux que la presse, gardez-les en tête.",
+    "Les médias vous attirent, mais l'irrégularité des revenus ou la pression des délais vous font hésiter. Créez du contenu pendant un mois sur un sujet qui vous plaît. La communication interne d'une entreprise offre plus de stabilité que le journalisme.",
+    "Le rythme des médias risque de vous peser. Si vous aimez écrire, les langues ou la traduction vous iront peut-être mieux. Si vous aimez convaincre, regardez le marketing et la vente."
+   ],
+   "rel": [
+    {
+     "n": 3
+    },
+    {
+     "n": 3
+    },
+    {
+     "n": 3
+    },
+    {
+     "n": 3
+    }
+   ]
+  },
+  {
+   "id": "lettres",
+   "nom": "Langues, lettres et sciences humaines",
+   "ec": "lettres",
+   "c": "#5d2670",
+   "acc": "Ces filières développent la réflexion et l'expression, mais une licence générale mène surtout à l'enseignement. Certaines spécialités, comme la traduction et l'interprétation, paient en revanche très bien.",
+   "pour": "Ceux qui aiment les langues, la lecture, l'histoire, comprendre les sociétés et les comportements humains.",
+   "bac": "Toutes séries, surtout A. Pour la traduction, il faut déjà très bien maîtriser au moins deux langues.",
+   "sous": [
+    {
+     "n": "Traduction et interprétation",
+     "quoi": "Traduire des documents ou interpréter en direct pendant les réunions et conférences.",
+     "met": "Traducteur, interprète de conférence, réviseur",
+     "b": 1,
+     "u": 3,
+     "dem": 2
+    },
+    {
+     "n": "Langues étrangères",
+     "quoi": "Maîtriser l'anglais, l'arabe, le chinois, l'allemand ou l'espagnol pour enseigner ou travailler à l'international.",
+     "met": "Professeur de langue, guide, assistant export, agent de centre d'appels",
+     "b": 1,
+     "u": 2,
+     "dem": 2
+    },
+    {
+     "n": "Psychologie",
+     "quoi": "Écouter, évaluer et accompagner les personnes en difficulté.",
+     "met": "Psychologue clinicien, psychologue du travail, conseiller",
+     "b": 0,
+     "u": 2,
+     "dem": 1
+    },
+    {
+     "n": "Sociologie et anthropologie",
+     "quoi": "Étudier les sociétés pour aider à concevoir des projets et des politiques.",
+     "met": "Chargé d'études, sociologue en ONG, enquêteur",
+     "b": 0,
+     "u": 1,
+     "dem": 1
+    },
+    {
+     "n": "Histoire, géographie et patrimoine",
+     "quoi": "Enseigner, conserver le patrimoine, faire des cartes et de l'aménagement.",
+     "met": "Professeur, archiviste, cartographe, géomaticien",
+     "b": 1,
+     "u": 1,
+     "dem": 1
+    },
+    {
+     "n": "Tourisme et hôtellerie",
+     "quoi": "Accueillir et organiser les voyages, gérer des hôtels et des sites touristiques.",
+     "met": "Agent de voyage, réceptionniste, guide, gérant d'hôtel",
+     "b": 1,
+     "u": 2,
+     "dem": 2
+    }
+   ],
+   "sal": [
+    [
+     "Agent de tourisme ou de centre d'appels (bac + 2)",
+     "80 000 – 200 000",
+     "150 000 – 350 000"
+    ],
+    [
+     "Licence de lettres, sciences humaines",
+     "Surtout l'enseignement (voir cette fiche)",
+     "—"
+    ],
+    [
+     "Traducteur diplômé (master)",
+     "250 000 – 500 000",
+     "500 000 – 1 000 000"
+    ],
+    [
+     "Interprète de conférence, organisation internationale",
+     "—",
+     "Parmi les mieux payés du continent"
+    ]
+   ],
+   "plaf": [
+    "Enseignant, agent d'accueil ou chargé d'enquête",
+    "Chargé d'études, traducteur confirmé",
+    "Chef de projet d'ONG, traducteur ou interprète indépendant reconnu",
+    "Interprète à l'Union africaine ou à l'ONU, chercheur reconnu, directeur d'hôtel"
+   ],
+   "ouv": [
+    "Le bilinguisme français-anglais est très recherché (Cameroun, organisations internationales).",
+    "Les ONG et les projets de développement recrutent des sociologues et des enquêteurs.",
+    "La géographie mène à la géomatique (cartes numériques), qui recrute.",
+    "Le tourisme se développe dans plusieurs pays."
+   ],
+   "lim": [
+    "Une licence générale en lettres ou en sciences humaines ouvre peu d'emplois en dehors de l'enseignement.",
+    "La psychologie est encore peu reconnue et peu payée dans beaucoup de pays.",
+    "Les écoles de traduction et d'interprétation sont très sélectives.",
+    "Le tourisme est sensible aux crises et à l'insécurité."
+   ],
+   "verite": "Ces filières paient bien quand on y ajoute une compétence rare : une troisième langue, le numérique, la gestion de projet ou les statistiques. Si vous aimez ces matières, choisissez dès le départ la spécialité qui a un métier clair au bout.",
+   "test": [
+    "Je lis beaucoup, même quand personne ne m'y oblige.",
+    "J'apprends les langues facilement et j'aime ça.",
+    "Je me pose souvent des questions sur la société, l'histoire ou le comportement des gens.",
+    "J'écoute les autres avec attention, sans juger.",
+    "Je suis prêt à apprendre une compétence pratique en plus (langue rare, informatique, gestion).",
+    "J'aime écrire des textes longs et bien construits.",
+    "Je sais que je devrai peut-être enseigner, et cela ne me dérange pas.",
+    "Travailler avec des étrangers ou à l'international m'attire."
+   ],
+   "src": [
+    [
+     "OIT, transitions vers le marché du travail des jeunes en Afrique subsaharienne, 2014",
+     "https://www.ilo.org/resource/news/does-investing-education-pay-african-youth"
+    ]
+   ],
+   "est": "Aucune enquête salariale fiable n'est publiée pour ces métiers dans nos pays. Les fourchettes ci-dessus sont estimées par SYX Africa à partir d'offres d'emploi publiées : prenez-les avec prudence.",
+   "bd": "Tous",
+   "etapes": [
+    "Bac de n'importe quelle série, surtout A",
+    "Licence en langues, lettres, psychologie, sociologie, histoire ou géographie",
+    "Choisir tôt une spécialité qui a un métier : traduction, géomatique, psychologie clinique, tourisme",
+    "Master ou concours d'une école de traduction et d'interprétation",
+    "Premier emploi en ONG, en entreprise, dans l'enseignement ou à l'international"
+   ],
+   "jour": "Selon le métier : traduire des documents toute la journée, mener des enquêtes et des entretiens sur le terrain, recevoir des patients, guider des touristes ou préparer des cours. Beaucoup de lecture et d'écriture dans presque tous les cas.",
+   "comp": [
+    "Lire un livre par mois et en faire un résumé",
+    "Pratiquer une langue étrangère chaque jour",
+    "Apprendre la bureautique et les bases du numérique",
+    "Écouter les autres et poser de bonnes questions"
+   ],
+   "res": [
+    [
+     "Duolingo, apprendre une langue gratuitement",
+     "https://www.duolingo.com/"
+    ],
+    [
+     "Coursera, psychologie et sciences sociales",
+     "https://www.coursera.org/"
+    ]
+   ],
+   "alt": [
+    "enseignement",
+    "communication"
+   ],
+   "rt": [
+    "Vous avez une vraie sensibilité pour les langues et les sciences humaines. Choisissez dès le départ une spécialité avec un métier clair (traduction, géomatique, psychologie, tourisme) et ajoutez une compétence rare, comme une troisième langue ou le numérique.",
+    "Ces matières vous plaisent, mais vous doutez des débouchés, et vous avez raison d'y réfléchir. Visez une spécialité qui recrute, et testez-vous : traduisez une page par jour pendant deux semaines, ou suivez un cours de psychologie en ligne.",
+    "Les longues lectures et l'écriture risquent de vous peser. Si vous aimez surtout parler et convaincre, la communication vous ira peut-être mieux. Si vous aimez transmettre, regardez l'enseignement."
+   ],
+   "rel": [
+    {
+     "n": 3
+    },
+    {
+     "n": 3
+    },
+    {
+     "n": 3
+    },
+    {
+     "n": 3
+    }
+   ]
+  },
+  {
+   "id": "economie",
+   "nom": "Économie, statistique et mathématiques",
+   "ec": "eco",
+   "c": "#0b5585",
+   "acc": "Une filière méconnue des bacheliers, alors qu'elle est l'une des plus sûres. Les statisticiens, actuaires et économistes bien formés sont rares et recherchés dans tout le continent.",
+   "pour": "Ceux qui aiment vraiment les mathématiques et veulent comprendre l'économie avec des chiffres.",
+   "bac": "Bac C de préférence, ou D avec un très bon niveau en maths. Les écoles régionales de statistique recrutent par concours.",
+   "sous": [
+    {
+     "n": "Statistique",
+     "quoi": "Concevoir des enquêtes, analyser les chiffres de la population, de l'emploi, de la santé.",
+     "met": "Ingénieur statisticien économiste (ISE), ingénieur des travaux statistiques (ITS), data analyst",
+     "b": 2,
+     "u": 3,
+     "dem": 3
+    },
+    {
+     "n": "Actuariat",
+     "quoi": "Calculer les risques et les prix des assurances et des retraites.",
+     "met": "Actuaire, analyste risques",
+     "b": 0,
+     "u": 3,
+     "dem": 2
+    },
+    {
+     "n": "Économie",
+     "quoi": "Analyser la croissance, les prix, la monnaie et conseiller l'État ou les entreprises.",
+     "met": "Économiste, analyste en banque centrale, chargé d'études",
+     "b": 0,
+     "u": 2,
+     "dem": 2
+    },
+    {
+     "n": "Mathématiques et physique fondamentales",
+     "quoi": "Approfondir les sciences pour la recherche, l'enseignement ou les écoles d'ingénieurs.",
+     "met": "Enseignant, chercheur, ingénieur après une école",
+     "b": 0,
+     "u": 2,
+     "dem": 1
+    },
+    {
+     "n": "Économie du développement",
+     "quoi": "Concevoir et évaluer les projets des ONG, des bailleurs et des États.",
+     "met": "Chargé de suivi-évaluation, économiste de projet",
+     "b": 0,
+     "u": 3,
+     "dem": 2
+    }
+   ],
+   "sal": [
+    [
+     "Technicien statisticien (bac + 3)",
+     "250 000 – 450 000",
+     "400 000 – 800 000"
+    ],
+    [
+     "Ingénieur statisticien, actuaire (bac + 5)",
+     "450 000 – 900 000",
+     "900 000 – 2 000 000"
+    ],
+    [
+     "Économiste en ministère ou université",
+     "Grille de l'État",
+     "Progression lente"
+    ],
+    [
+     "Banque centrale, organisation internationale",
+     "—",
+     "Parmi les meilleures rémunérations"
+    ]
+   ],
+   "plaf": [
+    "Chargé d'études ou analyste",
+    "Statisticien ou économiste confirmé",
+    "Chef de service à l'institut de statistique, à la banque centrale ou dans une banque",
+    "Directeur, expert à la Banque mondiale, au FMI ou à la BAD"
+   ],
+   "ouv": [
+    "Les instituts de statistique, les banques centrales (BEAC, BCEAO), les banques et les assurances recrutent.",
+    "Les organisations internationales et les ONG ont besoin de spécialistes du suivi-évaluation.",
+    "La statistique mène directement à la science des données, très demandée.",
+    "Les écoles régionales de statistique sont reconnues dans toute l'Afrique francophone."
+   ],
+   "lim": [
+    "Il faut un vrai goût des mathématiques : les études sont abstraites et exigeantes.",
+    "Les concours des écoles de statistique et d'actuariat ont peu de places.",
+    "Une licence d'économie générale, sans maths ni outils, est beaucoup moins recherchée.",
+    "Les métiers sont souvent derrière un bureau et un ordinateur."
+   ],
+   "verite": "Peu de bacheliers connaissent ces filières, ce qui fait qu'elles sont moins encombrées. Si vous êtes bon en maths, renseignez-vous sur les concours des écoles de statistique (ISSEA à Yaoundé, ENSEA à Abidjan, ENSAE à Dakar) dès la terminale.",
+   "test": [
+    "Les mathématiques sont une de mes matières préférées.",
+    "Un tableau de chiffres m'intrigue plus qu'il ne m'ennuie.",
+    "Je m'intéresse aux prix, au chômage, à la pauvreté et à leurs causes.",
+    "Je suis prêt à apprendre à programmer pour analyser des données.",
+    "J'aime raisonner de façon rigoureuse, étape par étape.",
+    "Je suis prêt à préparer un concours régional très sélectif.",
+    "Travailler surtout au bureau, devant un ordinateur, me convient.",
+    "Je préfère prouver une idée avec des chiffres qu'avec des opinions."
+   ],
+   "src": [
+    [
+     "Le360 Afrique, plus de diplômés que d'emplois au Cameroun, janvier 2026",
+     "https://afrique.le360.ma/societe/cameroun-plus-de-diplomes-moins-demplois-lequation-que-le-gouvernement-ne-parvient-pas-a-resoudre_X7DRFRQWJRBT5ANHJ2AFP4GONA/"
+    ],
+    [
+     "Forum économique mondial, Future of Jobs Report, janvier 2025",
+     "https://www.weforum.org/stories/2025/01/future-of-jobs-report-2025-the-fastest-growing-and-declining-jobs/"
+    ]
+   ],
+   "est": "Aucune enquête salariale fiable n'est publiée pour ces métiers dans nos pays. Les fourchettes ci-dessus sont estimées par SYX Africa à partir d'offres d'emploi publiées : prenez-les avec prudence.",
+   "bd": "eco",
+   "etapes": [
+    "Bac C, ou D avec un très bon niveau en maths",
+    "Classes préparatoires ou licence de maths, d'économie ou de statistique",
+    "Concours d'une école régionale de statistique (ISSEA à Yaoundé, ENSEA à Abidjan, ENSAE à Dakar)",
+    "Diplôme d'ingénieur des travaux statistiques (bac + 3) ou d'ingénieur statisticien économiste (bac + 5)",
+    "Premier poste à l'institut de statistique, en banque, en assurance ou dans un projet international"
+   ],
+   "jour": "Préparer des enquêtes, nettoyer et analyser des données sur ordinateur, écrire des notes et des rapports qui expliquent les chiffres, et présenter les résultats aux décideurs. Quelques missions de terrain pour suivre les enquêteurs.",
+   "comp": [
+    "Les maths du lycée, à fond, surtout les probabilités et les statistiques",
+    "Excel, puis un logiciel comme R ou Python",
+    "Lire l'actualité économique",
+    "Expliquer un graphique simplement"
+   ],
+   "res": [
+    [
+     "Khan Academy, statistiques et probabilités",
+     "https://fr.khanacademy.org/"
+    ],
+    [
+     "R for Data Science, livre gratuit en ligne (en anglais)",
+     "https://r4ds.hadley.nz/"
+    ]
+   ],
+   "alt": [
+    "gestion",
+    "informatique"
+   ],
+   "rt": [
+    "Vous avez le profil rare et recherché d'un statisticien ou d'un économiste. Renseignez-vous dès la terminale sur les concours de l'ISSEA, de l'ENSEA et de l'ENSAE, et commencez à apprendre Excel puis R ou Python.",
+    "Les chiffres vous intéressent, mais l'abstraction ou les concours sélectifs vous font hésiter. Essayez un cours gratuit de statistiques sur Khan Academy. La gestion et la finance utilisent les chiffres de façon plus concrète.",
+    "Les mathématiques abstraites risquent de vous peser. Si vous aimez l'économie concrète, la gestion vous ira mieux. Si vous aimez les données, l'informatique propose des métiers plus pratiques."
+   ],
+   "demtxt": "Le Forum économique mondial classe les spécialistes des données parmi les métiers qui progressent le plus vite d'ici 2030, ce qui profite aux statisticiens. Pour l'actuariat et l'économie, l'indication de demande est une appréciation de SYX Africa.",
+   "demsrc": [
+    1
+   ],
+   "rel": [
+    {
+     "n": 3
+    },
+    {
+     "n": 3
+    },
+    {
+     "n": 3
+    },
+    {
+     "n": 3
+    }
+   ]
+  },
+  {
+   "id": "techniques",
+   "nom": "Métiers techniques et artisanat",
+   "ec": "inge",
+   "bd": "Tous",
+   "c": "#a04a00",
+   "acc": "On en parle peu sur les sites d'orientation, et pourtant un bon électricien, frigoriste ou mécanicien trouve souvent du travail plus vite qu'un licencié. Ces métiers s'apprennent en deux ou trois ans et permettent de créer son propre atelier.",
+   "pour": "Ceux qui aiment travailler de leurs mains, voir un résultat concret et veulent gagner leur vie assez vite.",
+   "bac": "Pas toujours besoin du bac : beaucoup de formations se font après la 3e (CAP), d'autres après un bac technique (F, TI) ou général (BTS).",
+   "sous": [
+    {
+     "n": "Électricité du bâtiment et solaire",
+     "quoi": "Installer et réparer l'électricité des maisons et des entreprises, poser des panneaux solaires.",
+     "met": "Électricien, installateur solaire, technicien de maintenance",
+     "b": 2,
+     "u": 2,
+     "dem": 3
+    },
+    {
+     "n": "Froid et climatisation",
+     "quoi": "Installer et dépanner les climatiseurs, les frigos et les chambres froides.",
+     "met": "Frigoriste, technicien en climatisation",
+     "b": 2,
+     "u": 2,
+     "dem": 3
+    },
+    {
+     "n": "Mécanique auto, moto et engins",
+     "quoi": "Diagnostiquer et réparer les véhicules, de plus en plus avec des outils électroniques.",
+     "met": "Mécanicien, électricien auto, diagnosticien",
+     "b": 1,
+     "u": 2,
+     "dem": 2
+    },
+    {
+     "n": "Bâtiment : maçonnerie, plomberie, carrelage",
+     "quoi": "Construire et finir les maisons, installer l'eau et les sanitaires.",
+     "met": "Maçon, plombier, carreleur, chef de chantier",
+     "b": 1,
+     "u": 2,
+     "dem": 2
+    },
+    {
+     "n": "Soudure, métallerie et menuiserie",
+     "quoi": "Fabriquer des portails, des charpentes, des meubles et des pièces sur mesure.",
+     "met": "Soudeur, métallier, menuisier, ébéniste",
+     "b": 1,
+     "u": 2,
+     "dem": 2
+    },
+    {
+     "n": "Couture, mode, coiffure et esthétique",
+     "quoi": "Créer des vêtements et prendre soin de l'apparence des clients.",
+     "met": "Couturier, styliste, coiffeur, esthéticienne",
+     "b": 1,
+     "u": 2,
+     "dem": 2
+    }
+   ],
+   "sal": [
+    [
+     "Ouvrier ou apprenti qualifié (CAP)",
+     "60 000 – 150 000",
+     "100 000 – 250 000"
+    ],
+    [
+     "Technicien salarié (BTS, bac + 2)",
+     "150 000 – 300 000",
+     "250 000 – 500 000"
+    ],
+    [
+     "Artisan indépendant avec une bonne clientèle",
+     "Variable au début",
+     "200 000 – 800 000 et plus"
+    ],
+    [
+     "Patron d'un atelier ou d'une petite entreprise qui emploie",
+     "—",
+     "Selon la taille, souvent plus qu'un cadre"
+    ]
+   ],
+   "plaf": [
+    "Apprenti ou ouvrier",
+    "Ouvrier qualifié ou technicien",
+    "Chef d'équipe, chef de chantier, artisan installé",
+    "Patron d'une entreprise de services ou d'un atelier qui forme à son tour des apprentis"
+   ],
+   "ouv": [
+    "Formation courte : on peut gagner sa vie en deux ou trois ans.",
+    "Le solaire et la climatisation explosent avec la chaleur et le manque d'électricité.",
+    "Avec peu de capital, on peut ouvrir son propre atelier.",
+    "Des certifications (électricité, soudure, froid) permettent de travailler sur les grands chantiers et à l'étranger."
+   ],
+   "lim": [
+    "Ces métiers sont souvent mal vus, à tort, par les familles.",
+    "Le travail est physique, parfois dangereux sans équipement de sécurité.",
+    "Dans l'informel, les revenus sont irréguliers et sans protection sociale.",
+    "Il faut se mettre à jour : les voitures, les climatiseurs et les installations deviennent électroniques."
+   ],
+   "verite": "Un artisan sérieux, ponctuel et honnête se fait vite un nom, car la concurrence est souvent peu fiable. Ajoutez un peu de gestion et de marketing sur WhatsApp, et votre atelier peut devenir une vraie entreprise.",
+   "test": [
+    "J'aime travailler avec mes mains et voir le résultat tout de suite.",
+    "Je démonte ou je répare souvent des objets à la maison.",
+    "Gagner ma vie rapidement compte beaucoup pour moi.",
+    "Un travail physique, debout, parfois dehors, ne me dérange pas.",
+    "Je respecte les règles de sécurité, même quand c'est pénible.",
+    "Avoir un jour mon propre atelier m'attire.",
+    "Je suis ponctuel et je tiens ma parole avec les clients.",
+    "Ce que pensent les autres d'un métier manuel ne m'arrête pas."
+   ],
+   "etapes": [
+    "Après la 3e : CAP ou formation professionnelle (2 à 3 ans), ou bac technique",
+    "Après le bac : BTS ou formation qualifiante dans un centre agréé",
+    "Apprentissage chez un patron ou dans une entreprise, pour la pratique",
+    "Certifications reconnues dans sa spécialité",
+    "Salarié, puis artisan indépendant, puis patron d'atelier"
+   ],
+   "jour": "On part chez le client ou sur le chantier dès le matin avec ses outils, on diagnostique la panne, on fait le devis, puis on répare ou on installe. Le soir, on achète les pièces pour le lendemain et on répond aux appels des clients. Les journées sont longues mais concrètes.",
+   "comp": [
+    "Observer un artisan au travail pendant les vacances",
+    "Les bases de l'électricité et de la mécanique au lycée",
+    "Faire un devis simple et compter son argent",
+    "Se présenter poliment et tenir ses délais"
+   ],
+   "res": [
+    [
+     "Coursera et edX, cours gratuits d'électricité et d'énergie solaire (mode audit)",
+     "https://www.edx.org/"
+    ],
+    [
+     "Page Entreprendre de SYX Africa",
+     "#entreprendre"
+    ]
+   ],
+   "src": [
+    [
+     "Forum économique mondial, Future of Jobs Report, janvier 2025",
+     "https://www.weforum.org/stories/2025/01/future-of-jobs-report-2025-the-fastest-growing-and-declining-jobs/"
+    ]
+   ],
+   "est": "Ces métiers s'exercent souvent dans l'informel, et aucune enquête fiable n'existe : les fourchettes sont estimées par SYX Africa à partir d'offres d'emploi publiées et de témoignages d'artisans. Prenez-les avec prudence.",
+   "alt": [
+    "ingenierie",
+    "agriculture"
+   ],
+   "rt": [
+    "Vous avez tout pour réussir dans un métier technique. Choisissez une spécialité qui monte, comme l'électricité solaire ou la climatisation, trouvez un centre de formation agréé et un patron sérieux pour l'apprentissage, puis visez votre propre atelier.",
+    "Le travail manuel vous attire, mais vous hésitez, peut-être à cause du regard des autres ou de l'effort physique. Passez une semaine avec un artisan pendant les vacances. Un BTS technique mène aussi à des postes de technicien plus confortables.",
+    "Le travail physique risque de vous peser. Si vous aimez la technique sans le terrain, regardez l'ingénierie ou l'informatique. Si c'est l'idée d'entreprendre qui vous plaît, l'agriculture moderne est une autre voie."
+   ],
+   "demtxt": "Le Forum économique mondial place les métiers des énergies renouvelables parmi ceux qui progressent le plus vite d'ici 2030. Pour les autres métiers techniques, il n'existe pas d'étude par pays : l'indication de demande est une appréciation de SYX Africa.",
+   "demsrc": [
+    0
+   ],
+   "rel": [
+    {
+     "n": 3
+    },
+    {
+     "n": 3
+    },
+    {
+     "n": 3
+    },
+    {
+     "n": 3
+    }
+   ]
+  },
+  {
+   "id": "fonctionpublique",
+   "nom": "Fonction publique, défense et sécurité",
+   "ec": "droit",
+   "bd": "dev",
+   "c": "#3a4a20",
+   "acc": "Beaucoup de jeunes rêvent d'un concours de l'État pour la sécurité de l'emploi. C'est une vraie voie, mais les places sont rares, la concurrence est énorme, et il faut se méfier des faux concours et des intermédiaires.",
+   "pour": "Ceux qui veulent servir leur pays, aiment la discipline et l'organisation, et préfèrent la stabilité au risque.",
+   "bac": "Toutes séries selon le concours. Certains concours se passent après le bac, d'autres après la licence ou le master, avec souvent une limite d'âge.",
+   "sous": [
+    {
+     "n": "Administration générale",
+     "quoi": "Gérer les services de l'État, des ministères et des régions.",
+     "met": "Administrateur civil, attaché d'administration, secrétaire d'administration",
+     "b": 1,
+     "u": 2,
+     "dem": 1
+    },
+    {
+     "n": "Régies financières : impôts, douanes, trésor",
+     "quoi": "Collecter les impôts et les taxes, contrôler les marchandises, gérer l'argent public.",
+     "met": "Inspecteur ou contrôleur des impôts, des douanes, du trésor",
+     "b": 2,
+     "u": 3,
+     "dem": 1
+    },
+    {
+     "n": "Police et gendarmerie",
+     "quoi": "Protéger les personnes et les biens, enquêter, maintenir l'ordre.",
+     "met": "Gardien de la paix, inspecteur, commissaire, gendarme, officier",
+     "b": 1,
+     "u": 2,
+     "dem": 2
+    },
+    {
+     "n": "Armée",
+     "quoi": "Défendre le pays, dans des métiers très variés : santé, génie, transmissions, aviation.",
+     "met": "Soldat, sous-officier, officier (écoles militaires)",
+     "b": 1,
+     "u": 2,
+     "dem": 2
+    },
+    {
+     "n": "Diplomatie et relations internationales",
+     "quoi": "Représenter le pays à l'étranger et négocier avec les autres États.",
+     "met": "Diplomate, secrétaire des affaires étrangères",
+     "b": 0,
+     "u": 2,
+     "dem": 1
+    },
+    {
+     "n": "Collectivités et développement local",
+     "quoi": "Faire fonctionner les communes : état civil, urbanisme, services de base.",
+     "met": "Secrétaire général de mairie, agent de développement local",
+     "b": 1,
+     "u": 1,
+     "dem": 1
+    }
+   ],
+   "sal": [
+    [
+     "Agent de catégorie C ou B (après le bac)",
+     "80 000 – 200 000",
+     "150 000 – 300 000"
+    ],
+    [
+     "Cadre de catégorie A (licence ou master)",
+     "200 000 – 400 000",
+     "350 000 – 700 000"
+    ],
+    [
+     "Régies financières (impôts, douanes, trésor)",
+     "Grille de l'État, plus primes importantes",
+     "Parmi les mieux payés du public"
+    ],
+    [
+     "Officier de l'armée ou commissaire de police",
+     "Grille spéciale",
+     "Logement, soins et avantages en plus"
+    ]
+   ],
+   "plaf": [
+    "Agent ou élève d'une école de formation",
+    "Cadre, chef de bureau, officier subalterne",
+    "Directeur, chef de service, officier supérieur",
+    "Secrétaire général de ministère, ambassadeur, général, préfet"
+   ],
+   "ouv": [
+    "La sécurité de l'emploi, une retraite et souvent des avantages (logement, soins).",
+    "Les concours se repassent : beaucoup réussissent après deux ou trois tentatives.",
+    "Les écoles de l'État forment et paient souvent leurs élèves pendant la formation.",
+    "L'armée forme à des métiers techniques utiles après la carrière."
+   ],
+   "lim": [
+    "Très peu de places pour des dizaines de milliers de candidats.",
+    "Limites d'âge strictes : il ne faut pas attendre pour se présenter.",
+    "Les faux concours et les intermédiaires qui demandent de l'argent sont nombreux.",
+    "Les affectations se font partout dans le pays, et l'armée et la police imposent une discipline stricte."
+   ],
+   "verite": "Ne mettez jamais tous vos espoirs dans un seul concours. Préparez-le sérieusement, mais suivez en parallèle une formation qui vous donne un vrai métier. Et ne payez jamais personne pour « réussir » un concours : les vrais résultats sont publiés au journal officiel ou sur le site du ministère.",
+   "test": [
+    "Servir mon pays et l'intérêt général compte beaucoup pour moi.",
+    "J'accepte la discipline, les ordres et la hiérarchie.",
+    "La stabilité de l'emploi est plus importante pour moi qu'un gros salaire.",
+    "Je suis prêt à préparer un concours plusieurs années si nécessaire.",
+    "Être affecté n'importe où dans le pays ne me fait pas peur.",
+    "Je suis en bonne forme physique, ou prêt à le devenir.",
+    "Je reste honnête même quand on me propose de l'argent.",
+    "J'aime l'organisation, les règles claires et les procédures."
+   ],
+   "etapes": [
+    "Bac, et vérifier tôt les limites d'âge des concours visés",
+    "Licence ou master selon le concours (administration, droit, économie)",
+    "Préparation du concours : annales, culture générale, sport pour les corps en uniforme",
+    "Réussite au concours et formation à l'école de l'État (1 à 3 ans)",
+    "Première affectation, puis avancement par l'ancienneté et les concours internes"
+   ],
+   "jour": "Selon le corps : dossiers à traiter et réunions dans un ministère, contrôles à la frontière ou au port pour un douanier, patrouilles et enquêtes pour un policier, entraînement et missions pour un militaire. Les horaires sont fixes dans l'administration, et en service pour les corps en uniforme.",
+   "comp": [
+    "La culture générale : lire un journal chaque jour",
+    "Le sport, régulièrement, pour les concours en uniforme",
+    "Rédiger une note ou une synthèse claire",
+    "Travailler avec les annales des concours passés"
+   ],
+   "res": [
+    [
+     "Calendrier des concours sur SYX Africa",
+     "#calendrier"
+    ],
+    [
+     "Guide du bachelier sur SYX Africa",
+     "#bachelier"
+    ]
+   ],
+   "src": [],
+   "est": "Les salaires de la fonction publique suivent des grilles officielles qui changent d'un pays à l'autre et d'un corps à l'autre. Les fourchettes ci-dessus sont des ordres de grandeur estimés par SYX Africa. Vérifiez la grille de votre pays auprès du ministère de la Fonction publique.",
+   "alt": [
+    "droit",
+    "enseignement"
+   ],
+   "rt": [
+    "Vous avez l'état d'esprit du service public. Notez dès maintenant les limites d'âge et les dates des concours visés, entraînez-vous sur les annales et, en parallèle, suivez une formation qui vous donne un vrai métier.",
+    "Servir l'État vous attire, mais la discipline, les affectations ou l'attente des concours vous font hésiter. Parlez à un fonctionnaire en poste. Les régies financières ou l'administration demandent moins de contraintes physiques que l'armée ou la police.",
+    "La hiérarchie et la discipline risquent de vous peser. Si c'est la justice qui vous attire, le droit en entreprise vous laissera plus de liberté. Si c'est la sécurité de l'emploi, l'enseignement l'offre aussi."
+   ],
+   "rel": [
+    {
+     "n": 3
+    },
+    {
+     "n": 3
+    },
+    {
+     "n": 3
+    },
+    {
+     "n": 3
+    }
+   ]
+  }
+ ],
+ "guide": {
+  "q": [
+   [
+    "J'aime résoudre des problèmes avec un ordinateur ou un téléphone.",
+    {
+     "informatique": 3,
+     "economie": 1,
+     "ingenierie": 1
+    }
+   ],
+   [
+    "J'ai envie d'aider et de soigner les personnes malades.",
+    {
+     "sante": 3,
+     "enseignement": 1
+    }
+   ],
+   [
+    "Les plantes, les animaux et la nature m'intéressent.",
+    {
+     "agriculture": 3,
+     "sante": 1
+    }
+   ],
+   [
+    "J'aime argumenter, défendre une idée et parler de justice.",
+    {
+     "droit": 3,
+     "fonctionpublique": 1,
+     "communication": 1
+    }
+   ],
+   [
+    "J'aime vendre, négocier et gérer l'argent.",
+    {
+     "gestion": 3,
+     "economie": 1,
+     "agriculture": 1
+    }
+   ],
+   [
+    "J'aime construire, réparer et voir un résultat concret.",
+    {
+     "ingenierie": 3,
+     "techniques": 3,
+     "agriculture": 1
+    }
+   ],
+   [
+    "J'aime expliquer les choses aux autres.",
+    {
+     "enseignement": 3,
+     "lettres": 1,
+     "sante": 1
+    }
+   ],
+   [
+    "J'aime écrire, filmer, créer ou raconter des histoires.",
+    {
+     "communication": 3,
+     "lettres": 2
+    }
+   ],
+   [
+    "Les langues, la lecture et la vie des sociétés me passionnent.",
+    {
+     "lettres": 3,
+     "communication": 1,
+     "droit": 1
+    }
+   ],
+   [
+    "Je suis à l'aise avec les maths et les chiffres.",
+    {
+     "economie": 3,
+     "ingenierie": 2,
+     "informatique": 2,
+     "gestion": 2
+    }
+   ],
+   [
+    "Servir l'État, porter un uniforme ou garantir la sécurité m'attire.",
+    {
+     "fonctionpublique": 3,
+     "droit": 1
+    }
+   ],
+   [
+    "Je veux apprendre un métier pratique et gagner ma vie assez vite.",
+    {
+     "techniques": 3,
+     "agriculture": 1,
+     "ingenierie": 1
+    }
+   ],
+   [
+    "Je rêve de créer ma propre entreprise.",
+    {
+     "gestion": 2,
+     "agriculture": 2,
+     "techniques": 2,
+     "informatique": 1,
+     "communication": 1
+    }
+   ],
+   [
+    "La biologie et la chimie sont parmi mes meilleures matières.",
+    {
+     "sante": 3,
+     "agriculture": 2
+    }
+   ]
+  ]
+ }
+}
