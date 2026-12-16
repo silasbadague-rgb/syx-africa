@@ -1244,6 +1244,72 @@ footer #share:hover{background:#DDA52B!important;color:#102653!important;border-
 @media (prefers-reduced-motion:reduce){.aecard{animation:none}}
 
 #aefil select{appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23102653' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center;border:1px solid #d5deeb;border-radius:999px;padding:10px 40px 10px 16px;font:600 14.5px/1.2 inherit;color:#102653;min-width:240px;cursor:pointer}
+/* ===== Choisir sa filière ===== */
+#nav a[data-p="filieres"],.dr-g a[href="#filieres"]{--navc:#ffd166;--navd:#8a5a00}
+.or-hub{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.or-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin:8px 0 0;padding:0;list-style:none}
+.or-card{display:flex;flex-direction:column;gap:6px;width:100%;text-align:left;font:inherit;color:var(--ink);background:#fff;border:1px solid #dfe6ef;border-top:5px solid var(--oc,#102653);border-radius:12px;padding:16px;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.or-card:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(16,38,83,.1)}
+.or-card b{font-family:var(--disp);font-stretch:88%;font-size:21px;line-height:1.15}
+.or-card span{font-size:15px;color:var(--soft);line-height:1.45}
+.or-card i{font-style:normal;font-size:13px;font-weight:700;color:var(--oc,#102653);margin-top:auto}
+.or-card .or-sc{display:inline-block;background:#eef3fa;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700;color:#102653}
+.or-fiche{margin-top:28px;background:#fff;border:1px solid #dfe6ef;border-radius:14px;overflow:hidden}
+.or-fh{background:var(--oc,#102653);color:#fff;padding:22px clamp(16px,3vw,32px)}
+.or-fh h2{color:#fff;margin:0 0 8px}
+.or-fh p{margin:0;font-size:17px;opacity:.95;max-width:70ch}
+.or-fb{padding:8px clamp(16px,3vw,32px) 28px}
+.or-fb h3{margin:28px 0 10px;font-size:22px}
+.or-two{display:grid;grid-template-columns:1fr 1fr;gap:12px 28px}
+.or-two p{margin:0}
+.or-subs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.or-sub{border:1px solid #e3e9f1;border-radius:10px;padding:14px;background:#fbfcfe}
+.or-sub h4{margin:0 0 6px;font-size:17px;line-height:1.25}
+.or-sub p{margin:0 0 8px;font-size:15px}
+.or-sub .or-met{font-size:14px;color:var(--soft)}
+.or-lv{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;margin-top:8px}
+.or-lv span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.or-dots{display:inline-flex;gap:3px}
+.or-dots i{width:9px;height:9px;border-radius:50%;background:#d6dde8}
+.or-dots[data-v="1"] i:nth-child(-n+1),.or-dots[data-v="2"] i:nth-child(-n+2),.or-dots[data-v="3"] i:nth-child(-n+3){background:var(--oc,#102653)}
+.or-tab{width:100%;border-collapse:collapse;font-size:15px}
+.or-tab th,.or-tab td{text-align:left;padding:10px 8px;border-bottom:1px solid #e6ecf3;vertical-align:top}
+.or-tab th{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:#5b6b85}
+.or-tab td:not(:first-child){white-space:nowrap}
+.or-ladder{list-style:none;padding:0;margin:0;counter-reset:st}
+.or-ladder li{position:relative;padding:0 0 14px 40px;counter-increment:st}
+.or-ladder li::before{content:counter(st);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--oc,#102653);color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
+.or-ladder li:not(:last-child)::after{content:"";position:absolute;left:13px;top:30px;bottom:2px;width:2px;background:#dfe6ef}
+.or-pl ul{margin:0;padding-left:20px}.or-pl li{margin:0 0 6px}
+.or-pl h4{margin:0 0 8px;font-size:17px}
+.or-pl .or-plus h4{color:#0a625d}.or-pl .or-moins h4{color:#9a2a1a}
+.or-ver{background:#fff7e0;border-left:4px solid #e0a100;border-radius:6px;padding:12px 16px;margin:18px 0 0}
+.or-ver p{margin:0}
+.or-est{font-size:14px;color:var(--soft);margin:8px 0 0}
+.or-test{background:#f4f7fb;border-radius:12px;padding:18px clamp(14px,2.5vw,24px);margin-top:10px}
+.or-q{border:0;margin:0 0 14px;padding:0 0 14px;border-bottom:1px solid #e1e7f0}
+.or-q legend{font-weight:600;margin:0 0 8px;padding:0;font-size:16px}
+.or-opts{display:flex;flex-wrap:wrap;gap:8px}
+.or-opts label{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px;border:1px solid #d3dce8;border-radius:999px;background:#fff;cursor:pointer;font-size:15px}
+.or-opts input{accent-color:#102653;margin:0}
+.or-opts label:has(input:checked){border-color:#102653;background:#e7eef8;font-weight:600}
+.or-res{margin-top:16px;background:#fff;border-radius:10px;padding:16px;border:2px solid var(--oc,#102653)}
+.or-res h4{margin:0 0 6px;font-size:20px}
+.or-meter{height:12px;border-radius:6px;background:#e1e7f0;overflow:hidden;margin:8px 0 12px}
+.or-meter b{display:block;height:100%;background:var(--oc,#102653)}
+.or-next{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.or-src{font-size:14px}.or-src li{margin:0 0 4px}
+.or-cmp-f{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.or-cmpw{overflow-x:auto;border:1px solid #e3e9f1;border-radius:10px;background:#fff}
+#or-cmp-t td:nth-child(2){white-space:normal;color:var(--soft)}
+.or-quad{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 20px}
+.or-quad div{border-radius:10px;padding:14px 16px;background:#fff;border:1px solid #e3e9f1}
+.or-quad b{display:block;margin-bottom:4px}
+.or-quad .q1{border-left:5px solid #0a7d6a}.or-quad .q2{border-left:5px solid #1450b0}.or-quad .q3{border-left:5px solid #e0a100}.or-quad .q4{border-left:5px solid #b42318}
+.or-quad p{margin:0;font-size:15px}
+.or-fn{display:none}
+.or-en{background:#eef3fa;border-radius:8px;padding:10px 14px;font-size:15px;margin:0 0 14px}
+@media (max-width:700px){#or-cmp-t th:nth-child(2),#or-cmp-t td:nth-child(2){display:none}#or-cmp-t .or-fn{display:block;font-size:13px;margin-top:2px}#or-cmp-t th,#or-cmp-t td{padding:9px 6px}.or-two,.or-quad{grid-template-columns:1fr}.or-fiche{margin-left:-4px;margin-right:-4px}.or-tab{font-size:14px}.or-tab td:not(:first-child){white-space:normal}}
 </style>
 </head>
 <body>
@@ -1397,7 +1463,7 @@ footer #share:hover{background:#DDA52B!important;color:#102653!important;border-
 <!-- ================= GUIDE DU BACHELIER ================= -->
 <section class="view" id="v-bachelier">
  <div class="w pagehead"><p class="kick"><span class="fr">Guide</span><span class="en">Guide</span></p><h1><span class="fr">Guide du bachelier</span><span class="en">Guide for new bac holders</span></h1><p class="dek"><span class="fr">Ce qu'il faut savoir, en détail pour le Tchad, le Cameroun, la Côte d'Ivoire, le Sénégal, le Burkina Faso, le Gabon, le Congo, le Bénin, le Togo, le Mali, la Guinée, le Niger, la RD Congo, le Burundi, le Rwanda, Madagascar, Djibouti et la Guinée équatoriale, et pour une quarantaine d’autres pays d’Afrique, pour entrer dans l'enseignement supérieur juste après le bac.</span><span class="en">What you need to know, in detail for Chad, Cameroon, Côte d'Ivoire, Senegal, Burkina Faso, Gabon, Congo, Benin, Togo, Mali, Guinea, Niger, DR Congo, Burundi, Rwanda, Madagascar, Djibouti and Equatorial Guinea, and for some forty other African countries, to enter higher education right after the bac.</span></p>
-  <p class="eband"><a class="btn" href="#ecoles"><span class="fr">Voir l'annuaire des écoles</span><span class="en">See the school directory</span></a> <a class="btn ghost" href="#calendrier"><span class="fr">Calendrier des concours</span><span class="en">Exam calendar</span></a></p></div>
+  <p class="eband"><a class="btn" href="#ecoles"><span class="fr">Voir l'annuaire des écoles</span><span class="en">See the school directory</span></a> <a class="btn ghost" href="#filieres"><span class="fr">Choisir sa filière</span><span class="en">Choose your field</span></a> <a class="btn ghost" href="#calendrier"><span class="fr">Calendrier des concours</span><span class="en">Exam calendar</span></a></p></div>
  <div class="w sec prose gdb">
   <div class="fr">
    <h2>Concours ou étude de dossier, quelle différence ?</h2>
@@ -2051,6 +2117,73 @@ footer #share:hover{background:#DDA52B!important;color:#102653!important;border-
    <p class="muted sm" style="margin-top:14px"><span class="fr">Les durées et les coûts sont des ordres de grandeur. Chaque programme publie ses propres conditions.</span><span class="en">Durations and costs are rough estimates. Each programme publishes its own conditions.</span></p>
   </aside>
   <div id="tr-out"></div>
+ </div>
+</section>
+<!-- ================= CHOISIR SA FILIÈRE ================= -->
+<section class="view" id="v-filieres">
+ <div class="w pagehead"><p class="kick"><span class="fr">Orientation</span><span class="en">Guidance</span></p><h1><span class="fr">Choisir sa filière</span><span class="en">Choose your field</span></h1><p class="dek"><span class="fr">Avant de vous inscrire, regardez où chaque filière peut vraiment vous mener : ses métiers, ce qu'elle paie après le bac et après l'université, jusqu'où on peut monter, ses portes et ses limites. Puis faites le mini-test pour voir si elle vous ressemble.</span><span class="en">Before you enrol, see where each field can really take you: its jobs, what it pays after secondary school and after university, how far you can rise, its openings and its limits. Then take the mini-test to see if it suits you.</span></p>
+  <p class="or-hub"><a class="btn" href="#or-list" data-or-go="or-list"><span class="fr">Les 10 filières</span><span class="en">The 10 fields</span></a> <a class="btn ghost" href="#or-cmp" data-or-go="or-cmp"><span class="fr">Ce qui paie, ce qui paie moins</span><span class="en">What pays, what pays less</span></a> <a class="btn ghost" href="#or-pas" data-or-go="or-pas"><span class="fr">Passion ou salaire ?</span><span class="en">Passion or salary?</span></a></p></div>
+ <div class="w sec" style="padding-top:24px">
+  <p class="or-en en">The field profiles below are in French for now. The English version is being written.</p>
+  <h2 id="or-list"><span class="fr">Quelle filière vous attire ?</span><span class="en">Which field appeals to you?</span></h2>
+  <p class="muted"><span class="fr">Touchez une filière pour ouvrir sa fiche complète et son mini-test.</span><span class="en">Tap a field to open its full profile and mini-test.</span></p>
+  <ul class="or-grid" id="or-grid"></ul>
+  <div id="or-fiche"></div>
+ </div>
+ <div class="w sec" id="or-cmp" style="padding-top:8px">
+  <h2><span class="fr">Ce qui paie, ce qui paie moins</span><span class="en">What pays, what pays less</span></h2>
+  <p class="dek" style="font-size:17px"><span class="fr">Tous les sous-domaines des 10 filières, avec le niveau de salaire habituel au début, juste après un bac + 2 ou 3, puis après un bac + 5, et la demande des employeurs. Trois points veut dire élevé, un point veut dire modeste.</span><span class="en">Every sub-field of the 10 fields, with the usual starting pay level just after a 2 or 3-year degree, then after a 5-year degree, and employer demand. Three dots means high, one dot means modest.</span></p>
+  <div class="or-cmp-f" id="or-cmp-f"></div>
+  <div class="or-cmpw"><table class="or-tab" id="or-cmp-t"></table></div>
+ </div>
+ <div class="w sec prose" id="or-pas" style="padding-top:8px">
+  <div class="fr">
+   <h2>Passion ou salaire : faut-il choisir ?</h2>
+   <p>Tous les domaines paient ceux qui y excellent. Mais on n'excelle longtemps que dans un métier qu'on supporte au quotidien, avec ses bons et ses mauvais côtés. Le bon choix se trouve souvent là où se croisent trois choses : ce que vous aimez, ce pour quoi vous êtes doué, et ce que le marché paie.</p>
+   <div class="or-quad">
+    <div class="q1"><b>Passionné, et la filière est porteuse</b><p>La meilleure situation. Foncez, mais visez l'excellence et les stages : dans une même filière, c'est le niveau réel qui fait la différence de salaire.</p></div>
+    <div class="q2"><b>Passionné, mais la filière paie peu</b><p>C'est possible, avec un plan : une spécialité rare, une double compétence (par exemple lettres et numérique), ou une activité à côté. Beaucoup d'enseignants, d'artistes et de journalistes vivent bien ainsi.</p></div>
+    <div class="q3"><b>Pas passionné, mais la filière paie bien</b><p>Le piège le plus courant. Le salaire attire, mais sans goût pour le métier on décroche, on stagne, ou on change de voie après des années perdues.</p></div>
+    <div class="q4"><b>Ni passion ni débouchés</b><p>À éviter. Si vous êtes là par défaut, réorientez-vous tôt : une année de réflexion coûte moins cher que cinq années subies.</p></div>
+   </div>
+   <h3>Comment savoir si c'est une vraie passion ?</h3>
+   <ul>
+    <li>Vous le faites déjà, gratuitement, sans que personne ne vous le demande.</li>
+    <li>Vous acceptez aussi les côtés ennuyeux du métier, pas seulement son image.</li>
+    <li>Vous en avez parlé avec quelqu'un qui l'exerce, et vous restez motivé après avoir entendu les difficultés.</li>
+    <li>Vous avez essayé, par un stage d'observation, un petit projet ou une <a href="#formations">formation gratuite en ligne</a>, et vous voulez continuer.</li>
+   </ul>
+   <h3>Les faux signaux</h3>
+   <p>Choisir une filière parce que les parents l'ont décidé, parce que les amis y vont, pour le prestige du titre, à cause d'une série télé, ou parce que « c'est ce qui reste ». Ce ne sont pas de mauvaises raisons d'y penser, mais ce sont de mauvaises raisons de s'y engager sans vérifier.</p>
+   <h3>Ce qui compte autant que la filière</h3>
+   <p>Votre niveau réel, vos stages, votre réseau, l'anglais, les outils numériques et la ville ou le pays où vous travaillez. Un bon comptable gagne plus qu'un ingénieur moyen, et un informaticien sans projet gagne moins qu'un électricien solaire recherché.</p>
+   <h3>Et si je me suis trompé ?</h3>
+   <p>C'est fréquent, et ce n'est pas un échec. Beaucoup d'universités ont des passerelles entre filières, et une licence professionnelle ou un BTS peuvent vous remettre sur une voie porteuse en un ou deux ans. Le <a href="#parcours">simulateur de parcours</a> vous aide à voir les chemins possibles.</p>
+  </div>
+  <div class="en">
+   <h2>Passion or salary: do you have to choose?</h2>
+   <p>Every field pays those who excel in it. But you only excel for long in a job you can stand every day, with its good and bad sides. The right choice is often where three things meet: what you love, what you are good at, and what the market pays.</p>
+   <div class="or-quad">
+    <div class="q1"><b>Passionate, and the field pays</b><p>The best case. Go for it, but aim for excellence and internships: within the same field, real skill makes the difference in pay.</p></div>
+    <div class="q2"><b>Passionate, but the field pays little</b><p>It can work, with a plan: a rare specialty, a second skill (for example humanities plus digital), or a side activity. Many teachers, artists and journalists live well this way.</p></div>
+    <div class="q3"><b>Not passionate, but the field pays well</b><p>The most common trap. The salary attracts you, but without a taste for the job you lose interest, stall, or change paths after wasted years.</p></div>
+    <div class="q4"><b>Neither passion nor jobs</b><p>Avoid it. If you are there by default, change course early: one year of thinking costs less than five years of putting up with it.</p></div>
+   </div>
+   <h3>How do you know it is real passion?</h3>
+   <ul>
+    <li>You already do it, for free, without anyone asking you to.</li>
+    <li>You accept the boring sides of the job too, not just its image.</li>
+    <li>You have talked to someone who does it, and you are still motivated after hearing about the difficulties.</li>
+    <li>You have tried it, through job shadowing, a small project or a <a href="#formations">free online course</a>, and you want to keep going.</li>
+   </ul>
+   <h3>False signals</h3>
+   <p>Choosing a field because your parents decided, because your friends are going, for the prestige of the title, because of a TV series, or because "it is what is left". These are fine reasons to think about a field, but poor reasons to commit to it without checking.</p>
+   <h3>What matters as much as the field</h3>
+   <p>Your real level, your internships, your network, English, digital tools and the city or country where you work. A good accountant earns more than an average engineer, and a programmer with no projects earns less than a sought-after solar electrician.</p>
+   <h3>What if I got it wrong?</h3>
+   <p>It is common, and it is not a failure. Many universities have bridges between fields, and a vocational degree can put you back on a promising path in one or two years. The <a href="#parcours">path simulator</a> helps you see the possible routes.</p>
+  </div>
+  <div class="note" style="margin-top:28px"><p class="fr"><b>D'où viennent les salaires ?</b> Ce sont des ordres de grandeur en FCFA par mois, nets, pour un emploi déclaré dans une grande ville d'Afrique centrale ou de l'Ouest (Cameroun, Côte d'Ivoire, Sénégal surtout). Nous les avons arrondis à partir des grilles de la fonction publique, des guides de salaires de cabinets de recrutement, d'enquêtes et d'offres d'emploi publiées en 2025 et 2026, cités sous chaque fiche. Il n'existe pas de statistique officielle par métier dans la plupart de nos pays : les montants varient du simple au triple selon le pays, la ville, l'employeur et votre niveau réel. Ils servent à comparer les filières entre elles, pas à prévoir votre salaire exact.</p><p class="en"><b>Where do the salaries come from?</b> They are rough monthly net amounts in CFA francs for a declared job in a large city in Central or West Africa (mainly Cameroon, Côte d'Ivoire and Senegal). We rounded them from civil service pay scales, recruitment firms' salary guides, surveys and job offers published in 2025 and 2026, cited under each profile. Most of our countries publish no official statistics by occupation: amounts vary threefold by country, city, employer and your real level. Use them to compare fields, not to predict your exact salary.</p></div>
  </div>
 </section>
 <section class="view" id="v-preparer">
@@ -3713,7 +3846,7 @@ GUIDES.push(
      `<p>Fake scholarships and fake visa agents claim thousands of victims every year. A few signs never lie.</p><ol><li>You are asked to pay to "reserve" a place, release a scholarship or speed up a visa. A real programme never does this.</li><li>The message comes through WhatsApp or a free e-mail address, not from the organisation's official website.</li><li>You are promised guaranteed admission or a visa, or pressed to reply within hours.</li><li>You are asked for your password, a passport copy or bank details before any official selection.</li><li>If in doubt, find the call on the official website from this site, and send nothing until you have found it.</li></ol>`]}
 );
 
-{ const at = id => PAGES.findIndex(p => p[0] === id) + 1; PAGES.splice(1, 0, ["eligibilite", ["À quoi ai-je droit ?", "What can I apply for?"]], ["parcours", ["Simulateur de parcours", "Path simulator"]], ["preparer", ["Préparer à l'avance", "Prepare ahead"]]); PAGES.splice(at("concours"), 0, ["fellowships", ["Fellowships et hackathons", "Fellowships and hackathons"]]); PAGES.splice(at("participer"), 0, ["organisations", ["Recruteurs", "Recruiters"]]); PAGES.splice(at("agriculture"), 0, ["etranger", ["Partir à l'étranger", "Study abroad"]], ["pays", ["Opportunités par pays", "Opportunities by country"]]); }
+{ const at = id => PAGES.findIndex(p => p[0] === id) + 1; PAGES.splice(1, 0, ["eligibilite", ["À quoi ai-je droit ?", "What can I apply for?"]], ["parcours", ["Simulateur de parcours", "Path simulator"]], ["filieres", ["Choisir sa filière", "Choose your field"]], ["preparer", ["Préparer à l'avance", "Prepare ahead"]]); PAGES.splice(at("concours"), 0, ["fellowships", ["Fellowships et hackathons", "Fellowships and hackathons"]]); PAGES.splice(at("participer"), 0, ["organisations", ["Recruteurs", "Recruiters"]]); PAGES.splice(at("agriculture"), 0, ["etranger", ["Partir à l'étranger", "Study abroad"]], ["pays", ["Opportunités par pays", "Opportunities by country"]]); }
 const UI2 = {
  q:["Filtrer : France, master…","Filter: France, master's…"], qf:["Filtrer : Excel, IA, finance…","Filter: Excel, AI, finance…"], gq:["Bourse, formation, pays…","Scholarship, course, country…"],
  n:[" résultat(s)"," result(s)"], dest:["Destination","Destination"], niv:["Niveau","Level"], per:["Période habituelle","Usual period"], pour:["Pour","For"], lieu:["Lieu","Location"],
@@ -4195,6 +4328,7 @@ const ids = [...PAGES.map(p => p[0]), 'recherche', ...HIDDEN.map(p => p[0])];
 function route(top) {
   let h = location.hash.slice(1);
   if (ecState !== 2 && h && h !== 'accueil') needEcoles();
+  if (/^filiere-[a-z]+$/.test(h)) h = 'filieres';
   const em = h.match(/^ecole-(\d+)$/);
   if (em && ECOLES[+em[1]]) { const e = ECOLES[+em[1]]; h = 'ecoles'; eTab = 'tous'; eType = 'Tous'; eDom = 'Tous'; eAdm = 'Tous'; eVille = ''; eQ = ''; eOnly = e; const qi = $('#eq'); if (qi) qi.value = T(e.n);
     try { drawEcoles(); } catch (x) {} setTimeout(() => { const d = document.querySelector('#list-ecoles details.fiche'); if (d) { d.open = true; d.closest('li') && d.closest('li').scrollIntoView({block: 'start'}); } }, 60);
@@ -5071,7 +5205,7 @@ document.addEventListener('click', e => { const a = e.target.closest('[data-etab
 /* ===== Téléphone : menu, barre du bas, filtres, accueil allégé ===== */
 const MGROUPS = [
   [['Trouver une opportunité', 'Find an opportunity'], ['bourses', 'fellowships', 'ecoles', 'emplois', 'formations', 'concours', 'pays', 'etranger', 'actualites']],
-  [['Préparer sa candidature', 'Prepare your application'], ['eligibilite', 'parcours', 'preparer', 'bachelier', 'calendrier', 'guides', 'gagnants', 'assistant']],
+  [['Préparer sa candidature', 'Prepare your application'], ['filieres', 'eligibilite', 'parcours', 'preparer', 'bachelier', 'calendrier', 'guides', 'gagnants', 'assistant']],
   [['Entreprendre', 'Start a business'], ['entreprendre', 'agriculture', 'reseaux']],
   [['Mon espace', 'My space'], ['favoris', 'candidatures', 'alertes', 'compte', 'aide']],
   [['SYX Africa', 'SYX Africa'], ['apropos', 'verification', 'charte', 'resultats', 'participer', 'ambassadeurs', 'reglement', 'organisations', 'ressources', 'contact']]
@@ -5293,6 +5427,94 @@ document.addEventListener('click', e => {
 });
 
 try { drawLex(); } catch (e) {}
+/* ===== Choisir sa filière : fiches, comparaison et mini-tests ===== */
+(function () {
+  let FIL = null, cur = null, loading = false, cmpF = 'tous';
+  const en = () => lang === 'en';
+  const L = (fr, eng) => en() ? eng : fr;
+  const SK = 'syx-or-tests';
+  const scores = () => { try { return JSON.parse(localStorage.getItem(SK) || '{}'); } catch (e) { return {}; } };
+  const saveScore = (id, s) => { try { const o = scores(); o[id] = s; localStorage.setItem(SK, JSON.stringify(o)); } catch (e) {} };
+  const dots = v => v ? `<span class="or-dots" data-v="${v}" aria-hidden="true"><i></i><i></i><i></i></span> ${esc([, L('modeste', 'modest'), L('correct', 'fair'), L('élevé', 'high')][v])}` : `<span class="muted">${L('pas d\'accès direct', 'no direct entry')}</span>`;
+  const dem = v => `<span class="or-dots" data-v="${v}" aria-hidden="true"><i></i><i></i><i></i></span> ${esc([, L('faible', 'low'), L('moyenne', 'medium'), L('forte', 'strong')][v])}`;
+  const load = () => {
+    if (FIL || loading) return; loading = true;
+    fetch('data/filieres.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : Promise.reject()).then(j => { FIL = j.filieres || []; draw(); })
+      .catch(() => { loading = false; const g = $('#or-grid'); if (g) g.innerHTML = `<li class="muted">${L('Impossible de charger les fiches. Vérifiez votre connexion et rechargez la page.', 'Could not load the profiles. Check your connection and reload the page.')}</li>`; });
+  };
+  const drawGrid = () => {
+    const sc = scores();
+    $('#or-grid').innerHTML = FIL.map(f => `<li><button type="button" class="or-card" data-or="${f.id}" style="--oc:${f.c}" aria-expanded="${cur === f.id}"><b>${esc(f.nom)}</b><span>${esc(f.acc.split('. ')[0].replace(/\.$/, ''))}.</span>${sc[f.id] != null ? `<span><span class="or-sc">${L('Mon test', 'My test')} : ${sc[f.id]}/16</span></span>` : ''}<i>${L('Voir la fiche et le test', 'See profile and test')} →</i></button></li>`).join('');
+  };
+  const nb = t => esc(t).replace(/(\d) (?=\d)/g, '$1\u00a0');
+  const list = a => `<ul>${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+  const drawFiche = () => {
+    const box = $('#or-fiche'); const f = FIL.find(x => x.id === cur);
+    if (!f) { box.innerHTML = ''; return; }
+    const opts = [[2, L('Oui', 'Yes')], [1, L('Un peu', 'Somewhat')], [0, L('Pas vraiment', 'Not really')]];
+    box.innerHTML = `<article class="or-fiche" style="--oc:${f.c}" id="or-f-${f.id}" tabindex="-1">
+     <div class="or-fh"><h2>${esc(f.nom)}</h2><p>${esc(f.acc)}</p></div>
+     <div class="or-fb">
+      <div class="or-two" style="margin-top:18px"><p><b>${L('Pour qui ?', 'Who is it for?')}</b> ${esc(f.pour)}</p><p><b>${L('Quel bac ?', 'Which stream?')}</b> ${esc(f.bac)}</p></div>
+      <h3>${L('Les sous-domaines et leurs métiers', 'Sub-fields and their jobs')}</h3>
+      <div class="or-subs">${f.sous.map(s => `<div class="or-sub"><h4>${esc(s.n)}</h4><p>${esc(s.quoi)}</p><p class="or-met"><b>${L('Métiers', 'Jobs')} :</b> ${esc(s.met)}</p><div class="or-lv"><span>${L('Après bac + 2 ou 3', 'After 2-3 yrs')} ${dots(s.b)}</span><span>${L('Après bac + 5', 'After 5 yrs')} ${dots(s.u)}</span><span>${L('Demande', 'Demand')} ${dem(s.dem)}</span></div></div>`).join('')}</div>
+      <h3>${L('Combien ça paie ?', 'How much does it pay?')}</h3>
+      <div class="or-cmpw"><table class="or-tab"><thead><tr><th>${L('Parcours', 'Path')}</th><th>${L('Au début', 'Starting')}</th><th>${L('Après 5 à 10 ans', 'After 5-10 years')}</th></tr></thead><tbody>${f.sal.map(r => `<tr><td>${esc(r[0])}</td><td>${nb(r[1])}</td><td>${nb(r[2])}</td></tr>`).join('')}</tbody></table></div>
+      <p class="or-est">${L('En FCFA par mois, nets, ordres de grandeur pour un emploi déclaré en grande ville. ', 'CFA francs per month, net, rough amounts for a declared job in a large city. ')}${f.est ? esc(f.est) + ' ' : ''}<a href="#or-pas" data-or-go="or-pas">${L('D\'où viennent ces chiffres ?', 'Where do these figures come from?')}</a></p>
+      <h3>${L('Jusqu\'où ça peut mener', 'How far it can take you')}</h3>
+      <ol class="or-ladder">${f.plaf.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
+      <div class="or-two or-pl" style="margin-top:20px"><div class="or-plus"><h4>${L('Les portes que ça ouvre', 'Doors it opens')}</h4>${list(f.ouv)}</div><div class="or-moins"><h4>${L('Les limites à connaître', 'Limits to know')}</h4>${list(f.lim)}</div></div>
+      <div class="or-ver"><p><b>${L('Ce qu\'on ne vous dit pas toujours.', 'What you are not always told.')}</b> ${esc(f.verite)}</p></div>
+      <h3 id="or-t-${f.id}">${L('Mini-test : est-ce fait pour moi ?', 'Mini-test: is it for me?')}</h3>
+      <p class="muted">${L('Huit questions, deux minutes. Répondez honnêtement, pour vous, pas pour faire plaisir à quelqu\'un.', 'Eight questions, two minutes. Answer honestly, for yourself, not to please anyone.')}</p>
+      <form class="or-test" data-ort="${f.id}">${f.test.map((q, i) => `<fieldset class="or-q"><legend>${i + 1}. ${esc(q)}</legend><div class="or-opts">${opts.map(([v, t]) => `<label><input type="radio" name="q${i}" value="${v}" required> ${esc(t)}</label>`).join('')}</div></fieldset>`).join('')}
+       <button class="btn" type="submit">${L('Voir mon résultat', 'See my result')}</button><div class="or-out" aria-live="polite"></div></form>
+      <h3>${L('Et maintenant ?', 'What next?')}</h3>
+      <div class="or-next"><a class="btn ghost" href="#ecoles" data-or-ec="${f.ec}">${L('Voir les écoles de ce domaine', 'See schools in this field')}</a><a class="btn ghost" href="#formations">${L('Essayer avec une formation gratuite', 'Try a free course')}</a><a class="btn ghost" href="#bourses">${L('Trouver une bourse', 'Find a scholarship')}</a><a class="btn ghost" href="#parcours">${L('Simuler mon parcours', 'Simulate my path')}</a></div>
+      ${f.src && f.src.length ? `<h3 style="font-size:17px">${L('Sources', 'Sources')}</h3><ul class="or-src">${f.src.map(s => `<li><a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).join('')}</ul>` : ''}
+      <p class="muted sm" style="margin-top:14px">${L('Mise à jour', 'Updated')} : 16/12/2026. <button type="button" class="fb" data-or-share="${f.id}">${L('Partager cette fiche', 'Share this profile')}</button></p>
+     </div></article>`;
+  };
+  const result = (form) => {
+    const f = FIL.find(x => x.id === form.dataset.ort); const fd = new FormData(form); let s = 0; const weak = [];
+    f.test.forEach((q, i) => { const v = +fd.get('q' + i); s += v; if (v === 0) weak.push(q); });
+    saveScore(f.id, s);
+    const band = s >= 12 ? [L('Forte affinité', 'Strong match'), L('Vos réponses montrent un vrai goût pour ce domaine et pour ses contraintes. Passez à l\'étape suivante : parlez à deux professionnels de la filière et visez un stage ou un projet concret dès cette année.', 'Your answers show a real taste for this field and its constraints. Take the next step: talk to two professionals in the field and aim for an internship or a concrete project this year.')]
+      : s >= 7 ? [L('Affinité à confirmer', 'Match to confirm'), L('Le domaine vous attire, mais certains côtés du métier vous conviennent moins. Avant de vous engager, testez-le : une formation gratuite, un stage d\'observation, ou une discussion avec quelqu\'un qui l\'exerce. Faites aussi le test d\'une ou deux autres filières pour comparer.', 'The field attracts you, but some sides of the job suit you less. Before committing, test it: a free course, job shadowing, or a talk with someone who does it. Take the test for one or two other fields too, to compare.')]
+      : [L('Peu d\'affinité', 'Weak match'), L('Vos réponses suggèrent que le quotidien de ce métier risque de vous peser. Ce n\'est pas un jugement sur vos capacités. Regardez les fiches d\'autres filières, ou un sous-domaine plus proche de ce que vous aimez.', 'Your answers suggest the day-to-day reality of this job may weigh on you. This is not a judgement of your abilities. Look at other fields, or at a sub-field closer to what you enjoy.')];
+    form.querySelector('.or-out').innerHTML = `<div class="or-res"><h4>${esc(band[0])} : ${s}/16</h4><div class="or-meter"><b style="width:${Math.round(s / 16 * 100)}%"></b></div><p>${esc(band[1])}</p>${weak.length ? `<p style="margin-bottom:4px"><b>${L('Les points à vérifier avant de choisir', 'Points to check before choosing')} :</b></p><ul>${weak.map(q => `<li>${esc(q)}</li>`).join('')}</ul>` : ''}<p class="muted sm" style="margin:8px 0 0">${L('Ce test n\'est pas un examen scientifique : c\'est un miroir pour réfléchir. Votre score reste sur votre appareil.', 'This test is not a scientific assessment: it is a mirror to think with. Your score stays on your device.')}</p></div>`;
+    drawGrid();
+  };
+  const CMPF = [['tous', ['Tout', 'All']], ['bac', ['Bien payés dès bac + 2 ou 3', 'Well paid from 2-3 years']], ['univ', ['Bien payés après bac + 5', 'Well paid after 5 years']], ['moins', ['Moins payants au début', 'Lower starting pay']], ['dem', ['Forte demande', 'Strong demand']]];
+  const drawCmp = () => {
+    $('#or-cmp-f').innerHTML = CMPF.map(([k, t]) => `<button type="button" class="fb" aria-pressed="${k === cmpF}" data-orc="${k}">${esc(T(t))}</button>`).join('');
+    let rows = FIL.flatMap(f => f.sous.map(s => ({f, s})));
+    if (cmpF === 'bac') rows = rows.filter(r => r.s.b >= 2);
+    if (cmpF === 'univ') rows = rows.filter(r => r.s.u === 3);
+    if (cmpF === 'moins') rows = rows.filter(r => r.s.u <= 1 || (r.s.b <= 1 && r.s.u <= 2 && r.s.dem <= 1));
+    if (cmpF === 'dem') rows = rows.filter(r => r.s.dem === 3);
+    rows.sort((a, b) => (b.s.u + b.s.b * .5 + b.s.dem * .3) - (a.s.u + a.s.b * .5 + a.s.dem * .3));
+    $('#or-cmp-t').innerHTML = `<thead><tr><th>${L('Sous-domaine', 'Sub-field')}</th><th>${L('Filière', 'Field')}</th><th>${L('Bac + 2/3', '2-3 yrs')}</th><th>${L('Bac + 5', '5 yrs')}</th><th>${L('Demande', 'Demand')}</th></tr></thead><tbody>${rows.map(({f, s}) => `<tr style="--oc:${f.c}"><td><b>${esc(s.n)}</b><a class="or-fn" href="#filiere-${f.id}">${esc(f.nom)}</a></td><td><a href="#filiere-${f.id}">${esc(f.nom)}</a></td><td>${dots(s.b)}</td><td>${dots(s.u)}</td><td>${dem(s.dem)}</td></tr>`).join('')}</tbody>`;
+  };
+  const draw = () => { if (!FIL || !$('#or-grid')) return; drawGrid(); drawFiche(); drawCmp(); };
+  const open = (id, scroll) => { cur = id; drawGrid(); drawFiche(); if (scroll) { const el = $('#or-f-' + id); if (el) { el.scrollIntoView({block: 'start'}); el.focus({preventScroll: true}); } } };
+  document.addEventListener('click', e => {
+    const c = e.target.closest('[data-or]'); if (c) { open(c.dataset.or === cur ? null : c.dataset.or, c.dataset.or !== cur); return; }
+    const g = e.target.closest('[data-or-go]'); if (g) { e.preventDefault(); const t = document.getElementById(g.dataset.orGo); if (t) t.scrollIntoView({block: 'start'}); return; }
+    const k = e.target.closest('[data-orc]'); if (k) { cmpF = k.dataset.orc; drawCmp(); return; }
+    const ec = e.target.closest('[data-or-ec]'); if (ec) { try { eOnly = null; eDom = ec.dataset.orEc; eQ = ''; const qi = $('#eq'); if (qi) qi.value = ''; drawEcoles(); } catch (x) {} return; }
+    const sh = e.target.closest('[data-or-share]'); if (sh) { const f = FIL.find(x => x.id === sh.dataset.orShare); const url = location.origin + location.pathname + '#filiere-' + f.id; const t = f.nom + ' · SYX Africa'; if (navigator.share) navigator.share({title: t, url}).catch(() => {}); else if (navigator.clipboard) navigator.clipboard.writeText(url).then(() => { sh.textContent = L('Lien copié', 'Link copied'); }).catch(() => {}); }
+  });
+  document.addEventListener('submit', e => { const f = e.target.closest('[data-ort]'); if (f) { e.preventDefault(); result(f); } });
+  const onRoute = () => {
+    const h = location.hash.slice(1); const m = h.match(/^filiere-([a-z]+)$/);
+    if (m) { load(); const go = () => { if (!FIL) return setTimeout(go, 80); if (!FIL.some(f => f.id === m[1])) return; document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === 'v-filieres')); open(m[1], true); }; go(); return; }
+    if (h === 'filieres') load();
+  };
+  addEventListener('hashchange', onRoute);
+  const lb = $('#lang'); if (lb) lb.addEventListener('click', () => setTimeout(draw, 0));
+  onRoute();
+})();
 }
 </script>
 </body>
