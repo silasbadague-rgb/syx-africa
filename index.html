@@ -1308,8 +1308,25 @@ footer #share:hover{background:#DDA52B!important;color:#102653!important;border-
 .or-quad .q1{border-left:5px solid #0a7d6a}.or-quad .q2{border-left:5px solid #1450b0}.or-quad .q3{border-left:5px solid #e0a100}.or-quad .q4{border-left:5px solid #b42318}
 .or-quad p{margin:0;font-size:15px}
 .or-fn{display:none}
+.or-guide{background:#102653;color:#fff;border-radius:14px;margin:0 0 28px;overflow:hidden}
+.or-guide>summary{list-style:none;cursor:pointer;padding:18px clamp(16px,3vw,26px);display:flex;flex-direction:column;gap:4px}
+.or-guide>summary::-webkit-details-marker{display:none}
+.or-guide>summary b{font-family:var(--disp);font-stretch:88%;font-size:clamp(21px,2.6vw,27px);line-height:1.15}
+.or-guide>summary b::after{content:" →";color:#f2c14e}
+.or-guide[open]>summary b::after{content:" ↓"}
+.or-guide>summary span{opacity:.9;font-size:16px}
+.or-guide .or-test{margin:0;border-radius:0;color:var(--ink)}
+.or-top{display:grid;gap:10px;margin:10px 0}
+.or-top button{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;font:inherit;background:#fff;border:2px solid var(--oc);border-radius:10px;padding:12px 14px;cursor:pointer;color:var(--ink)}
+.or-top button b{font-size:17px}.or-top button span{font-weight:700;color:var(--oc);white-space:nowrap}
+.or-steps{list-style:none;padding:0;margin:0;counter-reset:st;display:grid;gap:8px}
+.or-steps li{counter-increment:st;display:flex;gap:12px;align-items:flex-start;background:#f4f7fb;border-radius:10px;padding:10px 12px}
+.or-steps li::before{content:counter(st);flex:0 0 26px;height:26px;border-radius:6px;background:var(--oc,#102653);color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
+.or-day{font-style:italic;border-left:3px solid var(--oc,#102653);padding-left:14px;margin:0}
+.or-now{display:grid;grid-template-columns:1fr 1fr;gap:12px 28px}
+.or-now h4{margin:0 0 8px;font-size:17px}.or-now ul{margin:0;padding-left:20px}.or-now li{margin:0 0 6px}
 .or-en{background:#eef3fa;border-radius:8px;padding:10px 14px;font-size:15px;margin:0 0 14px}
-@media (max-width:700px){#or-cmp-t th:nth-child(2),#or-cmp-t td:nth-child(2){display:none}#or-cmp-t .or-fn{display:block;font-size:13px;margin-top:2px}#or-cmp-t th,#or-cmp-t td{padding:9px 6px}.or-two,.or-quad{grid-template-columns:1fr}.or-fiche{margin-left:-4px;margin-right:-4px}.or-tab{font-size:14px}.or-tab td:not(:first-child){white-space:normal}}
+@media (max-width:700px){.or-now{grid-template-columns:1fr}#or-cmp-t th:nth-child(2),#or-cmp-t td:nth-child(2){display:none}#or-cmp-t .or-fn{display:block;font-size:13px;margin-top:2px}#or-cmp-t th,#or-cmp-t td{padding:9px 6px}.or-two,.or-quad{grid-template-columns:1fr}.or-fiche{margin-left:-4px;margin-right:-4px}.or-tab{font-size:14px}.or-tab td:not(:first-child){white-space:normal}}
 </style>
 </head>
 <body>
@@ -2122,9 +2139,10 @@ footer #share:hover{background:#DDA52B!important;color:#102653!important;border-
 <!-- ================= CHOISIR SA FILIÈRE ================= -->
 <section class="view" id="v-filieres">
  <div class="w pagehead"><p class="kick"><span class="fr">Orientation</span><span class="en">Guidance</span></p><h1><span class="fr">Choisir sa filière</span><span class="en">Choose your field</span></h1><p class="dek"><span class="fr">Avant de vous inscrire, regardez où chaque filière peut vraiment vous mener : ses métiers, ce qu'elle paie après le bac et après l'université, jusqu'où on peut monter, ses portes et ses limites. Puis faites le mini-test pour voir si elle vous ressemble.</span><span class="en">Before you enrol, see where each field can really take you: its jobs, what it pays after secondary school and after university, how far you can rise, its openings and its limits. Then take the mini-test to see if it suits you.</span></p>
-  <p class="or-hub"><a class="btn" href="#or-list" data-or-go="or-list"><span class="fr">Les 10 filières</span><span class="en">The 10 fields</span></a> <a class="btn ghost" href="#or-cmp" data-or-go="or-cmp"><span class="fr">Ce qui paie, ce qui paie moins</span><span class="en">What pays, what pays less</span></a> <a class="btn ghost" href="#or-pas" data-or-go="or-pas"><span class="fr">Passion ou salaire ?</span><span class="en">Passion or salary?</span></a></p></div>
+  <p class="or-hub"><a class="btn" href="#or-list" data-or-go="or-list"><span class="fr">Les 12 filières</span><span class="en">The 12 fields</span></a> <a class="btn ghost" href="#or-cmp" data-or-go="or-cmp"><span class="fr">Ce qui paie, ce qui paie moins</span><span class="en">What pays, what pays less</span></a> <a class="btn ghost" href="#or-pas" data-or-go="or-pas"><span class="fr">Passion ou salaire ?</span><span class="en">Passion or salary?</span></a></p></div>
  <div class="w sec" style="padding-top:24px">
   <p class="or-en en">The field profiles below are in French for now. The English version is being written.</p>
+  <details class="or-guide" id="or-guide"><summary><b><span class="fr">Vous ne savez pas encore ? Faites le test d'orientation</span><span class="en">Not sure yet? Take the guidance test</span></b><span class="fr">14 questions, 3 minutes : nous vous montrons les 3 filières qui vous ressemblent le plus.</span><span class="en">14 questions, 3 minutes: we show you the 3 fields that suit you best.</span></summary><form class="or-test" id="or-gform"></form></details>
   <h2 id="or-list"><span class="fr">Quelle filière vous attire ?</span><span class="en">Which field appeals to you?</span></h2>
   <p class="muted"><span class="fr">Touchez une filière pour ouvrir sa fiche complète et son mini-test.</span><span class="en">Tap a field to open its full profile and mini-test.</span></p>
   <ul class="or-grid" id="or-grid"></ul>
@@ -2132,7 +2150,7 @@ footer #share:hover{background:#DDA52B!important;color:#102653!important;border-
  </div>
  <div class="w sec" id="or-cmp" style="padding-top:8px">
   <h2><span class="fr">Ce qui paie, ce qui paie moins</span><span class="en">What pays, what pays less</span></h2>
-  <p class="dek" style="font-size:17px"><span class="fr">Tous les sous-domaines des 10 filières, avec le niveau de salaire habituel au début, juste après un bac + 2 ou 3, puis après un bac + 5, et la demande des employeurs. Trois points veut dire élevé, un point veut dire modeste.</span><span class="en">Every sub-field of the 10 fields, with the usual starting pay level just after a 2 or 3-year degree, then after a 5-year degree, and employer demand. Three dots means high, one dot means modest.</span></p>
+  <p class="dek" style="font-size:17px"><span class="fr">Tous les sous-domaines des 12 filières, avec le niveau de salaire habituel au début, juste après un bac + 2 ou 3, puis après un bac + 5, et la demande des employeurs. Trois points veut dire élevé, un point veut dire modeste.</span><span class="en">Every sub-field of the 12 fields, with the usual starting pay level just after a 2 or 3-year degree, then after a 5-year degree, and employer demand. Three dots means high, one dot means modest.</span></p>
   <div class="or-cmp-f" id="or-cmp-f"></div>
   <div class="or-cmpw"><table class="or-tab" id="or-cmp-t"></table></div>
  </div>
@@ -5429,7 +5447,15 @@ document.addEventListener('click', e => {
 try { drawLex(); } catch (e) {}
 /* ===== Choisir sa filière : fiches, comparaison et mini-tests ===== */
 (function () {
-  let FIL = null, cur = null, loading = false, cmpF = 'tous';
+  let FIL = null, FR = null, EN = null, G = null, cur = null, loading = false, cmpF = 'tous';
+  const merge = (a, b) => { if (b == null) return a; if (Array.isArray(a) && Array.isArray(b)) return a.map((x, i) => (x && typeof x === 'object' && !Array.isArray(x) && b[i]) ? merge(x, b[i]) : (b[i] != null ? b[i] : x)); if (a && typeof a === 'object') { const o = Object.assign({}, a); Object.keys(b).forEach(k => { o[k] = merge(a[k], b[k]); }); return o; } return b; };
+  const applyLang = () => {
+    if (lang === 'en' && !EN) { fetch('data/filieres-en.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : Promise.reject()).then(j => { EN = j; draw(); }).catch(() => { EN = {filieres: {}}; }); }
+    const useEn = lang === 'en' && EN && EN.filieres;
+    FIL = FR.filieres.map(f => useEn && EN.filieres[f.id] ? merge(f, EN.filieres[f.id]) : f);
+    G = useEn && EN.guide ? {q: FR.guide.q.map((q, i) => [EN.guide[i] || q[0], q[1]])} : FR.guide;
+    const n = $('#v-filieres .or-en'); if (n) n.hidden = !!(useEn && Object.keys(EN.filieres).length);
+  };
   const en = () => lang === 'en';
   const L = (fr, eng) => en() ? eng : fr;
   const SK = 'syx-or-tests';
@@ -5439,7 +5465,7 @@ try { drawLex(); } catch (e) {}
   const dem = v => `<span class="or-dots" data-v="${v}" aria-hidden="true"><i></i><i></i><i></i></span> ${esc([, L('faible', 'low'), L('moyenne', 'medium'), L('forte', 'strong')][v])}`;
   const load = () => {
     if (FIL || loading) return; loading = true;
-    fetch('data/filieres.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : Promise.reject()).then(j => { FIL = j.filieres || []; draw(); })
+    fetch('data/filieres.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : Promise.reject()).then(j => { FR = j; FIL = j.filieres || []; G = j.guide; draw(); })
       .catch(() => { loading = false; const g = $('#or-grid'); if (g) g.innerHTML = `<li class="muted">${L('Impossible de charger les fiches. Vérifiez votre connexion et rechargez la page.', 'Could not load the profiles. Check your connection and reload the page.')}</li>`; });
   };
   const drawGrid = () => {
@@ -5456,6 +5482,7 @@ try { drawLex(); } catch (e) {}
      <div class="or-fh"><h2>${esc(f.nom)}</h2><p>${esc(f.acc)}</p></div>
      <div class="or-fb">
       <div class="or-two" style="margin-top:18px"><p><b>${L('Pour qui ?', 'Who is it for?')}</b> ${esc(f.pour)}</p><p><b>${L('Quel bac ?', 'Which stream?')}</b> ${esc(f.bac)}</p></div>
+      ${f.etapes ? `<h3>${L('Le parcours pas à pas, du bac au premier emploi', 'Step by step, from secondary school to first job')}</h3><ol class="or-steps">${f.etapes.map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : ''}
       <h3>${L('Les sous-domaines et leurs métiers', 'Sub-fields and their jobs')}</h3>
       <div class="or-subs">${f.sous.map(s => `<div class="or-sub"><h4>${esc(s.n)}</h4><p>${esc(s.quoi)}</p><p class="or-met"><b>${L('Métiers', 'Jobs')} :</b> ${esc(s.met)}</p><div class="or-lv"><span>${L('Après bac + 2 ou 3', 'After 2-3 yrs')} ${dots(s.b)}</span><span>${L('Après bac + 5', 'After 5 yrs')} ${dots(s.u)}</span><span>${L('Demande', 'Demand')} ${dem(s.dem)}</span></div></div>`).join('')}</div>
       <h3>${L('Combien ça paie ?', 'How much does it pay?')}</h3>
@@ -5464,13 +5491,15 @@ try { drawLex(); } catch (e) {}
       <h3>${L('Jusqu\'où ça peut mener', 'How far it can take you')}</h3>
       <ol class="or-ladder">${f.plaf.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
       <div class="or-two or-pl" style="margin-top:20px"><div class="or-plus"><h4>${L('Les portes que ça ouvre', 'Doors it opens')}</h4>${list(f.ouv)}</div><div class="or-moins"><h4>${L('Les limites à connaître', 'Limits to know')}</h4>${list(f.lim)}</div></div>
+      ${f.jour ? `<h3>${L('Une journée type', 'A typical day')}</h3><p class="or-day">${esc(f.jour)}</p>` : ''}
       <div class="or-ver"><p><b>${L('Ce qu\'on ne vous dit pas toujours.', 'What you are not always told.')}</b> ${esc(f.verite)}</p></div>
+      ${f.comp ? `<h3>${L('À commencer dès maintenant, gratuitement', 'Start now, for free')}</h3><div class="or-now"><div><h4>${L('Les compétences à travailler', 'Skills to build')}</h4>${list(f.comp)}</div><div><h4>${L('Où apprendre', 'Where to learn')}</h4><ul>${(f.res || []).map(r => `<li><a href="${esc(r[1])}"${r[1][0] === '#' ? '' : ' target="_blank" rel="noopener"'}>${esc(r[0])}</a></li>`).join('')}</ul></div></div>` : ''}
       <h3 id="or-t-${f.id}">${L('Mini-test : est-ce fait pour moi ?', 'Mini-test: is it for me?')}</h3>
       <p class="muted">${L('Huit questions, deux minutes. Répondez honnêtement, pour vous, pas pour faire plaisir à quelqu\'un.', 'Eight questions, two minutes. Answer honestly, for yourself, not to please anyone.')}</p>
       <form class="or-test" data-ort="${f.id}">${f.test.map((q, i) => `<fieldset class="or-q"><legend>${i + 1}. ${esc(q)}</legend><div class="or-opts">${opts.map(([v, t]) => `<label><input type="radio" name="q${i}" value="${v}" required> ${esc(t)}</label>`).join('')}</div></fieldset>`).join('')}
        <button class="btn" type="submit">${L('Voir mon résultat', 'See my result')}</button><div class="or-out" aria-live="polite"></div></form>
       <h3>${L('Et maintenant ?', 'What next?')}</h3>
-      <div class="or-next"><a class="btn ghost" href="#ecoles" data-or-ec="${f.ec}">${L('Voir les écoles de ce domaine', 'See schools in this field')}</a><a class="btn ghost" href="#formations">${L('Essayer avec une formation gratuite', 'Try a free course')}</a><a class="btn ghost" href="#bourses">${L('Trouver une bourse', 'Find a scholarship')}</a><a class="btn ghost" href="#parcours">${L('Simuler mon parcours', 'Simulate my path')}</a></div>
+      <div class="or-next"><a class="btn ghost" href="#ecoles" data-or-ec="${f.ec}">${L('Voir les écoles de ce domaine', 'See schools in this field')}</a><a class="btn ghost" href="#formations">${L('Essayer avec une formation gratuite', 'Try a free course')}</a><a class="btn ghost" href="#bourses" data-or-bd="${f.bd || 'Tous'}">${L('Trouver une bourse', 'Find a scholarship')}</a><a class="btn ghost" href="#parcours">${L('Simuler mon parcours', 'Simulate my path')}</a></div>
       ${f.src && f.src.length ? `<h3 style="font-size:17px">${L('Sources', 'Sources')}</h3><ul class="or-src">${f.src.map(s => `<li><a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).join('')}</ul>` : ''}
       <p class="muted sm" style="margin-top:14px">${L('Mise à jour', 'Updated')} : 16/12/2026. <button type="button" class="fb" data-or-share="${f.id}">${L('Partager cette fiche', 'Share this profile')}</button></p>
      </div></article>`;
@@ -5496,16 +5525,29 @@ try { drawLex(); } catch (e) {}
     rows.sort((a, b) => (b.s.u + b.s.b * .5 + b.s.dem * .3) - (a.s.u + a.s.b * .5 + a.s.dem * .3));
     $('#or-cmp-t').innerHTML = `<thead><tr><th>${L('Sous-domaine', 'Sub-field')}</th><th>${L('Filière', 'Field')}</th><th>${L('Bac + 2/3', '2-3 yrs')}</th><th>${L('Bac + 5', '5 yrs')}</th><th>${L('Demande', 'Demand')}</th></tr></thead><tbody>${rows.map(({f, s}) => `<tr style="--oc:${f.c}"><td><b>${esc(s.n)}</b><a class="or-fn" href="#filiere-${f.id}">${esc(f.nom)}</a></td><td><a href="#filiere-${f.id}">${esc(f.nom)}</a></td><td>${dots(s.b)}</td><td>${dots(s.u)}</td><td>${dem(s.dem)}</td></tr>`).join('')}</tbody>`;
   };
-  const draw = () => { if (!FIL || !$('#or-grid')) return; drawGrid(); drawFiche(); drawCmp(); };
+  const drawGuide = () => {
+    const fm = $('#or-gform'); if (!fm || !G) return; const keep = new FormData(fm);
+    const opts = [[2, L('Oui', 'Yes')], [1, L('Un peu', 'Somewhat')], [0, L('Non', 'No')]];
+    fm.innerHTML = G.q.map((q, i) => `<fieldset class="or-q"><legend>${i + 1}. ${esc(q[0])}</legend><div class="or-opts">${opts.map(([v, t]) => `<label><input type="radio" name="g${i}" value="${v}" required${keep.get('g' + i) === String(v) ? ' checked' : ''}> ${esc(t)}</label>`).join('')}</div></fieldset>`).join('') + `<button class="btn" type="submit">${L('Voir mes filières', 'See my fields')}</button><div class="or-gout" aria-live="polite"></div>`;
+  };
+  const guideResult = fm => {
+    const fd = new FormData(fm), tot = {}, max = {};
+    G.q.forEach((q, i) => { const v = +fd.get('g' + i); Object.entries(q[1]).forEach(([k, w]) => { tot[k] = (tot[k] || 0) + v * w; max[k] = (max[k] || 0) + 2 * w; }); });
+    const top = FIL.map(f => ({f, p: max[f.id] ? Math.round(100 * tot[f.id] / max[f.id]) : 0})).sort((a, b) => b.p - a.p).slice(0, 3);
+    fm.querySelector('.or-gout').innerHTML = `<div class="or-res" style="--oc:#102653"><h4>${L('Les filières qui vous ressemblent le plus', 'The fields that suit you best')}</h4><div class="or-top">${top.map(t => `<button type="button" data-or-top="${t.f.id}" style="--oc:${t.f.c}"><b>${esc(t.f.nom)}</b><span>${t.p} % →</span></button>`).join('')}</div><p>${L('Ouvrez chaque fiche, lisez les limites et faites son mini-test : c\'est la meilleure façon de confirmer. Ce test vous donne des pistes, il ne décide pas à votre place.', 'Open each profile, read its limits and take its mini-test: that is the best way to confirm. This test gives you leads, it does not decide for you.')}</p></div>`;
+  };
+  const draw = () => { if (!FIL || !$('#or-grid')) return; applyLang(); drawGrid(); drawFiche(); drawCmp(); drawGuide(); };
   const open = (id, scroll) => { cur = id; drawGrid(); drawFiche(); if (scroll) { const el = $('#or-f-' + id); if (el) { el.scrollIntoView({block: 'start'}); el.focus({preventScroll: true}); } } };
   document.addEventListener('click', e => {
     const c = e.target.closest('[data-or]'); if (c) { open(c.dataset.or === cur ? null : c.dataset.or, c.dataset.or !== cur); return; }
     const g = e.target.closest('[data-or-go]'); if (g) { e.preventDefault(); const t = document.getElementById(g.dataset.orGo); if (t) t.scrollIntoView({block: 'start'}); return; }
     const k = e.target.closest('[data-orc]'); if (k) { cmpF = k.dataset.orc; drawCmp(); return; }
     const ec = e.target.closest('[data-or-ec]'); if (ec) { try { eOnly = null; eDom = ec.dataset.orEc; eQ = ''; const qi = $('#eq'); if (qi) qi.value = ''; drawEcoles(); } catch (x) {} return; }
+    const bd = e.target.closest('[data-or-bd]'); if (bd) { try { bdom = bd.dataset.orBd; drawBourses(); } catch (x) {} return; }
+    const tp = e.target.closest('[data-or-top]'); if (tp) { open(tp.dataset.orTop, true); return; }
     const sh = e.target.closest('[data-or-share]'); if (sh) { const f = FIL.find(x => x.id === sh.dataset.orShare); const url = location.origin + location.pathname + '#filiere-' + f.id; const t = f.nom + ' · SYX Africa'; if (navigator.share) navigator.share({title: t, url}).catch(() => {}); else if (navigator.clipboard) navigator.clipboard.writeText(url).then(() => { sh.textContent = L('Lien copié', 'Link copied'); }).catch(() => {}); }
   });
-  document.addEventListener('submit', e => { const f = e.target.closest('[data-ort]'); if (f) { e.preventDefault(); result(f); } });
+  document.addEventListener('submit', e => { if (e.target.id === 'or-gform') { e.preventDefault(); guideResult(e.target); return; } const f = e.target.closest('[data-ort]'); if (f) { e.preventDefault(); result(f); } });
   const onRoute = () => {
     const h = location.hash.slice(1); const m = h.match(/^filiere-([a-z]+)$/);
     if (m) { load(); const go = () => { if (!FIL) return setTimeout(go, 80); if (!FIL.some(f => f.id === m[1])) return; document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === 'v-filieres')); open(m[1], true); }; go(); return; }

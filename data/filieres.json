@@ -131,6 +131,35 @@
      "Le360 Afrique, salaires d'un bac + 5 au Sénégal, novembre 2023",
      "https://afrique.le360.ma/economie/recruteur-informaticien-marketeur-auditeur-quel-salaire-pour-un-bac5-en-afrique_PYJG5L5RCFFCNK2PMXE6MD5RZE"
     ]
+   ],
+   "bd": "sci",
+   "etapes": [
+    "Bac C, D, E, F ou TI, en soignant les maths",
+    "BTS, DUT ou licence en informatique (2 à 3 ans), ou concours d'une école d'ingénieurs",
+    "Stages dès la 2e année, et 3 à 5 projets réels publiés en ligne",
+    "Premier emploi, ou bac + 5 dans une spécialité (données, sécurité, cloud)",
+    "Certifications reconnues (Cisco, AWS, sécurité) pour monter plus vite"
+   ],
+   "jour": "Le matin, une courte réunion avec l'équipe pour se répartir le travail. Ensuite, plusieurs heures à écrire du code ou à configurer des serveurs, à chercher pourquoi quelque chose ne marche pas, et à tester. L'après-midi, on corrige les erreurs signalées par les utilisateurs et on apprend un nouvel outil. Beaucoup de concentration, peu de déplacements.",
+   "comp": [
+    "Les bases d'un langage simple comme Python ou JavaScript",
+    "Le tableur (Excel ou Google Sheets) et la logique",
+    "L'anglais technique, pour lire la documentation",
+    "Taper vite au clavier et savoir chercher une solution en ligne"
+   ],
+   "res": [
+    [
+     "freeCodeCamp, apprendre à coder gratuitement",
+     "https://www.freecodecamp.org/"
+    ],
+    [
+     "Khan Academy, informatique et maths",
+     "https://fr.khanacademy.org/"
+    ],
+    [
+     "Cisco Networking Academy, réseaux et cybersécurité",
+     "https://www.netacad.com/"
+    ]
    ]
   },
   {
@@ -263,6 +292,35 @@
      "Le360 Afrique, recrutement de 10 000 personnels de santé au Cameroun",
      "https://afrique.le360.ma/politique/cameroun-10000-personnels-de-sante-recrutes-dici-5-ans-pas-suffisant-repondent-les-professionnels_GLG5STWDMFFE5E5PLL3NZJ3L2Y/"
     ]
+   ],
+   "bd": "sante",
+   "etapes": [
+    "Bac C ou D avec de bonnes notes en biologie et en chimie",
+    "Concours ou examen national de médecine, pharmacie ou dentaire, ou concours d'une école paramédicale",
+    "7 ans pour le doctorat en médecine (3 ans pour infirmier ou sage-femme), avec beaucoup de stages à l'hôpital",
+    "Inscription à l'Ordre, puis premier poste à l'hôpital, en clinique ou en zone rurale",
+    "Spécialisation de 4 à 5 ans pour les médecins qui le souhaitent"
+   ],
+   "jour": "La visite des malades le matin, les consultations, les examens à lire, les dossiers à remplir. Certains jours, une garde de 24 heures. On reste debout longtemps, on parle beaucoup avec les patients et les familles, et il faut décider vite quand une urgence arrive.",
+   "comp": [
+    "La biologie et la chimie du lycée, à fond",
+    "Les gestes de premiers secours",
+    "L'écoute et le calme face à une personne qui a peur",
+    "Une bonne mémoire et des habitudes de révision régulières"
+   ],
+   "res": [
+    [
+     "OpenWHO, cours gratuits de l'OMS",
+     "https://openwho.org/"
+    ],
+    [
+     "Croix-Rouge, formation aux premiers secours (renseignez-vous auprès de la Croix-Rouge de votre pays)",
+     "https://www.ifrc.org/"
+    ],
+    [
+     "Khan Academy, biologie",
+     "https://fr.khanacademy.org/"
+    ]
    ]
   },
   {
@@ -378,6 +436,31 @@
     [
      "Africarrières, grille des salaires au Cameroun, août 2026",
      "https://africarrieres.com/cameroun/fr/guide/marche-emploi/grille-salaires"
+    ]
+   ],
+   "bd": "agri",
+   "etapes": [
+    "Bac C, D ou série agricole",
+    "Concours d'une école d'agronomie ou BTS agricole (2 à 3 ans)",
+    "Stages en exploitation, en usine agro-alimentaire ou dans un projet",
+    "Premier emploi ou lancement d'un petit projet agricole avec un financement jeune",
+    "Ingénieur (bac + 5), puis spécialisation : transformation, élevage, irrigation, agrobusiness"
+   ],
+   "jour": "Départ tôt sur le terrain pour visiter les parcelles ou les élevages, observer les plantes et les animaux, conseiller les producteurs. Retour au bureau pour noter les résultats, préparer les commandes ou les rapports. Selon la saison, des semaines très chargées, au soleil comme sous la pluie.",
+   "comp": [
+    "Cultiver un petit potager ou suivre un petit élevage chez soi",
+    "Les calculs simples de coûts et de bénéfices",
+    "Les sciences de la vie et de la terre",
+    "Parler avec des producteurs pour comprendre leurs problèmes"
+   ],
+   "res": [
+    [
+     "FAO eLearning Academy, cours gratuits sur l'agriculture",
+     "https://elearning.fao.org/"
+    ],
+    [
+     "Page Agriculture de SYX Africa : financements et formations",
+     "#agriculture"
     ]
    ]
   },
@@ -504,6 +587,31 @@
      "Barreau du Cameroun, examen d'aptitude au stage 2026",
      "https://barreaucameroun.org/fr/wp-content/uploads/2026/02/COMMUNIQUE-EASA-2026-FRE.pdf"
     ]
+   ],
+   "bd": "dev",
+   "etapes": [
+    "Bac de n'importe quelle série, avec un bon niveau en français ou en anglais",
+    "Licence en droit (3 ans), en choisissant tôt entre droit privé et droit public",
+    "Master spécialisé (2 ans) : affaires, fiscalité, banque, numérique",
+    "Examen du barreau, concours de la magistrature, des impôts, des douanes ou de l'administration",
+    "Stage d'avocat d'environ 2 ans, ou école de formation de l'État"
+   ],
+   "jour": "Beaucoup de lecture : contrats, lois, décisions de justice. Des rendez-vous avec les clients, des courriers et des conclusions à rédiger, parfois une audience au tribunal. Les délais sont stricts et une virgule mal placée peut coûter cher.",
+   "comp": [
+    "Lire beaucoup et résumer ce qu'on a lu",
+    "Écrire sans fautes, de façon claire et ordonnée",
+    "Prendre la parole en public et débattre",
+    "Suivre l'actualité politique et économique"
+   ],
+   "res": [
+    [
+     "OHADA, textes du droit des affaires commun à 17 pays",
+     "https://www.ohada.org/"
+    ],
+    [
+     "Coursera, cours de droit d'universités du monde entier",
+     "https://www.coursera.org/"
+    ]
    ]
   },
   {
@@ -623,6 +731,31 @@
     [
      "Le360 Afrique, salaires d'un bac + 5 au Sénégal, novembre 2023",
      "https://afrique.le360.ma/economie/recruteur-informaticien-marketeur-auditeur-quel-salaire-pour-un-bac5-en-afrique_PYJG5L5RCFFCNK2PMXE6MD5RZE"
+    ]
+   ],
+   "bd": "eco",
+   "etapes": [
+    "Bac B, C, D, G ou ES",
+    "BTS ou licence en comptabilité, finance, marketing, logistique ou ressources humaines",
+    "Stages pendant chaque été, idéalement en banque, en cabinet ou en grande entreprise",
+    "Master spécialisé ou certification (DSCG, ACCA, CFA selon la voie)",
+    "Premier poste, puis montée vers chef comptable, chargé d'affaires ou responsable"
+   ],
+   "jour": "Des tableaux de chiffres, des factures, des rapports, des réunions avec les clients ou avec les autres services. En fin de mois et en fin d'année, la charge de travail explose. Les commerciaux, eux, passent la journée dehors à visiter des clients.",
+   "comp": [
+    "Excel ou Google Sheets, jusqu'aux tableaux croisés",
+    "Le calcul mental et les pourcentages",
+    "Vendre quelque chose, même petit, pour apprendre à convaincre",
+    "Tenir un cahier de comptes personnel"
+   ],
+   "res": [
+    [
+     "Khan Academy, finance et économie",
+     "https://fr.khanacademy.org/"
+    ],
+    [
+     "Coursera, comptabilité et finance (aide financière possible)",
+     "https://www.coursera.org/"
     ]
    ]
   },
@@ -744,6 +877,31 @@
      "Paylab Cameroun, salaire d'un ingénieur en génie civil (enquête)",
      "https://www.paylab.com/cm/salaryinfo/construction-real-estate/civil-engineer?lang=en"
     ]
+   ],
+   "bd": "sci",
+   "etapes": [
+    "Bac C ou E (F pour les techniciens)",
+    "Concours d'une école polytechnique ou d'ingénieurs, ou BTS, DUT ou HND (2 à 3 ans)",
+    "Stages sur chantier, en usine ou dans un bureau d'études",
+    "Diplôme d'ingénieur (bac + 5), ou licence professionnelle pour les techniciens",
+    "Premier poste, puis gestion de projet et inscription à l'ordre des ingénieurs selon le pays"
+   ],
+   "jour": "Entre le bureau et le terrain : calculs et plans sur ordinateur le matin, visite de chantier ou d'usine l'après-midi pour vérifier les travaux, régler un problème avec une équipe ou un fournisseur. La sécurité est une priorité de chaque instant.",
+   "comp": [
+    "Les maths et la physique du lycée, sans faire d'impasse",
+    "Le dessin technique ou un logiciel de dessin gratuit",
+    "Bricoler, démonter, réparer des objets simples",
+    "L'anglais technique"
+   ],
+   "res": [
+    [
+     "Khan Academy, physique et maths",
+     "https://fr.khanacademy.org/"
+    ],
+    [
+     "edX, cours d'ingénierie gratuits en mode audit",
+     "https://www.edx.org/"
+    ]
    ]
   },
   {
@@ -864,6 +1022,31 @@
      "AllAfrica (Camer.be), salaires des enseignants du supérieur par pays, août 2026",
      "https://fr.allafrica.com/stories/202608260520.html"
     ]
+   ],
+   "bd": "Tous",
+   "etapes": [
+    "Bac dans la série de la matière que vous voulez enseigner",
+    "Concours d'une école normale (ENI, ENS, ENSET), ou licence puis concours après la licence selon le pays",
+    "2 à 5 ans de formation avec des stages en classe",
+    "Affectation par l'État, souvent d'abord hors des grandes villes",
+    "Évolution par l'ancienneté, les concours internes, ou le doctorat pour l'université"
+   ],
+   "jour": "Plusieurs heures de cours devant des classes parfois très chargées, puis les corrections de copies, la préparation des leçons le soir, les réunions et les rencontres avec les parents. Beaucoup de voix, beaucoup de patience, et la joie de voir des élèves progresser.",
+   "comp": [
+    "Donner des cours de soutien à des plus jeunes",
+    "Parler clairement devant un groupe",
+    "Maîtriser parfaitement sa matière préférée",
+    "Organiser son temps et préparer à l'avance"
+   ],
+   "res": [
+    [
+     "Khan Academy, pour réviser toutes les matières",
+     "https://fr.khanacademy.org/"
+    ],
+    [
+     "Coursera, cours sur l'enseignement et la pédagogie",
+     "https://www.coursera.org/"
+    ]
    ]
   },
   {
@@ -968,7 +1151,32 @@
     "Je sais me faire un réseau et garder le contact avec les gens."
    ],
    "src": [],
-   "est": "Aucune enquête salariale fiable n'est publiée pour ces métiers dans nos pays. Les fourchettes ci-dessus sont estimées par SYX Africa à partir d'offres d'emploi publiées : prenez-les avec prudence."
+   "est": "Aucune enquête salariale fiable n'est publiée pour ces métiers dans nos pays. Les fourchettes ci-dessus sont estimées par SYX Africa à partir d'offres d'emploi publiées : prenez-les avec prudence.",
+   "bd": "Tous",
+   "etapes": [
+    "Bac de n'importe quelle série, avec une très bonne expression",
+    "Concours d'une école de journalisme ou de communication, ou licence en communication",
+    "Stages en rédaction, en agence ou en service communication dès la 1re année",
+    "Portfolio solide : articles, vidéos, campagnes, comptes animés",
+    "Premier emploi, piges ou activité indépendante, puis spécialisation"
+   ],
+   "jour": "Une conférence de rédaction ou une réunion le matin, puis du terrain : interviews, tournage, photos. L'après-midi, écriture, montage, publication et réponses aux messages. Les horaires changent avec l'actualité, et il faut souvent livrer dans l'heure.",
+   "comp": [
+    "Écrire un court article par semaine, même sur un blog",
+    "Filmer et monter des vidéos avec son téléphone",
+    "Animer une page sur les réseaux sociaux",
+    "Vérifier une information avant de la partager"
+   ],
+   "res": [
+    [
+     "Knight Center, cours de journalisme gratuits en ligne",
+     "https://journalismcourses.org/"
+    ],
+    [
+     "Coursera, communication et marketing digital",
+     "https://www.coursera.org/"
+    ]
+   ]
   },
   {
    "id": "lettres",
@@ -1085,7 +1293,32 @@
      "https://www.ilo.org/resource/news/does-investing-education-pay-african-youth"
     ]
    ],
-   "est": "Aucune enquête salariale fiable n'est publiée pour ces métiers dans nos pays. Les fourchettes ci-dessus sont estimées par SYX Africa à partir d'offres d'emploi publiées : prenez-les avec prudence."
+   "est": "Aucune enquête salariale fiable n'est publiée pour ces métiers dans nos pays. Les fourchettes ci-dessus sont estimées par SYX Africa à partir d'offres d'emploi publiées : prenez-les avec prudence.",
+   "bd": "Tous",
+   "etapes": [
+    "Bac de n'importe quelle série, surtout A",
+    "Licence en langues, lettres, psychologie, sociologie, histoire ou géographie",
+    "Choisir tôt une spécialité qui a un métier : traduction, géomatique, psychologie clinique, tourisme",
+    "Master ou concours d'une école de traduction et d'interprétation",
+    "Premier emploi en ONG, en entreprise, dans l'enseignement ou à l'international"
+   ],
+   "jour": "Selon le métier : traduire des documents toute la journée, mener des enquêtes et des entretiens sur le terrain, recevoir des patients, guider des touristes ou préparer des cours. Beaucoup de lecture et d'écriture dans presque tous les cas.",
+   "comp": [
+    "Lire un livre par mois et en faire un résumé",
+    "Pratiquer une langue étrangère chaque jour",
+    "Apprendre la bureautique et les bases du numérique",
+    "Écouter les autres et poser de bonnes questions"
+   ],
+   "res": [
+    [
+     "Duolingo, apprendre une langue gratuitement",
+     "https://www.duolingo.com/"
+    ],
+    [
+     "Coursera, psychologie et sciences sociales",
+     "https://www.coursera.org/"
+    ]
+   ]
   },
   {
    "id": "economie",
@@ -1194,7 +1427,420 @@
      "https://afrique.le360.ma/societe/cameroun-plus-de-diplomes-moins-demplois-lequation-que-le-gouvernement-ne-parvient-pas-a-resoudre_X7DRFRQWJRBT5ANHJ2AFP4GONA/"
     ]
    ],
-   "est": "Aucune enquête salariale fiable n'est publiée pour ces métiers dans nos pays. Les fourchettes ci-dessus sont estimées par SYX Africa à partir d'offres d'emploi publiées : prenez-les avec prudence."
+   "est": "Aucune enquête salariale fiable n'est publiée pour ces métiers dans nos pays. Les fourchettes ci-dessus sont estimées par SYX Africa à partir d'offres d'emploi publiées : prenez-les avec prudence.",
+   "bd": "eco",
+   "etapes": [
+    "Bac C, ou D avec un très bon niveau en maths",
+    "Classes préparatoires ou licence de maths, d'économie ou de statistique",
+    "Concours d'une école régionale de statistique (ISSEA à Yaoundé, ENSEA à Abidjan, ENSAE à Dakar)",
+    "Diplôme d'ingénieur des travaux statistiques (bac + 3) ou d'ingénieur statisticien économiste (bac + 5)",
+    "Premier poste à l'institut de statistique, en banque, en assurance ou dans un projet international"
+   ],
+   "jour": "Préparer des enquêtes, nettoyer et analyser des données sur ordinateur, écrire des notes et des rapports qui expliquent les chiffres, et présenter les résultats aux décideurs. Quelques missions de terrain pour suivre les enquêteurs.",
+   "comp": [
+    "Les maths du lycée, à fond, surtout les probabilités et les statistiques",
+    "Excel, puis un logiciel comme R ou Python",
+    "Lire l'actualité économique",
+    "Expliquer un graphique simplement"
+   ],
+   "res": [
+    [
+     "Khan Academy, statistiques et probabilités",
+     "https://fr.khanacademy.org/"
+    ],
+    [
+     "R for Data Science, livre gratuit en ligne (en anglais)",
+     "https://r4ds.hadley.nz/"
+    ]
+   ]
+  },
+  {
+   "id": "techniques",
+   "nom": "Métiers techniques et artisanat",
+   "ec": "inge",
+   "bd": "Tous",
+   "c": "#a04a00",
+   "acc": "On en parle peu sur les sites d'orientation, et pourtant un bon électricien, frigoriste ou mécanicien trouve souvent du travail plus vite qu'un licencié. Ces métiers s'apprennent en deux ou trois ans et permettent de créer son propre atelier.",
+   "pour": "Ceux qui aiment travailler de leurs mains, voir un résultat concret et veulent gagner leur vie assez vite.",
+   "bac": "Pas toujours besoin du bac : beaucoup de formations se font après la 3e (CAP), d'autres après un bac technique (F, TI) ou général (BTS).",
+   "sous": [
+    {
+     "n": "Électricité du bâtiment et solaire",
+     "quoi": "Installer et réparer l'électricité des maisons et des entreprises, poser des panneaux solaires.",
+     "met": "Électricien, installateur solaire, technicien de maintenance",
+     "b": 2,
+     "u": 2,
+     "dem": 3
+    },
+    {
+     "n": "Froid et climatisation",
+     "quoi": "Installer et dépanner les climatiseurs, les frigos et les chambres froides.",
+     "met": "Frigoriste, technicien en climatisation",
+     "b": 2,
+     "u": 2,
+     "dem": 3
+    },
+    {
+     "n": "Mécanique auto, moto et engins",
+     "quoi": "Diagnostiquer et réparer les véhicules, de plus en plus avec des outils électroniques.",
+     "met": "Mécanicien, électricien auto, diagnosticien",
+     "b": 1,
+     "u": 2,
+     "dem": 2
+    },
+    {
+     "n": "Bâtiment : maçonnerie, plomberie, carrelage",
+     "quoi": "Construire et finir les maisons, installer l'eau et les sanitaires.",
+     "met": "Maçon, plombier, carreleur, chef de chantier",
+     "b": 1,
+     "u": 2,
+     "dem": 2
+    },
+    {
+     "n": "Soudure, métallerie et menuiserie",
+     "quoi": "Fabriquer des portails, des charpentes, des meubles et des pièces sur mesure.",
+     "met": "Soudeur, métallier, menuisier, ébéniste",
+     "b": 1,
+     "u": 2,
+     "dem": 2
+    },
+    {
+     "n": "Couture, mode, coiffure et esthétique",
+     "quoi": "Créer des vêtements et prendre soin de l'apparence des clients.",
+     "met": "Couturier, styliste, coiffeur, esthéticienne",
+     "b": 1,
+     "u": 2,
+     "dem": 2
+    }
+   ],
+   "sal": [
+    [
+     "Ouvrier ou apprenti qualifié (CAP)",
+     "60 000 – 150 000",
+     "100 000 – 250 000"
+    ],
+    [
+     "Technicien salarié (BTS, bac + 2)",
+     "150 000 – 300 000",
+     "250 000 – 500 000"
+    ],
+    [
+     "Artisan indépendant avec une bonne clientèle",
+     "Variable au début",
+     "200 000 – 800 000 et plus"
+    ],
+    [
+     "Patron d'un atelier ou d'une petite entreprise qui emploie",
+     "—",
+     "Selon la taille, souvent plus qu'un cadre"
+    ]
+   ],
+   "plaf": [
+    "Apprenti ou ouvrier",
+    "Ouvrier qualifié ou technicien",
+    "Chef d'équipe, chef de chantier, artisan installé",
+    "Patron d'une entreprise de services ou d'un atelier qui forme à son tour des apprentis"
+   ],
+   "ouv": [
+    "Formation courte : on peut gagner sa vie en deux ou trois ans.",
+    "Le solaire et la climatisation explosent avec la chaleur et le manque d'électricité.",
+    "Avec peu de capital, on peut ouvrir son propre atelier.",
+    "Des certifications (électricité, soudure, froid) permettent de travailler sur les grands chantiers et à l'étranger."
+   ],
+   "lim": [
+    "Ces métiers sont souvent mal vus, à tort, par les familles.",
+    "Le travail est physique, parfois dangereux sans équipement de sécurité.",
+    "Dans l'informel, les revenus sont irréguliers et sans protection sociale.",
+    "Il faut se mettre à jour : les voitures, les climatiseurs et les installations deviennent électroniques."
+   ],
+   "verite": "Un artisan sérieux, ponctuel et honnête se fait vite un nom, car la concurrence est souvent peu fiable. Ajoutez un peu de gestion et de marketing sur WhatsApp, et votre atelier peut devenir une vraie entreprise.",
+   "test": [
+    "J'aime travailler avec mes mains et voir le résultat tout de suite.",
+    "Je démonte ou je répare souvent des objets à la maison.",
+    "Gagner ma vie rapidement compte beaucoup pour moi.",
+    "Un travail physique, debout, parfois dehors, ne me dérange pas.",
+    "Je respecte les règles de sécurité, même quand c'est pénible.",
+    "Avoir un jour mon propre atelier m'attire.",
+    "Je suis ponctuel et je tiens ma parole avec les clients.",
+    "Ce que pensent les autres d'un métier manuel ne m'arrête pas."
+   ],
+   "etapes": [
+    "Après la 3e : CAP ou formation professionnelle (2 à 3 ans), ou bac technique",
+    "Après le bac : BTS ou formation qualifiante dans un centre agréé",
+    "Apprentissage chez un patron ou dans une entreprise, pour la pratique",
+    "Certifications reconnues dans sa spécialité",
+    "Salarié, puis artisan indépendant, puis patron d'atelier"
+   ],
+   "jour": "On part chez le client ou sur le chantier dès le matin avec ses outils, on diagnostique la panne, on fait le devis, puis on répare ou on installe. Le soir, on achète les pièces pour le lendemain et on répond aux appels des clients. Les journées sont longues mais concrètes.",
+   "comp": [
+    "Observer un artisan au travail pendant les vacances",
+    "Les bases de l'électricité et de la mécanique au lycée",
+    "Faire un devis simple et compter son argent",
+    "Se présenter poliment et tenir ses délais"
+   ],
+   "res": [
+    [
+     "Coursera et edX, cours gratuits d'électricité et d'énergie solaire (mode audit)",
+     "https://www.edx.org/"
+    ],
+    [
+     "Page Entreprendre de SYX Africa",
+     "#entreprendre"
+    ]
+   ],
+   "src": [],
+   "est": "Ces métiers s'exercent souvent dans l'informel, et aucune enquête fiable n'existe : les fourchettes sont estimées par SYX Africa à partir d'offres d'emploi publiées et de témoignages d'artisans. Prenez-les avec prudence."
+  },
+  {
+   "id": "fonctionpublique",
+   "nom": "Fonction publique, défense et sécurité",
+   "ec": "droit",
+   "bd": "dev",
+   "c": "#3a4a20",
+   "acc": "Beaucoup de jeunes rêvent d'un concours de l'État pour la sécurité de l'emploi. C'est une vraie voie, mais les places sont rares, la concurrence est énorme, et il faut se méfier des faux concours et des intermédiaires.",
+   "pour": "Ceux qui veulent servir leur pays, aiment la discipline et l'organisation, et préfèrent la stabilité au risque.",
+   "bac": "Toutes séries selon le concours. Certains concours se passent après le bac, d'autres après la licence ou le master, avec souvent une limite d'âge.",
+   "sous": [
+    {
+     "n": "Administration générale",
+     "quoi": "Gérer les services de l'État, des ministères et des régions.",
+     "met": "Administrateur civil, attaché d'administration, secrétaire d'administration",
+     "b": 1,
+     "u": 2,
+     "dem": 1
+    },
+    {
+     "n": "Régies financières : impôts, douanes, trésor",
+     "quoi": "Collecter les impôts et les taxes, contrôler les marchandises, gérer l'argent public.",
+     "met": "Inspecteur ou contrôleur des impôts, des douanes, du trésor",
+     "b": 2,
+     "u": 3,
+     "dem": 1
+    },
+    {
+     "n": "Police et gendarmerie",
+     "quoi": "Protéger les personnes et les biens, enquêter, maintenir l'ordre.",
+     "met": "Gardien de la paix, inspecteur, commissaire, gendarme, officier",
+     "b": 1,
+     "u": 2,
+     "dem": 2
+    },
+    {
+     "n": "Armée",
+     "quoi": "Défendre le pays, dans des métiers très variés : santé, génie, transmissions, aviation.",
+     "met": "Soldat, sous-officier, officier (écoles militaires)",
+     "b": 1,
+     "u": 2,
+     "dem": 2
+    },
+    {
+     "n": "Diplomatie et relations internationales",
+     "quoi": "Représenter le pays à l'étranger et négocier avec les autres États.",
+     "met": "Diplomate, secrétaire des affaires étrangères",
+     "b": 0,
+     "u": 2,
+     "dem": 1
+    },
+    {
+     "n": "Collectivités et développement local",
+     "quoi": "Faire fonctionner les communes : état civil, urbanisme, services de base.",
+     "met": "Secrétaire général de mairie, agent de développement local",
+     "b": 1,
+     "u": 1,
+     "dem": 1
+    }
+   ],
+   "sal": [
+    [
+     "Agent de catégorie C ou B (après le bac)",
+     "80 000 – 200 000",
+     "150 000 – 300 000"
+    ],
+    [
+     "Cadre de catégorie A (licence ou master)",
+     "200 000 – 400 000",
+     "350 000 – 700 000"
+    ],
+    [
+     "Régies financières (impôts, douanes, trésor)",
+     "Grille de l'État, plus primes importantes",
+     "Parmi les mieux payés du public"
+    ],
+    [
+     "Officier de l'armée ou commissaire de police",
+     "Grille spéciale",
+     "Logement, soins et avantages en plus"
+    ]
+   ],
+   "plaf": [
+    "Agent ou élève d'une école de formation",
+    "Cadre, chef de bureau, officier subalterne",
+    "Directeur, chef de service, officier supérieur",
+    "Secrétaire général de ministère, ambassadeur, général, préfet"
+   ],
+   "ouv": [
+    "La sécurité de l'emploi, une retraite et souvent des avantages (logement, soins).",
+    "Les concours se repassent : beaucoup réussissent après deux ou trois tentatives.",
+    "Les écoles de l'État forment et paient souvent leurs élèves pendant la formation.",
+    "L'armée forme à des métiers techniques utiles après la carrière."
+   ],
+   "lim": [
+    "Très peu de places pour des dizaines de milliers de candidats.",
+    "Limites d'âge strictes : il ne faut pas attendre pour se présenter.",
+    "Les faux concours et les intermédiaires qui demandent de l'argent sont nombreux.",
+    "Les affectations se font partout dans le pays, et l'armée et la police imposent une discipline stricte."
+   ],
+   "verite": "Ne mettez jamais tous vos espoirs dans un seul concours. Préparez-le sérieusement, mais suivez en parallèle une formation qui vous donne un vrai métier. Et ne payez jamais personne pour « réussir » un concours : les vrais résultats sont publiés au journal officiel ou sur le site du ministère.",
+   "test": [
+    "Servir mon pays et l'intérêt général compte beaucoup pour moi.",
+    "J'accepte la discipline, les ordres et la hiérarchie.",
+    "La stabilité de l'emploi est plus importante pour moi qu'un gros salaire.",
+    "Je suis prêt à préparer un concours plusieurs années si nécessaire.",
+    "Être affecté n'importe où dans le pays ne me fait pas peur.",
+    "Je suis en bonne forme physique, ou prêt à le devenir.",
+    "Je reste honnête même quand on me propose de l'argent.",
+    "J'aime l'organisation, les règles claires et les procédures."
+   ],
+   "etapes": [
+    "Bac, et vérifier tôt les limites d'âge des concours visés",
+    "Licence ou master selon le concours (administration, droit, économie)",
+    "Préparation du concours : annales, culture générale, sport pour les corps en uniforme",
+    "Réussite au concours et formation à l'école de l'État (1 à 3 ans)",
+    "Première affectation, puis avancement par l'ancienneté et les concours internes"
+   ],
+   "jour": "Selon le corps : dossiers à traiter et réunions dans un ministère, contrôles à la frontière ou au port pour un douanier, patrouilles et enquêtes pour un policier, entraînement et missions pour un militaire. Les horaires sont fixes dans l'administration, et en service pour les corps en uniforme.",
+   "comp": [
+    "La culture générale : lire un journal chaque jour",
+    "Le sport, régulièrement, pour les concours en uniforme",
+    "Rédiger une note ou une synthèse claire",
+    "Travailler avec les annales des concours passés"
+   ],
+   "res": [
+    [
+     "Calendrier des concours sur SYX Africa",
+     "#calendrier"
+    ],
+    [
+     "Guide du bachelier sur SYX Africa",
+     "#bachelier"
+    ]
+   ],
+   "src": [],
+   "est": "Les salaires de la fonction publique suivent des grilles officielles qui changent d'un pays à l'autre et d'un corps à l'autre. Les fourchettes ci-dessus sont des ordres de grandeur estimés par SYX Africa. Vérifiez la grille de votre pays auprès du ministère de la Fonction publique."
   }
- ]
+ ],
+ "guide": {
+  "q": [
+   [
+    "J'aime résoudre des problèmes avec un ordinateur ou un téléphone.",
+    {
+     "informatique": 3,
+     "economie": 1,
+     "ingenierie": 1
+    }
+   ],
+   [
+    "J'ai envie d'aider et de soigner les personnes malades.",
+    {
+     "sante": 3,
+     "enseignement": 1
+    }
+   ],
+   [
+    "Les plantes, les animaux et la nature m'intéressent.",
+    {
+     "agriculture": 3,
+     "sante": 1
+    }
+   ],
+   [
+    "J'aime argumenter, défendre une idée et parler de justice.",
+    {
+     "droit": 3,
+     "fonctionpublique": 1,
+     "communication": 1
+    }
+   ],
+   [
+    "J'aime vendre, négocier et gérer l'argent.",
+    {
+     "gestion": 3,
+     "economie": 1,
+     "agriculture": 1
+    }
+   ],
+   [
+    "J'aime construire, réparer et voir un résultat concret.",
+    {
+     "ingenierie": 3,
+     "techniques": 3,
+     "agriculture": 1
+    }
+   ],
+   [
+    "J'aime expliquer les choses aux autres.",
+    {
+     "enseignement": 3,
+     "lettres": 1,
+     "sante": 1
+    }
+   ],
+   [
+    "J'aime écrire, filmer, créer ou raconter des histoires.",
+    {
+     "communication": 3,
+     "lettres": 2
+    }
+   ],
+   [
+    "Les langues, la lecture et la vie des sociétés me passionnent.",
+    {
+     "lettres": 3,
+     "communication": 1,
+     "droit": 1
+    }
+   ],
+   [
+    "Je suis à l'aise avec les maths et les chiffres.",
+    {
+     "economie": 3,
+     "ingenierie": 2,
+     "informatique": 2,
+     "gestion": 2
+    }
+   ],
+   [
+    "Servir l'État, porter un uniforme ou garantir la sécurité m'attire.",
+    {
+     "fonctionpublique": 3,
+     "droit": 1
+    }
+   ],
+   [
+    "Je veux apprendre un métier pratique et gagner ma vie assez vite.",
+    {
+     "techniques": 3,
+     "agriculture": 1,
+     "ingenierie": 1
+    }
+   ],
+   [
+    "Je rêve de créer ma propre entreprise.",
+    {
+     "gestion": 2,
+     "agriculture": 2,
+     "techniques": 2,
+     "informatique": 1,
+     "communication": 1
+    }
+   ],
+   [
+    "La biologie et la chimie sont parmi mes meilleures matières.",
+    {
+     "sante": 3,
+     "agriculture": 2
+    }
+   ]
+  ]
+ }
 }
