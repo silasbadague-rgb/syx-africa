@@ -388,9 +388,44 @@ footer .ft-bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10p
 .reflink{font-family:ui-monospace,Menlo,monospace;font-size:13.5px;background:#fff;border:1px dashed #b8c6dc;border-radius:8px;padding:8px 10px;word-break:break-all;margin:0}
 .ambth{list-style:none;margin:0;padding:0;display:grid;gap:8px}.ambth li{display:grid;gap:2px;font-size:13.5px}.ambth b{color:var(--navy)}
 .badgebox{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:24px;align-items:start;margin-top:12px}
-#bdg-c{width:100%;height:auto;border-radius:16px;box-shadow:0 10px 30px rgba(16,38,83,.18)}
+#bdg-c,#dl-c{width:100%;height:auto;border-radius:22px;box-shadow:0 14px 34px rgba(80,58,20,.16),0 2px 6px rgba(80,58,20,.08)}
 .refnote{margin-top:14px}
-@media(max-width:760px){.badgebox{grid-template-columns:minmax(0,1fr)}#bdg-c{order:-1}}
+/* attestation d'ambassadeur */
+.certbox{position:relative;width:100%;aspect-ratio:297/210;overflow:hidden;border-radius:6px;box-shadow:0 18px 40px rgba(80,58,20,.16),0 2px 6px rgba(80,58,20,.08);background:#FCF9F2;margin-top:12px}
+.certbox .cert{position:absolute;left:0;top:0;transform-origin:0 0;transform:scale(var(--k,.6))}
+.cert{width:1123px;height:794px;position:relative;overflow:hidden;color:#1C2333;font:15px/1.5 Inter,"Segoe UI",Roboto,Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact;text-align:center}
+.cert *{box-sizing:border-box}.cert p{max-width:none;margin:0}
+.ct-frame{position:absolute;inset:0;width:100%;height:100%}
+.ct-in{position:absolute;inset:70px 96px 66px;display:flex;flex-direction:column;align-items:center}
+.ct-top{width:100%;display:flex;justify-content:space-between;align-items:center;text-align:left}
+.ct-brand{display:flex;align-items:center;gap:12px}.ct-brand svg{width:46px;height:46px;flex:none}.ct-brand b{display:block;font-size:22px;font-weight:800;color:#102653;letter-spacing:-.01em;line-height:1.1}.ct-brand small{display:block;font-size:11px;color:#6B5A3A}
+.ct-no{text-align:right}.ct-no small{display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#8A6420;font-weight:700}.ct-no b{font-size:14px;letter-spacing:.06em;color:#1C2333}
+.ct-kick{margin-top:30px!important;font-size:12.5px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:#8A6420}
+.ct-title{font:700 50px/1.1 Georgia,"Times New Roman",serif;color:#1C2333;margin:8px 0 0;letter-spacing:.005em;font-stretch:normal}
+.ct-orn{display:flex;align-items:center;gap:10px;margin:14px 0 10px}.ct-orn i{display:block;width:120px;height:1.5px;background:linear-gradient(90deg,transparent,#C9952F)}.ct-orn i:last-child{transform:scaleX(-1)}.ct-orn span{width:10px;height:10px;background:#C9952F;transform:rotate(45deg);box-shadow:0 0 0 3px #FCF9F2,0 0 0 4px #C9952F}
+.ct-aw{font:italic 17px Georgia,"Times New Roman",serif;color:#5E5A52}
+.ct-name{font:italic 700 44px/1.15 Georgia,"Times New Roman",serif;color:#102653;margin-top:4px!important;padding:0 40px 6px;border-bottom:1.5px solid #C9952F;min-width:420px}
+.ct-txt{margin-top:20px!important;max-width:800px!important;font-size:15.5px;line-height:1.65;color:#2E3340}
+.ct-chips{list-style:none;padding:0;margin:22px 0 0;display:flex;gap:10px;justify-content:center}
+.ct-chips li{display:flex;align-items:baseline;gap:7px;padding:7px 14px;border:1px solid #E2D2AE;border-radius:999px;background:rgba(255,255,255,.75);font-size:13px;color:#4A4536}.ct-chips b{font-size:16px;color:#1C2333}.ct-chips li.pt{background:#102653;border-color:#102653;color:#F3DFA8}.ct-chips li.pt b{color:#fff}
+.ct-foot{margin-top:auto;width:100%;display:grid;grid-template-columns:1fr 150px 1fr;align-items:end;gap:20px}
+.ct-fait{text-align:left;display:grid;gap:12px}.ct-fait p{font-size:14px;color:#2E3340;line-height:1.5}
+.ct-qr{display:flex;align-items:center;gap:10px;max-width:300px}.ct-qr svg{flex:none;background:#fff;padding:4px;border:1px solid #E2D2AE;border-radius:6px;box-sizing:content-box}.ct-qr span{font-size:10.5px;line-height:1.4;color:#6B6455}
+.ct-seal{width:150px;height:150px;filter:drop-shadow(0 4px 6px rgba(90,60,10,.25))}
+.ct-sig{display:grid;justify-items:center;text-align:center}.ct-sigbox{height:74px;width:240px;border-bottom:1px solid #1C2333;display:flex;align-items:flex-end;justify-content:center;margin-bottom:8px}
+.ct-sigimg{max-height:100px;max-width:240px;mix-blend-mode:multiply;margin-bottom:-18px}.ct-sigph{font:italic 26px Georgia,serif;color:#c9c1ad;margin-bottom:8px}
+.ct-sig b{font-size:14.5px;color:#1C2333}.ct-sig span{font-size:12.5px;color:#5E5A52}
+.ct-wm{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-24deg);font:800 140px/1 Inter,Arial,sans-serif;letter-spacing:.08em;color:rgba(176,42,42,.08);pointer-events:none;white-space:nowrap}
+.dl-asl{display:grid;gap:4px;font-weight:600;font-size:15px;flex:1 1 300px;max-width:440px}.certtools{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:12px}
+.seg{display:inline-flex;border:1px solid #d9cfba;border-radius:999px;overflow:hidden}.seg button{font:inherit;font-size:14px;border:0;background:#fff;padding:8px 14px;cursor:pointer;color:#3a3a3a}.seg button[aria-pressed=true]{background:#102653;color:#fff}
+#cprint{display:none}
+@media print{@page{size:A4 landscape;margin:0}
+ body.cprint>*:not(#cprint){display:none!important}
+ body.cprint{background:#fff!important;margin:0}
+ body.cprint #cprint{display:block}
+ body.cprint #cprint .cert{width:297mm;height:210mm;transform:none}
+ body.cprint #cprint .ct-frame{width:297mm;height:210mm}}
+@media(max-width:760px){.badgebox{grid-template-columns:minmax(0,1fr)}#bdg-c,#dl-c{order:-1}}
 /* ===== Téléphone ===== */
 .burger,.drawer,.bbar,.fbtn,.hm-more{display:none}
 @media(max-width:760px){
@@ -1008,6 +1043,7 @@ footer #share:hover{background:#DDA52B!important;color:#102653!important;border-
 
 .vamb{margin:6px 0 10px;max-width:760px;padding:18px 20px;border:1px solid #e3e9f4;border-left:4px solid #DDA52B;border-radius:14px;background:#fff}
 .vamb h4{margin:0 0 6px}.vamb-f{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}.vamb-f .si{flex:1 1 220px;text-transform:uppercase}
+.vamb-id{display:flex;gap:12px;align-items:center}.vamb-id img{border-radius:8px;object-fit:cover;flex:none;border:2px solid #fff}
 .vamb-r{margin:12px 0 0;padding:10px 14px;border-radius:10px;font-weight:600}.vamb-r.ok{background:#e8f6ee;color:#14532d}.vamb-r.no{background:#fdecec;color:#8a1c1c}.vamb-r.warn{background:#fff6e0;color:#7a4b00}
 
 .bdg-ph{display:grid;gap:8px}.bdg-ph .lbl{font-weight:600;font-size:15px}.bdg-phb{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.bdg-phb .btn{cursor:pointer}
@@ -2529,6 +2565,40 @@ footer #share:hover{background:#DDA52B!important;color:#102653!important;border-
   </div>
  </div>
 </section>
+<section class="view" id="v-delivrer">
+ <div class="w pagehead"><p class="kick"><span class="fr">Réservé au fondateur</span><span class="en">For the founder</span></p><h1><span class="fr">Délivrer une carte ou une attestation</span><span class="en">Issue a card or a certificate</span></h1><p class="dek"><span class="fr">Cette page fabrique les vraies cartes et attestations, sans la mention « aperçu », à partir de ce que vous avez enregistré dans l'espace d'administration. Ce qui n'y est pas enregistré ne peut pas être délivré, et tout ce qui est délivré peut être vérifié sur le site.</span><span class="en">This page produces the real cards and certificates, without the "preview" mark, from what you recorded in the admin area. Nothing that is not recorded there can be issued, and everything issued can be checked on the site.</span></p></div>
+ <div class="w sec" style="padding-top:8px">
+  <ol class="ambsteps">
+   <li><b><span class="fr">Vous acceptez la candidature</span><span class="en">You accept the application</span></b><span class="fr">Dans /admin, « Points et niveaux des ambassadeurs », ajoutez la personne à la liste « Ambassadeurs validés » : nom, ville, pays, photo, dates et un code unique, par exemple SYX-TD-0001. Publiez.</span><span class="en">In /admin, "Ambassador points and levels", add the person to the "Approved ambassadors" list: name, city, country, photo, dates and a unique code, for example SYX-TD-0001. Publish.</span></li>
+   <li><b><span class="fr">Vous téléchargez sa carte</span><span class="en">You download their card</span></b><span class="fr">Choisissez la personne ci-dessous, puis téléchargez la carte et envoyez-la par e-mail ou WhatsApp. Le QR code de la carte affiche son nom et sa photo à quiconque le scanne.</span><span class="en">Choose the person below, then download the card and send it by email or WhatsApp. The card's QR code shows their name and photo to anyone who scans it.</span></li>
+   <li><b><span class="fr">Le niveau est atteint</span><span class="en">A level is reached</span></b><span class="fr">Dans la même fiche de /admin, ajoutez une ligne à « Attestations délivrées » avec le numéro, le code de l'ambassadeur, le niveau, les dates et les chiffres de son activité. Publiez.</span><span class="en">In the same /admin entry, add a line to "Certificates issued" with the number, the ambassador's code, the level, the dates and their activity figures. Publish.</span></li>
+   <li><b><span class="fr">Vous signez et envoyez le PDF</span><span class="en">You sign and send the PDF</span></b><span class="fr">Choisissez l'attestation ci-dessous, ajoutez votre signature une fois pour toutes, puis « Enregistrer en PDF ». Pour annuler une attestation, cochez « Annulée » dans /admin.</span><span class="en">Choose the certificate below, add your signature once and for all, then "Save as PDF". To revoke a certificate, tick "Revoked" in /admin.</span></li>
+  </ol>
+  <h2 style="font-size:24px;margin-top:8px"><span class="fr">Carte d'ambassadeur</span><span class="en">Ambassador card</span></h2>
+  <p class="muted" id="dl-empty" hidden><span class="fr">Aucun ambassadeur validé pour l'instant. Ajoutez-en un dans /admin, « Points et niveaux des ambassadeurs », puis rechargez cette page une fois la modification publiée.</span><span class="en">No approved ambassador yet. Add one in /admin, "Ambassador points and levels", then reload this page once the change is published.</span></p>
+  <div class="badgebox" id="dl-card" hidden>
+   <div class="alf">
+    <label><span class="fr">Ambassadeur</span><span class="en">Ambassador</span><select class="si" id="dl-amb"></select></label>
+    <p class="muted sm" id="dl-info"></p>
+    <div class="bdg-phb"><label class="btn ghost"><span class="fr">Utiliser une autre photo</span><span class="en">Use another photo</span><input type="file" id="dl-ph" accept="image/*" hidden></label></div>
+    <p class="muted sm"><span class="fr">La photo vient de la fiche dans /admin. Une autre photo choisie ici ne sert que pour cette carte et ne quitte pas votre appareil.</span><span class="en">The photo comes from the /admin entry. Another photo chosen here is only used for this card and stays on your device.</span></p>
+    <button class="btn" type="button" id="dl-dl"><span class="fr">Télécharger la carte (PNG)</span><span class="en">Download the card (PNG)</span></button>
+    <p class="muted" id="dl-msg" aria-live="polite"></p>
+   </div>
+   <canvas id="dl-c" width="1012" height="638" aria-label="Carte d'ambassadeur / Ambassador card"></canvas>
+  </div>
+  <h2 style="font-size:24px;margin-top:36px"><span class="fr">Attestation</span><span class="en">Certificate</span></h2>
+  <p class="muted" id="dl-aempty" hidden><span class="fr">Aucune attestation enregistrée pour l'instant. Ajoutez-en une dans /admin, « Points et niveaux des ambassadeurs », « Attestations délivrées ».</span><span class="en">No certificate recorded yet. Add one in /admin, "Ambassador points and levels", "Certificates issued".</span></p>
+  <div id="dl-att" hidden>
+   <div class="certtools"><label class="dl-asl"><span class="fr">Attestation à délivrer</span><span class="en">Certificate to issue</span><select class="si" id="dl-asel"></select></label>
+    <label class="btn ghost"><span class="fr">Ma signature (image)</span><span class="en">My signature (image)</span><input type="file" id="dl-sig" accept="image/*" hidden></label><button class="lnk" type="button" id="dl-sigx" hidden><span class="fr">Retirer la signature</span><span class="en">Remove signature</span></button>
+    <button class="btn" type="button" id="dl-print"><span class="fr">Enregistrer en PDF</span><span class="en">Save as PDF</span></button></div>
+   <p class="muted sm"><span class="fr">Votre signature reste dans ce navigateur et n'est jamais publiée sur le site. Sans elle, l'attestation garde une ligne vide à signer à la main. Dans la fenêtre d'impression, choisissez « Enregistrer au format PDF ».</span><span class="en">Your signature stays in this browser and is never published on the site. Without it, the certificate keeps a blank line to sign by hand. In the print window, choose "Save as PDF".</span></p>
+   <p class="note" id="dl-awarn" hidden></p>
+   <div class="certbox" id="dl-cert"></div>
+  </div>
+ </div>
+</section>
 <section class="view" id="v-favoris">
  <div class="w pagehead"><p class="kick"><span class="fr">Votre espace</span><span class="en">Your space</span></p><h1><span class="fr">Mes favoris</span><span class="en">My saved items</span></h1><p class="dek"><span class="fr">Les opportunités que vous avez enregistrées, avec leur vrai coût et vos étapes de candidature à cocher.</span><span class="en">The opportunities you saved, with their real cost and your application steps to tick.</span></p></div>
  <div class="w sec">
@@ -2651,12 +2721,17 @@ footer #share:hover{background:#DDA52B!important;color:#102653!important;border-
     <label><span class="fr">Prénom et nom</span><span class="en">First and last name</span><input class="si" id="bdg-n" maxlength="40" value="Amina Mahamat"></label>
     <label><span class="fr">Ville</span><span class="en">City</span><input class="si" id="bdg-v" maxlength="30" value="N'Djamena"></label>
     <label><span class="fr">Nationalité</span><span class="en">Nationality</span><select class="si" id="bdg-p"></select></label>
+    <label><span class="fr">Titre sur la carte</span><span class="en">Title on the card</span><select class="si" id="bdg-g"><option value="">Ambassadeur / Ambassador</option><option value="f">Ambassadrice / Ambassador</option></select></label>
     <div class="bdg-ph"><span class="lbl"><span class="fr">Photo (visage bien visible, fond clair)</span><span class="en">Photo (face clearly visible, plain background)</span></span><div class="bdg-phb"><label class="btn ghost"><span class="fr">Choisir une photo</span><span class="en">Choose a photo</span><input type="file" id="bdg-ph" accept="image/*" hidden></label><label class="btn ghost bdg-cam"><span class="fr">Prendre une photo</span><span class="en">Take a photo</span><input type="file" id="bdg-cam" accept="image/*" capture="user" hidden></label><button class="lnk" type="button" id="bdg-phx" hidden><span class="fr">Retirer</span><span class="en">Remove</span></button></div><div class="bdg-adj" id="bdg-adj" hidden><label><span class="fr">Zoom</span><span class="en">Zoom</span><input type="range" id="bdg-z" min="1" max="2.5" step="0.05" value="1"></label><label><span class="fr">Cadrage vertical</span><span class="en">Vertical framing</span><input type="range" id="bdg-y" min="-1" max="1" step="0.05" value="0"></label></div><p class="muted sm"><span class="fr">La photo est recadrée et compressée sur votre appareil, et n'est envoyée nulle part. Au lancement des comptes, elle sera jointe à votre profil d'ambassadeur.</span><span class="en">The photo is cropped and compressed on your device and is not sent anywhere. When accounts open, it will be attached to your ambassador profile.</span></p></div>
     <button class="btn ghost" type="button" id="bdg-dl"><span class="fr">Télécharger l'aperçu (PNG)</span><span class="en">Download the preview (PNG)</span></button>
     <p class="muted" id="bdg-msg" aria-live="polite"></p>
    </form>
    <canvas id="bdg-c" width="1012" height="638" aria-label="Carte d'ambassadeur / Ambassador card"></canvas>
   </div>
+  <h3 style="margin-top:36px"><span class="fr">L'attestation d'ambassadeur</span><span class="en">The ambassador certificate</span></h3>
+  <p class="muted"><span class="fr">Voici à quoi ressemble l'attestation à chaque niveau. Les chiffres sont fictifs : la vraie attestation reprend l'activité réelle de l'ambassadeur, porte un numéro que chacun peut vérifier sur le site, et la signature du fondateur.</span><span class="en">This is what the certificate looks like at each level. The figures are fictitious: the real certificate shows the ambassador's actual activity, carries a number anyone can check on the site, and the founder's signature.</span></p>
+  <div class="certtools"><div class="seg" id="cert-lv" role="group" aria-label="Niveau / Level"><button type="button" data-i="0" aria-pressed="true"><span class="fr">Niveau 1</span><span class="en">Level 1</span></button><button type="button" data-i="1" aria-pressed="false"><span class="fr">Niveau 2</span><span class="en">Level 2</span></button><button type="button" data-i="2" aria-pressed="false"><span class="fr">Niveau 3</span><span class="en">Level 3</span></button></div><button class="btn ghost" type="button" id="cert-dl"><span class="fr">Télécharger l'exemple (PDF)</span><span class="en">Download the example (PDF)</span></button></div>
+  <div class="certbox" id="cert-ex"></div>
   <h3 style="margin-top:36px"><span class="fr">Comment le site sait si un filleul compte</span><span class="en">How the site knows whether a referral counts</span></h3>
   <div class="prose"><p class="fr">Tout est enregistré automatiquement par le système de comptes, sans rien à déclarer. Quand une personne s'inscrit avec le lien de l'ambassadeur, elle apparaît <b>en attente</b>. Elle devient <b>confirmée</b> dès qu'elle saisit le code reçu par e-mail, ce qui prouve que l'adresse existe. Elle devient <b>active</b> si elle se reconnecte au moins deux fois au cours des 30 jours qui suivent son inscription, d'après la date de dernière connexion que le système garde pour chaque compte. Seules les inscriptions actives rapportent des points, et l'ambassadeur voit l'état de chacune dans son tableau de bord.</p><p class="en">Everything is recorded automatically by the account system, with nothing to declare. When someone signs up through the ambassador's link, they appear as <b>pending</b>. They become <b>confirmed</b> once they enter the code received by email, which proves the address exists. They become <b>active</b> if they sign in again at least twice in the 30 days after signing up, based on the last sign-in date the system keeps for each account. Only active sign-ups earn points, and ambassadors see the status of each one on their dashboard.</p></div>
   <h3 style="margin-top:36px"><span class="fr">Le tableau de bord du fondateur</span><span class="en">The founder's dashboard</span></h3>
@@ -2902,7 +2977,7 @@ const PAGES = [
  ["agriculture",["Agriculture","Agriculture"]],["guides",["Guides pratiques","Guides"]],["ressources",["FAQ","FAQ"]],["assistant",["Assistant IA","AI assistant"]],["apropos",["À propos","About"]],["contact",["Contact","Contact"]]
 ];
 
-const HIDDEN = [["aide",["Aide","Help"]],["reglement",["Règlement des ambassadeurs","Ambassador rules"]],["bachelier",["Guide du bachelier","Guide for new graduates"]],["calendrier",["Calendrier des concours","Exam calendar"]],["compte",["Mon compte","My account"]],["favoris",["Mes favoris","My saved items"]],["candidatures",["Mes candidatures","My applications"]],["gagnants",["Lettres et CV gagnants","Winning letters and CVs"]],["verification",["Comment nous vérifions","How we check"]],["confidentialite",["Confidentialité","Privacy"]],["conditions",["Conditions d'utilisation","Terms of use"]],["signaler",["Signaler un problème","Report a problem"]],["charte",["Charte de fiabilité","Reliability charter"]],["resultats",["Nos résultats","Our results"]],["ambassadeurs",["Ambassadeurs","Ambassadors"]]];
+const HIDDEN = [["aide",["Aide","Help"]],["delivrer",["Délivrer une carte ou une attestation","Issue a card or a certificate"]],["reglement",["Règlement des ambassadeurs","Ambassador rules"]],["bachelier",["Guide du bachelier","Guide for new graduates"]],["calendrier",["Calendrier des concours","Exam calendar"]],["compte",["Mon compte","My account"]],["favoris",["Mes favoris","My saved items"]],["candidatures",["Mes candidatures","My applications"]],["gagnants",["Lettres et CV gagnants","Winning letters and CVs"]],["verification",["Comment nous vérifions","How we check"]],["confidentialite",["Confidentialité","Privacy"]],["conditions",["Conditions d'utilisation","Terms of use"]],["signaler",["Signaler un problème","Report a problem"]],["charte",["Charte de fiabilité","Reliability charter"]],["resultats",["Nos résultats","Our results"]],["ambassadeurs",["Ambassadeurs","Ambassadors"]]];
 const NIVEAUX = {Tous:["Tous","All"],Licence:["Licence","Bachelor's"],Master:["Master","Master's"],Doctorat:["Doctorat","PhD"],Leadership:["Leadership","Leadership"],Lycée:["Lycée","Secondary school"]};
 
 /* Pays africains : francophones d'abord. Un élément sans "pays" est ouvert à toute l'Afrique. */
@@ -5540,7 +5615,7 @@ const applyData = d => {
   if (d.citations && d.citations.length) { fill(QUOTES, d.citations.map(x => [x.texte_fr, x.texte_en || x.texte_fr, two(x, 'auteur'), two(x, 'contexte')])); qi = dayNo() % QUOTES.length; }
   if (d.gagnants) fill(GAGNANTS, d.gagnants.map(x => ({doc: x.document || 'lettre', type: x.type || 'bourse', prog: x.programme || '', annee: x.annee || '', pays: x.pays || '', domaine: two(x, 'domaine'), conseil: two(x, 'conseil'), f: x.fichier || ''})));
   if (d.temoignages) TEMOIGNAGES = d.temoignages;
-  if (d.ambassadeurs && d.ambassadeurs.niveaux) { AMB = d.ambassadeurs; try { drawTiers(); } catch (e) {} }
+  if (d.ambassadeurs && d.ambassadeurs.niveaux) { AMB = d.ambassadeurs; try { drawTiers(); drawDeliv(); const v = $('#vamb-c'); if (v && v.value) vambCheck(v.value); } catch (e) {} }
   if (d.site && d.site.mise_a_jour_fr) { MAJ[0] = d.site.mise_a_jour_fr; MAJ[1] = d.site.mise_a_jour_en || d.site.mise_a_jour_fr; }
   if (d['lexique-actualites']) fill(NLEX, d['lexique-actualites'].filter(x => !x.masquer).map(x => ({t: two(x, 'terme'), v: (x.variantes || []).map(v => typeof v === 'string' ? v : v.mot), d: x.definition_fr ? two(x, 'definition') : null})));
   if (d['lexique-reglages']) { LEX_SET.seuil = +d['lexique-reglages'].seuil || 3; LEX_SET.ignores = (d['lexique-reglages'].ignores || []).map(v => typeof v === 'string' ? v : v.mot); }
@@ -5599,45 +5674,85 @@ document.querySelectorAll('.page > aside:not(.tool)').forEach(a => {
   [3, 5, 6, 7].forEach(i => kids[i] && kids[i].classList.add('hm'));
   if (kids[4]) { const d = document.createElement('div'); d.className = 'hm-more'; d.innerHTML = '<button type="button" class="btn ghost"><span class="fr">Voir plus</span><span class="en">See more</span></button>'; kids[4].after(d); d.querySelector('button').addEventListener('click', () => home.classList.add('more')); } }
 drawBbar();
-/* ===== Programme ambassadeurs : carte (aperçu) et lien de parrainage ===== */
-const drawBadge = () => {
-  const c = $('#bdg-c'); if (!c || !c.getContext) return; const x = c.getContext('2d'); if (!x) return;
-  const W = c.width, H = c.height, en = lang === 'en', cc = $('#bdg-p').value || 'TD', F = 'Inter, Arial, sans-serif';
-  const nom = ($('#bdg-n').value || '').trim() || (en ? 'Your name' : 'Votre nom'), ville = ($('#bdg-v').value || '').trim(), pn = T((PAYS.find(p => p[0] === cc) || [0, ['', '']])[1]);
+/* ===== Programme ambassadeurs : carte (aperçu public et carte officielle) ===== */
+const CARD_W = 1012, CARD_H = 638, CARD_K = 2;
+const CARD_C = {paper: '#FBF7EE', paper2: '#F3EAD6', ink: '#1C2333', soft: '#5E5A52', gold: '#C9952F', gold2: '#DDA52B', goldInk: '#8A6420', navy: '#102653', line: '#E4D6B8'};
+const flagImgs = {};
+const flagImg = cc => flagImgs[cc] || (flagImgs[cc] = new Promise(r => { if (!FLAGS[cc]) return r(null); const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = 'data:image/svg+xml,' + encodeURIComponent(FLAGS[cc]); }));
+const paysNom = cc => T((PAYS.find(p => p[0] === cc) || [0, [cc || '', cc || '']])[1]);
+const moisAn = (d, en) => { const t = d ? new Date(String(d).slice(0, 10) + 'T12:00:00') : new Date(); return isNaN(t) ? '' : t.toLocaleDateString(en ? 'en-GB' : 'fr-FR', {month: 'long', year: 'numeric'}); };
+/* d : {nom, ville, pays, genre, code, depuis, jusqu_au, photo (Image)} ; preview : filigrane « Aperçu, non valide » */
+const drawCard = async (c, d, preview) => {
+  if (!c || !c.getContext) return; const x = c.getContext('2d'); if (!x) return;
+  const fl = await flagImg(d.pays);
+  if (c.width !== CARD_W * CARD_K) { c.width = CARD_W * CARD_K; c.height = CARD_H * CARD_K; }
+  const W = CARD_W, H = CARD_H, en = lang === 'en', C = CARD_C, F = 'Inter, "Segoe UI", Roboto, Arial, sans-serif', M = 56;
   const rr = (X, Y, w, h, r) => { x.beginPath(); if (x.roundRect) x.roundRect(X, Y, w, h, r); else x.rect(X, Y, w, h); };
-  const fit = (t, mw) => { while (t.length > 3 && x.measureText(t).width > mw) t = t.slice(0, -2) + '…'; return t; };
-  x.clearRect(0, 0, W, H); x.save(); rr(0, 0, W, H, 34); x.clip();
-  const g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#102653'); g.addColorStop(.6, '#16336b'); g.addColorStop(1, '#1d3f80'); x.fillStyle = g; x.fillRect(0, 0, W, H);
-  x.lineWidth = 2; x.strokeStyle = 'rgba(221,165,43,.35)'; x.beginPath(); x.arc(W + 180 - 310, -220 + 310, 310, 0, Math.PI * 2); x.stroke();
-  x.lineWidth = 1; x.strokeStyle = 'rgba(255,255,255,.12)'; x.beginPath(); x.arc(W + 120 - 250, -160 + 250, 250, 0, Math.PI * 2); x.stroke();
-  x.fillStyle = '#DDA52B'; x.fillRect(0, H - 14, W, 14);
-  /* logo */
-  x.beginPath(); x.arc(88, 80, 32, 0, Math.PI * 2); x.fillStyle = '#fff'; x.fill();
-  x.save(); x.translate(88 - 18, 80 - 18); const s = 36 / 100; x.scale(s, s); x.strokeStyle = '#102653'; x.lineWidth = 17; x.lineCap = 'butt';
+  const fit = (t, mw) => { t = String(t); while (t.length > 3 && x.measureText(t).width > mw) t = t.slice(0, -2) + '…'; return t; };
+  const sp = (t, n = 1) => String(t).toUpperCase().split('').join(String.fromCharCode(8202).repeat(n));
+  x.setTransform(CARD_K, 0, 0, CARD_K, 0, 0); x.clearRect(0, 0, W, H); x.save(); rr(0, 0, W, H, 30); x.clip();
+  /* fond ivoire, guillochis et rosace */
+  const g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, C.paper); g.addColorStop(1, C.paper2); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  x.lineWidth = .8; x.strokeStyle = 'rgba(201,149,47,.13)';
+  for (let k = 0; k < 26; k++) { x.beginPath(); for (let X = 0; X <= W; X += 6) { const Y = 150 + k * 17 + Math.sin(X / 58 + k * .55) * 14 + Math.sin(X / 23 + k) * 3; X ? x.lineTo(X, Y) : x.moveTo(X, Y); } x.stroke(); }
+  x.save(); x.translate(W - M - 74, 262); x.strokeStyle = 'rgba(201,149,47,.16)'; x.lineWidth = 1;
+  for (let k = 0; k < 36; k++) { x.rotate(Math.PI / 36); x.beginPath(); x.ellipse(0, 0, 150, 52, 0, 0, Math.PI * 2); x.stroke(); } x.restore();
+  /* frise du haut : triangles alternés or et marine */
+  for (let X = 0, k = 0; X < W; X += 18, k++) { x.fillStyle = k % 2 ? C.navy : C.gold2; x.beginPath(); x.moveTo(X, 0); x.lineTo(X + 18, 0); x.lineTo(X + 9, 12); x.closePath(); x.fill(); }
+  /* en-tête */
+  x.beginPath(); x.arc(M + 28, 70, 28, 0, Math.PI * 2); x.fillStyle = C.navy; x.fill();
+  x.save(); x.translate(M + 28 - 15, 70 - 15); x.scale(.3, .3); x.strokeStyle = '#fff'; x.lineWidth = 17;
   x.beginPath(); x.moveTo(6, 94); x.lineTo(78, 22); x.stroke(); x.beginPath(); x.moveTo(8, 8); x.lineTo(38, 40); x.moveTo(58, 62); x.lineTo(92, 94); x.stroke();
-  x.fillStyle = '#102653'; x.beginPath(); x.moveTo(58, 6); x.lineTo(94, 6); x.lineTo(94, 42); x.closePath(); x.fill(); x.restore();
-  x.textBaseline = 'middle'; x.fillStyle = '#fff'; x.font = `800 38px ${F}`; x.fillText('SYX Africa', 138, 82);
-  x.fillStyle = '#DDA52B'; x.font = `800 18px ${F}`; x.textAlign = 'right'; const role = en ? 'AMBASSADOR' : 'AMBASSADEUR'; x.fillText(role.split('').join(String.fromCharCode(8202)), W - 56, 68); x.textAlign = 'left';
+  x.fillStyle = C.gold2; x.beginPath(); x.moveTo(58, 6); x.lineTo(94, 6); x.lineTo(94, 42); x.closePath(); x.fill(); x.restore();
+  x.textBaseline = 'alphabetic'; x.fillStyle = C.navy; x.font = `800 32px ${F}`; x.fillText('SYX Africa', M + 72, 72);
+  x.fillStyle = C.goldInk; x.font = `700 12px ${F}`; x.fillText(sp(en ? 'Official ambassador programme' : 'Programme officiel des ambassadeurs'), M + 73, 94);
+  const role = d.genre === 'f' ? (en ? 'Ambassador' : 'Ambassadrice') : (en ? 'Ambassador' : 'Ambassadeur');
+  x.font = `800 16px ${F}`; const rt = sp(role, 2), rw = x.measureText(rt).width + 40; rr(W - M - rw, 50, rw, 40, 20); x.fillStyle = C.navy; x.fill();
+  x.fillStyle = '#fff'; x.textAlign = 'center'; x.fillText(rt, W - M - rw / 2, 76); x.textAlign = 'left';
+  x.fillStyle = C.gold; x.fillRect(M, 122, W - 2 * M, 1.5);
   /* photo */
-  const PX = 56, PY = 178, PW = 200, PH = 240;
-  if (badgePhoto) { x.save(); rr(PX, PY, PW, PH, 18); x.clip(); x.drawImage(badgePhoto, PX, PY, PW, PH); x.restore(); x.lineWidth = 3; x.strokeStyle = '#fff'; rr(PX, PY, PW, PH, 18); x.stroke(); }
-  else { x.setLineDash([8, 7]); x.lineWidth = 2; x.strokeStyle = 'rgba(255,255,255,.45)'; rr(PX, PY, PW, PH, 18); x.stroke(); x.setLineDash([]); x.fillStyle = 'rgba(255,255,255,.7)'; x.font = `500 17px ${F}`; x.textAlign = 'center'; x.fillText(en ? 'Your photo' : 'Votre photo', PX + PW / 2, PY + PH / 2 - 11); x.font = `400 14px ${F}`; x.fillText(en ? 'add it in the form' : 'ajoutez-la ci-contre', PX + PW / 2, PY + PH / 2 + 13); x.textAlign = 'left'; }
-  /* informations */
-  const IX = 296, IW = W - IX - 56;
-  x.fillStyle = '#fff'; let f = 42; x.font = `800 ${f}px ${F}`; while (x.measureText(nom).width > IW && f > 24) { f -= 2; x.font = `800 ${f}px ${F}`; } x.fillText(fit(nom, IW), IX, 212);
-  x.font = `500 21px ${F}`; x.fillStyle = 'rgba(255,255,255,.85)'; if (ville) x.fillText(fit(ville, IW), IX, 262);
-  const natL = en ? 'Nationality: ' : 'Nationalité : '; x.font = `500 20px ${F}`; x.fillStyle = 'rgba(255,255,255,.7)'; x.fillText(natL, IX + 38, 300); const nw = x.measureText(natL).width; x.font = `700 20px ${F}`; x.fillStyle = '#fff'; x.fillText(fit(pn, IW - 38 - nw), IX + 38 + nw, 300);
-  const d = new Date(), mois = d.toLocaleDateString(en ? 'en-GB' : 'fr-FR', {month: 'long', year: 'numeric'});
-  x.font = `400 17px ${F}`; x.fillStyle = 'rgba(255,255,255,.7)'; x.fillText((en ? 'Member since ' : 'Membre depuis ') + mois, IX, 352);
-  const code = 'SYX-' + cc + '-••••'; x.font = `700 20px ${F}`; const cw = x.measureText(code).width + 32; x.fillStyle = 'rgba(255,255,255,.1)'; rr(IX, 378, cw, 42, 10); x.fill(); x.fillStyle = '#fff'; x.fillText(code, IX + 16, 400);
+  const PX = M, PY = 160, PW = 200, PH = 262;
+  x.save(); x.shadowColor = 'rgba(60,40,10,.18)'; x.shadowBlur = 16; x.shadowOffsetY = 5; rr(PX - 6, PY - 6, PW + 12, PH + 12, 18); x.fillStyle = '#fff'; x.fill(); x.restore();
+  if (d.photo) { x.save(); rr(PX, PY, PW, PH, 13); x.clip(); const i = d.photo, r = Math.max(PW / i.width, PH / i.height); x.drawImage(i, PX + (PW - i.width * r) / 2, PY + (PH - i.height * r) / 2, i.width * r, i.height * r); x.restore(); }
+  else { x.save(); rr(PX, PY, PW, PH, 13); x.fillStyle = '#EFE5D0'; x.fill(); x.clip(); x.fillStyle = '#D6C6A3'; x.beginPath(); x.arc(PX + PW / 2, PY + 92, 38, 0, Math.PI * 2); x.fill(); x.beginPath(); x.ellipse(PX + PW / 2, PY + PH + 10, 78, 92, 0, Math.PI, 0); x.fill();
+    x.fillStyle = C.goldInk; x.font = `600 15px ${F}`; x.textAlign = 'center'; x.fillText(en ? 'Your photo' : 'Votre photo', PX + PW / 2, PY + 168); x.textAlign = 'left'; x.restore(); }
+  x.lineWidth = 2; x.strokeStyle = C.gold; rr(PX - 6, PY - 6, PW + 12, PH + 12, 18); x.stroke();
+  /* sceau sur le coin de la photo */
+  const SX = PX + PW - 4, SY = PY + PH - 4; x.beginPath(); for (let k = 0; k < 48; k++) { const a = k * Math.PI / 24, r = k % 2 ? 27 : 31; x.lineTo(SX + Math.cos(a) * r, SY + Math.sin(a) * r); } x.closePath();
+  const sg = x.createRadialGradient(SX - 8, SY - 8, 4, SX, SY, 32); sg.addColorStop(0, '#F3CF72'); sg.addColorStop(1, '#B98321'); x.fillStyle = sg; x.fill();
+  x.beginPath(); x.arc(SX, SY, 21, 0, Math.PI * 2); x.strokeStyle = 'rgba(255,255,255,.85)'; x.lineWidth = 1.5; x.stroke();
+  x.strokeStyle = '#fff'; x.lineWidth = 3.5; x.lineCap = 'round'; x.beginPath(); x.moveTo(SX - 9, SY + 1); x.lineTo(SX - 2, SY + 8); x.lineTo(SX + 10, SY - 7); x.stroke(); x.lineCap = 'butt';
+  /* champs */
+  const IX = PX + PW + 44, QS = 124, QX = W - M - QS - 12, IW = QX - 30 - IX;
+  const lab = (t, X, Y) => { x.fillStyle = C.goldInk; x.font = `700 11.5px ${F}`; x.fillText(sp(t), X, Y); };
+  lab(en ? 'Full name' : 'Prénom et nom', IX, 180);
+  x.fillStyle = C.ink; let f = 38; x.font = `800 ${f}px ${F}`; while (x.measureText(d.nom).width > IW + 140 && f > 24) { f -= 2; x.font = `800 ${f}px ${F}`; } x.fillText(fit(d.nom, IW + 140), IX, 220);
+  const val = (t, X, Y, mw) => { x.fillStyle = C.ink; x.font = `600 20px ${F}`; x.fillText(fit(t || '—', mw), X, Y); };
+  const C2 = IX + Math.min(230, IW / 2 + 10);
+  lab(en ? 'City' : 'Ville', IX, 278); val(d.ville, IX, 306, C2 - IX - 16);
+  lab(en ? 'Nationality' : 'Nationalité', C2, 278);
+  if (fl) { x.drawImage(fl, C2, 289, 27, 20); x.strokeStyle = 'rgba(0,0,0,.18)'; x.lineWidth = 1; x.strokeRect(C2 + .5, 289.5, 26, 19); }
+  val(paysNom(d.pays), C2 + (fl ? 36 : 0), 306, IX + IW - C2 - 36);
+  lab(en ? 'Member since' : 'Membre depuis', IX, 354); val(moisAn(d.depuis, en), IX, 382, C2 - IX - 16);
+  lab(en ? 'Valid until' : "Valable jusqu'à", C2, 354); val(moisAn(d.jusqu_au, en), C2, 382, IX + IW - C2);
+  lab(en ? 'Card number' : 'Numéro de carte', IX, 430);
+  x.font = `800 21px ${F}`; const cd = sp(d.code, 2), cw = x.measureText(cd).width + 32;
+  rr(IX, 442, cw, 42, 9); x.fillStyle = '#fff'; x.fill(); x.strokeStyle = C.line; x.lineWidth = 1.5; x.stroke(); x.fillStyle = C.navy; x.fillText(cd, IX + 16, 470);
   /* QR code */
-  const QS = 132, QX = W - 56 - 14 - QS, QY = H - 84 - 14 - QS, vurl = SITE_URL + '?verif=SYX-' + cc + '-APERCU#verifier-amb';
-  x.fillStyle = '#fff'; rr(QX - 14, QY - 14, QS + 28, QS + 28, 14); x.fill();
-  try { const q = qrcode(0, 'M'); q.addData(vurl); q.make(); const n = q.getModuleCount(), m = QS / n; x.fillStyle = '#102653'; for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (q.isDark(r, k)) x.fillRect(Math.floor(QX + k * m), Math.floor(QY + r * m), Math.ceil(m), Math.ceil(m)); } catch (e) {}
-  x.font = `400 13px ${F}`; x.fillStyle = 'rgba(255,255,255,.75)'; x.textAlign = 'center'; x.fillText(en ? 'Scan to verify' : 'Scannez pour vérifier', QX + QS / 2, H - 50); x.textAlign = 'left';
-  x.font = `400 14px ${F}`; x.fillStyle = 'rgba(255,255,255,.65)'; x.fillText(en ? 'Volunteer · Never asks for money · syxafrica.com' : 'Bénévole · Ne demande jamais d’argent · syxafrica.com', 56, H - 50);
-  const wm = () => { x.save(); x.translate(W / 2, H / 2); x.rotate(-0.32); x.font = `800 60px ${F}`; x.fillStyle = 'rgba(255,255,255,.14)'; x.textAlign = 'center'; x.fillText(en ? 'PREVIEW · NOT VALID' : 'APERÇU · NON VALIDE', 0, 0); x.restore(); x.restore(); };
-  const img = new Image(); img.onload = () => { x.drawImage(img, IX, 288, 28, 20); x.strokeStyle = 'rgba(255,255,255,.5)'; x.lineWidth = 1; x.strokeRect(IX, 288, 28, 20); wm(); }; img.onerror = wm; if (FLAGS[cc]) img.src = 'data:image/svg+xml,' + encodeURIComponent(FLAGS[cc]); else wm();
+  const QY = 200, vurl = SITE_URL + '?verif=' + encodeURIComponent(d.code) + '#verifier-amb';
+  rr(QX - 12, QY - 12, QS + 24, QS + 24, 14); x.fillStyle = '#fff'; x.fill(); x.strokeStyle = C.line; x.lineWidth = 1.5; x.stroke();
+  try { const q = qrcode(0, 'M'); q.addData(vurl); q.make(); const n = q.getModuleCount(), m = QS / n; x.fillStyle = C.ink; for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (q.isDark(r, k)) x.fillRect(QX + k * m, QY + r * m, m + .3, m + .3); } catch (e) {}
+  x.textAlign = 'center'; x.fillStyle = C.soft; x.font = `600 13px ${F}`; x.fillText(en ? 'Scan to verify' : 'Scannez pour vérifier', QX + QS / 2, QY + QS + 36); x.textAlign = 'left';
+  /* bandeau du bas */
+  x.fillStyle = C.navy; x.fillRect(0, H - 66, W, 66); x.fillStyle = C.gold2; x.fillRect(0, H - 66, W, 4);
+  x.fillStyle = '#fff'; x.font = `600 15px ${F}`; x.fillText(en ? 'Volunteer  ·  Never asks for money  ·  Check this card on syxafrica.com' : 'Bénévole  ·  Ne demande jamais d’argent  ·  Vérifiez cette carte sur syxafrica.com', M, H - 26);
+  if (preview) { x.save(); x.translate(W / 2 - 30, H / 2 + 20); x.rotate(-0.28); x.font = `800 50px ${F}`; x.textAlign = 'center'; x.fillStyle = 'rgba(176,42,42,.17)'; x.fillText(en ? 'PREVIEW · NOT VALID' : 'APERÇU · NON VALIDE', 0, 0); x.restore(); }
+  x.restore(); x.setTransform(1, 0, 0, 1, 0, 0);
+};
+const drawBadge = () => {
+  if (!$('#bdg-c')) return; const en = lang === 'en', cc = $('#bdg-p').value || 'TD';
+  const now = new Date(), fin = new Date(now); fin.setFullYear(fin.getFullYear() + 1);
+  drawCard($('#bdg-c'), {nom: ($('#bdg-n').value || '').trim() || (en ? 'Your name' : 'Votre nom'), ville: ($('#bdg-v').value || '').trim(), pays: cc, genre: $('#bdg-g') ? $('#bdg-g').value : '', code: 'SYX-' + cc + '-APERCU', depuis: now.toISOString(), jusqu_au: fin.toISOString(), photo: badgePhoto}, true);
 };
 /* photo de la carte : galerie ou appareil photo, recadrée au format 5:6 et compressée, gardée sur l'appareil */
 var badgePhoto = null;
@@ -5657,10 +5772,14 @@ if ($('#bdg-p')) {
 
 /* vérification d'un ambassadeur (code de la carte ou QR code) */
 const vambCheck = c => { const en = lang === 'en', o = $('#vamb-out'); if (!o) return; c = (c || '').trim().toUpperCase(); if (!c) { o.textContent = ''; return; }
-  const L = (AMB.liste || []), a = L.find(z => (z.code || '').toUpperCase() === c);
-  if (/-APERCU$/.test(c)) { o.className = 'vamb-r warn'; o.textContent = en ? 'This is a preview card made with the generator: it is not a valid ambassador card.' : 'Il s’agit d’une carte d’aperçu faite avec le générateur : ce n’est pas une carte d’ambassadeur valide.'; return; }
-  if (a && a.actif !== false) { o.className = 'vamb-r ok'; o.textContent = (en ? 'Valid code: ' : 'Code valide : ') + [a.nom, a.ville, a.pays].filter(Boolean).join(', ') + (en ? '. Active ambassador.' : '. Ambassadeur actif.'); return; }
-  o.className = 'vamb-r no'; o.textContent = a ? (en ? 'This code exists but the ambassador is no longer active.' : 'Ce code existe, mais l’ambassadeur n’est plus actif.') : (en ? 'No active ambassador has this code. Do not give this person money or personal documents, and report it to us.' : 'Aucun ambassadeur actif n’a ce code. Ne donnez ni argent ni documents à cette personne, et signalez-la-nous.'); };
+  if (/-APERCU$|SPECIMEN/.test(c)) { o.className = 'vamb-r warn'; o.textContent = en ? 'This is a preview or specimen made on the site: it is not a valid ambassador document.' : 'Il s’agit d’un aperçu ou d’un spécimen fait sur le site : ce n’est pas un document d’ambassadeur valide.'; return; }
+  const at = (AMB.attestations || []).find(z => String(z.numero || '').toUpperCase() === c);
+  if (at) { const m = ambFind(at.code_ambassadeur), lv = (AMB.niveaux || [])[(+at.niveau || 1) - 1] || {};
+    if (at.annulee || !m) { o.className = 'vamb-r no'; o.textContent = en ? 'This certificate number exists but the certificate has been revoked. It is no longer valid.' : 'Ce numéro d’attestation existe, mais l’attestation a été annulée. Elle n’est plus valide.'; return; }
+    o.className = 'vamb-r ok'; o.textContent = (en ? 'Valid certificate: ' : 'Attestation valide : ') + ((en && lv.nom_en) || lv.nom_fr || '') + (en ? ', issued to ' : ', délivrée à ') + m.nom + (en ? ' on ' : ' le ') + certDate(at.date, en) + '.'; return; }
+  const a = ambFind(c);
+  if (a && a.actif !== false) { o.className = 'vamb-r ok vamb-id'; o.innerHTML = (a.photo ? `<img src="${esc(a.photo)}" alt="" width="72" height="86">` : '') + `<span>${en ? 'Valid code: ' : 'Code valide : '}<b>${esc(a.nom || '')}</b>, ${esc([a.ville, paysNom(a.pays)].filter(Boolean).join(', '))}. ${en ? 'Active ambassador' : (a.genre === 'f' ? 'Ambassadrice active' : 'Ambassadeur actif')}${a.jusqu_au ? (en ? ', card valid until ' : ', carte valable jusqu’en ') + moisAn(a.jusqu_au, en) : ''}.${a.photo ? (en ? ' Check that the photo matches the person.' : ' Vérifiez que la photo correspond à la personne.') : ''}</span>`; return; }
+  o.className = 'vamb-r no'; o.textContent = a ? (en ? 'This code exists but the ambassador is no longer active.' : 'Ce code existe, mais l’ambassadeur n’est plus actif.') : (en ? 'No active ambassador or certificate has this code. Do not give this person money or personal documents, and report it to us.' : 'Aucun ambassadeur actif ni aucune attestation n’a ce code. Ne donnez ni argent ni documents à cette personne, et signalez-la-nous.'); };
 if ($('#vamb-f')) { $('#vamb-f').addEventListener('submit', e => { e.preventDefault(); vambCheck($('#vamb-c').value); });
   setTimeout(() => { try { const v = new URLSearchParams(location.search).get('verif'); if (v && /^[A-Za-z0-9-]{3,32}$/.test(v)) { $('#vamb-c').value = v; vambCheck(v); if (!location.hash || location.hash === '#verifier-amb') { location.hash = 'ambassadeurs'; setTimeout(() => $('#verifier-amb').scrollIntoView({block: 'center'}), 400); } } } catch (e) {} }, 0); }
 /* lien de parrainage : ?ref=CODE est gardé et joint aux inscriptions et aux messages */
@@ -5692,6 +5811,106 @@ const drawTiers = () => {
   }
 };
 drawTiers();
+/* ===== Attestation d'ambassadeur (A4 paysage, imprimable en PDF) ===== */
+const certDate = (d, en) => { const t = new Date(String(d || '').slice(0, 10) + 'T12:00:00'); if (isNaN(t)) return ''; const s = t.toLocaleDateString(en ? 'en-GB' : 'fr-FR', {day: 'numeric', month: 'long', year: 'numeric'}); return (!en && t.getDate() === 1 ? s.replace(/^1 /, '1er ') : s).replace(/ /g, '\u00a0'); };
+const certMois = (a, b) => { const x = new Date(String(a).slice(0, 10)), y = new Date(String(b).slice(0, 10)); if (isNaN(x) || isNaN(y)) return 0; return Math.max(1, Math.round((y - x) / (864e5 * 30.44))); };
+const qrSvg = (txt, size, col) => { try { const q = qrcode(0, 'M'); q.addData(txt); q.make(); const n = q.getModuleCount(); let p = ''; for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (q.isDark(r, k)) p += `M${k} ${r}h1v1h-1z`; return `<svg width="${size}" height="${size}" viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges" aria-hidden="true"><path fill="${col}" d="${p}"/></svg>`; } catch (e) { return ''; } };
+let certUid = 0;
+const certFrame = u => { let el = '', ch = ''; const ring = (X, Y) => { ch += `M${X - 9.5} ${Y}a9.5 9.5 0 1 0 19 0a9.5 9.5 0 1 0-19 0`; };
+  for (let X = 36; X <= 1087; X += 7) { ring(X, 36); ring(X, 758); } for (let Y = 43; Y < 758; Y += 7) { ring(36, Y); ring(1087, Y); } for (let k = 0; k < 40; k++) el += `<ellipse cx="0" cy="0" rx="250" ry="86" transform="rotate(${k * 4.5})"/>`;
+  const cor = (X, Y) => `<g transform="translate(${X} ${Y}) rotate(45)"><rect x="-11" y="-11" width="22" height="22" fill="#102653"/><rect x="-5" y="-5" width="10" height="10" fill="#DDA52B"/></g>`;
+  return `<svg class="ct-frame" viewBox="0 0 1123 794" preserveAspectRatio="none" aria-hidden="true"><defs><radialGradient id="ct-bg${u}" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="#FFFDF8"/><stop offset="1" stop-color="#F6EEDC"/></radialGradient></defs>
+  <rect width="1123" height="794" fill="url(#ct-bg${u})"/><g fill="none" stroke="#C9952F" stroke-opacity=".09" stroke-width="1" transform="translate(561.5 400)">${el}</g>
+  <path fill="none" stroke="#C49A45" stroke-width=".7" d="${ch}"/>
+  <rect x="20" y="20" width="1083" height="754" fill="none" stroke="#9C7425" stroke-width="1.4"/><rect x="26" y="26" width="1071" height="742" fill="none" stroke="#9C7425" stroke-width=".6"/>
+  <rect x="46" y="46" width="1031" height="702" fill="none" stroke="#9C7425" stroke-width=".8"/><rect x="54" y="54" width="1015" height="686" fill="none" stroke="#C9952F" stroke-width="1.6"/>
+  ${cor(54, 54)}${cor(1069, 54)}${cor(54, 740)}${cor(1069, 740)}</svg>`; };
+const certSeal = (niv, yr, en, u) => { let st = ''; for (let k = 0; k < 72; k++) { const a = k * Math.PI / 36, r = k % 2 ? 72 : 79; st += `${(80 + Math.cos(a) * r).toFixed(1)},${(80 + Math.sin(a) * r).toFixed(1)} `; }
+  const ring = 'SYX AFRICA · ' + (en ? 'AMBASSADOR' : 'AMBASSADEURS') + ' · ' + yr + ' · ';
+  return `<svg class="ct-seal" viewBox="0 0 160 160" aria-hidden="true"><defs><radialGradient id="ct-sg${u}" cx="38%" cy="32%" r="80%"><stop offset="0" stop-color="#F6D98A"/><stop offset=".55" stop-color="#D3A03A"/><stop offset="1" stop-color="#A87420"/></radialGradient><path id="ct-rp${u}" d="M80 80m-49 0a49 49 0 1 1 98 0a49 49 0 1 1-98 0"/></defs>
+  <polygon points="${st}" fill="url(#ct-sg${u})"/><circle cx="80" cy="80" r="64" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.2"/><circle cx="80" cy="80" r="37" fill="#102653"/><circle cx="80" cy="80" r="33" fill="none" stroke="#DDA52B" stroke-width="1"/>
+  <text font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="800" fill="#3D2A08"><textPath href="#ct-rp${u}" startOffset="0" textLength="300" lengthAdjust="spacing">${esc(ring)}</textPath></text>
+  <text x="80" y="72" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="800" letter-spacing="1.5" fill="#DDA52B">${en ? 'LEVEL' : 'NIVEAU'}</text><text x="80" y="100" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="30" font-weight="700" fill="#fff">${niv}</text></svg>`; };
+/* a : {numero, niveau, nom, genre, ville, pays, debut, fin, lieu, date, inscrits, contributions, organisations, partenariats} ; o : {specimen, sig} */
+const certHTML = (a, o = {}) => {
+  const u = ++certUid, en = lang === 'en', L = AMB.niveaux || [], lv = L[(+a.niveau || 1) - 1] || L[0] || {}, P = AMB.points || {}, f = a.genre === 'f';
+  const nom = lv && ((en && lv.nom_en) || lv.nom_fr) || (en ? 'Ambassador certificate' : "Attestation d'ambassadeur");
+  const n = [+a.inscrits || 0, +a.contributions || 0, +a.organisations || 0, +a.partenariats || 0], pts = n[0] * (P.inscrit || 0) + n[1] * (P.contribution || 0) + n[2] * (P.organisation || 0) + n[3] * (P.partenariat || 0);
+  const mois = certMois(a.debut, a.fin), lieu = [a.ville, paysNom(a.pays)].filter(Boolean).join(en ? ', ' : ' (') + (!en && a.ville && a.pays ? ')' : '');
+  const txt = en ? `for serving as a volunteer SYX Africa ambassador in ${esc(lieu)}, from ${certDate(a.debut, 1)} to ${certDate(a.fin, 1)}, a total of ${mois} months of activity, introducing the platform to young people in the community, helping them search for scholarships and courses, and contributing to the reliability of the information published.`
+    : `pour avoir exercé bénévolement la fonction ${f ? "d'ambassadrice" : "d'ambassadeur"} de SYX Africa à ${esc(lieu)}, du ${certDate(a.debut)} au ${certDate(a.fin)}, soit ${mois} mois d'activité. Durant cette période, ${f ? 'elle' : 'il'} a fait connaître la plateforme auprès des jeunes, les a accompagnés dans la recherche de bourses et de formations, et a contribué à la fiabilité des informations publiées.`;
+  const chips = [[n[0], en ? 'active young people signed up' : 'jeunes inscrits et actifs'], [n[1], en ? 'approved contributions' : 'contributions validées'], [n[2], en ? (n[2] > 1 ? 'organisations' : 'organisation') + ' brought in' : (n[2] > 1 ? 'organisations inscrites' : 'organisation inscrite')], [n[3], en ? (n[3] > 1 ? 'partnerships' : 'partnership') : (n[3] > 1 ? 'partenariats' : 'partenariat')]].filter((c, i) => i < 2 || c[0]);
+  const vurl = SITE_URL + '?verif=' + encodeURIComponent(a.numero || '') + '#verifier-amb', yr = String(a.date || a.fin || '').slice(0, 4) || new Date().getFullYear();
+  const sig = o.sig ? `<img class="ct-sigimg" src="${esc(o.sig)}" alt="">` : (o.specimen ? `<span class="ct-sigph">${en ? 'Signature' : 'Signature'}</span>` : '');
+  return `<div class="cert${o.specimen ? ' spec' : ''}" lang="${en ? 'en' : 'fr'}">${certFrame(u)}
+  <div class="ct-in">
+   <div class="ct-top"><div class="ct-brand"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#102653"/><g transform="translate(24 24) scale(.52)"><path d="M6 94L78 22M8 8l30 32M58 62l34 32" stroke="#fff" stroke-width="17" fill="none"/><path d="M58 6h36v36z" fill="#DDA52B"/></g></svg><div><b>SYX Africa</b><small>${en ? 'Opportunities for young Africans, linked to official sources' : "Opportunités pour les jeunes d'Afrique, reliées aux sources officielles"}</small></div></div>
+   <div class="ct-no"><small>${en ? 'Certificate no.' : 'Attestation n°'}</small><b>${esc(a.numero || '')}</b></div></div>
+   <p class="ct-kick">${en ? 'Ambassador programme' : 'Programme ambassadeurs'} · ${en ? 'Level' : 'Niveau'} ${+a.niveau || 1}</p>
+   <h2 class="ct-title">${esc(nom)}</h2>
+   <div class="ct-orn" aria-hidden="true"><i></i><span></span><i></i></div>
+   <p class="ct-aw">${en ? 'is awarded to' : (f ? 'est décernée à' : 'est décernée à')}</p>
+   <p class="ct-name">${esc(a.nom || '')}</p>
+   <p class="ct-txt">${txt}</p>
+   <ul class="ct-chips">${chips.map(c => `<li><b>${c[0]}</b><span>${c[1]}</span></li>`).join('')}<li class="pt"><b>${pts}</b><span>points</span></li></ul>
+   <div class="ct-foot">
+    <div class="ct-fait"><p>${en ? `Issued in ${esc(a.lieu || a.ville || '')}` : `Fait à ${esc(a.lieu || a.ville || '')}`}<br>${en ? 'on ' + certDate(a.date, 1) : 'le ' + certDate(a.date)}</p><div class="ct-qr">${qrSvg(vurl, 66, '#1C2333')}<span>${en ? 'Scan or enter the number on syxafrica.com to check this certificate.' : 'Scannez ou saisissez le numéro sur syxafrica.com pour vérifier cette attestation.'}</span></div></div>
+    ${certSeal(+a.niveau || 1, yr, en, u)}
+    <div class="ct-sig"><div class="ct-sigbox">${sig}</div><b>Silas Badague Yingmon</b><span>${en ? 'Founder, SYX Africa' : 'Fondateur, SYX Africa'}</span></div>
+   </div>
+  </div>${o.specimen ? `<div class="ct-wm" aria-hidden="true">${en ? 'SPECIMEN' : 'SPÉCIMEN'}</div>` : ''}</div>`;
+};
+/* mise à l'échelle dans la page et impression seule */
+const certFit = box => { const c = box.querySelector('.cert'); if (c) c.style.setProperty('--k', box.clientWidth / 1122.5); };
+const certRO = window.ResizeObserver ? new ResizeObserver(es => es.forEach(e => certFit(e.target))) : null;
+const certMount = (box, a, o) => { box.innerHTML = certHTML(a, o); certFit(box); if (certRO && !box._ro) { certRO.observe(box); box._ro = 1; } };
+const certPrint = (a, o, title) => { let p = document.getElementById('cprint'); if (!p) { p = document.createElement('div'); p.id = 'cprint'; document.body.append(p); }
+  p.innerHTML = certHTML(a, o); const t0 = document.title; document.title = title; document.body.classList.add('cprint');
+  const done = () => { document.body.classList.remove('cprint'); document.title = t0; p.innerHTML = ''; removeEventListener('afterprint', done); };
+  addEventListener('afterprint', done); setTimeout(() => { window.print(); if (!('onafterprint' in window)) setTimeout(done, 500); }, 120); };
+const CERT_EX = [{niveau: 1, debut: '2027-02-01', fin: '2027-07-31', date: '2027-08-05', inscrits: 52, contributions: 7, organisations: 1, partenariats: 0},
+  {niveau: 2, debut: '2027-02-01', fin: '2027-08-31', date: '2027-09-06', inscrits: 96, contributions: 9, organisations: 1, partenariats: 0},
+  {niveau: 3, debut: '2027-02-01', fin: '2028-01-31', date: '2028-02-07', inscrits: 180, contributions: 20, organisations: 3, partenariats: 1}]
+  .map(x => Object.assign({numero: 'SYX-ATT-SPECIMEN', nom: 'Amina Mahamat', genre: 'f', ville: "N'Djamena", pays: 'TD', lieu: "N'Djamena"}, x));
+let certLvl = 0;
+const drawCertEx = () => { const b = $('#cert-ex'); if (!b) return; certMount(b, CERT_EX[certLvl], {specimen: true});
+  document.querySelectorAll('#cert-lv button').forEach((x, i) => x.setAttribute('aria-pressed', i === certLvl)); };
+if ($('#cert-ex')) {
+  $('#cert-lv').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; certLvl = +b.dataset.i; drawCertEx(); });
+  $('#cert-dl').addEventListener('click', () => certPrint(CERT_EX[certLvl], {specimen: true}, lang === 'en' ? 'SYX-ambassador-certificate-specimen' : 'SYX-attestation-ambassadeur-specimen'));
+  $('#lang').addEventListener('click', () => setTimeout(drawCertEx, 0)); drawCertEx();
+}
+
+/* ===== Espace du fondateur : délivrer les vraies cartes et attestations (liste tenue dans /admin) ===== */
+const ambList = () => (AMB.liste || []).filter(a => a && a.code);
+const ambFind = c => ambList().find(a => String(a.code).toUpperCase() === String(c || '').toUpperCase());
+let dlPhoto = null, dlOwn = null;
+const drawDeliv = async () => {
+  if (!$('#dl-amb')) return; const L = ambList(), A = (AMB.attestations || []).filter(a => a && a.numero), en = lang === 'en';
+  $('#dl-empty').hidden = !!L.length; $('#dl-card').hidden = !L.length; $('#dl-aempty').hidden = !!A.length; $('#dl-att').hidden = !A.length;
+  if (L.length) { const v = $('#dl-amb').value; $('#dl-amb').innerHTML = L.map(a => `<option value="${esc(a.code)}"${a.code === v ? ' selected' : ''}>${esc(a.nom || '')} · ${esc(a.code)}${a.actif === false ? (en ? ' (inactive)' : ' (inactif)') : ''}</option>`).join(''); drawDlCard(); }
+  if (A.length) { const v = $('#dl-asel').value; $('#dl-asel').innerHTML = A.map(a => { const m = ambFind(a.code_ambassadeur); return `<option value="${esc(a.numero)}"${a.numero === v ? ' selected' : ''}>${esc(a.numero)} · ${esc(m ? m.nom : a.code_ambassadeur || '')}${a.annulee ? (en ? ' (revoked)' : ' (annulée)') : ''}</option>`; }).join(''); drawDlCert(); }
+};
+const dlCertData = () => { const a = (AMB.attestations || []).find(x => x.numero === $('#dl-asel').value); if (!a) return null; const m = ambFind(a.code_ambassadeur) || {};
+  return Object.assign({nom: m.nom, genre: m.genre, ville: m.ville, pays: m.pays}, a, {lieu: a.lieu || m.ville}); };
+const dlSig = () => { try { return localStorage.getItem('syx-signature') || ''; } catch (e) { return ''; } };
+const drawDlCert = () => { const a = dlCertData(), w = $('#dl-awarn'), en = lang === 'en'; if (!a) return; certMount($('#dl-cert'), a, {sig: dlSig()}); $('#dl-sigx').hidden = !dlSig();
+  const pb = !ambFind(a.code_ambassadeur) ? (en ? 'The ambassador code of this certificate is not in the approved list: check it in /admin.' : "Le code ambassadeur de cette attestation n'est pas dans la liste des ambassadeurs validés : vérifiez-le dans /admin.") : a.annulee ? (en ? 'This certificate is revoked: the verification page says it is no longer valid.' : "Cette attestation est annulée : la page de vérification indique qu'elle n'est plus valide.") : '';
+  w.hidden = !pb; w.textContent = pb; };
+const drawDlCard = async () => { const a = ambFind($('#dl-amb').value); if (!a) return; const en = lang === 'en';
+  if (!dlOwn && (!dlPhoto || dlPhoto._src !== a.photo)) { dlPhoto = await loadBadgePhoto(a.photo ? (/^(https?:)?\//.test(a.photo) ? a.photo : a.photo.replace(/^\.?\//, '')) : null); if (dlPhoto) dlPhoto._src = a.photo; }
+  $('#dl-info').textContent = (a.actif === false ? (en ? 'Inactive: the verification page says this ambassador is no longer active. ' : "Inactif : la page de vérification indique que cet ambassadeur n'est plus actif. ") : '') + (a.photo ? '' : (en ? 'No photo in /admin for this ambassador.' : 'Pas de photo dans /admin pour cet ambassadeur.'));
+  drawCard($('#dl-c'), {nom: a.nom || '', ville: a.ville || '', pays: a.pays || '', genre: a.genre || '', code: a.code, depuis: a.depuis, jusqu_au: a.jusqu_au, photo: dlOwn || dlPhoto}, false); };
+if ($('#dl-amb')) {
+  $('#dl-amb').addEventListener('change', () => { dlOwn = null; drawDlCard(); });
+  $('#dl-asel').addEventListener('change', drawDlCert);
+  $('#dl-ph').addEventListener('change', async e => { const f = e.target.files && e.target.files[0]; e.target.value = ''; if (!f) return; try { dlOwn = await loadBadgePhoto(await cropPhoto(f)); drawDlCard(); } catch (x) {} });
+  $('#dl-sig').addEventListener('change', e => { const f = e.target.files && e.target.files[0]; e.target.value = ''; if (!f) return; const r = new FileReader(); r.onload = () => { try { localStorage.setItem('syx-signature', r.result); } catch (x) {} drawDlCert(); }; r.readAsDataURL(f); });
+  $('#dl-sigx').addEventListener('click', () => { try { localStorage.removeItem('syx-signature'); } catch (x) {} drawDlCert(); });
+  $('#dl-print').addEventListener('click', () => { const a = dlCertData(); if (a) certPrint(a, {sig: dlSig()}, (lang === 'en' ? 'SYX-certificate-' : 'SYX-attestation-') + a.numero); });
+  $('#dl-dl').addEventListener('click', () => { const c = $('#dl-c'), m = $('#dl-msg'); c.toBlob(b => { if (b) saveFile('carte-ambassadeur-' + $('#dl-amb').value + '.png', b, m); }, 'image/png'); });
+  $('#lang').addEventListener('click', () => setTimeout(drawDeliv, 0)); drawDeliv();
+}
 
 /* ===== Assistant : profil du candidat (diagnostic) ===== */
 const APBUD = [['', ['Non précisé', 'Not given']], ['0', ['Aucun budget, il me faut une bourse complète', 'No budget, I need a full scholarship']], ['b1', ['Petit budget, moins de 300 000 FCFA par an', 'Small budget, under 300,000 FCFA a year']], ['b2', ['Budget moyen, 300 000 à 1 500 000 FCFA par an', 'Medium budget, 300,000 to 1,500,000 FCFA a year']], ['b3', ['Plus de 1 500 000 FCFA par an', 'Over 1,500,000 FCFA a year']]];
