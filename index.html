@@ -6160,7 +6160,13 @@ try { drawLex(); } catch (e) {}
     const extra = link ? ` ${L('Puis payez sur la page sécurisée :', 'Then pay on the secure page:')} <a class="btn gold" href="${esc(link)}" target="_blank" rel="noopener">${esc(L('Payer ', 'Pay ') + prix(p))}</a>`
       : m === 'preinscription' || sol ? ` ${L('Vous ne payez rien aujourd’hui. Nous vous répondons sur WhatsApp.', 'You pay nothing today. We will reply on WhatsApp.')}` : ` ${L('Nous activons votre abonnement sous 24 heures après vérification du paiement.', 'We activate your subscription within 24 hours after checking the payment.')}`;
     const wa = (PM.paiement.whatsapp_confirmation || '').replace(/[^\d]/g, '');
-    sendMail(NOM + ', ' + subj, body, out, extra + (wa && m === 'manuel' && !sol ? ` <a href="https://wa.me/${wa}?text=${encodeURIComponent(subj + '\n' + body)}" target="_blank" rel="noopener">${L('Ou envoyer par WhatsApp', 'Or send by WhatsApp')}</a>` : ''));
+    const viaMail = () => sendMail(NOM + ', ' + subj, body, out, extra + (wa && m === 'manuel' && !sol ? ` <a href="https://wa.me/${wa}?text=${encodeURIComponent(subj + '\n' + body)}" target="_blank" rel="noopener">${L('Ou envoyer par WhatsApp', 'Or send by WhatsApp')}</a>` : ''));
+    /* d'abord l'enregistrement dans l'espace fondateur (/admin > Revenus) ; sinon, envoi par e-mail comme avant */
+    if (!isHosted()) return viaMail();
+    const payload = {nom: fd.get('nom'), email: fd.get('email'), telephone: fd.get('whatsapp'), formule: p ? p.id : '', pays: fd.get('pays'), message: [`objectif: ${fd.get('objectif') || ''}`, `operateur: ${fd.get('operateur') || ''}`, `solidaire: ${sol ? 'oui' : 'non'}`, `mode: ${sol ? 'place solidaire' : m}`, fd.get('reference') ? `reference: ${fd.get('reference')}` : ''].filter(Boolean).join('\n')};
+    fetch('api/premium/preinscription', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify(payload)})
+      .then(r => r.status === 200 ? r.json() : null).catch(() => null)
+      .then(j => { if (j && j.ok) { out.innerHTML = `<div class="mailbox"><p><b>${esc(L('C’est enregistré, merci.', 'It is saved, thank you.'))}</b>${extra}</p></div>`; f.reset(); updBtn(); } else viaMail(); });
   });
   $('#lang').addEventListener('click', () => setTimeout(draw, 0));
   draw();
