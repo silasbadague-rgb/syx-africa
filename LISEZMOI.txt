@@ -24,8 +24,14 @@ img/
 logo-syx-africa.svg / .png / -blanc.png
   Le logo officiel, en bleu et en blanc.
 
-sw.js / manifest.webmanifest
-  La lecture hors connexion et l'installation sur l'écran d'accueil du téléphone. Les contenus de data/ sont toujours relus en priorité sur Internet, donc vos ajouts apparaissent tout de suite. Si vous changez la mise en page (index.html), passez "syx-africa-v2" à "syx-africa-v3" dans sw.js pour que les visiteurs reçoivent la nouvelle version.
+sw.js / manifest.webmanifest / icons/
+  La lecture hors connexion et l'installation sur l'écran d'accueil du téléphone (« Installer l'application »). Si le réseau ne répond pas en 4 secondes, la page s'ouvre depuis le téléphone puis se met à jour toute seule. Les contenus de data/ sont toujours relus en priorité sur Internet, donc vos ajouts apparaissent tout de suite. Si vous changez la mise en page (index.html ou jeunes.js), augmentez le numéro de "syx-africa-v16" dans sw.js (v17, v18…) pour que les visiteurs reçoivent la nouvelle version.
+
+jeunes.js
+  Les liens directs vers une offre partagée, la fiche qui s'ouvre à l'arrivée, les alertes personnalisées, le bloc « Pour vous » et les témoignages de l'accueil, l'installation de l'application et le bandeau « hors connexion ».
+
+img/partage*.jpg
+  Les images d'aperçu montrées par WhatsApp, Facebook et LinkedIn quand un jeune partage une offre.
 
 Mettre le site en ligne (Cloudflare Pages) et activer l'administration
 ----------------------------------------------------------------------
@@ -59,6 +65,19 @@ Fichiers propres à l'hébergement :
   functions/api/assistant.js  l'assistant IA côté serveur (lit la clé AI_API_KEY de Cloudflare, jamais envoyée au navigateur)
   functions/api/auth.js et callback.js  la connexion à /admin avec GitHub (GITHUB_CLIENT_ID et GITHUB_CLIENT_SECRET)
   _headers  les règles de cache et de sécurité
+  functions/o/  les liens de partage (/o/bourses/nom-de-la-bourse) : ils donnent à WhatsApp le titre, la date limite et l'image de l'offre, puis ouvrent la fiche sur le site
+  functions/api/alertes/  les inscriptions aux alertes (base D1 liée sous le nom DB) et leur envoi depuis /admin/alertes.html
+
+Les alertes personnalisées
+--------------------------
+Les jeunes choisissent sur la page « Recevoir les alertes » leur pays, leur niveau, leurs rubriques et leurs domaines, puis l'e-mail ou WhatsApp. Sur leur téléphone, l'accueil leur montre aussitôt « Pour vous », avec les nouveautés signalées à chaque visite.
+Pour garder les inscriptions et envoyer les alertes :
+1. Liez la base D1 au projet sous le nom DB (la même que pour les comptes), et réglez ADMIN_KEY (un mot de passe long, en type « Secret »).
+2. Pour les e-mails, créez un compte gratuit sur https://www.brevo.com (300 e-mails par jour), puis réglez BREVO_API_KEY (Secret) et MAIL_FROM (l'adresse d'expédition validée chez Brevo).
+3. Une ou deux fois par semaine, ouvrez l'adresse du site suivie de /admin/alertes.html, entrez la clé, et touchez « Envoyer les e-mails ». Chaque inscrit ne reçoit que les nouvelles opportunités qui lui correspondent, avec un lien de désinscription.
+4. Pour WhatsApp, la même page prépare un message déjà écrit pour chaque inscrit : touchez « Envoyer », WhatsApp s'ouvre, appuyez sur la flèche. L'envoi automatique par WhatsApp demande l'API WhatsApp Business de Meta (payante, avec validation), à envisager quand les inscrits seront nombreux.
+Dans /admin, « Réglages du site », vous pouvez aussi indiquer le lien de votre chaîne WhatsApp : un bouton « Suivre la chaîne WhatsApp » apparaît alors sur la page des alertes.
+Sans base DB, le formulaire continue de préparer un e-mail d'inscription, comme avant.
 
 Ajouter une bourse
 ------------------

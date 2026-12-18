@@ -3459,7 +3459,7 @@ const mapEcole = x => {
   if (x.presentation_fr) e.pres = two2(x, 'presentation');
   e.pays = x.pays || 'XX'; e.type = x.type || 'intl'; e.doms = x.domaines || []; e.adm = x.admission || []; e.ville = x.ville || ''; e.fiab = x.fiabilite || '';
   const tx = k => () => (lang === 'en' && x[k + '_en']) || x[k] || '';
-  e.f = {statut: x.statut, tutelle: x.tutelle}; [['conditions', 'conditions'], ['calendrier', 'calendrier'], ['pieces', 'pieces'], ['frais', 'frais'], ['places', 'places'], ['contact', 'contact'], ['savoir', 'a_savoir']].forEach(([a, k]) => Object.defineProperty(e.f, a, {get: tx(k), enumerable: true}));
+  e.f = {statut: x.statut, tutelle: x.tutelle, calendrier_en_ok: !!(x.conditions_en || x.calendrier_en || x.pieces_en)}; [['conditions', 'conditions'], ['calendrier', 'calendrier'], ['pieces', 'pieces'], ['frais', 'frais'], ['places', 'places'], ['contact', 'contact'], ['savoir', 'a_savoir']].forEach(([a, k]) => Object.defineProperty(e.f, a, {get: tx(k), enumerable: true}));
   e.ladm = x.lien_admission || ''; e.src = (x.sources || []).map(s => [[s.texte_fr || s.lien, s.texte_en || s.texte_fr || s.lien], s.lien]); e.dr = x.date_repere ? String(x.date_repere).slice(0, 10) : '';
   e.dy = +x.annee_dates || (e.dr ? +e.dr.slice(0, 4) : 0); e.lcom = x.lien_communique || '';
   return e;
@@ -4084,7 +4084,7 @@ const ficheHtml = e => {
   const en = lang === 'en', L = (fr, eng) => en ? eng : fr, f = e.f || {};
   const rows = [[L('Statut', 'Status'), f.statut], [L('Tutelle', 'Supervising body'), f.tutelle], [L('Filières et diplômes', 'Programmes and degrees'), T(e.t)], [L('Voie d’admission', 'How to get in'), e.acc ? T(e.acc) : ''], [L('Bac et conditions', 'Bac and requirements'), f.conditions], [L('Calendrier', 'Calendar'), f.calendrier ? (isStale(e.dy, e.dr) ? staleMsg(e.dy) + '. ' : '') + f.calendrier : ''], [L('Pièces du dossier', 'Documents'), f.pieces], [L('Frais', 'Fees'), f.frais], [L('Places', 'Places'), f.places], [L('Contact', 'Contact'), f.contact], [L('À savoir', 'Good to know'), f.savoir]].filter(r => r[1]);
   const links = [...(e.lcom ? [[L('Communiqué officiel', 'Official notice'), e.lcom]] : []), ...(e.ladm ? [[L('Page officielle des admissions', 'Official admissions page'), e.ladm]] : []), ...(e.u && e.u !== e.ladm ? [[L('Site officiel', 'Official website'), e.u]] : []), ...(e.liens || []).map(([l, u]) => [T(l), u])].filter((x, i, a) => a.findIndex(y => y[1] === x[1]) === i);
-  return `<details class="fiche"><summary>${L('Voir la fiche complète', 'See the full profile')}</summary>${en && e.f && e.f.statut ? '<p class="muted">Details below are given in French, as published by the institution.</p>' : ''}<dl class="fdl">${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>${links.length ? `<ul class="lk">${links.map(([l, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} →</a></li>`).join('')}</ul>` : ''}${e.src && e.src.length ? `<p class="fsrc"><b>${L('Sources', 'Sources')}</b> ${e.src.map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(T(t))}</a>`).join(' · ')}</p>` : ''}</details>`;
+  return `<details class="fiche"><summary>${L('Voir la fiche complète', 'See the full profile')}</summary>${en && e.f && e.f.statut && !e.f.calendrier_en_ok ? '<p class="muted">Some details below are given in French, as published by the institution.</p>' : ''}<dl class="fdl">${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>${links.length ? `<ul class="lk">${links.map(([l, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} →</a></li>`).join('')}</ul>` : ''}${e.src && e.src.length ? `<p class="fsrc"><b>${L('Sources', 'Sources')}</b> ${e.src.map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(T(t))}</a>`).join(' · ')}</p>` : ''}</details>`;
 };
 const sRow = e => row({share: 'ecoles', ic: 'school', cat: T(e.l), title: T(e.n), url: e.ladm || e.u, desc: T(e.pres || e.t),
   lv: [T(ETYPES[e.type] || ETYPES.intl), ...e.adm.map(a => T(EADM[a]))], more: fiabTag(e) + staleTag(e.dy, e.dr) + ficheHtml(e)});
@@ -4520,6 +4520,7 @@ $('#lang').addEventListener('click', () => { lang = lang === 'en' ? 'fr' : 'en';
 
 const ids = [...PAGES.map(p => p[0]), 'recherche', ...HIDDEN.map(p => p[0])];
 function route(top) {
+  if (window.SYXJ && SYXJ.deep && SYXJ.deep()) return;
   let h = location.hash.slice(1);
   if (ecState !== 2 && h && h !== 'accueil') needEcoles();
   if (/^filiere-[a-z]+$/.test(h)) h = 'filieres';
@@ -4534,6 +4535,10 @@ function route(top) {
   if (top !== false) window.scrollTo(0, 0);
 }
 addEventListener('hashchange', () => route());
+/* Passerelle vers jeunes.js (liens partagés, alertes, témoignages, application) : le grand script est dans un bloc, ses outils ne sont donc pas visibles ailleurs. */
+window.SYXB = {get lang() { return lang; }, setLang: v => { lang = v; try { localStorage.setItem('lang', v); } catch (e) {} render(); }, T: v => T(v), esc: v => esc(v), get store() { return store; }, fmtDate: v => fmtDate(v), shareBar: (...a) => shareBar(...a), slugOf: v => slugOf(v), needEcoles: () => needEcoles(), render: () => render(), get hosted() { return SITE_HOSTED; }, get NOM() { return NOM; }, get WA_ICON() { return WA_ICON; },
+  get BOURSES() { return BOURSES; }, get OFFRES() { return OFFRES; }, get EMPLOIS() { return EMPLOIS; }, get FORMATIONS() { return FORMATIONS; }, get CONCOURS() { return CONCOURS; }, get AGRIOPP() { return AGRIOPP; }, get ECOLES() { return ECOLES; }, get ecState() { return ecState; },
+  get TEMOIGNAGES() { return TEMOIGNAGES; }, get PAYS() { return PAYS; }, get DOMS() { return DOMS; }, get INTS() { return INTS; }, flag: (...a) => flag(...a), sendMail: (...a) => sendMail(...a), route: t => route(t)};
 
 /* ===== Assistant IA / AI assistant ===== */
 let ai = null, lastAsk = '';
