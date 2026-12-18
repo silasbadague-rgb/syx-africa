@@ -13,7 +13,8 @@ data/
   Pour que la page s'ouvre vite sur un téléphone, la liste des écoles (ecoles.json) n'est chargée qu'après l'affichage de l'accueil, ou dès qu'on ouvre une page qui en a besoin. Le fichier ecoles-data.js en est une copie de secours, utilisée seulement si ecoles.json ne peut pas être lu (page ouverte sans hébergement, par exemple).
 
 admin/
-  L'espace d'administration (Decap CMS, gratuit). Vous y modifiez les contenus avec des formulaires simples.
+  Votre espace fondateur. L'adresse /admin ouvre votre tableau de bord : chiffres du site, dates limites à venir, contenus à vérifier (offres expirées, bourses à clôturer, actualités à valider…), accès direct à chaque rubrique, règles du programme Ambassadeurs, carnet de tâches et de notes, et liens utiles. Il relit les fichiers de data/ à chaque ouverture et ne modifie rien.
+  L'éditeur des contenus (Decap CMS, gratuit) est dans admin/contenus.html : c'est là que vous modifiez les contenus avec des formulaires simples. Les boutons « Modifier » du tableau de bord y mènent directement, et le bouton « Mon espace » en bas à gauche de l'éditeur vous ramène au tableau de bord.
 
 docs/gagnants/
   Les lettres et CV gagnants en PDF, déposés depuis l'administration.
