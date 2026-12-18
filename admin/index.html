@@ -378,6 +378,144 @@ html.dark .akpis .hl,html.dark .kpis .hl{background:var(--card);border-color:#2b
   .topm nav a.on{background:var(--blue);color:#fff}
 }
 html.dark .topm{background:#0f1520}
+
+/* ===== Votre journée ===== */
+.jour{margin-top:24px;position:relative;z-index:1}
+.jour .jh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.jour h2{font-size:17px;color:var(--navy);text-transform:uppercase;letter-spacing:.06em}
+.jour .jh p{margin:0;color:var(--soft);font-size:14px}
+.jt{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.jt a{display:grid;grid-template-columns:40px 1fr;gap:4px 12px;align-items:center;padding:12px 14px;border-radius:14px;border:1px solid var(--rule);text-decoration:none;background:var(--card);transition:border-color .15s,transform .15s}
+.jt a:hover{border-color:var(--blue);transform:translateY(-1px)}
+.jt .ic{grid-row:span 2;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--tint);color:var(--soft)}
+.jt b{font-family:var(--disp);font-size:24px;line-height:1;color:var(--soft)}
+.jt span{font-size:13px;color:var(--soft);line-height:1.3}
+.jt a.on{border-color:#f1d79a;background:linear-gradient(180deg,var(--gold-soft),var(--card))}
+.jt a.on .ic{background:#fbe7b5;color:#8a5a00}
+.jt a.on b{color:var(--navy)}
+.jt a.on span{color:var(--ink)}
+.jour .allok{margin-top:12px}
+html.dark .jour h2{color:var(--ink)}
+html.dark .jt a.on{background:#2b220f;border-color:#5c4613}
+html.dark .jt a.on .ic{background:#3b2e10;color:var(--warn)}
+html.dark .jt a.on b{color:var(--ink)}
+
+/* ===== Graphiques ===== */
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.g3>*,.g2>*{min-width:0}
+.g2{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;margin-top:14px}
+.g2.g2r{grid-template-columns:1.4fr 1fr}
+.gc{padding:18px}
+.gc h3{font-size:16px;font-weight:750;display:flex;align-items:center;gap:8px}
+.gc .big{display:flex;align-items:baseline;gap:10px;margin:8px 0 2px}
+.gc .big b{font-family:var(--disp);font-size:30px;font-weight:800;color:var(--navy);line-height:1}
+.gc .sub{font-size:13px;color:var(--soft)}
+.delta{font-size:12px;font-weight:750;border-radius:999px;padding:2px 8px;background:var(--tint);color:var(--soft)}
+.delta.up{background:var(--okbg);color:var(--ok)}
+.delta.down{background:var(--badbg);color:var(--bad)}
+.wk{display:flex;align-items:flex-end;gap:4px;height:110px;margin-top:14px;border-bottom:1px solid var(--rule);position:relative}
+.wk div{flex:1;min-width:0;position:relative;height:100%;display:flex;align-items:flex-end}
+.wk i{display:block;width:100%;background:var(--c,var(--bar));border-radius:4px 4px 0 0;min-height:2px;opacity:.9;transition:opacity .15s}
+.wk div:hover i{opacity:1;filter:brightness(1.08)}
+.wk div:last-child i{opacity:.45;background:repeating-linear-gradient(135deg,var(--c,var(--bar)) 0 4px,transparent 4px 7px);border:1px solid var(--c,var(--bar));border-bottom:0}
+.wk em{position:absolute;bottom:calc(var(--h) + 4px);left:50%;transform:translateX(-50%);font-style:normal;font-size:11px;font-weight:750;color:var(--ink);white-space:nowrap}
+.wkx{display:flex;justify-content:space-between;font-size:11px;color:var(--soft);margin-top:6px}
+.tip{position:fixed;z-index:50;pointer-events:none;background:var(--navy2);color:#fff;font-size:12px;line-height:1.4;padding:7px 10px;border-radius:10px;box-shadow:0 8px 20px -8px rgba(0,0,0,.4);max-width:240px;display:none}
+.tip b{display:block;font-size:13px}
+html.dark .tip{background:#eef1f6;color:#0f1b33}
+
+/* Carte de l'Afrique */
+.afr{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;max-width:420px;margin:12px auto 0}
+.afr span{aspect-ratio:1;border-radius:7px;display:grid;place-items:center;font-size:10px;font-weight:750;color:var(--soft);background:var(--tint);border:1px solid var(--rule);cursor:default}
+.afr span.v{color:#fff;border-color:transparent}
+.afr span.v.l{color:#0f2a55}
+.afr span.me{outline:2px solid var(--gold);outline-offset:1px}
+.scale{display:flex;align-items:center;gap:6px;justify-content:center;font-size:12px;color:var(--soft);margin-top:12px}
+.scale i{width:22px;height:10px;border-radius:3px;display:inline-block}
+.world{margin-top:12px;font-size:13px;color:var(--soft);text-align:center}
+
+/* ===== Revenus ===== */
+.rk{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.rk .card{padding:16px}
+.rk b{display:block;font-family:var(--disp);font-size:26px;font-weight:800;line-height:1.15;color:var(--navy)}
+.rk span{font-size:13px;color:var(--soft)}
+.rk .hl{border-color:#cdddfc;background:linear-gradient(180deg,var(--blue-soft),var(--card))}
+.stk{display:flex;align-items:flex-end;gap:8px;height:190px;margin-top:16px;border-bottom:1px solid var(--rule)}
+.stk>div{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;cursor:default}
+.stk>div i{display:block;width:100%;min-height:2px}
+.stk>div i:first-child{border-radius:4px 4px 0 0}
+.stk>div:hover{filter:brightness(1.06)}
+.stkx{display:flex;gap:8px;margin-top:6px}
+.stkx span{flex:1;min-width:0;text-align:center;font-size:11px;color:var(--soft);text-transform:capitalize}
+.leg{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:13px;color:var(--ink)}
+.leg span{display:inline-flex;align-items:center;gap:6px}
+.leg i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.lst{list-style:none;margin:0;padding:0}
+.lst li{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:10px 4px;border-bottom:1px dashed var(--rule);font-size:14px;align-items:center}
+.lst li:last-child{border-bottom:0}
+.lst small{display:block;color:var(--soft);font-size:12px}
+.lst .amt{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lst .x{border:0;background:none;color:var(--soft);cursor:pointer;font-size:18px;padding:0 4px}
+.lst .x:hover{color:var(--bad)}
+.lst .leg{margin:0 8px 0 0!important;vertical-align:1px}
+.ff{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
+.ff input,.ff select,.ff textarea{width:100%;min-width:0;font:inherit;font-size:14px;color:inherit;background:var(--tint);border:1px solid var(--rule);border-radius:10px;padding:9px 11px}
+.ff textarea{grid-column:1/-1;min-height:70px;resize:vertical}
+.ff .full{grid-column:1/-1}
+.ff label{display:grid;gap:4px;font-size:12px;font-weight:650;color:var(--soft)}
+.ff .btn{justify-content:center}
+.sbox{padding:18px}
+.sbox h3{font-size:16px;font-weight:750;display:flex;align-items:center;gap:8px}
+.sbox>.sub{font-size:13px;color:var(--soft);margin:2px 0 8px}
+.ptabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 4px}
+.ptabs button{border:1px solid var(--rule);background:var(--card);border-radius:999px;padding:5px 12px;font:600 13px system-ui,sans-serif;color:var(--soft);cursor:pointer}
+.ptabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+
+/* ===== Partenaires : tableau de suivi ===== */
+.kb{display:grid;grid-template-columns:repeat(6,minmax(180px,1fr));gap:10px;overflow-x:auto;padding-bottom:6px}
+.kc{background:var(--tint);border:1px solid var(--rule);border-radius:14px;padding:10px;min-height:120px}
+.kc h4{margin:2px 4px 10px;font-size:13px;display:flex;justify-content:space-between;align-items:center;color:var(--ink)}
+.kc h4 i{font-style:normal;font-size:12px;color:var(--soft);background:var(--card);border:1px solid var(--rule);border-radius:999px;padding:0 8px}
+.kc h4:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--k);margin-right:6px}
+.kc h4 span{flex:1}
+.pc{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:10px 12px;margin-bottom:8px;cursor:pointer;font:inherit;color:inherit;box-shadow:var(--shadow)}
+.pc:hover{border-color:var(--blue)}
+.pc b{display:block;font-size:14px}
+.pc small{display:block;font-size:12px;color:var(--soft);margin-top:2px}
+.pc.due{border-color:var(--gold);box-shadow:inset 3px 0 0 var(--gold)}
+.pc .tg{display:inline-block;font-size:11px;font-weight:700;color:var(--soft);background:var(--tint);border-radius:999px;padding:1px 8px;margin-top:6px}
+.pdlg{border:0;border-radius:20px;padding:0;max-width:560px;width:calc(100% - 24px);background:var(--card);color:var(--ink);box-shadow:0 30px 80px -20px rgba(16,38,83,.45)}
+.pdlg::backdrop{background:rgba(15,27,51,.45)}
+.pdlg form{padding:22px}
+.pdlg h3{font-size:20px;color:var(--navy)}
+.pdlg .acts{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
+html.dark .pdlg h3{color:var(--ink)}
+
+/* ===== Journal et alertes ===== */
+.jg{display:grid;grid-template-columns:1.5fr 1fr;gap:14px}
+.jg>*{min-width:0}
+.jl{list-style:none;margin:0;padding:0;max-height:520px;overflow:auto}
+.jl li{display:grid;grid-template-columns:34px 1fr auto;gap:10px;padding:10px 4px;border-bottom:1px dashed var(--rule);align-items:start}
+.jl li:last-child{border-bottom:0}
+.jl .av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;background:var(--blue-soft);color:var(--blue)}
+.jl .av.f{background:var(--gold-soft);color:#8a5a00}
+.jl b{font-size:14px}
+.jl p{margin:1px 0 0;font-size:13px;color:var(--soft);overflow-wrap:anywhere}
+.jl time{font-size:12px;color:var(--soft);white-space:nowrap}
+.tg2{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px dashed var(--rule);font-size:14px}
+.tg2:last-of-type{border-bottom:0}
+.tg2 small{display:block;color:var(--soft);font-size:12px}
+.sw{position:relative;width:42px;height:24px;flex:none}
+.sw input{position:absolute;inset:0;opacity:0;cursor:pointer;margin:0}
+.sw i{position:absolute;inset:0;border-radius:999px;background:var(--rule);transition:background .15s;pointer-events:none}
+.sw i:after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .15s}
+.sw input:checked+i{background:var(--blue)}
+.sw input:checked+i:after{transform:translateX(18px)}
+.sw input:focus-visible+i{outline:2px solid var(--gold);outline-offset:2px}
+.hint{font-size:12px;color:var(--soft);background:var(--tint);border-radius:10px;padding:10px 12px;margin-top:10px}
+
+@media (max-width:1080px){.jt{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr}.g2,.g2.g2r,.jg{grid-template-columns:1fr}.rk{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.jt a{grid-template-columns:34px 1fr;padding:10px}.jt .ic{width:34px;height:34px}.jt b{font-size:20px}.jt span{font-size:12px}.rk b{font-size:21px}.ff{grid-template-columns:1fr}.stk{gap:4px}.stkx{gap:4px}.stkx span{font-size:10px}.stkx span:not(:nth-child(3n)){visibility:hidden}.kb{grid-template-columns:repeat(6,78%)}}
 </style>
 </head>
 <body>
@@ -399,9 +537,10 @@ html.dark .topm{background:#0f1520}
      <a class="btn gold" href="contenus.html"><svg class="i"><use href="#i-edit"/></svg>Modifier les contenus</a>
      <a class="btn glass" href="contenus.html#/collections/offres/entries/offres"><svg class="i"><use href="#i-plus"/></svg>Ajouter une offre</a>
      <a class="btn glass" href="contenus.html#/collections/bourses/entries/bourses"><svg class="i"><use href="#i-plus"/></svg>Ajouter une bourse</a>
+     <a class="btn glass" href="rapport.html"><svg class="i"><use href="#i-files"/></svg>Rapport du mois</a>
      <a class="btn glass" href="../" target="_blank" rel="noopener"><svg class="i"><use href="#i-ext"/></svg>Voir le site</a>
     </div>
-    <div class="brief" id="brief"></div>
+    <div class="jour" id="jour"></div>
    </section>
 
    <div id="err"></div>
@@ -417,10 +556,27 @@ html.dark .topm{background:#0f1520}
     <div id="aud"><div class="card load">Chargement…</div></div>
    </section>
 
+   <section class="blk" id="croissance">
+    <div class="sh"><div><h2><span class="dot"></span>Croissance</h2><p>L'évolution semaine après semaine, sur les douze dernières semaines, et les pays d'où viennent vos visiteurs.</p></div></div>
+    <div id="evo"><div class="card load">Chargement…</div></div>
+   </section>
+
    <section class="blk" id="membres">
     <div class="sh"><div><h2><span class="dot"></span>Membres et équipe</h2><p>Comptes, candidatures d'ambassadeurs, classement et filleuls, propositions de mise à jour du site, et accès de votre équipe. Tout passe par vous.</p></div>
      <button class="btn line" type="button" id="m-reload"><svg class="i"><use href="#i-clock"/></svg>Actualiser</button></div>
     <div id="mem"><div class="card load">Chargement…</div></div>
+   </section>
+
+   <section class="blk" id="revenus">
+    <div class="sh"><div><h2><span class="dot"></span>Revenus</h2><p>L'argent encaissé, les abonnés Premium et les contrats de vos sponsors. Notez chaque encaissement ici : il apparaît dans les graphiques et dans le rapport du mois.</p></div>
+     <a class="btn line" href="rapport.html"><svg class="i"><use href="#i-files"/></svg>Rapport du mois</a></div>
+    <div id="rev"><div class="card load">Chargement…</div></div>
+   </section>
+
+   <section class="blk" id="partenaires">
+    <div class="sh"><div><h2><span class="dot"></span>Partenaires</h2><p>Écoles, employeurs, sponsors et institutions : qui a été contacté, qui a répondu, qui a signé. Les relances du jour sont signalées en or.</p></div>
+     <button class="btn gold" type="button" id="p-new"><svg class="i"><use href="#i-plus"/></svg>Ajouter un partenaire</button></div>
+    <div id="part"><div class="card load">Chargement…</div></div>
    </section>
 
    <section class="blk" id="echeances">
@@ -445,13 +601,13 @@ html.dark .topm{background:#0f1520}
    </section>
 
    <section class="blk" id="ambassadeurs">
-    <div class="sh"><div><h2><span class="dot"></span>Ambassadeurs et comptes</h2><p>Les règles du programme, telles qu'elles sont publiées. Le suivi des membres s'affichera ici à l'ouverture des comptes.</p></div><a class="btn line" href="contenus.html#/collections/site/entries/ambassadeurs"><svg class="i"><use href="#i-edit"/></svg>Modifier le barème</a></div>
+    <div class="sh"><div><h2><span class="dot"></span>Règles du programme Ambassadeurs</h2><p>Le barème et les niveaux, tels qu'ils sont publiés sur le site. Le suivi de chaque ambassadeur est dans « Membres et équipe ».</p></div><a class="btn line" href="contenus.html#/collections/site/entries/ambassadeurs"><svg class="i"><use href="#i-edit"/></svg>Modifier le barème</a></div>
     <div class="amb" id="amb"></div>
-    <div class="soon">
-     <div><b>Candidatures à traiter</b><span>Accepter ou refuser, avec un message. L'acceptation délivre la carte.</span></div>
-     <div><b>Classement des ambassadeurs</b><span>Points, niveaux et organisations à valider.</span></div>
-     <div><b>Lettres à signer</b><span>Brouillons de recommandation à relire avant envoi.</span></div>
-    </div>
+   </section>
+
+   <section class="blk" id="journal">
+    <div class="sh"><div><h2><span class="dot"></span>Journal et alertes</h2><p>Qui a fait quoi, et quand, sur le site. Et ce qui doit vous être signalé dès que ça arrive, par e-mail ou par WhatsApp.</p></div></div>
+    <div id="jrn"><div class="card load">Chargement…</div></div>
    </section>
 
    <section class="blk" id="carnet">
@@ -473,6 +629,7 @@ html.dark .topm{background:#0f1520}
     <div class="sh"><div><h2><span class="dot"></span>Outils et liens utiles</h2><p>Tout ce qui fait tourner le site, à portée de main.</p></div></div>
     <div class="links">
      <a class="card lk" href="contenus.html"><span class="ic"><svg class="i"><use href="#i-edit"/></svg></span><div><b>Éditeur des contenus</b><span>Bourses, offres, écoles, actualités, citations…</span></div></a>
+     <a class="card lk" href="rapport.html"><span class="ic"><svg class="i"><use href="#i-files"/></svg></span><div><b>Rapport mensuel</b><span>Le bilan du mois, prêt à envoyer aux sponsors et bailleurs en PDF.</span></div></a>
      <a class="card lk" href="contenus.html#/workflow"><span class="ic"><svg class="i"><use href="#i-flow"/></svg></span><div><b>Modifications en attente</b><span>Brouillons, relectures et changements prêts à publier.</span></div></a>
      <a class="card lk" href="https://github.com/silasbadague-rgb/syx-africa/commits/main" target="_blank" rel="noopener"><span class="ic"><svg class="i"><use href="#i-clock"/></svg></span><div><b>Historique des versions</b><span>Chaque modification publiée, avec la possibilité de revenir en arrière.</span></div></a>
      <a class="card lk" href="https://dash.cloudflare.com/?to=/:account/pages" target="_blank" rel="noopener"><span class="ic"><svg class="i"><use href="#i-cloud"/></svg></span><div><b>Hébergement Cloudflare</b><span>Mises en ligne, nom de domaine, statistiques de visite.</span></div></a>
@@ -486,6 +643,7 @@ html.dark .topm{background:#0f1520}
 </div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6v2M12 16v2"/></symbol>
  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
@@ -529,9 +687,9 @@ html.dark .topm{background:#0f1520}
    Les modifications se font dans l'éditeur (contenus.html). */
 
 const SECTIONS = [
-  ['accueil', 'Aujourd\'hui', 'i-home'], ['chiffres', 'En chiffres', 'i-chart'], ['audience', 'Audience', 'i-eye'], ['membres', 'Membres et équipe', 'i-users'], ['echeances', 'Échéances', 'i-cal'],
+  ['accueil', 'Aujourd\'hui', 'i-home'], ['chiffres', 'En chiffres', 'i-files'], ['audience', 'Audience', 'i-eye'], ['croissance', 'Croissance', 'i-chart'], ['membres', 'Membres et équipe', 'i-users'], ['revenus', 'Revenus', 'i-coin'], ['partenaires', 'Partenaires', 'i-brief'], ['echeances', 'Échéances', 'i-cal'],
   ['verifier', 'À vérifier', 'i-alert'], ['contenus', 'Mes contenus', 'i-files'], ['repartition', 'Répartition', 'i-pie'],
-  ['ambassadeurs', 'Ambassadeurs', 'i-star'], ['carnet', 'Mon carnet', 'i-note'], ['outils', 'Outils', 'i-tool']
+  ['ambassadeurs', 'Ambassadeurs', 'i-star'], ['journal', 'Journal et alertes', 'i-clock'], ['carnet', 'Mon carnet', 'i-note'], ['outils', 'Outils', 'i-tool']
 ];
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
@@ -675,11 +833,7 @@ function render(D) {
 
   /* Résumé du jour */
   const wk = upcoming(7).length;
-  $('#brief').innerHTML = [
-    ['#echeances', wk, wk > 1 ? 'dates limites cette semaine' : 'date limite cette semaine'],
-    ['#verifier', urgent, urgent > 1 ? 'points urgents ou à faire' : 'point urgent ou à faire'],
-    ['#chiffres', bOpen.length + oOpen.length + aOpen.length, 'opportunités ouvertes en ligne']
-  ].map(([h, n, l]) => `<a href="${h}"><b>${nf(n)}</b><span>${l}</span></a>`).join('');
+  CONT.urgent = urgent; CONT.wk = wk; CONT.ready = true; if (typeof drawJour === 'function') drawJour();
 
   /* Indicateurs */
   const K = [
@@ -762,7 +916,7 @@ function gate(kind, msg) {
     <p>${msg}</p>${kind === 'cle' ? '' : steps}
     <form id="kform"><input id="kin" type="password" autocomplete="current-password" placeholder="Votre clé ADMIN_KEY" aria-label="Clé de l'espace"><button class="btn gold" type="submit">${ico('i-lock')}Ouvrir l'audience</button></form>
     <p class="sm">La clé reste sur cet appareil. Sans elle, personne ne peut lire vos statistiques.</p></div></div>`;
-  $('#kform').onsubmit = e => { e.preventDefault(); const v = $('#kin').value.trim(); if (!v) return; try { localStorage.setItem(KK, v); } catch (x) {} loadAud(); loadMem(); };
+  $('#kform').onsubmit = e => { e.preventDefault(); const v = $('#kin').value.trim(); if (!v) return; try { localStorage.setItem(KK, v); } catch (x) {} loadAud(); loadMem(); loadPil(); };
 }
 function loadAud() {
   const key = getKey();
@@ -832,10 +986,10 @@ function loadMem() {
     .then(([j, rb]) => {
       RUBS = rb;
       if (j.etat !== 'ok') { $('#mem').innerHTML = `<div class="card empty" style="padding:22px">${j.etat === 'refuse' ? 'Clé refusée. Entrez-la de nouveau dans la section Audience.' : 'Les comptes ne répondent pas encore. Ils fonctionnent une fois le site en ligne sur Cloudflare, avec la base de données liée (voir la section Audience).'}</div>`; return; }
-      MEM = j; drawMem();
+      MEM = j; drawMem(); drawJour();
     }).catch(() => { $('#mem').innerHTML = '<div class="card empty" style="padding:22px">Les comptes ne répondent pas encore. Ils fonctionnent une fois le site en ligne sur Cloudflare.</div>'; });
 }
-$('#m-reload').onclick = loadMem;
+$('#m-reload').onclick = () => { loadMem(); loadPil(); };
 function drawMem() {
   const j = MEM, T = j.total || {};
   const cand = j.ambassadeurs.filter(a => a.statut === 'candidature'), ambs = j.ambassadeurs.filter(a => a.statut === 'accepte' || a.statut === 'suspendu');
@@ -957,6 +1111,239 @@ function dl(name, rows) {
   const s = '\ufeff' + rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(';')).join('\r\n');
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([s], {type: 'text/csv;charset=utf-8'})); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
+
+
+/* ===== Pilotage : votre journée, croissance, revenus, partenaires, journal et alertes ===== */
+let PIL = null, SPONS = null, PREMF = null;
+const CONT = {urgent: 0, wk: 0, ready: false};
+const DARK = () => document.documentElement.classList.contains('dark');
+/* Couleurs fixes par source (palette validée pour les daltoniens), jamais réattribuées selon le rang */
+const SRC = {premium: ['Abonnements Premium', '#257de0', '#338ced'], sponsor: ['Sponsors', '#f47230', '#e76624'], don: ['Dons', '#00b894', '#00a888'],
+  service: ['Services', '#f2a600', '#d28e05'], subvention: ['Subventions', '#ee7fac', '#e24d8b'], autre: ['Autres', '#008a17', '#0aac23']};
+const srcC = k => (SRC[k] || SRC.autre)[DARK() ? 2 : 1];
+const ETAPES = [['a_contacter', 'À contacter', '#94a3b8'], ['contacte', 'Contacté', '#257de0'], ['repondu', 'A répondu', '#6a4ce2'], ['discussion', 'En discussion', '#f2a600'], ['signe', 'Signé', '#1e7a46'], ['refuse', 'Refusé', '#b42318']];
+const PTYPES = {ecole: 'École ou université', employeur: 'Employeur', sponsor: 'Sponsor', media: 'Média', institution: 'Institution publique', ong: 'ONG ou fondation', autre: 'Autre'};
+const PSTAT = {preinscrit: ['Préinscrit', 'warn'], actif: ['Actif', 'ok'], expire: ['Expiré', ''], annule: ['Annulé', 'bad']};
+const FORMULES = {mois: 'Un mois', candidature: 'Une candidature', annee: 'Une année'};
+const money = n => `${nf(Math.round(n || 0))} FCFA`;
+const isoD = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const todayIso = isoD(new Date());
+const hm = ms => new Date(ms).toLocaleTimeString('fr-FR', {hour: '2-digit', minute: '2-digit'});
+const when = ms => { const d = new Date(ms), t = new Date(); t.setHours(0, 0, 0, 0); const n = Math.round((t - new Date(d.getFullYear(), d.getMonth(), d.getDate())) / 864e5);
+  return n === 0 ? `aujourd'hui, ${hm(ms)}` : n === 1 ? `hier, ${hm(ms)}` : fmtD(d, {day: 'numeric', month: 'short'}) + `, ${hm(ms)}`; };
+const pfetch = (body) => fetch('../api/admin/pilotage', body ? {method: 'POST', headers: {'content-type': 'application/json', 'x-cle-admin': getKey()}, body: JSON.stringify(body)} : {headers: {'x-cle-admin': getKey()}, cache: 'no-store'})
+  .then(r => r.json().then(j => [r.status, j]).catch(() => [r.status, {etat: r.status === 404 ? 'absent' : 'erreur'}]));
+const psave = async (body, msg) => { const [st, j] = await pfetch(body); if (st === 200) { if (msg) toast(msg); loadPil(); return true; } alert('Enregistrement impossible : ' + (j.erreur || st)); return false; };
+const toast = m => { let t = $('#toast'); if (!t) { t = document.createElement('div'); t.id = 'toast'; t.className = 'tip'; t.style.cssText = 'left:50%;bottom:24px;transform:translateX(-50%);display:block;opacity:0;transition:opacity .2s;font-size:14px;padding:10px 16px'; document.body.appendChild(t); }
+  t.textContent = m; t.style.opacity = 1; clearTimeout(t._h); t._h = setTimeout(() => t.style.opacity = 0, 2200); };
+
+/* Info-bulle partagée par tous les graphiques (survol à la souris, toucher sur téléphone) */
+const TIP = document.createElement('div'); TIP.className = 'tip'; TIP.setAttribute('role', 'tooltip'); document.body.appendChild(TIP);
+const tipAt = (el, x, y) => { TIP.innerHTML = el.dataset.tip; TIP.style.display = 'block'; const w = TIP.offsetWidth, h = TIP.offsetHeight;
+  TIP.style.left = Math.max(8, Math.min(innerWidth - w - 8, x - w / 2)) + 'px'; TIP.style.top = (y - h - 14 < 8 ? y + 18 : y - h - 14) + 'px'; };
+document.addEventListener('mousemove', e => { const el = e.target.closest && e.target.closest('[data-tip]'); if (el) tipAt(el, e.clientX, e.clientY); else TIP.style.display = 'none'; });
+document.addEventListener('click', e => { const el = e.target.closest && e.target.closest('[data-tip]'); if (el && matchMedia('(hover: none)').matches) { const r = el.getBoundingClientRect(); tipAt(el, r.left + r.width / 2, r.top); } });
+addEventListener('scroll', () => TIP.style.display = 'none', {passive: true});
+
+const needKey = () => `<div class="card empty" style="padding:22px">Entrez d'abord la clé de votre espace dans la section <a href="#audience">Audience</a>.</div>`;
+const notReady = () => `<div class="card empty" style="padding:22px">Cette partie fonctionne une fois le site en ligne sur Cloudflare, avec la base de données liée. Les étapes sont dans la section <a href="#audience">Audience</a>.</div>`;
+function loadPil() {
+  const key = getKey();
+  if (!key) { ['#evo', '#rev', '#part', '#jrn'].forEach(s => $(s).innerHTML = needKey()); PIL = null; drawJour(); return; }
+  Promise.all([pfetch(),
+    SPONS ? SPONS : fetch('../data/sponsors.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : {}).catch(() => ({})),
+    PREMF ? PREMF : fetch('../data/premium.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : {}).catch(() => ({}))])
+    .then(([[st, j], s, p]) => {
+      SPONS = s || {}; PREMF = p || {};
+      if (j.etat !== 'ok') { PIL = null; ['#evo', '#rev', '#part', '#jrn'].forEach(x => $(x).innerHTML = j.etat === 'refuse' ? '<div class="card empty" style="padding:22px">Clé refusée. Entrez-la de nouveau dans la section Audience.</div>' : notReady()); drawJour(); return; }
+      PIL = j; drawEvo(); drawRev(); drawPart(); drawJrn(); drawJour();
+    });
+}
+
+/* Votre journée : tout ce qui vous attend, en un coup d'œil */
+function drawJour() {
+  const M = MEM, P = PIL, t = Date.now();
+  const cand = M ? M.ambassadeurs.filter(a => a.statut === 'candidature').length : null;
+  const props = M ? M.propositions.filter(p => p.statut === 'en_attente').length : null;
+  const contr = M ? M.contributions.filter(c => c.statut === 'en_attente').length : null;
+  const nouv = M ? M.comptes.filter(c => c.cree_le > t - 864e5).length : null;
+  const pre = P ? P.premium.filter(x => x.statut === 'preinscrit').length : null;
+  const rel = P ? P.partenaires.filter(x => x.relance && x.relance <= todayIso && !['signe', 'refuse'].includes(x.statut)).length : null;
+  const fins = sponsorsEnding(30).length;
+  const tiles = [
+    ['#membres', 'candidatures', 'i-star', cand, 'candidature à traiter', 'candidatures à traiter'],
+    ['#membres', 'propositions', 'i-edit', props, 'proposition à valider', 'propositions à valider'],
+    ['#membres', 'contributions', 'i-check', contr, 'action d\'ambassadeur à vérifier', 'actions d\'ambassadeurs à vérifier'],
+    ['#revenus', '', 'i-coin', pre, 'préinscription Premium à confirmer', 'préinscriptions Premium à confirmer'],
+    ['#partenaires', '', 'i-msg', rel, 'partenaire à relancer', 'partenaires à relancer'],
+    ['#revenus', '', 'i-cal', fins, 'contrat sponsor finit sous 30 jours', 'contrats sponsors finissent sous 30 jours'],
+    ['#echeances', '', 'i-clock', CONT.ready ? CONT.wk : null, 'date limite cette semaine', 'dates limites cette semaine'],
+    ['#verifier', '', 'i-alert', CONT.ready ? CONT.urgent : null, 'point du site à corriger', 'points du site à corriger']
+  ];
+  const todo = tiles.reduce((s, x) => s + (x[3] || 0), 0);
+  $('#jour').innerHTML = `<div class="jh"><h2>Votre journée</h2><p>${nouv == null ? 'Les comptes s\'afficheront ici une fois la clé entrée.' : `${nouv ? plural(nouv, 'nouveau membre', 'nouveaux membres') : 'Aucun nouveau membre'} ces dernières 24 heures · `}${todo ? `<b style="color:var(--ink)">${plural(todo, 'chose vous attend', 'choses vous attendent')}</b>` : 'Tout est à jour'}</p></div>
+    <div class="jt">${tiles.map(([h, tab, ic, n, one, many]) => `<a href="${h}" ${tab ? `data-tab="${tab}"` : ''} class="${n ? 'on' : ''}"><span class="ic">${ico(ic)}</span><b>${n == null ? '—' : nf(n)}</b><span>${n === 1 ? one : many}</span></a>`).join('')}</div>`;
+  $('#jour').querySelectorAll('[data-tab]').forEach(a => a.onclick = () => { MTAB = a.dataset.tab; if (MEM) drawMem(); });
+  navCntSet('accueil', todo);
+}
+const sponsorsEnding = (n) => ((SPONS && SPONS.liste) || []).filter(s => s.actif !== false && parse(s.fin) && days(parse(s.fin)) >= 0 && days(parse(s.fin)) <= n);
+
+/* Croissance : 12 semaines, 3 mesures dans 3 petits graphiques (une seule échelle chacun) */
+function weeks(n) { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - (d.getDay() + 6) % 7); const out = [];
+  for (let i = n - 1; i >= 0; i--) { const x = new Date(d); x.setDate(d.getDate() - 7 * i); out.push(isoD(x)); } return out; }
+function wkChart(title, ic, rows, unit, color) {
+  const W = weeks(12), m = new Map(rows.map(r => [r.semaine, r.n])), v = W.map(w => m.get(w) || 0), max = Math.max(1, ...v);
+  /* La semaine en cours n'est pas finie : on compare la semaine dernière à celle d'avant */
+  const cur = v[10], prev = v[9], tot = v.reduce((a, b) => a + b, 0);
+  const d = prev ? Math.round((cur - prev) / prev * 100) : null;
+  const fw = w => fmtD(new Date(w + 'T00:00:00'), {day: 'numeric', month: 'short'});
+  return `<div class="card gc"><h3>${ico(ic)}${title}</h3>
+    <div class="big"><b>${nf(cur)}</b>${d == null ? '' : `<span class="delta ${d > 0 ? 'up' : d < 0 ? 'down' : ''}">${d > 0 ? '+' : ''}${d} %</span>`}</div>
+    <div class="sub">la semaine dernière · ${nf(v[11])} cette semaine (en cours) · ${nf(tot)} en 12 semaines</div>
+    <div class="wk" role="img" aria-label="${esc(title)} par semaine">${v.map((x, i) => `<div data-tip="<b>${plural(x, unit[0], unit[1])}</b>semaine du ${fw(W[i])}" style="--h:${(x / max * 100).toFixed(1)}%"><i style="height:${(x / max * 100).toFixed(1)}%;--c:${color}"></i>${i === 10 && x ? `<em>${nf(x)}</em>` : ''}</div>`).join('')}</div>
+    <div class="wkx"><span>${fw(W[0])}</span><span>en cours</span></div></div>`;
+}
+const AFR = 'EH00 MA01 DZ02 TN03 LY04 EG05 CV10 MR11 ML12 NE13 TD14 SD15 ER16 SN20 GM21 BF22 NG23 CF24 SS25 ET26 DJ27 GW30 GN31 CI32 GH33 TG34 BJ35 KE36 SO37 SL40 LR41 ST42 CM43 CD44 UG45 RW46 GQ52 GA53 CG54 BI55 TZ56 SC57 AO63 ZM64 MW65 MZ66 KM67 NA73 ZW74 SZ75 MG77 MU78 BW83 ZA84 LS85'
+  .split(' ').map(s => [s.slice(0, 2), +s[2], +s[3]]);
+const SEQ = ['#cce3fd', '#84b9f3', '#338ced', '#1b64be', '#0e3d7e'];
+function mapAfr(rows) {
+  const m = new Map(rows.map(r => [r.pays, r.n])), af = new Set(AFR.map(a => a[0]));
+  const vals = AFR.map(a => m.get(a[0]) || 0).filter(Boolean), max = Math.max(1, ...vals);
+  const step = n => n ? Math.min(4, Math.floor(Math.sqrt(n / max) * 5 - 1e-9)) : -1;
+  const cells = []; for (let r = 0; r < 9; r++) for (let c = 0; c < 9; c++) cells.push(null);
+  AFR.forEach(([k, r, c]) => cells[r * 9 + c] = k);
+  const outside = rows.filter(r => !af.has(r.pays)).slice(0, 6);
+  const totAf = rows.filter(r => af.has(r.pays)).reduce((s, r) => s + r.n, 0), tot = rows.reduce((s, r) => s + r.n, 0);
+  return `<div class="card gc"><h3>${ico('i-globe')}D'où viennent vos visiteurs</h3><div class="sub">${tot ? `${Math.round(totAf / tot * 100)} % des visites des 3 derniers mois viennent d'Afrique.` : 'Les pays s\'afficheront dès les premières visites.'}</div>
+    <div class="afr" role="img" aria-label="Carte des visites par pays d'Afrique">${cells.map(k => { if (!k) return '<i></i>'; const n = m.get(k) || 0, s = step(n);
+      return `<span class="${n ? 'v' + (s < 2 ? ' l' : '') : ''}" style="${n ? `background:${SEQ[s]}` : ''}" data-tip="<b>${esc(country(k))}</b>${plural(n, 'visite', 'visites')}">${k}</span>`; }).join('')}</div>
+    <div class="scale"><span>moins</span>${SEQ.map(c => `<i style="background:${c}"></i>`).join('')}<span>plus</span></div>
+    ${outside.length ? `<div class="world">Hors d'Afrique : ${outside.map(r => `${esc(country(r.pays))} (${nf(r.n)})`).join(', ')}</div>` : ''}</div>`;
+}
+function drawEvo() {
+  const E = PIL.evolution, top = PIL.paysVisiteurs.slice(0, 8);
+  $('#evo').innerHTML = `<div class="g3">${wkChart('Visites', 'i-eye', E.visites, ['visite', 'visites'], 'var(--bar)')}${wkChart('Nouveaux membres', 'i-users', E.comptes, ['membre', 'membres'], DARK() ? '#00a888' : '#00b894')}${wkChart('Nouveaux ambassadeurs', 'i-star', E.ambassadeurs, ['ambassadeur', 'ambassadeurs'], DARK() ? '#d28e05' : '#f2a600')}</div>
+    <div class="g2">${mapAfr(PIL.paysVisiteurs)}
+      <div class="card alist"><h3>${ico('i-chart')}Pays les plus présents</h3><div class="sub">Visites des 3 derniers mois, par pays.</div>${top.length ? `<ol>${top.map(r => `<li><span>${esc(country(r.pays))}</span><em>${nf(r.n)}</em></li>`).join('')}</ol>` : '<p class="muted sm">Rien pour l\'instant.</p>'}</div></div>`;
+}
+
+/* Revenus */
+let RTAB = 'encaissements';
+function months(n) { const d = new Date(); d.setDate(1); const o = []; for (let i = n - 1; i >= 0; i--) { const x = new Date(d.getFullYear(), d.getMonth() - i, 1); o.push(isoD(x).slice(0, 7)); } return o; }
+const moisL = (m, o = {month: 'short'}) => new Date(m + '-01T00:00:00').toLocaleDateString('fr-FR', o).replace('.', '');
+function drawRev() {
+  const R = PIL.revenus, byM = PIL.revenusParMois, Ms = months(12), cm = Ms[11], pm = Ms[10];
+  const sumM = m => byM.filter(x => x.mois === m).reduce((s, x) => s + x.montant, 0);
+  const tot12 = Ms.reduce((s, m) => s + sumM(m), 0);
+  const actifs = PIL.premium.filter(x => x.statut === 'actif' && (!x.fin || x.fin >= todayIso));
+  const sp = ((SPONS && SPONS.liste) || []).filter(s => s.actif !== false && (!parse(s.fin) || days(parse(s.fin)) >= 0));
+  const ending = sponsorsEnding(30);
+  const cur = sumM(cm), prev = sumM(pm), d = prev ? Math.round((cur - prev) / prev * 100) : null;
+  const used = Object.keys(SRC).filter(k => byM.some(x => (SRC[x.source] ? x.source : 'autre') === k));
+  const max = Math.max(1, ...Ms.map(sumM));
+  const bars = Ms.map(m => { const parts = Object.keys(SRC).map(k => [k, byM.filter(x => x.mois === m && (SRC[x.source] ? x.source : 'autre') === k).reduce((s, x) => s + x.montant, 0)]).filter(p => p[1]);
+    const tip = `<b>${moisL(m, {month: 'long', year: 'numeric'})} : ${money(sumM(m))}</b>${parts.map(([k, v]) => `${SRC[k][0]} : ${money(v)}`).join('<br>')}`;
+    return `<div data-tip="${esc(tip)}">${parts.reverse().map(([k, v]) => `<i style="height:${(v / max * 100).toFixed(2)}%;background:${srcC(k)}"></i>`).join('')}</div>`; }).join('');
+  const prices = Object.fromEntries(((PREMF && PREMF.formules) || []).map(f => [f.id, f]));
+  $('#rev').innerHTML = `<div class="rk">
+      <div class="card hl"><b>${money(cur)}</b><span>encaissés depuis le 1<sup>er</sup> ${moisL(cm, {month: 'long'})} · ${money(prev)} en ${moisL(pm, {month: 'long'})}</span></div>
+      <div class="card"><b>${money(tot12)}</b><span>sur les 12 derniers mois</span></div>
+      <div class="card"><b>${nf(actifs.length)}</b><span>abonnés Premium actifs${PIL.premium.some(x => x.statut === 'preinscrit') ? ` · ${PIL.premium.filter(x => x.statut === 'preinscrit').length} en attente` : ''}</span></div>
+      <div class="card"><b>${nf(sp.length)}</b><span>sponsors en ligne${ending.length ? ` · <b style="display:inline;font:inherit;color:var(--warn)">${ending.length} à renouveler</b>` : ''}</span></div></div>
+    <div class="g2 g2r">
+      <div class="card gc"><h3>${ico('i-chart')}Encaissements par mois</h3><div class="sub">Les 12 derniers mois, par source de revenu.</div>
+        <div class="stk" role="img" aria-label="Encaissements par mois et par source">${bars}</div>
+        <div class="stkx">${Ms.map(m => `<span>${moisL(m)}</span>`).join('')}</div>
+        ${used.length > 1 ? `<div class="leg">${used.map(k => `<span><i style="background:${srcC(k)}"></i>${SRC[k][0]}</span>`).join('')}</div>` : used.length ? `<div class="leg"><span><i style="background:${srcC(used[0])}"></i>${SRC[used[0]][0]}</span></div>` : '<p class="muted sm" style="margin-top:10px">Aucun encaissement noté pour l\'instant. Ajoutez le premier avec le formulaire.</p>'}</div>
+      <form class="card sbox" id="r-f"><h3>${ico('i-plus')}Noter un encaissement</h3><div class="sub">Un abonnement payé, un sponsor, un don… Il compte aussitôt dans les chiffres.</div>
+        <div class="ff"><label>Date<input type="date" name="jour" value="${todayIso}" required></label>
+        <label>Source<select name="source">${Object.entries(SRC).map(([k, v]) => `<option value="${k}">${v[0]}</option>`).join('')}</select></label>
+        <label class="full">Libellé<input name="libelle" maxlength="160" placeholder="Ex. : Abonnement annuel de Fatimé, sponsor Banque X (janvier)" required></label>
+        <label>Montant (FCFA)<input name="montant" type="number" min="1" step="1" inputmode="numeric" required></label>
+        <label>Note<input name="note" maxlength="300" placeholder="Moyen de paiement, référence…"></label>
+        <button class="btn gold full" type="submit">${ico('i-plus')}Enregistrer</button></div></form></div>
+    <div class="ptabs" style="margin-top:16px">${[['encaissements', 'Derniers encaissements'], ['premium', 'Abonnés Premium'], ['sponsors', 'Contrats des sponsors']].map(([k, l]) => `<button type="button" data-rt="${k}" class="${k === RTAB ? 'on' : ''}">${l}</button>`).join('')}</div>
+    <div class="card sbox" id="r-p"></div>`;
+  $('#r-f').onsubmit = async e => { e.preventDefault(); const f = new FormData(e.target), b = Object.fromEntries(f); b.quoi = 'revenu'; b.montant = Number(b.montant); if (await psave(b, 'Encaissement enregistré.')) e.target.reset(); };
+  document.querySelectorAll('[data-rt]').forEach(b => b.onclick = () => { RTAB = b.dataset.rt; drawRev(); });
+  const pane = $('#r-p');
+  if (RTAB === 'encaissements') pane.innerHTML = R.length ? `<ul class="lst">${R.slice(0, 40).map(x => `<li><span><span class="leg" style="margin:0;display:inline-flex"><span><i style="background:${srcC(x.source)}"></i></span></span><b>${esc(x.libelle)}</b><small>${fmtD(new Date(x.jour + 'T00:00:00'))} · ${esc((SRC[x.source] || SRC.autre)[0])}${x.note ? ' · ' + esc(x.note) : ''}</small></span><span><span class="amt">${nf(x.montant)} ${esc(x.devise || 'FCFA')}</span><button class="x" data-rx="${x.id}" aria-label="Supprimer">×</button></span></li>`).join('')}</ul>` : '<p class="muted sm">Aucun encaissement pour l\'instant.</p>';
+  if (RTAB === 'premium') pane.innerHTML = PIL.premium.length ? `<ul class="lst">${PIL.premium.map(x => { const st = PSTAT[x.statut] || PSTAT.preinscrit, f = prices[x.formule];
+      return `<li><span><b>${esc(x.nom)}</b> <span class="pill ${st[1]}">${st[0]}</span><small>${[FORMULES[x.formule] || x.formule, f && f.prix ? nf(f.prix) + ' ' + esc(PREMF.devise || 'FCFA') : '', x.telephone, x.email, x.pays].filter(Boolean).map(esc).join(' · ')}</small>${x.message ? `<small style="white-space:pre-wrap">${esc(x.message)}</small>` : ''}${x.debut ? `<small>Du ${fmtD(new Date(x.debut + 'T00:00:00'))}${x.fin ? ' au ' + fmtD(new Date(x.fin + 'T00:00:00')) : ''}</small>` : ''}</span>
+        <span style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">${x.statut === 'preinscrit' ? `<button class="btn ok" style="padding:6px 10px;font-size:13px" data-pa="${x.id}">Paiement reçu : activer</button>` : ''}${x.statut === 'actif' ? `<button class="btn line" style="padding:6px 10px;font-size:13px" data-pe="${x.id}">Terminer</button>` : ''}<button class="x" data-px="${x.id}" aria-label="Supprimer">×</button></span></li>`; }).join('')}</ul>
+      <p class="hint">Les préinscriptions arrivent du formulaire Premium du site. Quand le paiement est reçu, cliquez sur « Activer » : l'abonnement démarre aujourd'hui et l'encaissement est noté automatiquement.</p>` : '<p class="muted sm">Aucune préinscription pour l\'instant. Elles arriveront ici depuis le formulaire Premium du site.</p>';
+  if (RTAB === 'sponsors') { const L2 = ((SPONS && SPONS.liste) || []).slice().sort((a, b) => (a.fin || '9').localeCompare(b.fin || '9'));
+    pane.innerHTML = L2.length ? `<ul class="lst">${L2.map(s => { const f = parse(s.fin), n = f ? days(f) : null;
+      return `<li><span><b>${esc(s.nom)}</b><small>Niveau ${esc(s.niveau || '—')}${s.debut ? ' · depuis le ' + fmtD(new Date(s.debut + 'T00:00:00')) : ''}</small></span><span class="pill ${n == null ? '' : n < 0 ? 'bad' : n <= 30 ? 'warn' : 'ok'}">${n == null ? 'Sans date de fin' : n < 0 ? 'Terminé' : 'Fin ' + left(n)}</span></li>`; }).join('')}</ul>` : `<p class="muted sm">Aucun sponsor publié pour l'instant. Ajoutez-les dans l'éditeur, rubrique Sponsors : ils s'afficheront ici avec la date de fin de leur contrat.</p>`;
+    pane.innerHTML += `<p style="margin:10px 0 0"><a class="btn line" href="${edit('sponsors')}">${ico('i-edit')}Gérer les sponsors</a></p>`; }
+  pane.onclick = async e => { const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.rx && confirm('Supprimer cet encaissement ?')) psave({quoi: 'revenu-suppr', id: +b.dataset.rx}, 'Encaissement supprimé.');
+    if (b.dataset.px && confirm('Supprimer cet abonné ?')) psave({quoi: 'premium-suppr', id: +b.dataset.px}, 'Abonné supprimé.');
+    if (b.dataset.pe) { const x = PIL.premium.find(z => z.id === +b.dataset.pe); psave({...x, quoi: 'premium', statut: 'expire', fin: todayIso}, 'Abonnement terminé.'); }
+    if (b.dataset.pa) { const x = PIL.premium.find(z => z.id === +b.dataset.pa), f = prices[x.formule] || {};
+      const dur = {mois: 1, annee: 12, candidature: 3}[x.formule] || 1, end = new Date(); end.setMonth(end.getMonth() + dur);
+      const m = prompt(`Montant reçu de ${x.nom} (FCFA) :`, f.prix || ''); if (m === null) return;
+      if (await psave({...x, quoi: 'premium', statut: 'actif', debut: todayIso, fin: isoD(end)}) && Number(m) > 0)
+        psave({quoi: 'revenu', jour: todayIso, source: 'premium', libelle: `Premium${FORMULES[x.formule] ? ' (' + FORMULES[x.formule].toLowerCase() + ')' : ''} : ${x.nom}`, montant: Number(m)}, 'Abonnement activé et encaissement noté.'); }
+  };
+}
+
+/* Partenaires : du premier contact à la signature */
+function drawPart() {
+  const P = PIL.partenaires;
+  $('#part').innerHTML = `<div class="kb">${ETAPES.map(([k, l, c]) => { const L2 = P.filter(x => x.statut === k);
+    return `<div class="kc" style="--k:${c}"><h4><span>${l}</span><i>${L2.length}</i></h4>${L2.map(x => { const due = x.relance && x.relance <= todayIso && !['signe', 'refuse'].includes(k);
+      return `<button type="button" class="pc ${due ? 'due' : ''}" data-pid="${x.id}"><b>${esc(x.nom)}</b><small>${esc(PTYPES[x.type] || 'Autre')}${x.pays ? ' · ' + esc(x.pays) : ''}${x.montant ? ' · ' + money(x.montant) : ''}</small>${x.prochaine_action ? `<small>→ ${esc(x.prochaine_action)}</small>` : ''}${x.relance ? `<span class="tg" style="${due ? 'background:var(--gold-soft);color:#8a5a00' : ''}">Relance ${left(days(parse(x.relance)))}</span>` : ''}</button>`; }).join('') || '<p class="muted sm" style="margin:4px">—</p>'}</div>`; }).join('')}</div>
+    ${P.length ? '' : '<p class="muted sm">Ajoutez vos premiers contacts : les écoles à démarcher, les employeurs, les sponsors possibles. Faites avancer chaque fiche d\'une colonne à l\'autre.</p>'}`;
+  $('#part').onclick = e => { const b = e.target.closest('[data-pid]'); if (b) partDlg(P.find(x => x.id === +b.dataset.pid)); };
+}
+function partDlg(x) {
+  x = x || {}; let d = $('#pdlg'); if (d) d.remove();
+  d = document.createElement('dialog'); d.id = 'pdlg'; d.className = 'pdlg';
+  const v = k => esc(x[k] ?? '');
+  d.innerHTML = `<form method="dialog"><h3>${x.id ? esc(x.nom) : 'Nouveau partenaire'}</h3>
+    <div class="ff"><label class="full">Nom de l'organisation<input name="nom" value="${v('nom')}" required maxlength="160"></label>
+    <label>Type<select name="type">${Object.entries(PTYPES).map(([k, l]) => `<option value="${k}" ${x.type === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+    <label>Étape<select name="statut">${ETAPES.map(([k, l]) => `<option value="${k}" ${(x.statut || 'a_contacter') === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+    <label>Personne à contacter<input name="contact" value="${v('contact')}" maxlength="120"></label>
+    <label>Pays ou ville<input name="pays" value="${v('pays')}" maxlength="60"></label>
+    <label>E-mail<input name="email" type="email" value="${v('email')}"></label>
+    <label>Téléphone<input name="telephone" value="${v('telephone')}" maxlength="40"></label>
+    <label>Prochaine action<input name="prochaine_action" value="${v('prochaine_action')}" maxlength="200" placeholder="Ex. : envoyer la plaquette"></label>
+    <label>Date de relance<input name="relance" type="date" value="${v('relance')}"></label>
+    <label class="full">Montant envisagé ou signé (FCFA)<input name="montant" type="number" min="0" value="${v('montant')}"></label>
+    <textarea name="notes" placeholder="Notes : échanges, conditions, contreparties…" maxlength="3000">${v('notes')}</textarea></div>
+    <div class="acts">${x.id ? '<button class="btn no" value="suppr" type="submit" formnovalidate>Supprimer</button>' : ''}<span style="flex:1"></span><button class="btn line" value="annuler" type="submit" formnovalidate>Annuler</button><button class="btn gold" value="ok" type="submit">Enregistrer</button></div></form>`;
+  document.body.appendChild(d); d.showModal();
+  d.querySelector('form').onsubmit = async e => { const sub = e.submitter && e.submitter.value;
+    if (sub === 'annuler') return;
+    e.preventDefault();
+    if (sub === 'suppr') { if (confirm('Supprimer ce partenaire ?')) { d.close(); psave({quoi: 'partenaire-suppr', id: x.id}, 'Partenaire supprimé.'); } return; }
+    const b = Object.fromEntries(new FormData(e.target)); b.quoi = 'partenaire'; if (x.id) b.id = x.id; if (b.montant) b.montant = Number(b.montant);
+    if (await psave(b, 'Partenaire enregistré.')) d.close(); };
+}
+$('#p-new').onclick = () => { if (!PIL) return alert('Entrez d\'abord la clé de votre espace dans la section Audience.'); partDlg(null); };
+
+/* Journal d'activité et alertes */
+let JF = '';
+const NOTIFS = [['notif_candidatures', 'Nouvelle candidature d\'ambassadeur'], ['notif_propositions', 'Proposition de modification à valider'], ['notif_contributions', 'Action d\'ambassadeur à vérifier'],
+  ['notif_premium', 'Préinscription Premium'], ['notif_inscriptions', 'Chaque nouvelle inscription', 'Peut faire beaucoup de messages.']];
+function drawJrn() {
+  const J = PIL.journal, acteurs = [...new Set(J.map(x => x.acteur))];
+  const rows = J.filter(x => !JF || x.acteur === JF);
+  const R = PIL.reglages || {};
+  const ini = s => (s || '?').split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
+  $('#jrn').innerHTML = `<div class="jg"><div class="card sbox"><h3>${ico('i-clock')}Journal d'activité</h3><div class="sub">Les 300 dernières actions : décisions, publications, accès donnés, encaissements.</div>
+      <div class="ptabs"><button type="button" data-jf="" class="${JF ? '' : 'on'}">Tout le monde</button>${acteurs.map(a => `<button type="button" data-jf="${esc(a)}" class="${JF === a ? 'on' : ''}">${esc(a)}</button>`).join('')}</div>
+      ${rows.length ? `<ul class="jl">${rows.map(x => `<li><span class="av ${x.acteur === 'Fondateur' ? 'f' : ''}">${esc(ini(x.acteur))}</span><div><b>${esc(x.action)}</b><p>${esc(x.acteur)}${x.detail ? ' · ' + esc(x.detail) : ''}</p></div><time>${when(x.ts)}</time></li>`).join('')}</ul>` : '<p class="muted sm">Rien pour l\'instant. Chaque action de l\'équipe s\'inscrira ici.</p>'}</div>
+    <div class="card sbox"><h3>${ico('i-msg')}Me prévenir quand…</h3><div class="sub">Un message part dès que l'événement arrive.</div>
+      ${NOTIFS.map(([k, l, s]) => `<label class="tg2"><span>${l}${s ? `<small>${s}</small>` : ''}</span><span class="sw"><input type="checkbox" data-n="${k}" ${R[k] === '1' ? 'checked' : ''}><i></i></span></label>`).join('')}
+      <label class="tg2"><span>Aussi par WhatsApp<small>${PIL.whatsapp ? 'Votre numéro est relié.' : 'Pas encore relié : voir ci-dessous.'}</small></span><span class="sw"><input type="checkbox" data-n="notif_whatsapp" ${R.notif_whatsapp === '1' ? 'checked' : ''} ${PIL.whatsapp ? '' : 'disabled'}><i></i></span></label>
+      <div class="hint">${PIL.email ? 'Les e-mails partent vers l\'adresse ADMIN_EMAIL réglée dans Cloudflare.' : 'Les e-mails ne partent pas encore : ajoutez ADMIN_EMAIL et BREVO_API_KEY dans Cloudflare.'}${PIL.whatsapp ? '' : ' Pour WhatsApp : suivez les étapes de callmebot.com (rubrique WhatsApp) pour recevoir votre clé gratuite, puis ajoutez dans Cloudflare CALLMEBOT_PHONE (votre numéro, avec l\'indicatif) et CALLMEBOT_KEY (la clé reçue en réponse).'}</div></div></div>`;
+  document.querySelectorAll('[data-jf]').forEach(b => b.onclick = () => { JF = b.dataset.jf; drawJrn(); });
+  document.querySelectorAll('[data-n]').forEach(c => c.onchange = () => psave({quoi: 'reglages', valeurs: {[c.dataset.n]: c.checked}}, 'Réglage enregistré.'));
+}
+loadPil();
 
 /* Carnet personnel, gardé dans ce navigateur */
 const KT = 'syx-fondateur-taches', KN = 'syx-fondateur-notes';

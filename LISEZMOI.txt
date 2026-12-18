@@ -146,7 +146,11 @@ Dans Cloudflare, projet Pages du site :
    BREVO_API_KEY   la clé API de Brevo (brevo.com, gratuit jusqu'à 300 e-mails par jour), pour envoyer les codes de connexion.
    MAIL_FROM       l'adresse d'expédition, validée dans Brevo (par exemple contact@syxafrica.com).
    GITHUB_TOKEN    un jeton GitHub « fine-grained », limité au dépôt syx-africa, avec le droit Contents en lecture et écriture. Il sert à publier les propositions de l'équipe.
-   Facultatif : NOTIFIER_PROPOSITIONS = oui (un e-mail à chaque proposition), NOTIFIER_INSCRIPTIONS = oui (un e-mail à chaque nouveau compte).
+   Les alertes (candidatures, propositions, Premium, inscriptions) se règlent ensuite dans l'espace fondateur, section « Journal et alertes ».
+   Facultatif, pour recevoir aussi les alertes sur WhatsApp : CALLMEBOT_PHONE (votre numéro avec l'indicatif) et CALLMEBOT_KEY (la clé gratuite donnée par callmebot.com).
+
+ Le rapport mensuel : admin/rapport.html (bouton « Rapport du mois » de l'espace fondateur). Il se rédige seul à partir des chiffres ;
+ vous pouvez modifier chaque texte d'un clic, puis « Télécharger en PDF ».
 3. Deployments > relancer le dernier déploiement. Les tables se créent toutes seules.
 4. Ouvrez /admin, tapez votre ADMIN_KEY dans la section Audience : les statistiques et les membres s'affichent.
 Pour donner un accès à quelqu'un : la personne crée son compte sur /espace, puis dans /admin > Membres et équipe > Équipe et accès, vous tapez son e-mail et cochez ses rubriques.

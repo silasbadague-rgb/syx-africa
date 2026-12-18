@@ -7,6 +7,8 @@ const SOURCES = ['premium', 'sponsor', 'don', 'service', 'subvention', 'autre'];
 const PSTAT = ['preinscrit', 'actif', 'expire', 'annule'];
 const TYPES = ['ecole', 'employeur', 'sponsor', 'media', 'institution', 'ong', 'autre'];
 const ETAPES = ['a_contacter', 'contacte', 'repondu', 'discussion', 'signe', 'refuse'];
+const ETL = {a_contacter: 'à contacter', contacte: 'contacté', repondu: 'a répondu', discussion: 'en discussion', signe: 'signé', refuse: 'refusé'};
+const PSL = {preinscrit: 'préinscrit', actif: 'actif', expire: 'expiré', annule: 'annulé'};
 const day = v => /^\d{4}-\d{2}-\d{2}$/.test(String(v || '')) ? String(v) : null;
 
 export async function onRequestGet({request, env}) {
@@ -15,15 +17,15 @@ export async function onRequestGet({request, env}) {
   const DB = env.DB, t = now();
   const since = new Date(t - 12 * 7 * 864e5).toISOString().slice(0, 10);
   const since90 = new Date(t - 90 * 864e5).toISOString().slice(0, 10);
-  // Semaines commençant le lundi : strftime('%Y-%W')
+  // Semaines commençant le lundi : on recule de 6 jours, puis on avance au lundi suivant (ou au jour même).
   const [rev, prem, part, jour, visW, comW, ambW, pays, revM] = await DB.batch([
     DB.prepare('SELECT * FROM revenus ORDER BY jour DESC, id DESC LIMIT 300'),
     DB.prepare('SELECT * FROM premium ORDER BY (statut = \'preinscrit\') DESC, cree_le DESC LIMIT 500'),
     DB.prepare('SELECT * FROM partenaires ORDER BY maj DESC'),
     DB.prepare('SELECT * FROM journal ORDER BY ts DESC LIMIT 300'),
-    DB.prepare(`SELECT date(jour, 'weekday 1', '-7 days') AS semaine, COUNT(DISTINCT visiteur || jour) AS n FROM evenements WHERE type = 'vue' AND jour >= ? GROUP BY 1 ORDER BY 1`).bind(since),
-    DB.prepare(`SELECT date(jour_inscription, 'weekday 1', '-7 days') AS semaine, COUNT(*) AS n FROM comptes WHERE jour_inscription >= ? GROUP BY 1 ORDER BY 1`).bind(since),
-    DB.prepare(`SELECT date(accepte_le / 1000, 'unixepoch', 'weekday 1', '-7 days') AS semaine, COUNT(*) AS n FROM ambassadeurs WHERE accepte_le IS NOT NULL AND accepte_le >= ? GROUP BY 1 ORDER BY 1`).bind(t - 12 * 7 * 864e5),
+    DB.prepare(`SELECT date(jour, '-6 days', 'weekday 1') AS semaine, COUNT(DISTINCT visiteur || jour) AS n FROM evenements WHERE type = 'vue' AND jour >= ? GROUP BY 1 ORDER BY 1`).bind(since),
+    DB.prepare(`SELECT date(jour_inscription, '-6 days', 'weekday 1') AS semaine, COUNT(*) AS n FROM comptes WHERE jour_inscription >= ? GROUP BY 1 ORDER BY 1`).bind(since),
+    DB.prepare(`SELECT date(accepte_le / 1000, 'unixepoch', '-6 days', 'weekday 1') AS semaine, COUNT(*) AS n FROM ambassadeurs WHERE accepte_le IS NOT NULL AND accepte_le >= ? GROUP BY 1 ORDER BY 1`).bind(t - 12 * 7 * 864e5),
     DB.prepare(`SELECT pays, COUNT(DISTINCT visiteur || jour) AS n FROM evenements WHERE type = 'vue' AND jour >= ? AND pays IS NOT NULL GROUP BY pays ORDER BY n DESC`).bind(since90),
     DB.prepare(`SELECT substr(jour, 1, 7) AS mois, source, SUM(montant) AS montant FROM revenus WHERE jour >= ? GROUP BY 1, 2 ORDER BY 1`).bind(new Date(t - 400 * 864e5).toISOString().slice(0, 10))
   ]);
@@ -53,7 +55,7 @@ export async function onRequestPost({request, env}) {
       const v = [nom, clean(b.email, 254).toLowerCase() || null, clean(b.telephone, 40) || null, clean(b.pays, 60) || null, clean(b.formule, 40) || null, PSTAT.includes(b.statut) ? b.statut : 'preinscrit', day(b.debut), day(b.fin), clean(b.note, 300) || null];
       if (id) await DB.prepare('UPDATE premium SET nom = ?, email = ?, telephone = ?, pays = ?, formule = ?, statut = ?, debut = ?, fin = ?, note = ? WHERE id = ?').bind(...v, id).run();
       else await DB.prepare('INSERT INTO premium (nom, email, telephone, pays, formule, statut, debut, fin, note, cree_le) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)').bind(...v, t).run();
-      await J(id ? 'Abonné Premium modifié' : 'Abonné Premium ajouté', `${nom} · ${v[5]}`);
+      await J(id ? 'Abonné Premium modifié' : 'Abonné Premium ajouté', `${nom} · ${PSL[v[5]]}`);
       return json({ok: true});
     }
     case 'premium-suppr': await DB.prepare('DELETE FROM premium WHERE id = ?').bind(id).run(); await J('Abonné Premium supprimé', `n° ${id}`); return json({ok: true});
@@ -64,7 +66,7 @@ export async function onRequestPost({request, env}) {
       let prev = null;
       if (id) { prev = await DB.prepare('SELECT statut FROM partenaires WHERE id = ?').bind(id).first(); await DB.prepare('UPDATE partenaires SET nom = ?, type = ?, contact = ?, email = ?, telephone = ?, pays = ?, statut = ?, prochaine_action = ?, relance = ?, montant = ?, notes = ?, maj = ? WHERE id = ?').bind(...v, id).run(); }
       else await DB.prepare('INSERT INTO partenaires (nom, type, contact, email, telephone, pays, statut, prochaine_action, relance, montant, notes, maj, cree_le) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)').bind(...v, t).run();
-      await J(!id ? 'Partenaire ajouté' : prev && prev.statut !== statut ? 'Partenaire : nouvelle étape' : 'Partenaire modifié', `${nom} · ${statut}`);
+      await J(!id ? 'Partenaire ajouté' : prev && prev.statut !== statut ? 'Partenaire : nouvelle étape' : 'Partenaire modifié', `${nom} · ${ETL[statut]}`);
       return json({ok: true});
     }
     case 'partenaire-suppr': await DB.prepare('DELETE FROM partenaires WHERE id = ?').bind(id).run(); await J('Partenaire supprimé', `n° ${id}`); return json({ok: true});
