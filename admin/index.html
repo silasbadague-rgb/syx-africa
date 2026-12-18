@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <title>Espace fondateur · SYX Africa</title>
 <link rel="icon" href="../logo-syx-africa.svg">
 <script>
+  try { if (localStorage.getItem('syx-fondateur-theme') === 'sombre') document.documentElement.classList.add('dark'); } catch (e) {}
   /* Anciens liens vers l'éditeur (/admin/#/collections/...) : on les envoie vers la page de l'éditeur. */
   if (location.hash.startsWith('#/')) location.replace('contenus.html' + location.hash);
 </script>
@@ -15,18 +16,18 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@85..100,500..800&display=swap">
 <style>
 :root{
-  --navy:#102653;--navy2:#0a1a3d;--gold:#DDA52B;--gold2:#c8921d;
-  --bg:#f3f5f9;--card:#ffffff;--ink:#141a26;--soft:#5b6477;--rule:#e3e7ef;--tint:#f6f8fb;
+  --navy:#102653;--navy2:#0a1a3d;--gold:#DDA52B;--gold2:#c8921d;--blue:#2457c5;--blue-soft:#eaf1ff;--gold-soft:#fdf5e1;
+  --bg:#f7f8fb;--card:#ffffff;--ink:#0f1b33;--soft:#5d6880;--rule:#e7eaf1;--tint:#f4f6fa;
   --ok:#1e7a46;--okbg:#e7f4ec;--warn:#9a5b00;--warnbg:#fdf2dc;--bad:#b42318;--badbg:#fdeceb;--info:#1d4ed8;--infobg:#e8eefc;
-  --bar:#102653;--shadow:0 1px 2px rgba(16,38,83,.06),0 4px 16px rgba(16,38,83,.06);
+  --bar:#2f63d6;--shadow:0 1px 2px rgba(16,38,83,.04),0 8px 24px -12px rgba(16,38,83,.12);
   --disp:"Archivo","Arial Narrow",system-ui,sans-serif;
   --r:16px;
 }
-@media (prefers-color-scheme:dark){:root{
+html.dark{color-scheme:dark;
   --bg:#0d1117;--card:#151b26;--ink:#eef1f6;--soft:#9aa4b6;--rule:#263043;--tint:#111722;
   --ok:#5fd08f;--okbg:#12291c;--warn:#f2c14e;--warnbg:#2b220f;--bad:#ff8a80;--badbg:#311715;--info:#8cbcf2;--infobg:#122038;
   --bar:#8cbcf2;--shadow:0 1px 2px rgba(0,0,0,.3);
-}}
+}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
@@ -89,7 +90,7 @@ section.blk{margin-top:40px}
 .kpi{padding:18px;display:flex;flex-direction:column;gap:6px;text-decoration:none;position:relative}
 .kpi:hover{border-color:var(--soft)}
 .kpi .ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:var(--tint);color:var(--navy)}
-@media (prefers-color-scheme:dark){.kpi .ic{color:var(--gold)}}
+html.dark .kpi .ic{color:var(--gold)}
 .kpi b{font-family:var(--disp);font-size:32px;line-height:1;font-weight:800;margin-top:6px}
 .kpi .l{font-weight:600}
 .kpi .s{font-size:13px;color:var(--soft)}
@@ -98,7 +99,7 @@ section.blk{margin-top:40px}
 .seg{display:inline-flex;background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:3px}
 .seg button{border:0;background:none;padding:7px 12px;border-radius:9px;font:600 13px system-ui,sans-serif;color:var(--soft);cursor:pointer}
 .seg button.on{background:var(--navy);color:#fff}
-@media (prefers-color-scheme:dark){.seg button.on{background:var(--gold);color:var(--navy2)}}
+html.dark .seg button.on{background:var(--gold);color:var(--navy2)}
 .dl{padding:6px}
 .dl .grp{font-size:12px;text-transform:uppercase;letter-spacing:.1em;font-weight:800;color:var(--soft);padding:14px 14px 6px}
 .row{display:grid;grid-template-columns:58px 1fr auto;gap:14px;align-items:center;padding:10px 14px;border-radius:12px}
@@ -152,7 +153,7 @@ section.blk{margin-top:40px}
 .cc{padding:16px;display:flex;flex-direction:column;gap:8px}
 .cc .top{display:flex;align-items:center;gap:12px}
 .cc .top .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--tint);color:var(--navy);flex:none}
-@media (prefers-color-scheme:dark){.cc .top .ic{color:var(--gold)}}
+html.dark .cc .top .ic{color:var(--gold)}
 .cc .top b{font-weight:650;line-height:1.25}
 .cc .top .n{margin-left:auto;font-family:var(--disp);font-size:22px;font-weight:800}
 .cc p{margin:0;font-size:13px;color:var(--soft);flex:1}
@@ -256,7 +257,7 @@ section.blk{margin-top:40px}
 .mtabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
 .mtabs button{border:1px solid var(--rule);background:var(--card);border-radius:999px;padding:8px 14px;font:600 14px system-ui,sans-serif;color:var(--soft);cursor:pointer;display:inline-flex;gap:8px;align-items:center}
 .mtabs button.on{background:var(--navy);border-color:var(--navy);color:#fff}
-@media (prefers-color-scheme:dark){.mtabs button.on{background:var(--gold);border-color:var(--gold);color:var(--navy2)}}
+html.dark .mtabs button.on{background:var(--gold);border-color:var(--gold);color:var(--navy2)}
 .mtabs .cnt{background:var(--gold);color:var(--navy2);border-radius:999px;padding:0 7px;font-size:12px;font-weight:800}
 .mtabs .cnt:empty{display:none}
 .mc{padding:18px;margin-bottom:12px}
@@ -286,6 +287,57 @@ table.mt td.n{text-align:right;font-weight:700;font-variant-numeric:tabular-nums
 .warnb{padding:12px 14px;border-radius:12px;background:var(--warnbg);color:var(--warn);font-size:14px;margin-bottom:10px}
 @media (max-width:640px){.qa{grid-template-columns:1fr}.qa dt{margin-top:6px}}
 
+/* ===== Thème clair (par défaut) : surfaces blanches, accents bleu et or ===== */
+.app{background:none}
+.side{background:#fff;color:var(--ink);border-right:1px solid var(--rule)}
+.brand{border-bottom-color:var(--rule)}
+.brand img{background:none;padding:0}
+.brand b{color:var(--navy)}
+.brand span{color:var(--gold2)}
+.nav a{color:var(--soft)}
+.nav a:hover{background:var(--tint);color:var(--ink)}
+.nav a.on{background:var(--blue-soft);color:var(--navy);box-shadow:inset 3px 0 0 var(--blue)}
+.nav a.on svg{color:var(--blue)}
+.side .foot{color:var(--soft);border-top-color:var(--rule)}
+.side .foot a{color:var(--blue)}
+.hero{color:var(--ink);background:radial-gradient(90% 120% at 100% 0%,#e4edff 0%,rgba(228,237,255,0) 60%),radial-gradient(60% 90% at 0% 100%,#fff4da 0%,rgba(255,244,218,0) 60%),#fff;border:1px solid var(--rule)}
+.hero:after{border-color:rgba(221,165,43,.16)}
+.hero .kick{color:var(--gold2)}
+.hero h1{color:var(--navy)}
+.hero p{color:var(--soft)}
+.hero p b{color:var(--ink)!important}
+.btn.gold{background:var(--navy);color:#fff}
+.btn.gold:hover{background:#1b3a7a}
+.btn.glass{background:#fff;border-color:var(--rule);color:var(--ink)}
+.btn.glass:hover{border-color:var(--soft);background:#fff}
+.brief a{background:#fff;border-color:var(--rule);box-shadow:var(--shadow)}
+.brief a:hover{background:#fff;border-color:var(--blue)}
+.brief b{color:var(--navy)}
+.brief a:nth-child(1) b{color:var(--blue)}.brief a:nth-child(2) b{color:#c2410c}.brief a:nth-child(3) b{color:#15803d}
+.brief span{color:var(--soft)}
+.kpi .ic,.cc .top .ic{background:var(--blue-soft);color:var(--blue)}
+.kpis .kpi:nth-child(4n+2) .ic{background:var(--gold-soft);color:var(--gold2)}
+.kpis .kpi:nth-child(4n+3) .ic{background:#e8f7ef;color:#15803d}
+.kpis .kpi:nth-child(4n+4) .ic{background:#f3ecff;color:#6d28d9}
+.kpi b{color:var(--navy)}
+.lk .ic{background:var(--blue-soft);color:var(--blue)}
+.seg button.on,.mtabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.sh h2 .dot{background:linear-gradient(135deg,var(--gold),var(--blue))}
+.akpis .hl,.kpis .hl{border-color:#cdddfc;background:linear-gradient(180deg,var(--blue-soft),#fff)}
+.akpis b{color:var(--navy)}
+.lv i{background:var(--gold);color:var(--navy2)}
+.chk .sev{border-radius:12px}
+.theme{margin-top:12px;background:none;border:1px solid var(--rule);border-radius:10px;padding:7px 10px;font:600 12px system-ui,sans-serif;color:var(--soft);cursor:pointer;width:100%}
+.theme:hover{color:var(--ink);border-color:var(--soft)}
+/* Mode sombre, seulement si on le choisit */
+html.dark .side,html.dark .topm{background:#0f1520;color:var(--ink)}
+html.dark .brand b,html.dark .topm b,html.dark .hero h1,html.dark .kpi b,html.dark .akpis b,html.dark .brief b{color:var(--ink)}
+html.dark .hero{background:linear-gradient(135deg,#142037,#0f1520)}
+html.dark .brief a,html.dark .btn.glass{background:var(--card);color:var(--ink)}
+html.dark .nav a.on{background:#18243d;color:#fff}
+html.dark .kpi .ic,html.dark .cc .top .ic,html.dark .lk .ic{background:#18243d;color:#8cbcf2}
+html.dark .akpis .hl,html.dark .kpis .hl{background:var(--card);border-color:#2b3a57}
+
 /* Téléphone et tablette */
 @media (max-width:1080px){.kpis{grid-template-columns:repeat(2,1fr)}.charts,.amb,.nb{grid-template-columns:1fr}.soon{grid-template-columns:1fr 1fr}}
 @media (max-width:860px){
@@ -310,6 +362,22 @@ table.mt td.n{text-align:right;font-weight:700;font-variant-numeric:tabular-nums
 }
 @media (max-width:520px){.kpis{gap:10px}.kpi{padding:14px}.kpi b{font-size:26px}.soon{grid-template-columns:1fr}.hero{border-radius:18px}}
 @media print{.side,.topm,.hero .acts,.todo-f{display:none}.app{display:block}}
+@media (max-width:860px){
+  .hero .acts{display:grid;grid-template-columns:1fr 1fr}
+  .hero .acts .btn{justify-content:center;padding:10px 8px;font-size:13px}
+  .hero .acts .btn.gold{grid-column:1/-1}
+  .brief{grid-template-columns:repeat(3,1fr);gap:8px}
+  .brief a{padding:10px}
+  .brief b{font-size:22px}
+  .brief span{font-size:12px;line-height:1.3;display:block}
+  .topm{background:#fff;color:var(--ink);border-bottom:1px solid var(--rule);box-shadow:0 4px 14px -10px rgba(16,38,83,.25)}
+  .topm img{background:none;padding:0}
+  .topm b{color:var(--navy)}
+  .topm .b a{background:var(--navy);color:#fff}
+  .topm nav a{color:var(--soft);background:var(--tint)}
+  .topm nav a.on{background:var(--blue);color:#fff}
+}
+html.dark .topm{background:#0f1520}
 </style>
 </head>
 <body>
@@ -317,7 +385,7 @@ table.mt td.n{text-align:right;font-weight:700;font-variant-numeric:tabular-nums
  <aside class="side" aria-label="Navigation de l'espace fondateur">
   <a class="brand" href="../"><img src="../logo-syx-africa.svg" alt=""><div><b>SYX Africa</b><span>Espace fondateur</span></div></a>
   <nav class="nav" id="nav"></nav>
-  <div class="foot">Les chiffres sont relus à chaque ouverture, depuis les fichiers publiés du site.<br><br><a href="contenus.html">Ouvrir l'éditeur des contenus</a></div>
+  <div class="foot">Les chiffres sont relus à chaque ouverture, depuis les fichiers publiés du site.<br><br><a href="contenus.html">Ouvrir l'éditeur des contenus</a><button type="button" class="theme" id="theme">Mode sombre</button></div>
  </aside>
  <div>
   <header class="topm"><div class="b"><img src="../logo-syx-africa.svg" alt=""><b>Espace fondateur</b><a href="contenus.html">Modifier</a></div><nav id="navm" aria-label="Sections"></nav></header>
@@ -481,6 +549,11 @@ const left = n => n < 0 ? `passée depuis ${-n} j` : n === 0 ? 'aujourd\'hui' : 
 
 let regionNames; try { regionNames = new Intl.DisplayNames(['fr'], {type: 'region'}); } catch (e) {}
 const country = c => c === 'XX' ? 'International' : (regionNames && /^[A-Z]{2}$/.test(c) ? regionNames.of(c) : c);
+
+/* Thème : clair par défaut, sombre au choix */
+const themeBtn = () => { $('#theme').textContent = document.documentElement.classList.contains('dark') ? 'Mode clair' : 'Mode sombre'; };
+$('#theme').onclick = () => { const d = document.documentElement.classList.toggle('dark'); try { localStorage.setItem('syx-fondateur-theme', d ? 'sombre' : 'clair'); } catch (e) {} themeBtn(); };
+themeBtn();
 
 /* Navigation */
 const navHtml = (m) => SECTIONS.map(([id, l, ic]) => `<a href="#${id}" data-s="${id}">${m ? '' : ico(ic)}<span>${l}</span>${m ? '' : `<span class="cnt" data-c="${id}"></span>`}</a>`).join('');
