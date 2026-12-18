@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Alertes · SYX Africa</title>
+<style>
+body{margin:0;background:#f3f5f9;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#141a26}
+.w{max-width:760px;margin:0 auto;padding:24px 16px 60px}
+h1{font-size:26px;color:#102653;margin:0 0 6px}h2{font-size:19px;color:#102653;margin:28px 0 10px}
+.card{background:#fff;border-radius:14px;padding:18px 20px;margin:14px 0;box-shadow:0 1px 3px rgba(16,38,83,.08)}
+.muted{color:#5b6477;font-size:14px}
+input{font:inherit;padding:10px 12px;border:1px solid #cfd8e5;border-radius:8px;width:100%;max-width:340px}
+button,.btn{font:inherit;font-weight:700;border:0;border-radius:999px;padding:10px 18px;background:#102653;color:#fff;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.wa{background:#1f8f4e}.btn.ghost{background:#fff;color:#102653;border:2px solid #102653}
+.figs{display:flex;gap:12px;flex-wrap:wrap}.figs div{flex:1 1 140px;background:#f4f6f9;border-radius:10px;padding:12px}.figs b{display:block;font-size:26px;color:#102653}
+ul{padding:0;list-style:none;margin:0}li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid #e6ebf2}
+li.done{opacity:.5}
+</style>
+</head>
+<body>
+<div class="w">
+ <p class="muted"><a href="./">← Administration</a></p>
+ <h1>Alertes personnalisées</h1>
+ <p class="muted">Les jeunes s'inscrivent sur la page « Recevoir les alertes » du site, en choisissant leur pays, leur niveau, leurs rubriques et leurs domaines, puis l'e-mail ou WhatsApp. Ici, vous envoyez les nouvelles opportunités à chacun.</p>
+ <form class="card" id="f"><label>Clé d'administration (ADMIN_KEY)<br><input id="k" type="password" autocomplete="current-password" required></label> <button type="submit">Ouvrir</button><p class="muted" id="st" role="status"></p></form>
+ <div id="out" hidden>
+  <div class="card"><div class="figs"><div><b id="n-mail">0</b>inscrits par e-mail</div><div><b id="n-wa">0</b>inscrits par WhatsApp</div><div><b id="n-op">0</b>opportunités ouvertes</div></div>
+   <p style="margin:14px 0 0"><button type="button" class="ghost btn" id="csv">Télécharger la liste des inscrits (CSV)</button></p></div>
+  <h2>E-mails prêts</h2>
+  <div class="card"><p id="m-txt"></p><button type="button" id="send">Envoyer les e-mails</button><p class="muted" id="m-st" role="status"></p></div>
+  <h2>Messages WhatsApp prêts</h2>
+  <div class="card"><p class="muted">Touchez « Envoyer » : WhatsApp s'ouvre avec le message déjà écrit pour cette personne, vous n'avez plus qu'à appuyer sur la flèche d'envoi. Le message est ensuite noté comme envoyé.</p><ul id="wa"></ul></div>
+ </div>
+</div>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let key = sessionStorage.getItem('syx-admin-key') || '';
+if (key) $('#k').value = key;
+const api = (method, body, q = '') => fetch('/api/alertes/envoi' + q, {method, headers: {'x-cle-admin': key, 'content-type': 'application/json'}, body: body ? JSON.stringify(body) : undefined});
+const ERR = {'sans-cle': 'La clé ADMIN_KEY n\'est pas encore réglée dans Cloudflare.', refuse: 'Clé incorrecte.', 'sans-base': 'La base D1 (DB) n\'est pas encore liée au site dans Cloudflare.', 'sans-mail': 'Brevo n\'est pas encore branché (BREVO_API_KEY et MAIL_FROM dans Cloudflare).'};
+const load = async () => {
+  $('#st').textContent = 'Chargement…';
+  const r = await api('GET').catch(() => null); const j = r ? await r.json().catch(() => ({})) : {};
+  if (!r || !r.ok) { $('#st').textContent = ERR[j.etat] || 'Impossible de joindre le serveur.'; $('#out').hidden = true; return; }
+  sessionStorage.setItem('syx-admin-key', key); $('#st').textContent = ''; $('#out').hidden = false;
+  $('#n-mail').textContent = j.inscrits.email; $('#n-wa').textContent = j.inscrits.whatsapp; $('#n-op').textContent = j.opportunites;
+  $('#m-txt').textContent = j.emails.length ? `${j.emails.length} personne${j.emails.length > 1 ? 's' : ''} ont de nouvelles opportunités à recevoir par e-mail.` : 'Personne n\'a de nouvelle opportunité à recevoir par e-mail pour le moment.';
+  $('#send').hidden = !j.emails.length;
+  if (!j.mail_branche && j.emails.length) $('#m-st').textContent = ERR['sans-mail'];
+  $('#wa').innerHTML = j.whatsapp.length ? j.whatsapp.map(w => `<li data-id="${w.id}"><span><b>${esc(w.nom || '+' + w.contact)}</b><br><span class="muted">+${esc(w.contact)} · ${w.nb} opportunité${w.nb > 1 ? 's' : ''}</span></span><a class="btn wa" href="${esc(w.lien)}" target="_blank" rel="noopener">Envoyer</a></li>`).join('') : '<li class="muted">Aucun message WhatsApp à envoyer pour le moment.</li>';
+};
+$('#f').addEventListener('submit', e => { e.preventDefault(); key = $('#k').value.trim(); load(); });
+$('#wa').addEventListener('click', e => { const a = e.target.closest('a.btn'); if (!a) return; const li = a.closest('li'); api('POST', {action: 'whatsapp_fait', id: li.dataset.id}); li.classList.add('done'); a.textContent = 'Envoyé'; });
+$('#send').addEventListener('click', async () => {
+  $('#send').disabled = true; $('#m-st').textContent = 'Envoi en cours…';
+  const r = await api('POST', {action: 'envoyer'}).catch(() => null); const j = r ? await r.json().catch(() => ({})) : {};
+  $('#send').disabled = false;
+  if (!r || !r.ok) { $('#m-st').textContent = ERR[j.erreur || j.etat] || 'L\'envoi a échoué.'; return; }
+  $('#m-st').textContent = `${j.envoyes} e-mail${j.envoyes > 1 ? 's' : ''} envoyé${j.envoyes > 1 ? 's' : ''}${j.echecs ? `, ${j.echecs} échec${j.echecs > 1 ? 's' : ''}` : ''}${j.restants ? `. Il en reste ${j.restants} : relancez demain (limite gratuite de Brevo).` : '.'}`;
+  setTimeout(load, 1500);
+});
+$('#csv').addEventListener('click', async () => {
+  const r = await api('GET', null, '?format=csv'); if (!r.ok) return;
+  const u = URL.createObjectURL(await r.blob()), a = document.createElement('a'); a.href = u; a.download = 'syx-alertes.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(u), 1000);
+});
+if (key) load();
+</script>
+</body>
+</html>

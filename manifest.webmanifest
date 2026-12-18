@@ -1,11 +1,27 @@
 {
+  "id": "/",
   "name": "SYX Africa",
   "short_name": "SYX Africa",
-  "description": "Bourses, écoles, emplois et formations pour les jeunes d'Afrique, reliés à leur source officielle.",
+  "description": "Bourses, écoles, emplois et formations pour les jeunes d'Afrique, reliés à leur source officielle. Scholarships, schools, jobs and courses for young Africans.",
   "lang": "fr",
-  "start_url": "./",
+  "dir": "ltr",
+  "start_url": "./?source=app",
+  "scope": "./",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#ffffff",
   "theme_color": "#0b3a78",
-  "icons": [{"src": "logo-syx-africa.png", "sizes": "600x600", "type": "image/png", "purpose": "any"}]
+  "categories": ["education", "productivity"],
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
+    {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Bourses", "short_name": "Bourses", "url": "./#bourses", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]},
+    {"name": "Stages et emplois", "short_name": "Emplois", "url": "./#emplois", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]},
+    {"name": "Mes favoris", "short_name": "Favoris", "url": "./#favoris", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]},
+    {"name": "Recevoir les alertes", "short_name": "Alertes", "url": "./#alertes", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]}
+  ]
 }
