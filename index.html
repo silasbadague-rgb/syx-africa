@@ -2148,11 +2148,14 @@ footer #share:hover{background:#DDA52B!important;color:#102653!important;border-
 <section class="view" id="v-confidentialite">
  <div class="w pagehead"><p class="kick"><span class="fr">Informations légales</span><span class="en">Legal information</span></p><h1><span class="fr">Confidentialité</span><span class="en">Privacy</span></h1></div>
  <div class="w sec prose">
-  <p class="fr">Le site se consulte sans compte et sans inscription. Nous ne collectons ni ne revendons aucune donnée personnelle, et la mesure de fréquentation décrite plus bas est anonyme.</p><p class="en">The site can be used without an account or registration. We neither collect nor sell any personal data, and the visit measurement described below is anonymous.</p>
+  <p class="fr">Le site se consulte sans compte et sans inscription. Sans compte, nous ne collectons aucune donnée personnelle, et la mesure de fréquentation décrite plus bas est anonyme. Nous ne vendons ni ne partageons jamais vos données.</p><p class="en">The site can be used without an account or registration. Without an account, we collect no personal data, and the visit measurement described below is anonymous. We never sell or share your data.</p>
   <h2><span class="fr">Ce qui reste sur votre appareil</span><span class="en">What stays on your device</span></h2>
   <p class="fr">Certaines informations sont gardées dans la mémoire de votre navigateur, et seulement là, pour vous éviter de les ressaisir. Il s'agit de votre langue et de votre pays, de vos favoris, de vos candidatures suivies et des étapes cochées, de votre plan d'action, du résultat du questionnaire « À quoi ai-je droit ? » et du profil que vous remplissez pour l'assistant. Rien de tout cela n'arrive chez nous, et vous pouvez tout effacer d'un clic avec le bouton ci-dessous.</p>
   <p class="en">Some information is kept in your browser's storage, and only there, so you do not have to enter it again. This covers your language and country, your favourites, the applications you track and the steps you tick, your action plan, the result of the "What can I apply for?" questionnaire and the profile you fill in for the assistant. None of it reaches us, and you can erase it all in one click with the button below.</p>
   <p><button type="button" class="cp" id="wipe"><span class="fr">Effacer toutes mes données sur cet appareil</span><span class="en">Erase all my data on this device</span></button> <span class="muted" id="wipe-st" aria-live="polite"></span></p>
+  <h2><span class="fr">Votre compte</span><span class="en">Your account</span></h2>
+  <p class="fr">Le compte est facultatif. Si vous en créez un, nous gardons seulement votre adresse e-mail, votre prénom, votre nom, votre pays, votre ville, votre catégorie (élève, étudiant, jeune diplômé…), l'ambassadeur qui vous a invité, et les jours où vous êtes venu. Il n'y a pas de mot de passe : un code à usage unique vous est envoyé par e-mail. Un ambassadeur ne voit de vous que votre prénom, l'initiale de votre nom, votre catégorie et votre pays. Vous pouvez supprimer votre compte et toutes ces données à tout moment depuis « Mon espace ».</p>
+  <p class="en">An account is optional. If you create one, we only keep your e-mail address, first name, last name, country, city, category (pupil, student, recent graduate…), the ambassador who invited you, and the days you visited. There is no password: a one-time code is sent to you by e-mail. An ambassador only sees your first name, last initial, category and country. You can delete your account and all this data at any time from "My space".</p>
   <h2><span class="fr">Statistiques de fréquentation</span><span class="en">Visit statistics</span></h2>
   <p class="fr">Pour savoir quelles pages sont utiles et quelles informations manquent, le site compte de façon anonyme les pages ouvertes, les mots tapés dans la recherche avec leur nombre de résultats, et les questions posées à l'assistant. Il n'enregistre ni votre nom, ni votre e-mail, ni votre adresse IP, et n'utilise aucun cookie : chaque visiteur reçoit seulement un code qui change chaque jour, et seul le pays est déduit de la connexion. Ces chiffres ne sont jamais vendus ni partagés, et sont effacés au bout de 13 mois. Si votre navigateur demande de ne pas être suivi, rien n'est compté.</p>
   <p class="en">To know which pages are useful and what information is missing, the site anonymously counts the pages opened, the words typed in the search with their number of results, and the questions asked to the assistant. It records neither your name, nor your e-mail, nor your IP address, and uses no cookies: each visitor only gets a code that changes every day, and only the country is inferred from the connection. These figures are never sold or shared, and are deleted after 13 months. If your browser asks not to be tracked, nothing is counted.</p>
@@ -5681,9 +5684,38 @@ const vambCheck = c => { const en = lang === 'en', o = $('#vamb-out'); if (!o) r
   const L = (AMB.liste || []), a = L.find(z => (z.code || '').toUpperCase() === c);
   if (/-APERCU$/.test(c)) { o.className = 'vamb-r warn'; o.textContent = en ? 'This is a preview card made with the generator: it is not a valid ambassador card.' : 'Il s’agit d’une carte d’aperçu faite avec le générateur : ce n’est pas une carte d’ambassadeur valide.'; return; }
   if (a && a.actif !== false) { o.className = 'vamb-r ok'; o.textContent = (en ? 'Valid code: ' : 'Code valide : ') + [a.nom, a.ville, a.pays].filter(Boolean).join(', ') + (en ? '. Active ambassador.' : '. Ambassadeur actif.'); return; }
-  o.className = 'vamb-r no'; o.textContent = a ? (en ? 'This code exists but the ambassador is no longer active.' : 'Ce code existe, mais l’ambassadeur n’est plus actif.') : (en ? 'No active ambassador has this code. Do not give this person money or personal documents, and report it to us.' : 'Aucun ambassadeur actif n’a ce code. Ne donnez ni argent ni documents à cette personne, et signalez-la-nous.'); };
+  const no = () => { o.className = 'vamb-r no'; o.textContent = a ? (en ? 'This code exists but the ambassador is no longer active.' : 'Ce code existe, mais l’ambassadeur n’est plus actif.') : (en ? 'No active ambassador has this code. Do not give this person money or personal documents, and report it to us.' : 'Aucun ambassadeur actif n’a ce code. Ne donnez ni argent ni documents à cette personne, et signalez-la-nous.'); };
+  if (a || (location.protocol !== 'https:' && location.hostname !== 'localhost')) return no();
+  /* cartes et attestations délivrées depuis l'espace fondateur */
+  o.className = 'vamb-r'; o.textContent = en ? 'Checking…' : 'Vérification…';
+  fetch('api/verifier?code=' + encodeURIComponent(c), {cache: 'no-store'}).then(r => r.json()).then(v => {
+    const who = [v.nom, v.ville, v.pays && (() => { try { return new Intl.DisplayNames([en ? 'en' : 'fr'], {type: 'region'}).of(v.pays); } catch (x) { return v.pays; } })()].filter(Boolean).join(', '), d = x => new Date(x).toLocaleDateString(en ? 'en-GB' : 'fr-FR', {day: 'numeric', month: 'long', year: 'numeric'});
+    if (v.type === 'carte' && v.etat === 'valide') { o.className = 'vamb-r ok'; o.textContent = (en ? 'Valid card: ' : 'Carte valide : ') + who + (en ? '. Active ambassador since ' : '. Ambassadeur actif depuis le ') + d(v.depuis) + '.'; return; }
+    if (v.type === 'carte') { o.className = 'vamb-r no'; o.textContent = en ? 'This card exists but the ambassador is no longer active. Do not give this person money or documents.' : 'Cette carte existe, mais l’ambassadeur n’est plus actif. Ne donnez ni argent ni documents à cette personne.'; return; }
+    if (v.type === 'attestation' && v.etat === 'valide') { o.className = 'vamb-r ok'; o.textContent = (en ? 'Valid certificate ' : 'Attestation valide ') + v.numero + (en ? ', level ' : ', niveau ') + v.niveau + ' : ' + who + (en ? ', issued on ' : ', délivrée le ') + d(v.delivree_le) + '.'; return; }
+    if (v.type === 'attestation') { o.className = 'vamb-r no'; o.textContent = (en ? 'Certificate ' : 'L’attestation ') + v.numero + (en ? ' has been revoked.' : ' a été annulée.'); return; }
+    no();
+  }).catch(no); };
 if ($('#vamb-f')) { $('#vamb-f').addEventListener('submit', e => { e.preventDefault(); vambCheck($('#vamb-c').value); });
   setTimeout(() => { try { const v = new URLSearchParams(location.search).get('verif'); if (v && /^[A-Za-z0-9-]{3,32}$/.test(v)) { $('#vamb-c').value = v; vambCheck(v); if (!location.hash || location.hash === '#verifier-amb') { location.hash = 'ambassadeurs'; setTimeout(() => $('#verifier-amb').scrollIntoView({block: 'center'}), 400); } } } catch (e) {} }, 0); }
+/* Comptes ouverts ? Si le serveur des comptes répond, la page Compte et la candidature d'ambassadeur
+   passent par « Mon espace » (espace/), avec connexion par code e-mail. Sinon, rien ne change. */
+let comptesOuverts = false;
+if (location.protocol === 'https:' || location.hostname === 'localhost') fetch('api/compte/moi', {credentials: 'same-origin', cache: 'no-store'}).then(r => {
+  if (r.status !== 200 && r.status !== 401) return;
+  comptesOuverts = true; const connecte = r.status === 200;
+  document.body.classList.add('comptes-ouverts');
+  const sb = document.querySelector('#v-compte .soonbar');
+  if (sb) sb.innerHTML = `<b><span class="fr">Les comptes sont ouverts</span><span class="en">Accounts are open</span></b><span class="fr">Connectez-vous ou créez votre compte en une minute, avec un code reçu par e-mail.</span><span class="en">Sign in or create your account in a minute, with a code sent by e-mail.</span> <a class="btn" href="espace/"><span class="fr">${connecte ? 'Ouvrir mon espace' : 'Se connecter'}</span><span class="en">${connecte ? 'Open my space' : 'Sign in'}</span></a>`;
+  const lf = document.querySelector('#v-compte form.acct');
+  if (lf) lf.outerHTML = `<div class="alf acct"><a class="btn" href="espace/" style="text-align:center"><span class="fr">${connecte ? 'Ouvrir mon espace' : 'Se connecter ou créer un compte'}</span><span class="en">${connecte ? 'Open my space' : 'Sign in or create an account'}</span></a></div>`;
+  const af = document.querySelector('.pf[data-k="amb"]');
+  if (af) af.addEventListener('submit', e => {
+    e.preventDefault(); e.stopImmediatePropagation();
+    try { localStorage.setItem('syx-amb-form', JSON.stringify(Object.fromEntries(new FormData(af)))); } catch (x) {}
+    location.href = 'espace/#ambassadeur';
+  }, true);
+}).catch(() => {});
 /* lien de parrainage : ?ref=CODE est gardé et joint aux inscriptions et aux messages */
 { try { const r = new URLSearchParams(location.search).get('ref'); if (r && /^[A-Za-z0-9-]{3,32}$/.test(r)) localStorage.setItem('syx-ref', JSON.stringify({c: r.toUpperCase(), t: Date.now()})); } catch (e) {} }
 const refCode = () => { try { const o = JSON.parse(localStorage.getItem('syx-ref') || 'null'); return o && Date.now() - o.t < 90 * 864e5 ? o.c : ''; } catch (e) { return ''; } };

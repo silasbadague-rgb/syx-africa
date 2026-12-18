@@ -251,6 +251,41 @@ section.blk{margin-top:40px}
 @media (max-width:1080px){.akpis{grid-template-columns:repeat(3,1fr)}.agrid{grid-template-columns:1fr}}
 @media (max-width:520px){.akpis{grid-template-columns:1fr 1fr}.gate{grid-template-columns:1fr}}
 
+
+/* Membres */
+.mtabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+.mtabs button{border:1px solid var(--rule);background:var(--card);border-radius:999px;padding:8px 14px;font:600 14px system-ui,sans-serif;color:var(--soft);cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.mtabs button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+@media (prefers-color-scheme:dark){.mtabs button.on{background:var(--gold);border-color:var(--gold);color:var(--navy2)}}
+.mtabs .cnt{background:var(--gold);color:var(--navy2);border-radius:999px;padding:0 7px;font-size:12px;font-weight:800}
+.mtabs .cnt:empty{display:none}
+.mc{padding:18px;margin-bottom:12px}
+.mc h3{font-size:18px}
+.mc .meta{font-size:13px;color:var(--soft);margin:2px 0 10px}
+.qa{display:grid;grid-template-columns:200px 1fr;gap:6px 14px;font-size:14px;margin:8px 0}
+.qa dt{color:var(--soft)}
+.qa dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.dec{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-start;margin-top:12px}
+.dec textarea,.dec input,.mf input,.mf select{flex:1;min-width:220px;font:inherit;color:inherit;background:var(--tint);border:1px solid var(--rule);border-radius:12px;padding:9px 12px}
+.dec textarea{min-height:42px;resize:vertical}
+.btn.ok{background:var(--ok);color:#fff}
+.btn.no{background:var(--card);border-color:var(--rule);color:var(--bad)}
+table.mt{width:100%;border-collapse:collapse;font-size:14px}
+table.mt th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--soft);padding:10px 8px;border-bottom:1px solid var(--rule);white-space:nowrap}
+table.mt td{padding:10px 8px;border-bottom:1px dashed var(--rule);vertical-align:top}
+table.mt td.n{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.tw{overflow-x:auto}
+.diff{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+.diff td{padding:6px 8px;border-bottom:1px dashed var(--rule);vertical-align:top;overflow-wrap:anywhere}
+.diff td:first-child{color:var(--soft);width:28%}
+.diff del{background:var(--badbg);color:var(--bad);text-decoration:line-through;border-radius:4px;padding:0 3px}
+.diff ins{background:var(--okbg);color:var(--ok);text-decoration:none;border-radius:4px;padding:0 3px}
+.mf{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.rubs{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0;font-size:14px}
+.rubs label{display:flex;gap:6px;align-items:center}
+.warnb{padding:12px 14px;border-radius:12px;background:var(--warnbg);color:var(--warn);font-size:14px;margin-bottom:10px}
+@media (max-width:640px){.qa{grid-template-columns:1fr}.qa dt{margin-top:6px}}
+
 /* Téléphone et tablette */
 @media (max-width:1080px){.kpis{grid-template-columns:repeat(2,1fr)}.charts,.amb,.nb{grid-template-columns:1fr}.soon{grid-template-columns:1fr 1fr}}
 @media (max-width:860px){
@@ -312,6 +347,12 @@ section.blk{margin-top:40px}
     <div class="sh"><div><h2><span class="dot"></span>Audience</h2><p>Qui vient, ce que les gens cherchent, ce qu'ils demandent à l'assistant, et ce qu'ils n'ont pas trouvé. Mesure anonyme, sans cookie.</p></div>
      <div class="seg" id="aseg"><button data-d="7">7 jours</button><button data-d="30" class="on">30 jours</button><button data-d="90">3 mois</button></div></div>
     <div id="aud"><div class="card load">Chargement…</div></div>
+   </section>
+
+   <section class="blk" id="membres">
+    <div class="sh"><div><h2><span class="dot"></span>Membres et équipe</h2><p>Comptes, candidatures d'ambassadeurs, classement et filleuls, propositions de mise à jour du site, et accès de votre équipe. Tout passe par vous.</p></div>
+     <button class="btn line" type="button" id="m-reload"><svg class="i"><use href="#i-clock"/></svg>Actualiser</button></div>
+    <div id="mem"><div class="card load">Chargement…</div></div>
    </section>
 
    <section class="blk" id="echeances">
@@ -420,7 +461,7 @@ section.blk{margin-top:40px}
    Les modifications se font dans l'éditeur (contenus.html). */
 
 const SECTIONS = [
-  ['accueil', 'Aujourd\'hui', 'i-home'], ['chiffres', 'En chiffres', 'i-chart'], ['audience', 'Audience', 'i-eye'], ['echeances', 'Échéances', 'i-cal'],
+  ['accueil', 'Aujourd\'hui', 'i-home'], ['chiffres', 'En chiffres', 'i-chart'], ['audience', 'Audience', 'i-eye'], ['membres', 'Membres et équipe', 'i-users'], ['echeances', 'Échéances', 'i-cal'],
   ['verifier', 'À vérifier', 'i-alert'], ['contenus', 'Mes contenus', 'i-files'], ['repartition', 'Répartition', 'i-pie'],
   ['ambassadeurs', 'Ambassadeurs', 'i-star'], ['carnet', 'Mon carnet', 'i-note'], ['outils', 'Outils', 'i-tool']
 ];
@@ -463,6 +504,12 @@ Promise.all(FILES.map(f => fetch(`../data/${f}.json`, {cache: 'no-cache'}).then(
   .then(rs => { const D = {}; FILES.forEach((f, i) => D[f] = rs[i]); render(D); });
 
 const L = (D, f) => (D[f] && Array.isArray(D[f].liste)) ? D[f].liste : [];
+
+const chart = (title, sub, rows, unit) => {
+  const max = Math.max(1, ...rows.map(r => r[1]));
+  return `<div class="card chart"><h3>${title}</h3><div class="sub">${sub}</div><div class="bars" role="table">${rows.map(([l, v]) =>
+    `<div class="bar" role="row" title="${esc(l)} : ${plural(v, unit[0], unit[1])}"><span class="lb" role="cell">${esc(l)}</span><span class="tr" role="cell"><span class="fl" style="width:${(v / max * 100).toFixed(1)}%;display:block"></span></span><span class="v" role="cell">${nf(v)}</span></div>`).join('')}</div></div>`;
+};
 
 function render(D) {
   const missing = FILES.filter(f => !D[f]);
@@ -603,11 +650,6 @@ function render(D) {
 
   /* Répartition : une seule série par graphique, une seule couleur */
   const tally = (arr, key) => { const m = new Map(); arr.forEach(x => [].concat(key(x)).forEach(k => k && m.set(k, (m.get(k) || 0) + 1))); return [...m].sort((a, b) => b[1] - a[1]); };
-  const chart = (title, sub, rows, unit) => {
-    const max = Math.max(1, ...rows.map(r => r[1]));
-    return `<div class="card chart"><h3>${title}</h3><div class="sub">${sub}</div><div class="bars" role="table">${rows.map(([l, v]) =>
-      `<div class="bar" role="row" title="${esc(l)} : ${plural(v, unit[0], unit[1])}"><span class="lb" role="cell">${esc(l)}</span><span class="tr" role="cell"><span class="fl" style="width:${(v / max * 100).toFixed(1)}%;display:block"></span></span><span class="v" role="cell">${nf(v)}</span></div>`).join('')}</div></div>`;
-  };
   const eByC = tally(E, x => x.pays).map(([c, n]) => [country(c), n]);
   const RUB = {eco: 'Économie', arnaques: 'Arnaques', concours: 'Concours', resultats: 'Résultats', bourses: 'Bourses', emplois: 'Emplois'};
   $('#charts').innerHTML =
@@ -638,8 +680,8 @@ const getKey = () => { try { return localStorage.getItem(KK) || ''; } catch (e) 
 const noStats = () => { try { return !!localStorage.getItem('syx-no-stats'); } catch (e) { return false; } };
 function gate(kind, msg) {
   const steps = `<ol>
-    <li>Dans Cloudflare, ouvrez <b>Storage &amp; Databases › D1</b> et créez une base nommée <code>syx-stats</code>.</li>
-    <li>Dans votre projet Pages, ouvrez <b>Settings › Bindings</b>, ajoutez une base D1 avec le nom de variable <code>DB</code>, et choisissez <code>syx-stats</code>.</li>
+    <li>Dans Cloudflare, ouvrez <b>Storage &amp; Databases › D1</b> et créez une base nommée <code>syx-africa</code>.</li>
+    <li>Dans votre projet Pages, ouvrez <b>Settings › Bindings</b>, ajoutez une base D1 avec le nom de variable <code>DB</code>, et choisissez <code>syx-africa</code>.</li>
     <li>Dans <b>Settings › Variables and Secrets</b>, ajoutez un secret <code>ADMIN_KEY</code> : une longue phrase que vous seul connaissez.</li>
     <li>Relancez le dernier déploiement, puis tapez la même phrase ci-dessous.</li></ol>`;
   $('#aud').innerHTML = `<div class="card gate"><span class="ic">${ico(kind === 'cle' ? 'i-lock' : 'i-gear')}</span><div>
@@ -647,7 +689,7 @@ function gate(kind, msg) {
     <p>${msg}</p>${kind === 'cle' ? '' : steps}
     <form id="kform"><input id="kin" type="password" autocomplete="current-password" placeholder="Votre clé ADMIN_KEY" aria-label="Clé de l'espace"><button class="btn gold" type="submit">${ico('i-lock')}Ouvrir l'audience</button></form>
     <p class="sm">La clé reste sur cet appareil. Sans elle, personne ne peut lire vos statistiques.</p></div></div>`;
-  $('#kform').onsubmit = e => { e.preventDefault(); const v = $('#kin').value.trim(); if (!v) return; try { localStorage.setItem(KK, v); } catch (x) {} loadAud(); };
+  $('#kform').onsubmit = e => { e.preventDefault(); const v = $('#kin').value.trim(); if (!v) return; try { localStorage.setItem(KK, v); } catch (x) {} loadAud(); loadMem(); };
 }
 function loadAud() {
   const key = getKey();
@@ -699,6 +741,149 @@ function drawAud(j) {
 }
 document.querySelectorAll('#aseg button').forEach(b => b.onclick = () => { aDays = +b.dataset.d; document.querySelectorAll('#aseg button').forEach(x => x.classList.toggle('on', x === b)); loadAud(); });
 loadAud();
+setTimeout(loadMem, 0);
+
+
+/* Membres et équipe : lu et décidé avec la même clé que l'audience */
+let MEM = null, MTAB = 'candidatures', RUBS = null;
+const CATL = {lyceen: 'Lycéen ou élève', etudiant: 'Étudiant', diplome: 'Jeune diplômé', emploi: 'En recherche d\'emploi', entrepreneur: 'Porteur de projet', autre: 'Autre'};
+const CORRL = {filieres: 'Filières et métiers', rentree: 'Rentrée et inscriptions', pages: 'Autres pages du site'};
+const dd = ms => ms ? fmtD(new Date(ms), {day: 'numeric', month: 'short', year: 'numeric'}) : '—';
+const fullName = x => [x.prenom, x.nom].filter(Boolean).join(' ');
+const madmin = (body) => fetch('../api/admin/action', {method: 'POST', headers: {'content-type': 'application/json', 'x-cle-admin': getKey()}, body: JSON.stringify(body)}).then(r => r.json().then(j => [r.status, j]).catch(() => [r.status, {}]));
+function loadMem() {
+  const key = getKey();
+  if (!key) { $('#mem').innerHTML = `<div class="card pad empty" style="padding:22px">Entrez d'abord la clé de votre espace dans la section <a href="#audience">Audience</a>, juste au-dessus.</div>`; return; }
+  Promise.all([fetch('../api/admin/membres', {headers: {'x-cle-admin': key}, cache: 'no-store'}).then(r => r.json().catch(() => ({etat: 'absent'}))),
+    RUBS ? RUBS : fetch('../espace/rubriques.json').then(r => r.json()).catch(() => ({}))])
+    .then(([j, rb]) => {
+      RUBS = rb;
+      if (j.etat !== 'ok') { $('#mem').innerHTML = `<div class="card empty" style="padding:22px">${j.etat === 'refuse' ? 'Clé refusée. Entrez-la de nouveau dans la section Audience.' : 'Les comptes ne répondent pas encore. Ils fonctionnent une fois le site en ligne sur Cloudflare, avec la base de données liée (voir la section Audience).'}</div>`; return; }
+      MEM = j; drawMem();
+    }).catch(() => { $('#mem').innerHTML = '<div class="card empty" style="padding:22px">Les comptes ne répondent pas encore. Ils fonctionnent une fois le site en ligne sur Cloudflare.</div>'; });
+}
+$('#m-reload').onclick = loadMem;
+function drawMem() {
+  const j = MEM, T = j.total || {};
+  const cand = j.ambassadeurs.filter(a => a.statut === 'candidature'), ambs = j.ambassadeurs.filter(a => a.statut === 'accepte' || a.statut === 'suspendu');
+  const props = j.propositions.filter(p => p.statut === 'en_attente'), contr = j.contributions.filter(c => c.statut === 'en_attente');
+  const tabs = [['candidatures', 'Candidatures', cand.length], ['ambassadeurs', 'Classement des ambassadeurs', 0], ['propositions', 'Propositions à valider', props.length], ['contributions', 'Actions déclarées', contr.length], ['equipe', 'Équipe et accès', 0], ['comptes', 'Comptes', 0], ['attestations', 'Attestations', 0]];
+  navCntSet('membres', cand.length + props.length + contr.length);
+  const warn = [!j.reglages.email && 'Les e-mails ne partent pas encore : ajoutez BREVO_API_KEY et MAIL_FROM dans Cloudflare. Sans eux, personne ne peut recevoir de code de connexion.',
+    !j.reglages.publication && 'La publication automatique n\'est pas encore branchée : ajoutez GITHUB_TOKEN dans Cloudflare pour publier les propositions de l\'équipe en un clic.',
+    !j.reglages.admin_email && 'Ajoutez ADMIN_EMAIL dans Cloudflare pour recevoir chaque nouvelle candidature par e-mail.'].filter(Boolean);
+  $('#mem').innerHTML = `${warn.map(w => `<div class="warnb">${esc(w)}</div>`).join('')}
+    <div class="akpis"><div class="card hl"><b>${nf(T.comptes || 0)}</b><span>comptes créés</span></div><div class="card"><b>${nf(T.nouveaux_7j || 0)}</b><span>nouveaux cette semaine</span></div><div class="card"><b>${nf(T.actifs_30j || 0)}</b><span>venus ces 30 jours</span></div><div class="card"><b>${nf(T.parraines || 0)}</b><span>inscrits par un ambassadeur</span></div><div class="card"><b>${nf(ambs.filter(a => a.statut === 'accepte').length)}</b><span>ambassadeurs actifs</span></div></div>
+    <div class="mtabs">${tabs.map(([k, l, n]) => `<button type="button" data-m="${k}" class="${k === MTAB ? 'on' : ''}">${l}<span class="cnt">${n || ''}</span></button>`).join('')}</div><div id="mpane"></div>`;
+  document.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { MTAB = b.dataset.m; drawMem(); });
+  ({candidatures: () => mCand(cand), ambassadeurs: () => mAmb(ambs), propositions: () => mProps(j.propositions), contributions: () => mContr(j.contributions), equipe: mEquipe, comptes: mComptes, attestations: mAtt})[MTAB]();
+}
+const navCntSet = (id, n) => { const el = document.querySelector(`[data-c="${id}"]`); if (el) el.textContent = n || ''; };
+const act = async (body, ok) => { const [st, j] = await madmin(body); if (st === 200) { if (ok) ok(j); loadMem(); } else alert('Action impossible : ' + (j.detail || j.erreur || st)); };
+const FORM_L = {nom: 'Nom complet', pays: 'Pays et ville', communaute: 'Université, école ou communauté', reseaux: 'Réseaux', telephone: 'Téléphone', motivation: 'Motivation', promotion: 'Comment faire connaître le site', disponibilite: 'Disponibilité', langue_documents: 'Langue des documents'};
+function mCand(list) {
+  $('#mpane').innerHTML = list.length ? list.map(a => `<div class="card mc"><h3>${esc(a.formulaire.nom || fullName(a))}</h3><div class="meta">${esc(a.email)} · candidature du ${dd(a.candidate_le)}${a.pays ? ' · ' + esc(country(a.pays)) : ''}</div>
+      <dl class="qa">${Object.entries(a.formulaire).map(([k, v]) => `<dt>${esc(FORM_L[k] || k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
+      <div class="dec"><textarea placeholder="Message joint à votre réponse (facultatif)" data-msg="${a.compte_id}"></textarea><button class="btn ok" data-acc="${a.compte_id}">Accepter et délivrer la carte</button><button class="btn no" data-ref="${a.compte_id}">Refuser</button></div></div>`).join('')
+    : '<div class="card empty" style="padding:22px">Aucune candidature en attente.</div>';
+  const msg = id => (document.querySelector(`[data-msg="${id}"]`) || {}).value || '';
+  $('#mpane').onclick = e => { const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.acc) act({quoi: 'candidature', id: +b.dataset.acc, decision: 'accepter', message: msg(b.dataset.acc)}, j => alert('Accepté. Code de la carte : ' + j.code + '. La personne est prévenue par e-mail.'));
+    if (b.dataset.ref && confirm('Refuser cette candidature ?')) act({quoi: 'candidature', id: +b.dataset.ref, decision: 'refuser', message: msg(b.dataset.ref)}); };
+}
+function mAmb(list) {
+  const L = [...list].sort((a, b) => (b.bilan ? b.bilan.points : 0) - (a.bilan ? a.bilan.points : 0));
+  const csv = () => { const rows = [['Rang', 'Nom', 'E-mail', 'Code', 'Pays', 'Statut', 'Points', 'Actifs', 'Confirmés', 'En attente', 'Contributions', 'Organisations', 'Partenariats', 'Accepté le']].concat(L.map((a, i) => [i + 1, fullName(a), a.email, a.code, a.pays || '', a.statut, a.bilan.points, a.bilan.actifs, a.bilan.confirmes, a.bilan.attente, a.bilan.contributions.valides, a.bilan.contributions.organisations, a.bilan.contributions.partenariats, dd(a.accepte_le)])); dl('ambassadeurs.csv', rows); };
+  $('#mpane').innerHTML = L.length ? `<div class="card" style="padding:6px 10px"><div class="tw"><table class="mt"><tr><th>#</th><th>Ambassadeur</th><th style="text-align:right">Points</th><th style="text-align:right">Actifs</th><th style="text-align:right">Confirmés</th><th style="text-align:right">En attente</th><th>Par catégorie</th><th>Niveau</th><th></th></tr>
+    ${L.map((a, i) => { const B = a.bilan, top = B.niveaux.filter(n => n.atteint).pop(), give = B.niveaux.filter(n => n.atteint && !(a.attestations || []).includes(n.niveau));
+      return `<tr><td>${i + 1}</td><td><b>${esc(fullName(a))}</b>${a.statut === 'suspendu' ? ' <span class="pill bad">suspendu</span>' : ''}<br><span class="muted sm">${esc(a.code)} · ${esc(country(a.pays) || '')} · depuis ${B.mois} mois</span></td>
+        <td class="n">${nf(B.points)}</td><td class="n">${B.actifs}</td><td class="n">${B.confirmes}</td><td class="n">${B.attente}</td>
+        <td class="sm">${Object.entries(B.parCategorie).map(([k, v]) => `${esc(CATL[k] || k)} : <b>${v.actifs}</b>${v.confirmes ? ` <span class="muted">(+${v.confirmes})</span>` : ''}`).join('<br>') || '—'}</td>
+        <td class="sm">${top ? esc(top.nom) : '<span class="muted">aucun</span>'}${(a.attestations || []).length ? `<br><span class="muted">délivrées : ${a.attestations.join(', ')}</span>` : ''}</td>
+        <td style="white-space:nowrap">${give.map(n => `<button class="btn ok" style="padding:6px 10px;font-size:13px" data-att="${a.compte_id}" data-niv="${n.niveau}">Délivrer niveau ${n.niveau}</button>`).join(' ')}
+          <button class="btn line" style="padding:6px 10px;font-size:13px" data-fil="${a.compte_id}">Filleuls</button>
+          <button class="btn no" style="padding:6px 10px;font-size:13px" data-sus="${a.compte_id}" data-st="${a.statut}">${a.statut === 'suspendu' ? 'Réactiver' : 'Suspendre'}</button></td></tr>
+        <tr class="hide" id="fil-${a.compte_id}"><td></td><td colspan="8"><table class="mt">${(a.filleuls || []).map(f => `<tr><td>${esc(fullName(f))}</td><td>${esc(CATL[f.categorie] || f.categorie || '')}</td><td>${esc(country(f.pays) || '')}</td><td>${dd(f.depuis)}</td><td>${f.etat === 'actif' ? '<span class="pill ok">actif</span>' : '<span class="pill">confirmé</span>'}</td></tr>`).join('') || '<tr><td class="muted">Aucun filleul confirmé.</td></tr>'}</table></td></tr>`; }).join('')}
+    </table></div></div><p><button class="btn line" type="button" id="amb-csv">Exporter en CSV (Excel)</button></p>` : '<div class="card empty" style="padding:22px">Aucun ambassadeur accepté pour le moment.</div>';
+  if (L.length) $('#amb-csv').onclick = csv;
+  $('#mpane').onclick = e => { const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.fil) $('#fil-' + b.dataset.fil).classList.toggle('hide');
+    if (b.dataset.att && confirm(`Délivrer l'attestation de niveau ${b.dataset.niv} ? L'ambassadeur la reçoit par e-mail avec son code de vérification.`)) act({quoi: 'attestation', decision: 'delivrer', id: +b.dataset.att, niveau: +b.dataset.niv}, j => alert('Attestation ' + j.numero + ' délivrée. Code : ' + j.code));
+    if (b.dataset.sus) { const r = b.dataset.st === 'suspendu'; if (r || confirm('Suspendre cet ambassadeur ? Sa carte n\'est plus valide tant qu\'il est suspendu.')) act({quoi: 'ambassadeur', id: +b.dataset.sus, decision: r ? 'reactiver' : 'suspendre'}); } };
+}
+const rubLabel = k => (RUBS[k] && RUBS[k].label) || CORRL[k] || k;
+const fmtV = v => v === undefined || v === null || v === '' ? '' : Array.isArray(v) ? v.map(x => typeof x === 'object' ? Object.values(x).join(' · ') : x).join(', ') : typeof v === 'boolean' ? (v ? 'oui' : 'non') : String(v);
+function diffHtml(p) {
+  const A = p.avant ? JSON.parse(p.avant) : {}, B = p.apres ? JSON.parse(p.apres) : {};
+  const R = RUBS[p.rubrique], label = k => ((R && R.fields.find(f => f.n === k)) || {}).l || k;
+  if (p.action === 'suppression') return `<p class="sm"><b>Fiche à retirer :</b></p><table class="diff">${Object.keys(A).map(k => `<tr><td>${esc(label(k))}</td><td><del>${esc(fmtV(A[k]))}</del></td></tr>`).join('')}</table>`;
+  const keys = [...new Set([...Object.keys(A), ...Object.keys(B)])].filter(k => p.action === 'ajout' ? fmtV(B[k]) !== '' : fmtV(A[k]) !== fmtV(B[k]));
+  if (!keys.length) return '<p class="sm muted">Aucun changement.</p>';
+  return `<table class="diff">${keys.map(k => `<tr><td>${esc(label(k))}</td><td>${p.action === 'modif' && fmtV(A[k]) ? `<del>${esc(fmtV(A[k]))}</del><br>` : ''}${fmtV(B[k]) ? `<ins>${esc(fmtV(B[k]))}</ins>` : '<span class="muted">(vide)</span>'}</td></tr>`).join('')}</table>`;
+}
+function mProps(all) {
+  const pend = all.filter(p => p.statut === 'en_attente'), done = all.filter(p => p.statut !== 'en_attente').slice(0, 30);
+  const AL = {ajout: 'Ajout', modif: 'Modification', suppression: 'Suppression', correction: 'Correction à appliquer'};
+  $('#mpane').innerHTML = (pend.length ? pend.map(p => `<div class="card mc"><h3>${esc(AL[p.action])} · ${esc(rubLabel(p.rubrique))}</h3><div class="meta">Proposé par ${esc(fullName(p))} (${esc(p.email)}) le ${dd(p.cree_le)}${p.message ? ' · ' + esc(p.message) : ''}</div>
+      ${p.action === 'correction' ? `<p style="white-space:pre-wrap">${esc(p.texte)}</p>` : diffHtml(p) + (p.texte ? `<p class="sm"><b>Note :</b> ${esc(p.texte)}</p>` : '')}
+      <div class="dec"><input placeholder="Message pour la personne (facultatif)" data-pmsg="${p.id}">${p.action === 'correction' ? `<button class="btn ok" data-tr="${p.id}">Marquer comme traitée</button>` : `<button class="btn ok" data-pub="${p.id}">Publier sur le site</button>`}<button class="btn no" data-prf="${p.id}">Refuser</button></div></div>`).join('') : '<div class="card empty" style="padding:22px">Aucune proposition en attente.</div>')
+    + (done.length ? `<h3 style="margin:22px 0 10px;font-size:16px">Dernières décisions</h3><div class="card" style="padding:6px 10px"><table class="mt">${done.map(p => `<tr><td>${esc(AL[p.action])} · ${esc(rubLabel(p.rubrique))}<br><span class="muted sm">${esc(fullName(p))} · ${dd(p.decide_le || p.cree_le)}</span></td><td>${p.statut === 'publiee' ? '<span class="pill ok">publiée</span>' : '<span class="pill bad">refusée</span>'}${p.commit_url ? ` <a class="sm" href="${esc(p.commit_url)}" target="_blank" rel="noopener">voir le changement</a>` : ''}</td></tr>`).join('')}</table></div>` : '');
+  const msg = id => (document.querySelector(`[data-pmsg="${id}"]`) || {}).value || '';
+  $('#mpane').onclick = e => { const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.pub) { b.disabled = true; b.textContent = 'Publication…'; act({quoi: 'proposition', id: +b.dataset.pub, decision: 'publier', message: msg(b.dataset.pub)}); }
+    if (b.dataset.tr) act({quoi: 'proposition', id: +b.dataset.tr, decision: 'traitee', message: msg(b.dataset.tr)});
+    if (b.dataset.prf) act({quoi: 'proposition', id: +b.dataset.prf, decision: 'refuser', message: msg(b.dataset.prf)}); };
+}
+function mContr(all) {
+  const TL = {contribution: 'Contribution', organisation: 'Organisation inscrite', partenariat: 'Partenariat'};
+  const pend = all.filter(c => c.statut === 'en_attente');
+  $('#mpane').innerHTML = pend.length ? pend.map(c => `<div class="card mc"><h3>${esc(TL[c.type])} · ${esc(fullName(c))}</h3><div class="meta">Déclarée le ${dd(c.cree_le)}</div><p style="white-space:pre-wrap">${esc(c.description)}</p>${c.lien ? `<p><a href="${esc(c.lien)}" target="_blank" rel="noopener">${esc(c.lien)}</a></p>` : ''}
+      <div class="dec"><input placeholder="Message (facultatif)" data-cmsg="${c.id}"><button class="btn ok" data-cv="${c.id}">Valider (les points comptent)</button><button class="btn no" data-cr="${c.id}">Refuser</button></div></div>`).join('') : '<div class="card empty" style="padding:22px">Aucune action à valider.</div>';
+  const msg = id => (document.querySelector(`[data-cmsg="${id}"]`) || {}).value || '';
+  $('#mpane').onclick = e => { const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.cv) act({quoi: 'contribution', id: +b.dataset.cv, decision: 'valider', message: msg(b.dataset.cv)});
+    if (b.dataset.cr) act({quoi: 'contribution', id: +b.dataset.cr, decision: 'refuser', message: msg(b.dataset.cr)}); };
+}
+function rubChecks(sel) {
+  const all = Object.keys(RUBS).map(k => [k, RUBS[k].label]).concat(Object.entries(CORRL).map(([k, l]) => [k, l + ' (corrections)']));
+  return `<div class="rubs"><label><input type="checkbox" value="*" ${sel.includes('*') ? 'checked' : ''}> <b>Toutes les rubriques</b></label>${all.map(([k, l]) => `<label><input type="checkbox" value="${k}" ${sel.includes(k) ? 'checked' : ''}> ${esc(l)}</label>`).join('')}</div>`;
+}
+function mEquipe() {
+  const E = MEM.equipe;
+  $('#mpane').innerHTML = `<form class="card mc" id="eq-f"><h3>Donner un accès</h3><p class="meta">La personne doit d'abord avoir créé son compte (avec son e-mail) sur la page « Mon espace » du site. Elle ne voit que les rubriques cochées, jamais le reste du site ni le code.</p>
+      <div class="mf"><input type="email" id="eq-e" placeholder="E-mail de la personne" required>
+      <select id="eq-r"><option value="contributeur">Contributeur : propose des ajouts et des modifications</option><option value="gestionnaire">Gestionnaire : peut aussi proposer de retirer des fiches</option></select>
+      <select id="eq-m"><option value="validation">Chaque changement attend mon accord</option><option value="directe">Publication directe, sans mon accord</option></select></div>
+      ${rubChecks([])}
+      <div class="dec"><input id="eq-n" placeholder="Message de bienvenue (facultatif)"><button class="btn gold">Donner l'accès</button></div></form>
+    ${E.length ? `<div class="card" style="padding:6px 10px"><div class="tw"><table class="mt"><tr><th>Personne</th><th>Rôle</th><th>Rubriques</th><th>Publication</th><th></th></tr>${E.map(x => `<tr><td><b>${esc(fullName(x))}</b><br><span class="muted sm">${esc(x.email)} · depuis le ${dd(x.ajoute_le)}</span></td><td>${x.role === 'gestionnaire' ? 'Gestionnaire' : 'Contributeur'}</td><td class="sm">${x.rubriques.includes('*') ? '<b>Toutes</b>' : x.rubriques.map(rubLabel).map(esc).join(', ')}</td><td>${x.mode === 'directe' ? '<span class="pill warn">directe</span>' : '<span class="pill ok">avec mon accord</span>'}</td>
+      <td style="white-space:nowrap"><button class="btn line" style="padding:6px 10px;font-size:13px" data-eqe="${x.compte_id}">Modifier</button> <button class="btn no" style="padding:6px 10px;font-size:13px" data-eqx="${x.compte_id}">Retirer l'accès</button></td></tr>`).join('')}</table></div></div>` : '<div class="card empty" style="padding:22px">Personne n\'a encore d\'accès.</div>'}`;
+  const f = $('#eq-f');
+  f.onsubmit = e => { e.preventDefault(); const rubs = [...f.querySelectorAll('.rubs input:checked')].map(x => x.value); if (!rubs.length) return alert('Cochez au moins une rubrique.');
+    act({quoi: 'equipe', email: $('#eq-e').value, role: $('#eq-r').value, mode: $('#eq-m').value, rubriques: rubs, message: $('#eq-n').value}, () => alert('Accès enregistré.')); };
+  $('#mpane').onclick = e => { const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.eqx && confirm('Retirer l\'accès de cette personne ?')) act({quoi: 'equipe', decision: 'retirer', id: +b.dataset.eqx});
+    if (b.dataset.eqe) { const x = E.find(z => z.compte_id === +b.dataset.eqe); $('#eq-e').value = x.email; $('#eq-r').value = x.role; $('#eq-m').value = x.mode; f.querySelectorAll('.rubs input').forEach(c => c.checked = x.rubriques.includes(c.value)); f.scrollIntoView({block: 'center'}); } };
+}
+function mComptes() {
+  const C = MEM.comptes;
+  $('#mpane').innerHTML = `<div class="charts" style="margin-bottom:14px">${chart('Comptes par catégorie', 'Ce que les membres ont déclaré à l\'inscription.', MEM.categories.map(c => [CATL[c.categorie] || c.categorie || 'Non précisé', c.n]), ['compte', 'comptes'])}${chart('Comptes par pays', 'Les 15 premiers pays.', MEM.pays.map(c => [country(c.pays), c.n]), ['compte', 'comptes'])}</div>
+    <div class="mf"><input id="cq" placeholder="Rechercher un nom, un e-mail, un code d'ambassadeur…"><select id="cc"><option value="">Toutes les catégories</option>${Object.entries(CATL).map(([k, l]) => `<option value="${k}">${esc(l)}</option>`).join('')}</select><button class="btn line" type="button" id="c-csv">Exporter en CSV</button></div>
+    <div class="card" style="padding:6px 10px"><div class="tw"><table class="mt" id="ct"></table></div></div><p class="muted sm">Les 300 comptes les plus récents.</p>`;
+  const rows = () => { const q = $('#cq').value.toLowerCase(), c = $('#cc').value; return C.filter(x => (!c || x.categorie === c) && (!q || [x.prenom, x.nom, x.email, x.ref, x.ville].join(' ').toLowerCase().includes(q))); };
+  const draw = () => { $('#ct').innerHTML = '<tr><th>Nom</th><th>E-mail</th><th>Catégorie</th><th>Pays</th><th>Invité par</th><th>Inscrit le</th><th>Dernière visite</th></tr>' + rows().map(x => `<tr><td>${esc(fullName(x))}</td><td class="sm">${esc(x.email)}</td><td class="sm">${esc(CATL[x.categorie] || '')}</td><td class="sm">${esc(country(x.pays) || '')}</td><td class="sm">${esc(x.ref || '')}</td><td class="sm">${dd(x.cree_le)}</td><td class="sm">${dd(x.derniere_visite)}</td></tr>`).join(''); };
+  $('#cq').oninput = draw; $('#cc').onchange = draw; draw();
+  $('#c-csv').onclick = () => dl('comptes.csv', [['Prénom', 'Nom', 'E-mail', 'Catégorie', 'Pays', 'Ville', 'Invité par', 'Inscrit le', 'Dernière visite']].concat(rows().map(x => [x.prenom, x.nom || '', x.email, CATL[x.categorie] || '', x.pays || '', x.ville || '', x.ref || '', dd(x.cree_le), dd(x.derniere_visite)])));
+}
+function mAtt() {
+  const A = MEM.attestations;
+  $('#mpane').innerHTML = A.length ? `<div class="card" style="padding:6px 10px"><table class="mt"><tr><th>Numéro</th><th>Ambassadeur</th><th>Niveau</th><th>Code</th><th>Délivrée le</th><th></th></tr>${A.map(x => `<tr><td>${esc(x.numero)}</td><td>${esc(fullName(x))}</td><td>${x.niveau}</td><td>${esc(x.code)}</td><td>${dd(x.delivree_le)}</td><td>${x.annulee ? `<span class="pill bad">annulée</span> <span class="sm muted">${esc(x.motif || '')}</span>` : `<button class="btn no" style="padding:6px 10px;font-size:13px" data-ax="${x.id}">Annuler</button>`}</td></tr>`).join('')}</table></div>` : '<div class="card empty" style="padding:22px">Aucune attestation délivrée. Elles se délivrent depuis le classement des ambassadeurs, quand un niveau est atteint.</div>';
+  $('#mpane').onclick = e => { const b = e.target.closest('[data-ax]'); if (!b) return; const m = prompt('Motif de l\'annulation (visible lors de la vérification) :', 'Abus constaté'); if (m !== null) act({quoi: 'attestation', decision: 'annuler', id: +b.dataset.ax, message: m}); };
+}
+function dl(name, rows) {
+  const s = '\ufeff' + rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(';')).join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([s], {type: 'text/csv;charset=utf-8'})); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
 
 /* Carnet personnel, gardé dans ce navigateur */
 const KT = 'syx-fondateur-taches', KN = 'syx-fondateur-notes';

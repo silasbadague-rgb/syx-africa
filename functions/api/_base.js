@@ -1,18 +1,223 @@
-// Outils partagés par les statistiques du site (base Cloudflare D1, liée sous le nom DB).
-// La table se crée toute seule au premier appel : il suffit de créer la base et de la lier.
+// Outils partagés par les fonctions du site (Cloudflare Pages Functions) :
+// base Cloudflare D1 liée sous le nom DB, comptes, sessions, e-mails et accès du fondateur.
+// Les tables se créent toutes seules au premier appel : il suffit de créer la base et de la lier.
+// Ce fichier n'exporte aucun gestionnaire de requête : il ne crée donc aucune adresse.
 
-export const json = (body, status = 200) => new Response(JSON.stringify(body), {
-  status, headers: {'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store'}
+export const json = (body, status = 200, headers = {}) => new Response(JSON.stringify(body), {
+  status, headers: {'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...headers}
 });
+
+const SCHEMA = [
+  // Statistiques anonymes
+  `CREATE TABLE IF NOT EXISTS evenements (
+    id INTEGER PRIMARY KEY AUTOINCREMENT, ts INTEGER NOT NULL, jour TEXT NOT NULL, type TEXT NOT NULL,
+    page TEXT, texte TEXT, nb INTEGER, langue TEXT, pays TEXT, visiteur TEXT)`,
+  'CREATE INDEX IF NOT EXISTS ev_type_jour ON evenements (type, jour)',
+  // Comptes : une ligne par personne, créée seulement quand l'adresse e-mail est confirmée par le code
+  `CREATE TABLE IF NOT EXISTS comptes (
+    id INTEGER PRIMARY KEY AUTOINCREMENT, email TEXT NOT NULL UNIQUE, prenom TEXT, nom TEXT, pays TEXT, ville TEXT,
+    categorie TEXT, ref TEXT, langue TEXT, cree_le INTEGER NOT NULL, jour_inscription TEXT NOT NULL, derniere_visite INTEGER)`,
+  'CREATE INDEX IF NOT EXISTS comptes_ref ON comptes (ref)',
+  // Jours où chaque compte est venu (sert à savoir si un filleul est « actif »)
+  'CREATE TABLE IF NOT EXISTS visites (compte_id INTEGER NOT NULL, jour TEXT NOT NULL, PRIMARY KEY (compte_id, jour))',
+  // Codes de connexion envoyés par e-mail (et inscriptions en attente de confirmation)
+  `CREATE TABLE IF NOT EXISTS codes (
+    email TEXT PRIMARY KEY, hash TEXT NOT NULL, expire INTEGER NOT NULL, essais INTEGER NOT NULL DEFAULT 0,
+    envois INTEGER NOT NULL DEFAULT 0, fenetre INTEGER NOT NULL, ref TEXT, cree_le INTEGER NOT NULL)`,
+  'CREATE TABLE IF NOT EXISTS sessions (hash TEXT PRIMARY KEY, compte_id INTEGER NOT NULL, expire INTEGER NOT NULL)',
+  // Programme Ambassadeurs
+  `CREATE TABLE IF NOT EXISTS ambassadeurs (
+    compte_id INTEGER PRIMARY KEY, code TEXT UNIQUE, statut TEXT NOT NULL, formulaire TEXT,
+    candidate_le INTEGER NOT NULL, decide_le INTEGER, message TEXT, accepte_le INTEGER)`,
+  `CREATE TABLE IF NOT EXISTS contributions (
+    id INTEGER PRIMARY KEY AUTOINCREMENT, compte_id INTEGER NOT NULL, type TEXT NOT NULL, description TEXT NOT NULL,
+    lien TEXT, statut TEXT NOT NULL DEFAULT 'en_attente', cree_le INTEGER NOT NULL, decide_le INTEGER, message TEXT)`,
+  `CREATE TABLE IF NOT EXISTS attestations (
+    id INTEGER PRIMARY KEY AUTOINCREMENT, compte_id INTEGER NOT NULL, niveau INTEGER NOT NULL, numero TEXT NOT NULL UNIQUE,
+    code TEXT NOT NULL UNIQUE, delivree_le INTEGER NOT NULL, annulee INTEGER NOT NULL DEFAULT 0, motif TEXT)`,
+  // Équipe : personnes autorisées par le fondateur à modifier certaines rubriques du site
+  `CREATE TABLE IF NOT EXISTS equipe (
+    compte_id INTEGER PRIMARY KEY, role TEXT NOT NULL, rubriques TEXT NOT NULL, mode TEXT NOT NULL, ajoute_le INTEGER NOT NULL, note TEXT)`,
+  // Propositions de modification, publiées sur le site après accord du fondateur (ou tout de suite en mode direct)
+  `CREATE TABLE IF NOT EXISTS propositions (
+    id INTEGER PRIMARY KEY AUTOINCREMENT, compte_id INTEGER NOT NULL, rubrique TEXT NOT NULL, action TEXT NOT NULL,
+    idx INTEGER, avant TEXT, apres TEXT, texte TEXT, statut TEXT NOT NULL DEFAULT 'en_attente',
+    cree_le INTEGER NOT NULL, decide_le INTEGER, message TEXT, commit_url TEXT)`,
+  'CREATE INDEX IF NOT EXISTS prop_statut ON propositions (statut, cree_le)'
+];
 
 let ready = false;
 export const ensure = async db => {
   if (ready) return;
-  await db.batch([
-    db.prepare(`CREATE TABLE IF NOT EXISTS evenements (
-      id INTEGER PRIMARY KEY AUTOINCREMENT, ts INTEGER NOT NULL, jour TEXT NOT NULL, type TEXT NOT NULL,
-      page TEXT, texte TEXT, nb INTEGER, langue TEXT, pays TEXT, visiteur TEXT)`),
-    db.prepare('CREATE INDEX IF NOT EXISTS ev_type_jour ON evenements (type, jour)')
-  ]);
+  await db.batch(SCHEMA.map(s => db.prepare(s)));
   ready = true;
+};
+
+/* Petits outils */
+export const now = () => Date.now();
+export const today = (t = Date.now()) => new Date(t).toISOString().slice(0, 10);
+export const sha = async s => {
+  const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+  return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+};
+const ALPHA = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // sans 0/O ni 1/I, pour éviter les confusions
+export const randCode = n => { const b = crypto.getRandomValues(new Uint8Array(n)); return [...b].map(x => ALPHA[x % ALPHA.length]).join(''); };
+export const randToken = () => [...crypto.getRandomValues(new Uint8Array(32))].map(x => x.toString(16).padStart(2, '0')).join('');
+export const clean = (v, max = 200) => String(v ?? '').replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max);
+export const cleanLong = (v, max = 2000) => String(v ?? '').replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, ' ').trim().slice(0, max);
+export const validEmail = e => /^[^\s@]{1,64}@[^\s@]{1,190}\.[a-z]{2,}$/i.test(e);
+export const same = (a, b) => {
+  if (typeof a !== 'string' || typeof b !== 'string' || a.length !== b.length) return false;
+  let d = 0; for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return d === 0;
+};
+
+/* Requêtes POST du site lui-même seulement (protection contre les formulaires d'autres sites) */
+export const readBody = async request => {
+  const url = new URL(request.url), origin = request.headers.get('origin');
+  if (origin && origin !== url.origin) return [null, json({erreur: 'origine'}, 403)];
+  if (!(request.headers.get('content-type') || '').includes('application/json')) return [null, json({erreur: 'format'}, 415)];
+  try { return [await request.json(), null]; } catch (e) { return [null, json({erreur: 'format'}, 400)]; }
+};
+
+/* Sessions : un jeton aléatoire dans un cookie protégé, dont seule l'empreinte est gardée en base */
+export const SESSION_DAYS = 30;
+export const cookieFor = (token, maxAge) => `syx_s=${token}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${maxAge}`;
+export const readSession = async (request, env) => {
+  const m = /(?:^|;\s*)syx_s=([a-f0-9]{64})/.exec(request.headers.get('cookie') || '');
+  if (!m) return null;
+  const s = await env.DB.prepare('SELECT s.compte_id, s.expire, c.* FROM sessions s JOIN comptes c ON c.id = s.compte_id WHERE s.hash = ?').bind(await sha(m[1])).first();
+  if (!s || s.expire < now()) return null;
+  return s;
+};
+
+/* Accès du fondateur : la clé ADMIN_KEY (réglée dans Cloudflare) dans l'en-tête x-cle-admin */
+export const adminCheck = (request, env) => {
+  if (!env.ADMIN_KEY) return json({etat: 'sans-cle'}, 503);
+  if (!same(request.headers.get('x-cle-admin') || '', env.ADMIN_KEY)) return json({etat: 'refuse'}, 401);
+  if (!env.DB) return json({etat: 'sans-base'}, 503);
+  return null;
+};
+
+/* E-mails, envoyés avec Brevo (BREVO_API_KEY et MAIL_FROM réglés dans Cloudflare) */
+export const canMail = env => !!(env.BREVO_API_KEY && env.MAIL_FROM);
+export const sendMail = async (env, to, subject, text, html) => {
+  if (!canMail(env)) return false;
+  const r = await fetch('https://api.brevo.com/v3/smtp/email', {
+    method: 'POST',
+    headers: {'api-key': env.BREVO_API_KEY, 'content-type': 'application/json', accept: 'application/json'},
+    body: JSON.stringify({sender: {email: env.MAIL_FROM, name: 'SYX Africa'}, to: [{email: to}], subject, textContent: text, htmlContent: html || mailHtml(text)})
+  });
+  return r.ok;
+};
+const escHtml = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+export const mailHtml = (text, big) => `<!doctype html><html><body style="margin:0;background:#f3f5f9;font-family:Arial,sans-serif;color:#141a26">
+<div style="max-width:520px;margin:0 auto;padding:28px 18px"><div style="background:#102653;color:#fff;border-radius:16px 16px 0 0;padding:18px 24px;font-weight:bold;font-size:18px">SYX Africa</div>
+<div style="background:#fff;border-radius:0 0 16px 16px;padding:24px;line-height:1.55;font-size:15px">${big ? `<div style="font-size:34px;letter-spacing:8px;font-weight:bold;text-align:center;margin:8px 0 20px;color:#102653">${escHtml(big)}</div>` : ''}${escHtml(text).replace(/\n/g, '<br>')}</div>
+<p style="font-size:12px;color:#5b6477;text-align:center">SYX Africa ne vous demandera jamais d'argent ni de mot de passe.</p></div></body></html>`;
+
+/* Règles du programme Ambassadeurs, lues dans data/ambassadeurs.json (modifiable dans l'éditeur) */
+export const ambRules = async (env, request) => {
+  try {
+    const r = await env.ASSETS.fetch(new URL('/data/ambassadeurs.json', request.url));
+    if (r.ok) return await r.json();
+  } catch (e) {}
+  return {points: {inscrit: 1, contribution: 3, organisation: 10, partenariat: 30}, niveaux: []};
+};
+
+/* Filleuls d'un ambassadeur, avec leur état :
+   en attente (code demandé, adresse pas encore confirmée), confirmé (compte créé), actif (venu au moins
+   deux autres jours dans les 30 jours qui suivent l'inscription). */
+export const FILLEULS_SQL = `SELECT c.id, c.prenom, c.nom, c.categorie, c.pays, c.cree_le,
+    (SELECT COUNT(*) FROM visites v WHERE v.compte_id = c.id AND v.jour > c.jour_inscription
+       AND v.jour <= date(c.jour_inscription, '+30 days')) AS jours
+  FROM comptes c WHERE c.ref = ? ORDER BY c.cree_le DESC`;
+export const PENDING_SQL = `SELECT COUNT(*) AS n FROM codes k WHERE k.ref = ? AND k.cree_le > ?
+  AND NOT EXISTS (SELECT 1 FROM comptes c WHERE c.email = k.email)`;
+
+export const summarize = (amb, filleuls, pending, contribs, rules) => {
+  const P = rules.points || {};
+  const actifs = filleuls.filter(f => f.jours >= 2).length;
+  const ok = t => contribs.filter(c => c.type === t && c.statut === 'valide').length;
+  const pts = actifs * (P.inscrit || 0) + ok('contribution') * (P.contribution || 0) + ok('organisation') * (P.organisation || 0) + ok('partenariat') * (P.partenariat || 0);
+  const mois = amb.accepte_le ? Math.floor((now() - amb.accepte_le) / (30.44 * 864e5)) : 0;
+  const niveaux = (rules.niveaux || []).map((n, i) => ({niveau: i + 1, nom: n.nom_fr, mois: n.mois, points: n.points, atteint: mois >= n.mois && pts >= n.points}));
+  const parCategorie = {};
+  filleuls.forEach(f => { const k = f.categorie || 'autre'; parCategorie[k] = parCategorie[k] || {actifs: 0, confirmes: 0}; parCategorie[k][f.jours >= 2 ? 'actifs' : 'confirmes']++; });
+  return {points: pts, mois, actifs, confirmes: filleuls.length - actifs, attente: pending, parCategorie, niveaux,
+    contributions: {valides: ok('contribution'), organisations: ok('organisation'), partenariats: ok('partenariat'), en_attente: contribs.filter(c => c.statut === 'en_attente').length}};
+};
+export const CATEGORIES = {lyceen: 'Lycéen ou élève', etudiant: 'Étudiant', diplome: 'Jeune diplômé', emploi: 'En recherche d\'emploi', entrepreneur: 'Porteur de projet ou entrepreneur', autre: 'Autre'};
+
+/* Rubriques que l'équipe peut modifier, décrites dans /espace/rubriques.json (tiré de admin/config.yml) */
+export const rubriques = async (env, request) => {
+  const r = await env.ASSETS.fetch(new URL('/espace/rubriques.json', request.url));
+  return r.ok ? r.json() : {};
+};
+// Rubriques sans formulaire, pour lesquelles on propose une correction en texte libre
+export const CORRECTIONS = {filieres: 'Filières et métiers', rentree: 'Rentrée et inscriptions', pages: 'Autres pages du site'};
+
+/* Nettoie une fiche proposée selon la description de sa rubrique : seuls les champs connus sont gardés */
+const cleanField = (f, v) => {
+  if (v === undefined || v === null || v === '') return undefined;
+  switch (f.w) {
+    case 'boolean': return v === true || v === 'true';
+    case 'number': { const n = Number(v); return Number.isFinite(n) ? (f.value_type === 'int' ? Math.round(n) : n) : undefined; }
+    case 'datetime': return /^\d{4}-\d{2}-\d{2}$/.test(String(v)) ? String(v) : undefined;
+    case 'select': {
+      const ok = (f.o || []).map(o => String(o.value));
+      if (f.multiple) { const a = (Array.isArray(v) ? v : [v]).map(String).filter(x => ok.includes(x)); return a; }
+      return ok.includes(String(v)) ? (typeof (f.o || []).find(o => String(o.value) === String(v)).value === 'number' ? Number(v) : String(v)) : undefined;
+    }
+    case 'list': {
+      const a = Array.isArray(v) ? v : String(v).split(',');
+      if (f.f) return a.filter(x => x && typeof x === 'object').slice(0, 50).map(x => cleanItem(f.f, x)).filter(x => Object.keys(x).length);
+      if (f.f1) return a.map(x => clean(typeof x === 'object' ? x[f.f1.n] : x, 200)).filter(Boolean).slice(0, 100);
+      return a.map(x => clean(x, 200)).filter(Boolean).slice(0, 100);
+    }
+    case 'text': return cleanLong(v, 8000) || undefined;
+    default: return clean(v, 600) || undefined;
+  }
+};
+export const cleanItem = (fields, item) => {
+  const out = {};
+  fields.forEach(f => { const v = cleanField(f, item ? item[f.n] : undefined); if (v !== undefined) out[f.n] = v; });
+  return out;
+};
+export const missingFields = (fields, item) => fields.filter(f => !f.opt && f.w !== 'boolean' && (item[f.n] === undefined || (Array.isArray(item[f.n]) && !item[f.n].length))).map(f => f.l);
+
+/* Publication sur le site : modifie le fichier data/… dans GitHub (GITHUB_TOKEN réglé dans Cloudflare).
+   Cloudflare remet le site en ligne tout seul en une à deux minutes. */
+const b64enc = s => { const b = new TextEncoder().encode(s); let r = ''; for (let i = 0; i < b.length; i += 0x8000) r += String.fromCharCode(...b.subarray(i, i + 0x8000)); return btoa(r); };
+const b64dec = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g, '')), c => c.charCodeAt(0)));
+export const canPublish = env => !!env.GITHUB_TOKEN;
+export const publishChange = async (env, file, mutate, message) => {
+  const repo = env.GITHUB_REPO || 'silasbadague-rgb/syx-africa', branch = env.GITHUB_BRANCH || 'main';
+  const api = `https://api.github.com/repos/${repo}/contents/${file}`;
+  const h = {authorization: `Bearer ${env.GITHUB_TOKEN}`, accept: 'application/vnd.github+json', 'user-agent': 'syx-africa-espace', 'x-github-api-version': '2022-11-28'};
+  const g = await fetch(`${api}?ref=${branch}`, {headers: h});
+  if (!g.ok) throw new Error('lecture GitHub ' + g.status);
+  const cur = await g.json();
+  const data = JSON.parse(b64dec(cur.content));
+  mutate(data);
+  const p = await fetch(api, {method: 'PUT', headers: {...h, 'content-type': 'application/json'}, body: JSON.stringify({message, content: b64enc(JSON.stringify(data, null, 1)), sha: cur.sha, branch})});
+  if (!p.ok) throw new Error('écriture GitHub ' + p.status);
+  const r = await p.json();
+  return (r.commit && r.commit.html_url) || '';
+};
+const sameJson = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+/* Applique une proposition à la liste. L'élément visé est retrouvé par son contenu d'origine,
+   pour ne jamais écraser une fiche qui a changé entre-temps. */
+export const applyProposal = (data, prop, fields) => {
+  const L = data.liste; if (!Array.isArray(L)) throw new Error('liste absente');
+  const avant = prop.avant ? JSON.parse(prop.avant) : null, apres = prop.apres ? JSON.parse(prop.apres) : null;
+  if (prop.action === 'ajout') { L.unshift(apres); return; }
+  let i = Number.isInteger(prop.idx) && sameJson(L[prop.idx], avant) ? prop.idx : L.findIndex(x => sameJson(x, avant));
+  if (i < 0) throw new Error('fiche modifiée entre-temps');
+  if (prop.action === 'suppression') { L.splice(i, 1); return; }
+  // On garde l'ordre des champs, les champs vides d'origine et ceux que le formulaire ne connaît pas
+  const known = new Set((fields || []).map(f => f.n)), out = {};
+  Object.keys(avant || {}).forEach(k => { if (k in apres) out[k] = apres[k]; else if (!known.has(k) || avant[k] === '') out[k] = avant[k]; });
+  Object.keys(apres).forEach(k => { if (!(k in out)) out[k] = apres[k]; });
+  L[i] = out;
 };
