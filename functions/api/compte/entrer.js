@@ -2,7 +2,7 @@
 // À la première connexion, le compte est créé avec le prénom, le pays et la catégorie,
 // et rattaché à l'ambassadeur dont le lien a été utilisé.
 
-import {json, ensure, readBody, sha, now, today, clean, randToken, cookieFor, SESSION_DAYS, CATEGORIES, sendMail} from '../_base.js';
+import {json, ensure, readBody, sha, now, today, clean, randToken, cookieFor, SESSION_DAYS, CATEGORIES, notify, logJ} from '../_base.js';
 
 export async function onRequestPost({request, env}) {
   if (!env.DB) return json({erreur: 'sans-base'}, 503);
@@ -35,7 +35,8 @@ export async function onRequestPost({request, env}) {
       .bind(email, prenom, clean(b.nom, 60) || null, clean(b.pays, 2).toUpperCase() || null, clean(b.ville, 60) || null, categorie, ref, b.langue === 'en' ? 'en' : 'fr', t, today(t), t).run();
     compte = await env.DB.prepare('SELECT * FROM comptes WHERE email = ?').bind(email).first();
     nouveau = true;
-    if (env.ADMIN_EMAIL && env.NOTIFIER_INSCRIPTIONS === 'oui') await sendMail(env, env.ADMIN_EMAIL, 'Nouveau compte SYX Africa', `${prenom} (${email}) vient de créer un compte${ref ? `, avec le lien de l'ambassadeur ${ref}` : ''}.`);
+    await logJ(env, `${prenom} (${email})`, 'Compte créé', ref ? `invité par ${ref}` : '');
+    await notify(env, 'inscriptions', 'Nouveau compte SYX Africa', `${prenom} (${email}) vient de créer un compte${ref ? `, avec le lien de l'ambassadeur ${ref}` : ''}.`);
   }
   const token = randToken(), t = now();
   await env.DB.batch([

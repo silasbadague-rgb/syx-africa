@@ -43,8 +43,45 @@ const SCHEMA = [
     id INTEGER PRIMARY KEY AUTOINCREMENT, compte_id INTEGER NOT NULL, rubrique TEXT NOT NULL, action TEXT NOT NULL,
     idx INTEGER, avant TEXT, apres TEXT, texte TEXT, statut TEXT NOT NULL DEFAULT 'en_attente',
     cree_le INTEGER NOT NULL, decide_le INTEGER, message TEXT, commit_url TEXT)`,
-  'CREATE INDEX IF NOT EXISTS prop_statut ON propositions (statut, cree_le)'
+  'CREATE INDEX IF NOT EXISTS prop_statut ON propositions (statut, cree_le)',
+  // Pilotage : argent encaissé, abonnés Premium, partenaires, journal d'activité, réglages
+  `CREATE TABLE IF NOT EXISTS revenus (
+    id INTEGER PRIMARY KEY AUTOINCREMENT, jour TEXT NOT NULL, source TEXT NOT NULL, libelle TEXT NOT NULL,
+    montant INTEGER NOT NULL, devise TEXT NOT NULL DEFAULT 'FCFA', note TEXT, cree_le INTEGER NOT NULL)`,
+  `CREATE TABLE IF NOT EXISTS premium (
+    id INTEGER PRIMARY KEY AUTOINCREMENT, nom TEXT NOT NULL, email TEXT, telephone TEXT, pays TEXT, formule TEXT,
+    statut TEXT NOT NULL DEFAULT 'preinscrit', debut TEXT, fin TEXT, message TEXT, note TEXT, cree_le INTEGER NOT NULL)`,
+  `CREATE TABLE IF NOT EXISTS partenaires (
+    id INTEGER PRIMARY KEY AUTOINCREMENT, nom TEXT NOT NULL, type TEXT NOT NULL, contact TEXT, email TEXT, telephone TEXT,
+    pays TEXT, statut TEXT NOT NULL, prochaine_action TEXT, relance TEXT, montant INTEGER, notes TEXT, maj INTEGER NOT NULL, cree_le INTEGER NOT NULL)`,
+  'CREATE TABLE IF NOT EXISTS journal (id INTEGER PRIMARY KEY AUTOINCREMENT, ts INTEGER NOT NULL, acteur TEXT NOT NULL, action TEXT NOT NULL, detail TEXT)',
+  'CREATE INDEX IF NOT EXISTS journal_ts ON journal (ts)',
+  'CREATE TABLE IF NOT EXISTS reglages (cle TEXT PRIMARY KEY, valeur TEXT NOT NULL)'
 ];
+
+/* Journal d'activité : qui a fait quoi, et quand */
+export const logJ = async (env, acteur, action, detail) => {
+  try { await env.DB.prepare('INSERT INTO journal (ts, acteur, action, detail) VALUES (?, ?, ?, ?)').bind(Date.now(), String(acteur || '').slice(0, 120), action, detail ? String(detail).slice(0, 500) : null).run(); } catch (e) {}
+};
+
+/* Réglages modifiables depuis /admin (notifications) */
+export const NOTIF_DEFAUT = {notif_candidatures: '1', notif_propositions: '1', notif_contributions: '1', notif_premium: '1', notif_inscriptions: '0', notif_whatsapp: '0'};
+export const getReglages = async env => {
+  const out = {...NOTIF_DEFAUT};
+  try { (await env.DB.prepare('SELECT cle, valeur FROM reglages').all()).results.forEach(r => out[r.cle] = r.valeur); } catch (e) {}
+  return out;
+};
+/* Prévient le fondateur : e-mail (ADMIN_EMAIL) et, s'il l'a activé, WhatsApp par CallMeBot
+   (CALLMEBOT_PHONE et CALLMEBOT_KEY réglés dans Cloudflare). */
+export const notify = async (env, kind, subject, text) => {
+  const R = await getReglages(env);
+  if (R['notif_' + kind] !== '1') return;
+  if (env.ADMIN_EMAIL) await sendMail(env, env.ADMIN_EMAIL, subject, text).catch(() => {});
+  if (R.notif_whatsapp === '1' && env.CALLMEBOT_PHONE && env.CALLMEBOT_KEY) {
+    const msg = `SYX Africa · ${subject}`.slice(0, 600);
+    await fetch(`https://api.callmebot.com/whatsapp.php?phone=${encodeURIComponent(env.CALLMEBOT_PHONE)}&text=${encodeURIComponent(msg)}&apikey=${encodeURIComponent(env.CALLMEBOT_KEY)}`).catch(() => {});
+  }
+};
 
 let ready = false;
 export const ensure = async db => {

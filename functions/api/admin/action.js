@@ -6,7 +6,7 @@
 //  equipe        donner, modifier ou retirer un accès à des rubriques
 //  proposition   publier ou refuser une proposition de modification
 
-import {json, ensure, adminCheck, readBody, now, clean, randCode, sendMail, rubriques, CORRECTIONS, canPublish, publishChange, applyProposal} from '../_base.js';
+import {json, ensure, adminCheck, readBody, now, clean, randCode, sendMail, rubriques, CORRECTIONS, canPublish, publishChange, applyProposal, logJ} from '../_base.js';
 
 const ROLES = ['contributeur', 'gestionnaire'];
 
@@ -18,6 +18,7 @@ export async function onRequestPost({request, env}) {
   const msg = clean(b.message, 1000);
   const compte = id => DB.prepare('SELECT * FROM comptes WHERE id = ?').bind(id).first();
 
+  const J = (action, detail) => logJ(env, 'Fondateur', action, detail);
   switch (b.quoi) {
     case 'candidature': {
       const a = await DB.prepare('SELECT * FROM ambassadeurs WHERE compte_id = ?').bind(b.id).first();
@@ -29,12 +30,14 @@ export async function onRequestPost({request, env}) {
         await DB.prepare("UPDATE ambassadeurs SET statut = 'accepte', code = ?, decide_le = ?, accepte_le = ?, message = ? WHERE compte_id = ?").bind(code, t, t, msg || null, b.id).run();
         await sendMail(env, c.email, 'Bienvenue parmi les ambassadeurs SYX Africa',
           `Bonjour ${c.prenom},\n\nVotre candidature au programme Ambassadeurs est acceptée.${msg ? '\n\n' + msg : ''}\n\nVotre code d'ambassadeur : ${code}\nVotre lien de parrainage : ${site}/?ref=${code}\n\nVotre carte, vos filleuls et vos points sont dans votre espace : ${site}/espace/\n\nRappel : un ambassadeur ne demande jamais d'argent.`);
+        await J('Ambassadeur accepté', `${c.prenom} ${c.nom || ''} · ${code}`);
         return json({ok: true, code});
       }
       if (b.decision === 'refuser') {
         await DB.prepare("UPDATE ambassadeurs SET statut = 'refuse', decide_le = ?, message = ? WHERE compte_id = ?").bind(t, msg || null, b.id).run();
         await sendMail(env, c.email, 'Votre candidature au programme Ambassadeurs',
           `Bonjour ${c.prenom},\n\nMerci pour votre candidature au programme Ambassadeurs de SYX Africa. Nous ne pouvons pas l'accepter pour le moment.${msg ? '\n\n' + msg : ''}\n\nVous pourrez proposer une nouvelle candidature plus tard depuis votre espace.`);
+        await J('Candidature refusée', `${c.prenom} ${c.nom || ''}`);
         return json({ok: true});
       }
       break;
@@ -43,17 +46,20 @@ export async function onRequestPost({request, env}) {
       const to = b.decision === 'suspendre' ? 'suspendu' : b.decision === 'reactiver' ? 'accepte' : null;
       if (!to) break;
       await DB.prepare("UPDATE ambassadeurs SET statut = ?, message = COALESCE(?, message) WHERE compte_id = ? AND statut IN ('accepte', 'suspendu')").bind(to, msg || null, b.id).run();
+      await J(to === 'suspendu' ? 'Ambassadeur suspendu' : 'Ambassadeur réactivé', `compte ${b.id}`);
       return json({ok: true});
     }
     case 'contribution': {
       const to = b.decision === 'valider' ? 'valide' : b.decision === 'refuser' ? 'refuse' : null;
       if (!to) break;
       await DB.prepare("UPDATE contributions SET statut = ?, decide_le = ?, message = ? WHERE id = ?").bind(to, t, msg || null, b.id).run();
+      await J(to === 'valide' ? 'Action validée' : 'Action refusée', `n° ${b.id}`);
       return json({ok: true});
     }
     case 'attestation': {
       if (b.decision === 'annuler') {
         await DB.prepare('UPDATE attestations SET annulee = 1, motif = ? WHERE id = ?').bind(msg || 'Annulée par le fondateur', b.id).run();
+        await J('Attestation annulée', msg || '');
         return json({ok: true});
       }
       if (b.decision === 'delivrer') {
@@ -67,12 +73,13 @@ export async function onRequestPost({request, env}) {
         const c = await compte(b.id);
         await sendMail(env, c.email, 'Votre attestation d\'ambassadeur SYX Africa',
           `Bonjour ${c.prenom},\n\nFélicitations : votre attestation de niveau ${niveau} vient d'être délivrée.\n\nNuméro : ${numero}\nCode de vérification : ${code}\n\nVous pouvez la télécharger depuis votre espace : ${site}/espace/\nToute personne peut la vérifier sur le site avec ce code.${msg ? '\n\n' + msg : ''}`);
+        await J('Attestation délivrée', `${numero} · niveau ${niveau} · ${c.prenom}`);
         return json({ok: true, numero, code});
       }
       break;
     }
     case 'equipe': {
-      if (b.decision === 'retirer') { await DB.prepare('DELETE FROM equipe WHERE compte_id = ?').bind(b.id).run(); return json({ok: true}); }
+      if (b.decision === 'retirer') { await DB.prepare('DELETE FROM equipe WHERE compte_id = ?').bind(b.id).run(); await J('Accès retiré', `compte ${b.id}`); return json({ok: true}); }
       // Donner ou modifier un accès, à partir de l'e-mail d'un compte existant
       const c = b.id ? await compte(b.id) : await DB.prepare('SELECT * FROM comptes WHERE email = ?').bind(clean(b.email, 254).toLowerCase()).first();
       if (!c) return json({erreur: 'compte-inconnu'}, 404);
@@ -84,6 +91,7 @@ export async function onRequestPost({request, env}) {
       await DB.prepare(`INSERT INTO equipe (compte_id, role, rubriques, mode, ajoute_le, note) VALUES (?, ?, ?, ?, ?, ?)
         ON CONFLICT(compte_id) DO UPDATE SET role = excluded.role, rubriques = excluded.rubriques, mode = excluded.mode, note = excluded.note`)
         .bind(c.id, role, JSON.stringify(rubs), mode, t, msg || null).run();
+      await J(prev ? 'Accès modifié' : 'Accès donné', `${c.prenom} (${c.email}) · ${role} · ${rubs.join(', ')} · ${mode}`);
       if (!prev) await sendMail(env, c.email, 'Vous rejoignez l\'équipe SYX Africa',
         `Bonjour ${c.prenom},\n\nLe fondateur de SYX Africa vous donne accès à la mise à jour de certaines rubriques du site.${msg ? '\n\n' + msg : ''}\n\nOuvrez votre espace pour commencer : ${site}/espace/`);
       return json({ok: true});
@@ -93,6 +101,7 @@ export async function onRequestPost({request, env}) {
       if (!p || p.statut !== 'en_attente') return json({erreur: 'introuvable'}, 404);
       if (b.decision === 'refuser' || (b.decision === 'traitee' && p.action === 'correction')) {
         await DB.prepare('UPDATE propositions SET statut = ?, decide_le = ?, message = ? WHERE id = ?').bind(b.decision === 'refuser' ? 'refusee' : 'publiee', t, msg || null, p.id).run();
+        await J(b.decision === 'refuser' ? 'Proposition refusée' : 'Correction traitée', `${p.rubrique} · n° ${p.id}`);
         return json({ok: true});
       }
       if (b.decision === 'publier') {
@@ -105,6 +114,7 @@ export async function onRequestPost({request, env}) {
         try {
           const url = await publishChange(env, R.file, d => applyProposal(d, prop, R.fields), `${R.label} : ${p.action} proposée par ${c ? c.prenom : 'un membre'}, validée par le fondateur`);
           await DB.prepare("UPDATE propositions SET statut = 'publiee', decide_le = ?, message = ?, commit_url = ?, apres = ? WHERE id = ?").bind(t, msg || null, url, prop.apres, p.id).run();
+          await J('Proposition publiée', `${R.label} · ${p.action} · proposée par ${c ? c.prenom : '?'}`);
           return json({ok: true, url});
         } catch (e) { return json({erreur: 'publication', detail: e.message}, 502); }
       }

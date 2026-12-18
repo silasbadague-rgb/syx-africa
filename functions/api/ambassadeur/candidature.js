@@ -1,7 +1,7 @@
 // Candidature au programme Ambassadeurs, depuis un compte confirmé.
 // Le fondateur la reçoit par e-mail et décide depuis son espace (/admin).
 
-import {json, ensure, readBody, readSession, now, clean, cleanLong, sendMail} from '../_base.js';
+import {json, ensure, readBody, readSession, now, clean, cleanLong, notify, logJ} from '../_base.js';
 
 const FIELDS = ['nom', 'pays', 'communaute', 'reseaux', 'motivation', 'promotion', 'disponibilite', 'langue_documents', 'telephone'];
 
@@ -19,9 +19,10 @@ export async function onRequestPost({request, env}) {
   await env.DB.prepare(`INSERT INTO ambassadeurs (compte_id, statut, formulaire, candidate_le) VALUES (?, 'candidature', ?, ?)
     ON CONFLICT(compte_id) DO UPDATE SET statut = 'candidature', formulaire = excluded.formulaire, candidate_le = excluded.candidate_le, decide_le = NULL, message = NULL`)
     .bind(me.id, JSON.stringify(form), now()).run();
-  if (env.ADMIN_EMAIL) {
+  await logJ(env, `${me.prenom} (${me.email})`, 'Candidature ambassadeur', form.communaute || '');
+  {
     const site = new URL(request.url).origin;
-    await sendMail(env, env.ADMIN_EMAIL, `Nouvelle candidature ambassadeur : ${clean(form.nom, 60)}`,
+    await notify(env, 'candidatures', `Nouvelle candidature ambassadeur : ${clean(form.nom, 60)}`,
       `${form.nom} (${me.email}) a envoyé sa candidature au programme Ambassadeurs.\n\nPays et ville : ${form.pays || '—'}\nCommunauté : ${form.communaute || '—'}\n\nMotivation :\n${form.motivation}\n\nPour accepter ou refuser : ${site}/admin/#membres`);
   }
   return json({ok: true});

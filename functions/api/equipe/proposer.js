@@ -2,7 +2,7 @@
 // à laquelle le fondateur lui a donné accès, ou envoie une correction en texte libre.
 // En mode « validation », la proposition attend l'accord du fondateur. En mode « direct », elle est publiée tout de suite.
 
-import {json, ensure, readBody, readSession, now, cleanLong, clean, rubriques, CORRECTIONS, cleanItem, missingFields, canPublish, publishChange, applyProposal, sendMail} from '../_base.js';
+import {json, ensure, readBody, readSession, now, cleanLong, clean, rubriques, CORRECTIONS, cleanItem, missingFields, canPublish, publishChange, applyProposal, notify, logJ} from '../_base.js';
 
 export async function onRequestPost({request, env}) {
   if (!env.DB) return json({erreur: 'sans-base'}, 503);
@@ -23,6 +23,8 @@ export async function onRequestPost({request, env}) {
     const texte = cleanLong(b.texte, 4000);
     if (texte.length < 10) return json({erreur: 'texte'}, 400);
     await env.DB.prepare("INSERT INTO propositions (compte_id, rubrique, action, texte, cree_le) VALUES (?, ?, 'correction', ?, ?)").bind(me.id, rub, texte, t).run();
+    await logJ(env, `${me.prenom} (${me.email})`, 'Correction proposée', `${CORRECTIONS[rub] || rub} : ${texte.slice(0, 200)}`);
+    await notify(env, 'propositions', `Correction proposée : ${CORRECTIONS[rub] || rub}`, `${me.prenom} (${me.email}) propose une correction.\n\n${texte}\n\n${new URL(request.url).origin}/admin/#membres`);
     return json({ok: true, statut: 'en_attente'});
   }
 
@@ -44,11 +46,13 @@ export async function onRequestPost({request, env}) {
     try {
       const url = await publishChange(env, R.file, d => applyProposal(d, prop, R.fields), `${R.label} : ${action} par ${me.prenom || me.email} (espace équipe)`);
       await env.DB.prepare("UPDATE propositions SET statut = 'publiee', decide_le = ?, commit_url = ?, message = 'Publiée directement' WHERE id = ?").bind(now(), url, r.id).run();
+      await logJ(env, `${me.prenom} (${me.email})`, 'Publication directe', `${R.label} : ${action}`);
       return json({ok: true, statut: 'publiee'});
     } catch (e) {
       await env.DB.prepare("UPDATE propositions SET message = ? WHERE id = ?").bind('Publication directe impossible : ' + e.message + '. En attente du fondateur.', r.id).run();
     }
   }
-  if (env.ADMIN_EMAIL && env.NOTIFIER_PROPOSITIONS === 'oui') await sendMail(env, env.ADMIN_EMAIL, `Proposition à valider : ${R.label}`, `${me.prenom || me.email} propose une modification dans « ${R.label} ». Ouvrez votre espace pour la publier ou la refuser : ${new URL(request.url).origin}/admin/#membres`);
+  await logJ(env, `${me.prenom} (${me.email})`, 'Proposition envoyée', `${R.label} : ${action}`);
+  await notify(env, 'propositions', `Proposition à valider : ${R.label}`, `${me.prenom || me.email} propose une modification dans « ${R.label} ». Ouvrez votre espace pour la publier ou la refuser : ${new URL(request.url).origin}/admin/#membres`);
   return json({ok: true, statut: 'en_attente'});
 }

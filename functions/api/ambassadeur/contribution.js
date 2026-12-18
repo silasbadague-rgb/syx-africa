@@ -1,7 +1,7 @@
 // Un ambassadeur déclare une contribution, une organisation inscrite ou un partenariat.
 // Les points ne comptent qu'après la validation du fondateur.
 
-import {json, ensure, readBody, readSession, now, cleanLong, clean} from '../_base.js';
+import {json, ensure, readBody, readSession, now, cleanLong, clean, notify, logJ} from '../_base.js';
 
 export async function onRequestPost({request, env}) {
   if (!env.DB) return json({erreur: 'sans-base'}, 503);
@@ -18,5 +18,7 @@ export async function onRequestPost({request, env}) {
   const n = await env.DB.prepare("SELECT COUNT(*) AS n FROM contributions WHERE compte_id = ? AND statut = 'en_attente'").bind(me.id).first();
   if ((n && n.n) >= 30) return json({erreur: 'trop'}, 429);
   await env.DB.prepare('INSERT INTO contributions (compte_id, type, description, lien, cree_le) VALUES (?, ?, ?, ?, ?)').bind(me.id, type, description, lien || null, now()).run();
+  await logJ(env, `${me.prenom} (${me.email})`, 'Action déclarée', `${type} : ${description}`);
+  await notify(env, 'contributions', `Action à valider : ${me.prenom}`, `${me.prenom} (${me.email}) déclare : ${type}.\n\n${description}${lien ? '\n' + lien : ''}\n\nPour valider : ${new URL(request.url).origin}/admin/#membres`);
   return json({ok: true});
 }
