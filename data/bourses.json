@@ -1629,6 +1629,25 @@
     "*"
    ],
    "financement": "p"
+  },
+  {
+   "nom": "Australia Awards Africa",
+   "destination_fr": "Australie",
+   "destination_en": "Australia",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Ressortissants des pays africains éligibles, selon les conditions propres à chaque pays",
+   "public_en": "Nationals of eligible African countries, under each country's own conditions",
+   "texte_fr": "Financées par le gouvernement australien, ces bourses couvrent le billet d'avion aller-retour, les frais de scolarité, une contribution aux frais de vie et l'assurance santé pour un master en Australie. Comme la liste des pays éligibles change selon les années, il faut vérifier son pays dans les informations de la promotion en cours.",
+   "texte_en": "Funded by the Australian government, these scholarships cover return airfare, tuition, a living-expense contribution and health cover for a master's in Australia. Since the list of eligible countries changes over the years, check your country in the current intake information.",
+   "lien": "https://www.dfat.gov.au/geo/africa-middle-east/development-assistance-in-sub-saharan-africa/australia-awards-africa",
+   "periode_fr": "Candidatures pour les masters généralement entre janvier et avril",
+   "periode_en": "Master's applications usually between January and April",
+   "domaines": [
+    "*"
+   ],
+   "financement": "c"
   }
  ]
 }
