@@ -15,9 +15,6 @@
 /img/*
   Cache-Control: public, max-age=2592000
 
-/admin/*
-  X-Robots-Tag: noindex
-
 /jeunes.js
   Cache-Control: no-cache
 
@@ -27,3 +24,6 @@
 
 /icons/*
   Cache-Control: public, max-age=2592000
+
+/admin/*
+  X-Robots-Tag: noindex
