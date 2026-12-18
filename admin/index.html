@@ -215,6 +215,42 @@ section.blk{margin-top:40px}
 .load{padding:40px;text-align:center;color:var(--soft)}
 .err{margin-top:20px;padding:14px 16px;border-radius:12px;background:var(--warnbg);color:var(--warn);font-size:14px}
 
+
+/* Audience */
+.akpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.akpis .card{padding:16px}
+.akpis b{display:block;font-family:var(--disp);font-size:28px;font-weight:800;line-height:1.1}
+.akpis span{font-size:13px;color:var(--soft)}
+.akpis .hl{border-color:var(--gold);background:linear-gradient(180deg,rgba(221,165,43,.10),transparent)}
+.agrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:14px}
+.agrid>*{min-width:0}
+.alist{padding:18px}
+.alist h3{font-size:17px;font-weight:750;display:flex;align-items:center;gap:8px}
+.alist .sub{font-size:13px;color:var(--soft);margin:2px 0 10px}
+.alist ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.alist li{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:baseline;padding:7px 6px;border-bottom:1px dashed var(--rule);font-size:14px}
+.alist li:last-child{border-bottom:0}
+.alist li span{overflow-wrap:anywhere}
+.alist li em{font-style:normal;font-weight:700;font-variant-numeric:tabular-nums}
+.alist li small{display:block;color:var(--soft);font-size:12px}
+.alist.wide{grid-column:1/-1}
+.cols{display:flex;align-items:flex-end;gap:3px;height:150px;padding:8px 0 0;border-bottom:1px solid var(--rule)}
+.cols div{flex:1;background:var(--bar);border-radius:4px 4px 0 0;min-height:2px;position:relative}
+.cols div:hover{opacity:.8}
+.cols-x{display:flex;justify-content:space-between;font-size:12px;color:var(--soft);margin-top:6px}
+.gate{padding:22px;display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start}
+.gate .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--navy);color:var(--gold)}
+.gate h3{font-size:18px}
+.gate p{margin:6px 0 0;color:var(--soft);font-size:14px}
+.gate form{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.gate input{flex:1;min-width:200px;font:inherit;color:inherit;background:var(--tint);border:1px solid var(--rule);border-radius:12px;padding:10px 12px}
+.gate ol{margin:10px 0 0;padding-left:20px;font-size:14px;color:var(--soft)}
+.gate ol li{margin:4px 0}
+.gate code{background:var(--tint);border:1px solid var(--rule);border-radius:6px;padding:1px 6px;font-size:13px;color:var(--ink)}
+.abar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;font-size:13px}
+@media (max-width:1080px){.akpis{grid-template-columns:repeat(3,1fr)}.agrid{grid-template-columns:1fr}}
+@media (max-width:520px){.akpis{grid-template-columns:1fr 1fr}.gate{grid-template-columns:1fr}}
+
 /* Téléphone et tablette */
 @media (max-width:1080px){.kpis{grid-template-columns:repeat(2,1fr)}.charts,.amb,.nb{grid-template-columns:1fr}.soon{grid-template-columns:1fr 1fr}}
 @media (max-width:860px){
@@ -270,6 +306,12 @@ section.blk{margin-top:40px}
    <section class="blk" id="chiffres">
     <div class="sh"><div><h2><span class="dot"></span>Le site en un coup d'œil</h2><p>Ce que les visiteurs trouvent aujourd'hui sur SYX Africa.</p></div></div>
     <div class="kpis" id="kpis"><div class="load">Chargement…</div></div>
+   </section>
+
+   <section class="blk" id="audience">
+    <div class="sh"><div><h2><span class="dot"></span>Audience</h2><p>Qui vient, ce que les gens cherchent, ce qu'ils demandent à l'assistant, et ce qu'ils n'ont pas trouvé. Mesure anonyme, sans cookie.</p></div>
+     <div class="seg" id="aseg"><button data-d="7">7 jours</button><button data-d="30" class="on">30 jours</button><button data-d="90">3 mois</button></div></div>
+    <div id="aud"><div class="card load">Chargement…</div></div>
    </section>
 
    <section class="blk" id="echeances">
@@ -335,6 +377,9 @@ section.blk{margin-top:40px}
 </div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+ <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+ <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></symbol>
@@ -375,7 +420,7 @@ section.blk{margin-top:40px}
    Les modifications se font dans l'éditeur (contenus.html). */
 
 const SECTIONS = [
-  ['accueil', 'Aujourd\'hui', 'i-home'], ['chiffres', 'En chiffres', 'i-chart'], ['echeances', 'Échéances', 'i-cal'],
+  ['accueil', 'Aujourd\'hui', 'i-home'], ['chiffres', 'En chiffres', 'i-chart'], ['audience', 'Audience', 'i-eye'], ['echeances', 'Échéances', 'i-cal'],
   ['verifier', 'À vérifier', 'i-alert'], ['contenus', 'Mes contenus', 'i-files'], ['repartition', 'Répartition', 'i-pie'],
   ['ambassadeurs', 'Ambassadeurs', 'i-star'], ['carnet', 'Mon carnet', 'i-note'], ['outils', 'Outils', 'i-tool']
 ];
@@ -582,6 +627,78 @@ function render(D) {
     <div class="card"><h3 style="font-size:18px">Niveaux d'attestation</h3>
       <div class="lv">${(AM.niveaux || []).map((n, i) => `<div><i>${i + 1}</i><span><b>${esc(n.nom_fr)}</b><br><span class="muted sm">${n.mois} mois d'activité minimum${n.plus_fr ? ' · ' + esc(n.plus_fr) : ''}</span></span><span class="pill ok">${n.points} pts</span></div>`).join('')}</div></div>`;
 }
+
+
+/* Audience : statistiques anonymes, lues avec la clé de l'espace (ADMIN_KEY réglée dans Cloudflare) */
+const KK = 'syx-fondateur-cle';
+let aDays = 30;
+const PAGES = {accueil: 'Accueil', bourses: 'Bourses', ecoles: 'Écoles', filieres: 'Filières', offres: 'Offres', emplois: 'Emplois', assistant: 'Assistant', recherche: 'Recherche', ambassadeurs: 'Ambassadeurs', compte: 'Compte', formations: 'Formations', actualites: 'Actualités', concours: 'Concours', agriculture: 'Agriculture'};
+const pageName = p => PAGES[p] || (p ? p.charAt(0).toUpperCase() + p.slice(1).replace(/-/g, ' ') : '—');
+const getKey = () => { try { return localStorage.getItem(KK) || ''; } catch (e) { return ''; } };
+const noStats = () => { try { return !!localStorage.getItem('syx-no-stats'); } catch (e) { return false; } };
+function gate(kind, msg) {
+  const steps = `<ol>
+    <li>Dans Cloudflare, ouvrez <b>Storage &amp; Databases › D1</b> et créez une base nommée <code>syx-stats</code>.</li>
+    <li>Dans votre projet Pages, ouvrez <b>Settings › Bindings</b>, ajoutez une base D1 avec le nom de variable <code>DB</code>, et choisissez <code>syx-stats</code>.</li>
+    <li>Dans <b>Settings › Variables and Secrets</b>, ajoutez un secret <code>ADMIN_KEY</code> : une longue phrase que vous seul connaissez.</li>
+    <li>Relancez le dernier déploiement, puis tapez la même phrase ci-dessous.</li></ol>`;
+  $('#aud').innerHTML = `<div class="card gate"><span class="ic">${ico(kind === 'cle' ? 'i-lock' : 'i-gear')}</span><div>
+    <h3>${kind === 'cle' ? 'Entrez la clé de votre espace' : 'Il reste à brancher la base de statistiques'}</h3>
+    <p>${msg}</p>${kind === 'cle' ? '' : steps}
+    <form id="kform"><input id="kin" type="password" autocomplete="current-password" placeholder="Votre clé ADMIN_KEY" aria-label="Clé de l'espace"><button class="btn gold" type="submit">${ico('i-lock')}Ouvrir l'audience</button></form>
+    <p class="sm">La clé reste sur cet appareil. Sans elle, personne ne peut lire vos statistiques.</p></div></div>`;
+  $('#kform').onsubmit = e => { e.preventDefault(); const v = $('#kin').value.trim(); if (!v) return; try { localStorage.setItem(KK, v); } catch (x) {} loadAud(); };
+}
+function loadAud() {
+  const key = getKey();
+  if (!key) return gate('cle', 'Les statistiques de visite sont privées. Tapez la clé que vous avez réglée dans Cloudflare sous le nom ADMIN_KEY.');
+  $('#aud').innerHTML = '<div class="card load">Chargement des statistiques…</div>';
+  fetch(`../api/admin/stats?jours=${aDays}`, {headers: {'x-cle-admin': key}, cache: 'no-store'})
+    .then(r => r.json().catch(() => ({etat: r.status === 404 ? 'absent' : 'erreur'})).then(j => [r.status, j]))
+    .then(([st, j]) => {
+      if (j.etat === 'ok') return drawAud(j);
+      if (j.etat === 'refuse') { try { localStorage.removeItem(KK); } catch (e) {} return gate('cle', 'Cette clé n\'est pas la bonne. Vérifiez la valeur de ADMIN_KEY dans Cloudflare et recommencez.'); }
+      if (j.etat === 'sans-base') return gate('base', 'Votre clé est bonne, mais aucune base de données n\'est encore liée au site. Quatre réglages suffisent, une seule fois :');
+      if (j.etat === 'sans-cle') return gate('base', 'Le site n\'a pas encore de clé ADMIN_KEY. Quatre réglages suffisent, une seule fois :');
+      gate('base', 'Les statistiques ne répondent pas. Elles ne fonctionnent qu\'une fois le site en ligne sur Cloudflare Pages, avec ces réglages :');
+    })
+    .catch(() => gate('base', 'Les statistiques ne répondent pas. Elles ne fonctionnent qu\'une fois le site en ligne sur Cloudflare Pages, avec ces réglages :'));
+}
+function drawAud(j) {
+  const t = j.total || {}, n = v => nf(v || 0);
+  const per = aDays === 7 ? '7 derniers jours' : aDays === 30 ? '30 derniers jours' : '3 derniers mois';
+  const days = []; for (let i = aDays - 1; i >= 0; i--) days.push(new Date(Date.now() - i * 864e5).toISOString().slice(0, 10));
+  const byDay = new Map((j.parJour || []).map(d => [d.jour, d]));
+  const vals = days.map(d => (byDay.get(d) || {}).visiteurs || 0), max = Math.max(1, ...vals);
+  const fd = d => fmtD(new Date(d + 'T00:00:00'), {day: 'numeric', month: 'short'});
+  const list = (title, ic, sub, rows, fmt, cls = '') => `<div class="card alist ${cls}"><h3>${ico(ic)}${title}</h3><div class="sub">${sub}</div>${rows && rows.length ? `<ol>${rows.map(fmt).join('')}</ol>` : '<p class="muted sm">Rien pour cette période.</p>'}</div>`;
+  const langs = Object.fromEntries((j.langues || []).map(x => [x.langue, x.n])); const lt = (langs.fr || 0) + (langs.en || 0);
+  $('#aud').innerHTML = `
+    <div class="akpis">
+      <div class="card hl"><b>${n(t.visiteurs)}</b><span>visites (${per})</span></div>
+      <div class="card"><b>${n(t.vues)}</b><span>pages vues</span></div>
+      <div class="card"><b>${n(t.recherches)}</b><span>recherches</span></div>
+      <div class="card"><b>${n(t.questions)}</b><span>questions à l'assistant</span></div>
+      <div class="card"><b>${n(t.sans_resultat)}</b><span>recherches sans résultat</span></div>
+    </div>
+    <div class="agrid">
+      <div class="card alist wide"><h3>${ico('i-chart')}Visites par jour</h3><div class="sub">Une visite = un visiteur sur une journée.${lt ? ` ${Math.round((langs.fr || 0) / lt * 100)} % en français, ${Math.round((langs.en || 0) / lt * 100)} % en anglais.` : ''}</div>
+        <div class="cols" role="img" aria-label="Visites par jour">${vals.map((v, i) => `<div style="height:${(v / max * 100).toFixed(1)}%" title="${fd(days[i])} : ${plural(v, 'visite', 'visites')}"></div>`).join('')}</div>
+        <div class="cols-x"><span>${fd(days[0])}</span><span>${fd(days[days.length - 1])}</span></div></div>
+      ${list('Introuvables : à ajouter au site', 'i-alert', 'Recherches qui n\'ont donné aucun résultat. Ce sont les manques à combler en priorité.', j.introuvables, x => `<li><span>${esc(x.texte)}<small>dernière fois le ${fd(x.jour)}</small></span><em>${x.n}×</em></li>`)}
+      ${list('Recherches les plus fréquentes', 'i-search', 'Ce que les visiteurs tapent le plus souvent, avec le nombre moyen de résultats.', j.recherches, x => `<li><span>${esc(x.texte)}<small>${x.resultats == null ? '' : plural(x.resultats, 'résultat', 'résultats') + ' en moyenne'}</small></span><em>${x.n}×</em></li>`)}
+      ${list('Questions fréquentes à l\'assistant', 'i-msg', 'Les questions posées plusieurs fois. De bonnes idées de pages ou de guides.', j.questionsFrequentes, x => `<li><span>${esc(x.texte)}</span><em>${x.n}×</em></li>`)}
+      ${list('Recherches rares', 'i-search', 'Tapées une seule fois : des besoins de niche ou des fautes de frappe.', j.rares, x => `<li><span>${esc(x.texte)}<small>${fd(x.jour)}${x.resultats === 0 ? ' · aucun résultat' : ''}</small></span><em>1×</em></li>`)}
+      ${list('Pages les plus vues', 'i-files', 'Les rubriques qui attirent le plus.', j.pages, x => `<li><span>${esc(pageName(x.page))}</span><em>${nf(x.n)}</em></li>`)}
+      ${list('Pays des visiteurs', 'i-globe', 'D\'après la connexion, sans adresse enregistrée.', j.pays, x => `<li><span>${esc(country(x.pays))}</span><em>${nf(x.n)}</em></li>`)}
+      ${list('Dernières questions à l\'assistant', 'i-msg', 'Les 40 plus récentes, sans nom ni e-mail.', j.questions, x => `<li><span>${esc(x.texte)}<small>${fd(x.jour)}${x.pays ? ' · ' + esc(country(x.pays)) : ''}</small></span><em>${x.langue === 'en' ? 'EN' : 'FR'}</em></li>`, 'wide')}
+    </div>
+    <div class="abar"><button class="btn line" type="button" id="nostat">${noStats() ? 'Recommencer à compter mes visites' : 'Ne pas compter mes visites sur cet appareil'}</button><button class="btn line" type="button" id="kout">${ico('i-lock')}Oublier la clé sur cet appareil</button></div>`;
+  $('#nostat').onclick = () => { try { noStats() ? localStorage.removeItem('syx-no-stats') : localStorage.setItem('syx-no-stats', '1'); } catch (e) {} drawAud(j); };
+  $('#kout').onclick = () => { try { localStorage.removeItem(KK); } catch (e) {} loadAud(); };
+}
+document.querySelectorAll('#aseg button').forEach(b => b.onclick = () => { aDays = +b.dataset.d; document.querySelectorAll('#aseg button').forEach(x => x.classList.toggle('on', x === b)); loadAud(); });
+loadAud();
 
 /* Carnet personnel, gardé dans ce navigateur */
 const KT = 'syx-fondateur-taches', KN = 'syx-fondateur-notes';

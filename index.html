@@ -2148,11 +2148,14 @@ footer #share:hover{background:#DDA52B!important;color:#102653!important;border-
 <section class="view" id="v-confidentialite">
  <div class="w pagehead"><p class="kick"><span class="fr">Informations légales</span><span class="en">Legal information</span></p><h1><span class="fr">Confidentialité</span><span class="en">Privacy</span></h1></div>
  <div class="w sec prose">
-  <p class="fr">Le site se consulte sans compte et sans inscription. Nous ne collectons ni ne revendons aucune donnée personnelle.</p><p class="en">The site can be used without an account or registration. We neither collect nor sell any personal data.</p>
+  <p class="fr">Le site se consulte sans compte et sans inscription. Nous ne collectons ni ne revendons aucune donnée personnelle, et la mesure de fréquentation décrite plus bas est anonyme.</p><p class="en">The site can be used without an account or registration. We neither collect nor sell any personal data, and the visit measurement described below is anonymous.</p>
   <h2><span class="fr">Ce qui reste sur votre appareil</span><span class="en">What stays on your device</span></h2>
   <p class="fr">Certaines informations sont gardées dans la mémoire de votre navigateur, et seulement là, pour vous éviter de les ressaisir. Il s'agit de votre langue et de votre pays, de vos favoris, de vos candidatures suivies et des étapes cochées, de votre plan d'action, du résultat du questionnaire « À quoi ai-je droit ? » et du profil que vous remplissez pour l'assistant. Rien de tout cela n'arrive chez nous, et vous pouvez tout effacer d'un clic avec le bouton ci-dessous.</p>
   <p class="en">Some information is kept in your browser's storage, and only there, so you do not have to enter it again. This covers your language and country, your favourites, the applications you track and the steps you tick, your action plan, the result of the "What can I apply for?" questionnaire and the profile you fill in for the assistant. None of it reaches us, and you can erase it all in one click with the button below.</p>
   <p><button type="button" class="cp" id="wipe"><span class="fr">Effacer toutes mes données sur cet appareil</span><span class="en">Erase all my data on this device</span></button> <span class="muted" id="wipe-st" aria-live="polite"></span></p>
+  <h2><span class="fr">Statistiques de fréquentation</span><span class="en">Visit statistics</span></h2>
+  <p class="fr">Pour savoir quelles pages sont utiles et quelles informations manquent, le site compte de façon anonyme les pages ouvertes, les mots tapés dans la recherche avec leur nombre de résultats, et les questions posées à l'assistant. Il n'enregistre ni votre nom, ni votre e-mail, ni votre adresse IP, et n'utilise aucun cookie : chaque visiteur reçoit seulement un code qui change chaque jour, et seul le pays est déduit de la connexion. Ces chiffres ne sont jamais vendus ni partagés, et sont effacés au bout de 13 mois. Si votre navigateur demande de ne pas être suivi, rien n'est compté.</p>
+  <p class="en">To know which pages are useful and what information is missing, the site anonymously counts the pages opened, the words typed in the search with their number of results, and the questions asked to the assistant. It records neither your name, nor your e-mail, nor your IP address, and uses no cookies: each visitor only gets a code that changes every day, and only the country is inferred from the connection. These figures are never sold or shared, and are deleted after 13 months. If your browser asks not to be tracked, nothing is counted.</p>
   <h2><span class="fr">Formulaires et messages</span><span class="en">Forms and messages</span></h2>
   <p class="fr">Les formulaires de contact, d'alertes et de participation ouvrent simplement votre messagerie avec un message prérempli. Rien ne part sans que vous appuyiez vous-même sur « envoyer », et votre message n'est utilisé que pour vous répondre ou vous envoyer les alertes demandées.</p>
   <p class="en">The contact, alerts and participation forms simply open your email app with a pre-filled message. Nothing is sent until you press "send" yourself, and your message is used only to reply to you or send the alerts you asked for.</p>
@@ -4262,6 +4265,7 @@ const drawSearch = () => {
   const w = norm(gquery).split(/[^a-z0-9]+/).filter(x => x.length > 2);
   const r = ALLR().map(x => [x[0], w.filter(k => norm(x[1]).includes(k)).length]).filter(x => x[1]).sort((a, b) => b[1] - a[1]);
   $('#rq').textContent = T(UI2.rq) + gquery + ' · ' + r.length + T(UI2.n);
+  syxLog('recherche', gquery, r.length);
   $('#results').innerHTML = r.map(x => x[0]).join('') || `<li class="row"><p>${T(UI2.rnone)} <a href="#assistant">${pname('assistant')} →</a></p></li>`;
 };
 
@@ -4504,6 +4508,21 @@ $('#share').addEventListener('click', async () => {
 $('#lang').addEventListener('click', () => { lang = lang === 'en' ? 'fr' : 'en'; try { localStorage.setItem('lang', lang); } catch (e) {} render(); });
 
 const ids = [...PAGES.map(p => p[0]), 'recherche', ...HIDDEN.map(p => p[0])];
+/* Statistiques anonymes pour l'espace fondateur : page vue, recherche (avec son nombre de résultats)
+   et question posée à l'assistant. Ni nom, ni e-mail, ni cookie. Rien n'est envoyé si le visiteur
+   a activé « Ne pas me suivre », si le site est ouvert sans hébergement, ou sur l'appareil du fondateur
+   quand il a choisi de ne pas compter ses propres visites. */
+let syxLast = ''; const syxSeen = new Set();
+function syxLog(t, q, n) {
+  try {
+    if (location.protocol !== 'https:' && location.hostname !== 'localhost') return;
+    if (navigator.doNotTrack === '1' || localStorage.getItem('syx-no-stats')) return;
+    const k = t + '|' + String(q).toLowerCase().trim();
+    if (t === 'vue') { if (k === syxLast) return; syxLast = k; } else { if (syxSeen.has(k)) return; syxSeen.add(k); }
+    const body = JSON.stringify(t === 'vue' ? {t, p: q, l: lang} : {t, q, n, p: (location.hash || '').slice(1), l: lang});
+    fetch('api/stats', {method: 'POST', headers: {'content-type': 'application/json'}, body, keepalive: true}).catch(() => {});
+  } catch (e) {}
+}
 function route(top) {
   let h = location.hash.slice(1);
   if (ecState !== 2 && h && h !== 'accueil') needEcoles();
@@ -4516,6 +4535,7 @@ function route(top) {
   document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + h));
   document.querySelectorAll('#nav a').forEach(a => { if (a.dataset.p === h) { a.setAttribute('aria-current', 'page'); if (a.scrollIntoView) a.scrollIntoView({block: 'nearest', inline: 'center'}); } else a.removeAttribute('aria-current'); });
   document.title = h === 'accueil' ? NOM : (h === 'recherche' ? T(UI2.rq) + gquery : pname(h)) + ' · ' + NOM;
+  syxLog('vue', h);
   if (top !== false) window.scrollTo(0, 0);
 }
 addEventListener('hashchange', () => route());
@@ -4708,6 +4728,7 @@ $('#ask').addEventListener('submit', async e => {
   if (lastAsk && q !== lastAsk && q.startsWith(lastAsk)) q = q.slice(lastAsk.length).replace(/^[\s.,;:!?-]+/, '').trim();
   if (!q || busy) return;
   lastAsk = q; dictBase = ''; dictDone = true;
+  if (!extra) syxLog('question', q);
   $('#ask-q').value = '';
   bubble('u', q);
   if (!ai || (isChat(q) && !artCtx && !extra)) { if (ai) hist.push({role: 'user', content: q, short: q}, {role: 'assistant', content: chatReply(q)}); speak(bubble('a', smartLocal(q)).textContent); return; }
