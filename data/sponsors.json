@@ -1,0 +1,41 @@
+{
+ "liste": [],
+ "offres": [
+  {
+   "id": "soutien",
+   "nom_fr": "Soutien",
+   "nom_en": "Supporter",
+   "prix_fr": "25 000 FCFA par mois",
+   "prix_en": "25,000 FCFA per month",
+   "avantages_fr": ["Votre logo et un lien sur la page Sponsors et partenaires", "Votre nom en pied de page, sur toutes les pages du site", "Un message de remerciement sur nos réseaux"],
+   "avantages_en": ["Your logo and a link on the Sponsors and partners page", "Your name in the footer, on every page of the site", "A thank-you post on our social media"]
+  },
+  {
+   "id": "partenaire",
+   "nom_fr": "Partenaire",
+   "nom_en": "Partner",
+   "prix_fr": "75 000 FCFA par mois",
+   "prix_en": "75,000 FCFA per month",
+   "avantages_fr": ["Tout le niveau Soutien", "Votre logo dans le bandeau « Ils soutiennent SYX Africa » de la page d'accueil", "1 message par mois dans nos alertes, marqué « Sponsorisé »", "Un bilan mensuel des vues et des clics sur votre logo"],
+   "avantages_en": ["Everything in Supporter", "Your logo in the “They support SYX Africa” band on the home page", "1 message a month in our alerts, marked “Sponsored”", "A monthly report of views and clicks on your logo"]
+  },
+  {
+   "id": "principal",
+   "nom_fr": "Sponsor principal",
+   "nom_en": "Lead sponsor",
+   "prix_fr": "200 000 FCFA par mois",
+   "prix_en": "200,000 FCFA per month",
+   "avantages_fr": ["Tout le niveau Partenaire", "La mention « Avec le soutien de » sur une rubrique au choix (bourses, test d'orientation, guide du bachelier…)", "Un article de présentation de votre organisation", "Votre présence aux séances d'information de nos ambassadeurs"],
+   "avantages_en": ["Everything in Partner", "A “Supported by” mention on a section of your choice (scholarships, orientation test, guide for new graduates…)", "An article presenting your organisation", "Your presence at our ambassadors' information sessions"]
+  },
+  {
+   "id": "solidaire",
+   "nom_fr": "Premium solidaire",
+   "nom_en": "Sponsored Premium",
+   "prix_fr": "Sur mesure, à partir de 50 abonnements",
+   "prix_en": "Tailored, from 50 subscriptions",
+   "avantages_fr": ["Vous offrez l'abonnement Premium à des jeunes qui ne peuvent pas le payer", "Vous choisissez le pays, l'école ou le domaine d'études", "Votre nom apparaît sur chaque abonnement offert", "Un bilan des jeunes accompagnés et de leurs candidatures"],
+   "avantages_en": ["You give Premium to young people who cannot pay for it", "You choose the country, school or field of study", "Your name appears on every subscription you fund", "A report on the young people supported and their applications"]
+  }
+ ]
+}

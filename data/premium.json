@@ -1,0 +1,57 @@
+{
+ "actif": true,
+ "devise": "FCFA",
+ "paiement": {
+  "mode": "preinscription",
+  "numero_marchand": "",
+  "nom_marchand": "",
+  "operateur_marchand": "",
+  "whatsapp_confirmation": ""
+ },
+ "places_solidaires": 10,
+ "operateurs": ["Airtel Money", "Moov Money", "MTN MoMo", "Orange Money", "Wave"],
+ "formules": [
+  {
+   "id": "mois",
+   "nom_fr": "Premium Mois",
+   "nom_en": "Premium Monthly",
+   "prix": 1000,
+   "duree_fr": "par mois",
+   "duree_en": "per month",
+   "accroche_fr": "Pour suivre les offres de près et faire relire un document chaque mois.",
+   "accroche_en": "To follow offers closely and get one document reviewed each month.",
+   "avantages_fr": ["Alertes prioritaires par WhatsApp et e-mail, triées selon votre profil", "Rappels avant chaque date limite qui vous concerne (30 jours, 7 jours, 2 jours)", "1 relecture par mois : CV ou lettre de motivation, réponse sous 5 jours ouvrés"],
+   "avantages_en": ["Priority alerts by WhatsApp and email, sorted for your profile", "Reminders before each deadline that concerns you (30 days, 7 days, 2 days)", "1 review per month: CV or cover letter, reply within 5 working days"],
+   "lien_paiement": "",
+   "conseillee": false
+  },
+  {
+   "id": "candidature",
+   "nom_fr": "Pack Candidature",
+   "nom_en": "Application Pack",
+   "prix": 5000,
+   "duree_fr": "pour 3 mois",
+   "duree_en": "for 3 months",
+   "accroche_fr": "Pour préparer sérieusement une bourse, de la première idée jusqu'au dépôt.",
+   "accroche_en": "To prepare a scholarship seriously, from the first idea to submission.",
+   "avantages_fr": ["Tout Premium Mois pendant 3 mois", "Accompagnement complet sur 1 bourse : plan de candidature, pièces à réunir, calendrier", "Jusqu'à 4 relectures : CV, lettre, essai, projet d'études", "1 échange de 30 minutes par WhatsApp ou téléphone", "Suivi jusqu'au dépôt du dossier"],
+   "avantages_en": ["Everything in Premium Monthly for 3 months", "Full support on 1 scholarship: application plan, documents to gather, timeline", "Up to 4 reviews: CV, letter, essay, study plan", "1 thirty-minute call by WhatsApp or phone", "Follow-up until your file is submitted"],
+   "lien_paiement": "",
+   "conseillee": true
+  },
+  {
+   "id": "annee",
+   "nom_fr": "Premium Année",
+   "nom_en": "Premium Yearly",
+   "prix": 9000,
+   "duree_fr": "par an",
+   "duree_en": "per year",
+   "accroche_fr": "Pour toute une année de candidatures, au meilleur prix.",
+   "accroche_en": "For a whole year of applications, at the best price.",
+   "avantages_fr": ["Tout Premium Mois pendant 12 mois, soit 3 000 FCFA d'économie", "12 relectures dans l'année, à utiliser quand vous voulez", "1 accompagnement complet sur 1 bourse, comme dans le Pack Candidature"],
+   "avantages_en": ["Everything in Premium Monthly for 12 months, saving 3,000 FCFA", "12 reviews over the year, to use whenever you like", "1 full support on 1 scholarship, as in the Application Pack"],
+   "lien_paiement": "",
+   "conseillee": false
+  }
+ ]
+}
