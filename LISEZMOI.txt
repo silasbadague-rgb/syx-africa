@@ -15,9 +15,10 @@ data/
 admin/
   Votre espace fondateur. L'adresse /admin ouvre votre tableau de bord : chiffres du site, dates limites à venir, contenus à vérifier (offres expirées, bourses à clôturer, actualités à valider…), accès direct à chaque rubrique, règles du programme Ambassadeurs, carnet de tâches et de notes, et liens utiles. Il relit les fichiers de data/ à chaque ouverture et ne modifie rien.
   L'éditeur des contenus (Decap CMS, gratuit) est dans admin/contenus.html : c'est là que vous modifiez les contenus avec des formulaires simples. Les boutons « Modifier » du tableau de bord y mènent directement, et le bouton « Mon espace » en bas à gauche de l'éditeur vous ramène au tableau de bord.
+  La lettre de recommandation se prépare dans admin/lettre.html : depuis le classement des ambassadeurs, le bouton « Lettre » la pré-remplit avec l'activité de la personne. Vous ajoutez votre observation, votre signature (gardée dans votre navigateur, jamais publiée), puis « Enregistrer en PDF ».
 
 espace/
-  « Mon espace », la page des membres : connexion par code reçu par e-mail, profil, programme Ambassadeurs (lien de parrainage, filleuls par catégorie, points, niveaux, attestations), et mise à jour des rubriques pour les personnes à qui vous donnez l'accès. espace/rubriques.json décrit les champs de chaque rubrique : il reprend admin/config.yml. Si vous ajoutez un champ dans config.yml, ajoutez-le aussi là (ou demandez-le à Claude).
+  « Mon espace », la page des membres : connexion par code reçu par e-mail, puis un tableau de bord avec un menu (sur le côté à l'ordinateur, en bas sur le téléphone) : Tableau de bord, Pour vous (opportunités choisies selon le profil), Mes favoris, Mes candidatures, Mes alertes, Mon profil, Ambassadeur (lien de parrainage, filleuls, points, niveaux, attestations), Mettre à jour le site (pour les personnes à qui vous donnez l'accès) et Paramètres. Les favoris, candidatures, étapes cochées et alertes sont recopiés sur le compte (api/compte/donnees) pour être retrouvés sur tous les appareils. espace/rubriques.json décrit les champs de chaque rubrique : il reprend admin/config.yml. Si vous ajoutez un champ dans config.yml, ajoutez-le aussi là (ou demandez-le à Claude).
 
 functions/api/
   Le petit serveur du site (Cloudflare Pages Functions) : statistiques, comptes, ambassadeurs, équipe et publication des propositions. Les données sont dans la base Cloudflare D1 liée sous le nom DB.
@@ -32,7 +33,7 @@ logo-syx-africa.svg / .png / -blanc.png
   Le logo officiel, en bleu et en blanc.
 
 sw.js / manifest.webmanifest / icons/
-  La lecture hors connexion et l'installation sur l'écran d'accueil du téléphone (« Installer l'application »). Si le réseau ne répond pas en 4 secondes, la page s'ouvre depuis le téléphone puis se met à jour toute seule. Les contenus de data/ sont toujours relus en priorité sur Internet, donc vos ajouts apparaissent tout de suite. Si vous changez la mise en page (index.html ou jeunes.js), augmentez le numéro de "syx-africa-v18" dans sw.js (v19, v20…) pour que les visiteurs reçoivent la nouvelle version.
+  La lecture hors connexion et l'installation sur l'écran d'accueil du téléphone (« Installer l'application »). Si le réseau ne répond pas en 4 secondes, la page s'ouvre depuis le téléphone puis se met à jour toute seule. Les contenus de data/ sont toujours relus en priorité sur Internet, donc vos ajouts apparaissent tout de suite. Si vous changez la mise en page (index.html ou jeunes.js), augmentez le numéro de "syx-africa-v20" dans sw.js (v21, v22…) pour que les visiteurs reçoivent la nouvelle version.
 
 jeunes.js
   Les liens directs vers une offre partagée, la fiche qui s'ouvre à l'arrivée, les alertes personnalisées, le bloc « Pour vous » et les témoignages de l'accueil, l'installation de l'application et le bandeau « hors connexion ».
@@ -173,3 +174,14 @@ Dans Cloudflare, projet Pages du site :
 3. Deployments > relancer le dernier déploiement. Les tables se créent toutes seules.
 4. Ouvrez /admin, tapez votre ADMIN_KEY dans la section Audience : les statistiques et les membres s'affichent.
 Pour donner un accès à quelqu'un : la personne crée son compte sur /espace, puis dans /admin > Membres et équipe > Équipe et accès, vous tapez son e-mail et cochez ses rubriques.
+
+L'espace des organisations (/entreprises/)
+------------------------------------------
+Les écoles, entreprises, fondations, ONG et institutions créent un compte (même code par e-mail que /espace), présentent leur organisation, puis publient elles-mêmes offres d'emploi et de stage, bourses, formations, concours et rentrées, et mettent à jour la fiche de leur école ou de leur entreprise.
+Tout passe par vous, dans /admin › Membres et équipe › Propositions à valider :
+  - « ORGANISATION À VALIDER » : « Marquer comme traitée » valide l'organisation, « Refuser » la refuse (votre message lui est montré).
+  - leurs offres, bourses, fiches… : « Publier sur le site » les met en ligne (vous pouvez corriger avant), « Refuser » avec un message.
+  - « DEMANDE À LA UNE » : marquez-la traitée seulement après le paiement. L'encart « Sponsorisé » s'affiche aussitôt en tête de la rubrique et sur l'accueil, pour la durée de la formule, puis disparaît seul. Les vues et les clics sont montrés à l'organisation.
+Les demandes « À la une » et le formulaire « Devenir sponsor » entrent aussi dans votre suivi des partenaires (/admin › Partenaires), et vous recevez un e-mail.
+Les formules et les prix « À la une » sont dans data/entreprises.json.
+Fichiers : entreprises/index.html (l'espace), entreprises.js (page Organisations, encarts « À la une », formulaire sponsor), functions/api/organisation/ (le serveur).
