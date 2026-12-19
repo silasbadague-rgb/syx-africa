@@ -1,14 +1,33 @@
-/* SYX Africa : lecture hors connexion. Fonctionne une fois le site hébergé sur son propre domaine, en HTTPS. */
-const CACHE = 'syx-africa-v17';
-const CORE = ['./', 'index.html', 'manifest.webmanifest', 'logo-syx-africa.png', 'logo-syx-africa.svg'];
+/* SYX Africa : lecture hors connexion et ouverture rapide, même avec une connexion lente.
+   Fonctionne une fois le site hébergé sur son propre domaine, en HTTPS.
+   - La page s'affiche depuis le téléphone si le réseau ne répond pas vite (4 secondes), puis se met à jour.
+   - Les contenus (data/) sont relus sur Internet en priorité ; la copie gardée sert si la connexion manque ou traîne.
+   - Photos, logo, icônes : gardés sur le téléphone, donc plus jamais retéléchargés. */
+const CACHE = 'syx-africa-v18';
+const CORE = ['./', 'index.html', 'jeunes.js', 'manifest.webmanifest', 'logo-syx-africa.png', 'logo-syx-africa.svg', 'icons/icon-192.png', 'img/hero-afrique-720.webp'];
+const WAIT_PAGE = 4000, WAIT_DATA = 5000;
+
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
+
+const keep = (key, res) => { if (res && res.ok && res.type === 'basic') { const c = res.clone(); caches.open(CACHE).then(x => x.put(key, c)); } return res; };
+// Réseau d'abord, mais pas plus de `ms` millisecondes s'il existe une copie : la copie s'affiche, le réseau la met à jour en arrière-plan.
+const fresh = (e, key, ms) => {
+  const net = fetch(e.request).then(res => keep(key, res));
+  e.waitUntil(net.catch(() => {}));
+  return caches.match(key).then(hit => {
+    if (!hit) return net;
+    const late = new Promise(r => setTimeout(() => r(hit), ms));
+    return Promise.race([net.catch(() => hit), late]);
+  });
+};
+
 self.addEventListener('fetch', e => {
-  const r = e.request; if (r.method !== 'GET' || new URL(r.url).origin !== location.origin) return;
-  const path = new URL(r.url).pathname;
-  if (path.includes('/admin') || path.includes('/api/') || path.includes('/espace')) return;
-  /* Contenus (data/) : toujours la version la plus récente, et la copie gardée seulement si la connexion manque. */
-  if (path.includes('/data/')) { e.respondWith(fetch(r).then(res => { if (res.ok) { const c = res.clone(); caches.open(CACHE).then(x => x.put(r, c)); } return res; }).catch(() => caches.match(r))); return; }
-  if (r.mode === 'navigate') { e.respondWith(fetch(r).then(res => { const c = res.clone(); caches.open(CACHE).then(x => x.put('index.html', c)); return res; }).catch(() => caches.match('index.html'))); return; }
-  e.respondWith(caches.match(r).then(hit => hit || fetch(r).then(res => { if (res.ok) { const c = res.clone(); caches.open(CACHE).then(x => x.put(r, c)); } return res; })));
+  const r = e.request; if (r.method !== 'GET') return;
+  const url = new URL(r.url); if (url.origin !== location.origin) return;
+  const path = url.pathname;
+  if (path.includes('/admin') || path.includes('/api/') || path.startsWith('/o/') || path.startsWith('/espace')) return;
+  if (r.mode === 'navigate') { e.respondWith(fresh(e, 'index.html', WAIT_PAGE)); return; }
+  if (path.includes('/data/') || path.endsWith('/jeunes.js') || path.endsWith('/manifest.webmanifest')) { e.respondWith(fresh(e, r, WAIT_DATA)); return; }
+  e.respondWith(caches.match(r).then(hit => hit || fetch(r).then(res => keep(r, res))));
 });
