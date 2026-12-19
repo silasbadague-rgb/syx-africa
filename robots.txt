@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /espace/
+
+Sitemap: https://syx-africa.pages.dev/sitemap.xml
