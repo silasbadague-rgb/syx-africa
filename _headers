@@ -18,6 +18,12 @@
 /jeunes.js
   Cache-Control: no-cache
 
+/entreprises.js
+  Cache-Control: no-cache
+
+/entreprises/*
+  Cache-Control: no-cache
+
 /manifest.webmanifest
   Cache-Control: no-cache
   Content-Type: application/manifest+json

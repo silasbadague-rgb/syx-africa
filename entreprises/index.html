@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Écoles, entreprises, fondations et ONG : publiez gratuitement vos offres, bourses, formations et concours auprès des jeunes d'Afrique sur SYX Africa.">
+<title>Espace des organisations · SYX Africa</title>
+<link rel="icon" href="../logo-syx-africa.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@85..100,500..800&display=swap">
+<style>
+:root{--navy:#102653;--navy2:#0a1a3d;--gold:#DDA52B;--bg:#f3f5f9;--card:#fff;--ink:#141a26;--soft:#5b6477;--rule:#e3e7ef;--tint:#f6f8fb;
+  --ok:#1e7a46;--okbg:#e7f4ec;--warn:#9a5b00;--warnbg:#fdf2dc;--bad:#b42318;--badbg:#fdeceb;--info:#1d4ed8;--infobg:#e8eefc;--bar:#102653;
+  --shadow:0 1px 2px rgba(16,38,83,.06),0 4px 16px rgba(16,38,83,.06);--disp:"Archivo","Arial Narrow",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--info)}
+h1,h2,h3{font-family:var(--disp);font-stretch:90%;margin:0;letter-spacing:-.01em}
+.top{background:var(--navy);color:#fff}
+.top .in{max-width:1080px;margin:0 auto;padding:14px 18px;display:flex;align-items:center;gap:12px}
+.top img{width:34px;height:34px;border-radius:9px;background:#fff;padding:3px}
+.top b{font-family:var(--disp);font-size:18px}
+.top span{color:var(--gold);font-size:12px;text-transform:uppercase;letter-spacing:.12em;font-weight:800}
+.top .sp{flex:1}
+.top a,.top button{color:#c7d1e6;font-size:14px;text-decoration:none;background:none;border:0;cursor:pointer;font-family:inherit}
+.top a:hover,.top button:hover{color:#fff}
+.wrap{max-width:1080px;margin:0 auto;padding:24px 18px 80px}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:16px;box-shadow:var(--shadow)}
+.pad{padding:22px}
+.muted{color:var(--soft)}.sm{font-size:13px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;border-radius:12px;font:650 14px system-ui,sans-serif;border:1px solid transparent;cursor:pointer;text-decoration:none;color:inherit;background:none}
+.btn.gold{background:var(--gold);color:var(--navy2)}.btn.gold:hover{background:#e8b542}
+.btn.navy{background:var(--navy);color:#fff}
+.btn.line{border-color:var(--rule);background:var(--card)}.btn.line:hover{border-color:var(--soft)}
+.btn.red{color:var(--bad);border-color:var(--rule);background:var(--card)}
+.btn:disabled{opacity:.55;cursor:default}
+label.f{display:block;margin:12px 0 0;font-weight:600;font-size:14px}
+label.f small{display:block;font-weight:400;color:var(--soft)}
+input.i,select.i,textarea.i{display:block;width:100%;margin-top:6px;font:inherit;color:inherit;background:var(--tint);border:1px solid var(--rule);border-radius:12px;padding:10px 12px}
+input.i:focus,select.i:focus,textarea.i:focus{outline:2px solid var(--gold);outline-offset:1px}
+textarea.i{min-height:96px;resize:vertical}
+.chkl{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:14px}
+.chkl input{margin-top:3px;width:18px;height:18px;accent-color:var(--navy)}
+.msg{margin-top:12px;font-size:14px;border-radius:12px;padding:10px 12px;display:none}
+.msg.on{display:block}.msg.ok{background:var(--okbg);color:var(--ok)}.msg.bad{background:var(--badbg);color:var(--bad)}.msg.info{background:var(--infobg);color:var(--info)}
+/* Connexion */
+.login{display:grid;grid-template-columns:1.1fr 1fr;gap:0;overflow:hidden;max-width:900px;margin:30px auto}
+.login .art{background:radial-gradient(120% 140% at 100% 0%,#1d3f86 0%,transparent 55%),linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:34px}
+.login .art h1{font-size:32px;margin:6px 0 10px}
+.login .art p{color:#c9d3ea}
+.login .art ul{padding-left:18px;color:#dfe6f5}
+.login .art li{margin:6px 0}
+.login .kick{color:var(--gold);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:800}
+.login form{padding:30px}
+.otp{letter-spacing:.5em;font-size:22px;text-align:center;font-weight:700}
+/* Tableau */
+.hello{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.hello h1{font-size:30px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.tabs button{border:1px solid var(--rule);background:var(--card);border-radius:999px;padding:8px 14px;font:600 14px system-ui,sans-serif;color:var(--soft);cursor:pointer}
+.tabs button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid2>*{min-width:0}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}
+.kpis div{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:14px}
+.kpis b{display:block;font-family:var(--disp);font-size:28px;line-height:1.1}
+.kpis span{font-size:13px;color:var(--soft)}
+.kpis .hl{border-color:var(--gold);background:linear-gradient(180deg,rgba(221,165,43,.12),transparent)}
+.refbox{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:var(--tint);border:1px dashed var(--rule);border-radius:12px;padding:10px 12px;margin-top:10px}
+.refbox code{flex:1;min-width:180px;overflow-wrap:anywhere;font-size:14px}
+.code{font-family:var(--disp);font-size:26px;letter-spacing:.06em;font-weight:800;color:var(--navy)}
+.prog{height:10px;background:var(--tint);border-radius:999px;overflow:hidden;margin:6px 0}
+.prog i{display:block;height:100%;background:var(--gold);border-radius:999px}
+.lv{display:grid;gap:8px;margin-top:10px}
+.lv div{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;border:1px solid var(--rule);border-radius:12px;padding:10px}
+.lv i{font-style:normal;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--tint);font-weight:800}
+.lv .ok i{background:var(--gold);color:var(--navy2)}
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--soft);padding:8px 6px;border-bottom:1px solid var(--rule)}
+table.t td{padding:9px 6px;border-bottom:1px dashed var(--rule)}
+table.t td.n{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.pill{display:inline-flex;font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;background:var(--tint);color:var(--soft);border:1px solid var(--rule)}
+.pill.ok{background:var(--okbg);color:var(--ok);border-color:transparent}.pill.warn{background:var(--warnbg);color:var(--warn);border-color:transparent}
+.pill.bad{background:var(--badbg);color:var(--bad);border-color:transparent}.pill.info{background:var(--infobg);color:var(--info);border-color:transparent}
+.items{display:grid;gap:6px;margin-top:12px;max-height:560px;overflow:auto}
+.it{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 12px;border:1px solid var(--rule);border-radius:12px;background:var(--card)}
+.it span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.it .acts{display:flex;gap:6px;flex:none}
+.it .acts .btn{padding:6px 10px;font-size:13px}
+.sub{border:1px solid var(--rule);border-radius:12px;padding:10px 12px;margin-top:8px;background:var(--tint)}
+.empty{padding:20px;text-align:center;color:var(--soft)}
+h2.s{font-size:20px;margin:0 0 4px}
+.hide{display:none!important}
+@media (max-width:820px){.login{grid-template-columns:1fr;margin:10px auto}.grid2{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}}
+
+/* Thème clair */
+:root{--bg:#f7f8fb;--ink:#0f1b33;--soft:#5d6880;--rule:#e7eaf1;--tint:#f4f6fa;--blue:#2457c5;--blue-soft:#eaf1ff}
+.top{background:#fff;color:var(--ink);border-bottom:1px solid var(--rule)}
+.top img{background:none;padding:0}
+.top b{color:var(--navy)}
+.top span{color:#c8921d}
+.top a,.top button{color:var(--soft)}
+.top a:hover,.top button:hover{color:var(--ink)}
+.login .art{background:radial-gradient(90% 120% at 100% 0%,#e4edff 0%,rgba(228,237,255,0) 60%),radial-gradient(70% 90% at 0% 100%,#fff4da 0%,rgba(255,244,218,0) 60%),#fff;color:var(--ink);border-right:1px solid var(--rule)}
+.login .art h1{color:var(--navy)}
+.login .art p,.login .art ul{color:var(--soft)}
+.login .kick{color:#c8921d}
+.btn.gold{background:var(--navy);color:#fff}.btn.gold:hover{background:#1b3a7a}
+.tabs button.on{background:var(--blue);border-color:var(--blue)}
+.kpis .hl{border-color:#cdddfc;background:linear-gradient(180deg,var(--blue-soft),#fff)}
+.kpis b,.hello h1{color:var(--navy)}
+.prog i{background:linear-gradient(90deg,var(--gold),#e9bf55)}
+
+/* Espace des organisations */
+.st{display:flex;gap:12px;align-items:flex-start;border-radius:14px;padding:14px 16px;margin-bottom:16px;border:1px solid var(--rule);background:var(--card)}
+.st.warn{background:var(--warnbg);border-color:transparent}.st.ok{background:var(--okbg);border-color:transparent}.st.bad{background:var(--badbg);border-color:transparent}
+.st b{display:block}.st p{margin:2px 0 0;font-size:14px}
+.org-h{display:flex;gap:14px;align-items:center}
+.org-h .lg{width:56px;height:56px;border-radius:14px;border:1px solid var(--rule);background:#fff center/contain no-repeat;flex:none;display:grid;place-items:center;font:800 22px var(--disp);color:var(--navy)}
+.choose{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:12px 0 4px}
+.choose button{text-align:left;border:1px solid var(--rule);background:var(--card);border-radius:14px;padding:14px;cursor:pointer;font:inherit;color:inherit}
+.choose button b{display:block;font-family:var(--disp);font-size:17px;color:var(--navy)}
+.choose button span{font-size:13px;color:var(--soft)}
+.choose button.on,.choose button:hover{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-soft)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chips label{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--rule);border-radius:999px;padding:5px 11px;font-size:13px;font-weight:600;background:var(--tint);cursor:pointer}
+.chips input{accent-color:var(--navy)}
+.plans{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:12px}
+.plan{border:1px solid var(--rule);border-radius:16px;padding:16px;background:var(--card);display:flex;flex-direction:column;gap:6px}
+.plan h3{font-size:18px;color:var(--navy)}.plan .pr{font:800 22px var(--disp);color:var(--ink)}
+.plan p{margin:0;font-size:13px;color:var(--soft);flex:1}
+.plan.free{background:linear-gradient(180deg,var(--okbg),#fff)}
+.side h3{font-size:16px;margin:0 0 6px;color:var(--navy)}
+.side ul{padding-left:18px;margin:6px 0;font-size:14px;color:var(--soft)}
+.side li{margin:5px 0}
+.lay{display:grid;grid-template-columns:1fr 300px;gap:16px;align-items:start}
+.lay>*{min-width:0}
+.res{max-height:260px;overflow:auto;border:1px solid var(--rule);border-radius:12px;margin-top:8px;background:var(--card)}
+.res button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--rule);background:none;padding:9px 12px;font:inherit;cursor:pointer;color:inherit}
+.res button:hover{background:var(--tint)}
+.res small{color:var(--soft)}
+.pub{display:grid;gap:8px;margin-top:10px}
+.pub .it{flex-wrap:wrap}
+.pub .it .tt{flex:1;min-width:200px;white-space:normal}
+.pub .it small{display:block;color:var(--soft)}
+.mess{font-size:13px;margin-top:4px;color:var(--ink);background:var(--tint);border-radius:8px;padding:6px 9px}
+@media (max-width:820px){.lay{grid-template-columns:1fr}.row2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in"><a href="../"><img src="../logo-syx-africa.svg" alt="SYX Africa"></a><div><b>SYX Africa</b><br><span id="t-top">Espace des organisations</span></div><div class="sp"></div>
+ <button type="button" id="lang">English</button><a href="../" id="t-back">Retour au site</a><button type="button" id="out" class="hide">Se déconnecter</button></div></header>
+<main class="wrap" id="app"><div class="card pad empty">…</div></main>
+<script>
+'use strict';
+/* Espace des organisations SYX Africa : écoles, entreprises, fondations, ONG et institutions publient elles-mêmes
+   leurs offres, bourses, formations, concours et rentrées, tiennent leur fiche à jour et demandent une mise « À la une ».
+   Connexion par code envoyé par e-mail (le même compte que « Mon espace »). Rien n'est mis en ligne sans la validation du fondateur. */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+let lang = 'fr'; try { lang = localStorage.getItem('lang') || ((navigator.language || '').startsWith('en') ? 'en' : 'fr'); } catch (e) {}
+const t = (fr, en) => lang === 'en' ? en : fr;
+const T = a => Array.isArray(a) ? t(a[0], a[1]) : a;
+const nf = n => new Intl.NumberFormat(lang === 'en' ? 'en-GB' : 'fr-FR').format(n || 0);
+const fmtD = ms => new Date(ms).toLocaleDateString(lang === 'en' ? 'en-GB' : 'fr-FR', {day: 'numeric', month: 'long', year: 'numeric'});
+let regionNames; const setRN = () => { try { regionNames = new Intl.DisplayNames([lang], {type: 'region'}); } catch (e) {} }; setRN();
+const country = c => !c ? '' : (regionNames ? regionNames.of(c) : c);
+const AFRIQUE = 'DZ AO BJ BW BF BI CV CM CF TD KM CG CD CI DJ EG GQ ER SZ ET GA GM GH GN GW KE LS LR LY MG MW ML MR MU MA MZ NA NE NG RW ST SN SC SL SO ZA SS SD TZ TG TN UG ZM ZW'.split(' ');
+const paysTries = () => AFRIQUE.slice().sort((a, b) => country(a).localeCompare(country(b), lang));
+const TYPES = {entreprise: ['Entreprise', 'Company'], ecole: ['École ou université', 'School or university'], fondation: ['Fondation', 'Foundation'], ong: ['ONG ou association', 'NGO or association'], institution: ['Institution publique', 'Public institution'], autre: ['Autre', 'Other']};
+const RUBL = {offres: ['Stages et emplois', 'Internships and jobs'], bourses: ['Bourses', 'Scholarships'], formations: ['Formations', 'Courses'], concours: ['Concours et rentrées', 'Competitions and admissions'], ecoles: ['Fiche école', 'School profile'], employeurs: ['Fiche employeur', 'Employer profile']};
+
+const api = async (path, body) => {
+  const r = await fetch('../api/' + path, body === undefined ? {credentials: 'same-origin', cache: 'no-store'} : {method: 'POST', credentials: 'same-origin', headers: {'content-type': 'application/json'}, body: JSON.stringify(body)});
+  let j = {}; try { j = await r.json(); } catch (e) {}
+  return {s: r.status, j};
+};
+const say = (el, cls, text) => { el.className = 'msg on ' + cls; el.textContent = text; };
+const ERR = {
+  'sans-base': ['L\'espace n\'est pas encore ouvert. Revenez bientôt.', 'This space is not open yet. Please come back soon.'],
+  'sans-email': ['L\'envoi des codes n\'est pas encore activé. Revenez bientôt.', 'Sending codes is not enabled yet. Please come back soon.'],
+  email: ['Cette adresse e-mail ne semble pas valide.', 'This e-mail address does not look valid.'],
+  trop: ['Trop de demandes. Réessayez dans un moment.', 'Too many requests. Please try again later.'],
+  envoi: ['L\'e-mail n\'a pas pu partir. Vérifiez l\'adresse et réessayez.', 'The e-mail could not be sent. Check the address and try again.'],
+  code: ['Ce code n\'est pas le bon. Vérifiez-le et réessayez.', 'This code is not correct. Check it and try again.'],
+  expire: ['Ce code a expiré ou a déjà servi. Demandez-en un nouveau.', 'This code has expired or was already used. Ask for a new one.'],
+  champs: ['Il manque des informations obligatoires.', 'Some required information is missing.'],
+  refusee: ['Votre organisation a été refusée. Corrigez sa fiche pour demander une nouvelle vérification.', 'Your organisation was refused. Correct its profile to ask for a new check.'],
+  'non-validee': ['Votre organisation doit d\'abord être validée par l\'équipe.', 'Your organisation must first be approved by the team.'],
+  'fiche-changee': ['Cette fiche vient d\'être modifiée sur le site. Rechargez la page et recommencez.', 'This profile was just changed on the site. Reload the page and try again.'],
+  'aucun-changement': ['Vous n\'avez rien changé.', 'You did not change anything.'],
+  'sans-organisation': ['Présentez d\'abord votre organisation.', 'First present your organisation.']
+};
+const errText = j => { const e = ERR[j.erreur]; return (e ? t(...e) : t('Une erreur est survenue. Réessayez.', 'Something went wrong. Please try again.')) + (j.manque ? ' (' + j.manque.join(', ') + ')' : ''); };
+
+/* Description des champs de chaque rubrique (les mêmes que l'éditeur du fondateur) */
+let RUBS = null;
+const loadRubs = async () => RUBS || (RUBS = await fetch('../espace/rubriques.json', {cache: 'no-cache'}).then(r => r.json()).catch(() => ({})));
+const fdef = (rub, n) => ((RUBS[rub] || {}).fields || []).find(f => f.n === n) || {n, w: 'string', l: n, opt: true};
+
+/* Formulaires de publication : nom du champ, libellé clair, obligatoire ou non */
+const LBL = {
+  nom_fr: ['Intitulé', 'Title'], nom_en: ['Intitulé en anglais (facultatif)', 'Title in English (optional)'], nom: ['Nom', 'Name'],
+  type: ['Type', 'Type'], conditions_fr: ['Missions, profil recherché et conditions', 'Duties, profile sought and conditions'], conditions_en: ['La même chose en anglais (facultatif)', 'The same in English (optional)'],
+  pays: ['Pays concernés (rien de coché = tous les pays)', 'Countries concerned (none ticked = all countries)'], date_limite: ['Date limite', 'Deadline'], en_continu: ['Candidatures en continu, sans date limite', 'Rolling applications, no deadline'],
+  lien: ['Lien officiel (page où l\'on postule ou s\'informe)', 'Official link (page to apply or learn more)'], destination_fr: ['Pays ou établissement d\'études', 'Country or institution of study'],
+  niveaux: ['Niveaux', 'Levels'], public_fr: ['Pour qui', 'Who it is for'], texte_fr: ['Description', 'Description'], texte_en: ['Description en anglais (facultatif)', 'Description in English (optional)'],
+  financement: ['Financement', 'Funding'], domaines: ['Domaines', 'Fields'], pays_eligibles: ['Réservée aux ressortissants de (rien de coché = tous)', 'Only for nationals of (none ticked = all)'],
+  periode_fr: ['Période habituelle (ex. « de janvier à mars »)', 'Usual period (e.g. “January to March”)'], categorie_fr: ['Catégorie (ex. « Numérique », « Gestion »)', 'Category (e.g. “Digital”, “Management”)'],
+  langues: ['Langues (ex. « FR, EN »)', 'Languages (e.g. “FR, EN”)'], niveau_fr: ['Niveau (ex. « Débutant »)', 'Level (e.g. “Beginner”)'], certificat: ['Certificat', 'Certificate'],
+  annee_dates: ['Année des dates', 'Year of the dates'], lien_communique: ['Lien du communiqué officiel', 'Link to the official notice'],
+  lieu_fr: ['Ville et pays (ex. « Douala, Cameroun »)', 'City and country (e.g. “Douala, Cameroon”)'], admission: ['Voie d\'admission', 'Admission route'], ville: ['Ville', 'City'],
+  presentation_fr: ['Présentation courte', 'Short presentation'], presentation_en: ['Présentation en anglais (facultatif)', 'Presentation in English (optional)'],
+  lien_admission: ['Page officielle des admissions', 'Official admissions page'], acces_fr: ['Voie d\'admission (détail)', 'Admission route (details)'], acces_en: ['Voie d\'admission en anglais (facultatif)', 'Admission route in English (optional)'],
+  conditions: ['Bac et conditions d\'admission', 'Diploma and admission requirements'], calendrier: ['Calendrier (inscriptions, épreuves, résultats)', 'Calendar (registration, exams, results)'],
+  date_repere: ['Date des épreuves', 'Exam date'], pieces: ['Pièces du dossier', 'Documents required'], frais: ['Frais (inscription, scolarité)', 'Fees (registration, tuition)'], places: ['Places', 'Places'],
+  contact: ['Contact (adresse, téléphone, e-mail)', 'Contact (address, phone, e-mail)'], a_savoir: ['À savoir', 'Good to know'], secteur: ['Secteur', 'Sector']
+};
+const FORMS = {
+  offre: {rub: 'offres', h: ['Offre d\'emploi ou de stage', 'Job or internship'], d: ['Emploi, stage, programme jeunes diplômés.', 'Job, internship, graduate programme.'],
+    f: [['type', 1], ['nom_fr', 1], ['conditions_fr', 1], ['pays'], ['date_limite'], ['en_continu'], ['lien', 1], ['nom_en'], ['conditions_en']]},
+  bourse: {rub: 'bourses', h: ['Bourse', 'Scholarship'], d: ['Bourse d\'études, de recherche ou de leadership.', 'Study, research or leadership scholarship.'],
+    f: [['nom', 1], ['destination_fr', 1], ['niveaux', 1], ['public_fr', 1], ['texte_fr', 1], ['financement', 1], ['domaines'], ['pays_eligibles'], ['date_limite'], ['periode_fr'], ['lien', 1], ['texte_en']]},
+  formation: {rub: 'formations', h: ['Formation', 'Course'], d: ['Formation gratuite ou certifiante, en ligne ou sur place.', 'Free or certified course, online or on site.'],
+    f: [['nom', 1], ['categorie_fr', 1], ['texte_fr', 1], ['lien', 1], ['langues'], ['niveau_fr'], ['certificat'], ['texte_en']]},
+  concours: {rub: 'concours', h: ['Concours ou rentrée', 'Competition or admissions'], d: ['Concours d\'entrée, ouverture des inscriptions, prix.', 'Entrance exam, admissions opening, prize.'],
+    f: [['nom', 1], ['texte_fr', 1], ['periode_fr', 1], ['lien', 1], ['annee_dates'], ['lien_communique'], ['texte_en']]},
+  ecole: {rub: 'ecoles', h: ['La fiche de mon école', 'My school\'s profile'], d: ['Réclamez la fiche de votre établissement et tenez-la à jour.', 'Claim your institution\'s profile and keep it up to date.'], fiche: true,
+    f: [['lieu_fr', 1], ['pays', 1], ['type', 1], ['domaines'], ['admission'], ['ville'], ['texte_fr', 1], ['presentation_fr'], ['lien'], ['lien_admission'], ['conditions'], ['calendrier'], ['frais'], ['contact']],
+    m: ['presentation_fr', 'texte_fr', 'lien', 'lien_admission', 'acces_fr', 'conditions', 'calendrier', 'date_repere', 'annee_dates', 'lien_communique', 'pieces', 'frais', 'places', 'contact', 'a_savoir', 'presentation_en', 'texte_en']},
+  employeur: {rub: 'employeurs', h: ['La fiche de mon entreprise', 'My company\'s profile'], d: ['Votre page recrutement dans l\'annuaire des employeurs.', 'Your recruitment page in the employers\' directory.'], fiche: true,
+    f: [['secteur', 1], ['pays'], ['texte_fr', 1], ['lien', 1], ['texte_en']], m: ['texte_fr', 'lien', 'pays', 'texte_en']}
+};
+FORMS.ecole.d2 = FORMS.employeur.d2 = 1;
+
+const fieldHtml = (rub, n, req, val) => {
+  const f = fdef(rub, n), lab = LBL[n] ? T(LBL[n]) : f.l, id = 'x-' + n, star = req ? ' *' : '';
+  const v = val === undefined || val === null ? '' : val;
+  if (f.w === 'boolean') return `<label class="chkl"><input type="checkbox" data-n="${n}" ${v ? 'checked' : ''}><span>${esc(lab)}</span></label>`;
+  if (f.w === 'select' && f.multiple || f.w === 'list') {
+    const opts = f.w === 'list' ? paysTries().map(c => ({value: c, label: country(c)})) : f.o;
+    const cur = Array.isArray(v) ? v.map(String) : [];
+    return `<div class="f" style="margin-top:12px"><b class="sm" style="font-size:14px">${esc(lab)}${star}</b><div class="chips" data-n="${n}" data-multi>${opts.map(o => `<label><input type="checkbox" value="${esc(o.value)}" ${cur.includes(String(o.value)) ? 'checked' : ''}>${esc(f.w === 'list' ? o.label : (o.value === '*' ? t('Tous', 'All') : (n === 'pays_eligibles' || n === 'pays') ? country(o.value) : o.label))}</label>`).join('')}</div></div>`;
+  }
+  if (f.w === 'select') return `<label class="f">${esc(lab)}${star}<select class="i" data-n="${n}" ${req ? 'required' : ''}><option value=""></option>${f.o.map(o => `<option value="${esc(o.value)}" ${String(o.value) === String(v) ? 'selected' : ''}>${esc(n === 'pays' ? country(o.value) : o.label)}</option>`).join('')}</select></label>`;
+  if (f.w === 'text') return `<label class="f">${esc(lab)}${star}<textarea class="i" data-n="${n}" ${req ? 'required' : ''} maxlength="4000">${esc(v)}</textarea></label>`;
+  const type = f.w === 'datetime' ? 'date' : f.w === 'number' ? 'number' : /^lien/.test(n) ? 'url' : 'text';
+  return `<label class="f">${esc(lab)}${star}<input class="i" type="${type}" data-n="${n}" value="${esc(v)}" ${req ? 'required' : ''} ${type === 'url' ? 'placeholder="https://"' : ''}></label>`;
+};
+const collect = (root, names) => {
+  const out = {};
+  root.querySelectorAll('[data-n]').forEach(el => {
+    const n = el.dataset.n; if (names && !names.includes(n)) return;
+    if (el.hasAttribute('data-multi')) out[n] = [...el.querySelectorAll('input:checked')].map(i => i.value);
+    else if (el.type === 'checkbox') out[n] = el.checked;
+    else if (el.type === 'number') out[n] = el.value === '' ? '' : Number(el.value);
+    else out[n] = el.value.trim();
+  });
+  return out;
+};
+
+/* ===== État ===== */
+let ME = null, STATE = 'load', TAB = location.hash.slice(1) || '', FORM = null, FICHE = null, UNE_SEL = null;
+async function load() {
+  const r = await api('organisation/moi');
+  if (r.s === 200) { ME = r.j; STATE = 'in'; } else if (r.s === 401) { ME = null; STATE = 'out'; } else STATE = 'closed';
+  render();
+}
+function chrome() {
+  document.documentElement.lang = lang;
+  $('#lang').textContent = lang === 'en' ? 'Français' : 'English';
+  $('#t-top').textContent = t('Espace des organisations', 'Organisations\' space');
+  $('#t-back').textContent = t('Retour au site', 'Back to the site');
+  $('#out').textContent = t('Se déconnecter', 'Sign out');
+  document.title = t('Espace des organisations · SYX Africa', 'Organisations\' space · SYX Africa');
+}
+$('#lang').onclick = () => { lang = lang === 'en' ? 'fr' : 'en'; try { localStorage.setItem('lang', lang); } catch (e) {} setRN(); render(); };
+$('#out').onclick = async () => { await api('compte/sortir', {}); ME = null; STATE = 'out'; render(); };
+addEventListener('hashchange', () => { const h = location.hash.slice(1); if (h && h !== TAB) { TAB = h; render(); } });
+
+/* ===== Connexion ===== */
+const PITCH = () => `<ul><li>${t('Publiez gratuitement vos offres d\'emploi et de stage, bourses, formations, concours et rentrées', 'Publish your jobs, internships, scholarships, courses, competitions and admissions for free')}</li>
+  <li>${t('Réclamez la fiche de votre école ou de votre entreprise et tenez-la à jour', 'Claim your school or company profile and keep it up to date')}</li>
+  <li>${t('Suivez chaque publication : en attente, en ligne ou refusée, avec le message de l\'équipe', 'Follow each post: pending, live or refused, with the team\'s message')}</li>
+  <li>${t('Passez « À la une » quand vous voulez plus de visibilité, avec vues et clics', 'Go “Featured” when you want more visibility, with views and clicks')}</li></ul>`;
+function loginView() {
+  return `<div class="card login"><div class="art"><div class="kick">${t('Écoles, entreprises, fondations, ONG', 'Schools, companies, foundations, NGOs')}</div><h1>${t('Espace des organisations', 'Organisations\' space')}</h1>
+    <p>${t('Touchez des jeunes de toute l\'Afrique qui cherchent une bourse, une école ou un emploi.', 'Reach young people across Africa looking for a scholarship, a school or a job.')}</p>${PITCH()}
+    <p class="sm">${t('Publier est gratuit. Chaque publication est vérifiée par l\'équipe avant d\'être mise en ligne : c\'est ce qui fait la confiance des jeunes.', 'Publishing is free. Every post is checked by the team before going live: that is what makes young people trust it.')}</p></div>
+    <form id="lf" autocomplete="on">
+      <h2 class="s">${t('Se connecter ou créer le compte de votre organisation', 'Sign in or create your organisation\'s account')}</h2>
+      <label class="f">${t('Votre adresse e-mail professionnelle', 'Your professional e-mail address')}<small>${t('De préférence une adresse au nom de votre organisation : la vérification est plus rapide.', 'Preferably an address on your organisation\'s domain: checking is faster.')}</small><input class="i" id="lf-e" type="email" required autocomplete="email" inputmode="email"></label>
+      <div id="lf-code" class="hide"><p class="sm muted">${t('Code envoyé. Vérifiez votre boîte mail, y compris le dossier « Spam ».', 'Code sent. Check your inbox, including the "Spam" folder.')} <button type="button" class="btn line" id="lf-re" style="padding:4px 10px;font-size:13px">${t('Renvoyer le code', 'Resend the code')}</button></p>
+        <label class="f">${t('Code reçu par e-mail', 'Code received by e-mail')}<input class="i otp" id="lf-c" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="••••••"></label></div>
+      <div id="lf-p" class="hide"><p class="sm" style="margin:14px 0 0"><b>${t('Bienvenue ! Qui gère ce compte ?', 'Welcome! Who manages this account?')}</b></p>
+        <div class="row2"><label class="f">${t('Prénom', 'First name')}<input class="i" id="lf-pr" maxlength="60" autocomplete="given-name"></label><label class="f">${t('Nom', 'Last name')}<input class="i" id="lf-nm" maxlength="60" autocomplete="family-name"></label></div></div>
+      <button class="btn gold" type="submit" id="lf-b" style="margin-top:16px;width:100%">${t('Recevoir mon code', 'Send me a code')}</button>
+      <div class="msg" id="lf-m" role="status"></div>
+      <p class="sm muted" style="margin-top:14px">${t('Pas de mot de passe : un code à six chiffres arrive par e-mail à chaque connexion. Vous préférez envoyer une offre sans compte ?', 'No password: a six-digit code arrives by e-mail each time. Prefer to send an offer without an account?')} <a href="../#organisations">${t('Formulaire simple', 'Simple form')}</a>.</p>
+    </form></div>`;
+}
+function bindLogin() {
+  let step = 'email';
+  const m = $('#lf-m'), b = $('#lf-b');
+  const send = async () => {
+    b.disabled = true; const r = await api('compte/code', {email: $('#lf-e').value, langue: lang}); b.disabled = false;
+    if (r.s !== 200) return say(m, 'bad', errText(r.j));
+    step = 'code'; $('#lf-code').classList.remove('hide'); $('#lf-e').readOnly = true; b.textContent = t('Valider et entrer', 'Confirm and sign in'); m.className = 'msg'; $('#lf-c').focus();
+  };
+  $('#lf-re').onclick = send;
+  $('#lf').onsubmit = async e => {
+    e.preventDefault();
+    if (step === 'email') return send();
+    const body = {email: $('#lf-e').value, code: $('#lf-c').value, langue: lang};
+    if (step === 'profil') { Object.assign(body, {prenom: $('#lf-pr').value, nom: $('#lf-nm').value, categorie: 'autre'}); if (!body.prenom.trim()) return say(m, 'bad', t('Indiquez votre prénom.', 'Please enter your first name.')); }
+    b.disabled = true; const r = await api('compte/entrer', body); b.disabled = false;
+    if (r.s === 200) return load();
+    if (r.j.erreur === 'profil') { step = 'profil'; $('#lf-p').classList.remove('hide'); b.textContent = t('Créer le compte', 'Create the account'); m.className = 'msg'; $('#lf-pr').focus(); return; }
+    say(m, 'bad', errText(r.j));
+  };
+}
+
+/* ===== Fiche de l'organisation ===== */
+function orgForm(o) {
+  o = o || {};
+  return `<form id="of" class="card pad"><h2 class="s">${o.nom ? t('Fiche de votre organisation', 'Your organisation\'s profile') : t('Présentez votre organisation', 'Present your organisation')}</h2>
+    <p class="muted sm">${t('L\'équipe vérifie que l\'organisation existe et que vous la représentez, en général sous 2 jours ouvrés. Changer le nom, le type ou le site demande une nouvelle vérification.', 'The team checks that the organisation exists and that you represent it, usually within 2 working days. Changing the name, type or website requires a new check.')}</p>
+    <div class="row2"><label class="f">${t('Nom de l\'organisation', 'Organisation name')} *<input class="i" name="nom" required maxlength="160" value="${esc(o.nom)}"></label>
+    <label class="f">${t('Type', 'Type')} *<select class="i" name="type" required><option value=""></option>${Object.keys(TYPES).map(k => `<option value="${k}" ${o.type === k ? 'selected' : ''}>${esc(T(TYPES[k]))}</option>`).join('')}</select></label>
+    <label class="f">${t('Pays du siège', 'Country of head office')}<select class="i" name="pays"><option value=""></option>${paysTries().map(c => `<option value="${c}" ${o.pays === c ? 'selected' : ''}>${esc(country(c))}</option>`).join('')}<option value="XX" ${o.pays === 'XX' ? 'selected' : ''}>${t('Hors d\'Afrique', 'Outside Africa')}</option></select></label>
+    <label class="f">${t('Ville', 'City')}<input class="i" name="ville" maxlength="80" value="${esc(o.ville)}"></label></div>
+    <label class="f">${t('Site officiel ou page officielle', 'Official website or page')} *<small>${t('Il sert à vérifier votre organisation.', 'It is used to check your organisation.')}</small><input class="i" name="site" type="url" required placeholder="https://" value="${esc(o.site)}"></label>
+    <label class="f">${t('Présentation en quelques lignes', 'A few lines about you')}<textarea class="i" name="description" maxlength="1500">${esc(o.description)}</textarea></label>
+    <label class="f">${t('Adresse du logo (facultatif)', 'Logo address (optional)')}<small>${t('Le lien https d\'une image de votre logo, par exemple sur votre site.', 'The https link to an image of your logo, for example on your website.')}</small><input class="i" name="logo" type="url" placeholder="https://" value="${esc(o.logo)}"></label>
+    <div class="row2"><label class="f">${t('Votre fonction', 'Your role')}<input class="i" name="fonction" maxlength="120" value="${esc(o.fonction)}" placeholder="${t('ex. Responsable RH', 'e.g. HR manager')}"></label>
+    <label class="f">${t('Téléphone ou WhatsApp', 'Phone or WhatsApp')}<input class="i" name="telephone" type="tel" maxlength="40" value="${esc(o.telephone)}"></label></div>
+    <button class="btn gold" type="submit" style="margin-top:16px">${o.nom ? t('Enregistrer', 'Save') : t('Envoyer pour vérification', 'Send for checking')}</button>
+    <div class="msg" id="of-m" role="status"></div></form>`;
+}
+function bindOrgForm() {
+  const f = $('#of'); if (!f) return;
+  f.onsubmit = async e => {
+    e.preventDefault();
+    const b = f.querySelector('button[type=submit]'), m = $('#of-m'), body = Object.fromEntries(new FormData(f).entries());
+    b.disabled = true; const r = await api('organisation/moi', body); b.disabled = false;
+    if (r.s !== 200) return say(m, 'bad', errText(r.j));
+    ME.organisation = r.j.organisation; say(m, 'ok', t('Enregistré.', 'Saved.'));
+    setTimeout(load, 700);
+  };
+}
+
+/* ===== Espace connecté ===== */
+const pill = s => ({en_attente: `<span class="pill warn">${t('en attente', 'pending')}</span>`, publiee: `<span class="pill ok">${t('en ligne', 'live')}</span>`, validee: `<span class="pill ok">${t('validée', 'approved')}</span>`,
+  refusee: `<span class="pill bad">${t('refusée', 'refused')}</span>`, en_cours: `<span class="pill ok">${t('à la une', 'featured')}</span>`, terminee: `<span class="pill">${t('terminée', 'ended')}</span>`}[s] || '');
+function statusBox(o) {
+  if (o.statut === 'validee') return `<div class="st ok"><div><b>${t('Organisation validée', 'Organisation approved')}${o.valide_le ? ' · ' + fmtD(o.valide_le) : ''}</b><p>${t('Vos publications passent encore par une vérification rapide avant d\'être mises en ligne, comme toutes les offres du site.', 'Your posts still go through a quick check before going live, like every offer on the site.')}</p>${o.message ? `<p class="mess">${esc(o.message)}</p>` : ''}</div></div>`;
+  if (o.statut === 'refusee') return `<div class="st bad"><div><b>${t('Organisation refusée', 'Organisation refused')}</b><p>${t('Corrigez la fiche de votre organisation (onglet « Mon organisation ») pour demander une nouvelle vérification.', 'Correct your organisation profile (“My organisation” tab) to ask for a new check.')}</p>${o.message ? `<p class="mess">${esc(o.message)}</p>` : ''}</div></div>`;
+  return `<div class="st warn"><div><b>${t('Vérification en cours', 'Check in progress')}</b><p>${t('L\'équipe vérifie votre organisation, en général sous 2 jours ouvrés. Vous pouvez déjà préparer et envoyer vos publications : elles seront mises en ligne après la vérification.', 'The team is checking your organisation, usually within 2 working days. You can already prepare and send your posts: they will go live after the check.')}</p></div></div>`;
+}
+function tabs() { return [['tableau', t('Tableau de bord', 'Dashboard')], ['publier', t('Publier', 'Publish')], ['publications', t('Mes publications', 'My posts')], ['une', t('À la une', 'Featured')], ['organisation', t('Mon organisation', 'My organisation')]]; }
+function render() {
+  chrome();
+  $('#out').classList.toggle('hide', STATE !== 'in');
+  if (STATE === 'load') return;
+  if (STATE === 'closed') { $('#app').innerHTML = `<div class="card pad empty"><h2 class="s">${t('L\'espace des organisations ouvre bientôt', 'The organisations\' space opens soon')}</h2><p>${t('En attendant, envoyez votre offre avec le formulaire simple : elle sera vérifiée et publiée par l\'équipe.', 'Meanwhile, send your offer with the simple form: it will be checked and published by the team.')}</p><a class="btn gold" href="../#organisations">${t('Envoyer une offre', 'Send an offer')}</a></div>`; return; }
+  if (STATE === 'out') { $('#app').innerHTML = loginView(); bindLogin(); return; }
+  const o = ME.organisation;
+  if (!o) { $('#app').innerHTML = `<div class="hello"><div><h1>${t('Bonjour', 'Hello')} ${esc(ME.compte.prenom)}</h1><p class="muted" style="margin:4px 0 0">${esc(ME.compte.email)}</p></div></div><div class="lay">${orgForm()}${sideRules()}</div>`; bindOrgForm(); return; }
+  if (!tabs().some(x => x[0] === TAB)) TAB = 'tableau';
+  const ini = esc((o.nom || '?').trim()[0].toUpperCase());
+  $('#app').innerHTML = `<div class="hello"><div class="org-h"><div class="lg" ${o.logo ? `style="background-image:url('${esc(o.logo)}')"` : ''}>${o.logo ? '' : ini}</div><div><h1>${esc(o.nom)}</h1><p class="muted" style="margin:2px 0 0">${esc(T(TYPES[o.type] || TYPES.autre))}${o.pays ? ' · ' + esc(o.pays === 'XX' ? t('Hors d\'Afrique', 'Outside Africa') : country(o.pays)) : ''} · ${esc(ME.compte.email)}</p></div></div>
+    <a class="btn gold" href="#publier">${t('Publier une offre', 'Publish an offer')}</a></div>
+    ${statusBox(o)}<nav class="tabs">${tabs().map(([k, l]) => `<button type="button" data-tab="${k}" class="${k === TAB ? 'on' : ''}">${esc(l)}</button>`).join('')}</nav><div id="pane"></div>`;
+  document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { TAB = b.dataset.tab; history.replaceState(null, '', '#' + TAB); render(); });
+  ({tableau: paneDash, publier: panePublier, publications: panePubs, une: paneUne, organisation: () => { $('#pane').innerHTML = `<div class="lay">${orgForm(o)}${sideRules()}</div>`; bindOrgForm(); }})[TAB]();
+}
+function sideRules() {
+  return `<aside class="card pad side"><h3>${t('Nos règles', 'Our rules')}</h3><ul>
+    <li>${t('Publier est gratuit, pour toujours.', 'Publishing is free, forever.')}</li>
+    <li>${t('Chaque publication est vérifiée avant sa mise en ligne, que l\'organisation paie ou non.', 'Every post is checked before going live, whether the organisation pays or not.')}</li>
+    <li>${t('Nous refusons toute offre qui demande de l\'argent aux candidats, ou qui ne renvoie pas vers une page officielle.', 'We refuse any offer that asks candidates for money, or that does not link to an official page.')}</li>
+    <li>${t('Un contenu payé est toujours marqué « Sponsorisé » ou « Partenaire ». Il ne change jamais l\'ordre des résultats.', 'Paid content is always marked “Sponsored” or “Partner”. It never changes the order of results.')}</li>
+    <li>${t('Une offre est retirée à sa date limite.', 'An offer is removed at its deadline.')}</li></ul>
+    <p class="sm muted">${t('Une question ?', 'A question?')} <a href="mailto:silasbadague@gmail.com">silasbadague@gmail.com</a></p></aside>`;
+}
+function paneDash() {
+  const P = ME.publications || [], U = ME.une || [];
+  const live = P.filter(p => p.statut === 'publiee').length, wait = P.filter(p => p.statut === 'en_attente').length;
+  const cur = U.filter(u => u.statut === 'en_cours'), vues = U.reduce((s, u) => s + (u.vues || 0), 0), clics = U.reduce((s, u) => s + (u.clics || 0), 0);
+  $('#pane').innerHTML = `<div class="kpis"><div class="hl"><b>${nf(live)}</b><span>${t('publications en ligne', 'live posts')}</span></div><div><b>${nf(wait)}</b><span>${t('en attente de vérification', 'awaiting check')}</span></div>
+    <div><b>${nf(cur.length)}</b><span>${t('encarts « À la une » en cours', '“Featured” slots running')}</span></div><div><b>${nf(vues)} · ${nf(clics)}</b><span>${t('vues et clics « À la une »', '“Featured” views and clicks')}</span></div></div>
+    <div class="lay"><div class="card pad"><h2 class="s">${t('Que voulez-vous faire ?', 'What would you like to do?')}</h2>
+      <div class="choose">${Object.entries(FORMS).filter(([k]) => !FORMS[k].fiche || (k === 'ecole') === (ME.organisation.type === 'ecole')).map(([k, F]) => `<button type="button" data-go="${k}"><b>${esc(T(F.h))}</b><span>${esc(T(F.d))}</span></button>`).join('')}
+      <button type="button" data-tabgo="une"><b>${t('Passer à la une', 'Get featured')}</b><span>${t('Plus de visibilité pour une offre en ligne.', 'More visibility for a live offer.')}</span></button></div>
+      ${P.length ? `<h3 style="margin:18px 0 0;font-size:16px">${t('Dernières publications', 'Latest posts')}</h3><div class="pub">${P.slice(0, 4).map(pubItem).join('')}</div>` : `<p class="muted sm" style="margin-top:14px">${t('Vous n\'avez encore rien publié. Commencez par une offre : elle sera relue, puis mise en ligne et envoyée aux jeunes inscrits aux alertes.', 'You have not posted anything yet. Start with an offer: it will be reviewed, then put online and sent to young people signed up for alerts.')}</p>`}
+    </div>${sideRules()}</div>`;
+  bindGo();
+}
+const bindGo = () => {
+  document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { FORM = b.dataset.go; FICHE = null; TAB = 'publier'; history.replaceState(null, '', '#publier'); render(); });
+  document.querySelectorAll('[data-tabgo]').forEach(b => b.onclick = () => { TAB = b.dataset.tabgo; history.replaceState(null, '', '#' + TAB); render(); });
+  document.querySelectorAll('[data-une]').forEach(b => b.onclick = () => { UNE_SEL = +b.dataset.une; TAB = 'une'; history.replaceState(null, '', '#une'); render(); });
+};
+const UNE_RUBS = () => [...new Set(((ME.offres || {}).une || []).flatMap(f => f.pour || []))];
+function pubItem(p) {
+  const canUne = p.statut === 'publiee' && p.action === 'ajout' && UNE_RUBS().includes(p.rubrique) && ME.organisation.statut === 'validee';
+  return `<div class="it"><span class="tt"><b>${esc(p.titre || T(RUBL[p.rubrique] || [p.rubrique, p.rubrique]))}</b><small>${esc(T(RUBL[p.rubrique] || [p.rubrique, p.rubrique]))} · ${p.action === 'modif' ? t('mise à jour', 'update') : t('nouvelle', 'new')} · ${t('envoyée le', 'sent on')} ${fmtD(p.cree_le)}${p.decide_le ? ' · ' + t('décision le', 'decided on') + ' ' + fmtD(p.decide_le) : ''}</small>${p.message ? `<div class="mess">${t('Message de l\'équipe :', 'Team message:')} ${esc(p.message)}</div>` : ''}</span>
+    <span class="acts">${pill(p.statut)}${p.lien ? `<a class="btn line" href="${esc(p.lien)}" target="_blank" rel="noopener">${t('Lien', 'Link')}</a>` : ''}${canUne ? `<button class="btn line" type="button" data-une="${p.id}">${t('Mettre à la une', 'Feature it')}</button>` : ''}</span></div>`;
+}
+function panePubs() {
+  const P = ME.publications || [];
+  $('#pane').innerHTML = `<div class="card pad"><h2 class="s">${t('Mes publications', 'My posts')}</h2><p class="muted sm">${t('« En attente » : l\'équipe la relit. « En ligne » : elle est sur le site (une à deux minutes après la validation). « Refusée » : lisez le message, corrigez et renvoyez.', '“Pending”: the team is reviewing it. “Live”: it is on the site (one to two minutes after approval). “Refused”: read the message, correct and resend.')}</p>
+    ${P.length ? `<div class="pub">${P.map(pubItem).join('')}</div>` : `<div class="empty">${t('Aucune publication pour l\'instant.', 'No posts yet.')} <a href="#publier">${t('Publier', 'Publish')}</a></div>`}</div>`;
+  bindGo();
+}
+
+/* ----- Publier ----- */
+async function panePublier() {
+  const isEcole = ME.organisation.type === 'ecole';
+  const keys = Object.keys(FORMS).filter(k => !FORMS[k].fiche || (k === 'ecole') === isEcole || (k === 'employeur' && !isEcole));
+  if (!FORM || !keys.includes(FORM)) FORM = FORM && keys.includes(FORM) ? FORM : null;
+  $('#pane').innerHTML = `<div class="card pad"><h2 class="s">${t('Que publiez-vous ?', 'What are you publishing?')}</h2><div class="choose">${keys.map(k => `<button type="button" data-f="${k}" class="${k === FORM ? 'on' : ''}"><b>${esc(T(FORMS[k].h))}</b><span>${esc(T(FORMS[k].d))}</span></button>`).join('')}</div><div id="fz"></div></div>`;
+  document.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { FORM = b.dataset.f; FICHE = null; panePublier(); });
+  if (!FORM) return;
+  await loadRubs();
+  const F = FORMS[FORM];
+  if (F.fiche && !FICHE) return ficheSearch(F);
+  const modif = FICHE && FICHE.item;
+  const names = modif ? F.m : F.f.map(x => x[0]);
+  const req = n => !modif && (F.f.find(x => x[0] === n) || [])[1];
+  $('#fz').innerHTML = `<form id="pf" style="max-width:720px;margin-top:10px"><h3 style="font-size:18px;margin:8px 0 0;color:var(--navy)">${modif ? t('Mettre à jour la fiche', 'Update the profile') + ' « ' + esc(FICHE.item.nom_fr || '') + ' »' : esc(T(F.h))}</h3>
+    ${modif ? `<p class="muted sm">${t('Modifiez seulement ce qui a changé. L\'équipe compare avec la fiche en ligne avant de publier.', 'Only change what has changed. The team compares it with the live profile before publishing.')}</p>` : F.fiche ? `<p class="muted sm">${t('Le nom de la fiche sera celui de votre organisation :', 'The profile name will be your organisation\'s:')} <b>${esc(ME.organisation.nom)}</b>.</p>` : ''}
+    ${names.map(n => fieldHtml(F.rub, n, req(n), modif ? FICHE.item[n] : undefined)).join('')}
+    <label class="f">${t('Un mot pour l\'équipe (facultatif)', 'A note for the team (optional)')}<input class="i" id="pf-note" maxlength="300"></label>
+    <label class="chkl"><input type="checkbox" id="pf-ok" required><span>${t('Je confirme que cette publication est officielle, gratuite pour les candidats et que je suis autorisé(e) à la publier.', 'I confirm this post is official, free for candidates and that I am authorised to publish it.')}</span></label>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px"><button class="btn gold" type="submit">${t('Envoyer pour publication', 'Send for publication')}</button>${F.fiche ? `<button class="btn line" type="button" id="pf-back">${t('Choisir une autre fiche', 'Choose another profile')}</button>` : ''}</div>
+    <div class="msg" id="pf-m" role="status"></div></form>`;
+  if ($('#pf-back')) $('#pf-back').onclick = () => { FICHE = null; panePublier(); };
+  $('#pf').onsubmit = async e => {
+    e.preventDefault();
+    const m = $('#pf-m'), b = e.target.querySelector('button[type=submit]');
+    const body = {type: FORM, champs: collect($('#pf'), names), note: $('#pf-note').value};
+    if (modif) { body.avant = FICHE.item; body.index = FICHE.index; }
+    b.disabled = true; const r = await api('organisation/publier', body); b.disabled = false;
+    if (r.s !== 200) return say(m, 'bad', errText(r.j));
+    say(m, 'ok', t('Merci ! Votre publication est envoyée. Vous suivez sa vérification dans « Mes publications ».', 'Thank you! Your post has been sent. Follow its check in “My posts”.'));
+    e.target.querySelectorAll('input,textarea,select,button').forEach(x => x.disabled = true);
+    const j = await api('organisation/moi'); if (j.s === 200) ME = j.j;
+    setTimeout(() => { FORM = null; FICHE = null; TAB = 'publications'; history.replaceState(null, '', '#publications'); render(); }, 1800);
+  };
+}
+const DATA = {};
+async function ficheSearch(F) {
+  const z = $('#fz');
+  z.innerHTML = `<div style="max-width:720px;margin-top:10px"><h3 style="font-size:18px;margin:8px 0 4px;color:var(--navy)">${esc(T(F.h))}</h3><p class="muted sm">${t('Cherchez d\'abord si la fiche existe déjà sur le site.', 'First check whether the profile already exists on the site.')}</p>
+    <label class="f">${t('Nom', 'Name')}<input class="i" id="fs-q" value="${esc(ME.organisation.nom)}"></label><div class="res" id="fs-r"><div class="empty">${t('Chargement…', 'Loading…')}</div></div>
+    <p style="margin-top:12px"><button class="btn line" type="button" id="fs-new">${t('Ma fiche n\'existe pas encore : la créer', 'My profile does not exist yet: create it')}</button></p></div>`;
+  $('#fs-new').onclick = () => { FICHE = {item: null}; panePublier(); };
+  const file = F.rub === 'ecoles' ? 'ecoles' : 'employeurs';
+  if (!DATA[file]) DATA[file] = await fetch('../data/' + file + '.json', {cache: 'no-cache'}).then(r => r.json()).then(j => j.liste || []).catch(() => []);
+  const L = DATA[file];
+  const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const draw = () => {
+    const q = norm($('#fs-q').value).split(/\s+/).filter(w => w.length > 1);
+    const hits = q.length ? L.map((x, i) => [x, i]).filter(([x]) => { const h = norm([x.nom_fr, x.nom_en, x.lieu_fr, x.ville].join(' ')); return q.every(w => h.includes(w)); }).slice(0, 40) : [];
+    $('#fs-r').innerHTML = hits.length ? hits.map(([x, i]) => `<button type="button" data-i="${i}"><b>${esc(x.nom_fr)}</b><br><small>${esc(x.lieu_fr || (x.pays || []).join?.(', ') || '')}</small></button>`).join('') : `<div class="empty">${t('Aucune fiche trouvée avec ce nom.', 'No profile found with this name.')}</div>`;
+    $('#fs-r').querySelectorAll('[data-i]').forEach(b => b.onclick = () => { FICHE = {item: L[+b.dataset.i], index: +b.dataset.i}; panePublier(); });
+  };
+  $('#fs-q').oninput = draw; draw();
+}
+
+/* ----- À la une ----- */
+function paneUne() {
+  const O = (ME.offres || {}).une || [], U = ME.une || [], ok = ME.organisation.statut === 'validee';
+  const pubs = (ME.publications || []).filter(p => p.statut === 'publiee' && p.action === 'ajout');
+  $('#pane').innerHTML = `<div class="card pad"><h2 class="s">${t('Passer à la une', 'Get featured')}</h2>
+    <p class="muted sm">${t('Votre offre ou votre fiche s\'affiche en tête de sa rubrique et sur la page d\'accueil, marquée « Sponsorisé ». Elle ne change jamais l\'ordre des résultats ni le contenu des fiches. Vous voyez les vues et les clics ici.', 'Your offer or profile appears at the top of its section and on the home page, marked “Sponsored”. It never changes the order of results or the content of entries. You see views and clicks here.')}</p>
+    <div class="plans"><div class="plan free"><h3>${t('Publication', 'Posting')}</h3><div class="pr">${t('Gratuit', 'Free')}</div><p>${t('Toutes vos offres, bourses, formations, concours et votre fiche, vérifiées puis publiées.', 'All your offers, scholarships, courses, competitions and your profile, checked then published.')}</p></div>
+    ${O.map(f => `<div class="plan"><h3>${esc(t(f.nom_fr, f.nom_en))}</h3><div class="pr">${esc(t(f.prix_fr, f.prix_en))}</div><p>${esc(t(f.texte_fr, f.texte_en))}</p></div>`).join('')}
+    <div class="plan"><h3>${t('Partenaire ou sponsor', 'Partner or sponsor')}</h3><div class="pr">${t('dès 25 000 FCFA / mois', 'from 25,000 FCFA / month')}</div><p>${t('Logo sur le site, messages dans les alertes, rubrique « soutenue par ».', 'Logo on the site, messages in alerts, “supported by” section.')}</p><a class="btn line" href="../#devenir-sponsor">${t('Voir les offres', 'See the packages')}</a></div></div></div>
+    <div class="lay" style="margin-top:16px"><div class="card pad">${ok ? `<form id="uf"><h2 class="s">${t('Demander une mise à la une', 'Ask to be featured')}</h2>
+      <label class="f">${t('Formule', 'Package')}<select class="i" id="uf-f">${O.map(f => `<option value="${esc(f.id)}">${esc(t(f.nom_fr, f.nom_en))} · ${esc(t(f.prix_fr, f.prix_en))}</option>`).join('')}</select></label>
+      <label class="f">${t('Ce que vous mettez en avant', 'What you feature')}<select class="i" id="uf-c"></select></label>
+      <label class="f">${t('Un mot pour l\'équipe (facultatif)', 'A note for the team (optional)')}<textarea class="i" id="uf-m" maxlength="600" style="min-height:70px"></textarea></label>
+      <button class="btn gold" type="submit" style="margin-top:14px">${t('Envoyer la demande', 'Send the request')}</button><div class="msg" id="uf-o" role="status"></div>
+      <p class="muted sm" style="margin-top:12px">${t('L\'équipe vous contacte pour le paiement (Mobile Money ou virement, uniquement sur facture au nom de SYX Africa). L\'encart s\'affiche dès le paiement reçu, pour toute la durée choisie.', 'The team contacts you for payment (Mobile Money or transfer, only against an invoice in SYX Africa\'s name). The slot goes live as soon as payment is received, for the full period chosen.')}</p></form>`
+      : `<h2 class="s">${t('Demander une mise à la une', 'Ask to be featured')}</h2><p class="muted">${t('Disponible dès que votre organisation est validée.', 'Available once your organisation is approved.')}</p>`}</div>
+      <div class="card pad"><h2 class="s">${t('Mes demandes', 'My requests')}</h2>${U.length ? `<div class="pub">${U.map(u => `<div class="it"><span class="tt"><b>${esc(u.titre)}</b><small>${esc((O.find(f => f.id === u.formule) || {})['nom_' + lang] || u.formule)}${u.debut ? ' · ' + t('du', 'from') + ' ' + fmtD(u.debut) + ' ' + t('au', 'to') + ' ' + fmtD(u.fin) : ' · ' + t('demandée le', 'requested on') + ' ' + fmtD(u.cree_le)}</small><small>${nf(u.vues)} ${t('vues', 'views')} · ${nf(u.clics)} ${t('clics', 'clicks')}</small>${u.message ? `<div class="mess">${esc(u.message)}</div>` : ''}</span><span class="acts">${pill(u.statut)}</span></div>`).join('')}</div>` : `<p class="muted sm">${t('Aucune demande pour l\'instant.', 'No requests yet.')}</p>`}</div></div>`;
+  if (!ok) return;
+  const fill = () => {
+    const f = O.find(x => x.id === $('#uf-f').value) || {pour: []};
+    const opts = pubs.filter(p => (f.pour || []).includes(p.rubrique)).map(p => `<option value="p${p.id}" ${UNE_SEL === p.id ? 'selected' : ''}>${esc(p.titre)} (${esc(T(RUBL[p.rubrique]))})</option>`);
+    if ((f.pour || []).includes(ME.organisation.type === 'ecole' ? 'ecoles' : 'employeurs')) opts.unshift(`<option value="fiche">${t('La fiche de mon organisation', 'My organisation\'s profile')}</option>`);
+    $('#uf-c').innerHTML = opts.join('') || `<option value="">${t('Aucune publication en ligne pour cette formule', 'No live post for this package')}</option>`;
+  };
+  if (UNE_SEL) { const p = pubs.find(x => x.id === UNE_SEL); const f = p && O.find(x => (x.pour || []).includes(p.rubrique)); if (f) $('#uf-f').value = f.id; }
+  $('#uf-f').onchange = fill; fill();
+  $('#uf').onsubmit = async e => {
+    e.preventDefault();
+    const c = $('#uf-c').value, m = $('#uf-o'), b = e.target.querySelector('button[type=submit]');
+    if (!c) return say(m, 'bad', t('Choisissez d\'abord une publication en ligne.', 'First choose a live post.'));
+    b.disabled = true; const r = await api('organisation/une', {formule: $('#uf-f').value, publication: c === 'fiche' ? null : +c.slice(1), message: $('#uf-m').value}); b.disabled = false;
+    if (r.s !== 200) return say(m, 'bad', errText(r.j));
+    UNE_SEL = null; say(m, 'ok', t('Demande envoyée. L\'équipe vous contacte sous 2 jours ouvrés.', 'Request sent. The team will contact you within 2 working days.'));
+    const j = await api('organisation/moi'); if (j.s === 200) { ME = j.j; setTimeout(paneUne, 1500); }
+  };
+}
+
+chrome(); load();
+</script>
+</body>
+</html>
