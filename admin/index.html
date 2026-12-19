@@ -8,7 +8,7 @@
 <title>Espace fondateur · SYX Africa</title>
 <link rel="icon" href="../logo-syx-africa.svg">
 <script>
-  try { if (localStorage.getItem('syx-fondateur-theme') === 'sombre') document.documentElement.classList.add('dark'); } catch (e) {}
+  try { if (localStorage.getItem('syx-fondateur-theme2') === 'sombre') document.documentElement.classList.add('dark'); } catch (e) {}
   /* Anciens liens vers l'éditeur (/admin/#/collections/...) : on les envoie vers la page de l'éditeur. */
   if (location.hash.startsWith('#/')) location.replace('contenus.html' + location.hash);
 </script>
@@ -516,6 +516,50 @@ html.dark .pdlg h3{color:var(--ink)}
 
 @media (max-width:1080px){.jt{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr}.g2,.g2.g2r,.jg{grid-template-columns:1fr}.rk{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:520px){.jt a{grid-template-columns:34px 1fr;padding:10px}.jt .ic{width:34px;height:34px}.jt b{font-size:20px}.jt span{font-size:12px}.rk b{font-size:21px}.ff{grid-template-columns:1fr}.stk{gap:4px}.stkx{gap:4px}.stkx span{font-size:10px}.stkx span:not(:nth-child(3n)){visibility:hidden}.kb{grid-template-columns:repeat(6,78%)}}
+
+/* ===== Onglets ===== */
+[data-t][hidden]{display:none!important}
+[data-t].in{animation:tabin .28s ease both}
+@media (max-width:860px){.topm .b a{background:linear-gradient(135deg,#3b7bea,#2457c5)!important;color:#fff!important}}
+.subnav{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 -8px}
+.subnav:empty{display:none}
+.subnav a{font-size:13px;font-weight:650;text-decoration:none;color:var(--soft);background:var(--card);border:1px solid var(--rule);border-radius:999px;padding:6px 12px}
+.subnav a:hover{color:var(--blue);border-color:#bcd2fb}
+.subnav b{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--soft);align-self:center;margin-right:2px}
+@keyframes tabin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){[data-t].in{animation:none}}
+section.blk[data-t]{margin-top:28px}
+.hero[data-t]+#err+section.blk,section.blk[data-t]:first-of-type{margin-top:28px}
+.topm nav .cnt{margin-left:6px;background:var(--gold);color:var(--navy2);font-size:11px;font-weight:800;border-radius:999px;padding:0 6px}
+.topm nav .cnt:empty{display:none}
+
+/* ===== Couleurs : plus claires et plus variées, autour du bleu et de l'or du site ===== */
+:root{--ink:#1d2945;--soft:#5f6b85;--bg:#f6f8fc}
+.btn.gold{background:linear-gradient(135deg,#3b7bea,#2457c5);color:#fff;box-shadow:0 6px 16px -8px rgba(36,87,197,.55)}
+.btn.gold:hover{background:linear-gradient(135deg,#4a88f0,#2a62d6)}
+.hero{background:radial-gradient(70% 120% at 100% 0%,#dfeaff 0%,rgba(223,234,255,0) 62%),radial-gradient(50% 90% at 0% 100%,#fff1d2 0%,rgba(255,241,210,0) 60%),radial-gradient(40% 60% at 60% 110%,#dff7ee 0%,rgba(223,247,238,0) 70%),#fff}
+.hero h1{background:linear-gradient(90deg,var(--navy),#2457c5 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kpis .kpi:nth-child(4n+1) b{color:#2457c5}.kpis .kpi:nth-child(4n+2) b{color:#b9851a}.kpis .kpi:nth-child(4n+3) b{color:#15803d}.kpis .kpi:nth-child(4n+4) b{color:#6d28d9}
+.kpis .kpi{border-top:3px solid transparent}
+.kpis .kpi:nth-child(4n+1){border-top-color:#bcd2fb}.kpis .kpi:nth-child(4n+2){border-top-color:#f3dc9f}.kpis .kpi:nth-child(4n+3){border-top-color:#b8e6cb}.kpis .kpi:nth-child(4n+4){border-top-color:#ddd0fb}
+.akpis .card,.rk .card{border-top:3px solid #bcd2fb}
+.akpis .card:nth-child(5n+2),.rk .card:nth-child(4n+2){border-top-color:#f6c9ae}
+.akpis .card:nth-child(5n+3),.rk .card:nth-child(4n+3){border-top-color:#a8e5d6}
+.akpis .card:nth-child(5n+4),.rk .card:nth-child(4n+4){border-top-color:#f3dc9f}
+.akpis .card:nth-child(5n+5){border-top-color:#f6c3d7}
+.akpis b,.rk b,.gc .big b{color:var(--navy)}
+.cols div{background:linear-gradient(180deg,#3b82f6,#22b8a6)}
+.alist h3 svg,.gc h3 svg,.sbox h3 svg{color:#2457c5;background:var(--blue-soft);border-radius:8px;padding:4px;width:26px;height:26px}
+.agrid>.alist:nth-child(4n+2) h3 svg,.g3>.gc:nth-child(2) h3 svg{color:#0f8f7a;background:#dcf5ee}
+.agrid>.alist:nth-child(4n+3) h3 svg,.g3>.gc:nth-child(3) h3 svg{color:#b9851a;background:var(--gold-soft)}
+.agrid>.alist:nth-child(4n+4) h3 svg{color:#c2417a;background:#fde7f0}
+.nav a.on{background:linear-gradient(90deg,var(--blue-soft),#fff);color:var(--navy)}
+.sh h2{color:var(--navy)}
+.seg button.on,.mtabs button.on,.ptabs button.on{background:linear-gradient(135deg,#3b7bea,#2457c5);border-color:#2457c5}
+html.dark .hero h1{background:none;color:var(--ink)}
+html.dark .sh h2{color:var(--ink)}
+html.dark .hero{background:linear-gradient(135deg,#142037,#0f1520)}
+html.dark .nav a.on{background:#18243d}
 </style>
 </head>
 <body>
@@ -544,6 +588,7 @@ html.dark .pdlg h3{color:var(--ink)}
    </section>
 
    <div id="err"></div>
+   <nav class="subnav" id="subnav" aria-label="Dans cet onglet"></nav>
 
    <section class="blk" id="chiffres">
     <div class="sh"><div><h2><span class="dot"></span>Le site en un coup d'œil</h2><p>Ce que les visiteurs trouvent aujourd'hui sur SYX Africa.</p></div></div>
@@ -686,11 +731,18 @@ html.dark .pdlg h3{color:var(--ink)}
    Il relit les fichiers publiés de data/ à chaque ouverture et ne modifie rien.
    Les modifications se font dans l'éditeur (contenus.html). */
 
-const SECTIONS = [
-  ['accueil', 'Aujourd\'hui', 'i-home'], ['chiffres', 'En chiffres', 'i-files'], ['audience', 'Audience', 'i-eye'], ['croissance', 'Croissance', 'i-chart'], ['membres', 'Membres et équipe', 'i-users'], ['revenus', 'Revenus', 'i-coin'], ['partenaires', 'Partenaires', 'i-brief'], ['echeances', 'Échéances', 'i-cal'],
-  ['verifier', 'À vérifier', 'i-alert'], ['contenus', 'Mes contenus', 'i-files'], ['repartition', 'Répartition', 'i-pie'],
-  ['ambassadeurs', 'Ambassadeurs', 'i-star'], ['journal', 'Journal et alertes', 'i-clock'], ['carnet', 'Mon carnet', 'i-note'], ['outils', 'Outils', 'i-tool']
+/* Onglets : chaque onglet regroupe quelques sections, une seule rubrique s'affiche à la fois */
+const TABS = [
+  ['accueil', 'Aujourd\'hui', 'i-home', ['accueil', 'chiffres']],
+  ['audience', 'Audience et croissance', 'i-eye', ['audience', 'croissance']],
+  ['membres', 'Membres et équipe', 'i-users', ['membres', 'ambassadeurs']],
+  ['revenus', 'Revenus', 'i-coin', ['revenus']],
+  ['partenaires', 'Partenaires', 'i-brief', ['partenaires']],
+  ['contenus', 'Contenus du site', 'i-files', ['contenus', 'echeances', 'verifier', 'repartition']],
+  ['journal', 'Journal et alertes', 'i-clock', ['journal']],
+  ['carnet', 'Carnet et outils', 'i-note', ['carnet', 'outils']]
 ];
+const TAB_OF = {}; TABS.forEach(t => t[3].forEach(id => TAB_OF[id] = t[0]));
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const ico = (id, cls = 'i') => `<svg class="${cls}"><use href="#${id}"/></svg>`;
@@ -710,18 +762,33 @@ const country = c => c === 'XX' ? 'International' : (regionNames && /^[A-Z]{2}$/
 
 /* Thème : clair par défaut, sombre au choix */
 const themeBtn = () => { $('#theme').textContent = document.documentElement.classList.contains('dark') ? 'Mode clair' : 'Mode sombre'; };
-$('#theme').onclick = () => { const d = document.documentElement.classList.toggle('dark'); try { localStorage.setItem('syx-fondateur-theme', d ? 'sombre' : 'clair'); } catch (e) {} themeBtn(); };
+$('#theme').onclick = () => { const d = document.documentElement.classList.toggle('dark'); try { localStorage.setItem('syx-fondateur-theme2', d ? 'sombre' : 'clair'); } catch (e) {} themeBtn(); };
 themeBtn();
 
-/* Navigation */
-const navHtml = (m) => SECTIONS.map(([id, l, ic]) => `<a href="#${id}" data-s="${id}">${m ? '' : ico(ic)}<span>${l}</span>${m ? '' : `<span class="cnt" data-c="${id}"></span>`}</a>`).join('');
+/* Navigation par onglets */
+const navHtml = (m) => TABS.map(([id, l, ic]) => `<a href="#${id}" data-s="${id}">${m ? '' : ico(ic)}<span>${l}</span><span class="cnt" data-c="${id}"></span></a>`).join('');
 $('#nav').innerHTML = navHtml(false); $('#navm').innerHTML = navHtml(true);
-const obs = new IntersectionObserver(es => es.forEach(e => {
-  if (!e.isIntersecting) return;
-  document.querySelectorAll('[data-s]').forEach(a => a.classList.toggle('on', a.dataset.s === e.target.id));
-  const m = document.querySelector(`#navm [data-s="${e.target.id}"]`); if (m) m.scrollIntoView({inline: 'center', block: 'nearest'});
-}), {rootMargin: '-30% 0px -65% 0px'});
-SECTIONS.forEach(([id]) => { const el = document.getElementById(id); if (el) obs.observe(el); });
+Object.keys(TAB_OF).forEach(id => { const el = document.getElementById(id); if (el) el.dataset.t = TAB_OF[id]; });
+let curTab = null;
+function showTab() {
+  const h = decodeURIComponent(location.hash.slice(1)), sec = TAB_OF[h] ? h : 'accueil', tab = TAB_OF[sec];
+  if (tab !== curTab) {
+    document.querySelectorAll('[data-t]').forEach(el => { el.hidden = el.dataset.t !== tab; el.classList.toggle('in', el.dataset.t === tab); });
+    document.querySelectorAll('[data-s]').forEach(a => { a.classList.toggle('on', a.dataset.s === tab); a.toggleAttribute('aria-current', a.dataset.s === tab); });
+    const m = document.querySelector(`#navm [data-s="${tab}"]`); if (m) m.scrollIntoView({inline: 'center', block: 'nearest'});
+    const t = TABS.find(x => x[0] === tab);
+    $('#subnav').innerHTML = tab === 'accueil' || t[3].length < 2 ? '' : '<b>Dans cet onglet</b>' + t[3].map(id => { const h = document.querySelector(`#${id} h2`); return `<a href="#${id}">${esc(h ? h.textContent.trim() : id)}</a>`; }).join('');
+    curTab = tab;
+  }
+  const first = TABS.find(t => t[0] === tab)[3][0];
+  if (sec === first) scrollTo({top: 0}); else document.getElementById(sec).scrollIntoView({block: 'start'});
+}
+addEventListener('hashchange', showTab); showTab();
+/* Compteurs des onglets : somme des sections de l'onglet */
+const CNTS = {};
+const navCntSet = (id, n) => { CNTS[id] = n || 0; const tab = TAB_OF[id] || id; const t = TABS.find(x => x[0] === tab); if (!t) return;
+  const sum = tab === 'accueil' ? (CNTS.accueil || 0) : t[3].reduce((s, k) => s + (CNTS[k] || 0), 0);
+  document.querySelectorAll(`[data-c="${tab}"]`).forEach(el => el.textContent = sum || ''); };
 
 /* En-tête */
 const h = new Date().getHours();
@@ -736,10 +803,11 @@ Promise.all(FILES.map(f => fetch(`../data/${f}.json`, {cache: 'no-cache'}).then(
 
 const L = (D, f) => (D[f] && Array.isArray(D[f].liste)) ? D[f].liste : [];
 
+const CAT = ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac', '#008a17', '#6a4ce2', '#ec4647'];
 const chart = (title, sub, rows, unit) => {
   const max = Math.max(1, ...rows.map(r => r[1]));
-  return `<div class="card chart"><h3>${title}</h3><div class="sub">${sub}</div><div class="bars" role="table">${rows.map(([l, v]) =>
-    `<div class="bar" role="row" title="${esc(l)} : ${plural(v, unit[0], unit[1])}"><span class="lb" role="cell">${esc(l)}</span><span class="tr" role="cell"><span class="fl" style="width:${(v / max * 100).toFixed(1)}%;display:block"></span></span><span class="v" role="cell">${nf(v)}</span></div>`).join('')}</div></div>`;
+  return `<div class="card chart"><h3>${title}</h3><div class="sub">${sub}</div><div class="bars" role="table">${rows.map(([l, v], i) =>
+    `<div class="bar" role="row" title="${esc(l)} : ${plural(v, unit[0], unit[1])}"><span class="lb" role="cell">${esc(l)}</span><span class="tr" role="cell"><span class="fl" style="width:${(v / max * 100).toFixed(1)}%;display:block;background:${CAT[i % CAT.length]}"></span></span><span class="v" role="cell">${nf(v)}</span></div>`).join('')}</div></div>`;
 };
 
 function render(D) {
@@ -828,8 +896,7 @@ function render(D) {
       <ul>${c.items.slice(0, 60).map(([t, m, u], i) => `<li${i >= 6 ? ' class="hide"' : ''}><span>${esc(t)} <span class="muted sm">· ${esc(m)}</span></span><a href="${u}">Corriger →</a></li>`).join('')}${c.items.length > 60 ? `<li class="muted hide">… et ${c.items.length - 60} autres</li>` : ''}${c.items.length > 6 ? `<button class="more" type="button">Afficher les ${c.items.length - 6} autres</button>` : ''}</ul>
     </details>`).join('') : '')
     + (live.some(c => c.sev !== 'info') ? '' : `<div class="card allok">${ico('i-check')}Rien d'urgent : aucune date dépassée, aucune actualité en attente.</div>`);
-  const navCnt = (id, n) => { const el = document.querySelector(`[data-c="${id}"]`); if (el) el.textContent = n ? n : ''; };
-  navCnt('verifier', urgent); navCnt('echeances', upcoming(7).length);
+  navCntSet('verifier', urgent); navCntSet('echeances', upcoming(7).length);
 
   /* Résumé du jour */
   const wk = upcoming(7).length;
@@ -1007,7 +1074,6 @@ function drawMem() {
   document.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { MTAB = b.dataset.m; drawMem(); });
   ({candidatures: () => mCand(cand), ambassadeurs: () => mAmb(ambs), propositions: () => mProps(j.propositions), contributions: () => mContr(j.contributions), equipe: mEquipe, comptes: mComptes, attestations: mAtt})[MTAB]();
 }
-const navCntSet = (id, n) => { const el = document.querySelector(`[data-c="${id}"]`); if (el) el.textContent = n || ''; };
 const act = async (body, ok) => { const [st, j] = await madmin(body); if (st === 200) { if (ok) ok(j); loadMem(); } else alert('Action impossible : ' + (j.detail || j.erreur || st)); };
 const FORM_L = {nom: 'Nom complet', pays: 'Pays et ville', communaute: 'Université, école ou communauté', reseaux: 'Réseaux', telephone: 'Téléphone', motivation: 'Motivation', promotion: 'Comment faire connaître le site', disponibilite: 'Disponibilité', langue_documents: 'Langue des documents'};
 function mCand(list) {
@@ -1356,7 +1422,7 @@ function drawT() {
   $('#todos').innerHTML = t.length ? t.map((x, i) => `<li class="${x.d ? 'done' : ''}"><input type="checkbox" data-i="${i}" ${x.d ? 'checked' : ''} aria-label="Fait"><span>${esc(x.t)}</span><button data-x="${i}" aria-label="Supprimer">×</button></li>`).join('') : '<li class="muted">Aucune tâche pour le moment.</li>';
   const open = t.filter(x => !x.d).length;
   $('#todo-c').textContent = t.length ? `${open} à faire, ${t.length - open} faite${t.length - open > 1 ? 's' : ''}.` : '';
-  const c = document.querySelector('[data-c="carnet"]'); if (c) c.textContent = open || '';
+  navCntSet('carnet', open);
 }
 $('#todo-f').onsubmit = e => { e.preventDefault(); const v = $('#todo-i').value.trim(); if (!v) return; setT([{t: v, d: false}, ...getT()]); $('#todo-i').value = ''; };
 $('#todos').onclick = e => {
