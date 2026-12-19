@@ -295,7 +295,9 @@ const nf = n => new Intl.NumberFormat(lang === 'en' ? 'en-GB' : 'fr-FR').format(
 const fmtD = ms => new Date(ms).toLocaleDateString(lang === 'en' ? 'en-GB' : 'fr-FR', {day: 'numeric', month: 'long', year: 'numeric'});
 let regionNames; try { regionNames = new Intl.DisplayNames([lang], {type: 'region'}); } catch (e) {}
 const country = c => !c ? '' : c === 'XX' ? t('Autre', 'Other') : (regionNames ? regionNames.of(c) : c);
-const PAYS = ['BJ','BF','BI','CM','CF','KM','CG','CI','DJ','GA','GN','GQ','MG','ML','MA','MR','NE','CD','RW','SN','TD','TG','TN','DZ','ZA','GH','KE','NG','TZ','UG','ET','ZM','ZW','XX'];
+/* les 54 pays africains, triés par ordre alphabétique dans la langue affichée */
+const PAYS54 = ['DZ','ZA','AO','BJ','BW','BF','BI','CV','CM','CF','KM','CG','CD','CI','DJ','EG','ER','SZ','ET','GA','GM','GH','GN','GW','GQ','KE','LS','LR','LY','MG','MW','ML','MA','MU','MR','MZ','NA','NE','NG','UG','RW','ST','SN','SC','SL','SO','SD','SS','TZ','TD','TG','TN','ZM','ZW'];
+const paysTries = () => PAYS54.slice().sort((a, b) => country(a).localeCompare(country(b), lang)).concat('XX');
 const CATS = {lyceen: ['Lycéen ou élève', 'Secondary school student'], etudiant: ['Étudiant', 'University student'], diplome: ['Jeune diplômé', 'Recent graduate'], emploi: ['En recherche d\'emploi', 'Job seeker'], entrepreneur: ['Porteur de projet ou entrepreneur', 'Project founder or entrepreneur'], autre: ['Autre', 'Other']};
 const cat = k => t(...(CATS[k] || CATS.autre));
 const refCode = () => { try { const o = JSON.parse(localStorage.getItem('syx-ref') || 'null'); return o && Date.now() - o.t < 90 * 864e5 ? o.c : ''; } catch (e) { return ''; } };
@@ -359,7 +361,7 @@ function loginView() {
         <p class="sm" style="margin:14px 0 0"><b>${t('Bienvenue ! Quelques informations pour créer votre compte :', 'Welcome! A few details to create your account:')}</b></p>
         <label class="f">${t('Prénom', 'First name')}<input class="i" id="lf-pr" maxlength="60" autocomplete="given-name"></label>
         <label class="f">${t('Nom', 'Last name')}<small>${t('Seule l\'initiale est montrée à votre ambassadeur.', 'Only the initial is shown to your ambassador.')}</small><input class="i" id="lf-nm" maxlength="60" autocomplete="family-name"></label>
-        <label class="f">${t('Pays', 'Country')}<select class="i" id="lf-py"><option value=""></option>${PAYS.map(p => `<option value="${p}">${esc(country(p))}</option>`).join('')}</select></label>
+        <label class="f">${t('Pays', 'Country')}<select class="i" id="lf-py"><option value=""></option>${paysTries().map(p => `<option value="${p}">${esc(country(p))}</option>`).join('')}</select></label>
         <label class="f">${t('Vous êtes', 'You are')}<select class="i" id="lf-ct">${Object.keys(CATS).map(k => `<option value="${k}">${esc(cat(k))}</option>`).join('')}</select></label>
       </div>
       <button class="btn gold" type="submit" id="lf-b" style="margin-top:16px;width:100%">${t('Recevoir mon code', 'Send me a code')}</button>
@@ -715,7 +717,7 @@ function paneAlertes() {
       <fieldset><legend>${t('Recevoir par', 'Receive by')}</legend><div class="chips"><label><input type="radio" name="canal" value="email" ${wa ? '' : 'checked'}> ${t('E-mail', 'E-mail')}</label><label><input type="radio" name="canal" value="whatsapp" ${wa ? 'checked' : ''}> WhatsApp</label></div></fieldset>
       <label class="f" id="al-mail-l">${t('Adresse e-mail', 'E-mail address')}<input class="i" name="email" type="email" value="${esc(!wa && p.contact ? p.contact : c.email)}"></label>
       <label class="f" id="al-tel-l">${t('Numéro WhatsApp, avec l’indicatif du pays', 'WhatsApp number, with the country code')}<input class="i" name="tel" type="tel" inputmode="tel" placeholder="+237 6 90 00 00 00" value="${wa && p.contact ? '+' + esc(p.contact) : ''}"></label>
-      <div class="grid2"><label class="f">${t('Pays', 'Country')}<select class="i" name="pays"><option value=""></option>${PAYS.map(x => `<option value="${x}" ${x === (p.pays || c.pays) ? 'selected' : ''}>${esc(country(x))}</option>`).join('')}</select></label>
+      <div class="grid2"><label class="f">${t('Pays', 'Country')}<select class="i" name="pays"><option value=""></option>${paysTries().map(x => `<option value="${x}" ${x === (p.pays || c.pays) ? 'selected' : ''}>${esc(country(x))}</option>`).join('')}</select></label>
       <label class="f">${t('Niveau d’études', 'Level of study')}<select class="i" name="niveau">${NIVS.map(([v, fr, en]) => `<option value="${esc(v)}" ${v === (p.niveau || NIV_CAT[c.categorie] || 'Licence') ? 'selected' : ''}>${esc(t(fr, en))}</option>`).join('')}</select></label></div>
       <fieldset><legend>${t('Je veux recevoir', 'I want to receive')}</legend><div class="chips">${INTS.map(([k, fr, en]) => `<label><input type="checkbox" name="interets" value="${k}" ${(p.interets ? p.interets.includes(k) : ['bourses', 'emplois', 'formations'].includes(k)) ? 'checked' : ''}> ${esc(t(fr, en))}</label>`).join('')}</div></fieldset>
       <fieldset><legend>${t('Mes domaines (bourses)', 'My fields (scholarships)')}</legend><div class="chips">${DOMS.map(([k, fr, en]) => `<label><input type="checkbox" name="domaines" value="${k}" ${(p.domaines || []).includes(k) ? 'checked' : ''}> ${esc(t(fr, en))}</label>`).join('')}</div><p class="muted sm" style="margin:6px 0 0">${t('Ne cochez rien pour tous les domaines.', 'Tick nothing for all fields.')}</p></fieldset>
@@ -752,7 +754,7 @@ function paneProfil() {
     `<div class="dgrid"><div class="col">${EDIT ? `<form class="card pad" id="pf"><h2 class="s">${t('Modifier mon profil', 'Edit my profile')}</h2>
       <div class="grid2"><label class="f">${t('Prénom', 'First name')}<input class="i" name="prenom" value="${esc(c.prenom)}" maxlength="60" required></label>
       <label class="f">${t('Nom', 'Last name')}<input class="i" name="nom" value="${esc(c.nom || '')}" maxlength="60"></label>
-      <label class="f">${t('Pays', 'Country')}<select class="i" name="pays"><option value=""></option>${PAYS.map(p => `<option value="${p}" ${p === c.pays ? 'selected' : ''}>${esc(country(p))}</option>`).join('')}</select></label>
+      <label class="f">${t('Pays', 'Country')}<select class="i" name="pays"><option value=""></option>${paysTries().map(p => `<option value="${p}" ${p === c.pays ? 'selected' : ''}>${esc(country(p))}</option>`).join('')}</select></label>
       <label class="f">${t('Ville', 'City')}<input class="i" name="ville" value="${esc(c.ville || '')}" maxlength="60"></label></div>
       <label class="f">${t('Vous êtes', 'You are')}<select class="i" name="categorie">${Object.keys(CATS).map(k => `<option value="${k}" ${k === c.categorie ? 'selected' : ''}>${esc(cat(k))}</option>`).join('')}</select></label>
       <div class="row-btn"><button class="btn gold">${t('Enregistrer', 'Save')}</button><button type="button" class="btn line" id="pc">${t('Annuler', 'Cancel')}</button></div><div class="msg" id="pf-m"></div></form>`
