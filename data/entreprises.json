@@ -1,0 +1,40 @@
+{
+ "actif": true,
+ "note_fr": "Publier est gratuit. Être mis en avant est payant. Rien n'est mis en ligne sans la validation du fondateur.",
+ "note_en": "Publishing is free. Being featured is paid. Nothing goes online without the founder's approval.",
+ "une": [
+  {
+   "id": "une14",
+   "nom_fr": "À la une, 14 jours",
+   "nom_en": "Featured, 14 days",
+   "prix_fr": "10 000 FCFA",
+   "prix_en": "10,000 FCFA",
+   "jours": 14,
+   "pour": ["offres", "bourses", "formations", "concours"],
+   "texte_fr": "Votre offre en tête de sa rubrique et sur la page d'accueil, marquée « Sponsorisé », avec le nombre de vues et de clics dans votre espace.",
+   "texte_en": "Your offer at the top of its section and on the home page, marked “Sponsored”, with views and clicks in your space."
+  },
+  {
+   "id": "une30",
+   "nom_fr": "À la une, 30 jours",
+   "nom_en": "Featured, 30 days",
+   "prix_fr": "18 000 FCFA",
+   "prix_en": "18,000 FCFA",
+   "jours": 30,
+   "pour": ["offres", "bourses", "formations", "concours"],
+   "texte_fr": "La même visibilité pendant un mois entier, pour un recrutement ou un appel à candidatures qui dure.",
+   "texte_en": "The same visibility for a whole month, for a longer recruitment or call for applications."
+  },
+  {
+   "id": "rentree",
+   "nom_fr": "Fiche à la une pendant la rentrée",
+   "nom_en": "Featured profile during admissions",
+   "prix_fr": "25 000 FCFA par mois",
+   "prix_en": "25,000 FCFA per month",
+   "jours": 30,
+   "pour": ["ecoles", "employeurs"],
+   "texte_fr": "La fiche de votre école ou de votre entreprise mise en avant dans les Écoles ou les Emplois et sur l'accueil, marquée « Partenaire ».",
+   "texte_en": "Your school or company profile highlighted in Schools or Jobs and on the home page, marked “Partner”."
+  }
+ ]
+}
