@@ -13,7 +13,14 @@ data/
   Pour que la page s'ouvre vite sur un téléphone, la liste des écoles (ecoles.json) n'est chargée qu'après l'affichage de l'accueil, ou dès qu'on ouvre une page qui en a besoin. Le fichier ecoles-data.js en est une copie de secours, utilisée seulement si ecoles.json ne peut pas être lu (page ouverte sans hébergement, par exemple).
 
 admin/
-  L'espace d'administration (Decap CMS, gratuit). Vous y modifiez les contenus avec des formulaires simples.
+  Votre espace fondateur. L'adresse /admin ouvre votre tableau de bord : chiffres du site, dates limites à venir, contenus à vérifier (offres expirées, bourses à clôturer, actualités à valider…), accès direct à chaque rubrique, règles du programme Ambassadeurs, carnet de tâches et de notes, et liens utiles. Il relit les fichiers de data/ à chaque ouverture et ne modifie rien.
+  L'éditeur des contenus (Decap CMS, gratuit) est dans admin/contenus.html : c'est là que vous modifiez les contenus avec des formulaires simples. Les boutons « Modifier » du tableau de bord y mènent directement, et le bouton « Mon espace » en bas à gauche de l'éditeur vous ramène au tableau de bord.
+
+espace/
+  « Mon espace », la page des membres : connexion par code reçu par e-mail, profil, programme Ambassadeurs (lien de parrainage, filleuls par catégorie, points, niveaux, attestations), et mise à jour des rubriques pour les personnes à qui vous donnez l'accès. espace/rubriques.json décrit les champs de chaque rubrique : il reprend admin/config.yml. Si vous ajoutez un champ dans config.yml, ajoutez-le aussi là (ou demandez-le à Claude).
+
+functions/api/
+  Le petit serveur du site (Cloudflare Pages Functions) : statistiques, comptes, ambassadeurs, équipe et publication des propositions. Les données sont dans la base Cloudflare D1 liée sous le nom DB.
 
 docs/gagnants/
   Les lettres et CV gagnants en PDF, déposés depuis l'administration.
@@ -127,3 +134,23 @@ SYX-Africa-espace-membres-plan-technique.docx  plan de l'espace membres (étape 
 Drapeaux
 --------
 Les drapeaux viennent du projet flag-icons (licence MIT, Panayiotis Lipiridis) et sont intégrés dans index.html.
+
+
+Activer les comptes, les ambassadeurs, l'équipe et les statistiques (une seule fois)
+-----------------------------------------------------------------------------------
+Dans Cloudflare, projet Pages du site :
+1. Storage & Databases > D1 > Create : base nommée syx-africa. Puis, dans le projet Pages, Settings > Bindings > Add > D1 database : nom de variable DB, base syx-africa.
+2. Settings > Variables and Secrets, ajoutez (en « Secret » pour les clés) :
+   ADMIN_KEY       une longue phrase que vous seul connaissez. Elle ouvre l'Audience et les Membres dans /admin.
+   ADMIN_EMAIL     votre adresse, pour recevoir les nouvelles candidatures.
+   BREVO_API_KEY   la clé API de Brevo (brevo.com, gratuit jusqu'à 300 e-mails par jour), pour envoyer les codes de connexion.
+   MAIL_FROM       l'adresse d'expédition, validée dans Brevo (par exemple contact@syxafrica.com).
+   GITHUB_TOKEN    un jeton GitHub « fine-grained », limité au dépôt syx-africa, avec le droit Contents en lecture et écriture. Il sert à publier les propositions de l'équipe.
+   Les alertes (candidatures, propositions, Premium, inscriptions) se règlent ensuite dans l'espace fondateur, section « Journal et alertes ».
+   Facultatif, pour recevoir aussi les alertes sur WhatsApp : CALLMEBOT_PHONE (votre numéro avec l'indicatif) et CALLMEBOT_KEY (la clé gratuite donnée par callmebot.com).
+
+ Le rapport mensuel : admin/rapport.html (bouton « Rapport du mois » de l'espace fondateur). Il se rédige seul à partir des chiffres ;
+ vous pouvez modifier chaque texte d'un clic, puis « Télécharger en PDF ».
+3. Deployments > relancer le dernier déploiement. Les tables se créent toutes seules.
+4. Ouvrez /admin, tapez votre ADMIN_KEY dans la section Audience : les statistiques et les membres s'affichent.
+Pour donner un accès à quelqu'un : la personne crée son compte sur /espace, puis dans /admin > Membres et équipe > Équipe et accès, vous tapez son e-mail et cochez ses rubriques.
