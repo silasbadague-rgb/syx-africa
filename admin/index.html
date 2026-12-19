@@ -284,6 +284,8 @@ table.mt td.n{text-align:right;font-weight:700;font-variant-numeric:tabular-nums
 .mf{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
 .rubs{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0;font-size:14px}
 .rubs label{display:flex;gap:6px;align-items:center}
+.avl{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px;font-size:13px}.avl .pill{font-weight:600}
+.poste-d{font-size:13px;color:var(--soft);margin:2px 0 8px}
 .warnb{padding:12px 14px;border-radius:12px;background:var(--warnbg);color:var(--warn);font-size:14px;margin-bottom:10px}
 @media (max-width:640px){.qa{grid-template-columns:1fr}.qa dt{margin-top:6px}}
 
@@ -1065,8 +1067,9 @@ function drawMem() {
   const j = MEM, T = j.total || {};
   const cand = j.ambassadeurs.filter(a => a.statut === 'candidature'), ambs = j.ambassadeurs.filter(a => a.statut === 'accepte' || a.statut === 'suspendu');
   const props = j.propositions.filter(p => p.statut === 'en_attente'), contr = j.contributions.filter(c => c.statut === 'en_attente');
-  const tabs = [['candidatures', 'Candidatures', cand.length], ['ambassadeurs', 'Classement des ambassadeurs', 0], ['propositions', 'Propositions à valider', props.length], ['contributions', 'Actions déclarées', contr.length], ['equipe', 'Équipe et accès', 0], ['comptes', 'Comptes', 0], ['attestations', 'Attestations', 0]];
-  navCntSet('membres', cand.length + props.length + contr.length);
+  const sigs = (j.signalements || []).filter(x => x.statut === 'nouveau');
+  const tabs = [['candidatures', 'Candidatures', cand.length], ['ambassadeurs', 'Classement des ambassadeurs', 0], ['propositions', 'Propositions à valider', props.length], ['contributions', 'Actions déclarées', contr.length], ['signalements', 'Offres signalées', sigs.length], ['equipe', 'Équipe et accès', 0], ['comptes', 'Comptes', 0], ['attestations', 'Attestations', 0]];
+  navCntSet('membres', cand.length + props.length + contr.length + sigs.length);
   const warn = [!j.reglages.email && 'Les e-mails ne partent pas encore : ajoutez BREVO_API_KEY et MAIL_FROM dans Cloudflare. Sans eux, personne ne peut recevoir de code de connexion.',
     !j.reglages.publication && 'La publication automatique n\'est pas encore branchée : ajoutez GITHUB_TOKEN dans Cloudflare pour publier les propositions de l\'équipe en un clic.',
     !j.reglages.admin_email && 'Ajoutez ADMIN_EMAIL dans Cloudflare pour recevoir chaque nouvelle candidature par e-mail.'].filter(Boolean);
@@ -1074,12 +1077,16 @@ function drawMem() {
     <div class="akpis"><div class="card hl"><b>${nf(T.comptes || 0)}</b><span>comptes créés</span></div><div class="card"><b>${nf(T.nouveaux_7j || 0)}</b><span>nouveaux cette semaine</span></div><div class="card"><b>${nf(T.actifs_30j || 0)}</b><span>venus ces 30 jours</span></div><div class="card"><b>${nf(T.parraines || 0)}</b><span>inscrits par un ambassadeur</span></div><div class="card"><b>${nf(ambs.filter(a => a.statut === 'accepte').length)}</b><span>ambassadeurs actifs</span></div></div>
     <div class="mtabs">${tabs.map(([k, l, n]) => `<button type="button" data-m="${k}" class="${k === MTAB ? 'on' : ''}">${l}<span class="cnt">${n || ''}</span></button>`).join('')}</div><div id="mpane"></div>`;
   document.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { MTAB = b.dataset.m; drawMem(); });
-  ({candidatures: () => mCand(cand), ambassadeurs: () => mAmb(ambs), propositions: () => mProps(j.propositions), contributions: () => mContr(j.contributions), equipe: mEquipe, comptes: mComptes, attestations: mAtt})[MTAB]();
+  ({candidatures: () => mCand(cand), ambassadeurs: () => mAmb(ambs), propositions: () => mProps(j.propositions), contributions: () => mContr(j.contributions), signalements: mSig, equipe: mEquipe, comptes: mComptes, attestations: mAtt})[MTAB]();
 }
 const act = async (body, ok) => { const [st, j] = await madmin(body); if (st === 200) { if (ok) ok(j); loadMem(); } else alert('Action impossible : ' + (j.detail || j.erreur || st)); };
+/* Avis de l'équipe (préparé par les postes dans /espace) : la décision reste la vôtre */
+const AVISL = {favorable: ['ok', 'Favorable'], reserve: ['warn', 'À revoir'], defavorable: ['bad', 'Défavorable'], arnaque: ['bad', 'Arnaque probable']};
+const posteL = k => ((MEM.postes || {})[k] || {}).label || 'Équipe';
+const avisHtml = (cible, id) => { const L = (MEM.avis || []).filter(a => a.cible === cible && a.cible_id === id); return L.length ? `<div class="avl"><b>Avis de l'équipe :</b>${L.map(a => `<span class="pill ${AVISL[a.avis][0]}" title="${esc(a.note || '')}">${esc(AVISL[a.avis][1])} · ${esc(a.prenom || '')} (${esc(posteL(a.poste))})</span>${a.note ? `<span class="muted">« ${esc(a.note)} »</span>` : ''}`).join('')}</div>` : ''; };
 const FORM_L = {nom: 'Nom complet', pays: 'Pays et ville', communaute: 'Université, école ou communauté', reseaux: 'Réseaux', telephone: 'Téléphone', motivation: 'Motivation', promotion: 'Comment faire connaître le site', disponibilite: 'Disponibilité', langue_documents: 'Langue des documents'};
 function mCand(list) {
-  $('#mpane').innerHTML = list.length ? list.map(a => `<div class="card mc"><h3>${esc(a.formulaire.nom || fullName(a))}</h3><div class="meta">${esc(a.email)} · candidature du ${dd(a.candidate_le)}${a.pays ? ' · ' + esc(country(a.pays)) : ''}</div>
+  $('#mpane').innerHTML = list.length ? list.map(a => `<div class="card mc"><h3>${esc(a.formulaire.nom || fullName(a))}</h3><div class="meta">${esc(a.email)} · candidature du ${dd(a.candidate_le)}${a.pays ? ' · ' + esc(country(a.pays)) : ''}</div>${avisHtml('candidature', a.compte_id)}
       <dl class="qa">${Object.entries(a.formulaire).map(([k, v]) => `<dt>${esc(FORM_L[k] || k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
       <div class="dec"><textarea placeholder="Message joint à votre réponse (facultatif)" data-msg="${a.compte_id}"></textarea><button class="btn ok" data-acc="${a.compte_id}">Accepter et délivrer la carte</button><button class="btn no" data-ref="${a.compte_id}">Refuser</button></div></div>`).join('')
     : '<div class="card empty" style="padding:22px">Aucune candidature en attente.</div>';
@@ -1122,7 +1129,7 @@ function diffHtml(p) {
 function mProps(all) {
   const pend = all.filter(p => p.statut === 'en_attente'), done = all.filter(p => p.statut !== 'en_attente').slice(0, 30);
   const AL = {ajout: 'Ajout', modif: 'Modification', suppression: 'Suppression', correction: 'Correction à appliquer'};
-  $('#mpane').innerHTML = (pend.length ? pend.map(p => `<div class="card mc"><h3>${esc(AL[p.action])} · ${esc(rubLabel(p.rubrique))}</h3><div class="meta">Proposé par ${esc(fullName(p))} (${esc(p.email)}) le ${dd(p.cree_le)}${p.message ? ' · ' + esc(p.message) : ''}</div>
+  $('#mpane').innerHTML = (pend.length ? pend.map(p => `<div class="card mc"><h3>${esc(AL[p.action])} · ${esc(rubLabel(p.rubrique))}</h3><div class="meta">Proposé par ${esc(fullName(p))} (${esc(p.email)}) le ${dd(p.cree_le)}${p.message ? ' · ' + esc(p.message) : ''}</div>${avisHtml('proposition', p.id)}
       ${p.action === 'correction' ? `<p style="white-space:pre-wrap">${esc(p.texte)}</p>` : diffHtml(p) + (p.texte ? `<p class="sm"><b>Note :</b> ${esc(p.texte)}</p>` : '')}
       <div class="dec"><input placeholder="Message pour la personne (facultatif)" data-pmsg="${p.id}">${p.action === 'correction' ? `<button class="btn ok" data-tr="${p.id}">Marquer comme traitée</button>` : `<button class="btn ok" data-pub="${p.id}">Publier sur le site</button>`}<button class="btn no" data-prf="${p.id}">Refuser</button></div></div>`).join('') : '<div class="card empty" style="padding:22px">Aucune proposition en attente.</div>')
     + (done.length ? `<h3 style="margin:22px 0 10px;font-size:16px">Dernières décisions</h3><div class="card" style="padding:6px 10px"><table class="mt">${done.map(p => `<tr><td>${esc(AL[p.action])} · ${esc(rubLabel(p.rubrique))}<br><span class="muted sm">${esc(fullName(p))} · ${dd(p.decide_le || p.cree_le)}</span></td><td>${p.statut === 'publiee' ? '<span class="pill ok">publiée</span>' : '<span class="pill bad">refusée</span>'}${p.commit_url ? ` <a class="sm" href="${esc(p.commit_url)}" target="_blank" rel="noopener">voir le changement</a>` : ''}</td></tr>`).join('')}</table></div>` : '');
@@ -1135,33 +1142,55 @@ function mProps(all) {
 function mContr(all) {
   const TL = {contribution: 'Contribution', organisation: 'Organisation inscrite', partenariat: 'Partenariat'};
   const pend = all.filter(c => c.statut === 'en_attente');
-  $('#mpane').innerHTML = pend.length ? pend.map(c => `<div class="card mc"><h3>${esc(TL[c.type])} · ${esc(fullName(c))}</h3><div class="meta">Déclarée le ${dd(c.cree_le)}</div><p style="white-space:pre-wrap">${esc(c.description)}</p>${c.lien ? `<p><a href="${esc(c.lien)}" target="_blank" rel="noopener">${esc(c.lien)}</a></p>` : ''}
+  $('#mpane').innerHTML = pend.length ? pend.map(c => `<div class="card mc"><h3>${esc(TL[c.type])} · ${esc(fullName(c))}</h3><div class="meta">Déclarée le ${dd(c.cree_le)}</div>${avisHtml('contribution', c.id)}<p style="white-space:pre-wrap">${esc(c.description)}</p>${c.lien ? `<p><a href="${esc(c.lien)}" target="_blank" rel="noopener">${esc(c.lien)}</a></p>` : ''}
       <div class="dec"><input placeholder="Message (facultatif)" data-cmsg="${c.id}"><button class="btn ok" data-cv="${c.id}">Valider (les points comptent)</button><button class="btn no" data-cr="${c.id}">Refuser</button></div></div>`).join('') : '<div class="card empty" style="padding:22px">Aucune action à valider.</div>';
   const msg = id => (document.querySelector(`[data-cmsg="${id}"]`) || {}).value || '';
   $('#mpane').onclick = e => { const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.cv) act({quoi: 'contribution', id: +b.dataset.cv, decision: 'valider', message: msg(b.dataset.cv)});
     if (b.dataset.cr) act({quoi: 'contribution', id: +b.dataset.cr, decision: 'refuser', message: msg(b.dataset.cr)}); };
 }
+const MOTIFL = {arnaque: 'Arnaque ou faux recruteur', argent: 'On demande de l\'argent', lien: 'Lien cassé ou faux', expiree: 'Offre expirée', erreur: 'Information fausse', autre: 'Autre'};
+function mSig() {
+  const all = MEM.signalements || [], pend = all.filter(x => x.statut === 'nouveau'), done = all.filter(x => x.statut !== 'nouveau').slice(0, 30);
+  $('#mpane').innerHTML = `<p class="muted sm" style="margin:0 0 12px">Les visiteurs signalent une offre depuis sa fiche (« Signaler cette offre »). Votre modérateur les vérifie et donne son avis ; vous corrigez ou retirez l'offre, puis vous closez le signalement.</p>`
+    + (pend.length ? pend.map(x => `<div class="card mc"><h3>${esc(MOTIFL[x.motif] || x.motif)} · ${esc(x.titre)}</h3><div class="meta">Signalé le ${dd(x.cree_le)}${x.page ? ' · rubrique ' + esc(x.page) : ''}${x.contact ? ' · contact : ' + esc(x.contact) : ''}</div>${avisHtml('signalement', x.id)}
+      ${x.detail ? `<p style="white-space:pre-wrap">${esc(x.detail)}</p>` : ''}${x.lien ? `<p class="sm"><a href="${esc(x.lien)}" target="_blank" rel="noopener">${esc(x.lien)}</a></p>` : ''}
+      <div class="dec"><input placeholder="Note (facultatif)" data-smsg="${x.id}"><button class="btn ok" data-st="${x.id}">Traité (offre corrigée ou retirée)</button><button class="btn line" data-sc="${x.id}">Classer sans suite</button></div></div>`).join('') : '<div class="card empty" style="padding:22px">Aucune offre signalée en attente.</div>')
+    + (done.length ? `<h3 style="margin:22px 0 10px;font-size:16px">Derniers signalements clos</h3><div class="card" style="padding:6px 10px"><table class="mt">${done.map(x => `<tr><td>${esc(x.titre)}<br><span class="muted sm">${esc(MOTIFL[x.motif] || x.motif)} · ${dd(x.decide_le || x.cree_le)}${x.message ? ' · ' + esc(x.message) : ''}</span></td><td>${x.statut === 'traite' ? '<span class="pill ok">traité</span>' : '<span class="pill">classé</span>'}</td></tr>`).join('')}</table></div>` : '');
+  const msg = id => (document.querySelector(`[data-smsg="${id}"]`) || {}).value || '';
+  $('#mpane').onclick = e => { const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.st) act({quoi: 'signalement', id: +b.dataset.st, decision: 'traite', message: msg(b.dataset.st)});
+    if (b.dataset.sc) act({quoi: 'signalement', id: +b.dataset.sc, decision: 'classe', message: msg(b.dataset.sc)}); };
+}
+const POSTE_D = {contenus: 'Tient à jour bourses, offres, concours, journées : voit les dates dépassées, les fiches à revérifier, et donne son avis sur les propositions reçues.',
+  community: 'Prépare les textes à partager sur WhatsApp, Facebook et LinkedIn, suit les chiffres de la communauté et les témoignages.',
+  partenariats: 'Suit les entreprises, écoles et sponsors (sans voir les montants), prépare les relances, donne son avis sur les organisations et les demandes « À la une ».',
+  ambassadeurs: 'Lit les candidatures, suit le classement et donne son avis sur les candidatures et les actions déclarées.',
+  moderation: 'Vérifie les offres envoyées par les organisations et celles signalées par les visiteurs, repère les arnaques et propose de retirer les fiches douteuses.'};
 function rubChecks(sel) {
   const all = Object.keys(RUBS).map(k => [k, RUBS[k].label]).concat(Object.entries(CORRL).map(([k, l]) => [k, l + ' (corrections)']));
   return `<div class="rubs"><label><input type="checkbox" value="*" ${sel.includes('*') ? 'checked' : ''}> <b>Toutes les rubriques</b></label>${all.map(([k, l]) => `<label><input type="checkbox" value="${k}" ${sel.includes(k) ? 'checked' : ''}> ${esc(l)}</label>`).join('')}</div>`;
 }
 function mEquipe() {
   const E = MEM.equipe;
-  $('#mpane').innerHTML = `<form class="card mc" id="eq-f"><h3>Donner un accès</h3><p class="meta">La personne doit d'abord avoir créé son compte (avec son e-mail) sur la page « Mon espace » du site. Elle ne voit que les rubriques cochées, jamais le reste du site ni le code.</p>
+  $('#mpane').innerHTML = `<form class="card mc" id="eq-f"><h3>Donner un accès</h3><p class="meta">La personne doit d'abord avoir créé son compte (avec son e-mail) sur la page « Mon espace » du site. Choisissez son poste : elle trouve son tableau de bord dans « Mon poste ». Elle ne voit jamais vos revenus, vos réglages ni le code, et chaque décision finale reste la vôtre.</p>
       <div class="mf"><input type="email" id="eq-e" placeholder="E-mail de la personne" required>
+      <select id="eq-p"><option value="">Sans poste : seulement les rubriques cochées</option>${Object.entries(MEM.postes || {}).map(([k, p]) => `<option value="${k}">${esc(p.label)}</option>`).join('')}</select>
       <select id="eq-r"><option value="contributeur">Contributeur : propose des ajouts et des modifications</option><option value="gestionnaire">Gestionnaire : peut aussi proposer de retirer des fiches</option></select>
       <select id="eq-m"><option value="validation">Chaque changement attend mon accord</option><option value="directe">Publication directe, sans mon accord</option></select></div>
+      <p class="poste-d" id="eq-pd"></p>
       ${rubChecks([])}
       <div class="dec"><input id="eq-n" placeholder="Message de bienvenue (facultatif)"><button class="btn gold">Donner l'accès</button></div></form>
-    ${E.length ? `<div class="card" style="padding:6px 10px"><div class="tw"><table class="mt"><tr><th>Personne</th><th>Rôle</th><th>Rubriques</th><th>Publication</th><th></th></tr>${E.map(x => `<tr><td><b>${esc(fullName(x))}</b><br><span class="muted sm">${esc(x.email)} · depuis le ${dd(x.ajoute_le)}</span></td><td>${x.role === 'gestionnaire' ? 'Gestionnaire' : 'Contributeur'}</td><td class="sm">${x.rubriques.includes('*') ? '<b>Toutes</b>' : x.rubriques.map(rubLabel).map(esc).join(', ')}</td><td>${x.mode === 'directe' ? '<span class="pill warn">directe</span>' : '<span class="pill ok">avec mon accord</span>'}</td>
+    ${E.length ? `<div class="card" style="padding:6px 10px"><div class="tw"><table class="mt"><tr><th>Personne</th><th>Poste</th><th>Rôle</th><th>Rubriques</th><th>Publication</th><th></th></tr>${E.map(x => `<tr><td><b>${esc(fullName(x))}</b><br><span class="muted sm">${esc(x.email)} · depuis le ${dd(x.ajoute_le)}</span></td><td>${x.poste && MEM.postes[x.poste] ? `<b>${esc(MEM.postes[x.poste].label)}</b>` : '<span class="muted">—</span>'}</td><td>${x.role === 'gestionnaire' ? 'Gestionnaire' : 'Contributeur'}</td><td class="sm">${x.rubriques.includes('*') ? '<b>Toutes</b>' : x.rubriques.map(rubLabel).map(esc).join(', ') || '<span class="muted">aucune</span>'}</td><td>${x.mode === 'directe' ? '<span class="pill warn">directe</span>' : '<span class="pill ok">avec mon accord</span>'}</td>
       <td style="white-space:nowrap"><button class="btn line" style="padding:6px 10px;font-size:13px" data-eqe="${x.compte_id}">Modifier</button> <button class="btn no" style="padding:6px 10px;font-size:13px" data-eqx="${x.compte_id}">Retirer l'accès</button></td></tr>`).join('')}</table></div></div>` : '<div class="card empty" style="padding:22px">Personne n\'a encore d\'accès.</div>'}`;
   const f = $('#eq-f');
-  f.onsubmit = e => { e.preventDefault(); const rubs = [...f.querySelectorAll('.rubs input:checked')].map(x => x.value); if (!rubs.length) return alert('Cochez au moins une rubrique.');
-    act({quoi: 'equipe', email: $('#eq-e').value, role: $('#eq-r').value, mode: $('#eq-m').value, rubriques: rubs, message: $('#eq-n').value}, () => alert('Accès enregistré.')); };
+  const desc = () => { const k = $('#eq-p').value; $('#eq-pd').textContent = k ? POSTE_D[k] || '' : ''; };
+  $('#eq-p').onchange = () => { const P = MEM.postes[$('#eq-p').value]; desc(); if (!P) return; $('#eq-r').value = P.role; f.querySelectorAll('.rubs input').forEach(c => c.checked = P.rubriques.includes(c.value)); };
+  f.onsubmit = e => { e.preventDefault(); const rubs = [...f.querySelectorAll('.rubs input:checked')].map(x => x.value); if (!rubs.length && !$('#eq-p').value) return alert('Choisissez un poste ou cochez au moins une rubrique.');
+    act({quoi: 'equipe', email: $('#eq-e').value, poste: $('#eq-p').value, role: $('#eq-r').value, mode: $('#eq-m').value, rubriques: rubs, message: $('#eq-n').value}, () => alert('Accès enregistré.')); };
   $('#mpane').onclick = e => { const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.eqx && confirm('Retirer l\'accès de cette personne ?')) act({quoi: 'equipe', decision: 'retirer', id: +b.dataset.eqx});
-    if (b.dataset.eqe) { const x = E.find(z => z.compte_id === +b.dataset.eqe); $('#eq-e').value = x.email; $('#eq-r').value = x.role; $('#eq-m').value = x.mode; f.querySelectorAll('.rubs input').forEach(c => c.checked = x.rubriques.includes(c.value)); f.scrollIntoView({block: 'center'}); } };
+    if (b.dataset.eqe) { const x = E.find(z => z.compte_id === +b.dataset.eqe); $('#eq-e').value = x.email; $('#eq-p').value = x.poste || ''; desc(); $('#eq-r').value = x.role; $('#eq-m').value = x.mode; f.querySelectorAll('.rubs input').forEach(c => c.checked = x.rubriques.includes(c.value)); f.scrollIntoView({block: 'center'}); } };
 }
 function mComptes() {
   const C = MEM.comptes;

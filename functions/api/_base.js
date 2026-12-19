@@ -44,6 +44,15 @@ const SCHEMA = [
     idx INTEGER, avant TEXT, apres TEXT, texte TEXT, statut TEXT NOT NULL DEFAULT 'en_attente',
     cree_le INTEGER NOT NULL, decide_le INTEGER, message TEXT, commit_url TEXT)`,
   'CREATE INDEX IF NOT EXISTS prop_statut ON propositions (statut, cree_le)',
+  // Avis de l'équipe sur ce que le fondateur doit décider (proposition, candidature, action déclarée, signalement)
+  `CREATE TABLE IF NOT EXISTS avis (
+    cible TEXT NOT NULL, cible_id INTEGER NOT NULL, compte_id INTEGER NOT NULL, avis TEXT NOT NULL, note TEXT, cree_le INTEGER NOT NULL,
+    PRIMARY KEY (cible, cible_id, compte_id))`,
+  // Offres signalées par les visiteurs (arnaque, argent demandé, lien cassé, offre expirée, erreur)
+  `CREATE TABLE IF NOT EXISTS signalements (
+    id INTEGER PRIMARY KEY AUTOINCREMENT, page TEXT, titre TEXT NOT NULL, lien TEXT, motif TEXT NOT NULL, detail TEXT, contact TEXT,
+    visiteur TEXT, statut TEXT NOT NULL DEFAULT 'nouveau', cree_le INTEGER NOT NULL, decide_le INTEGER, message TEXT)`,
+  'CREATE INDEX IF NOT EXISTS sig_statut ON signalements (statut, cree_le)',
   // Pilotage : argent encaissé, abonnés Premium, partenaires, journal d'activité, réglages
   `CREATE TABLE IF NOT EXISTS revenus (
     id INTEGER PRIMARY KEY AUTOINCREMENT, jour TEXT NOT NULL, source TEXT NOT NULL, libelle TEXT NOT NULL,
@@ -87,8 +96,28 @@ let ready = false;
 export const ensure = async db => {
   if (ready) return;
   await db.batch(SCHEMA.map(s => db.prepare(s)));
+  // Colonnes ajoutées après la création des premières bases : l'erreur « colonne déjà présente » est normale
+  for (const sql of ['ALTER TABLE equipe ADD COLUMN poste TEXT']) { try { await db.prepare(sql).run(); } catch (e) {} }
   ready = true;
 };
+
+/* Postes de l'équipe. Chaque poste a son tableau de bord dans /espace (rubrique « Mon poste »).
+   rubriques : celles cochées par défaut quand le fondateur choisit ce poste dans /admin (il peut en changer).
+   avis : ce sur quoi la personne peut donner son avis. Le fondateur garde toujours la décision finale. */
+export const POSTES = {
+  contenus: {label: 'Responsable contenus', role: 'gestionnaire', avis: ['proposition'],
+    rubriques: ['bourses', 'offres', 'concours', 'evenements', 'formations', 'agriculture', 'emplois', 'actualites']},
+  community: {label: 'Community manager', role: 'contributeur', avis: ['signalement'],
+    rubriques: ['temoignages', 'citations', 'actualites']},
+  partenariats: {label: 'Responsable partenariats', role: 'contributeur', avis: ['proposition'],
+    rubriques: ['employeurs', 'ecoles']},
+  ambassadeurs: {label: 'Coordinateur des ambassadeurs', role: 'contributeur', avis: ['candidature', 'contribution'],
+    rubriques: []},
+  moderation: {label: 'Modérateur des offres', role: 'gestionnaire', avis: ['proposition', 'signalement'],
+    rubriques: ['offres', 'emplois', 'agriculture', 'bourses']}
+};
+export const AVIS = {favorable: 'Favorable', reserve: 'À revoir', defavorable: 'Défavorable', arnaque: 'Arnaque probable'};
+export const MOTIFS = {arnaque: 'Arnaque ou faux recruteur', argent: 'On demande de l\'argent', lien: 'Lien cassé ou faux', expiree: 'Offre expirée', erreur: 'Information fausse', autre: 'Autre'};
 
 /* Petits outils */
 export const now = () => Date.now();

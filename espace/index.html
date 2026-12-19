@@ -276,6 +276,13 @@ fieldset{border:0;padding:0;margin:16px 0 0}legend{font-weight:600;font-size:14p
   .sheet>div{background:#fff;width:100%;border-radius:20px 20px 0 0;padding:16px 14px calc(16px + env(safe-area-inset-bottom));max-height:85vh;overflow:auto;box-shadow:0 -10px 40px rgba(0,0,0,.2)}
 }
 @media (max-width:420px){.opps .oa .ob,.fav .oa .ob{padding:6px 10px}}
+.avb{border-top:1px solid var(--rule);margin-top:12px;padding-top:10px}
+.avr{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px}.avr .btn{padding:6px 12px;font-size:13px}.avr .i{flex:1;min-width:200px;margin:0}
+.avr .btn.on.av-ok{background:var(--okbg);color:var(--ok);border-color:var(--ok)}.avr .btn.on.av-warn{background:var(--warnbg);color:var(--warn);border-color:var(--warn)}.avr .btn.on.av-bad{background:var(--badbg);color:var(--bad);border-color:var(--bad)}
+.itx{flex:1;min-width:0;line-height:1.5}.itx .pill{margin-right:4px}
+.pc{margin-bottom:12px}.pc h3{font-size:18px;margin:4px 0 2px}.pc textarea.i{min-height:130px;font-size:14px}
+table.kv td:first-child{color:var(--soft);font-size:13px;width:34%;vertical-align:top}table.kv del{color:var(--bad)}
+.posteb{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:0 0 14px;padding:14px 16px}.posteb b{display:block}
 </style>
 </head>
 <body>
@@ -317,6 +324,7 @@ const ERR = {
   expire: ['Ce code a expiré ou a déjà servi. Demandez-en un nouveau.', 'This code has expired or was already used. Ask for a new one.'],
   champs: ['Il manque des informations obligatoires.', 'Some required information is missing.'],
   acces: ['Vous n\'avez pas accès à cette rubrique.', 'You do not have access to this section.'],
+  introuvable: ['Cet élément a déjà été décidé par le fondateur. Actualisez la page.', 'This item has already been decided by the founder. Refresh the page.'],
   deja: ['Vous avez déjà une candidature en cours.', 'You already have an application in progress.']
 };
 const errText = j => { const e = ERR[j.erreur]; return (e ? t(...e) : t('Une erreur est survenue. Réessayez.', 'Something went wrong. Please try again.')) + (j.manque ? ' (' + j.manque.join(', ') + ')' : ''); };
@@ -429,6 +437,7 @@ const IC = {
   user: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0',
   award: 'M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM8.5 14L7 22l5-3 5 3-1.5-8',
   edit: 'M4 20h4L19 9l-4-4L4 16zM14 6l4 4',
+  team: 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21a7 7 0 0 1 14 0M16 3.5a4 4 0 0 1 0 7M22 21a7 7 0 0 0-4-6.3',
   gear: 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z',
   out: 'M15 4h4v16h-4M10 17l5-5-5-5M15 12H3',
   menu: 'M4 6h16M4 12h16M4 18h16',
@@ -515,7 +524,8 @@ const NAV = () => {
     ['profil', 'user', t('Mon profil', 'My profile')],
     ['ambassadeur', 'award', t('Ambassadeur', 'Ambassador')]
   ];
-  if (ME.equipe) L.push(['equipe', 'edit', t('Mettre à jour le site', 'Update the site')]);
+  if (ME.equipe && ME.equipe.poste) L.push(['poste', 'team', t('Mon poste', 'My role')]);
+  if (ME.equipe && ME.equipe.rubriques.length) L.push(['equipe', 'edit', t('Mettre à jour le site', 'Update the site')]);
   L.push(['parametres', 'gear', t('Paramètres', 'Settings')]);
   return L;
 };
@@ -548,7 +558,7 @@ function render() {
   $('#out2').onclick = $('#out3').onclick = () => $('#out').click();
   $('#more').onclick = () => $('#sheet').classList.remove('hide');
   $('#sheet').onclick = e => { if (e.target.id === 'sheet') $('#sheet').classList.add('hide'); };
-  ({accueil: paneAccueil, 'pour-vous': panePourVous, favoris: paneFavoris, candidatures: paneCand, alertes: paneAlertes, profil: paneProfil, ambassadeur: paneAmbWrap, equipe: paneEquipe, parametres: paneParam})[TAB]();
+  ({accueil: paneAccueil, 'pour-vous': panePourVous, favoris: paneFavoris, candidatures: paneCand, alertes: paneAlertes, profil: paneProfil, ambassadeur: paneAmbWrap, poste: panePoste, equipe: paneEquipe, parametres: paneParam})[TAB]();
   // Les clics sur les liens internes (data-go) restent dans l'espace
   $('#pane').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b && $('#pane').contains(b)) { e.preventDefault(); go(b.dataset.go); } });
 }
@@ -580,6 +590,7 @@ function paneAccueil() {
       <p>${next ? t(`Prochaine échéance : <b>${esc(next.n)}</b>, ${inDays(daysLeft(next.dl))}.`, `Next deadline: <b>${esc(next.n)}</b>, ${inDays(daysLeft(next.dl))}.`) : t('Aucune échéance proche. C’est le bon moment pour repérer de nouvelles opportunités.', 'No deadline coming up. A good time to spot new opportunities.')}</p>
       <div class="hbtn"><button class="btn gold" data-go="pour-vous">${ico('spark', 18)} ${t('Voir mes opportunités', 'See my opportunities')}</button><button class="btn line" data-go="candidatures">${t('Mes candidatures', 'My applications')}</button></div></div>
       ${done < start.length ? `<div class="ring" style="--p:${done / start.length * 100}"><b>${Math.round(done / start.length * 100)}%</b><span>${t('profil prêt', 'set up')}</span></div>` : ''}</section>
+    ${ME.equipe && ME.equipe.poste ? `<div class="card posteb"><div>${ico('team', 22)}</div><div style="flex:1"><b>${t('Votre poste dans l’équipe', 'Your role in the team')} : ${esc(ME.equipe.poste_label)}</b><span class="sm muted">${esc(t(...(POSTE_TXT[ME.equipe.poste] || ['', ''])))}</span></div><button class="btn gold" data-go="poste">${t('Ouvrir mon poste', 'Open my role')}</button></div>` : ''}
     <div class="tiles">
       <button class="tile c-gold" data-go="favoris"><i>${ico('star', 22)}</i><b>${nf(F.length)}</b><span>${t('favoris enregistrés', 'saved opportunities')}</span></button>
       <button class="tile c-blue" data-go="candidatures"><i>${ico('clip', 22)}</i><b>${nf(enCours.length)}</b><span>${t('candidatures en cours', 'applications in progress')}</span></button>
@@ -867,6 +878,8 @@ async function paneEquipe() {
     if (b.dataset.e) editorItem(R, +b.dataset.e);
     if (b.dataset.d) { const i = +b.dataset.d; if (!confirm(t('Proposer de retirer cette fiche ?', 'Propose removing this entry?') + '\n\n' + summary(R, DATA[i]))) return; const r = await api('equipe/proposer', {rubrique: CUR, action: 'suppression', index: i, avant: DATA[i]}); alert(r.s === 200 ? (r.j.statut === 'publiee' ? t('Retiré.', 'Removed.') : t('Proposition envoyée au fondateur.', 'Proposal sent to the founder.')) : errText(r.j)); await reload(); }
   };
+  // Arrivée depuis « Mon poste » : la fiche à mettre à jour s'ouvre directement
+  if (PEDIT && PEDIT.rub === CUR && DATA[PEDIT.i]) { const i = PEDIT.i; PEDIT = null; editorItem(R, i); }
 }
 async function reload() { const r = await api('compte/moi'); if (r.s === 200) ME = r.j; DATA = null; paneEquipe(); }
 function editorCorrection() {
@@ -923,6 +936,243 @@ function editorItem(R, i) {
     await reload(); window.scrollTo(0, 0);
     $('#ed').insertAdjacentHTML('afterbegin', `<div class="msg on ok" style="margin:0 0 12px">${r.j.statut === 'publiee' ? t('Publié. Le site se met à jour dans une à deux minutes.', 'Published. The site updates within one or two minutes.') : t('Merci ! Votre proposition est envoyée au fondateur.', 'Thank you! Your proposal has been sent to the founder.')}</div>`);
   };
+}
+
+/* ===== Espace équipe : le tableau de bord de chaque poste (« Mon poste ») =====
+   La personne prépare le travail et donne son avis ; le fondateur garde la décision finale dans /admin.
+   Les données viennent de /api/equipe/poste (selon le poste) et des fichiers data/ du site. */
+let PST = null, PTAB = '', PEDIT = null;
+const AV = {favorable: ['ok', 'Favorable', 'In favour'], reserve: ['warn', 'À revoir', 'Needs work'], defavorable: ['bad', 'Défavorable', 'Against'], arnaque: ['bad', 'Arnaque probable', 'Likely scam']};
+const MOTIF = {arnaque: ['Arnaque ou faux recruteur', 'Scam or fake recruiter'], argent: ['On demande de l’argent', 'Money is requested'], lien: ['Lien cassé ou faux', 'Broken or fake link'], expiree: ['Offre expirée', 'Expired offer'], erreur: ['Information fausse', 'Wrong information'], autre: ['Autre', 'Other']};
+const POSTE_TXT = {
+  contenus: ['Gardez le site juste et à jour : dates dépassées, fiches à revérifier, propositions reçues à relire.', 'Keep the site accurate: past deadlines, entries to re-check, proposals to review.'],
+  community: ['Faites connaître les opportunités : textes prêts à partager, chiffres de la communauté, signalements des visiteurs.', 'Spread the opportunities: ready-to-share posts, community figures, visitor reports.'],
+  partenariats: ['Suivez les entreprises, écoles et sponsors, préparez les relances et donnez votre avis sur les organisations.', 'Follow companies, schools and sponsors, prepare follow-ups and give your opinion on organisations.'],
+  ambassadeurs: ['Animez le programme Ambassadeurs : candidatures, actions déclarées et classement.', 'Run the Ambassador programme: applications, declared actions and ranking.'],
+  moderation: ['Protégez les jeunes : vérifiez les offres des organisations, les signalements et les offres en ligne douteuses.', 'Protect young people: check organisations’ offers, visitor reports and suspicious live offers.']
+};
+const plusDays = n => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
+const dShort = iso => new Date(String(iso).slice(0, 10) + 'T12:00:00').toLocaleDateString(lang === 'en' ? 'en-GB' : 'fr-FR', {day: 'numeric', month: 'short', year: 'numeric'});
+const nameOf = x => x.nom_fr || x.nom || x.titre_fr || x.prenom || x.texte_fr || '—';
+const kpi = (n, l, hl) => `<div class="${hl ? 'hl' : ''}"><b>${nf(n)}</b><span>${l}</span></div>`;
+const ptabs = (list) => `<div class="tabs">${list.map(([k, l, n]) => `<button type="button" data-pt="${k}" class="${k === PTAB ? 'on' : ''}">${l}${n ? ` (${n})` : ''}</button>`).join('')}</div>`;
+const loadRubs = async () => { if (!RUBS) { try { RUBS = await (await fetch('rubriques.json', {cache: 'no-cache'})).json(); } catch (e) { RUBS = {}; } } return RUBS; };
+const rubL = k => (RUBS && RUBS[k] && RUBS[k].label) || (CORR[k] ? t(...CORR[k]) : k);
+const DATAF = {};
+const dataFile = f => DATAF[f] || (DATAF[f] = fetch('../data/' + f + '.json', {cache: 'no-cache'}).then(r => r.json()).then(j => j.liste || []).catch(() => []));
+// Ouvre la fiche dans « Mettre à jour le site » (si la personne a cette rubrique)
+const canEdit = rub => ME.equipe.rubriques.includes('*') || ME.equipe.rubriques.includes(rub);
+const editBtn = (rub, i, label) => canEdit(rub) ? `<button class="btn line" data-ed="${rub}:${i}">${label || t('Mettre à jour', 'Update')}</button>` : '';
+
+async function panePoste() {
+  const E = ME.equipe;
+  $('#pane').innerHTML = head(esc(E.poste_label || ''), esc(t(...(POSTE_TXT[E.poste] || ['', '']))) + ' ' + t('Vous préparez et donnez votre avis ; le fondateur garde la décision finale.', 'You prepare and give your opinion; the founder keeps the final decision.'), `<button class="btn line" id="p-rl">${t('Actualiser', 'Refresh')}</button>`) + `<div id="pp"><div class="card pad empty">${t('Chargement…', 'Loading…')}</div></div>`;
+  $('#p-rl').onclick = () => { PST = null; Object.keys(DATAF).forEach(k => delete DATAF[k]); panePoste(); };
+  await loadRubs();
+  if (!PST) {
+    const r = await api('equipe/poste');
+    if (r.s !== 200) { $('#pp').innerHTML = `<div class="card pad empty">${errText(r.j)}</div>`; return; }
+    PST = r.j;
+  }
+  ({contenus: pContenus, community: pCommunity, partenariats: pPart, ambassadeurs: pAmbas, moderation: pModo})[PST.poste]();
+}
+const redraw = async () => { PST = null; await panePoste(); };
+// Clics communs : onglets, avis, ouverture d'une fiche à mettre à jour
+document.addEventListener('click', async e => {
+  if (TAB !== 'poste') return;
+  const tb = e.target.closest('[data-pt]'); if (tb) { PTAB = tb.dataset.pt; panePoste(); return; }
+  const ed = e.target.closest('[data-ed]'); if (ed) { const [rub, i] = ed.dataset.ed.split(':'); CUR = rub; DATA = null; PEDIT = {rub, i: +i}; go('equipe'); return; }
+  const av = e.target.closest('[data-av]');
+  if (av) {
+    const box = av.closest('[data-avbox]'), [cible, id] = box.dataset.avbox.split(':');
+    const mine = av.classList.contains('on'), note = (box.querySelector('input') || {}).value || '';
+    av.disabled = true;
+    const r = await api('equipe/poste', {quoi: 'avis', cible, id: +id, avis: mine ? null : av.dataset.av, note});
+    if (r.s !== 200) { av.disabled = false; return alert(errText(r.j)); }
+    redraw();
+  }
+});
+// Avis de l'équipe sur un élément, et les boutons pour donner le sien
+const avisBox = (cible, x, scam) => {
+  const L = x.avis || [], mine = L.find(a => a.compte_id === PST.moi);
+  const keys = ['favorable', 'reserve', 'defavorable'].concat(scam ? ['arnaque'] : []);
+  return `<div class="avb" data-avbox="${cible}:${x.id}">
+    ${L.filter(a => a.compte_id !== PST.moi).map(a => `<span class="pill ${AV[a.avis][0]}">${esc(t(AV[a.avis][1], AV[a.avis][2]))} · ${esc(a.qui)}</span>${a.note ? ` <span class="sm muted">« ${esc(a.note)} »</span>` : ''}`).join(' ')}
+    <div class="avr"><span class="sm"><b>${t('Mon avis', 'My opinion')}</b></span>${keys.map(k => `<button type="button" class="btn line av-${AV[k][0]} ${mine && mine.avis === k ? 'on' : ''}" data-av="${k}">${esc(t(AV[k][1], AV[k][2]))}</button>`).join('')}
+    <input class="i" maxlength="500" placeholder="${t('Note pour le fondateur (facultatif)', 'Note for the founder (optional)')}" value="${esc(mine ? mine.note || '' : '')}"></div></div>`;
+};
+// Une proposition (équipe ou organisation) résumée, avec les champs qui changent
+const FIELDS_SHOW = ['nom_fr', 'nom', 'organisme', 'type', 'pays', 'date_limite', 'en_continu', 'lien', 'conditions_fr', 'texte_fr', 'presentation_fr', 'destination_fr', 'public_fr', 'financement', 'secteur', 'date', 'lieu', 'prenom', 'programme'];
+const fv = v => Array.isArray(v) ? v.map(x => typeof x === 'object' ? Object.values(x).join(' · ') : x).join(', ') : typeof v === 'boolean' ? (v ? t('oui', 'yes') : t('non', 'no')) : String(v ?? '');
+function propCard(p, scam) {
+  const A = p.avant ? JSON.parse(p.avant) : {}, B = p.apres ? JSON.parse(p.apres) : {};
+  const R = RUBS[p.rubrique], lab = k => ((R && R.fields.find(f => f.n === k)) || {}).l || k;
+  const keys = p.action === 'modif' ? Object.keys(B).filter(k => fv(A[k]) !== fv(B[k])) : FIELDS_SHOW.filter(k => fv(B[k]) !== '');
+  const AL = {ajout: t('Ajout', 'Addition'), modif: t('Modification', 'Edit'), suppression: t('Retrait', 'Removal'), correction: p.inscription ? t('Nouvelle organisation', 'New organisation') : p.une ? t('Demande « À la une »', 'Featured request') : t('Correction', 'Correction')};
+  const lien = B.lien || p.org_site;
+  return `<div class="card pad pc"><div class="sm muted">${esc(AL[p.action] || p.action)} · ${esc(rubL(p.rubrique))} · ${fmtD(p.cree_le)}</div>
+    <h3>${esc(p.action === 'correction' ? (p.org || nameOf(B)) : nameOf(B) !== '—' ? nameOf(B) : nameOf(A))}</h3>
+    <p class="sm muted" style="margin:2px 0 8px">${p.org ? t('Envoyé par l’organisation', 'Sent by the organisation') + ' <b>' + esc(p.org) + '</b>' : t('Proposé par', 'Proposed by') + ' ' + esc([p.prenom, p.nom].filter(Boolean).join(' '))}</p>
+    ${p.action === 'correction' ? `<p class="sm" style="white-space:pre-wrap">${esc(p.texte || '')}</p>` : `<table class="t kv">${keys.slice(0, 12).map(k => `<tr><td>${esc(lab(k))}</td><td>${p.action === 'modif' && fv(A[k]) ? `<del>${esc(fv(A[k]).slice(0, 300))}</del><br>` : ''}${esc(fv(B[k]).slice(0, 400))}</td></tr>`).join('')}</table>${p.texte ? `<p class="sm muted">${esc(p.texte)}</p>` : ''}`}
+    ${lien ? `<p class="sm"><a href="${esc(lien)}" target="_blank" rel="noopener noreferrer">${esc(lien)}</a></p>` : ''}
+    ${avisBox('proposition', p, scam)}</div>`;
+}
+const propsList = (L, scam) => L.length ? L.map(p => propCard(p, scam)).join('') : `<div class="card pad empty">${t('Rien à relire pour le moment.', 'Nothing to review for now.')}</div>`;
+
+/* --- Responsable contenus --- */
+const CHECKS = {
+  offres: (x, td) => [!x.en_continu && x.date_limite && x.date_limite < td && ['bad', t('Date limite dépassée', 'Deadline passed')], !x.en_continu && x.date_limite >= td && x.date_limite <= plusDays(14) && ['info', t('Ferme dans moins de 14 jours', 'Closes within 14 days')], x.verifie_le && x.verifie_le < plusDays(-60) && ['warn', t('Vérifiée il y a plus de 60 jours', 'Checked over 60 days ago')]],
+  agriculture: (x, td) => CHECKS.offres(x, td),
+  bourses: (x, td) => [!x.cloturee && x.date_limite && x.date_limite < td && ['bad', t('Date dépassée : clôturer ou mettre la nouvelle date', 'Date passed: close it or set the new date')], !x.cloturee && x.date_limite >= td && x.date_limite <= plusDays(14) && ['info', t('Ferme dans moins de 14 jours', 'Closes within 14 days')], !x.lien && ['warn', t('Pas de lien officiel', 'No official link')]],
+  evenements: (x, td) => [!x.masquer && x.date && (x.date_fin || x.date) < td && ['warn', t('Événement passé : masquer ou mettre la prochaine date', 'Past event: hide it or set the next date')]],
+  concours: (x) => [!x.lien && ['warn', t('Pas de lien officiel', 'No official link')]]
+};
+async function contentChecks() {
+  const td = isoToday(), out = [];
+  for (const rub of Object.keys(CHECKS)) {
+    if (!canEdit(rub) || !RUBS[rub]) continue;
+    (await dataFile(RUBS[rub].file.replace(/^data\/|\.json$/g, ''))).forEach((x, i) => CHECKS[rub](x, td).filter(Boolean).forEach(([lv, why]) => out.push({rub, i, x, lv, why})));
+  }
+  return out;
+}
+async function pContenus() {
+  const C = await contentChecks(), P = PST.propositions || [];
+  const bad = C.filter(c => c.lv === 'bad'), warn = C.filter(c => c.lv === 'warn'), soon = C.filter(c => c.lv === 'info');
+  PTAB = ['afaire', 'bientot', 'props'].includes(PTAB) ? PTAB : 'afaire';
+  const row = c => `<div class="it"><div class="itx"><span class="pill ${c.lv}">${esc(c.why)}</span> <b>${esc(nameOf(c.x))}</b> <span class="sm muted">· ${esc(rubL(c.rub))}${c.x.date_limite ? ' · ' + dShort(c.x.date_limite) : ''}</span></div><div class="acts">${editBtn(c.rub, c.i)}</div></div>`;
+  $('#pp').innerHTML = `<div class="kpis">${kpi(bad.length, t('dates dépassées à corriger', 'past deadlines to fix'), bad.length)}${kpi(warn.length, t('fiches à revérifier', 'entries to re-check'))}${kpi(soon.length, t('ferment sous 14 jours', 'close within 14 days'))}${kpi(P.length, t('propositions à relire', 'proposals to review'))}</div>
+    ${ptabs([['afaire', t('À corriger', 'To fix'), bad.length + warn.length], ['bientot', t('Ferment bientôt', 'Closing soon'), soon.length], ['props', t('Propositions reçues', 'Proposals received'), P.length]])}
+    ${PTAB === 'props' ? propsList(P) : `<div class="card pad"><p class="sm muted" style="margin:0">${PTAB === 'bientot' ? t('À rappeler sur les réseaux et à vérifier une dernière fois.', 'To remind on social media and check one last time.') : t('Chaque correction part chez le fondateur (ou est publiée directement si vous en avez le droit).', 'Each fix goes to the founder (or is published directly if you are allowed).')}</p>
+      <div class="items">${(PTAB === 'bientot' ? soon : bad.concat(warn)).map(row).join('') || `<p class="empty">${t('Tout est à jour. Bravo !', 'Everything is up to date. Well done!')}</p>`}</div></div>`}`;
+}
+
+/* --- Community manager --- */
+const SHARE = [['offres', 'emplois', '💼'], ['bourses', 'bourses', '🎓'], ['agriculture', 'agriculture', '🌱']];
+async function shareItems() {
+  const td = isoToday(), out = [];
+  for (const [f, page, em] of SHARE) (await dataFile(f)).forEach(x => {
+    if (x.cloturee || x.masquer) return;
+    const soon = x.date_limite && x.date_limite >= td && x.date_limite <= plusDays(21), fresh = x.ajoute_le && x.ajoute_le >= plusDays(-14);
+    if (soon || fresh) out.push({x, page, em, soon, fresh});
+  });
+  return out.sort((a, b) => (a.x.date_limite || '9999').localeCompare(b.x.date_limite || '9999'));
+}
+const shareText = (s, net) => {
+  const n = nameOf(s.x), url = `${location.origin}/o/${s.page}/${slugOf(n)}`;
+  const dl = s.x.date_limite ? `${t('Date limite', 'Deadline')} : ${dShort(s.x.date_limite)}` : t('Candidatures ouvertes', 'Applications open');
+  if (net === 'wa') return `${s.em} *${n}*${s.x.organisme ? '\n' + s.x.organisme : ''}\n⏳ ${dl}\n👉 ${url}\n\n${t('Gratuit, sans intermédiaire : postulez uniquement sur la page officielle. Partagez à quelqu’un qui en a besoin.', 'Free, no middleman: apply only on the official page. Share it with someone who needs it.')}\nSYX Africa`;
+  return `${s.em} ${n}${s.x.organisme ? ' (' + s.x.organisme + ')' : ''}. ${dl}. ${t('Tous les détails et le lien officiel', 'All details and the official link')} : ${url} #SYXAfrica #JeunesseAfricaine`;
+};
+let SHN = 8;
+const slugOf = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80);
+async function pCommunity() {
+  const K = PST.chiffres || {}, S = await shareItems(), G = PST.signalements || [];
+  PTAB = ['partage', 'sig'].includes(PTAB) ? PTAB : 'partage';
+  $('#pp').innerHTML = `<div class="kpis">${kpi(K.comptes, t('membres inscrits', 'registered members'), 1)}${kpi(K.nouveaux_7j, t('nouveaux cette semaine', 'new this week'))}${kpi(K.actifs_7j, t('venus cette semaine', 'active this week'))}${kpi(K.alertes, t('abonnés aux alertes', 'alert subscribers'))}</div>
+    ${ptabs([['partage', t('À partager', 'To share'), S.length], ['sig', t('Signalements des visiteurs', 'Visitor reports'), G.length]])}
+    ${PTAB === 'sig' ? (G.length ? G.map(sigCard).join('') : `<div class="card pad empty">${t('Aucun signalement en attente.', 'No pending report.')}</div>`)
+      : `<p class="sm muted">${t('Les opportunités qui ferment dans 3 semaines ou ajoutées ces 14 derniers jours, avec un texte prêt pour WhatsApp, Facebook et LinkedIn. Le lien montre un bel aperçu et ouvre la fiche sur le site.', 'Opportunities closing within 3 weeks or added in the last 14 days, with a ready post for WhatsApp, Facebook and LinkedIn. The link shows a nice preview and opens the entry on the site.')}</p>
+      ${S.length ? S.slice(0, SHN).map((s, i) => `<div class="card pad pc"><div class="sm muted">${s.soon ? `<span class="pill warn">${t('ferme le', 'closes')} ${dShort(s.x.date_limite)}</span> ` : ''}${s.fresh ? `<span class="pill ok">${t('nouveau', 'new')}</span>` : ''}</div><h3>${esc(nameOf(s.x))}</h3>
+        <textarea class="i" readonly data-sh="${i}">${esc(shareText(s, 'wa'))}</textarea>
+        <div class="avr"><button class="btn gold" data-cp="${i}">${t('Copier le texte', 'Copy the text')}</button><a class="btn line" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(shareText(s, 'wa'))}">WhatsApp</a><a class="btn line" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(location.origin + '/o/' + s.page + '/' + slugOf(nameOf(s.x)))}">Facebook</a><a class="btn line" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(location.origin + '/o/' + s.page + '/' + slugOf(nameOf(s.x)))}">LinkedIn</a><button class="btn line" data-cpl="${i}">${t('Texte LinkedIn', 'LinkedIn text')}</button></div></div>`).join('') + (S.length > SHN ? `<p style="text-align:center"><button class="btn line" id="sh-more">${t('Voir plus', 'See more')} (${S.length - SHN})</button></p>` : '') : `<div class="card pad empty">${t('Rien de nouveau ni d’urgent à partager aujourd’hui.', 'Nothing new or urgent to share today.')}</div>`}
+      <div class="card pad"><h2 class="s">${t('Témoignages et citations', 'Testimonials and quotes')}</h2><p class="sm muted">${t('Ajoutez les réussites que les jeunes vous racontent : elles s’affichent sur l’accueil après validation.', 'Add the success stories young people share with you: they appear on the home page once approved.')}</p>${canEdit('temoignages') ? `<button class="btn line" data-go="equipe">${t('Ouvrir « Mettre à jour le site »', 'Open “Update the site”')}</button>` : ''}</div>`}`;
+  $('#pp').onclick = e => {
+    if (e.target.closest('#sh-more')) { SHN += 10; pCommunity(); return; }
+    const b = e.target.closest('[data-cp],[data-cpl]'); if (!b) return;
+    const s = S[+(b.dataset.cp ?? b.dataset.cpl)], txt = shareText(s, b.dataset.cp != null ? 'wa' : 'li');
+    navigator.clipboard.writeText(txt).then(() => { const o = b.textContent; b.textContent = t('Copié ✓', 'Copied ✓'); setTimeout(() => b.textContent = o, 1500); }).catch(() => prompt(t('Copiez ce texte :', 'Copy this text:'), txt));
+  };
+}
+const sigCard = x => `<div class="card pad pc"><div class="sm muted"><span class="pill bad">${esc(t(...(MOTIF[x.motif] || MOTIF.autre)))}</span> · ${fmtD(x.cree_le)}${x.page ? ' · ' + esc(x.page) : ''}</div><h3>${esc(x.titre)}</h3>
+  ${x.detail ? `<p class="sm" style="white-space:pre-wrap">${esc(x.detail)}</p>` : ''}${x.lien ? `<p class="sm"><a href="${esc(x.lien)}" target="_blank" rel="noopener noreferrer">${esc(x.lien)}</a></p>` : ''}
+  ${x.statut === 'nouveau' ? avisBox('signalement', x, PST.poste === 'moderation') : `<p class="sm"><span class="pill ${x.statut === 'traite' ? 'ok' : ''}">${x.statut === 'traite' ? t('traité par le fondateur', 'handled by the founder') : t('classé sans suite', 'closed')}</span>${x.message ? ' ' + esc(x.message) : ''}</p>`}</div>`;
+
+/* --- Modérateur des offres --- */
+const RISK = [
+  [/frais\s+(de\s+)?(dossier|d.inscription|de\s+traitement|de\s+formation|de\s+visa)|payer|paiement|versement|caution|western\s*union|moneygram|mobile\s*money|orange\s*money|mtn\s*money|wave\b|application fee|processing fee/i, ['Mentionne un paiement', 'Mentions a payment']],
+  [/\b[\w.+-]+@(gmail|yahoo|hotmail|outlook|live|ymail)\.[a-z.]+/i, ['Adresse e-mail gratuite (gmail, yahoo…)', 'Free e-mail address (gmail, yahoo…)']],
+  [/whatsapp|wa\.me|telegram|t\.me\//i, ['Contact par WhatsApp ou Telegram', 'Contact through WhatsApp or Telegram']],
+  [/garanti|100\s*%|sans\s+condition|sans\s+diplôme.*(salaire|visa)|visa\s+offert|billet\s+offert/i, ['Promesse trop belle', 'Too-good-to-be-true promise']]
+];
+const SHORT = /^https?:\/\/(bit\.ly|tinyurl\.com|cutt\.ly|shorturl\.at|t\.co|rb\.gy|is\.gd|forms\.gle|wa\.me|t\.me)\//i;
+async function riskScan() {
+  const out = [];
+  for (const rub of ['offres', 'emplois', 'agriculture', 'bourses']) {
+    if (!RUBS[rub]) continue;
+    (await dataFile(RUBS[rub].file.replace(/^data\/|\.json$/g, ''))).forEach((x, i) => {
+      const txt = Object.values(x).filter(v => typeof v === 'string').join(' \n ');
+      const why = RISK.filter(([re]) => re.test(txt)).map(([, l]) => t(...l));
+      if (!x.lien) why.push(t('Pas de lien officiel', 'No official link'));
+      else if (SHORT.test(x.lien)) why.push(t('Lien raccourci ou formulaire', 'Shortened link or form'));
+      else if (/^http:\/\//i.test(x.lien)) why.push(t('Lien non sécurisé (http)', 'Insecure link (http)'));
+      if (why.length) out.push({rub, i, x, why});
+    });
+  }
+  return out;
+}
+async function pModo() {
+  const P = PST.propositions || [], G = PST.signalements || [], pendG = G.filter(x => x.statut === 'nouveau'), Rk = await riskScan();
+  PTAB = ['orgs', 'sig', 'scan'].includes(PTAB) ? PTAB : 'orgs';
+  $('#pp').innerHTML = `<div class="kpis">${kpi(P.length, t('envois d’organisations à vérifier', 'organisation submissions to check'), P.length)}${kpi(pendG.length, t('offres signalées', 'reported offers'), pendG.length)}${kpi(Rk.length, t('offres en ligne à surveiller', 'live offers to watch'))}${kpi(P.filter(p => (p.avis || []).some(a => a.compte_id === PST.moi)).length, t('avis déjà donnés', 'opinions given'))}</div>
+    ${ptabs([['orgs', t('Envois des organisations', 'Organisation submissions'), P.length], ['sig', t('Signalements', 'Reports'), pendG.length], ['scan', t('Contrôle des offres en ligne', 'Live offers check'), Rk.length]])}
+    ${PTAB === 'orgs' ? `<p class="sm muted">${t('Vérifiez que l’organisation existe (site officiel, adresse professionnelle), que l’offre est gratuite et que le lien mène à la page officielle. « Arnaque probable » alerte le fondateur.', 'Check that the organisation exists (official website, business address), that the offer is free and that the link leads to the official page. “Likely scam” alerts the founder.')}</p>${propsList(P, true)}`
+      : PTAB === 'sig' ? (G.length ? G.map(sigCard).join('') : `<div class="card pad empty">${t('Aucun signalement.', 'No reports.')}</div>`)
+      : `<div class="card pad"><p class="sm muted" style="margin:0">${t('Repérage automatique de signes d’alerte dans les offres publiées. Un signe n’est pas une preuve : ouvrez la page officielle, puis corrigez la fiche ou proposez de la retirer.', 'Automatic detection of warning signs in published offers. A sign is not proof: open the official page, then fix the entry or propose removing it.')}</p>
+        <div class="items">${Rk.map(c => `<div class="it"><div class="itx"><b>${esc(nameOf(c.x))}</b> <span class="sm muted">· ${esc(rubL(c.rub))}</span><br>${c.why.map(w => `<span class="pill warn">${esc(w)}</span>`).join(' ')}</div><div class="acts">${c.x.lien ? `<a class="btn line" href="${esc(c.x.lien)}" target="_blank" rel="noopener noreferrer">${t('Ouvrir', 'Open')}</a>` : ''}${editBtn(c.rub, c.i, t('Corriger ou retirer', 'Fix or remove'))}</div></div>`).join('') || `<p class="empty">${t('Aucun signe d’alerte dans les offres en ligne.', 'No warning sign in live offers.')}</p>`}</div></div>`}`;
+}
+
+/* --- Responsable partenariats --- */
+const ETL = {a_contacter: ['à contacter', 'to contact'], contacte: ['contacté', 'contacted'], repondu: ['a répondu', 'replied'], discussion: ['en discussion', 'in discussion'], signe: ['signé', 'signed'], refuse: ['refusé', 'declined']};
+const PTYPES = {ecole: ['École', 'School'], employeur: ['Employeur', 'Employer'], sponsor: ['Sponsor', 'Sponsor'], media: ['Média', 'Media'], institution: ['Institution', 'Institution'], ong: ['ONG', 'NGO'], autre: ['Autre', 'Other']};
+function pPart() {
+  const L = PST.partenaires || [], P = PST.propositions || [], td = isoToday();
+  const due = L.filter(x => x.relance && x.relance <= td && !['signe', 'refuse'].includes(x.statut));
+  PTAB = ['relances', 'tous', 'orgs'].includes(PTAB) ? PTAB : 'relances';
+  const list = PTAB === 'relances' ? due : L;
+  $('#pp').innerHTML = `<div class="kpis">${kpi(due.length, t('relances à faire', 'follow-ups due'), due.length)}${kpi(L.filter(x => ['contacte', 'repondu', 'discussion'].includes(x.statut)).length, t('en cours', 'in progress'))}${kpi(L.filter(x => x.statut === 'signe').length, t('partenaires signés', 'signed partners'))}${kpi(P.length, t('organisations à examiner', 'organisations to review'))}</div>
+    ${ptabs([['relances', t('Relances du jour', 'Today’s follow-ups'), due.length], ['tous', t('Tous les partenaires', 'All partners'), L.length], ['orgs', t('Organisations et « À la une »', 'Organisations and featured'), P.length]])}
+    ${PTAB === 'orgs' ? propsList(P) : `<div class="card pad"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><p class="sm muted" style="margin:0">${t('Le fondateur voit tout ce que vous notez ici. Lui seul marque un partenariat « signé » et suit les montants.', 'The founder sees everything you note here. Only the founder marks a partnership as “signed” and follows the amounts.')}</p><button class="btn gold" id="pa-add">+ ${t('Ajouter un partenaire', 'Add a partner')}</button></div><div id="pa-f"></div>
+      <div class="items">${list.map(x => `<div class="it"><div class="itx"><b>${esc(x.nom)}</b> <span class="pill ${x.statut === 'signe' ? 'ok' : x.statut === 'refuse' ? 'bad' : x.relance && x.relance <= td ? 'warn' : ''}">${esc(t(...(ETL[x.statut] || ETL.a_contacter)))}</span><br><span class="sm muted">${esc(t(...(PTYPES[x.type] || PTYPES.autre)))}${x.contact ? ' · ' + esc(x.contact) : ''}${x.prochaine_action ? ' · ' + esc(x.prochaine_action) : ''}${x.relance ? ' · ' + t('relance', 'follow-up') + ' ' + dShort(x.relance) : ''}</span></div><div class="acts">${x.email ? `<a class="btn line" href="mailto:${esc(x.email)}">${t('Écrire', 'E-mail')}</a>` : ''}<button class="btn line" data-pe="${x.id}">${t('Modifier', 'Edit')}</button></div></div>`).join('') || `<p class="empty">${PTAB === 'relances' ? t('Aucune relance prévue aujourd’hui.', 'No follow-up due today.') : t('Aucun partenaire pour le moment.', 'No partner yet.')}</p>`}</div></div>`}`;
+  const form = x => {
+    x = x || {};
+    const locked = x.statut === 'signe';
+    $('#pa-f').innerHTML = `<form class="card pad" id="paf" style="margin-top:12px"><h2 class="s">${x.id ? esc(x.nom) : t('Nouveau partenaire', 'New partner')}</h2>
+      <div class="grid2"><label class="f">${t('Nom', 'Name')}<input class="i" name="nom" required value="${esc(x.nom || '')}"></label>
+      <label class="f">${t('Type', 'Type')}<select class="i" name="type">${Object.entries(PTYPES).map(([k, l]) => `<option value="${k}" ${x.type === k ? 'selected' : ''}>${esc(t(...l))}</option>`).join('')}</select></label>
+      <label class="f">${t('Personne à contacter', 'Contact person')}<input class="i" name="contact" value="${esc(x.contact || '')}"></label>
+      <label class="f">${t('E-mail', 'E-mail')}<input class="i" type="email" name="email" value="${esc(x.email || '')}"></label>
+      <label class="f">${t('Téléphone', 'Phone')}<input class="i" name="telephone" value="${esc(x.telephone || '')}"></label>
+      <label class="f">${t('Pays', 'Country')}<input class="i" name="pays" value="${esc(x.pays || '')}"></label>
+      <label class="f">${t('Étape', 'Stage')}<select class="i" name="statut" ${locked ? 'disabled' : ''}>${Object.entries(ETL).filter(([k]) => locked || k !== 'signe').map(([k, l]) => `<option value="${k}" ${x.statut === k ? 'selected' : ''}>${esc(t(...l))}</option>`).join('')}</select></label>
+      <label class="f">${t('Date de relance', 'Follow-up date')}<input class="i" type="date" name="relance" value="${esc(x.relance || '')}"></label></div>
+      <label class="f">${t('Prochaine action', 'Next action')}<input class="i" name="prochaine_action" maxlength="200" value="${esc(x.prochaine_action || '')}"></label>
+      <label class="f">${t('Notes', 'Notes')}<textarea class="i" name="notes">${esc(x.notes || '')}</textarea></label>
+      <div class="avr"><button class="btn gold">${t('Enregistrer', 'Save')}</button><button type="button" class="btn line" id="paf-x">${t('Annuler', 'Cancel')}</button></div><div class="msg" id="paf-m"></div></form>`;
+    $('#paf-x').onclick = () => $('#pa-f').innerHTML = '';
+    $('#paf').onsubmit = async e => {
+      e.preventDefault();
+      const body = Object.fromEntries(new FormData(e.target)); body.quoi = 'partenaire'; if (x.id) body.id = x.id; if (locked) body.statut = 'signe';
+      const r = await api('equipe/poste', body);
+      if (r.s !== 200) return say($('#paf-m'), 'bad', r.j.erreur === 'signe' ? t('Seul le fondateur marque un partenariat « signé ».', 'Only the founder marks a partnership as “signed”.') : errText(r.j));
+      redraw();
+    };
+    $('#paf').scrollIntoView({block: 'center'});
+  };
+  if ($('#pa-add')) { $('#pa-add').onclick = () => form(); $('#pp').onclick = e => { const b = e.target.closest('[data-pe]'); if (b) form(L.find(x => x.id === +b.dataset.pe)); }; }
+}
+
+/* --- Coordinateur des ambassadeurs --- */
+const FORML = {nom: ['Nom complet', 'Full name'], pays: ['Pays et ville', 'Country and city'], communaute: ['Université, école ou communauté', 'University, school or community'], reseaux: ['Réseaux', 'Networks'], telephone: ['Téléphone', 'Phone'], motivation: ['Motivation', 'Motivation'], promotion: ['Comment faire connaître le site', 'How to promote the site'], disponibilite: ['Disponibilité', 'Availability'], langue_documents: ['Langue des documents', 'Document language']};
+const CTYPE = {contribution: ['Contribution', 'Contribution'], organisation: ['Organisation inscrite', 'Organisation signed up'], partenariat: ['Partenariat', 'Partnership']};
+function pAmbas() {
+  const C = PST.candidatures || [], K = PST.contributions || [], R = PST.classement || [];
+  PTAB = ['cand', 'actions', 'classement'].includes(PTAB) ? PTAB : 'cand';
+  $('#pp').innerHTML = `<div class="kpis">${kpi(C.length, t('candidatures à lire', 'applications to read'), C.length)}${kpi(K.length, t('actions à vérifier', 'actions to check'))}${kpi(R.filter(a => a.statut === 'accepte').length, t('ambassadeurs actifs', 'active ambassadors'))}${kpi(R.reduce((n, a) => n + a.actifs, 0), t('filleuls actifs au total', 'active referrals in total'))}</div>
+    ${ptabs([['cand', t('Candidatures', 'Applications'), C.length], ['actions', t('Actions déclarées', 'Declared actions'), K.length], ['classement', t('Classement', 'Ranking'), 0]])}
+    ${PTAB === 'cand' ? (C.length ? C.map(a => `<div class="card pad pc"><div class="sm muted">${t('Candidature du', 'Applied on')} ${fmtD(a.candidate_le)}${a.pays ? ' · ' + esc(country(a.pays)) : ''}</div><h3>${esc(a.formulaire.nom || [a.prenom, a.nom].filter(Boolean).join(' '))}</h3><p class="sm muted" style="margin:0 0 8px">${esc(a.email)}</p>
+        <table class="t kv">${Object.entries(a.formulaire).map(([k, v]) => `<tr><td>${esc(FORML[k] ? t(...FORML[k]) : k)}</td><td style="white-space:pre-wrap">${esc(v)}</td></tr>`).join('')}</table>${avisBox('candidature', a)}</div>`).join('') : `<div class="card pad empty">${t('Aucune candidature en attente.', 'No pending application.')}</div>`)
+    : PTAB === 'actions' ? (K.length ? K.map(c => `<div class="card pad pc"><div class="sm muted">${esc(t(...(CTYPE[c.type] || CTYPE.contribution)))} · ${fmtD(c.cree_le)}</div><h3>${esc([c.prenom, c.nom].filter(Boolean).join(' '))}</h3><p class="sm" style="white-space:pre-wrap">${esc(c.description)}</p>${c.lien ? `<p class="sm"><a href="${esc(c.lien)}" target="_blank" rel="noopener noreferrer">${esc(c.lien)}</a></p>` : ''}${avisBox('contribution', c)}</div>`).join('') : `<div class="card pad empty">${t('Aucune action à vérifier.', 'No action to check.')}</div>`)
+    : `<div class="card pad"><table class="t"><tr><th>#</th><th>${t('Ambassadeur', 'Ambassador')}</th><th style="text-align:right">${t('Points', 'Points')}</th><th style="text-align:right">${t('Actifs', 'Active')}</th><th style="text-align:right">${t('Confirmés', 'Confirmed')}</th><th>${t('Niveau', 'Level')}</th></tr>${R.map((a, i) => `<tr><td>${i + 1}</td><td><b>${esc([a.prenom, a.nom].filter(Boolean).join(' '))}</b>${a.statut === 'suspendu' ? ` <span class="pill bad">${t('suspendu', 'suspended')}</span>` : ''}<br><span class="sm muted">${esc(a.code || '')} · ${esc(country(a.pays))} · ${a.mois} ${t('mois', 'months')}${a.email ? ' · ' + esc(a.email) : ''}</span></td><td style="text-align:right"><b>${nf(a.points)}</b></td><td style="text-align:right">${a.actifs}</td><td style="text-align:right">${a.confirmes}</td><td class="sm">${esc(a.niveau || '—')}</td></tr>`).join('') || `<tr><td colspan="6" class="empty">${t('Aucun ambassadeur pour le moment.', 'No ambassador yet.')}</td></tr>`}</table></div>`}`;
 }
 
 window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (h && h !== TAB && STATE === 'in') { TAB = h; render(); } });
