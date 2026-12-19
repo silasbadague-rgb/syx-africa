@@ -1,9 +1,9 @@
 // Enquête étudiants (page /enquete) : un visiteur envoie ses réponses, gardées dans la base D1.
 // Les questions sont décrites dans /enquete/questions.json : seules les réponses prévues y sont acceptées.
 // Les réponses se consultent et se téléchargent en Excel dans /admin, onglet « Enquête étudiants ».
-// POST /api/enquete {langue, reponses: {q1: 'TD', q5: ['maths', 'svt'], q14: '...'}}
+// POST /api/enquete {langue, reponses: {q1: 'TD', q5: ['maths', 'svt'], q14: '...', q21: 'awa@exemple.com'}}
 
-import {json, ensure, readBody, now, today, sha, clean, cleanLong, logJ} from './_base.js';
+import {json, ensure, readBody, now, today, sha, clean, cleanLong, validEmail, logJ} from './_base.js';
 
 const TABLE = [
   `CREATE TABLE IF NOT EXISTS enquete (
@@ -32,6 +32,8 @@ export const cleanAnswers = (Q, raw) => {
       x = a.length ? a : undefined;
     } else if (q.type === 'scale') { const n = Number(v); x = Number.isInteger(n) && n >= 1 && n <= 5 ? n : undefined; }
     else if (q.type === 'text') x = cleanLong(v, 3000) || undefined;
+    else if (q.type === 'email') { const e = clean(v, 200).toLowerCase(); x = validEmail(e) ? e : undefined; }
+    else if (q.type === 'tel') { const n = clean(v, 40); x = /^\+?[\d\s().-]{6,30}$/.test(n) ? n : undefined; }
     else x = clean(v, 200) || undefined;
     if (x !== undefined) out[q.id] = x; else if (q.req) missing.push(q.id);
   }
@@ -49,7 +51,10 @@ export async function onRequestPost({request, env}) {
   const visiteur = await sha((request.headers.get('cf-connecting-ip') || '') + '|enquete|' + today());
   const n = await env.DB.prepare('SELECT COUNT(*) AS n FROM enquete WHERE visiteur = ?').bind(visiteur).first();
   if ((n && n.n) >= 8) return json({erreur: 'trop'}, 429); // un même réseau (cybercafé, campus) peut répondre plusieurs fois, pas sans limite
-  const contact = rep.q20 || null; delete rep.q20; // le contact est rangé à part, pour pouvoir partager les réponses sans lui
+  // Prénom, e-mail et WhatsApp sont rangés à part, pour pouvoir partager les réponses sans eux
+  const c = {prenom: rep.q20, email: rep.q21, whatsapp: rep.q22};
+  ['q20', 'q21', 'q22'].forEach(k => delete rep[k]);
+  const contact = c.prenom || c.email || c.whatsapp ? JSON.stringify(c) : null;
   await env.DB.prepare('INSERT INTO enquete (cree_le, jour, langue, pays, reponses, contact, visiteur, version) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')
     .bind(now(), today(), b.langue === 'en' ? 'en' : 'fr', rep.q1 || null, JSON.stringify(rep), contact, visiteur, Q.version || 1).run();
   await logJ(env, 'Visiteur', 'Réponse à l\'enquête', rep.q1 || '');
