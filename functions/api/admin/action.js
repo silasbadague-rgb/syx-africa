@@ -5,8 +5,9 @@
 //  attestation   délivrer une attestation (niveau) ou l'annuler
 //  equipe        donner, modifier ou retirer un accès à des rubriques
 //  proposition   publier ou refuser une proposition de modification
+//  signalement   clore un signalement d'offre (traité : l'offre a été corrigée ou retirée ; classé : sans suite)
 
-import {json, ensure, adminCheck, readBody, now, clean, randCode, sendMail, rubriques, CORRECTIONS, canPublish, publishChange, applyProposal, logJ} from '../_base.js';
+import {json, ensure, adminCheck, readBody, now, clean, randCode, sendMail, rubriques, CORRECTIONS, canPublish, publishChange, applyProposal, logJ, POSTES} from '../_base.js';
 
 const ROLES = ['contributeur', 'gestionnaire'];
 
@@ -84,16 +85,18 @@ export async function onRequestPost({request, env}) {
       const c = b.id ? await compte(b.id) : await DB.prepare('SELECT * FROM comptes WHERE email = ?').bind(clean(b.email, 254).toLowerCase()).first();
       if (!c) return json({erreur: 'compte-inconnu'}, 404);
       const R = await rubriques(env, request);
+      // Un poste (Responsable contenus, Modérateur…) ouvre son tableau de bord dans /espace ; les rubriques restent au choix du fondateur
+      const poste = POSTES[b.poste] ? b.poste : null;
       const rubs = (Array.isArray(b.rubriques) ? b.rubriques : []).filter(r => r === '*' || R[r] || CORRECTIONS[r]);
       const role = ROLES.includes(b.role) ? b.role : 'contributeur', mode = b.mode === 'directe' ? 'directe' : 'validation';
-      if (!rubs.length) return json({erreur: 'rubriques'}, 400);
+      if (!rubs.length && !poste) return json({erreur: 'rubriques'}, 400);
       const prev = await DB.prepare('SELECT 1 FROM equipe WHERE compte_id = ?').bind(c.id).first();
-      await DB.prepare(`INSERT INTO equipe (compte_id, role, rubriques, mode, ajoute_le, note) VALUES (?, ?, ?, ?, ?, ?)
-        ON CONFLICT(compte_id) DO UPDATE SET role = excluded.role, rubriques = excluded.rubriques, mode = excluded.mode, note = excluded.note`)
-        .bind(c.id, role, JSON.stringify(rubs), mode, t, msg || null).run();
-      await J(prev ? 'Accès modifié' : 'Accès donné', `${c.prenom} (${c.email}) · ${role} · ${rubs.join(', ')} · ${mode}`);
+      await DB.prepare(`INSERT INTO equipe (compte_id, role, rubriques, mode, ajoute_le, note, poste) VALUES (?, ?, ?, ?, ?, ?, ?)
+        ON CONFLICT(compte_id) DO UPDATE SET role = excluded.role, rubriques = excluded.rubriques, mode = excluded.mode, note = excluded.note, poste = excluded.poste`)
+        .bind(c.id, role, JSON.stringify(rubs), mode, t, msg || null, poste).run();
+      await J(prev ? 'Accès modifié' : 'Accès donné', `${c.prenom} (${c.email}) · ${poste ? POSTES[poste].label + ' · ' : ''}${role} · ${rubs.join(', ') || 'aucune rubrique'} · ${mode}`);
       if (!prev) await sendMail(env, c.email, 'Vous rejoignez l\'équipe SYX Africa',
-        `Bonjour ${c.prenom},\n\nLe fondateur de SYX Africa vous donne accès à la mise à jour de certaines rubriques du site.${msg ? '\n\n' + msg : ''}\n\nOuvrez votre espace pour commencer : ${site}/espace/`);
+        `Bonjour ${c.prenom},\n\n${poste ? `Le fondateur de SYX Africa vous confie le poste « ${POSTES[poste].label} ». Votre tableau de bord vous attend dans « Mon poste ».` : 'Le fondateur de SYX Africa vous donne accès à la mise à jour de certaines rubriques du site.'}${msg ? '\n\n' + msg : ''}\n\nOuvrez votre espace pour commencer : ${site}/espace/`);
       return json({ok: true});
     }
     case 'proposition': {
@@ -119,6 +122,13 @@ export async function onRequestPost({request, env}) {
         } catch (e) { return json({erreur: 'publication', detail: e.message}, 502); }
       }
       break;
+    }
+    case 'signalement': {
+      const to = b.decision === 'traite' ? 'traite' : b.decision === 'classe' ? 'classe' : null;
+      if (!to) break;
+      await DB.prepare("UPDATE signalements SET statut = ?, decide_le = ?, message = ? WHERE id = ?").bind(to, t, msg || null, b.id).run();
+      await J(to === 'traite' ? 'Signalement traité' : 'Signalement classé', `n° ${b.id}${msg ? ' · ' + msg : ''}`);
+      return json({ok: true});
     }
   }
   return json({erreur: 'action'}, 400);

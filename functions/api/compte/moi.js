@@ -2,7 +2,7 @@
 // (filleuls par état et par catégorie, points, niveaux, contributions et attestations).
 // GET pour lire, POST pour modifier son profil.
 
-import {json, ensure, readBody, readSession, now, today, clean, CATEGORIES, ambRules, FILLEULS_SQL, PENDING_SQL, summarize} from '../_base.js';
+import {json, ensure, readBody, readSession, now, today, clean, CATEGORIES, ambRules, FILLEULS_SQL, PENDING_SQL, summarize, POSTES} from '../_base.js';
 
 export async function onRequestGet({request, env}) {
   if (!env.DB) return json({erreur: 'sans-base'}, 503);
@@ -35,10 +35,10 @@ export async function onRequestGet({request, env}) {
       out.ambassadeur.attestations = a.results;
     }
   }
-  const eq = await env.DB.prepare('SELECT role, rubriques, mode FROM equipe WHERE compte_id = ?').bind(me.id).first();
+  const eq = await env.DB.prepare('SELECT role, rubriques, mode, poste FROM equipe WHERE compte_id = ?').bind(me.id).first();
   if (eq) {
     const props = await env.DB.prepare('SELECT id, rubrique, action, apres, texte, statut, cree_le, decide_le, message FROM propositions WHERE compte_id = ? ORDER BY cree_le DESC LIMIT 60').bind(me.id).all();
-    out.equipe = {role: eq.role, rubriques: JSON.parse(eq.rubriques || '[]'), mode: eq.mode, propositions: props.results};
+    out.equipe = {poste: POSTES[eq.poste] ? eq.poste : null, poste_label: POSTES[eq.poste] ? POSTES[eq.poste].label : null, role: eq.role, rubriques: JSON.parse(eq.rubriques || '[]'), mode: eq.mode, propositions: props.results};
   }
   return json(out);
 }

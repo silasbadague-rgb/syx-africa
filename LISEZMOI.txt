@@ -33,7 +33,7 @@ logo-syx-africa.svg / .png / -blanc.png
   Le logo officiel, en bleu et en blanc.
 
 sw.js / manifest.webmanifest / icons/
-  La lecture hors connexion et l'installation sur l'écran d'accueil du téléphone (« Installer l'application »). Si le réseau ne répond pas en 4 secondes, la page s'ouvre depuis le téléphone puis se met à jour toute seule. Les contenus de data/ sont toujours relus en priorité sur Internet, donc vos ajouts apparaissent tout de suite. Si vous changez la mise en page (index.html ou jeunes.js), augmentez le numéro de "syx-africa-v20" dans sw.js (v21, v22…) pour que les visiteurs reçoivent la nouvelle version.
+  La lecture hors connexion et l'installation sur l'écran d'accueil du téléphone (« Installer l'application »). Si le réseau ne répond pas en 4 secondes, la page s'ouvre depuis le téléphone puis se met à jour toute seule. Les contenus de data/ sont toujours relus en priorité sur Internet, donc vos ajouts apparaissent tout de suite. Si vous changez la mise en page (index.html ou jeunes.js), augmentez le numéro de "syx-africa-v24" dans sw.js (v25, v26…) pour que les visiteurs reçoivent la nouvelle version.
 
 jeunes.js
   Les liens directs vers une offre partagée, la fiche qui s'ouvre à l'arrivée, les alertes personnalisées, le bloc « Pour vous » et les témoignages de l'accueil, l'installation de l'application et le bandeau « hors connexion ».
@@ -179,6 +179,16 @@ Dans Cloudflare, projet Pages du site :
 3. Deployments > relancer le dernier déploiement. Les tables se créent toutes seules.
 4. Ouvrez /admin, tapez votre ADMIN_KEY dans la section Audience : les statistiques et les membres s'affichent.
 Pour donner un accès à quelqu'un : la personne crée son compte sur /espace, puis dans /admin > Membres et équipe > Équipe et accès, vous tapez son e-mail et cochez ses rubriques.
+
+L'espace équipe : un tableau de bord par poste
+  Dans Équipe et accès, choisissez aussi le poste de la personne. Elle trouve alors « Mon poste » dans son espace :
+  - Responsable contenus : dates limites dépassées, fiches à revérifier, offres qui ferment sous 14 jours, propositions reçues à relire.
+  - Community manager : textes prêts à partager (WhatsApp, Facebook, LinkedIn) pour les offres nouvelles ou qui ferment bientôt, chiffres de la communauté, signalements.
+  - Responsable partenariats : suivi des entreprises, écoles et sponsors (sans les montants), relances du jour, avis sur les nouvelles organisations et les demandes « À la une ». Seul vous marquez un partenariat « signé ».
+  - Coordinateur des ambassadeurs : candidatures, actions déclarées et classement.
+  - Modérateur des offres : envois des organisations, offres signalées par les visiteurs (bouton « Signaler cette offre » de la fiche), et repérage automatique des signes d'arnaque dans les offres en ligne.
+  Chaque poste donne un avis (Favorable, À revoir, Défavorable, Arnaque probable) que vous voyez sur chaque carte de « Propositions à valider », « Candidatures », « Actions déclarées » et « Offres signalées ». La décision reste la vôtre. Personne de l'équipe ne voit vos revenus, vos abonnés Premium ni vos réglages.
+  Fichiers : functions/api/equipe/poste.js (le tableau de bord), functions/api/signaler.js (les signalements), POSTES dans functions/api/_base.js (la liste des postes et leurs rubriques par défaut).
 
 L'espace des organisations (/entreprises/)
 ------------------------------------------

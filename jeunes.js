@@ -47,7 +47,11 @@
 .alf .syx-ok{background:#e9f6ee;border-left:4px solid #1f8f4e;padding:12px 14px;border-radius:8px;color:#14532d}
 .syx-wa-btn{display:inline-flex;gap:8px;align-items:center;background:#1f8f4e!important;color:#fff!important;border-color:#1f8f4e!important}
 .ft-app{margin-top:14px}.ft-app button{font:inherit;font-weight:700;background:#fff;color:#102653;border:0;border-radius:999px;padding:9px 16px;cursor:pointer}
-body.lite .syx-tem figcaption img.ph{display:none}`;
+body.lite .syx-tem figcaption img.ph{display:none}
+.syx-sig-b{background:none;border:0;padding:0;font:inherit;color:#9a2b1d;text-decoration:underline;cursor:pointer}
+.syx-sig{display:grid;gap:10px;margin-top:10px;background:#fbf6f4;border-radius:12px;padding:14px}.syx-sig.hide{display:none}
+.syx-sig label{display:grid;gap:4px;font-size:14px;font-weight:600}.syx-sig select,.syx-sig textarea,.syx-sig input{font:inherit;font-weight:400;padding:8px 10px;border:1px solid #d9cfc2;border-radius:8px;background:#fff}
+.syx-sig .syx-hp{position:absolute;left:-9999px;width:1px;height:1px}.syx-sig-m{margin:0;font-size:14px}`;
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   /* ---------- langue demandée par un lien partagé (?lang=en) ---------- */
@@ -82,8 +86,23 @@ body.lite .syx-tem figcaption img.ph{display:none}`;
     const d = document.createElement('div'); d.className = 'syx-pop'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', name);
     d.innerHTML = `<div><button type="button" class="x" aria-label="${L('Fermer', 'Close')}">×</button><p class="k">${esc(T(it.k))}${it.org ? ' · ' + esc(it.org) : ''}</p><h2>${esc(name)}</h2>${dl ? `<p class="dl">${L('Date limite', 'Deadline')} : ${esc(dl)}${it.dl < today() ? ' · ' + L('clôturée', 'closed') : ''}</p>` : ''}${it.d ? `<p>${esc(T(it.d))}</p>` : ''}
       <div class="acts">${it.u ? `<a class="btn" href="${esc(it.u)}" target="_blank" rel="noopener">${L('Page officielle', 'Official page')} ↗</a>` : ''}<button type="button" class="btn ghost" data-close>${L('Voir toute la liste', 'See the whole list')}</button></div>
-      ${true ? shareBar(name, page, it.dl) : ''}<p class="muted" style="font-size:13px;margin-top:14px">${L('SYX Africa est gratuit et ne demande jamais d’argent. Postulez uniquement sur la page officielle.', 'SYX Africa is free and never asks for money. Apply only on the official page.')}</p></div>`;
-    d.addEventListener('click', e => { if (e.target === d || e.target.closest('.x,[data-close]')) { closePop(); if (/\//.test(location.hash)) history.replaceState(null, '', '#' + page); } });
+      ${true ? shareBar(name, page, it.dl) : ''}<p class="muted" style="font-size:13px;margin-top:14px">${L('SYX Africa est gratuit et ne demande jamais d’argent. Postulez uniquement sur la page officielle.', 'SYX Africa is free and never asks for money. Apply only on the official page.')}</p>
+      ${hosted ? `<p style="font-size:13px;margin:6px 0 0"><button type="button" class="syx-sig-b" data-sig>${L('Signaler cette offre (arnaque, argent demandé, lien cassé…)', 'Report this offer (scam, money requested, broken link…)')}</button></p>
+      <form class="syx-sig hide" novalidate><label>${L('Que se passe-t-il ?', 'What is wrong?')}<select name="motif">${[['arnaque', 'Arnaque ou faux recruteur', 'Scam or fake recruiter'], ['argent', 'On me demande de l’argent', 'I am asked for money'], ['lien', 'Lien cassé ou faux', 'Broken or fake link'], ['expiree', 'Offre expirée', 'Expired offer'], ['erreur', 'Information fausse', 'Wrong information'], ['autre', 'Autre', 'Other']].map(([v, f, e]) => `<option value="${v}">${L(f, e)}</option>`).join('')}</select></label>
+        <label>${L('Détails (facultatif)', 'Details (optional)')}<textarea name="detail" maxlength="1500" rows="3"></textarea></label>
+        <label>${L('Votre e-mail ou WhatsApp, si vous voulez une réponse (facultatif)', 'Your e-mail or WhatsApp, if you want an answer (optional)')}<input name="contact" maxlength="120"></label>
+        <input name="site" class="syx-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn" type="submit">${L('Envoyer le signalement', 'Send the report')}</button><p class="syx-sig-m" role="status"></p></form>` : ''}</div>`;
+    const sf = d.querySelector('.syx-sig');
+    if (sf) sf.addEventListener('submit', e => {
+      e.preventDefault();
+      const f = new FormData(sf), m = sf.querySelector('.syx-sig-m'), btn = sf.querySelector('button');
+      btn.disabled = true;
+      fetch('api/signaler', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({page, titre: name, lien: it.u || '', motif: f.get('motif'), detail: f.get('detail'), contact: f.get('contact'), site: f.get('site')})})
+        .then(r => { m.textContent = r.ok ? L('Merci ! Notre équipe vérifie cette offre.', 'Thank you! Our team is checking this offer.') : L('Envoi impossible pour le moment. Réessayez plus tard.', 'Could not send right now. Please try again later.'); if (!r.ok) btn.disabled = false; else sf.querySelectorAll('select,textarea,input,button').forEach(x => x.disabled = true); })
+        .catch(() => { m.textContent = L('Pas de connexion. Réessayez plus tard.', 'No connection. Please try again later.'); btn.disabled = false; });
+    });
+    d.addEventListener('click', e => { const sb = e.target.closest('[data-sig]'); if (sb && sf) { sf.classList.toggle('hide'); return; } if (e.target === d || e.target.closest('.x,[data-close]')) { closePop(); if (/\//.test(location.hash)) history.replaceState(null, '', '#' + page); } });
     document.body.appendChild(d); document.addEventListener('keydown', escKey);
     const b = d.querySelector('.x'); if (b) b.focus();
   };
