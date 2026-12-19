@@ -161,6 +161,37 @@ collections:
               - {name: lien, label: "Lien officiel", widget: string}
               - {name: annee_dates, label: "Année des dates", widget: number, value_type: int, required: false, hint: "L'année de la session dont viennent les dates. Une fois cette année ou la date des épreuves passée, le site affiche tout seul « Dates à titre indicatif, communiqué de l'année suivante en attente »."}
               - {name: lien_communique, label: "Lien du communiqué officiel", widget: string, required: false}
+  - name: evenements
+    label: "Journées et portes ouvertes"
+    description: "Journées internationales et nationales, portes ouvertes des écoles et universités, et événements des organisations (Banque mondiale, ONU…). Une journée qui revient chaque année à la même date se remplit avec « Jour fixe » : elle passe toute seule à l'année suivante. Un événement daté qui est passé reste affiché comme « rendez-vous annuel, date à confirmer » : remplacez sa date dès que la nouvelle est annoncée."
+    files:
+      - name: evenements
+        label: "Journées et portes ouvertes"
+        file: data/evenements.json
+        fields:
+          - name: liste
+            label: "Événements"
+            widget: list
+            summary: "{{fields.nom_fr}}"
+            label_singular: "événement"
+            fields:
+              - {name: type, label: "Type", widget: select, options: [{label: "Journée internationale", value: "internationale"}, {label: "Fête ou journée nationale", value: "nationale"}, {label: "Portes ouvertes d'une école ou université", value: "portes_ouvertes"}, {label: "Organisation ou entreprise (portes ouvertes, forum, sommet)", value: "organisation"}]}
+              - {name: nom_fr, label: "Nom (français)", widget: string}
+              - {name: nom_en, label: "Nom (anglais)", widget: string, required: false}
+              - {name: jour, label: "Jour fixe chaque année (MM-JJ)", widget: string, required: false, hint: "Pour une journée qui tombe chaque année à la même date, par exemple 08-12 pour le 12 août. Laissez vide pour un événement daté."}
+              - {name: date, label: "Date (début)", widget: datetime, format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false, picker_utc: true, required: false}
+              - {name: date_fin, label: "Date de fin", widget: datetime, format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false, picker_utc: true, required: false, hint: "Seulement si l'événement dure plusieurs jours."}
+              - {name: periode_fr, label: "Période habituelle (français)", widget: string, required: false, hint: "Par exemple « Fin février chaque année ». Affichée quand la prochaine date n'est pas encore connue."}
+              - {name: periode_en, label: "Période habituelle (anglais)", widget: string, required: false}
+              - {name: pays, label: "Pays (code à deux lettres). Vide = toute l'Afrique ou le monde", widget: string, required: false}
+              - {name: lieu, label: "Lieu", widget: string, required: false}
+              - {name: organisateur, label: "Organisateur", widget: string, required: false}
+              - {name: texte_fr, label: "Description (français)", widget: text, required: false}
+              - {name: texte_en, label: "Description (anglais)", widget: text, required: false, hint: "Laissez vide pour reprendre le texte français."}
+              - {name: lien, label: "Page officielle", widget: string, required: false}
+              - {name: lien_inscription, label: "Lien pour s'inscrire", widget: string, required: false, hint: "Affiche un bouton « S'inscrire »."}
+              - {name: inscription, label: "Accès", widget: select, required: false, options: [{label: "Entrée libre, sans inscription", value: "libre"}, {label: "Inscription ou candidature obligatoire", value: "requise"}]}
+              - {name: masquer, label: "Masquer sur le site", widget: boolean, default: false, required: false}
   - name: agriculture
     label: "Agriculture : opportunités vérifiées"
     description: "Subventions (non remboursables), prêts (à rembourser), concours, incubateurs, formations, bourses et stages agricoles. Une opportunité dont la date limite est passée part toute seule dans les archives."
