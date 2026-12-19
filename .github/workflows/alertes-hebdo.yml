@@ -1,0 +1,51 @@
+# Alerte hebdomadaire des nouvelles opportunités.
+# Chaque matin, ce robot demande au site d'envoyer les e-mails d'alerte (Brevo) aux inscrits qui n'en ont pas reçu
+# depuis une semaine. Chaque inscrit reçoit donc au plus un e-mail par semaine, et seulement s'il y a du nouveau.
+# Au plus 200 e-mails par matin (5 paquets de 40), pour rester sous la limite gratuite de Brevo (300 par jour, codes de connexion compris) :
+# s'il y a plus d'inscrits, les suivants sont servis le lendemain.
+#
+# Réglage à faire une seule fois sur GitHub (Settings > Secrets and variables > Actions) :
+#   Secret    SYX_ADMIN_KEY  la même valeur que ADMIN_KEY dans Cloudflare
+#   Variable  SITE_URL       facultative, l'adresse du site (par défaut https://syx-africa.pages.dev)
+name: Alertes hebdomadaires
+
+on:
+  schedule:
+    - cron: '0 7 * * *' # tous les jours à 7 h UTC (8 h à Douala, Lagos et N'Djamena, 9 h à Johannesburg)
+  workflow_dispatch: {}
+
+permissions: {}
+
+jobs:
+  envoyer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Envoyer les alertes du jour
+        env:
+          CLE: ${{ secrets.SYX_ADMIN_KEY }}
+          SITE: ${{ vars.SITE_URL || 'https://syx-africa.pages.dev' }}
+        run: |
+          if [ -z "$CLE" ]; then
+            echo "::warning::Ajoutez le secret SYX_ADMIN_KEY (la valeur de ADMIN_KEY dans Cloudflare) pour activer les alertes automatiques."
+            exit 0
+          fi
+          # Par paquets de 40 : une fonction Cloudflare gratuite ne peut faire qu'une cinquantaine d'appels sortants à la fois.
+          total=0
+          for tour in 1 2 3 4 5; do
+            code=$(curl -sS -o reponse.json -w '%{http_code}' --max-time 120 -X POST "${SITE%/}/api/alertes/envoi" \
+              -H "x-cle-admin: $CLE" -H 'content-type: application/json' \
+              -d '{"action":"envoyer","hebdo":true,"max":40}')
+            cat reponse.json; echo
+            case "$code" in
+              200) ;;
+              401) echo "::error::Clé refusée : SYX_ADMIN_KEY doit être identique à ADMIN_KEY dans Cloudflare."; exit 1 ;;
+              503) echo "::error::Le site n'est pas prêt pour l'envoi (base DB, ADMIN_KEY, BREVO_API_KEY ou MAIL_FROM manquant dans Cloudflare)."; exit 1 ;;
+              *) echo "::error::Réponse inattendue du site ($code)."; exit 1 ;;
+            esac
+            envoyes=$(jq -r '.envoyes // 0' reponse.json); restants=$(jq -r '.restants // 0' reponse.json)
+            total=$((total + envoyes))
+            if [ "$restants" = 0 ] || [ "$envoyes" = 0 ]; then break; fi
+          done
+          echo "E-mails envoyés ce matin : $total"
+          echo "### $total e-mail(s) d'alerte envoyé(s)" >> "$GITHUB_STEP_SUMMARY"
