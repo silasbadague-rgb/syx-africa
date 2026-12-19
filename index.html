@@ -5072,7 +5072,7 @@ $('#ask').addEventListener('submit', async e => {
   /* si l'ancien message est resté collé devant le nouveau, on ne garde que le nouveau */
   if (lastAsk && q !== lastAsk && q.startsWith(lastAsk)) q = q.slice(lastAsk.length).replace(/^[\s.,;:!?-]+/, '').trim();
   if (!q || busy) return;
-  lastAsk = q; dictBase = ''; dictDone = true;
+  lastAsk = q; dictBase = ''; dictDone = true; try { $('#mic-st').textContent = ''; } catch (e) {}
   if (!extra) syxLog('question', q);
   $('#ask-q').value = '';
   bubble('u', q);
@@ -5123,11 +5123,13 @@ if (SR) mic.hidden = false;
 try { if (window.claude && claude.use) claude.use('dictation').then(d => { if (!d) return; DICT = d; mic.hidden = false;
   d.onPartial(({text}) => { micIdle(); if (dictDone) return; $('#ask-q').value = (dictBase && !text.startsWith(dictBase) ? dictBase + ' ' + text : text).trim(); });
   d.onFinal(({text}) => { if (dictDone) return; dictBase = (dictBase && !text.startsWith(dictBase) ? dictBase + ' ' + text : text).trim(); $('#ask-q').value = dictBase; });
-  d.onState(({state}) => { dictOn = state === 'listening'; mic.setAttribute('aria-pressed', String(dictOn)); document.body.classList.toggle('listening', dictOn); if (dictOn) micIdle(); else clearTimeout(micT); if (dictOn) micSt(lang === 'en' ? 'Listening… speak now, then tap the microphone again.' : 'Je vous écoute… parlez, puis touchez à nouveau le micro.'); else { micSt(''); if ($('#ask-q').value.trim()) $('#ask').requestSubmit(); } });
+  d.onState(({state}) => { dictOn = state === 'listening'; mic.setAttribute('aria-pressed', String(dictOn)); document.body.classList.toggle('listening', dictOn); if (dictOn) micIdle(); else clearTimeout(micT); if (dictOn) micSt(lang === 'en' ? 'Listening… speak now, then tap the microphone again.' : 'Je vous écoute… parlez, puis touchez à nouveau le micro.'); else { micSt(''); if ($('#ask-q').value.trim()) voiceReady($('#ask-q').value.trim()); } });
 }).catch(() => {}); } catch (e) {}
 /* messages vocaux : le navigateur enregistre, le serveur transcrit (/api/voix, Whisper de Cloudflare).
    Marche sur tous les téléphones qui ont un micro ; la dictée du navigateur reste en secours. */
 let VOX = false, vrec = null;
+/* le texte dicté s'affiche dans la zone de saisie : on le relit, on le corrige si besoin, puis on touche Envoyer */
+const voiceReady = txt => { const q = $('#ask-q'); q.value = txt; dictDone = true; micSt(lang === 'en' ? 'Check your message, correct it if needed, then tap Send.' : 'Relisez votre message, corrigez-le si besoin, puis touchez Envoyer.'); try { q.focus(); q.setSelectionRange(q.value.length, q.value.length); } catch (e) {} q.scrollIntoView({block: 'nearest'}); };
 const canRec = () => !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
 if (!window.claude && isHosted() && canRec()) fetch('api/voix', {cache: 'no-store'}).then(r => r.ok ? r.json() : null).then(j => { if (j && j.ok) { VOX = true; mic.hidden = false; } }).catch(() => {});
 const L2 = (fr, en) => lang === 'en' ? en : fr;
@@ -5156,7 +5158,7 @@ const voxStart = async () => {
       if (!res.ok || d.error) throw new Error(d.error || 'error');
       const txt = String(d.text || '').trim();
       if (!txt) { micSt(L2('Je n’ai pas compris. Réessayez en parlant près du téléphone.', 'I could not understand. Try again, speaking close to the phone.')); return; }
-      micSt(''); $('#ask-q').value = txt; dictDone = false; $('#ask').requestSubmit();
+      voiceReady(txt);
     } catch (e) {
       const c = String(e && e.message);
       micSt(c === 'rate_limited' ? L2('Trop de messages vocaux pour le moment. Réessayez dans un moment, ou écrivez votre question.', 'Too many voice messages right now. Try again later, or type your question.') : c === 'too_long' ? L2('Message trop long. Parlez moins d’une minute.', 'Message too long. Speak for less than a minute.') : L2('La voix n’a pas pu être transcrite. Réessayez, ou écrivez votre question.', 'Your voice could not be transcribed. Try again, or type your question.'));
@@ -5198,7 +5200,7 @@ mic.addEventListener('click', () => {
   let denied = false;
   rec.onresult = e => { micIdle(); if (dictDone) return; let t = ''; for (const r of e.results) { const x = r[0].transcript.trim(); if (!x) continue; t = x.startsWith(t) ? x : (t + ' ' + x).trim(); } $('#ask-q').value = t; };
   rec.onerror = e => { if (e.error === 'not-allowed' || e.error === 'service-not-allowed' || e.error === 'audio-capture') { denied = true; micDenied(); } else micSt(lang === 'en' ? 'I did not hear anything. Try again.' : 'Je n’ai rien entendu. Réessayez.'); stop(); };
-  rec.onend = () => { const v = $('#ask-q').value.trim(); stop(); if (v && !denied) { micSt(''); $('#ask').requestSubmit(); } };
+  rec.onend = () => { const v = $('#ask-q').value.trim(); stop(); if (v && !denied) voiceReady(v); };
   micSt(lang === 'en' ? 'Listening… speak now.' : 'Je vous écoute… parlez maintenant.');
   dictDone = false; $('#ask-q').value = '';
   mic.setAttribute('aria-pressed', 'true'); document.body.classList.add('listening'); micIdle();
