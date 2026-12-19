@@ -163,7 +163,7 @@ collections:
               - {name: lien_communique, label: "Lien du communiqué officiel", widget: string, required: false}
   - name: evenements
     label: "Journées et portes ouvertes"
-    description: "Journées internationales et nationales, portes ouvertes des écoles et universités, et événements des organisations (Banque mondiale, ONU…). Une journée qui revient chaque année à la même date se remplit avec « Jour fixe » : elle passe toute seule à l'année suivante. Un événement daté qui est passé reste affiché comme « rendez-vous annuel, date à confirmer » : remplacez sa date dès que la nouvelle est annoncée."
+    description: "Journées internationales et nationales, portes ouvertes des écoles et universités, et événements des organisations (Banque mondiale, ONU…). Une journée qui revient chaque année à la même date se remplit avec « Jour fixe » : elle passe toute seule à l'année suivante. Un événement daté qui est passé est reporté tout seul à la même date l'année suivante, avec la mention « date estimée » : remplacez sa date dès que la nouvelle est annoncée. Les concours des écoles sont repris tout seuls depuis l'annuaire des écoles."
     files:
       - name: evenements
         label: "Journées et portes ouvertes"
@@ -175,7 +175,7 @@ collections:
             summary: "{{fields.nom_fr}}"
             label_singular: "événement"
             fields:
-              - {name: type, label: "Type", widget: select, options: [{label: "Journée internationale", value: "internationale"}, {label: "Fête ou journée nationale", value: "nationale"}, {label: "Portes ouvertes d'une école ou université", value: "portes_ouvertes"}, {label: "Organisation ou entreprise (portes ouvertes, forum, sommet)", value: "organisation"}]}
+              - {name: type, label: "Type", widget: select, options: [{label: "Journée internationale", value: "internationale"}, {label: "Fête ou journée nationale", value: "nationale"}, {label: "Portes ouvertes d'une école ou université", value: "portes_ouvertes"}, {label: "Salon d'orientation ou forum de l'emploi", value: "salon"}, {label: "Institution, organisation ou entreprise (portes ouvertes, sommet)", value: "organisation"}]}
               - {name: nom_fr, label: "Nom (français)", widget: string}
               - {name: nom_en, label: "Nom (anglais)", widget: string, required: false}
               - {name: jour, label: "Jour fixe chaque année (MM-JJ)", widget: string, required: false, hint: "Pour une journée qui tombe chaque année à la même date, par exemple 08-12 pour le 12 août. Laissez vide pour un événement daté."}
