@@ -17,7 +17,7 @@ admin/
   L'éditeur des contenus (Decap CMS, gratuit) est dans admin/contenus.html : c'est là que vous modifiez les contenus avec des formulaires simples. Les boutons « Modifier » du tableau de bord y mènent directement, et le bouton « Mon espace » en bas à gauche de l'éditeur vous ramène au tableau de bord.
 
 espace/
-  « Mon espace », la page des membres : connexion par code reçu par e-mail, profil, programme Ambassadeurs (lien de parrainage, filleuls par catégorie, points, niveaux, attestations), et mise à jour des rubriques pour les personnes à qui vous donnez l'accès. espace/rubriques.json décrit les champs de chaque rubrique : il reprend admin/config.yml. Si vous ajoutez un champ dans config.yml, ajoutez-le aussi là (ou demandez-le à Claude).
+  « Mon espace », la page des membres : connexion par code reçu par e-mail, puis un tableau de bord avec un menu (sur le côté à l'ordinateur, en bas sur le téléphone) : Tableau de bord, Pour vous (opportunités choisies selon le profil), Mes favoris, Mes candidatures, Mes alertes, Mon profil, Ambassadeur (lien de parrainage, filleuls, points, niveaux, attestations), Mettre à jour le site (pour les personnes à qui vous donnez l'accès) et Paramètres. Les favoris, candidatures, étapes cochées et alertes sont recopiés sur le compte (api/compte/donnees) pour être retrouvés sur tous les appareils. espace/rubriques.json décrit les champs de chaque rubrique : il reprend admin/config.yml. Si vous ajoutez un champ dans config.yml, ajoutez-le aussi là (ou demandez-le à Claude).
 
 functions/api/
   Le petit serveur du site (Cloudflare Pages Functions) : statistiques, comptes, ambassadeurs, équipe et publication des propositions. Les données sont dans la base Cloudflare D1 liée sous le nom DB.
