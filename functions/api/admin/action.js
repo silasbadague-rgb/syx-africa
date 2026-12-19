@@ -6,6 +6,7 @@
 //  equipe        donner, modifier ou retirer un accès à des rubriques
 //  proposition   publier ou refuser une proposition de modification
 //  signalement   clore un signalement d'offre (traité : l'offre a été corrigée ou retirée ; classé : sans suite)
+//  compte        supprimer un compte (jeune, organisation, ambassadeur) et ses données, à la demande de la personne ou pour un compte de test
 
 import {json, ensure, adminCheck, readBody, now, clean, randCode, sendMail, rubriques, CORRECTIONS, canPublish, publishChange, applyProposal, logJ, POSTES} from '../_base.js';
 
@@ -122,6 +123,30 @@ export async function onRequestPost({request, env}) {
         } catch (e) { return json({erreur: 'publication', detail: e.message}, 502); }
       }
       break;
+    }
+    case 'compte': {
+      if (b.decision !== 'supprimer') break;
+      const c = await compte(b.id);
+      if (!c) return json({erreur: 'introuvable'}, 404);
+      const id = c.id;
+      await DB.batch([
+        DB.prepare('DELETE FROM sessions WHERE compte_id = ?').bind(id),
+        DB.prepare('DELETE FROM visites WHERE compte_id = ?').bind(id),
+        DB.prepare('DELETE FROM contributions WHERE compte_id = ?').bind(id),
+        DB.prepare('DELETE FROM ambassadeurs WHERE compte_id = ?').bind(id),
+        DB.prepare('UPDATE attestations SET annulee = 1, motif = ? WHERE compte_id = ?').bind('Compte supprimé', id),
+        DB.prepare('DELETE FROM equipe WHERE compte_id = ?').bind(id),
+        DB.prepare('DELETE FROM avis WHERE compte_id = ?').bind(id),
+        DB.prepare('DELETE FROM codes WHERE email = ?').bind(c.email),
+        DB.prepare('DELETE FROM comptes WHERE id = ?').bind(id)
+      ]);
+      // Tables créées au premier usage (espace membre, organisations, alertes) : absentes sur certaines bases
+      for (const [sql, v] of [['DELETE FROM espace_donnees WHERE compte_id = ?', id], ['DELETE FROM organisations WHERE compte_id = ?', id],
+        ['DELETE FROM une WHERE compte_id = ?', id], ["DELETE FROM alertes WHERE canal = 'email' AND contact = ?", c.email]]) {
+        try { await DB.prepare(sql).bind(v).run(); } catch (e) {}
+      }
+      await J('Compte supprimé', `${[c.prenom, c.nom].filter(Boolean).join(' ')} · ${c.email}${msg ? ' · ' + msg : ''}`);
+      return json({ok: true});
     }
     case 'signalement': {
       const to = b.decision === 'traite' ? 'traite' : b.decision === 'classe' ? 'classe' : null;

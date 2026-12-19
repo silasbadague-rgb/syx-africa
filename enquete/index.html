@@ -138,7 +138,7 @@ const T = {
     why2: 'Nous rassemblerons toutes les réponses pour guider les prochains bacheliers, afin qu\'ils ne vivent plus la même situation : test d\'orientation, guides, bourses et conseils sur SYX Africa.',
     consent: 'Tu n\'as pas à donner ton nom. En envoyant tes réponses, tu acceptes qu\'elles servent à améliorer l\'orientation des jeunes sur SYX Africa.',
     start: 'Commencer', resume: 'Reprendre où j\'en étais', restart: 'Recommencer', next: 'Suivant', back: 'Retour', send: 'Envoyer mes réponses', sending: 'Envoi…',
-    part: (i, n) => `Partie ${i} sur ${n}`, req: 'Réponds à cette question pour continuer.', choose: 'Choisis…', upto: n => `Jusqu'à ${n} choix`, many: 'Plusieurs réponses possibles',
+    part: (i, n) => `Partie ${i} sur ${n}`, req: 'Réponds à cette question pour continuer.', fmt: 'Vérifie ce champ : indique au moins un e-mail ou un numéro WhatsApp valide.', choose: 'Choisis…', upto: n => `Jusqu'à ${n} choix`, many: 'Plusieurs réponses possibles',
     left: (k, n) => `${k} sur ${n} choisis`, write: 'Écris ta réponse ici…', fix: 'Il manque quelques réponses, elles sont encadrées en rouge.',
     errNet: 'L\'envoi n\'a pas marché. Vérifie ta connexion et réessaie : tes réponses sont gardées sur ce téléphone.', errMany: 'Trop de réponses envoyées depuis cette connexion aujourd\'hui. Réessaie demain.',
     doneT: 'Merci beaucoup !', doneP: 'Tes réponses sont bien arrivées. Elles vont aider des milliers de jeunes à mieux choisir.',
@@ -152,7 +152,7 @@ const T = {
     why2: 'We will bring all the answers together to guide future students so they don\'t face the same situation: aptitude test, guides, scholarships and advice on SYX Africa.',
     consent: 'You don\'t need to give your name. By submitting, you agree that your answers will be used to improve student guidance on SYX Africa.',
     start: 'Start', resume: 'Continue where I left off', restart: 'Start again', next: 'Next', back: 'Back', send: 'Send my answers', sending: 'Sending…',
-    part: (i, n) => `Part ${i} of ${n}`, req: 'Please answer this question to continue.', choose: 'Choose…', upto: n => `Up to ${n} choices`, many: 'Several answers possible',
+    part: (i, n) => `Part ${i} of ${n}`, req: 'Please answer this question to continue.', fmt: 'Check this field: give at least one valid email or WhatsApp number.', choose: 'Choose…', upto: n => `Up to ${n} choices`, many: 'Several answers possible',
     left: (k, n) => `${k} of ${n} selected`, write: 'Write your answer here…', fix: 'Some answers are missing, they are outlined in red.',
     errNet: 'Sending failed. Check your connection and try again: your answers are saved on this phone.', errMany: 'Too many answers sent from this connection today. Please try again tomorrow.',
     doneT: 'Thank you so much!', doneP: 'Your answers have arrived. They will help thousands of young people choose better.',
@@ -174,6 +174,7 @@ const t = k => T[L][k];
 const allQ = () => Q.sections.flatMap(s => s.questions);
 const num = id => allQ().findIndex(q => q.id === id) + 1;
 const visible = q => !q.si || Object.entries(q.si).some(([k, v]) => A[k] === v);
+const validFmt = q => { const v = String(A[q.id] || '').trim(); return q.type === 'email' ? /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v) : q.type === 'tel' ? /^\+?[\d\s().-]{6,30}$/.test(v) : true; };
 const answered = q => { const v = A[q.id]; return Array.isArray(v) ? v.length > 0 : v !== undefined && v !== null && String(v).trim() !== ''; };
 
 function setLang(l) {
@@ -203,7 +204,7 @@ function drawHome() {
   const started = Object.keys(A).length > 0 && !done;
   $('#screen').innerHTML = `
     <section class="hero"><div class="tx"><span class="kick">${t('kick')}</span><h1>${t('title')}</h1><p>${t('lead')}</p></div></section>
-    <div class="facts"><div><b>6</b><span>${t('f1')}</span></div><div><b>${allQ().length}</b><span>${t('f2')}</span></div><div><b>${t('anon')}</b><span>${t('f3')}</span></div></div>
+    <div class="facts"><div><b>6</b><span>${t('f1')}</span></div><div><b>${allQ().filter(q => !q.si).length}</b><span>${t('f2')}</span></div><div><b>${t('anon')}</b><span>${t('f3')}</span></div></div>
     ${done ? `<div class="why"><p><b>${t('again')}</b></p></div>` : ''}
     <div class="why"><h2>${t('whyT')}</h2><p>${t('why1')}</p><p>${t('why3')}</p><p>${t('why2')}</p></div>
     <p class="small">${t('consent')}</p>
@@ -232,9 +233,10 @@ function qHtml(q) {
   } else if (q.type === 'text') {
     body = `<textarea id="${name}" data-q="${q.id}" maxlength="3000" placeholder="${t('write')}" aria-label="${esc(lab)}">${esc(A[q.id] || '')}</textarea>`;
   } else {
-    body = `<input class="short" id="${name}" data-q="${q.id}" maxlength="200" autocomplete="off" value="${esc(A[q.id] || '')}" aria-label="${esc(lab)}">`;
+    const ty = q.type === 'email' ? 'type="email" inputmode="email" autocomplete="email" placeholder="nom@exemple.com"' : q.type === 'tel' ? 'type="tel" inputmode="tel" autocomplete="tel" placeholder="+"' : 'type="text" autocomplete="given-name"';
+    body = `<input class="short" ${ty} id="${name}" data-q="${q.id}" maxlength="200" value="${esc(A[q.id] || '')}" aria-label="${esc(lab)}">`;
   }
-  return `<div class="q" id="q-${q.id}" ${visible(q) ? '' : 'hidden'}><h3><span class="n">${num(q.id)}</span>${esc(lab)}</h3>${hint ? `<p class="hint">${esc(hint)}</p>` : ''}${body}<div class="msg">${t('req')}</div></div>`;
+  return `<div class="q" id="q-${q.id}" ${visible(q) ? '' : 'hidden'}><h3><span class="n">${num(q.id)}</span>${esc(lab)}</h3>${hint ? `<p class="hint">${esc(hint)}</p>` : ''}${body}<div class="msg">${q.type === 'email' || q.type === 'tel' ? t('fmt') : t('req')}</div></div>`;
 }
 
 function counts(q) {
@@ -279,7 +281,10 @@ function go(i) { S = i; draw(); }
 
 $('#back').onclick = () => go(S - 1);
 $('#next').onclick = async () => {
-  const s = Q.sections[S], miss = s.questions.filter(q => q.req && visible(q) && !answered(q));
+  const s = Q.sections[S], miss = s.questions.filter(q => visible(q) && (q.req ? !answered(q) : answered(q) && !validFmt(q)));
+  // Lien demandé : il faut au moins un e-mail ou un numéro WhatsApp
+  const qe = s.questions.find(q => q.id === 'q21');
+  if (qe && A.q19 === 'oui' && !answered(qe) && !answered(s.questions.find(q => q.id === 'q22') || {})) miss.push(qe);
   s.questions.forEach(q => document.getElementById('q-' + q.id).classList.toggle('err', miss.includes(q)));
   if (miss.length) {
     $('#alert').innerHTML = `<div class="alert">${t('fix')}</div>`;
