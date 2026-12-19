@@ -1,0 +1,56 @@
+// Le compte de la personne connectée : profil, et pour un ambassadeur son tableau de bord complet
+// (filleuls par état et par catégorie, points, niveaux, contributions et attestations).
+// GET pour lire, POST pour modifier son profil.
+
+import {json, ensure, readBody, readSession, now, today, clean, CATEGORIES, ambRules, FILLEULS_SQL, PENDING_SQL, summarize} from '../_base.js';
+
+export async function onRequestGet({request, env}) {
+  if (!env.DB) return json({erreur: 'sans-base'}, 503);
+  await ensure(env.DB);
+  const me = await readSession(request, env);
+  if (!me) return json({connecte: false}, 401);
+  const t = now();
+  // Une visite par jour : c'est ce qui rend un filleul « actif »
+  await env.DB.batch([
+    env.DB.prepare('INSERT OR IGNORE INTO visites (compte_id, jour) VALUES (?, ?)').bind(me.id, today(t)),
+    env.DB.prepare('UPDATE comptes SET derniere_visite = ? WHERE id = ?').bind(t, me.id)
+  ]);
+  const out = {connecte: true, compte: {prenom: me.prenom, nom: me.nom, email: me.email, pays: me.pays, ville: me.ville, categorie: me.categorie, cree_le: me.cree_le, ref: me.ref}};
+  const amb = await env.DB.prepare('SELECT * FROM ambassadeurs WHERE compte_id = ?').bind(me.id).first();
+  if (amb) {
+    out.ambassadeur = {statut: amb.statut, code: amb.statut === 'accepte' ? amb.code : null, candidate_le: amb.candidate_le, accepte_le: amb.accepte_le, message: amb.message};
+    if (amb.statut === 'accepte') {
+      const [f, p, c, a] = await env.DB.batch([
+        env.DB.prepare(FILLEULS_SQL).bind(amb.code),
+        env.DB.prepare(PENDING_SQL).bind(amb.code, t - 7 * 864e5),
+        env.DB.prepare('SELECT id, type, description, lien, statut, cree_le, message FROM contributions WHERE compte_id = ? ORDER BY cree_le DESC').bind(me.id),
+        env.DB.prepare('SELECT niveau, numero, code, delivree_le, annulee FROM attestations WHERE compte_id = ? ORDER BY delivree_le').bind(me.id)
+      ]);
+      const filleuls = f.results, contribs = c.results;
+      const rules = await ambRules(env, request);
+      out.ambassadeur.bilan = summarize(amb, filleuls, (p.results[0] || {}).n || 0, contribs, rules);
+      // Seuls le prénom et l'initiale du nom sont montrés à l'ambassadeur
+      out.ambassadeur.filleuls = filleuls.slice(0, 200).map(x => ({nom: [x.prenom, x.nom ? x.nom[0] + '.' : ''].filter(Boolean).join(' '), categorie: x.categorie, pays: x.pays, depuis: x.cree_le, etat: x.jours >= 2 ? 'actif' : 'confirme'}));
+      out.ambassadeur.contributions = contribs;
+      out.ambassadeur.attestations = a.results;
+    }
+  }
+  const eq = await env.DB.prepare('SELECT role, rubriques, mode FROM equipe WHERE compte_id = ?').bind(me.id).first();
+  if (eq) {
+    const props = await env.DB.prepare('SELECT id, rubrique, action, apres, texte, statut, cree_le, decide_le, message FROM propositions WHERE compte_id = ? ORDER BY cree_le DESC LIMIT 60').bind(me.id).all();
+    out.equipe = {role: eq.role, rubriques: JSON.parse(eq.rubriques || '[]'), mode: eq.mode, propositions: props.results};
+  }
+  return json(out);
+}
+
+export async function onRequestPost({request, env}) {
+  if (!env.DB) return json({erreur: 'sans-base'}, 503);
+  const [b, err] = await readBody(request); if (err) return err;
+  await ensure(env.DB);
+  const me = await readSession(request, env);
+  if (!me) return json({connecte: false}, 401);
+  const prenom = clean(b.prenom, 60) || me.prenom;
+  await env.DB.prepare('UPDATE comptes SET prenom = ?, nom = ?, pays = ?, ville = ?, categorie = ? WHERE id = ?')
+    .bind(prenom, clean(b.nom, 60) || null, clean(b.pays, 2).toUpperCase() || null, clean(b.ville, 60) || null, CATEGORIES[b.categorie] ? b.categorie : me.categorie, me.id).run();
+  return json({ok: true});
+}

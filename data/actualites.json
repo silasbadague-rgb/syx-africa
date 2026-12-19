@@ -899,6 +899,67 @@
    ],
    "date_iso": "2026-12-17",
    "date_limite": ""
+  },
+  {
+   "date_fr": "17 décembre 2026",
+   "date_en": "17 December 2026",
+   "secteur_fr": "Égypte",
+   "secteur_en": "Egypt",
+   "titre_fr": "Égypte : la Banque centrale garde son taux de dépôt à 20 %",
+   "titre_en": "Egypt: the central bank keeps its deposit rate at 20%",
+   "texte_fr": "Le 17 décembre, le comité de politique monétaire de la Banque centrale d'Égypte a laissé ses taux inchangés, à 20 % pour les dépôts et 21 % pour les prêts au jour le jour, après une hausse d'un point en octobre. L'inflation urbaine est montée à 14,3 % en novembre, contre 12,7 % le mois précédent, ce qui pousse la Banque à la prudence. Elle vise toujours une inflation moyenne d'environ 7 % au quatrième trimestre 2027.",
+   "texte_en": "On 17 December, the Central Bank of Egypt's monetary policy committee left its rates unchanged, at 20% for overnight deposits and 21% for overnight loans, after a one-point rise in October. Urban inflation rose to 14.3% in November, from 12.7% the month before, which makes the Bank cautious. It still aims for average inflation of about 7% in the fourth quarter of 2027.",
+   "source": "Financial Afrik",
+   "lien": "https://www.financialafrik.com/2026/12/18/egypte-la-banque-centrale-maintient-ses-taux-directeurs-a-20/",
+   "rubrique": "eco",
+   "pays": [
+    "EG"
+   ],
+   "date_iso": "2026-12-17",
+   "date_limite": ""
+  },
+  {
+   "date_fr": "18 décembre 2026",
+   "date_en": "18 December 2026",
+   "secteur_fr": "Banques",
+   "secteur_en": "Banking",
+   "titre_fr": "Equity Group dépasse 25 millions de clients en Afrique de l'Est",
+   "titre_en": "Equity Group passes 25 million customers in East Africa",
+   "texte_fr": "Le groupe bancaire kényan Equity a franchi le cap des 25 millions de clients le 14 décembre, dix-sept jours avant son objectif annuel. Plus de la moitié de ces clients sont au Kenya, et les autres en Ouganda, en Tanzanie, au Rwanda, en RD Congo et au Soudan du Sud. La banque traite presque toutes ses opérations par téléphone ou par internet, et veut maintenant prêter davantage à l'agriculture, à l'industrie et au commerce.",
+   "texte_en": "Kenyan banking group Equity passed 25 million customers on 14 December, seventeen days ahead of its annual target. More than half of these customers are in Kenya, and the others in Uganda, Tanzania, Rwanda, DR Congo and South Sudan. The bank handles almost all its transactions by phone or online, and now wants to lend more to agriculture, industry and trade.",
+   "source": "Financial Afrik",
+   "lien": "https://www.financialafrik.com/2026/12/18/equity-group-franchit-le-cap-des-25-millions-de-clients/",
+   "rubrique": "eco",
+   "pays": [
+    "KE",
+    "UG",
+    "TZ",
+    "RW",
+    "CD",
+    "SS"
+   ],
+   "date_iso": "2026-12-18",
+   "date_limite": ""
+  },
+  {
+   "date_fr": "18 décembre 2026",
+   "date_en": "18 December 2026",
+   "secteur_fr": "Intégration régionale",
+   "secteur_en": "Regional integration",
+   "titre_fr": "La Guinée se rapproche du Togo et du Bénin pour ses débouchés portuaires",
+   "titre_en": "Guinea moves closer to Togo and Benin for port outlets",
+   "texte_fr": "Le président guinéen Mamadi Doumbouya a reçu le Togolais Faure Gnassingbé le 15 décembre, puis le président béninois Romuald Wadagni le 17 décembre. Avec le Togo, la Guinée relance sa commission mixte de coopération sur le commerce, l'énergie, les infrastructures et l'agriculture, et avec le Bénin, les deux pays ont convenu d'ouvrir des ambassades. Aucun montant ni accord signé n'a été rendu public, mais Conakry cherche à diversifier ses partenaires et ses accès aux ports de Lomé et de Cotonou.",
+   "texte_en": "Guinean president Mamadi Doumbouya received Togo's Faure Gnassingbé on 15 December, then Benin's president Romuald Wadagni on 17 December. With Togo, Guinea is reviving its joint cooperation commission on trade, energy, infrastructure and agriculture, and with Benin, the two countries agreed to open embassies. No amount or signed agreement has been made public, but Conakry is seeking to diversify its partners and its access to the ports of Lomé and Cotonou.",
+   "source": "Financial Afrik",
+   "lien": "https://www.financialafrik.com/2026/12/18/simandou-2040-la-guinee-verrouille-ses-corridors-vers-lome-et-cotonou/",
+   "rubrique": "eco",
+   "pays": [
+    "GN",
+    "TG",
+    "BJ"
+   ],
+   "date_iso": "2026-12-18",
+   "date_limite": ""
   }
  ]
 }
