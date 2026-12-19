@@ -1,0 +1,864 @@
+{
+ "liste": [
+  {
+   "type": "internationale",
+   "nom_fr": "Journée internationale de l'éducation",
+   "nom_en": "International Day of Education",
+   "jour": "01-24",
+   "texte_fr": "Une journée pour rappeler que l'éducation est un droit. Les écoles, les universités et les associations organisent des débats et des concours.",
+   "texte_en": "A day to recall that education is a right. Schools, universities and associations hold debates and competitions.",
+   "lien": "https://www.un.org/fr/observances/international-days-and-weeks"
+  },
+  {
+   "type": "internationale",
+   "nom_fr": "Journée internationale des femmes et des filles de science",
+   "nom_en": "International Day of Women and Girls in Science",
+   "jour": "02-11",
+   "texte_fr": "Elle encourage les filles à choisir les sciences, la technologie, l'ingénierie et les mathématiques. Beaucoup de bourses et de programmes de mentorat sont lancés autour de cette date.",
+   "texte_en": "It encourages girls to choose science, technology, engineering and maths. Many scholarships and mentoring schemes are launched around this date.",
+   "lien": "https://www.un.org/fr/observances/international-days-and-weeks"
+  },
+  {
+   "type": "internationale",
+   "nom_fr": "Journée internationale de la langue maternelle",
+   "nom_en": "International Mother Language Day",
+   "jour": "02-21",
+   "texte_fr": "Elle célèbre les langues nationales et le droit d'apprendre dans sa langue.",
+   "texte_en": "It celebrates national languages and the right to learn in one's own language.",
+   "lien": "https://www.un.org/fr/observances/international-days-and-weeks"
+  },
+  {
+   "type": "internationale",
+   "nom_fr": "Journée internationale des droits des femmes",
+   "nom_en": "International Women's Day",
+   "jour": "03-08",
+   "texte_fr": "Une journée de mobilisation pour l'égalité. De nombreux prix et programmes destinés aux femmes ouvrent leurs candidatures en mars.",
+   "texte_en": "A day of action for equality. Many prizes and programmes for women open applications in March.",
+   "lien": "https://www.un.org/fr/observances/international-days-and-weeks"
+  },
+  {
+   "type": "internationale",
+   "nom_fr": "Journée internationale de la Francophonie",
+   "nom_en": "International Francophonie Day",
+   "jour": "03-20",
+   "texte_fr": "Fête de la langue française dans les 88 États et gouvernements de la Francophonie, avec concours d'écriture, de slam et d'éloquence.",
+   "texte_en": "A celebration of French across the 88 member states and governments of La Francophonie, with writing, slam and public-speaking contests.",
+   "lien": "https://www.francophonie.org/"
+  },
+  {
+   "type": "internationale",
+   "nom_fr": "Journée mondiale de la santé",
+   "nom_en": "World Health Day",
+   "jour": "04-07",
+   "texte_fr": "Organisée par l'OMS, elle met chaque année un thème de santé en avant. Une bonne occasion pour les étudiants en santé de s'engager.",
+   "texte_en": "Led by WHO, it highlights a health theme each year. A good moment for health students to get involved.",
+   "lien": "https://www.who.int/fr"
+  },
+  {
+   "type": "internationale",
+   "nom_fr": "Journée mondiale de la créativité et de l'innovation",
+   "nom_en": "World Creativity and Innovation Day",
+   "jour": "04-21",
+   "texte_fr": "Elle rappelle le rôle de la créativité dans la résolution des problèmes. Les incubateurs et les clubs d'innovation organisent souvent des hackathons.",
+   "texte_en": "It recalls the role of creativity in solving problems. Incubators and innovation clubs often hold hackathons.",
+   "lien": "https://www.un.org/fr/observances/international-days-and-weeks"
+  },
+  {
+   "type": "internationale",
+   "nom_fr": "Journée de la Terre",
+   "nom_en": "International Mother Earth Day",
+   "jour": "04-22",
+   "texte_fr": "Une journée pour l'environnement : nettoyages, plantations d'arbres et actions des clubs verts.",
+   "texte_en": "A day for the environment: clean-ups, tree planting and green club activities.",
+   "lien": "https://www.un.org/fr/observances/international-days-and-weeks"
+  },
+  {
+   "type": "internationale",
+   "nom_fr": "Journée mondiale du livre et du droit d'auteur",
+   "nom_en": "World Book and Copyright Day",
+   "jour": "04-23",
+   "texte_fr": "Organisée par l'UNESCO, elle encourage la lecture. Les bibliothèques et les instituts culturels proposent des animations gratuites.",
+   "texte_en": "Led by UNESCO, it encourages reading. Libraries and cultural institutes run free events.",
+   "lien": "https://www.unesco.org/fr"
+  },
+  {
+   "type": "internationale",
+   "nom_fr": "Fête du travail",
+   "nom_en": "International Workers' Day",
+   "jour": "05-01",
+   "texte_fr": "Journée fériée dans la plupart des pays africains. Une occasion de s'informer sur ses droits au travail.",
+   "texte_en": "A public holiday in most African countries. A chance to learn about your rights at work.",
+   "lien": "https://www.un.org/fr/observances/international-days-and-weeks"
+  },
+  {
+   "type": "internationale",
+   "nom_fr": "Journée mondiale de la liberté de la presse",
+   "nom_en": "World Press Freedom Day",
+   "jour": "05-03",
+   "texte_fr": "Elle défend le droit d'informer. Utile pour les étudiants en journalisme et en communication.",
+   "texte_en": "It defends the right to inform. Useful for journalism and communication students.",
+   "lien": "https://www.un.org/fr/observances/international-days-and-weeks"
+  },
+  {
+   "type": "internationale",
+   "nom_fr": "Journée de l'Afrique",
+   "nom_en": "Africa Day",
+   "jour": "05-25",
+   "texte_fr": "Elle commémore la création de l'Organisation de l'unité africaine, le 25 mai 1963, devenue l'Union africaine. Fêtée dans tout le continent.",
+   "texte_en": "It marks the founding of the Organisation of African Unity on 25 May 1963, now the African Union. Celebrated across the continent.",
+   "lien": "https://au.int/fr"
+  },
+  {
+   "type": "internationale",
+   "nom_fr": "Journée mondiale de l'environnement",
+   "nom_en": "World Environment Day",
+   "jour": "06-05",
+   "texte_fr": "La plus grande journée mondiale pour l'environnement, menée par le PNUE. Clubs, écoles et associations y participent.",
+   "texte_en": "The largest global day for the environment, led by UNEP. Clubs, schools and associations take part.",
+   "lien": "https://www.worldenvironmentday.global/fr"
+  },
+  {
+   "type": "internationale",
+   "nom_fr": "Journée mondiale contre le travail des enfants",
+   "nom_en": "World Day Against Child Labour",
+   "jour": "06-12",
+   "texte_fr": "Elle rappelle que la place d'un enfant est à l'école.",
+   "texte_en": "It recalls that a child's place is at school.",
+   "lien": "https://www.un.org/fr/observances/international-days-and-weeks"
+  },
+  {
+   "type": "internationale",
+   "nom_fr": "Journée de l'enfant africain",
+   "nom_en": "Day of the African Child",
+   "jour": "06-16",
+   "texte_fr": "Instituée par l'Union africaine en souvenir des élèves de Soweto, le 16 juin 1976. Elle porte chaque année sur un droit de l'enfant.",
+   "texte_en": "Set by the African Union in memory of the Soweto students of 16 June 1976. Each year it focuses on one child right.",
+   "lien": "https://au.int/fr"
+  },
+  {
+   "type": "internationale",
+   "nom_fr": "Journée des micro, petites et moyennes entreprises",
+   "nom_en": "Micro-, Small and Medium-sized Enterprises Day",
+   "jour": "06-27",
+   "texte_fr": "Elle met en avant les petites entreprises, premières sources d'emploi en Afrique. Bon moment pour les porteurs de projet.",
+   "texte_en": "It highlights small businesses, the first source of jobs in Africa. A good moment for project founders.",
+   "lien": "https://www.un.org/fr/observances/international-days-and-weeks"
+  },
+  {
+   "type": "internationale",
+   "nom_fr": "Journée mondiale des compétences des jeunes",
+   "nom_en": "World Youth Skills Day",
+   "jour": "07-15",
+   "texte_fr": "Elle porte sur la formation technique et professionnelle et l'emploi des jeunes.",
+   "texte_en": "It focuses on technical and vocational training and youth employment.",
+   "lien": "https://www.un.org/fr/observances/international-days-and-weeks"
+  },
+  {
+   "type": "internationale",
+   "nom_fr": "Journée internationale de la jeunesse",
+   "nom_en": "International Youth Day",
+   "jour": "08-12",
+   "texte_fr": "La grande journée des jeunes à l'ONU. Les agences des Nations unies et les ministères de la Jeunesse organisent forums et concours.",
+   "texte_en": "The UN's main day for young people. UN agencies and youth ministries hold forums and contests.",
+   "lien": "https://www.un.org/fr/observances/international-days-and-weeks"
+  },
+  {
+   "type": "internationale",
+   "nom_fr": "Journée internationale de l'alphabétisation",
+   "nom_en": "International Literacy Day",
+   "jour": "09-08",
+   "texte_fr": "Elle rappelle l'importance de savoir lire et écrire. Bonne occasion de faire du bénévolat dans le soutien scolaire.",
+   "texte_en": "It recalls the importance of reading and writing. A good chance to volunteer as a tutor.",
+   "lien": "https://www.un.org/fr/observances/international-days-and-weeks"
+  },
+  {
+   "type": "internationale",
+   "nom_fr": "Journée internationale de la paix",
+   "nom_en": "International Day of Peace",
+   "jour": "09-21",
+   "texte_fr": "Une journée pour la paix et le dialogue, souvent marquée par des activités dans les écoles.",
+   "texte_en": "A day for peace and dialogue, often marked by school activities.",
+   "lien": "https://www.un.org/fr/observances/international-days-and-weeks"
+  },
+  {
+   "type": "internationale",
+   "nom_fr": "Journée mondiale des enseignants",
+   "nom_en": "World Teachers' Day",
+   "jour": "10-05",
+   "texte_fr": "Elle rend hommage aux enseignants. Une occasion de remercier ceux qui vous ont formé.",
+   "texte_en": "It honours teachers. A chance to thank those who taught you.",
+   "lien": "https://www.un.org/fr/observances/international-days-and-weeks"
+  },
+  {
+   "type": "internationale",
+   "nom_fr": "Journée internationale de la fille",
+   "nom_en": "International Day of the Girl Child",
+   "jour": "10-11",
+   "texte_fr": "Elle défend les droits des filles et leur accès à l'école et aux études supérieures.",
+   "texte_en": "It defends girls' rights and their access to school and higher education.",
+   "lien": "https://www.un.org/fr/observances/international-days-and-weeks"
+  },
+  {
+   "type": "internationale",
+   "nom_fr": "Journée mondiale de l'alimentation",
+   "nom_en": "World Food Day",
+   "jour": "10-16",
+   "texte_fr": "Organisée par la FAO, elle concerne directement l'agriculture et ceux qui veulent s'y lancer.",
+   "texte_en": "Led by FAO, it directly concerns farming and those who want to start in it.",
+   "lien": "https://www.fao.org/world-food-day/fr"
+  },
+  {
+   "type": "internationale",
+   "nom_fr": "Journée des Nations unies",
+   "nom_en": "United Nations Day",
+   "jour": "10-24",
+   "texte_fr": "Elle marque l'entrée en vigueur de la Charte des Nations unies en 1945.",
+   "texte_en": "It marks the entry into force of the UN Charter in 1945.",
+   "lien": "https://www.un.org/fr/observances/international-days-and-weeks"
+  },
+  {
+   "type": "internationale",
+   "nom_fr": "Journée de la jeunesse africaine",
+   "nom_en": "African Youth Day",
+   "jour": "11-01",
+   "texte_fr": "Instituée par l'Union africaine pour célébrer la Charte africaine de la jeunesse. Des forums de jeunes ont lieu dans de nombreux pays.",
+   "texte_en": "Set by the African Union to celebrate the African Youth Charter. Youth forums take place in many countries.",
+   "lien": "https://au.int/fr"
+  },
+  {
+   "type": "internationale",
+   "nom_fr": "Journée mondiale de l'enfance et Journée de l'industrialisation de l'Afrique",
+   "nom_en": "World Children's Day and Africa Industrialization Day",
+   "jour": "11-20",
+   "texte_fr": "Deux journées le même jour : les droits de l'enfant, et l'industrie africaine, qui crée des emplois qualifiés.",
+   "texte_en": "Two days on one date: children's rights, and African industry, which creates skilled jobs.",
+   "lien": "https://www.un.org/fr/observances/international-days-and-weeks"
+  },
+  {
+   "type": "internationale",
+   "nom_fr": "Journée mondiale de lutte contre le sida",
+   "nom_en": "World AIDS Day",
+   "jour": "12-01",
+   "texte_fr": "Dépistage gratuit et campagnes de sensibilisation dans de nombreuses villes.",
+   "texte_en": "Free testing and awareness campaigns in many cities.",
+   "lien": "https://www.un.org/fr/observances/international-days-and-weeks"
+  },
+  {
+   "type": "internationale",
+   "nom_fr": "Journée internationale des volontaires",
+   "nom_en": "International Volunteer Day",
+   "jour": "12-05",
+   "texte_fr": "Elle célèbre le bénévolat. Le volontariat est un bon moyen d'acquérir une première expérience.",
+   "texte_en": "It celebrates volunteering. Volunteering is a good way to gain first experience.",
+   "lien": "https://www.unv.org/fr"
+  },
+  {
+   "type": "internationale",
+   "nom_fr": "Journée des droits de l'homme",
+   "nom_en": "Human Rights Day",
+   "jour": "12-10",
+   "texte_fr": "Elle marque l'adoption de la Déclaration universelle des droits de l'homme, le 10 décembre 1948.",
+   "texte_en": "It marks the adoption of the Universal Declaration of Human Rights on 10 December 1948.",
+   "lien": "https://www.un.org/fr/observances/international-days-and-weeks"
+  },
+  {
+   "type": "internationale",
+   "nom_fr": "Journée internationale des jeunes filles dans le secteur des TIC",
+   "nom_en": "International Girls in ICT Day",
+   "date": "2027-04-22",
+   "periode_fr": "Le quatrième jeudi d'avril chaque année",
+   "periode_en": "The fourth Thursday of April each year",
+   "texte_fr": "Organisée par l'Union internationale des télécommunications (UIT), elle pousse les filles vers le numérique, avec ateliers de code et visites d'entreprises.",
+   "texte_en": "Led by the International Telecommunication Union (ITU), it encourages girls into tech, with coding workshops and company visits.",
+   "lien": "https://www.itu.int/women-and-girls/girls-in-ict/"
+  },
+  {
+   "type": "nationale",
+   "pays": "BJ",
+   "nom_fr": "Fête de l'indépendance",
+   "nom_en": "Independence Day",
+   "jour": "08-01",
+   "texte_fr": "Fête nationale du pays, depuis 1960. Jour férié, avec défilés et cérémonies officielles.",
+   "texte_en": "The country's national day, since 1960. A public holiday, with parades and official ceremonies."
+  },
+  {
+   "type": "nationale",
+   "pays": "BF",
+   "nom_fr": "Fête nationale (proclamation de la République)",
+   "nom_en": "National Day (proclamation of the Republic)",
+   "jour": "12-11",
+   "texte_fr": "Fête nationale du pays, depuis 1958. Jour férié, avec défilés et cérémonies officielles.",
+   "texte_en": "The country's national day, since 1958. A public holiday, with parades and official ceremonies."
+  },
+  {
+   "type": "nationale",
+   "pays": "BI",
+   "nom_fr": "Fête de l'indépendance",
+   "nom_en": "Independence Day",
+   "jour": "07-01",
+   "texte_fr": "Fête nationale du pays, depuis 1962. Jour férié, avec défilés et cérémonies officielles.",
+   "texte_en": "The country's national day, since 1962. A public holiday, with parades and official ceremonies."
+  },
+  {
+   "type": "nationale",
+   "pays": "CM",
+   "nom_fr": "Fête nationale de l'unité",
+   "nom_en": "National Unity Day",
+   "jour": "05-20",
+   "texte_fr": "Fête nationale du pays, depuis 1972. Jour férié, avec défilés et cérémonies officielles.",
+   "texte_en": "The country's national day, since 1972. A public holiday, with parades and official ceremonies."
+  },
+  {
+   "type": "nationale",
+   "pays": "CF",
+   "nom_fr": "Fête de l'indépendance",
+   "nom_en": "Independence Day",
+   "jour": "08-13",
+   "texte_fr": "Fête nationale du pays, depuis 1960. Jour férié, avec défilés et cérémonies officielles.",
+   "texte_en": "The country's national day, since 1960. A public holiday, with parades and official ceremonies."
+  },
+  {
+   "type": "nationale",
+   "pays": "KM",
+   "nom_fr": "Fête de l'indépendance",
+   "nom_en": "Independence Day",
+   "jour": "07-06",
+   "texte_fr": "Fête nationale du pays, depuis 1975. Jour férié, avec défilés et cérémonies officielles.",
+   "texte_en": "The country's national day, since 1975. A public holiday, with parades and official ceremonies."
+  },
+  {
+   "type": "nationale",
+   "pays": "CG",
+   "nom_fr": "Fête de l'indépendance",
+   "nom_en": "Independence Day",
+   "jour": "08-15",
+   "texte_fr": "Fête nationale du pays, depuis 1960. Jour férié, avec défilés et cérémonies officielles.",
+   "texte_en": "The country's national day, since 1960. A public holiday, with parades and official ceremonies."
+  },
+  {
+   "type": "nationale",
+   "pays": "CI",
+   "nom_fr": "Fête de l'indépendance",
+   "nom_en": "Independence Day",
+   "jour": "08-07",
+   "texte_fr": "Fête nationale du pays, depuis 1960. Jour férié, avec défilés et cérémonies officielles.",
+   "texte_en": "The country's national day, since 1960. A public holiday, with parades and official ceremonies."
+  },
+  {
+   "type": "nationale",
+   "pays": "DJ",
+   "nom_fr": "Fête de l'indépendance",
+   "nom_en": "Independence Day",
+   "jour": "06-27",
+   "texte_fr": "Fête nationale du pays, depuis 1977. Jour férié, avec défilés et cérémonies officielles.",
+   "texte_en": "The country's national day, since 1977. A public holiday, with parades and official ceremonies."
+  },
+  {
+   "type": "nationale",
+   "pays": "GA",
+   "nom_fr": "Fête de l'indépendance",
+   "nom_en": "Independence Day",
+   "jour": "08-17",
+   "texte_fr": "Fête nationale du pays, depuis 1960. Jour férié, avec défilés et cérémonies officielles.",
+   "texte_en": "The country's national day, since 1960. A public holiday, with parades and official ceremonies."
+  },
+  {
+   "type": "nationale",
+   "pays": "GN",
+   "nom_fr": "Fête de l'indépendance",
+   "nom_en": "Independence Day",
+   "jour": "10-02",
+   "texte_fr": "Fête nationale du pays, depuis 1958. Jour férié, avec défilés et cérémonies officielles.",
+   "texte_en": "The country's national day, since 1958. A public holiday, with parades and official ceremonies."
+  },
+  {
+   "type": "nationale",
+   "pays": "GQ",
+   "nom_fr": "Fête de l'indépendance",
+   "nom_en": "Independence Day",
+   "jour": "10-12",
+   "texte_fr": "Fête nationale du pays, depuis 1968. Jour férié, avec défilés et cérémonies officielles.",
+   "texte_en": "The country's national day, since 1968. A public holiday, with parades and official ceremonies."
+  },
+  {
+   "type": "nationale",
+   "pays": "MG",
+   "nom_fr": "Fête de l'indépendance",
+   "nom_en": "Independence Day",
+   "jour": "06-26",
+   "texte_fr": "Fête nationale du pays, depuis 1960. Jour férié, avec défilés et cérémonies officielles.",
+   "texte_en": "The country's national day, since 1960. A public holiday, with parades and official ceremonies."
+  },
+  {
+   "type": "nationale",
+   "pays": "ML",
+   "nom_fr": "Fête de l'indépendance",
+   "nom_en": "Independence Day",
+   "jour": "09-22",
+   "texte_fr": "Fête nationale du pays, depuis 1960. Jour férié, avec défilés et cérémonies officielles.",
+   "texte_en": "The country's national day, since 1960. A public holiday, with parades and official ceremonies."
+  },
+  {
+   "type": "nationale",
+   "pays": "MA",
+   "nom_fr": "Fête du Trône",
+   "nom_en": "Throne Day",
+   "jour": "07-30",
+   "texte_fr": "Fête nationale du pays. Jour férié, avec cérémonies officielles.",
+   "texte_en": "The country's national day. A public holiday, with official ceremonies."
+  },
+  {
+   "type": "nationale",
+   "pays": "MR",
+   "nom_fr": "Fête de l'indépendance",
+   "nom_en": "Independence Day",
+   "jour": "11-28",
+   "texte_fr": "Fête nationale du pays, depuis 1960. Jour férié, avec défilés et cérémonies officielles.",
+   "texte_en": "The country's national day, since 1960. A public holiday, with parades and official ceremonies."
+  },
+  {
+   "type": "nationale",
+   "pays": "NE",
+   "nom_fr": "Fête de la République",
+   "nom_en": "Republic Day",
+   "jour": "12-18",
+   "texte_fr": "Fête nationale du pays, depuis 1958. Jour férié, avec défilés et cérémonies officielles.",
+   "texte_en": "The country's national day, since 1958. A public holiday, with parades and official ceremonies."
+  },
+  {
+   "type": "nationale",
+   "pays": "CD",
+   "nom_fr": "Fête de l'indépendance",
+   "nom_en": "Independence Day",
+   "jour": "06-30",
+   "texte_fr": "Fête nationale du pays, depuis 1960. Jour férié, avec défilés et cérémonies officielles.",
+   "texte_en": "The country's national day, since 1960. A public holiday, with parades and official ceremonies."
+  },
+  {
+   "type": "nationale",
+   "pays": "RW",
+   "nom_fr": "Fête de l'indépendance",
+   "nom_en": "Independence Day",
+   "jour": "07-01",
+   "texte_fr": "Fête nationale du pays, depuis 1962. Jour férié, avec défilés et cérémonies officielles.",
+   "texte_en": "The country's national day, since 1962. A public holiday, with parades and official ceremonies."
+  },
+  {
+   "type": "nationale",
+   "pays": "SN",
+   "nom_fr": "Fête de l'indépendance",
+   "nom_en": "Independence Day",
+   "jour": "04-04",
+   "texte_fr": "Fête nationale du pays, depuis 1960. Jour férié, avec défilés et cérémonies officielles.",
+   "texte_en": "The country's national day, since 1960. A public holiday, with parades and official ceremonies."
+  },
+  {
+   "type": "nationale",
+   "pays": "TD",
+   "nom_fr": "Fête de l'indépendance",
+   "nom_en": "Independence Day",
+   "jour": "08-11",
+   "texte_fr": "Fête nationale du pays, depuis 1960. Jour férié, avec défilés et cérémonies officielles.",
+   "texte_en": "The country's national day, since 1960. A public holiday, with parades and official ceremonies."
+  },
+  {
+   "type": "nationale",
+   "pays": "TG",
+   "nom_fr": "Fête de l'indépendance",
+   "nom_en": "Independence Day",
+   "jour": "04-27",
+   "texte_fr": "Fête nationale du pays, depuis 1960. Jour férié, avec défilés et cérémonies officielles.",
+   "texte_en": "The country's national day, since 1960. A public holiday, with parades and official ceremonies."
+  },
+  {
+   "type": "nationale",
+   "pays": "TN",
+   "nom_fr": "Fête de l'indépendance",
+   "nom_en": "Independence Day",
+   "jour": "03-20",
+   "texte_fr": "Fête nationale du pays, depuis 1956. Jour férié, avec défilés et cérémonies officielles.",
+   "texte_en": "The country's national day, since 1956. A public holiday, with parades and official ceremonies."
+  },
+  {
+   "type": "nationale",
+   "pays": "DZ",
+   "nom_fr": "Fête de l'indépendance",
+   "nom_en": "Independence Day",
+   "jour": "07-05",
+   "texte_fr": "Fête nationale du pays, depuis 1962. Jour férié, avec défilés et cérémonies officielles.",
+   "texte_en": "The country's national day, since 1962. A public holiday, with parades and official ceremonies."
+  },
+  {
+   "type": "nationale",
+   "pays": "ZA",
+   "nom_fr": "Journée de la liberté (Freedom Day)",
+   "nom_en": "Freedom Day",
+   "jour": "04-27",
+   "texte_fr": "Fête nationale du pays, depuis 1994. Jour férié, avec défilés et cérémonies officielles.",
+   "texte_en": "The country's national day, since 1994. A public holiday, with parades and official ceremonies."
+  },
+  {
+   "type": "nationale",
+   "pays": "GH",
+   "nom_fr": "Fête de l'indépendance",
+   "nom_en": "Independence Day",
+   "jour": "03-06",
+   "texte_fr": "Fête nationale du pays, depuis 1957. Jour férié, avec défilés et cérémonies officielles.",
+   "texte_en": "The country's national day, since 1957. A public holiday, with parades and official ceremonies."
+  },
+  {
+   "type": "nationale",
+   "pays": "KE",
+   "nom_fr": "Jamhuri Day (fête de l'indépendance)",
+   "nom_en": "Jamhuri Day (Independence Day)",
+   "jour": "12-12",
+   "texte_fr": "Fête nationale du pays, depuis 1963. Jour férié, avec défilés et cérémonies officielles.",
+   "texte_en": "The country's national day, since 1963. A public holiday, with parades and official ceremonies."
+  },
+  {
+   "type": "nationale",
+   "pays": "NG",
+   "nom_fr": "Fête de l'indépendance",
+   "nom_en": "Independence Day",
+   "jour": "10-01",
+   "texte_fr": "Fête nationale du pays, depuis 1960. Jour férié, avec défilés et cérémonies officielles.",
+   "texte_en": "The country's national day, since 1960. A public holiday, with parades and official ceremonies."
+  },
+  {
+   "type": "nationale",
+   "pays": "TZ",
+   "nom_fr": "Fête de l'indépendance",
+   "nom_en": "Independence Day",
+   "jour": "12-09",
+   "texte_fr": "Fête nationale du pays, depuis 1961. Jour férié, avec défilés et cérémonies officielles.",
+   "texte_en": "The country's national day, since 1961. A public holiday, with parades and official ceremonies."
+  },
+  {
+   "type": "nationale",
+   "pays": "UG",
+   "nom_fr": "Fête de l'indépendance",
+   "nom_en": "Independence Day",
+   "jour": "10-09",
+   "texte_fr": "Fête nationale du pays, depuis 1962. Jour férié, avec défilés et cérémonies officielles.",
+   "texte_en": "The country's national day, since 1962. A public holiday, with parades and official ceremonies."
+  },
+  {
+   "type": "nationale",
+   "pays": "ZM",
+   "nom_fr": "Fête de l'indépendance",
+   "nom_en": "Independence Day",
+   "jour": "10-24",
+   "texte_fr": "Fête nationale du pays, depuis 1964. Jour férié, avec défilés et cérémonies officielles.",
+   "texte_en": "The country's national day, since 1964. A public holiday, with parades and official ceremonies."
+  },
+  {
+   "type": "nationale",
+   "pays": "ZW",
+   "nom_fr": "Fête de l'indépendance",
+   "nom_en": "Independence Day",
+   "jour": "04-18",
+   "texte_fr": "Fête nationale du pays, depuis 1980. Jour férié, avec défilés et cérémonies officielles.",
+   "texte_en": "The country's national day, since 1980. A public holiday, with parades and official ceremonies."
+  },
+  {
+   "type": "nationale",
+   "pays": "AO",
+   "nom_fr": "Fête de l'indépendance",
+   "nom_en": "Independence Day",
+   "jour": "11-11",
+   "texte_fr": "Fête nationale du pays, depuis 1975. Jour férié, avec défilés et cérémonies officielles.",
+   "texte_en": "The country's national day, since 1975. A public holiday, with parades and official ceremonies."
+  },
+  {
+   "type": "nationale",
+   "pays": "MZ",
+   "nom_fr": "Fête de l'indépendance",
+   "nom_en": "Independence Day",
+   "jour": "06-25",
+   "texte_fr": "Fête nationale du pays, depuis 1975. Jour férié, avec défilés et cérémonies officielles.",
+   "texte_en": "The country's national day, since 1975. A public holiday, with parades and official ceremonies."
+  },
+  {
+   "type": "nationale",
+   "pays": "MU",
+   "nom_fr": "Fête nationale",
+   "nom_en": "National Day",
+   "jour": "03-12",
+   "texte_fr": "Fête nationale du pays, depuis 1968. Jour férié, avec défilés et cérémonies officielles.",
+   "texte_en": "The country's national day, since 1968. A public holiday, with parades and official ceremonies."
+  },
+  {
+   "type": "nationale",
+   "pays": "NA",
+   "nom_fr": "Fête de l'indépendance",
+   "nom_en": "Independence Day",
+   "jour": "03-21",
+   "texte_fr": "Fête nationale du pays, depuis 1990. Jour férié, avec défilés et cérémonies officielles.",
+   "texte_en": "The country's national day, since 1990. A public holiday, with parades and official ceremonies."
+  },
+  {
+   "type": "nationale",
+   "pays": "BW",
+   "nom_fr": "Fête de l'indépendance",
+   "nom_en": "Independence Day",
+   "jour": "09-30",
+   "texte_fr": "Fête nationale du pays, depuis 1966. Jour férié, avec défilés et cérémonies officielles.",
+   "texte_en": "The country's national day, since 1966. A public holiday, with parades and official ceremonies."
+  },
+  {
+   "type": "nationale",
+   "pays": "SL",
+   "nom_fr": "Fête de l'indépendance",
+   "nom_en": "Independence Day",
+   "jour": "04-27",
+   "texte_fr": "Fête nationale du pays, depuis 1961. Jour férié, avec défilés et cérémonies officielles.",
+   "texte_en": "The country's national day, since 1961. A public holiday, with parades and official ceremonies."
+  },
+  {
+   "type": "nationale",
+   "pays": "LR",
+   "nom_fr": "Fête de l'indépendance",
+   "nom_en": "Independence Day",
+   "jour": "07-26",
+   "texte_fr": "Fête nationale du pays, depuis 1847. Jour férié, avec défilés et cérémonies officielles.",
+   "texte_en": "The country's national day, since 1847. A public holiday, with parades and official ceremonies."
+  },
+  {
+   "type": "nationale",
+   "pays": "GM",
+   "nom_fr": "Fête de l'indépendance",
+   "nom_en": "Independence Day",
+   "jour": "02-18",
+   "texte_fr": "Fête nationale du pays, depuis 1965. Jour férié, avec défilés et cérémonies officielles.",
+   "texte_en": "The country's national day, since 1965. A public holiday, with parades and official ceremonies."
+  },
+  {
+   "type": "nationale",
+   "pays": "LS",
+   "nom_fr": "Fête de l'indépendance",
+   "nom_en": "Independence Day",
+   "jour": "10-04",
+   "texte_fr": "Fête nationale du pays, depuis 1966. Jour férié, avec défilés et cérémonies officielles.",
+   "texte_en": "The country's national day, since 1966. A public holiday, with parades and official ceremonies."
+  },
+  {
+   "type": "nationale",
+   "pays": "EG",
+   "nom_fr": "Fête de la Révolution",
+   "nom_en": "Revolution Day",
+   "jour": "07-23",
+   "texte_fr": "Fête nationale du pays, depuis 1952. Jour férié, avec défilés et cérémonies officielles.",
+   "texte_en": "The country's national day, since 1952. A public holiday, with parades and official ceremonies."
+  },
+  {
+   "type": "nationale",
+   "pays": "MW",
+   "nom_fr": "Fête de l'indépendance",
+   "nom_en": "Independence Day",
+   "jour": "07-06",
+   "texte_fr": "Fête nationale du pays, depuis 1964. Jour férié, avec défilés et cérémonies officielles.",
+   "texte_en": "The country's national day, since 1964. A public holiday, with parades and official ceremonies."
+  },
+  {
+   "type": "nationale",
+   "pays": "CM",
+   "nom_fr": "Fête de la jeunesse",
+   "nom_en": "Youth Day",
+   "jour": "02-11",
+   "texte_fr": "La grande fête des jeunes au Cameroun, avec défilés des élèves et des étudiants. Le ministère de la Jeunesse organise une semaine d'activités autour de cette date.",
+   "texte_en": "Cameroon's big youth celebration, with school and student parades. The youth ministry runs a week of activities around this date."
+  },
+  {
+   "type": "nationale",
+   "pays": "TD",
+   "nom_fr": "Fête de la proclamation de la République",
+   "nom_en": "Proclamation of the Republic Day",
+   "jour": "11-28",
+   "texte_fr": "Le Tchad célèbre la proclamation de la République, le 28 novembre 1958.",
+   "texte_en": "Chad celebrates the proclamation of the Republic on 28 November 1958."
+  },
+  {
+   "type": "nationale",
+   "pays": "TD",
+   "nom_fr": "Journée de la liberté et de la démocratie",
+   "nom_en": "Freedom and Democracy Day",
+   "jour": "12-01",
+   "texte_fr": "Jour férié au Tchad, qui marque l'arrivée au pouvoir du MPS le 1er décembre 1990.",
+   "texte_en": "A public holiday in Chad, marking the MPS coming to power on 1 December 1990."
+  },
+  {
+   "type": "nationale",
+   "pays": "ZA",
+   "nom_fr": "Journée de la jeunesse (Youth Day)",
+   "nom_en": "Youth Day",
+   "jour": "06-16",
+   "texte_fr": "Jour férié en Afrique du Sud en souvenir du soulèvement des élèves de Soweto en 1976. Le mois de juin y est le « mois de la jeunesse ».",
+   "texte_en": "A public holiday in South Africa in memory of the 1976 Soweto student uprising. June is 'Youth Month' there."
+  },
+  {
+   "type": "nationale",
+   "pays": "ZM",
+   "nom_fr": "Journée de la jeunesse",
+   "nom_en": "Youth Day",
+   "jour": "03-12",
+   "texte_fr": "Jour férié en Zambie consacré aux jeunes.",
+   "texte_en": "A public holiday in Zambia dedicated to young people."
+  },
+  {
+   "type": "portes_ouvertes",
+   "pays": "ZA",
+   "nom_fr": "Journée portes ouvertes de l'University of Cape Town (UCT)",
+   "nom_en": "University of Cape Town (UCT) Open Day",
+   "date": "2027-04-10",
+   "lieu": "Le Cap, Afrique du Sud",
+   "organisateur": "University of Cape Town",
+   "texte_fr": "Visite du campus, présentation des facultés et rencontre avec les équipes d'admission. Utile pour préparer une candidature à l'une des meilleures universités du continent.",
+   "texte_en": "Campus tours, faculty presentations and meetings with admissions staff. Useful to prepare an application to one of the continent's top universities.",
+   "lien": "https://uct.ac.za/students/prospective-students/open-day"
+  },
+  {
+   "type": "portes_ouvertes",
+   "pays": "ZA",
+   "nom_fr": "Journée portes ouvertes de Stellenbosch University",
+   "nom_en": "Stellenbosch University Open Day",
+   "date": "2027-04-17",
+   "lieu": "Stellenbosch, Afrique du Sud",
+   "organisateur": "Stellenbosch University",
+   "texte_fr": "Présentation des programmes, visites guidées et conseils pour l'admission et le financement.",
+   "texte_en": "Programme presentations, guided tours and advice on admission and funding.",
+   "lien": "https://www.sun.ac.za/"
+  },
+  {
+   "type": "portes_ouvertes",
+   "pays": "BF",
+   "nom_fr": "Journée portes ouvertes de l'Institut 2iE",
+   "nom_en": "2iE Institute Open Day",
+   "date": "2026-02-28",
+   "periode_fr": "Fin février chaque année",
+   "periode_en": "Late February each year",
+   "lieu": "Campus de Kamboinsin et de Ouagadougou, Burkina Faso",
+   "organisateur": "Institut international d'ingénierie de l'eau et de l'environnement (2iE)",
+   "texte_fr": "« Dans la peau de l'ingénieur 2iE » : les élèves de terminale C, D, F2 et F4 et leurs familles découvrent les laboratoires et les formations d'ingénieur. Environ 900 élèves en 2026.",
+   "texte_en": "'Be a 2iE engineer for a day': final-year pupils (series C, D, F2, F4) and their families discover the labs and engineering programmes. About 900 pupils in 2026.",
+   "lien": "https://www.2ie-edu.org/journee-portes-ouvertes-2026-dans-la-peau-de-lingenieur-2ie/"
+  },
+  {
+   "type": "portes_ouvertes",
+   "pays": "CM",
+   "nom_fr": "Grandes journées portes ouvertes de l'UPAC",
+   "nom_en": "UPAC Open Days",
+   "date": "2026-11-24",
+   "periode_fr": "Fin novembre (première édition en 2026)",
+   "periode_en": "Late November (first edition in 2026)",
+   "lieu": "Yaoundé, Cameroun",
+   "organisateur": "Université protestante d'Afrique centrale (UPAC)",
+   "texte_fr": "L'Université protestante d'Afrique centrale ouvre ses portes aux futurs étudiants et à leurs familles pour présenter ses facultés et ses formations.",
+   "texte_en": "The Protestant University of Central Africa opens its doors to future students and their families to present its faculties and programmes.",
+   "lien": "https://www.minesup.gov.cm/index.php/2026/11/24/les-grandes-journees-portes-ouvertes-2026-de-lupac-luniversite-protestante-dafrique-centrale-ouvre-ses-portes-a-la-communaute-universitaire-nationale-et-internationale/"
+  },
+  {
+   "type": "portes_ouvertes",
+   "pays": "TD",
+   "nom_fr": "Journée portes ouvertes d'information post-bac",
+   "nom_en": "Post-bac information open day",
+   "date": "2026-11-28",
+   "periode_fr": "Fin novembre (première édition en 2026)",
+   "periode_en": "Late November (first edition in 2026)",
+   "lieu": "N'Djamena, Tchad",
+   "organisateur": "Association Team Harlem – Avengers Basketball",
+   "texte_fr": "Une journée pour aider les nouveaux bacheliers et les élèves de terminale à choisir leurs études, avec des établissements de N'Djamena.",
+   "texte_en": "A day to help new bac holders and final-year pupils choose their studies, with institutions from N'Djamena.",
+   "lien": "https://tchadinfos.com/2026/11/28/lancement-de-la-1ere-edition-de-la-journee-portes-ouvertes-dinformation-post-bac-2026/"
+  },
+  {
+   "type": "portes_ouvertes",
+   "pays": "SN",
+   "nom_fr": "Journées portes ouvertes de Campus France Sénégal",
+   "nom_en": "Campus France Senegal Open Days",
+   "date": "2025-10-03",
+   "periode_fr": "Début octobre chaque année",
+   "periode_en": "Early October each year",
+   "lieu": "Espace Campus France, Dakar",
+   "organisateur": "Campus France Sénégal",
+   "texte_fr": "Pour tout savoir sur les études en France : procédure « Études en France », choix des formations, coût de la vie et visa. Les rendez-vous d'orientation individuels se réservent ensuite en ligne.",
+   "texte_en": "Everything about studying in France: the 'Études en France' procedure, choosing programmes, cost of living and visa. One-to-one guidance appointments are then booked online.",
+   "lien": "https://www.senegal.campusfrance.org/",
+   "date_fin": "2025-10-04"
+  },
+  {
+   "type": "organisation",
+   "pays": "CI",
+   "nom_fr": "Open Days de la Banque mondiale à Abidjan",
+   "nom_en": "World Bank Open Days in Abidjan",
+   "date": "2026-09-21",
+   "periode_fr": "Septembre (première édition en 2026)",
+   "periode_en": "September (first edition in 2026)",
+   "lieu": "Sofitel Abidjan Hôtel Ivoire, Abidjan",
+   "organisateur": "Groupe de la Banque mondiale",
+   "inscription": "libre",
+   "texte_fr": "Deux jours sur le thème « Emplois et opportunités » pour les étudiants, jeunes diplômés et porteurs de projets : formation, insertion, entrepreneuriat, et présentation des programmes financés par la Banque mondiale. Entrée libre, sans inscription.",
+   "texte_en": "Two days on 'Jobs and opportunities' for students, graduates and project founders: training, employment, entrepreneurship, and World Bank-funded programmes. Free entry, no registration.",
+   "lien": "https://niger227.com/abidjan-deux-jours-sans-inscription-pour-acceder-aux-opportunites-de-la-banque-mondiale/",
+   "date_fin": "2026-09-22"
+  },
+  {
+   "type": "organisation",
+   "pays": "CM",
+   "nom_fr": "Journées portes ouvertes du Groupe de la Banque mondiale à Yaoundé",
+   "nom_en": "World Bank Group Open Days in Yaoundé",
+   "date": "2026-12-14",
+   "periode_fr": "Décembre (édition 2026)",
+   "periode_en": "December (2026 edition)",
+   "lieu": "Palais des Congrès, Yaoundé",
+   "organisateur": "Groupe de la Banque mondiale et ministère de l'Économie (MINEPAT)",
+   "texte_fr": "Stands et présentations sur les projets financés par la Banque mondiale au Cameroun : emploi des jeunes, agro-industrie, eau, infrastructures et décentralisation. Ouvert au public.",
+   "texte_en": "Stands and talks on World Bank-funded projects in Cameroon: youth jobs, agribusiness, water, infrastructure and decentralisation. Open to the public.",
+   "lien": "https://www.camer.be/index.php/actualites/societe/cameroun-le-groupe-de-la-banque-mondiale-ouvre-ses-portes-au-palais-des-congres-de-yaounde",
+   "date_fin": "2026-12-15"
+  },
+  {
+   "type": "organisation",
+   "nom_fr": "Youth Summit du Groupe de la Banque mondiale",
+   "nom_en": "World Bank Group Youth Summit",
+   "date": "2026-06-11",
+   "periode_fr": "Juin chaque année, appels à candidatures au printemps",
+   "periode_en": "June each year, applications open in spring",
+   "lieu": "Washington et en ligne",
+   "organisateur": "Groupe de la Banque mondiale",
+   "inscription": "requise",
+   "texte_fr": "Le sommet annuel des jeunes de la Banque mondiale, suivi en direct en ligne. On peut postuler comme délégué, au concours de pitch ou au hackathon. En 2026 : « FutureWorks : concevoir les emplois de l'ère numérique ».",
+   "texte_en": "The World Bank's annual youth summit, streamed live online. You can apply as a delegate, to the pitch competition or the hackathon. 2026 theme: 'FutureWorks: Designing Jobs for the Digital Age'.",
+   "lien": "https://www.worldbank.org/youthsummit",
+   "date_fin": "2026-06-12"
+  },
+  {
+   "type": "organisation",
+   "nom_fr": "Forum de la jeunesse de l'ECOSOC (Nations unies)",
+   "nom_en": "UN ECOSOC Youth Forum",
+   "date": "2026-04-14",
+   "periode_fr": "Mi-avril chaque année",
+   "periode_en": "Mid-April each year",
+   "lieu": "Siège de l'ONU, New York, et en ligne",
+   "organisateur": "Conseil économique et social des Nations unies",
+   "texte_fr": "Le plus grand forum de jeunes de l'ONU, avec une session consacrée à l'Afrique. Les organisations de jeunes peuvent proposer des événements parallèles, en ligne ou sur place.",
+   "texte_en": "The UN's largest youth forum, with a session on Africa. Youth organisations can propose side events, online or in person.",
+   "lien": "https://ecosoc.un.org/en/events/2027/youth-forum",
+   "date_fin": "2026-04-16"
+  },
+  {
+   "type": "organisation",
+   "pays": "CI",
+   "nom_fr": "Journées portes ouvertes des institutions de la République (JPOIR)",
+   "nom_en": "Open Days of the Institutions of the Republic (JPOIR)",
+   "date": "2026-11-18",
+   "periode_fr": "Novembre, désormais chaque année",
+   "periode_en": "November, now every year",
+   "lieu": "Sofitel Abidjan Hôtel Ivoire, Abidjan",
+   "organisateur": "Les institutions de la République de Côte d'Ivoire",
+   "texte_fr": "Trois jours pour découvrir le fonctionnement de l'Assemblée nationale, du Sénat, du Conseil constitutionnel et des autres institutions. Environ 6 000 étudiants attendus en 2026.",
+   "texte_en": "Three days to discover how the National Assembly, Senate, Constitutional Council and other institutions work. About 6,000 students expected in 2026.",
+   "lien": "https://www.koaci.com/article/2026/11/20/cote-divoire/politique/cote-divoire-jpoir-2026-fin-du-rendez-vous-tous-les-deux-ans-les-institutions-veulent-desormais-rencontrer-les-citoyens-chaque-annee_202865.html",
+   "date_fin": "2026-11-20"
+  }
+ ]
+}

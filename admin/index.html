@@ -797,7 +797,7 @@ $('#hello').textContent = (h < 5 ? 'Bonne nuit' : h < 18 ? 'Bonjour' : 'Bonsoir'
 $('#today').textContent = fmtD(new Date(), {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'});
 
 /* Chargement des contenus publiés */
-const FILES = ['bourses', 'offres', 'agriculture', 'concours', 'formations', 'ecoles', 'emplois', 'employeurs', 'actualites',
+const FILES = ['bourses', 'offres', 'agriculture', 'concours', 'evenements', 'formations', 'ecoles', 'emplois', 'employeurs', 'actualites',
   'actualites-brouillons', 'citations', 'gagnants', 'temoignages', 'lexique-actualites', 'ia-actualites', 'ambassadeurs', 'site', 'filieres', 'sponsors', 'premium'];
 Promise.all(FILES.map(f => fetch(`../data/${f}.json`, {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).catch(() => null)))
   .then(rs => { const D = {}; FILES.forEach((f, i) => D[f] = rs[i]); render(D); });
@@ -923,6 +923,7 @@ function render(D) {
       ['offres', 'Offres datées', 'i-brief', O.length, 'Stages, jeunes diplômés et emplois avec date limite.'],
       ['concours', 'Concours et prix', 'i-trophy', L(D, 'concours').length, 'Concours d\'entrepreneuriat et prix.'],
       ['agriculture', 'Agriculture', 'i-leaf', A.length, 'Opportunités agricoles vérifiées.'],
+      ['evenements', 'Journées et portes ouvertes', 'i-cal', L(D, 'evenements').length, 'Journées internationales et nationales, portes ouvertes des écoles et des organisations.'],
       ['formations', 'Formations gratuites', 'i-book', L(D, 'formations').length, 'Cours en ligne et certificats.']]],
     ['Orientation et emploi', [
       ['ecoles', 'Écoles et universités', 'i-school', E.length, `Annuaire de ${countries.size} pays.`],
