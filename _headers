@@ -27,3 +27,7 @@
 
 /admin/*
   X-Robots-Tag: noindex
+
+/espace/*
+  X-Robots-Tag: noindex
+  Cache-Control: no-cache
