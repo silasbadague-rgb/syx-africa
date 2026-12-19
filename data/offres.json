@@ -1,1437 +1,1422 @@
 {
- "liste": [
-  {
-   "nom_fr": "Programme de stages 2027 de la BCEAO",
-   "nom_en": "BCEAO 2027 internship programme",
-   "organisme": "BCEAO (Banque centrale des États de l'Afrique de l'Ouest)",
-   "type": "stage",
-   "pays": [
-    "BJ",
-    "BF",
-    "CI",
-    "GW",
-    "ML",
-    "NE",
-    "SN",
-    "TG"
-   ],
-   "conditions_fr": "Le stage est réservé aux ressortissants des huit pays de l'UEMOA âgés de 26 ans au plus et inscrits en Master 2 (Bac+5). Il dure de trois à six mois, au siège à Dakar ou dans une agence nationale, et la candidature se fait uniquement en ligne.",
-   "conditions_en": "Open to nationals of the eight WAEMU countries aged 26 or under and enrolled in a second-year master's (Bac+5). It lasts three to six months, at the Dakar headquarters or a national branch, and applications are online only.",
-   "date_limite": "2026-12-31",
-   "en_continu": false,
-   "lien": "https://www.bceao.int/fr/content/candidature-au-programme-de-stages-2027",
-   "source": "officielle",
-   "verifie_le": "2026-12-14",
-   "ajoute_le": "2026-12-14"
-  },
-  {
-   "nom_fr": "Stage d'été 2027 de l'Africa Finance Corporation",
-   "nom_en": "Africa Finance Corporation 2027 summer internship",
-   "organisme": "Africa Finance Corporation (Lagos)",
-   "type": "stage",
-   "pays": [],
-   "conditions_fr": "Il s'adresse aux étudiants en MBA ou jeunes diplômés, ainsi qu'aux personnes qui finissent un MSc, un MPhil ou un doctorat dans les 18 mois. Il faut une solide licence en ingénierie, économie, finance ou sciences, et parler anglais. Le stage se déroule à Lagos.",
-   "conditions_en": "For MBA students or recent graduates, and for people completing an MSc, MPhil or PhD within 18 months. A strong first degree in engineering, economics, finance or sciences and English are required. Based in Lagos.",
-   "date_limite": "2026-12-18",
-   "en_continu": false,
-   "lien": "https://career2.successfactors.eu/sfcareer/jobreqcareer?jobId=443",
-   "source": "officielle",
-   "verifie_le": "2026-12-14",
-   "ajoute_le": "2026-12-14"
-  },
-  {
-   "nom_fr": "Young Insurance Professionals Programme 2027 d'Africa Re",
-   "nom_en": "Africa Re Young Insurance Professionals Programme 2027",
-   "organisme": "Africa Re (Société africaine de réassurance)",
-   "type": "jeunes",
-   "pays": [],
-   "conditions_fr": "Le programme est ouvert aux ressortissants des pays membres d'Africa Re âgés de 35 ans au plus, titulaires d'une licence et ayant une expérience dans l'assurance. Il est gratuit et dure neuf mois en ligne, avec une semaine en présentiel.",
-   "conditions_en": "Open to citizens of Africa Re member states aged 35 or under with a bachelor's degree and insurance experience. It is free and runs nine months online, with one in-person week.",
-   "date_limite": "2027-02-15",
-   "en_continu": false,
-   "lien": "https://www.younginsurancepro.com",
-   "source": "officielle",
-   "verifie_le": "2026-12-14",
-   "ajoute_le": "2026-12-14"
-  },
-  {
-   "nom_fr": "Programmes jeunes diplômés 2027 de Coronation",
-   "nom_en": "Coronation 2027 graduate programmes",
-   "organisme": "Coronation Fund Managers (Afrique du Sud)",
-   "type": "jeunes",
-   "pays": [
-    "ZA"
-   ],
-   "conditions_fr": "Ces programmes de gestion d'actifs se déroulent en Afrique du Sud. Vérifiez sur l'annonce les conditions de nationalité et de permis de travail avant de postuler.",
-   "conditions_en": "These asset-management graduate programmes are based in South Africa. Check the nationality and work-permit conditions on the posting before applying.",
-   "date_limite": "2027-01-31",
-   "en_continu": false,
-   "lien": "https://coronation.erecruit.co/candidateapp/Jobs/View/COR261113-1",
-   "source": "officielle",
-   "verifie_le": "2026-12-14",
-   "ajoute_le": "2026-12-14"
-  },
-  {
-   "nom_fr": "Research Analyst Program du FMI",
-   "nom_en": "IMF Research Analyst Program",
-   "organisme": "Fonds monétaire international (Washington)",
-   "type": "jeunes",
-   "pays": [],
-   "conditions_fr": "Le programme recrute des titulaires récents d'une licence ou d'un master dans une discipline quantitative, avec une moyenne d'au moins 3,5 sur 4. C'est un contrat de deux ans à Washington, ouvert à toutes les nationalités. La page officielle n'affiche pas de date limite : vérifiez-la avant de postuler.",
-   "conditions_en": "Recruits recent bachelor's or master's graduates in a quantitative field with a GPA of at least 3.5/4. It is a two-year contract in Washington, open to all nationalities. The official page shows no deadline, so check it before applying.",
-   "date_limite": "",
-   "en_continu": false,
-   "lien": "https://www.imf.org/en/about/careers/research-analyst-program",
-   "source": "officielle",
-   "verifie_le": "2026-12-14",
-   "ajoute_le": "2026-12-14"
-  },
-  {
-   "nom_fr": "Stages de l'UNICEF",
-   "nom_en": "UNICEF internships",
-   "organisme": "UNICEF",
-   "type": "stage",
-   "pays": [],
-   "conditions_fr": "Les stages sont ouverts dès 18 ans aux étudiants inscrits ou diplômés depuis moins de deux ans. Ils sont rémunérés par une allocation, et les offres sont publiées tout au long de l'année dans de nombreux bureaux africains.",
-   "conditions_en": "Open from age 18 to enrolled students or graduates of less than two years. They come with a stipend, and offers are posted year-round in many African offices.",
-   "date_limite": "",
-   "en_continu": true,
-   "lien": "https://jobs.unicef.org/en-us/filter/?search-keyword=&work-type=internship",
-   "source": "officielle",
-   "verifie_le": "2026-12-14",
-   "ajoute_le": "2026-12-14"
-  },
-  {
-   "nom_fr": "Programme de stages pour l'Afrique de la FAO",
-   "nom_en": "FAO Internship Programme for Africa",
-   "organisme": "FAO (Bureau régional pour l'Afrique)",
-   "type": "stage",
-   "pays": [],
-   "conditions_fr": "La FAO recueille en continu des candidatures pour des stages dans ses bureaux en Afrique, surtout dans l'agriculture, la nutrition, l'environnement et l'économie. La page officielle n'affiche pas de date limite.",
-   "conditions_en": "FAO collects applications on a rolling basis for internships in its African offices, mainly in agriculture, nutrition, environment and economics. The official page shows no deadline.",
-   "date_limite": "",
-   "en_continu": true,
-   "lien": "https://jobs.fao.org/careersection/fao_external/jobdetail.ftl?lang=en&job=2601980",
-   "source": "officielle",
-   "verifie_le": "2026-12-14",
-   "ajoute_le": "2026-12-14"
-  },
-  {
-   "nom_fr": "Programme Regional Management Trainee 2027 d'ofi",
-   "nom_en": "ofi Regional Management Trainee Programme 2027",
-   "organisme": "ofi (olam food ingredients), Accra",
-   "type": "jeunes",
-   "pays": [
-    "GH"
-   ],
-   "conditions_fr": "Le programme recrute des titulaires d'un MBA ayant au plus deux ans d'expérience après leur diplôme, prêts à travailler dans plusieurs pays de la région. Le poste est basé à Accra et la prise de fonction est prévue en juillet 2027.",
-   "conditions_en": "The programme recruits MBA holders with up to two years of post-qualification experience who are willing to work across the region. It is based in Accra, with a July 2027 start.",
-   "date_limite": "2027-01-31",
-   "en_continu": false,
-   "lien": "https://careers.ofi.com/job/Accra-Regional-Management-Trainee-Programme/1457475600/",
-   "source": "officielle",
-   "verifie_le": "2026-12-14",
-   "ajoute_le": "2026-12-14"
-  },
-  {
-   "nom_fr": "Externship de conservation marine et communautaire (National Geographic et The Nature Conservancy)",
-   "nom_en": "Marine and Community Conservation Externship (National Geographic and The Nature Conservancy)",
-   "organisme": "National Geographic Society et The Nature Conservancy",
-   "type": "stage",
-   "pays": [],
-   "conditions_fr": "Ce stage à distance est ouvert aux jeunes de 18 à 25 ans du monde entier. Il dure huit semaines à temps partiel à partir du 8 février 2027, et une allocation de 500 dollars est versée à ceux qui le terminent.",
-   "conditions_en": "This remote externship is open to young people aged 18 to 25 worldwide. It runs part-time for eight weeks from 8 February 2027, with a 500-dollar stipend for those who complete it.",
-   "date_limite": "2027-01-24",
-   "en_continu": false,
-   "lien": "https://www.extern.com/national-geographic-society-the-nature-conservancy-externships/marine-and-community-conservation-externship",
-   "source": "officielle",
-   "verifie_le": "2026-12-14",
-   "ajoute_le": "2026-12-14"
-  },
-  {
-   "nom_fr": "UNIQLO Global Management Program 2027 (Tokyo)",
-   "nom_en": "UNIQLO Global Management Program 2027 (Tokyo)",
-   "organisme": "Fast Retailing (UNIQLO)",
-   "type": "jeunes",
-   "pays": [],
-   "conditions_fr": "Ce programme de six jours à Tokyo, du 25 au 30 juillet 2027, s'adresse aux étudiants de licence et de master du monde entier qui visent des postes de direction. Le voyage, l'hôtel, l'assurance et l'aide au visa sont pris en charge.",
-   "conditions_en": "This six-day programme in Tokyo, from 25 to 30 July 2027, is for undergraduate and postgraduate students worldwide who aim for leadership roles. Travel, hotel, insurance and visa support are covered.",
-   "date_limite": "2027-02-28",
-   "en_continu": false,
-   "lien": "https://www.fastretailing.com/employment/en/uniqlo/graduate/gmp/",
-   "source": "officielle",
-   "verifie_le": "2026-12-14",
-   "ajoute_le": "2026-12-14"
-  },
-  {
-   "nom_fr": "SAP Young Professionals Program 2027 (Afrique du Sud)",
-   "nom_en": "SAP Young Professionals Program 2027 (South Africa)",
-   "organisme": "SAP, Johannesburg",
-   "type": "jeunes",
-   "pays": [
-    "ZA"
-   ],
-   "conditions_fr": "Ce programme de formation de deux mois, qui commence mi-février 2027, vise les diplômés de licence des trois dernières années, dans le meilleur quart de leur promotion et sans emploi stable. L'annonce n'affiche pas de date limite, il vaut donc mieux postuler tôt.",
-   "conditions_en": "This two-month training programme, starting mid-February 2027, targets bachelor's graduates of the last three years in the top quartile of their class and without a permanent job. The posting shows no deadline, so apply early.",
-   "date_limite": "",
-   "en_continu": false,
-   "lien": "https://careers.sap.com/job/Johannesburg-SAP-Young-Professionals-Program-South-Africa-2027-2148/1460600333/",
-   "source": "officielle",
-   "verifie_le": "2026-12-14",
-   "ajoute_le": "2026-12-14"
-  },
-  {
-   "nom_fr": "SAP Young Professionals Program 2027 (Maroc)",
-   "nom_en": "SAP Young Professionals Program 2027 (Morocco)",
-   "organisme": "SAP, Casablanca",
-   "type": "jeunes",
-   "pays": [
-    "MA"
-   ],
-   "conditions_fr": "La formation se déroule en ligne à partir de mi-mars 2027 et s'adresse aux diplômés au moins de niveau licence en gestion ou dans un domaine proche, sans emploi stable et à l'aise en anglais. Il faut avoir le droit de travailler au Maroc, et l'annonce n'affiche pas de date limite.",
-   "conditions_en": "The training runs online from mid-March 2027 for graduates with at least a bachelor's in business or a related field, without a permanent job and fluent in English. You must have the right to work in Morocco, and the posting shows no deadline.",
-   "date_limite": "",
-   "en_continu": false,
-   "lien": "https://careers.sap.com/job/Casablanca-SAP-Young-Professionals-Program-Morocco-2027-20250/1460608433/",
-   "source": "officielle",
-   "verifie_le": "2026-12-14",
-   "ajoute_le": "2026-12-14"
-  },
-  {
-   "nom_fr": "Stages de la Banque mondiale (cycle printemps-été)",
-   "nom_en": "World Bank Group internships (spring-summer cycle)",
-   "organisme": "Groupe de la Banque mondiale",
-   "type": "stage",
-   "pays": [],
-   "conditions_fr": "Les stages sont rémunérés à l'heure et ouverts aux citoyens des pays membres en dernière année de licence, en master ou en doctorat. La Banque mondiale indique que les candidatures du cycle printemps-été ont lieu en janvier et février, sans préciser encore les dates de 2027.",
-   "conditions_en": "Internships are paid hourly and open to citizens of member countries in the final year of a bachelor's, or in a master's or PhD. The World Bank says spring-summer applications run in January and February, without giving the 2027 dates yet.",
-   "date_limite": "",
-   "en_continu": false,
-   "lien": "https://www.worldbank.org/internship",
-   "source": "officielle",
-   "verifie_le": "2026-12-14",
-   "ajoute_le": "2026-12-14"
-  },
-  {
-   "nom_fr": "Stages du HCR (Agence des Nations unies pour les réfugiés)",
-   "nom_en": "UNHCR internships",
-   "organisme": "HCR (UNHCR)",
-   "type": "stage",
-   "pays": [],
-   "conditions_fr": "Les stages s'adressent aux étudiants et aux diplômés depuis moins de deux ans, avec au moins deux années d'études et un bon niveau d'anglais. Une allocation mensuelle est versée, et de nouvelles offres sont publiées régulièrement, y compris dans les bureaux africains.",
-   "conditions_en": "Internships are for students and graduates of less than two years, with at least two years of study and good English. A monthly allowance is paid, and new offers are posted regularly, including in African offices.",
-   "date_limite": "",
-   "en_continu": true,
-   "lien": "https://www.unhcr.org/internships",
-   "source": "officielle",
-   "verifie_le": "2026-12-14",
-   "ajoute_le": "2026-12-14"
-  },
-  {
-   "nom_fr": "Stages du PNUD",
-   "nom_en": "UNDP internships",
-   "organisme": "PNUD (UNDP)",
-   "type": "stage",
-   "pays": [],
-   "conditions_fr": "Ils sont ouverts aux étudiants en master ou en dernière année de licence, et aux diplômés depuis moins d'un an. Une allocation mensuelle est versée selon le pays, et toutes les offres sont publiées sur la page emplois du PNUD.",
-   "conditions_en": "They are open to master's students, final-year bachelor's students and graduates of less than a year. A monthly stipend depends on the country, and all offers are posted on UNDP's jobs page.",
-   "date_limite": "",
-   "en_continu": true,
-   "lien": "https://www.undp.org/careers/types-of-opportunities/internships",
-   "source": "officielle",
-   "verifie_le": "2026-12-14",
-   "ajoute_le": "2026-12-14"
-  },
-  {
-   "nom_fr": "Stages du PAM (Programme alimentaire mondial)",
-   "nom_en": "WFP internships",
-   "organisme": "PAM (WFP)",
-   "type": "stage",
-   "pays": [],
-   "conditions_fr": "Il faut être inscrit à l'université avec au moins deux années d'études, ou diplômé depuis moins de six mois, et parler anglais. Le PAM verse une allocation qui peut atteindre 1 000 dollars par mois selon le lieu.",
-   "conditions_en": "You must be enrolled at university with at least two years of study, or have graduated within six months, and speak English. WFP pays a stipend of up to 1,000 dollars a month depending on the location.",
-   "date_limite": "",
-   "en_continu": true,
-   "lien": "https://www.wfp.org/careers/internship",
-   "source": "officielle",
-   "verifie_le": "2026-12-14",
-   "ajoute_le": "2026-12-14"
-  },
-  {
-   "nom_fr": "Agent de mobilisation communautaire et de promotion de l'hygiène",
-   "nom_en": "Community mobilisation and hygiene promotion officer",
-   "organisme": "SOS Villages d'Enfants Tchad, Abéché",
-   "type": "emploi",
-   "pays": [
-    "TD"
-   ],
-   "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
-   "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
-   "date_limite": "2026-12-16",
-   "en_continu": false,
-   "lien": "https://onape.td/poste/agent-de-mobilisation-communautaire-et-de-promotion-de-lhygien/",
-   "source": "officielle",
-   "verifie_le": "2026-12-15",
-   "ajoute_le": "2026-12-14"
-  },
-  {
-   "nom_fr": "Médecins",
-   "nom_en": "Doctors",
-   "organisme": "Médecins Sans Frontières Espagne, Metché (Ouaddaï)",
-   "type": "emploi",
-   "pays": [
-    "TD"
-   ],
-   "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
-   "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
-   "date_limite": "2026-12-18",
-   "en_continu": false,
-   "lien": "https://onape.td/poste/medecins-h-f-3/",
-   "source": "officielle",
-   "verifie_le": "2026-12-15",
-   "ajoute_le": "2026-12-14"
-  },
-  {
-   "nom_fr": "Médecin santé du personnel",
-   "nom_en": "Staff health doctor",
-   "organisme": "Médecins Sans Frontières Espagne, N'Djamena",
-   "type": "emploi",
-   "pays": [
-    "TD"
-   ],
-   "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
-   "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
-   "date_limite": "2026-12-18",
-   "en_continu": false,
-   "lien": "https://onape.td/poste/medecin-sante-staff-2/",
-   "source": "officielle",
-   "verifie_le": "2026-12-15",
-   "ajoute_le": "2026-12-14"
-  },
-  {
-   "nom_fr": "Sages-femmes",
-   "nom_en": "Midwives",
-   "organisme": "Médecins Sans Frontières Espagne, Metché (Ouaddaï)",
-   "type": "emploi",
-   "pays": [
-    "TD"
-   ],
-   "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
-   "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
-   "date_limite": "2026-12-18",
-   "en_continu": false,
-   "lien": "https://onape.td/poste/sages-femmes-h-f-3/",
-   "source": "officielle",
-   "verifie_le": "2026-12-15",
-   "ajoute_le": "2026-12-14"
-  },
-  {
-   "nom_fr": "Assistant chef de projet",
-   "nom_en": "Assistant project manager",
-   "organisme": "COOPI, Sarh",
-   "type": "emploi",
-   "pays": [
-    "TD"
-   ],
-   "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
-   "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
-   "date_limite": "2026-12-20",
-   "en_continu": false,
-   "lien": "https://onape.td/poste/assistant-chef-de-projet-3/",
-   "source": "officielle",
-   "verifie_le": "2026-12-15",
-   "ajoute_le": "2026-12-14"
-  },
-  {
-   "nom_fr": "Agent technique de santé (infirmier)",
-   "nom_en": "Health technician (nurse)",
-   "organisme": "Dignité International, Guéréda",
-   "type": "emploi",
-   "pays": [
-    "TD"
-   ],
-   "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
-   "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
-   "date_limite": "2026-12-18",
-   "en_continu": false,
-   "lien": "https://onape.td/poste/agent-technique-de-sante-infirmier/",
-   "source": "officielle",
-   "verifie_le": "2026-12-15",
-   "ajoute_le": "2026-12-14"
-  },
-  {
-   "nom_fr": "Infirmier en santé mentale",
-   "nom_en": "Mental health nurse",
-   "organisme": "Dignité International, Guéréda",
-   "type": "emploi",
-   "pays": [
-    "TD"
-   ],
-   "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
-   "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
-   "date_limite": "2026-12-18",
-   "en_continu": false,
-   "lien": "https://onape.td/poste/infirmier-en-sante-mentale/",
-   "source": "officielle",
-   "verifie_le": "2026-12-15",
-   "ajoute_le": "2026-12-14"
-  },
-  {
-   "nom_fr": "Agent vaccinateur en clinique mobile",
-   "nom_en": "Mobile clinic vaccinator",
-   "organisme": "Dignité International, Guéréda",
-   "type": "emploi",
-   "pays": [
-    "TD"
-   ],
-   "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
-   "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
-   "date_limite": "2026-12-18",
-   "en_continu": false,
-   "lien": "https://onape.td/poste/agent-vaccinateur-clinique-mobile/",
-   "source": "officielle",
-   "verifie_le": "2026-12-15",
-   "ajoute_le": "2026-12-14"
-  },
-  {
-   "nom_fr": "Responsable de l'orphelinat",
-   "nom_en": "Orphanage manager",
-   "organisme": "Dignité International, N'Djamena",
-   "type": "emploi",
-   "pays": [
-    "TD"
-   ],
-   "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
-   "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
-   "date_limite": "2026-12-18",
-   "en_continu": false,
-   "lien": "https://onape.td/poste/responsable-de-lorphelinat/",
-   "source": "officielle",
-   "verifie_le": "2026-12-15",
-   "ajoute_le": "2026-12-14"
-  },
-  {
-   "nom_fr": "Intendant de l'école",
-   "nom_en": "School bursar",
-   "organisme": "Dignité International, N'Djamena",
-   "type": "emploi",
-   "pays": [
-    "TD"
-   ],
-   "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
-   "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
-   "date_limite": "2026-12-18",
-   "en_continu": false,
-   "lien": "https://onape.td/poste/intendant-de-lecole-de-dignite-international/",
-   "source": "officielle",
-   "verifie_le": "2026-12-15",
-   "ajoute_le": "2026-12-14"
-  },
-  {
-   "nom_fr": "Encadreur des enfants pensionnaires",
-   "nom_en": "Boarding children supervisor",
-   "organisme": "Dignité International, N'Djamena",
-   "type": "emploi",
-   "pays": [
-    "TD"
-   ],
-   "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
-   "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
-   "date_limite": "2026-12-18",
-   "en_continu": false,
-   "lien": "https://onape.td/poste/encadreur-des-enfants-pensionnaires/",
-   "source": "officielle",
-   "verifie_le": "2026-12-15",
-   "ajoute_le": "2026-12-14"
-  },
-  {
-   "nom_fr": "Chauffeur-mécanicien",
-   "nom_en": "Driver-mechanic",
-   "organisme": "Dignité International, N'Djamena",
-   "type": "emploi",
-   "pays": [
-    "TD"
-   ],
-   "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
-   "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
-   "date_limite": "2026-12-18",
-   "en_continu": false,
-   "lien": "https://onape.td/poste/chauffeur-mecanicien-9/",
-   "source": "officielle",
-   "verifie_le": "2026-12-15",
-   "ajoute_le": "2026-12-14"
-  },
-  {
-   "nom_fr": "Gardien, agent de sécurité",
-   "nom_en": "Guard, security officer",
-   "organisme": "Dignité International, N'Djamena",
-   "type": "emploi",
-   "pays": [
-    "TD"
-   ],
-   "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
-   "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
-   "date_limite": "2026-12-18",
-   "en_continu": false,
-   "lien": "https://onape.td/poste/gardien-agent-de-securite/",
-   "source": "officielle",
-   "verifie_le": "2026-12-15",
-   "ajoute_le": "2026-12-14"
-  },
-  {
-   "nom_fr": "Agent d'entretien et jardinier",
-   "nom_en": "Cleaner and gardener",
-   "organisme": "Dignité International, N'Djamena",
-   "type": "emploi",
-   "pays": [
-    "TD"
-   ],
-   "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
-   "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
-   "date_limite": "2026-12-18",
-   "en_continu": false,
-   "lien": "https://onape.td/poste/agent-dentretien-et-jardinier/",
-   "source": "officielle",
-   "verifie_le": "2026-12-15",
-   "ajoute_le": "2026-12-14"
-  },
-  {
-   "nom_fr": "Assistant logistique",
-   "nom_en": "Logistics assistant",
-   "organisme": "Secours Islamique France, Guéréda",
-   "type": "emploi",
-   "pays": [
-    "TD"
-   ],
-   "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
-   "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
-   "date_limite": "2026-12-31",
-   "en_continu": false,
-   "lien": "https://onape.td/poste/assistant-logistique-17/",
-   "source": "officielle",
-   "verifie_le": "2026-12-16",
-   "ajoute_le": "2026-12-14"
-  },
-  {
-   "nom_fr": "Chef de projet eau, hygiène et assainissement",
-   "nom_en": "WASH project manager",
-   "organisme": "Secours Islamique France, Bongor",
-   "type": "emploi",
-   "pays": [
-    "TD"
-   ],
-   "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
-   "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
-   "date_limite": "2026-12-31",
-   "en_continu": false,
-   "lien": "https://onape.td/poste/chef-de-projet-eha-4/",
-   "source": "officielle",
-   "verifie_le": "2026-12-16",
-   "ajoute_le": "2026-12-14"
-  },
-  {
-   "nom_fr": "Agent de suivi éducation et compétences de vie",
-   "nom_en": "Education and life skills monitoring officer",
-   "organisme": "Jesuit Refugee Service, N'Djamena",
-   "type": "emploi",
-   "pays": [
-    "TD"
-   ],
-   "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
-   "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
-   "date_limite": "2026-12-16",
-   "en_continu": false,
-   "lien": "https://onape.td/poste/agent-de-suivi-education-et-life-skills-6/",
-   "source": "officielle",
-   "verifie_le": "2026-12-16",
-   "ajoute_le": "2026-12-14"
-  },
-  {
-   "nom_fr": "Mobilisateur communautaire sécurité alimentaire (Iriba)",
-   "nom_en": "Food security community mobiliser (Iriba)",
-   "organisme": "Triangle Génération Humanitaire, Guéréda, Iriba",
-   "type": "emploi",
-   "pays": [
-    "TD"
-   ],
-   "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
-   "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
-   "date_limite": "2026-12-17",
-   "en_continu": false,
-   "lien": "https://onape.td/poste/mobilisateur-communautaire-securite-alimentaire-3/",
-   "source": "officielle",
-   "verifie_le": "2026-12-16",
-   "ajoute_le": "2026-12-14"
-  },
-  {
-   "nom_fr": "Mobilisateur communautaire sécurité alimentaire (Ouré Cassoni)",
-   "nom_en": "Food security community mobiliser (Ouré Cassoni)",
-   "organisme": "Triangle Génération Humanitaire, Ouré Cassoni",
-   "type": "emploi",
-   "pays": [
-    "TD"
-   ],
-   "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
-   "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
-   "date_limite": "2026-12-17",
-   "en_continu": false,
-   "lien": "https://onape.td/poste/mobilisateur-communautaire-securite-alimentaire-2/",
-   "source": "officielle",
-   "verifie_le": "2026-12-16",
-   "ajoute_le": "2026-12-14"
-  },
-  {
-   "nom_fr": "Superviseur sécurité alimentaire et moyens d'existence (Iriba)",
-   "nom_en": "Food security and livelihoods supervisor (Iriba)",
-   "organisme": "Triangle Génération Humanitaire, Guéréda, Iriba",
-   "type": "emploi",
-   "pays": [
-    "TD"
-   ],
-   "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
-   "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
-   "date_limite": "2026-12-17",
-   "en_continu": false,
-   "lien": "https://onape.td/poste/superviseur-securite-alimentaire-et-moyens-dexistence-2/",
-   "source": "officielle",
-   "verifie_le": "2026-12-16",
-   "ajoute_le": "2026-12-14"
-  },
-  {
-   "nom_fr": "Superviseur sécurité alimentaire et moyens d'existence (Ouré Cassoni)",
-   "nom_en": "Food security and livelihoods supervisor (Ouré Cassoni)",
-   "organisme": "Triangle Génération Humanitaire, Ouré Cassoni",
-   "type": "emploi",
-   "pays": [
-    "TD"
-   ],
-   "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
-   "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
-   "date_limite": "2026-12-17",
-   "en_continu": false,
-   "lien": "https://onape.td/poste/superviseur-securite-alimentaire-et-moyens-dexistence/",
-   "source": "officielle",
-   "verifie_le": "2026-12-16",
-   "ajoute_le": "2026-12-14"
-  },
-  {
-   "nom_fr": "Animateur ou animatrice communautaire",
-   "nom_en": "Community facilitator",
-   "organisme": "Triangle Génération Humanitaire, Guéréda, Iriba",
-   "type": "emploi",
-   "pays": [
-    "TD"
-   ],
-   "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
-   "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
-   "date_limite": "2026-12-18",
-   "en_continu": false,
-   "lien": "https://onape.td/poste/animateurtrice-communautaire-8/",
-   "source": "officielle",
-   "verifie_le": "2026-12-16",
-   "ajoute_le": "2026-12-14"
-  },
-  {
-   "nom_fr": "Animateur de distribution d'argent liquide",
-   "nom_en": "Cash distribution facilitator",
-   "organisme": "Triangle Génération Humanitaire, Ouré Cassoni",
-   "type": "emploi",
-   "pays": [
-    "TD"
-   ],
-   "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
-   "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
-   "date_limite": "2026-12-18",
-   "en_continu": false,
-   "lien": "https://onape.td/poste/animateur-de-distribution-de-cash-2/",
-   "source": "officielle",
-   "verifie_le": "2026-12-16",
-   "ajoute_le": "2026-12-14"
-  },
-  {
-   "nom_fr": "Agent d'entretien et cuisinière",
-   "nom_en": "Cleaner and cook",
-   "organisme": "Conseil danois pour les réfugiés (DRC), N'Djamena",
-   "type": "emploi",
-   "pays": [
-    "TD"
-   ],
-   "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
-   "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
-   "date_limite": "2026-12-20",
-   "en_continu": false,
-   "lien": "https://onape.td/poste/agent-dentretien-cuisiniere/",
-   "source": "officielle",
-   "verifie_le": "2026-12-16",
-   "ajoute_le": "2026-12-14"
-  },
-  {
-   "nom_fr": "Responsable de programme ECREC",
-   "nom_en": "ECREC programme manager",
-   "organisme": "Conseil danois pour les réfugiés (DRC), Iriba",
-   "type": "emploi",
-   "pays": [
-    "TD"
-   ],
-   "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
-   "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
-   "date_limite": "2026-12-23",
-   "en_continu": false,
-   "lien": "https://onape.td/poste/program-manager-ecrec/",
-   "source": "officielle",
-   "verifie_le": "2026-12-16",
-   "ajoute_le": "2026-12-14"
-  },
-  {
-   "nom_fr": "Coordinateur désarmement humanitaire et consolidation de la paix",
-   "nom_en": "Humanitarian disarmament and peacebuilding coordinator",
-   "organisme": "Conseil danois pour les réfugiés (DRC), N'Djamena",
-   "type": "emploi",
-   "pays": [
-    "TD"
-   ],
-   "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
-   "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
-   "date_limite": "2026-12-23",
-   "en_continu": false,
-   "lien": "https://onape.td/poste/coordinateur-desarmement-humanitaire-et-consolidation-de-la-paix/",
-   "source": "officielle",
-   "verifie_le": "2026-12-16",
-   "ajoute_le": "2026-12-14"
-  },
-  {
-   "nom_fr": "Spécialiste sécurité pays",
-   "nom_en": "Country security specialist",
-   "organisme": "Conseil danois pour les réfugiés (DRC), N'Djamena",
-   "type": "emploi",
-   "pays": [
-    "TD"
-   ],
-   "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
-   "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
-   "date_limite": "2026-12-27",
-   "en_continu": false,
-   "lien": "https://onape.td/poste/specialiste-securite-pays/",
-   "source": "officielle",
-   "verifie_le": "2026-12-16",
-   "ajoute_le": "2026-12-14"
-  },
-  {
-   "nom_fr": "Chargé des finances (Finance Officer)",
-   "nom_en": "Finance Officer",
-   "organisme": "ONG humanitaire, Iriba (le nom figure sur l'annonce)",
-   "type": "emploi",
-   "pays": [
-    "TD"
-   ],
-   "conditions_fr": "Ce CDD de six mois demande une licence en finance, comptabilité ou gestion, un à trois ans d'expérience dans un contexte humanitaire et une bonne maîtrise d'Excel. L'arabe est souhaité, et le dossier comprend la carte ONAPE et une pièce d'identité.",
-   "conditions_en": "This six-month fixed-term job requires a bachelor's in finance, accounting or management, one to three years of humanitarian experience and good Excel skills. Arabic is desirable, and the file includes the ONAPE card and an ID.",
-   "date_limite": "2026-12-17",
-   "en_continu": false,
-   "lien": "https://onape.td/poste/finance-officer-12/",
-   "source": "officielle",
-   "verifie_le": "2026-12-16",
-   "ajoute_le": "2026-12-14"
-  },
-  {
-   "nom_fr": "Cadre administratif en ressources humaines (2 postes)",
-   "nom_en": "HR administrative officer (2 posts)",
-   "organisme": "Employeur via le FNE, Yaoundé",
-   "type": "emploi",
-   "pays": [
-    "CM"
-   ],
-   "conditions_fr": "Ce CDI demande une licence professionnelle en gestion des ressources humaines, droit social ou administration du personnel, et au moins deux ans d'expérience en RH. Il faut créer un compte candidat sur le site du FNE pour postuler.",
-   "conditions_en": "This permanent job requires a professional bachelor's in HR, social law or personnel administration and at least two years of HR experience. Create a candidate account on the FNE site to apply.",
-   "date_limite": "2027-01-22",
-   "en_continu": false,
-   "lien": "https://emploi.fnecm.org/offre/NET-OE-2026-009444",
-   "source": "officielle",
-   "verifie_le": "2026-12-19",
-   "ajoute_le": "2026-12-14"
-  },
-  {
-   "nom_fr": "Cadre technique de production (2 postes)",
-   "nom_en": "Production technical officer (2 posts)",
-   "organisme": "Employeur via le FNE, Yaoundé",
-   "type": "emploi",
-   "pays": [
-    "CM"
-   ],
-   "conditions_fr": "Offre publiée par le Fonds national de l'emploi (FNE) du Cameroun. Pour postuler, il faut créer un compte candidat sur le site du FNE, et l'annonce détaille le profil recherché.",
-   "conditions_en": "Offer published by Cameroon's National Employment Fund (FNE). To apply, create a candidate account on the FNE site; the posting details the profile sought.",
-   "date_limite": "2027-01-22",
-   "en_continu": false,
-   "lien": "https://emploi.fnecm.org/offre/NET-OE-2026-009443",
-   "source": "officielle",
-   "verifie_le": "2026-12-19",
-   "ajoute_le": "2026-12-14"
-  },
-  {
-   "nom_fr": "Agent commercial",
-   "nom_en": "Sales agent",
-   "organisme": "LBC SARL, Douala",
-   "type": "emploi",
-   "pays": [
-    "CM"
-   ],
-   "conditions_fr": "Ce CDD demande au moins douze mois d'expérience et une bonne maîtrise du français. La candidature se fait sur le site du FNE après création d'un compte.",
-   "conditions_en": "This fixed-term job requires at least twelve months of experience and good French. Apply on the FNE site after creating an account.",
-   "date_limite": "2027-01-31",
-   "en_continu": false,
-   "lien": "https://emploi.fnecm.org/offre/NET-OE-2026-009437",
-   "source": "officielle",
-   "verifie_le": "2026-12-19",
-   "ajoute_le": "2026-12-14"
-  },
-  {
-   "nom_fr": "Cadre commercial",
-   "nom_en": "Sales manager",
-   "organisme": "LBC SARL, Douala",
-   "type": "emploi",
-   "pays": [
-    "CM"
-   ],
-   "conditions_fr": "Offre publiée par le Fonds national de l'emploi (FNE) du Cameroun. Pour postuler, il faut créer un compte candidat sur le site du FNE, et l'annonce détaille le profil recherché.",
-   "conditions_en": "Offer published by Cameroon's National Employment Fund (FNE). To apply, create a candidate account on the FNE site; the posting details the profile sought.",
-   "date_limite": "2027-01-31",
-   "en_continu": false,
-   "lien": "https://emploi.fnecm.org/offre/NET-OE-2026-009436",
-   "source": "officielle",
-   "verifie_le": "2026-12-19",
-   "ajoute_le": "2026-12-14"
-  },
-  {
-   "nom_fr": "Agent commercial",
-   "nom_en": "Sales agent",
-   "organisme": "Employeur via le FNE, Douala",
-   "type": "emploi",
-   "pays": [
-    "CM"
-   ],
-   "conditions_fr": "Offre publiée par le Fonds national de l'emploi (FNE) du Cameroun. Pour postuler, il faut créer un compte candidat sur le site du FNE, et l'annonce détaille le profil recherché.",
-   "conditions_en": "Offer published by Cameroon's National Employment Fund (FNE). To apply, create a candidate account on the FNE site; the posting details the profile sought.",
-   "date_limite": "2026-12-31",
-   "en_continu": false,
-   "lien": "https://emploi.fnecm.org/offre/NET-OE-2026-009435",
-   "source": "officielle",
-   "verifie_le": "2026-12-19",
-   "ajoute_le": "2026-12-14"
-  },
-  {
-   "nom_fr": "Représentant de produits (2 postes)",
-   "nom_en": "Product representative (2 posts)",
-   "organisme": "Employeur via le FNE, Yaoundé",
-   "type": "emploi",
-   "pays": [
-    "CM"
-   ],
-   "conditions_fr": "Ce CDI ne fixe pas de diplôme minimum, mais deux ans d'expérience sont souhaités. La candidature se fait sur le site du FNE après création d'un compte.",
-   "conditions_en": "This permanent job sets no minimum diploma, but two years of experience are preferred. Apply on the FNE site after creating an account.",
-   "date_limite": "2027-01-09",
-   "en_continu": false,
-   "lien": "https://emploi.fnecm.org/offre/NET-OE-2026-009428",
-   "source": "officielle",
-   "verifie_le": "2026-12-18",
-   "ajoute_le": "2026-12-14"
-  },
-  {
-   "nom_fr": "Stage de technicien marketing",
-   "nom_en": "Marketing technician internship",
-   "organisme": "Employeur via le FNE, Yaoundé",
-   "type": "stage",
-   "pays": [
-    "CM"
-   ],
-   "conditions_fr": "Ce stage au sein d'une jeune équipe ne fixe pas de diplôme minimum, et six mois d'expérience sont souhaités sans être obligatoires. La candidature se fait sur le site du FNE après création d'un compte.",
-   "conditions_en": "This internship in a young team sets no minimum diploma, and six months of experience are preferred but not required. Apply on the FNE site after creating an account.",
-   "date_limite": "2026-12-25",
-   "en_continu": false,
-   "lien": "https://emploi.fnecm.org/offre/NET-OE-2026-009409",
-   "source": "officielle",
-   "verifie_le": "2026-12-18",
-   "ajoute_le": "2026-12-14"
-  },
-  {
-   "nom_fr": "Comptable",
-   "nom_en": "Accountant",
-   "organisme": "NCY Motors, Yaoundé",
-   "type": "emploi",
-   "pays": [
-    "CM"
-   ],
-   "conditions_fr": "Ce CDI demande un bachelor de chef comptable, et deux ans d'expérience sont souhaités. La candidature se fait sur le site du FNE après création d'un compte.",
-   "conditions_en": "This permanent job requires a chief accountant bachelor's degree, and two years of experience are preferred. Apply on the FNE site after creating an account.",
-   "date_limite": "2026-12-17",
-   "en_continu": false,
-   "lien": "https://emploi.fnecm.org/offre/NET-OE-2026-009415",
-   "source": "officielle",
-   "verifie_le": "2026-12-15",
-   "ajoute_le": "2026-12-14"
-  },
-  {
-   "nom_fr": "Secrétaire de direction",
-   "nom_en": "Executive secretary",
-   "organisme": "Group NCY Motors, Yaoundé",
-   "type": "emploi",
-   "pays": [
-    "CM"
-   ],
-   "conditions_fr": "Offre publiée par le Fonds national de l'emploi (FNE) du Cameroun. Pour postuler, il faut créer un compte candidat sur le site du FNE, et l'annonce détaille le profil recherché.",
-   "conditions_en": "Offer published by Cameroon's National Employment Fund (FNE). To apply, create a candidate account on the FNE site; the posting details the profile sought.",
-   "date_limite": "2026-12-17",
-   "en_continu": false,
-   "lien": "https://emploi.fnecm.org/offre/NET-OE-2026-009416",
-   "source": "officielle",
-   "verifie_le": "2026-12-15",
-   "ajoute_le": "2026-12-14"
-  },
-  {
-   "nom_fr": "Tôlier automobile",
-   "nom_en": "Car body repairer",
-   "organisme": "Employeur via le FNE, Yaoundé",
-   "type": "emploi",
-   "pays": [
-    "CM"
-   ],
-   "conditions_fr": "Offre publiée par le Fonds national de l'emploi (FNE) du Cameroun. Pour postuler, il faut créer un compte candidat sur le site du FNE, et l'annonce détaille le profil recherché.",
-   "conditions_en": "Offer published by Cameroon's National Employment Fund (FNE). To apply, create a candidate account on the FNE site; the posting details the profile sought.",
-   "date_limite": "2026-12-17",
-   "en_continu": false,
-   "lien": "https://emploi.fnecm.org/offre/NET-OE-2026-009417",
-   "source": "officielle",
-   "verifie_le": "2026-12-15",
-   "ajoute_le": "2026-12-14"
-  },
-  {
-   "nom_fr": "Cadre gestionnaire des ressources humaines",
-   "nom_en": "HR manager",
-   "organisme": "SICPA, Douala",
-   "type": "emploi",
-   "pays": [
-    "CM"
-   ],
-   "conditions_fr": "Ce CDI demande un master en ressources humaines, management ou administration des affaires, et dix à quinze ans d'expérience en RH. La candidature se fait sur le site du FNE après création d'un compte.",
-   "conditions_en": "This permanent job requires a master's in HR, management or business administration and ten to fifteen years of HR experience. Apply on the FNE site after creating an account.",
-   "date_limite": "2027-01-30",
-   "en_continu": false,
-   "lien": "https://emploi.fnecm.org/offre/NET-OE-2026-009408",
-   "source": "officielle",
-   "verifie_le": "2026-12-15",
-   "ajoute_le": "2026-12-14"
-  },
-  {
-   "nom_fr": "Ménagère",
-   "nom_en": "Housekeeper",
-   "organisme": "Employeur via le FNE, Yaoundé",
-   "type": "emploi",
-   "pays": [
-    "CM"
-   ],
-   "conditions_fr": "Offre publiée par le Fonds national de l'emploi (FNE) du Cameroun. Pour postuler, il faut créer un compte candidat sur le site du FNE, et l'annonce détaille le profil recherché.",
-   "conditions_en": "Offer published by Cameroon's National Employment Fund (FNE). To apply, create a candidate account on the FNE site; the posting details the profile sought.",
-   "date_limite": "2027-01-30",
-   "en_continu": false,
-   "lien": "https://emploi.fnecm.org/offre/NET-OE-2026-009412",
-   "source": "officielle",
-   "verifie_le": "2026-12-18",
-   "ajoute_le": "2026-12-14"
-  },
-  {
-   "nom_fr": "Graduate Analyst Programme 2028 d'Allan Gray",
-   "nom_en": "Allan Gray Graduate Analyst Programme 2028",
-   "organisme": "Allan Gray (gestion d'actifs, Le Cap)",
-   "type": "jeunes",
-   "pays": [
-    "ZA"
-   ],
-   "conditions_fr": "Le programme s'adresse aux étudiants sud-africains en dernière année d'ingénierie, de commerce, d'économie, de mathématiques, de statistique ou de sciences actuarielles, avec au moins 75 % de moyenne. Il commence le 1er janvier 2028 et dure de 18 à 24 mois, et la candidature se fait par e-mail avec le CV, le certificat du bac et les relevés de notes.",
-   "conditions_en": "The programme is for South African final-year students in engineering, commerce, economics, mathematics, statistics or actuarial science with an average of at least 75%. It starts on 1 January 2028 and lasts 18 to 24 months, and applications are sent by email with a CV, matric certificate and transcripts.",
-   "date_limite": "2027-03-12",
-   "en_continu": false,
-   "lien": "https://www.allangray.co.za/careers/graduates/graduate-analyst-programme-gap/",
-   "source": "officielle",
-   "verifie_le": "2026-12-15",
-   "ajoute_le": "2026-12-15"
-  },
-  {
-   "nom_fr": "Chargé eau, hygiène et assainissement (WASH Officer)",
-   "nom_en": "WASH Officer",
-   "organisme": "Fédération luthérienne mondiale (FLM), Liwa (Lac)",
-   "type": "emploi",
-   "pays": [
-    "TD"
-   ],
-   "conditions_fr": "Le poste est un CDD de huit mois à Liwa, dans la province du Lac. Il demande un Bac+4 ou un master en génie de l'eau et de l'assainissement, en génie civil ou en développement rural, ainsi que plusieurs années d'expérience de terrain en ONG.",
-   "conditions_en": "The post is an eight-month fixed-term contract in Liwa, Lac province. It requires a four-year degree or master's in water and sanitation engineering, civil engineering or rural development, and several years of field experience in an NGO.",
-   "date_limite": "2026-12-21",
-   "en_continu": false,
-   "lien": "https://onape.td/poste/wash-officer-5/",
-   "source": "officielle",
-   "verifie_le": "2026-12-16",
-   "ajoute_le": "2026-12-16"
-  },
-  {
-   "nom_fr": "Stages de l'UNESCO (tous secteurs)",
-   "nom_en": "UNESCO internships (all sectors)",
-   "organisme": "UNESCO",
-   "type": "stage",
-   "pays": [],
-   "conditions_fr": "Les candidats doivent avoir au moins 20 ans et être en dernière année de licence, en master ou en doctorat, ou diplômés depuis moins de douze mois, avec un excellent anglais ou français. Le stage dure de un à six mois au siège ou dans un bureau régional, mais il n'est pas rémunéré, et la candidature entre dans une réserve valable six mois.",
-   "conditions_en": "Applicants must be at least 20 and in the final year of a bachelor's, in a master's or PhD, or have graduated within the last twelve months, with excellent English or French. The internship lasts one to six months at headquarters or a field office, but it is unpaid, and the application joins a pool valid for six months.",
-   "date_limite": "2026-12-31",
-   "en_continu": false,
-   "lien": "https://careers.unesco.org/job/Multiple-INTERNSHIP-All-Sectors-Bureaus/1331682557",
-   "source": "officielle",
-   "verifie_le": "2026-12-16",
-   "ajoute_le": "2026-12-16"
-  },
-  {
-   "nom_fr": "Programme de stages du FIDA",
-   "nom_en": "IFAD internship programme",
-   "organisme": "FIDA (Fonds international de développement agricole)",
-   "type": "stage",
-   "pays": [],
-   "conditions_fr": "Le programme s'adresse aux moins de 30 ans inscrits à l'université avec au moins deux ans d'études, ou diplômés depuis moins de deux ans, qui parlent couramment anglais. Le stage dure six mois et donne droit à une allocation mensuelle, plus élevée pour les stagiaires venant de pays en développement.",
-   "conditions_en": "The programme is for people under 30 enrolled at university with at least two years of study, or who graduated within the last two years, and who speak fluent English. The internship lasts six months and comes with a monthly allowance, higher for interns from developing countries.",
-   "date_limite": "",
-   "en_continu": false,
-   "lien": "https://www.ifad.org/en/internship-programme",
-   "source": "officielle",
-   "verifie_le": "2026-12-16",
-   "ajoute_le": "2026-12-16"
-  },
-  {
-   "nom_fr": "Programme de stages de l'OIT",
-   "nom_en": "ILO internship programme",
-   "organisme": "OIT (Organisation internationale du travail)",
-   "type": "stage",
-   "pays": [],
-   "conditions_fr": "Il faut être en dernière année de master ou diplômé depuis moins d'un an, et maîtriser l'anglais, le français ou l'espagnol, sans limite d'âge. Le stage dure de trois à six mois, et l'OIT verse une allocation aux stagiaires sans financement de leur université. Les candidatures s'ouvrent en général deux fois par an, en avril et en octobre.",
-   "conditions_en": "Applicants must be in the final year of a master's or have graduated within the past year, and have a working knowledge of English, French or Spanish, with no age limit. The internship lasts three to six months, and the ILO pays a stipend to interns without funding from their university. Applications usually open twice a year, in April and October.",
-   "date_limite": "",
-   "en_continu": false,
-   "lien": "https://jobs.ilo.org/content/Internships/",
-   "source": "officielle",
-   "verifie_le": "2026-12-16",
-   "ajoute_le": "2026-12-16"
-  },
-  {
-   "nom_fr": "Assistant suivi et évaluation",
-   "nom_en": "Monitoring and evaluation assistant",
-   "organisme": "Plan International, Iriba (Wadi-Fira)",
-   "type": "emploi",
-   "pays": [
-    "TD"
-   ],
-   "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
-   "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
-   "date_limite": "2026-12-27",
-   "en_continu": false,
-   "lien": "https://onape.td/poste/assistant-monitoring-et-evaluation-2/",
-   "source": "officielle",
-   "verifie_le": "2026-12-19",
-   "ajoute_le": "2026-12-18"
-  },
-  {
-   "nom_fr": "Hygiénistes",
-   "nom_en": "Hygienists",
-   "organisme": "Première Urgence Internationale, Iriba (Wadi-Fira)",
-   "type": "emploi",
-   "pays": [
-    "TD"
-   ],
-   "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
-   "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
-   "date_limite": "2026-12-29",
-   "en_continu": false,
-   "lien": "https://onape.td/poste/hygienistes-2/",
-   "source": "officielle",
-   "verifie_le": "2026-12-19",
-   "ajoute_le": "2026-12-18"
-  },
-  {
-   "nom_fr": "Chargé des finances du projet FHRAOC",
-   "nom_en": "FHRAOC project finance officer",
-   "organisme": "Plan International, Iriba (Wadi-Fira)",
-   "type": "emploi",
-   "pays": [
-    "TD"
-   ],
-   "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
-   "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
-   "date_limite": "2026-12-27",
-   "en_continu": false,
-   "lien": "https://onape.td/poste/finance-officer-de-preojet-fhraoc/",
-   "source": "officielle",
-   "verifie_le": "2026-12-19",
-   "ajoute_le": "2026-12-18"
-  },
-  {
-   "nom_fr": "Chargé de capitalisation",
-   "nom_en": "Knowledge management officer",
-   "organisme": "INTERSOS, Koukou (Sila)",
-   "type": "emploi",
-   "pays": [
-    "TD"
-   ],
-   "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
-   "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
-   "date_limite": "2026-12-29",
-   "en_continu": false,
-   "lien": "https://onape.td/poste/charge-de-capitalisation-3/",
-   "source": "officielle",
-   "verifie_le": "2026-12-19",
-   "ajoute_le": "2026-12-18"
-  },
-  {
-   "nom_fr": "Chargé de la protection de l'enfant, projet FHRAOC",
-   "nom_en": "Child protection officer, FHRAOC project",
-   "organisme": "Plan International, Iriba (Wadi-Fira)",
-   "type": "emploi",
-   "pays": [
-    "TD"
-   ],
-   "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
-   "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
-   "date_limite": "2026-12-27",
-   "en_continu": false,
-   "lien": "https://onape.td/poste/officier-de-protection-de-lenfant-projet-fhraoc/",
-   "source": "officielle",
-   "verifie_le": "2026-12-19",
-   "ajoute_le": "2026-12-18"
-  },
-  {
-   "nom_fr": "Chef de base",
-   "nom_en": "Base manager",
-   "organisme": "ACTED Tchad, Sarh (Moyen-Chari)",
-   "type": "emploi",
-   "pays": [
-    "TD"
-   ],
-   "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
-   "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
-   "date_limite": "2026-12-28",
-   "en_continu": false,
-   "lien": "https://onape.td/poste/chef-de-base-6/",
-   "source": "officielle",
-   "verifie_le": "2026-12-19",
-   "ajoute_le": "2026-12-18"
-  },
-  {
-   "nom_fr": "Chargé ou chargée de la sauvegarde",
-   "nom_en": "Safeguarding officer",
-   "organisme": "Médecins Sans Frontières Suisse, Adré (Ouaddaï)",
-   "type": "emploi",
-   "pays": [
-    "TD"
-   ],
-   "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
-   "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
-   "date_limite": "2026-12-21",
-   "en_continu": false,
-   "lien": "https://onape.td/poste/un-e-charge-e-de-la-sauvegarde-safeguarding-officer-2/",
-   "source": "officielle",
-   "verifie_le": "2026-12-19",
-   "ajoute_le": "2026-12-18"
-  },
-  {
-   "nom_fr": "Agent administratif",
-   "nom_en": "Administrative officer",
-   "organisme": "Ambassade de France au Tchad, N'Djamena",
-   "type": "emploi",
-   "pays": [
-    "TD"
-   ],
-   "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
-   "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
-   "date_limite": "2026-12-25",
-   "en_continu": false,
-   "lien": "https://onape.td/poste/agent-administratif-2/",
-   "source": "officielle",
-   "verifie_le": "2026-12-19",
-   "ajoute_le": "2026-12-18"
-  },
-  {
-   "nom_fr": "Coordinateur",
-   "nom_en": "Coordinator",
-   "organisme": "ACTED Tchad, Am Timan (Salamat)",
-   "type": "emploi",
-   "pays": [
-    "TD"
-   ],
-   "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
-   "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
-   "date_limite": "2026-12-28",
-   "en_continu": false,
-   "lien": "https://onape.td/poste/coordinateur-5/",
-   "source": "officielle",
-   "verifie_le": "2026-12-19",
-   "ajoute_le": "2026-12-18"
-  },
-  {
-   "nom_fr": "Chargé de logistique et d'appui aux partenaires",
-   "nom_en": "Logistics and partner support officer",
-   "organisme": "ACTED Tchad, N'Djamena",
-   "type": "emploi",
-   "pays": [
-    "TD"
-   ],
-   "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
-   "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
-   "date_limite": "2026-12-28",
-   "en_continu": false,
-   "lien": "https://onape.td/poste/charge-de-logistique-appui-aux-partenaires-2/",
-   "source": "officielle",
-   "verifie_le": "2026-12-19",
-   "ajoute_le": "2026-12-18"
-  },
-  {
-   "nom_fr": "Coordinateur du projet FHRAOC",
-   "nom_en": "FHRAOC project coordinator",
-   "organisme": "Plan International, Iriba (Wadi-Fira)",
-   "type": "emploi",
-   "pays": [
-    "TD"
-   ],
-   "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
-   "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
-   "date_limite": "2026-12-27",
-   "en_continu": false,
-   "lien": "https://onape.td/poste/coordinateur-de-projet-fhraoc/",
-   "source": "officielle",
-   "verifie_le": "2026-12-18",
-   "ajoute_le": "2026-12-18"
-  },
-  {
-   "nom_fr": "Comptable fournisseurs",
-   "nom_en": "Accounts payable accountant",
-   "organisme": "CFAO Motors Tchad, N'Djamena",
-   "type": "emploi",
-   "pays": [
-    "TD"
-   ],
-   "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
-   "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
-   "date_limite": "2026-12-24",
-   "en_continu": false,
-   "lien": "https://onape.td/poste/comptable-fournisseurs-2/",
-   "source": "officielle",
-   "verifie_le": "2026-12-18",
-   "ajoute_le": "2026-12-18"
-  },
-  {
-   "nom_fr": "Assistant logistique",
-   "nom_en": "Logistics assistant",
-   "organisme": "Fédération luthérienne mondiale (FLM), Goz Beïda (Sila)",
-   "type": "emploi",
-   "pays": [
-    "TD"
-   ],
-   "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
-   "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
-   "date_limite": "2026-12-21",
-   "en_continu": false,
-   "lien": "https://onape.td/poste/assistant-logistique-18/",
-   "source": "officielle",
-   "verifie_le": "2026-12-18",
-   "ajoute_le": "2026-12-18"
-  },
-  {
-   "nom_fr": "Chargé ou chargée de gestion financière et des ressources humaines",
-   "nom_en": "Finance and human resources officer",
-   "organisme": "Humanité & Inclusion, Bagasola (Lac)",
-   "type": "emploi",
-   "pays": [
-    "TD"
-   ],
-   "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
-   "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
-   "date_limite": "2026-12-20",
-   "en_continu": false,
-   "lien": "https://onape.td/poste/chargee-de-gestion-financiere-et-ressources-humaines-2/",
-   "source": "officielle",
-   "verifie_le": "2026-12-18",
-   "ajoute_le": "2026-12-18"
-  },
-  {
-   "nom_fr": "Assistant protection et violences basées sur le genre",
-   "nom_en": "Protection and gender-based violence assistant",
-   "organisme": "Fédération luthérienne mondiale (FLM), Liwa (Lac)",
-   "type": "emploi",
-   "pays": [
-    "TD"
-   ],
-   "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
-   "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
-   "date_limite": "2026-12-21",
-   "en_continu": false,
-   "lien": "https://onape.td/poste/assistant-protection-vbg-2/",
-   "source": "officielle",
-   "verifie_le": "2026-12-18",
-   "ajoute_le": "2026-12-18"
-  },
-  {
-   "nom_fr": "Couturier ou couturière haute couture",
-   "nom_en": "Haute couture tailor",
-   "organisme": "Employeur via le FNE, Douala",
-   "type": "emploi",
-   "pays": [
-    "CM"
-   ],
-   "conditions_fr": "Le poste est en CDI à Douala et demande au moins 24 mois d'expérience en atelier de couture, avec la maîtrise de la coupe, de la finition et de la broderie. L'annonce précise un profil féminin, et un diplôme dans le domaine est un atout sans être exigé.",
-   "conditions_en": "The permanent post in Douala requires at least 24 months of experience in a sewing workshop, with skills in cutting, finishing and embroidery. The posting specifies a female profile, and a related diploma is an asset but not required.",
-   "date_limite": "2027-01-01",
-   "en_continu": false,
-   "lien": "https://emploi.fnecm.org/offre/NET-OE-2026-009407",
-   "source": "officielle",
-   "verifie_le": "2026-12-18",
-   "ajoute_le": "2026-12-18"
-  },
-  {
-   "nom_fr": "Agents administratifs (4 postes)",
-   "nom_en": "Administrative officers (4 posts)",
-   "organisme": "Fonds national de l'emploi (FNE), Yaoundé, Douala, Garoua et Maroua",
-   "type": "emploi",
-   "pays": [
-    "CM"
-   ],
-   "conditions_fr": "Les quatre postes en CDI sont répartis entre Yaoundé, Douala, Garoua et Maroua et concernent l'accueil, le courrier, l'archivage et la saisie de données. Les candidats doivent avoir entre 18 et 40 ans, et six mois d'expérience sont souhaités.",
-   "conditions_en": "The four permanent posts are spread across Yaoundé, Douala, Garoua and Maroua and cover reception, mail, filing and data entry. Applicants must be aged 18 to 40, and six months of experience is preferred.",
-   "date_limite": "2026-12-31",
-   "en_continu": false,
-   "lien": "https://emploi.fnecm.org/offre/NET-OE-2026-009404",
-   "source": "officielle",
-   "verifie_le": "2026-12-18",
-   "ajoute_le": "2026-12-18"
-  },
-  {
-   "nom_fr": "Stages de l'OIM (Organisation internationale pour les migrations)",
-   "nom_en": "IOM internships (International Organization for Migration)",
-   "organisme": "OIM",
-   "type": "stage",
-   "pays": [],
-   "conditions_fr": "Les stages sont ouverts aux 19 à 36 ans en dernière année de licence, en master ou diplômés depuis moins d'un an, avec une bonne maîtrise de l'anglais, du français ou de l'espagnol. Ils durent de deux à six mois, la plupart des stagiaires reçoivent une allocation mensuelle, et on postule toute l'année auprès des bureaux de pays.",
-   "conditions_en": "Internships are open to people aged 19 to 36 in the final year of a bachelor's, in a master's or graduated less than a year ago, with a working knowledge of English, French or Spanish. They last two to six months, most interns receive a monthly allowance, and applications are accepted year-round through country offices.",
-   "date_limite": "",
-   "en_continu": true,
-   "lien": "https://www.iom.int/internships-iom",
-   "source": "officielle",
-   "verifie_le": "2026-12-18",
-   "ajoute_le": "2026-12-18"
-  },
-  {
-   "nom_fr": "Stages d'ONU Femmes",
-   "nom_en": "UN Women internships",
-   "organisme": "ONU Femmes",
-   "type": "stage",
-   "pays": [],
-   "conditions_fr": "Le programme accueille des étudiants en dernière année de licence, en master ou en doctorat, ainsi que des diplômés depuis moins de deux ans. Les stages durent de deux à six mois toute l'année, et une allocation pour les frais quotidiens peut être versée aux stagiaires qui n'ont pas d'autre financement.",
-   "conditions_en": "The programme welcomes students in the final year of a bachelor's, in a master's or PhD, and graduates of less than two years. Internships last two to six months throughout the year, and an allowance for daily costs may be paid to interns without other funding.",
-   "date_limite": "",
-   "en_continu": true,
-   "lien": "https://www.unwomen.org/en/about-us/employment/internship-programme",
-   "source": "officielle",
-   "verifie_le": "2026-12-18",
-   "ajoute_le": "2026-12-18"
-  },
-  {
-   "nom_fr": "Gestionnaires de cas",
-   "nom_en": "Case managers",
-   "organisme": "Plan International, Adré (Ouaddaï)",
-   "type": "emploi",
-   "pays": [
-    "TD"
-   ],
-   "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
-   "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
-   "date_limite": "2026-12-23",
-   "en_continu": false,
-   "lien": "https://onape.td/poste/gestionnaires-de-cas-2/",
-   "source": "officielle",
-   "verifie_le": "2026-12-19",
-   "ajoute_le": "2026-12-19"
-  },
-  {
-   "nom_fr": "Coordinateur suivi, évaluation, recherche et apprentissage",
-   "nom_en": "Monitoring, Evaluation, Research and Learning Coordinator",
-   "organisme": "Plan International, Adré (Ouaddaï)",
-   "type": "emploi",
-   "pays": [
-    "TD"
-   ],
-   "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
-   "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
-   "date_limite": "2026-12-27",
-   "en_continu": false,
-   "lien": "https://onape.td/poste/monitoring-evaluation-research-and-learning-coordinator/",
-   "source": "officielle",
-   "verifie_le": "2026-12-19",
-   "ajoute_le": "2026-12-19"
-  },
-  {
-   "nom_fr": "Moniteur de protection et des mouvements mixtes",
-   "nom_en": "Protection and mixed movements monitor",
-   "organisme": "Comité international pour l'aide d'urgence et le développement (CIAUD), Abéché (Ouaddaï)",
-   "type": "emploi",
-   "pays": [
-    "TD"
-   ],
-   "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
-   "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
-   "date_limite": "2026-12-23",
-   "en_continu": false,
-   "lien": "https://onape.td/poste/moniteur-de-protection-et-des-mouvement-mexites/",
-   "source": "officielle",
-   "verifie_le": "2026-12-19",
-   "ajoute_le": "2026-12-19"
-  },
-  {
-   "nom_fr": "Assistant logistique",
-   "nom_en": "Logistics assistant",
-   "organisme": "Plan International, Iriba (Wadi-Fira)",
-   "type": "emploi",
-   "pays": [
-    "TD"
-   ],
-   "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
-   "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
-   "date_limite": "2026-12-27",
-   "en_continu": false,
-   "lien": "https://onape.td/poste/assistant-logistique-19/",
-   "source": "officielle",
-   "verifie_le": "2026-12-19",
-   "ajoute_le": "2026-12-19"
-  },
-  {
-   "nom_fr": "Stages de l'OMS (Organisation mondiale de la santé)",
-   "nom_en": "WHO internships (World Health Organization)",
-   "organisme": "OMS",
-   "type": "stage",
-   "pays": [],
-   "conditions_fr": "Il faut avoir au moins 20 ans, avoir fait trois ans d'études supérieures et être inscrit à l'université ou diplômé depuis moins de 18 mois, en santé publique, médecine, sciences sociales, gestion ou communication. Les stages durent de 6 à 24 semaines, une allocation de vie est versée aux stagiaires qui en ont besoin, et les offres sont publiées en continu sur le site carrières de l'OMS.",
-   "conditions_en": "Applicants must be at least 20, have completed three years of higher education and be enrolled at university or have graduated within 18 months, in public health, medicine, social sciences, management or communication. Internships last 6 to 24 weeks, a living allowance is paid to interns who need it, and openings are posted continuously on the WHO careers site.",
-   "date_limite": "",
-   "en_continu": true,
-   "lien": "https://www.who.int/careers/internship-programme",
-   "source": "officielle",
-   "verifie_le": "2026-12-19",
-   "ajoute_le": "2026-12-19"
-  },
-  {
-   "nom_fr": "Réserve mondiale de stagiaires 2026 de l'UNFPA",
-   "nom_en": "UNFPA Global Internship Roster 2026",
-   "organisme": "UNFPA (Fonds des Nations unies pour la population)",
-   "type": "stage",
-   "pays": [],
-   "conditions_fr": "La réserve s'adresse aux étudiants de licence ayant terminé au moins une année, aux étudiants de master et aux jeunes diplômés depuis moins d'un an, qui parlent anglais ou français. Les stagiaires sans autre financement reçoivent une allocation mensuelle, et les bureaux de l'UNFPA puisent dans cette réserve pour recruter.",
-   "conditions_en": "The roster is for bachelor's students who have completed at least one year, master's students and graduates of less than a year, who speak English or French. Interns without other funding receive a monthly stipend, and UNFPA offices draw on this roster to recruit.",
-   "date_limite": "2026-12-31",
-   "en_continu": false,
-   "lien": "https://www.unfpa.org/jobs/global-internship-roster-2026",
-   "source": "officielle",
-   "verifie_le": "2026-12-19",
-   "ajoute_le": "2026-12-19"
-  }
- ]
+  "liste": [
+    {
+      "lien": "https://www.bceao.int/fr/content/candidature-au-programme-de-stages-2027",
+      "en_continu": false,
+      "pays": [
+        "BJ",
+        "BF",
+        "CI",
+        "GW",
+        "ML",
+        "NE",
+        "SN",
+        "TG"
+      ],
+      "conditions_en": "Open to nationals of the eight WAEMU countries aged 26 or under and enrolled in a second-year master's (Bac+5). It lasts three to six months, at the Dakar headquarters or a national branch, and applications are online only.",
+      "organisme": "BCEAO (Banque centrale des États de l'Afrique de l'Ouest)",
+      "conditions_fr": "Le stage est réservé aux ressortissants des huit pays de l'UEMOA âgés de 26 ans au plus et inscrits en Master 2 (Bac+5). Il dure de trois à six mois, au siège à Dakar ou dans une agence nationale, et la candidature se fait uniquement en ligne.",
+      "ajoute_le": "2026-12-14",
+      "type": "stage",
+      "source": "officielle",
+      "date_limite": "2026-12-31",
+      "nom_en": "BCEAO 2027 internship programme",
+      "verifie_le": "2026-12-14",
+      "nom_fr": "Programme de stages 2027 de la BCEAO"
+    },
+    {
+      "lien": "https://www.younginsurancepro.com",
+      "en_continu": false,
+      "pays": [],
+      "conditions_en": "Open to citizens of Africa Re member states aged 35 or under with a bachelor's degree and insurance experience. It is free and runs nine months online, with one in-person week.",
+      "organisme": "Africa Re (Société africaine de réassurance)",
+      "conditions_fr": "Le programme est ouvert aux ressortissants des pays membres d'Africa Re âgés de 35 ans au plus, titulaires d'une licence et ayant une expérience dans l'assurance. Il est gratuit et dure neuf mois en ligne, avec une semaine en présentiel.",
+      "ajoute_le": "2026-12-14",
+      "type": "jeunes",
+      "source": "officielle",
+      "date_limite": "2027-02-15",
+      "nom_en": "Africa Re Young Insurance Professionals Programme 2027",
+      "verifie_le": "2026-12-14",
+      "nom_fr": "Young Insurance Professionals Programme 2027 d'Africa Re"
+    },
+    {
+      "lien": "https://coronation.erecruit.co/candidateapp/Jobs/View/COR261113-1",
+      "en_continu": false,
+      "pays": [
+        "ZA"
+      ],
+      "conditions_en": "These asset-management graduate programmes are based in South Africa. Check the nationality and work-permit conditions on the posting before applying.",
+      "organisme": "Coronation Fund Managers (Afrique du Sud)",
+      "conditions_fr": "Ces programmes de gestion d'actifs se déroulent en Afrique du Sud. Vérifiez sur l'annonce les conditions de nationalité et de permis de travail avant de postuler.",
+      "ajoute_le": "2026-12-14",
+      "type": "jeunes",
+      "source": "officielle",
+      "date_limite": "2027-01-31",
+      "nom_en": "Coronation 2027 graduate programmes",
+      "verifie_le": "2026-12-14",
+      "nom_fr": "Programmes jeunes diplômés 2027 de Coronation"
+    },
+    {
+      "lien": "https://www.imf.org/en/about/careers/research-analyst-program",
+      "en_continu": false,
+      "pays": [],
+      "conditions_en": "Recruits recent bachelor's or master's graduates in a quantitative field with a GPA of at least 3.5/4. It is a two-year contract in Washington, open to all nationalities. The official page shows no deadline, so check it before applying.",
+      "organisme": "Fonds monétaire international (Washington)",
+      "conditions_fr": "Le programme recrute des titulaires récents d'une licence ou d'un master dans une discipline quantitative, avec une moyenne d'au moins 3,5 sur 4. C'est un contrat de deux ans à Washington, ouvert à toutes les nationalités. La page officielle n'affiche pas de date limite : vérifiez-la avant de postuler.",
+      "ajoute_le": "2026-12-14",
+      "type": "jeunes",
+      "source": "officielle",
+      "date_limite": "",
+      "nom_en": "IMF Research Analyst Program",
+      "verifie_le": "2026-12-14",
+      "nom_fr": "Research Analyst Program du FMI"
+    },
+    {
+      "lien": "https://jobs.unicef.org/en-us/filter/?search-keyword=&work-type=internship",
+      "en_continu": true,
+      "pays": [],
+      "conditions_en": "Open from age 18 to enrolled students or graduates of less than two years. They come with a stipend, and offers are posted year-round in many African offices.",
+      "organisme": "UNICEF",
+      "conditions_fr": "Les stages sont ouverts dès 18 ans aux étudiants inscrits ou diplômés depuis moins de deux ans. Ils sont rémunérés par une allocation, et les offres sont publiées tout au long de l'année dans de nombreux bureaux africains.",
+      "ajoute_le": "2026-12-14",
+      "type": "stage",
+      "source": "officielle",
+      "date_limite": "",
+      "nom_en": "UNICEF internships",
+      "verifie_le": "2026-12-14",
+      "nom_fr": "Stages de l'UNICEF"
+    },
+    {
+      "lien": "https://jobs.fao.org/careersection/fao_external/jobdetail.ftl?lang=en&job=2601980",
+      "en_continu": true,
+      "pays": [],
+      "conditions_en": "FAO collects applications on a rolling basis for internships in its African offices, mainly in agriculture, nutrition, environment and economics. The official page shows no deadline.",
+      "organisme": "FAO (Bureau régional pour l'Afrique)",
+      "conditions_fr": "La FAO recueille en continu des candidatures pour des stages dans ses bureaux en Afrique, surtout dans l'agriculture, la nutrition, l'environnement et l'économie. La page officielle n'affiche pas de date limite.",
+      "ajoute_le": "2026-12-14",
+      "type": "stage",
+      "source": "officielle",
+      "date_limite": "",
+      "nom_en": "FAO Internship Programme for Africa",
+      "verifie_le": "2026-12-14",
+      "nom_fr": "Programme de stages pour l'Afrique de la FAO"
+    },
+    {
+      "lien": "https://careers.ofi.com/job/Accra-Regional-Management-Trainee-Programme/1457475600/",
+      "en_continu": false,
+      "pays": [
+        "GH"
+      ],
+      "conditions_en": "The programme recruits MBA holders with up to two years of post-qualification experience who are willing to work across the region. It is based in Accra, with a July 2027 start.",
+      "organisme": "ofi (olam food ingredients), Accra",
+      "conditions_fr": "Le programme recrute des titulaires d'un MBA ayant au plus deux ans d'expérience après leur diplôme, prêts à travailler dans plusieurs pays de la région. Le poste est basé à Accra et la prise de fonction est prévue en juillet 2027.",
+      "ajoute_le": "2026-12-14",
+      "type": "jeunes",
+      "source": "officielle",
+      "date_limite": "2027-01-31",
+      "nom_en": "ofi Regional Management Trainee Programme 2027",
+      "verifie_le": "2026-12-14",
+      "nom_fr": "Programme Regional Management Trainee 2027 d'ofi"
+    },
+    {
+      "lien": "https://www.extern.com/national-geographic-society-the-nature-conservancy-externships/marine-and-community-conservation-externship",
+      "en_continu": false,
+      "pays": [],
+      "conditions_en": "This remote externship is open to young people aged 18 to 25 worldwide. It runs part-time for eight weeks from 8 February 2027, with a 500-dollar stipend for those who complete it.",
+      "organisme": "National Geographic Society et The Nature Conservancy",
+      "conditions_fr": "Ce stage à distance est ouvert aux jeunes de 18 à 25 ans du monde entier. Il dure huit semaines à temps partiel à partir du 8 février 2027, et une allocation de 500 dollars est versée à ceux qui le terminent.",
+      "ajoute_le": "2026-12-14",
+      "type": "stage",
+      "source": "officielle",
+      "date_limite": "2027-01-24",
+      "nom_en": "Marine and Community Conservation Externship (National Geographic and The Nature Conservancy)",
+      "verifie_le": "2026-12-14",
+      "nom_fr": "Externship de conservation marine et communautaire (National Geographic et The Nature Conservancy)"
+    },
+    {
+      "lien": "https://www.fastretailing.com/employment/en/uniqlo/graduate/gmp/",
+      "en_continu": false,
+      "pays": [],
+      "conditions_en": "This six-day programme in Tokyo, from 25 to 30 July 2027, is for undergraduate and postgraduate students worldwide who aim for leadership roles. Travel, hotel, insurance and visa support are covered.",
+      "organisme": "Fast Retailing (UNIQLO)",
+      "conditions_fr": "Ce programme de six jours à Tokyo, du 25 au 30 juillet 2027, s'adresse aux étudiants de licence et de master du monde entier qui visent des postes de direction. Le voyage, l'hôtel, l'assurance et l'aide au visa sont pris en charge.",
+      "ajoute_le": "2026-12-14",
+      "type": "jeunes",
+      "source": "officielle",
+      "date_limite": "2027-02-28",
+      "nom_en": "UNIQLO Global Management Program 2027 (Tokyo)",
+      "verifie_le": "2026-12-14",
+      "nom_fr": "UNIQLO Global Management Program 2027 (Tokyo)"
+    },
+    {
+      "lien": "https://careers.sap.com/job/Johannesburg-SAP-Young-Professionals-Program-South-Africa-2027-2148/1460600333/",
+      "en_continu": false,
+      "pays": [
+        "ZA"
+      ],
+      "conditions_en": "This two-month training programme, starting mid-February 2027, targets bachelor's graduates of the last three years in the top quartile of their class and without a permanent job. The posting shows no deadline, so apply early.",
+      "organisme": "SAP, Johannesburg",
+      "conditions_fr": "Ce programme de formation de deux mois, qui commence mi-février 2027, vise les diplômés de licence des trois dernières années, dans le meilleur quart de leur promotion et sans emploi stable. L'annonce n'affiche pas de date limite, il vaut donc mieux postuler tôt.",
+      "ajoute_le": "2026-12-14",
+      "type": "jeunes",
+      "source": "officielle",
+      "date_limite": "",
+      "nom_en": "SAP Young Professionals Program 2027 (South Africa)",
+      "verifie_le": "2026-12-14",
+      "nom_fr": "SAP Young Professionals Program 2027 (Afrique du Sud)"
+    },
+    {
+      "lien": "https://careers.sap.com/job/Casablanca-SAP-Young-Professionals-Program-Morocco-2027-20250/1460608433/",
+      "en_continu": false,
+      "pays": [
+        "MA"
+      ],
+      "conditions_en": "The training runs online from mid-March 2027 for graduates with at least a bachelor's in business or a related field, without a permanent job and fluent in English. You must have the right to work in Morocco, and the posting shows no deadline.",
+      "organisme": "SAP, Casablanca",
+      "conditions_fr": "La formation se déroule en ligne à partir de mi-mars 2027 et s'adresse aux diplômés au moins de niveau licence en gestion ou dans un domaine proche, sans emploi stable et à l'aise en anglais. Il faut avoir le droit de travailler au Maroc, et l'annonce n'affiche pas de date limite.",
+      "ajoute_le": "2026-12-14",
+      "type": "jeunes",
+      "source": "officielle",
+      "date_limite": "",
+      "nom_en": "SAP Young Professionals Program 2027 (Morocco)",
+      "verifie_le": "2026-12-14",
+      "nom_fr": "SAP Young Professionals Program 2027 (Maroc)"
+    },
+    {
+      "lien": "https://www.worldbank.org/internship",
+      "en_continu": false,
+      "pays": [],
+      "conditions_en": "Internships are paid hourly and open to citizens of member countries in the final year of a bachelor's, or in a master's or PhD. The World Bank says spring-summer applications run in January and February, without giving the 2027 dates yet.",
+      "organisme": "Groupe de la Banque mondiale",
+      "conditions_fr": "Les stages sont rémunérés à l'heure et ouverts aux citoyens des pays membres en dernière année de licence, en master ou en doctorat. La Banque mondiale indique que les candidatures du cycle printemps-été ont lieu en janvier et février, sans préciser encore les dates de 2027.",
+      "ajoute_le": "2026-12-14",
+      "type": "stage",
+      "source": "officielle",
+      "date_limite": "",
+      "nom_en": "World Bank Group internships (spring-summer cycle)",
+      "verifie_le": "2026-12-14",
+      "nom_fr": "Stages de la Banque mondiale (cycle printemps-été)"
+    },
+    {
+      "lien": "https://www.unhcr.org/internships",
+      "en_continu": true,
+      "pays": [],
+      "conditions_en": "Internships are for students and graduates of less than two years, with at least two years of study and good English. A monthly allowance is paid, and new offers are posted regularly, including in African offices.",
+      "organisme": "HCR (UNHCR)",
+      "conditions_fr": "Les stages s'adressent aux étudiants et aux diplômés depuis moins de deux ans, avec au moins deux années d'études et un bon niveau d'anglais. Une allocation mensuelle est versée, et de nouvelles offres sont publiées régulièrement, y compris dans les bureaux africains.",
+      "ajoute_le": "2026-12-14",
+      "type": "stage",
+      "source": "officielle",
+      "date_limite": "",
+      "nom_en": "UNHCR internships",
+      "verifie_le": "2026-12-14",
+      "nom_fr": "Stages du HCR (Agence des Nations unies pour les réfugiés)"
+    },
+    {
+      "lien": "https://www.undp.org/careers/types-of-opportunities/internships",
+      "en_continu": true,
+      "pays": [],
+      "conditions_en": "They are open to master's students, final-year bachelor's students and graduates of less than a year. A monthly stipend depends on the country, and all offers are posted on UNDP's jobs page.",
+      "organisme": "PNUD (UNDP)",
+      "conditions_fr": "Ils sont ouverts aux étudiants en master ou en dernière année de licence, et aux diplômés depuis moins d'un an. Une allocation mensuelle est versée selon le pays, et toutes les offres sont publiées sur la page emplois du PNUD.",
+      "ajoute_le": "2026-12-14",
+      "type": "stage",
+      "source": "officielle",
+      "date_limite": "",
+      "nom_en": "UNDP internships",
+      "verifie_le": "2026-12-14",
+      "nom_fr": "Stages du PNUD"
+    },
+    {
+      "lien": "https://www.wfp.org/careers/internship",
+      "en_continu": true,
+      "pays": [],
+      "conditions_en": "You must be enrolled at university with at least two years of study, or have graduated within six months, and speak English. WFP pays a stipend of up to 1,000 dollars a month depending on the location.",
+      "organisme": "PAM (WFP)",
+      "conditions_fr": "Il faut être inscrit à l'université avec au moins deux années d'études, ou diplômé depuis moins de six mois, et parler anglais. Le PAM verse une allocation qui peut atteindre 1 000 dollars par mois selon le lieu.",
+      "ajoute_le": "2026-12-14",
+      "type": "stage",
+      "source": "officielle",
+      "date_limite": "",
+      "nom_en": "WFP internships",
+      "verifie_le": "2026-12-14",
+      "nom_fr": "Stages du PAM (Programme alimentaire mondial)"
+    },
+    {
+      "lien": "https://onape.td/poste/agent-de-mobilisation-communautaire-et-de-promotion-de-lhygien/",
+      "en_continu": false,
+      "pays": [
+        "TD"
+      ],
+      "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
+      "organisme": "SOS Villages d'Enfants Tchad, Abéché",
+      "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
+      "ajoute_le": "2026-12-14",
+      "type": "emploi",
+      "source": "officielle",
+      "date_limite": "2026-12-16",
+      "nom_en": "Community mobilisation and hygiene promotion officer",
+      "verifie_le": "2026-12-15",
+      "nom_fr": "Agent de mobilisation communautaire et de promotion de l'hygiène"
+    },
+    {
+      "lien": "https://onape.td/poste/medecins-h-f-3/",
+      "en_continu": false,
+      "pays": [
+        "TD"
+      ],
+      "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
+      "organisme": "Médecins Sans Frontières Espagne, Metché (Ouaddaï)",
+      "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
+      "ajoute_le": "2026-12-14",
+      "type": "emploi",
+      "source": "officielle",
+      "date_limite": "2026-12-18",
+      "nom_en": "Doctors",
+      "verifie_le": "2026-12-15",
+      "nom_fr": "Médecins"
+    },
+    {
+      "lien": "https://onape.td/poste/medecin-sante-staff-2/",
+      "en_continu": false,
+      "pays": [
+        "TD"
+      ],
+      "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
+      "organisme": "Médecins Sans Frontières Espagne, N'Djamena",
+      "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
+      "ajoute_le": "2026-12-14",
+      "type": "emploi",
+      "source": "officielle",
+      "date_limite": "2026-12-18",
+      "nom_en": "Staff health doctor",
+      "verifie_le": "2026-12-15",
+      "nom_fr": "Médecin santé du personnel"
+    },
+    {
+      "lien": "https://onape.td/poste/sages-femmes-h-f-3/",
+      "en_continu": false,
+      "pays": [
+        "TD"
+      ],
+      "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
+      "organisme": "Médecins Sans Frontières Espagne, Metché (Ouaddaï)",
+      "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
+      "ajoute_le": "2026-12-14",
+      "type": "emploi",
+      "source": "officielle",
+      "date_limite": "2026-12-18",
+      "nom_en": "Midwives",
+      "verifie_le": "2026-12-15",
+      "nom_fr": "Sages-femmes"
+    },
+    {
+      "lien": "https://onape.td/poste/assistant-chef-de-projet-3/",
+      "en_continu": false,
+      "pays": [
+        "TD"
+      ],
+      "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
+      "organisme": "COOPI, Sarh",
+      "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
+      "ajoute_le": "2026-12-14",
+      "type": "emploi",
+      "source": "officielle",
+      "date_limite": "2026-12-20",
+      "nom_en": "Assistant project manager",
+      "verifie_le": "2026-12-15",
+      "nom_fr": "Assistant chef de projet"
+    },
+    {
+      "lien": "https://onape.td/poste/agent-technique-de-sante-infirmier/",
+      "en_continu": false,
+      "pays": [
+        "TD"
+      ],
+      "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
+      "organisme": "Dignité International, Guéréda",
+      "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
+      "ajoute_le": "2026-12-14",
+      "type": "emploi",
+      "source": "officielle",
+      "date_limite": "2026-12-18",
+      "nom_en": "Health technician (nurse)",
+      "verifie_le": "2026-12-15",
+      "nom_fr": "Agent technique de santé (infirmier)"
+    },
+    {
+      "lien": "https://onape.td/poste/infirmier-en-sante-mentale/",
+      "en_continu": false,
+      "pays": [
+        "TD"
+      ],
+      "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
+      "organisme": "Dignité International, Guéréda",
+      "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
+      "ajoute_le": "2026-12-14",
+      "type": "emploi",
+      "source": "officielle",
+      "date_limite": "2026-12-18",
+      "nom_en": "Mental health nurse",
+      "verifie_le": "2026-12-15",
+      "nom_fr": "Infirmier en santé mentale"
+    },
+    {
+      "lien": "https://onape.td/poste/agent-vaccinateur-clinique-mobile/",
+      "en_continu": false,
+      "pays": [
+        "TD"
+      ],
+      "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
+      "organisme": "Dignité International, Guéréda",
+      "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
+      "ajoute_le": "2026-12-14",
+      "type": "emploi",
+      "source": "officielle",
+      "date_limite": "2026-12-18",
+      "nom_en": "Mobile clinic vaccinator",
+      "verifie_le": "2026-12-15",
+      "nom_fr": "Agent vaccinateur en clinique mobile"
+    },
+    {
+      "lien": "https://onape.td/poste/responsable-de-lorphelinat/",
+      "en_continu": false,
+      "pays": [
+        "TD"
+      ],
+      "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
+      "organisme": "Dignité International, N'Djamena",
+      "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
+      "ajoute_le": "2026-12-14",
+      "type": "emploi",
+      "source": "officielle",
+      "date_limite": "2026-12-18",
+      "nom_en": "Orphanage manager",
+      "verifie_le": "2026-12-15",
+      "nom_fr": "Responsable de l'orphelinat"
+    },
+    {
+      "lien": "https://onape.td/poste/intendant-de-lecole-de-dignite-international/",
+      "en_continu": false,
+      "pays": [
+        "TD"
+      ],
+      "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
+      "organisme": "Dignité International, N'Djamena",
+      "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
+      "ajoute_le": "2026-12-14",
+      "type": "emploi",
+      "source": "officielle",
+      "date_limite": "2026-12-18",
+      "nom_en": "School bursar",
+      "verifie_le": "2026-12-15",
+      "nom_fr": "Intendant de l'école"
+    },
+    {
+      "lien": "https://onape.td/poste/encadreur-des-enfants-pensionnaires/",
+      "en_continu": false,
+      "pays": [
+        "TD"
+      ],
+      "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
+      "organisme": "Dignité International, N'Djamena",
+      "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
+      "ajoute_le": "2026-12-14",
+      "type": "emploi",
+      "source": "officielle",
+      "date_limite": "2026-12-18",
+      "nom_en": "Boarding children supervisor",
+      "verifie_le": "2026-12-15",
+      "nom_fr": "Encadreur des enfants pensionnaires"
+    },
+    {
+      "lien": "https://onape.td/poste/chauffeur-mecanicien-9/",
+      "en_continu": false,
+      "pays": [
+        "TD"
+      ],
+      "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
+      "organisme": "Dignité International, N'Djamena",
+      "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
+      "ajoute_le": "2026-12-14",
+      "type": "emploi",
+      "source": "officielle",
+      "date_limite": "2026-12-18",
+      "nom_en": "Driver-mechanic",
+      "verifie_le": "2026-12-15",
+      "nom_fr": "Chauffeur-mécanicien"
+    },
+    {
+      "lien": "https://onape.td/poste/gardien-agent-de-securite/",
+      "en_continu": false,
+      "pays": [
+        "TD"
+      ],
+      "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
+      "organisme": "Dignité International, N'Djamena",
+      "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
+      "ajoute_le": "2026-12-14",
+      "type": "emploi",
+      "source": "officielle",
+      "date_limite": "2026-12-18",
+      "nom_en": "Guard, security officer",
+      "verifie_le": "2026-12-15",
+      "nom_fr": "Gardien, agent de sécurité"
+    },
+    {
+      "lien": "https://onape.td/poste/agent-dentretien-et-jardinier/",
+      "en_continu": false,
+      "pays": [
+        "TD"
+      ],
+      "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
+      "organisme": "Dignité International, N'Djamena",
+      "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
+      "ajoute_le": "2026-12-14",
+      "type": "emploi",
+      "source": "officielle",
+      "date_limite": "2026-12-18",
+      "nom_en": "Cleaner and gardener",
+      "verifie_le": "2026-12-15",
+      "nom_fr": "Agent d'entretien et jardinier"
+    },
+    {
+      "lien": "https://onape.td/poste/assistant-logistique-17/",
+      "en_continu": false,
+      "pays": [
+        "TD"
+      ],
+      "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
+      "organisme": "Secours Islamique France, Guéréda",
+      "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
+      "ajoute_le": "2026-12-14",
+      "type": "emploi",
+      "source": "officielle",
+      "date_limite": "2026-12-31",
+      "nom_en": "Logistics assistant",
+      "verifie_le": "2026-12-16",
+      "nom_fr": "Assistant logistique"
+    },
+    {
+      "lien": "https://onape.td/poste/chef-de-projet-eha-4/",
+      "en_continu": false,
+      "pays": [
+        "TD"
+      ],
+      "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
+      "organisme": "Secours Islamique France, Bongor",
+      "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
+      "ajoute_le": "2026-12-14",
+      "type": "emploi",
+      "source": "officielle",
+      "date_limite": "2026-12-31",
+      "nom_en": "WASH project manager",
+      "verifie_le": "2026-12-16",
+      "nom_fr": "Chef de projet eau, hygiène et assainissement"
+    },
+    {
+      "lien": "https://onape.td/poste/agent-de-suivi-education-et-life-skills-6/",
+      "en_continu": false,
+      "pays": [
+        "TD"
+      ],
+      "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
+      "organisme": "Jesuit Refugee Service, N'Djamena",
+      "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
+      "ajoute_le": "2026-12-14",
+      "type": "emploi",
+      "source": "officielle",
+      "date_limite": "2026-12-16",
+      "nom_en": "Education and life skills monitoring officer",
+      "verifie_le": "2026-12-16",
+      "nom_fr": "Agent de suivi éducation et compétences de vie"
+    },
+    {
+      "lien": "https://onape.td/poste/mobilisateur-communautaire-securite-alimentaire-3/",
+      "en_continu": false,
+      "pays": [
+        "TD"
+      ],
+      "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
+      "organisme": "Triangle Génération Humanitaire, Guéréda, Iriba",
+      "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
+      "ajoute_le": "2026-12-14",
+      "type": "emploi",
+      "source": "officielle",
+      "date_limite": "2026-12-17",
+      "nom_en": "Food security community mobiliser (Iriba)",
+      "verifie_le": "2026-12-16",
+      "nom_fr": "Mobilisateur communautaire sécurité alimentaire (Iriba)"
+    },
+    {
+      "lien": "https://onape.td/poste/mobilisateur-communautaire-securite-alimentaire-2/",
+      "en_continu": false,
+      "pays": [
+        "TD"
+      ],
+      "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
+      "organisme": "Triangle Génération Humanitaire, Ouré Cassoni",
+      "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
+      "ajoute_le": "2026-12-14",
+      "type": "emploi",
+      "source": "officielle",
+      "date_limite": "2026-12-17",
+      "nom_en": "Food security community mobiliser (Ouré Cassoni)",
+      "verifie_le": "2026-12-16",
+      "nom_fr": "Mobilisateur communautaire sécurité alimentaire (Ouré Cassoni)"
+    },
+    {
+      "lien": "https://onape.td/poste/superviseur-securite-alimentaire-et-moyens-dexistence-2/",
+      "en_continu": false,
+      "pays": [
+        "TD"
+      ],
+      "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
+      "organisme": "Triangle Génération Humanitaire, Guéréda, Iriba",
+      "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
+      "ajoute_le": "2026-12-14",
+      "type": "emploi",
+      "source": "officielle",
+      "date_limite": "2026-12-17",
+      "nom_en": "Food security and livelihoods supervisor (Iriba)",
+      "verifie_le": "2026-12-16",
+      "nom_fr": "Superviseur sécurité alimentaire et moyens d'existence (Iriba)"
+    },
+    {
+      "lien": "https://onape.td/poste/superviseur-securite-alimentaire-et-moyens-dexistence/",
+      "en_continu": false,
+      "pays": [
+        "TD"
+      ],
+      "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
+      "organisme": "Triangle Génération Humanitaire, Ouré Cassoni",
+      "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
+      "ajoute_le": "2026-12-14",
+      "type": "emploi",
+      "source": "officielle",
+      "date_limite": "2026-12-17",
+      "nom_en": "Food security and livelihoods supervisor (Ouré Cassoni)",
+      "verifie_le": "2026-12-16",
+      "nom_fr": "Superviseur sécurité alimentaire et moyens d'existence (Ouré Cassoni)"
+    },
+    {
+      "lien": "https://onape.td/poste/animateurtrice-communautaire-8/",
+      "en_continu": false,
+      "pays": [
+        "TD"
+      ],
+      "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
+      "organisme": "Triangle Génération Humanitaire, Guéréda, Iriba",
+      "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
+      "ajoute_le": "2026-12-14",
+      "type": "emploi",
+      "source": "officielle",
+      "date_limite": "2026-12-18",
+      "nom_en": "Community facilitator",
+      "verifie_le": "2026-12-16",
+      "nom_fr": "Animateur ou animatrice communautaire"
+    },
+    {
+      "lien": "https://onape.td/poste/animateur-de-distribution-de-cash-2/",
+      "en_continu": false,
+      "pays": [
+        "TD"
+      ],
+      "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
+      "organisme": "Triangle Génération Humanitaire, Ouré Cassoni",
+      "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
+      "ajoute_le": "2026-12-14",
+      "type": "emploi",
+      "source": "officielle",
+      "date_limite": "2026-12-18",
+      "nom_en": "Cash distribution facilitator",
+      "verifie_le": "2026-12-16",
+      "nom_fr": "Animateur de distribution d'argent liquide"
+    },
+    {
+      "lien": "https://onape.td/poste/agent-dentretien-cuisiniere/",
+      "en_continu": false,
+      "pays": [
+        "TD"
+      ],
+      "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
+      "organisme": "Conseil danois pour les réfugiés (DRC), N'Djamena",
+      "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
+      "ajoute_le": "2026-12-14",
+      "type": "emploi",
+      "source": "officielle",
+      "date_limite": "2026-12-20",
+      "nom_en": "Cleaner and cook",
+      "verifie_le": "2026-12-16",
+      "nom_fr": "Agent d'entretien et cuisinière"
+    },
+    {
+      "lien": "https://onape.td/poste/program-manager-ecrec/",
+      "en_continu": false,
+      "pays": [
+        "TD"
+      ],
+      "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
+      "organisme": "Conseil danois pour les réfugiés (DRC), Iriba",
+      "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
+      "ajoute_le": "2026-12-14",
+      "type": "emploi",
+      "source": "officielle",
+      "date_limite": "2026-12-23",
+      "nom_en": "ECREC programme manager",
+      "verifie_le": "2026-12-16",
+      "nom_fr": "Responsable de programme ECREC"
+    },
+    {
+      "lien": "https://onape.td/poste/coordinateur-desarmement-humanitaire-et-consolidation-de-la-paix/",
+      "en_continu": false,
+      "pays": [
+        "TD"
+      ],
+      "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
+      "organisme": "Conseil danois pour les réfugiés (DRC), N'Djamena",
+      "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
+      "ajoute_le": "2026-12-14",
+      "type": "emploi",
+      "source": "officielle",
+      "date_limite": "2026-12-23",
+      "nom_en": "Humanitarian disarmament and peacebuilding coordinator",
+      "verifie_le": "2026-12-16",
+      "nom_fr": "Coordinateur désarmement humanitaire et consolidation de la paix"
+    },
+    {
+      "lien": "https://onape.td/poste/specialiste-securite-pays/",
+      "en_continu": false,
+      "pays": [
+        "TD"
+      ],
+      "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
+      "organisme": "Conseil danois pour les réfugiés (DRC), N'Djamena",
+      "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
+      "ajoute_le": "2026-12-14",
+      "type": "emploi",
+      "source": "officielle",
+      "date_limite": "2026-12-27",
+      "nom_en": "Country security specialist",
+      "verifie_le": "2026-12-16",
+      "nom_fr": "Spécialiste sécurité pays"
+    },
+    {
+      "lien": "https://onape.td/poste/finance-officer-12/",
+      "en_continu": false,
+      "pays": [
+        "TD"
+      ],
+      "conditions_en": "This six-month fixed-term job requires a bachelor's in finance, accounting or management, one to three years of humanitarian experience and good Excel skills. Arabic is desirable, and the file includes the ONAPE card and an ID.",
+      "organisme": "ONG humanitaire, Iriba (le nom figure sur l'annonce)",
+      "conditions_fr": "Ce CDD de six mois demande une licence en finance, comptabilité ou gestion, un à trois ans d'expérience dans un contexte humanitaire et une bonne maîtrise d'Excel. L'arabe est souhaité, et le dossier comprend la carte ONAPE et une pièce d'identité.",
+      "ajoute_le": "2026-12-14",
+      "type": "emploi",
+      "source": "officielle",
+      "date_limite": "2026-12-17",
+      "nom_en": "Finance Officer",
+      "verifie_le": "2026-12-16",
+      "nom_fr": "Chargé des finances (Finance Officer)"
+    },
+    {
+      "lien": "https://emploi.fnecm.org/offre/NET-OE-2026-009444",
+      "en_continu": false,
+      "pays": [
+        "CM"
+      ],
+      "conditions_en": "This permanent job requires a professional bachelor's in HR, social law or personnel administration and at least two years of HR experience. Create a candidate account on the FNE site to apply.",
+      "organisme": "Employeur via le FNE, Yaoundé",
+      "conditions_fr": "Ce CDI demande une licence professionnelle en gestion des ressources humaines, droit social ou administration du personnel, et au moins deux ans d'expérience en RH. Il faut créer un compte candidat sur le site du FNE pour postuler.",
+      "ajoute_le": "2026-12-14",
+      "type": "emploi",
+      "source": "officielle",
+      "date_limite": "2027-01-22",
+      "nom_en": "HR administrative officer (2 posts)",
+      "verifie_le": "2026-12-19",
+      "nom_fr": "Cadre administratif en ressources humaines (2 postes)"
+    },
+    {
+      "lien": "https://emploi.fnecm.org/offre/NET-OE-2026-009443",
+      "en_continu": false,
+      "pays": [
+        "CM"
+      ],
+      "conditions_en": "Offer published by Cameroon's National Employment Fund (FNE). To apply, create a candidate account on the FNE site; the posting details the profile sought.",
+      "organisme": "Employeur via le FNE, Yaoundé",
+      "conditions_fr": "Offre publiée par le Fonds national de l'emploi (FNE) du Cameroun. Pour postuler, il faut créer un compte candidat sur le site du FNE, et l'annonce détaille le profil recherché.",
+      "ajoute_le": "2026-12-14",
+      "type": "emploi",
+      "source": "officielle",
+      "date_limite": "2027-01-22",
+      "nom_en": "Production technical officer (2 posts)",
+      "verifie_le": "2026-12-19",
+      "nom_fr": "Cadre technique de production (2 postes)"
+    },
+    {
+      "lien": "https://emploi.fnecm.org/offre/NET-OE-2026-009437",
+      "en_continu": false,
+      "pays": [
+        "CM"
+      ],
+      "conditions_en": "This fixed-term job requires at least twelve months of experience and good French. Apply on the FNE site after creating an account.",
+      "organisme": "LBC SARL, Douala",
+      "conditions_fr": "Ce CDD demande au moins douze mois d'expérience et une bonne maîtrise du français. La candidature se fait sur le site du FNE après création d'un compte.",
+      "ajoute_le": "2026-12-14",
+      "type": "emploi",
+      "source": "officielle",
+      "date_limite": "2027-01-31",
+      "nom_en": "Sales agent",
+      "verifie_le": "2026-12-19",
+      "nom_fr": "Agent commercial"
+    },
+    {
+      "lien": "https://emploi.fnecm.org/offre/NET-OE-2026-009436",
+      "en_continu": false,
+      "pays": [
+        "CM"
+      ],
+      "conditions_en": "Offer published by Cameroon's National Employment Fund (FNE). To apply, create a candidate account on the FNE site; the posting details the profile sought.",
+      "organisme": "LBC SARL, Douala",
+      "conditions_fr": "Offre publiée par le Fonds national de l'emploi (FNE) du Cameroun. Pour postuler, il faut créer un compte candidat sur le site du FNE, et l'annonce détaille le profil recherché.",
+      "ajoute_le": "2026-12-14",
+      "type": "emploi",
+      "source": "officielle",
+      "date_limite": "2027-01-31",
+      "nom_en": "Sales manager",
+      "verifie_le": "2026-12-19",
+      "nom_fr": "Cadre commercial"
+    },
+    {
+      "lien": "https://emploi.fnecm.org/offre/NET-OE-2026-009435",
+      "en_continu": false,
+      "pays": [
+        "CM"
+      ],
+      "conditions_en": "Offer published by Cameroon's National Employment Fund (FNE). To apply, create a candidate account on the FNE site; the posting details the profile sought.",
+      "organisme": "Employeur via le FNE, Douala",
+      "conditions_fr": "Offre publiée par le Fonds national de l'emploi (FNE) du Cameroun. Pour postuler, il faut créer un compte candidat sur le site du FNE, et l'annonce détaille le profil recherché.",
+      "ajoute_le": "2026-12-14",
+      "type": "emploi",
+      "source": "officielle",
+      "date_limite": "2026-12-31",
+      "nom_en": "Sales agent",
+      "verifie_le": "2026-12-19",
+      "nom_fr": "Agent commercial"
+    },
+    {
+      "lien": "https://emploi.fnecm.org/offre/NET-OE-2026-009428",
+      "en_continu": false,
+      "pays": [
+        "CM"
+      ],
+      "conditions_en": "This permanent job sets no minimum diploma, but two years of experience are preferred. Apply on the FNE site after creating an account.",
+      "organisme": "Employeur via le FNE, Yaoundé",
+      "conditions_fr": "Ce CDI ne fixe pas de diplôme minimum, mais deux ans d'expérience sont souhaités. La candidature se fait sur le site du FNE après création d'un compte.",
+      "ajoute_le": "2026-12-14",
+      "type": "emploi",
+      "source": "officielle",
+      "date_limite": "2027-01-09",
+      "nom_en": "Product representative (2 posts)",
+      "verifie_le": "2026-12-18",
+      "nom_fr": "Représentant de produits (2 postes)"
+    },
+    {
+      "lien": "https://emploi.fnecm.org/offre/NET-OE-2026-009409",
+      "en_continu": false,
+      "pays": [
+        "CM"
+      ],
+      "conditions_en": "This internship in a young team sets no minimum diploma, and six months of experience are preferred but not required. Apply on the FNE site after creating an account.",
+      "organisme": "Employeur via le FNE, Yaoundé",
+      "conditions_fr": "Ce stage au sein d'une jeune équipe ne fixe pas de diplôme minimum, et six mois d'expérience sont souhaités sans être obligatoires. La candidature se fait sur le site du FNE après création d'un compte.",
+      "ajoute_le": "2026-12-14",
+      "type": "stage",
+      "source": "officielle",
+      "date_limite": "2026-12-25",
+      "nom_en": "Marketing technician internship",
+      "verifie_le": "2026-12-18",
+      "nom_fr": "Stage de technicien marketing"
+    },
+    {
+      "lien": "https://emploi.fnecm.org/offre/NET-OE-2026-009415",
+      "en_continu": false,
+      "pays": [
+        "CM"
+      ],
+      "conditions_en": "This permanent job requires a chief accountant bachelor's degree, and two years of experience are preferred. Apply on the FNE site after creating an account.",
+      "organisme": "NCY Motors, Yaoundé",
+      "conditions_fr": "Ce CDI demande un bachelor de chef comptable, et deux ans d'expérience sont souhaités. La candidature se fait sur le site du FNE après création d'un compte.",
+      "ajoute_le": "2026-12-14",
+      "type": "emploi",
+      "source": "officielle",
+      "date_limite": "2026-12-17",
+      "nom_en": "Accountant",
+      "verifie_le": "2026-12-15",
+      "nom_fr": "Comptable"
+    },
+    {
+      "lien": "https://emploi.fnecm.org/offre/NET-OE-2026-009416",
+      "en_continu": false,
+      "pays": [
+        "CM"
+      ],
+      "conditions_en": "Offer published by Cameroon's National Employment Fund (FNE). To apply, create a candidate account on the FNE site; the posting details the profile sought.",
+      "organisme": "Group NCY Motors, Yaoundé",
+      "conditions_fr": "Offre publiée par le Fonds national de l'emploi (FNE) du Cameroun. Pour postuler, il faut créer un compte candidat sur le site du FNE, et l'annonce détaille le profil recherché.",
+      "ajoute_le": "2026-12-14",
+      "type": "emploi",
+      "source": "officielle",
+      "date_limite": "2026-12-17",
+      "nom_en": "Executive secretary",
+      "verifie_le": "2026-12-15",
+      "nom_fr": "Secrétaire de direction"
+    },
+    {
+      "lien": "https://emploi.fnecm.org/offre/NET-OE-2026-009417",
+      "en_continu": false,
+      "pays": [
+        "CM"
+      ],
+      "conditions_en": "Offer published by Cameroon's National Employment Fund (FNE). To apply, create a candidate account on the FNE site; the posting details the profile sought.",
+      "organisme": "Employeur via le FNE, Yaoundé",
+      "conditions_fr": "Offre publiée par le Fonds national de l'emploi (FNE) du Cameroun. Pour postuler, il faut créer un compte candidat sur le site du FNE, et l'annonce détaille le profil recherché.",
+      "ajoute_le": "2026-12-14",
+      "type": "emploi",
+      "source": "officielle",
+      "date_limite": "2026-12-17",
+      "nom_en": "Car body repairer",
+      "verifie_le": "2026-12-15",
+      "nom_fr": "Tôlier automobile"
+    },
+    {
+      "lien": "https://emploi.fnecm.org/offre/NET-OE-2026-009408",
+      "en_continu": false,
+      "pays": [
+        "CM"
+      ],
+      "conditions_en": "This permanent job requires a master's in HR, management or business administration and ten to fifteen years of HR experience. Apply on the FNE site after creating an account.",
+      "organisme": "SICPA, Douala",
+      "conditions_fr": "Ce CDI demande un master en ressources humaines, management ou administration des affaires, et dix à quinze ans d'expérience en RH. La candidature se fait sur le site du FNE après création d'un compte.",
+      "ajoute_le": "2026-12-14",
+      "type": "emploi",
+      "source": "officielle",
+      "date_limite": "2027-01-30",
+      "nom_en": "HR manager",
+      "verifie_le": "2026-12-15",
+      "nom_fr": "Cadre gestionnaire des ressources humaines"
+    },
+    {
+      "lien": "https://emploi.fnecm.org/offre/NET-OE-2026-009412",
+      "en_continu": false,
+      "pays": [
+        "CM"
+      ],
+      "conditions_en": "Offer published by Cameroon's National Employment Fund (FNE). To apply, create a candidate account on the FNE site; the posting details the profile sought.",
+      "organisme": "Employeur via le FNE, Yaoundé",
+      "conditions_fr": "Offre publiée par le Fonds national de l'emploi (FNE) du Cameroun. Pour postuler, il faut créer un compte candidat sur le site du FNE, et l'annonce détaille le profil recherché.",
+      "ajoute_le": "2026-12-14",
+      "type": "emploi",
+      "source": "officielle",
+      "date_limite": "2027-01-30",
+      "nom_en": "Housekeeper",
+      "verifie_le": "2026-12-18",
+      "nom_fr": "Ménagère"
+    },
+    {
+      "lien": "https://www.allangray.co.za/careers/graduates/graduate-analyst-programme-gap/",
+      "en_continu": false,
+      "pays": [
+        "ZA"
+      ],
+      "conditions_en": "The programme is for South African final-year students in engineering, commerce, economics, mathematics, statistics or actuarial science with an average of at least 75%. It starts on 1 January 2028 and lasts 18 to 24 months, and applications are sent by email with a CV, matric certificate and transcripts.",
+      "organisme": "Allan Gray (gestion d'actifs, Le Cap)",
+      "conditions_fr": "Le programme s'adresse aux étudiants sud-africains en dernière année d'ingénierie, de commerce, d'économie, de mathématiques, de statistique ou de sciences actuarielles, avec au moins 75 % de moyenne. Il commence le 1er janvier 2028 et dure de 18 à 24 mois, et la candidature se fait par e-mail avec le CV, le certificat du bac et les relevés de notes.",
+      "ajoute_le": "2026-12-15",
+      "type": "jeunes",
+      "source": "officielle",
+      "date_limite": "2027-03-12",
+      "nom_en": "Allan Gray Graduate Analyst Programme 2028",
+      "verifie_le": "2026-12-15",
+      "nom_fr": "Graduate Analyst Programme 2028 d'Allan Gray"
+    },
+    {
+      "lien": "https://onape.td/poste/wash-officer-5/",
+      "en_continu": false,
+      "pays": [
+        "TD"
+      ],
+      "conditions_en": "The post is an eight-month fixed-term contract in Liwa, Lac province. It requires a four-year degree or master's in water and sanitation engineering, civil engineering or rural development, and several years of field experience in an NGO.",
+      "organisme": "Fédération luthérienne mondiale (FLM), Liwa (Lac)",
+      "conditions_fr": "Le poste est un CDD de huit mois à Liwa, dans la province du Lac. Il demande un Bac+4 ou un master en génie de l'eau et de l'assainissement, en génie civil ou en développement rural, ainsi que plusieurs années d'expérience de terrain en ONG.",
+      "ajoute_le": "2026-12-16",
+      "type": "emploi",
+      "source": "officielle",
+      "date_limite": "2026-12-21",
+      "nom_en": "WASH Officer",
+      "verifie_le": "2026-12-16",
+      "nom_fr": "Chargé eau, hygiène et assainissement (WASH Officer)"
+    },
+    {
+      "lien": "https://careers.unesco.org/job/Multiple-INTERNSHIP-All-Sectors-Bureaus/1331682557",
+      "en_continu": false,
+      "pays": [],
+      "conditions_en": "Applicants must be at least 20 and in the final year of a bachelor's, in a master's or PhD, or have graduated within the last twelve months, with excellent English or French. The internship lasts one to six months at headquarters or a field office, but it is unpaid, and the application joins a pool valid for six months.",
+      "organisme": "UNESCO",
+      "conditions_fr": "Les candidats doivent avoir au moins 20 ans et être en dernière année de licence, en master ou en doctorat, ou diplômés depuis moins de douze mois, avec un excellent anglais ou français. Le stage dure de un à six mois au siège ou dans un bureau régional, mais il n'est pas rémunéré, et la candidature entre dans une réserve valable six mois.",
+      "ajoute_le": "2026-12-16",
+      "type": "stage",
+      "source": "officielle",
+      "date_limite": "2026-12-31",
+      "nom_en": "UNESCO internships (all sectors)",
+      "verifie_le": "2026-12-16",
+      "nom_fr": "Stages de l'UNESCO (tous secteurs)"
+    },
+    {
+      "lien": "https://www.ifad.org/en/internship-programme",
+      "en_continu": false,
+      "pays": [],
+      "conditions_en": "The programme is for people under 30 enrolled at university with at least two years of study, or who graduated within the last two years, and who speak fluent English. The internship lasts six months and comes with a monthly allowance, higher for interns from developing countries.",
+      "organisme": "FIDA (Fonds international de développement agricole)",
+      "conditions_fr": "Le programme s'adresse aux moins de 30 ans inscrits à l'université avec au moins deux ans d'études, ou diplômés depuis moins de deux ans, qui parlent couramment anglais. Le stage dure six mois et donne droit à une allocation mensuelle, plus élevée pour les stagiaires venant de pays en développement.",
+      "ajoute_le": "2026-12-16",
+      "type": "stage",
+      "source": "officielle",
+      "date_limite": "",
+      "nom_en": "IFAD internship programme",
+      "verifie_le": "2026-12-16",
+      "nom_fr": "Programme de stages du FIDA"
+    },
+    {
+      "lien": "https://jobs.ilo.org/content/Internships/",
+      "en_continu": false,
+      "pays": [],
+      "conditions_en": "Applicants must be in the final year of a master's or have graduated within the past year, and have a working knowledge of English, French or Spanish, with no age limit. The internship lasts three to six months, and the ILO pays a stipend to interns without funding from their university. Applications usually open twice a year, in April and October.",
+      "organisme": "OIT (Organisation internationale du travail)",
+      "conditions_fr": "Il faut être en dernière année de master ou diplômé depuis moins d'un an, et maîtriser l'anglais, le français ou l'espagnol, sans limite d'âge. Le stage dure de trois à six mois, et l'OIT verse une allocation aux stagiaires sans financement de leur université. Les candidatures s'ouvrent en général deux fois par an, en avril et en octobre.",
+      "ajoute_le": "2026-12-16",
+      "type": "stage",
+      "source": "officielle",
+      "date_limite": "",
+      "nom_en": "ILO internship programme",
+      "verifie_le": "2026-12-16",
+      "nom_fr": "Programme de stages de l'OIT"
+    },
+    {
+      "lien": "https://onape.td/poste/assistant-monitoring-et-evaluation-2/",
+      "en_continu": false,
+      "pays": [
+        "TD"
+      ],
+      "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
+      "organisme": "Plan International, Iriba (Wadi-Fira)",
+      "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
+      "ajoute_le": "2026-12-18",
+      "type": "emploi",
+      "source": "officielle",
+      "date_limite": "2026-12-27",
+      "nom_en": "Monitoring and evaluation assistant",
+      "verifie_le": "2026-12-19",
+      "nom_fr": "Assistant suivi et évaluation"
+    },
+    {
+      "lien": "https://onape.td/poste/hygienistes-2/",
+      "en_continu": false,
+      "pays": [
+        "TD"
+      ],
+      "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
+      "organisme": "Première Urgence Internationale, Iriba (Wadi-Fira)",
+      "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
+      "ajoute_le": "2026-12-18",
+      "type": "emploi",
+      "source": "officielle",
+      "date_limite": "2026-12-29",
+      "nom_en": "Hygienists",
+      "verifie_le": "2026-12-19",
+      "nom_fr": "Hygiénistes"
+    },
+    {
+      "lien": "https://onape.td/poste/finance-officer-de-preojet-fhraoc/",
+      "en_continu": false,
+      "pays": [
+        "TD"
+      ],
+      "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
+      "organisme": "Plan International, Iriba (Wadi-Fira)",
+      "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
+      "ajoute_le": "2026-12-18",
+      "type": "emploi",
+      "source": "officielle",
+      "date_limite": "2026-12-27",
+      "nom_en": "FHRAOC project finance officer",
+      "verifie_le": "2026-12-19",
+      "nom_fr": "Chargé des finances du projet FHRAOC"
+    },
+    {
+      "lien": "https://onape.td/poste/charge-de-capitalisation-3/",
+      "en_continu": false,
+      "pays": [
+        "TD"
+      ],
+      "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
+      "organisme": "INTERSOS, Koukou (Sila)",
+      "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
+      "ajoute_le": "2026-12-18",
+      "type": "emploi",
+      "source": "officielle",
+      "date_limite": "2026-12-29",
+      "nom_en": "Knowledge management officer",
+      "verifie_le": "2026-12-19",
+      "nom_fr": "Chargé de capitalisation"
+    },
+    {
+      "lien": "https://onape.td/poste/officier-de-protection-de-lenfant-projet-fhraoc/",
+      "en_continu": false,
+      "pays": [
+        "TD"
+      ],
+      "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
+      "organisme": "Plan International, Iriba (Wadi-Fira)",
+      "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
+      "ajoute_le": "2026-12-18",
+      "type": "emploi",
+      "source": "officielle",
+      "date_limite": "2026-12-27",
+      "nom_en": "Child protection officer, FHRAOC project",
+      "verifie_le": "2026-12-19",
+      "nom_fr": "Chargé de la protection de l'enfant, projet FHRAOC"
+    },
+    {
+      "lien": "https://onape.td/poste/chef-de-base-6/",
+      "en_continu": false,
+      "pays": [
+        "TD"
+      ],
+      "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
+      "organisme": "ACTED Tchad, Sarh (Moyen-Chari)",
+      "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
+      "ajoute_le": "2026-12-18",
+      "type": "emploi",
+      "source": "officielle",
+      "date_limite": "2026-12-28",
+      "nom_en": "Base manager",
+      "verifie_le": "2026-12-19",
+      "nom_fr": "Chef de base"
+    },
+    {
+      "lien": "https://onape.td/poste/un-e-charge-e-de-la-sauvegarde-safeguarding-officer-2/",
+      "en_continu": false,
+      "pays": [
+        "TD"
+      ],
+      "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
+      "organisme": "Médecins Sans Frontières Suisse, Adré (Ouaddaï)",
+      "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
+      "ajoute_le": "2026-12-18",
+      "type": "emploi",
+      "source": "officielle",
+      "date_limite": "2026-12-21",
+      "nom_en": "Safeguarding officer",
+      "verifie_le": "2026-12-19",
+      "nom_fr": "Chargé ou chargée de la sauvegarde"
+    },
+    {
+      "lien": "https://onape.td/poste/agent-administratif-2/",
+      "en_continu": false,
+      "pays": [
+        "TD"
+      ],
+      "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
+      "organisme": "Ambassade de France au Tchad, N'Djamena",
+      "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
+      "ajoute_le": "2026-12-18",
+      "type": "emploi",
+      "source": "officielle",
+      "date_limite": "2026-12-25",
+      "nom_en": "Administrative officer",
+      "verifie_le": "2026-12-19",
+      "nom_fr": "Agent administratif"
+    },
+    {
+      "lien": "https://onape.td/poste/coordinateur-5/",
+      "en_continu": false,
+      "pays": [
+        "TD"
+      ],
+      "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
+      "organisme": "ACTED Tchad, Am Timan (Salamat)",
+      "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
+      "ajoute_le": "2026-12-18",
+      "type": "emploi",
+      "source": "officielle",
+      "date_limite": "2026-12-28",
+      "nom_en": "Coordinator",
+      "verifie_le": "2026-12-19",
+      "nom_fr": "Coordinateur"
+    },
+    {
+      "lien": "https://onape.td/poste/charge-de-logistique-appui-aux-partenaires-2/",
+      "en_continu": false,
+      "pays": [
+        "TD"
+      ],
+      "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
+      "organisme": "ACTED Tchad, N'Djamena",
+      "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
+      "ajoute_le": "2026-12-18",
+      "type": "emploi",
+      "source": "officielle",
+      "date_limite": "2026-12-28",
+      "nom_en": "Logistics and partner support officer",
+      "verifie_le": "2026-12-19",
+      "nom_fr": "Chargé de logistique et d'appui aux partenaires"
+    },
+    {
+      "lien": "https://onape.td/poste/coordinateur-de-projet-fhraoc/",
+      "en_continu": false,
+      "pays": [
+        "TD"
+      ],
+      "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
+      "organisme": "Plan International, Iriba (Wadi-Fira)",
+      "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
+      "ajoute_le": "2026-12-18",
+      "type": "emploi",
+      "source": "officielle",
+      "date_limite": "2026-12-27",
+      "nom_en": "FHRAOC project coordinator",
+      "verifie_le": "2026-12-18",
+      "nom_fr": "Coordinateur du projet FHRAOC"
+    },
+    {
+      "lien": "https://onape.td/poste/comptable-fournisseurs-2/",
+      "en_continu": false,
+      "pays": [
+        "TD"
+      ],
+      "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
+      "organisme": "CFAO Motors Tchad, N'Djamena",
+      "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
+      "ajoute_le": "2026-12-18",
+      "type": "emploi",
+      "source": "officielle",
+      "date_limite": "2026-12-24",
+      "nom_en": "Accounts payable accountant",
+      "verifie_le": "2026-12-18",
+      "nom_fr": "Comptable fournisseurs"
+    },
+    {
+      "lien": "https://onape.td/poste/assistant-logistique-18/",
+      "en_continu": false,
+      "pays": [
+        "TD"
+      ],
+      "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
+      "organisme": "Fédération luthérienne mondiale (FLM), Goz Beïda (Sila)",
+      "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
+      "ajoute_le": "2026-12-18",
+      "type": "emploi",
+      "source": "officielle",
+      "date_limite": "2026-12-21",
+      "nom_en": "Logistics assistant",
+      "verifie_le": "2026-12-18",
+      "nom_fr": "Assistant logistique"
+    },
+    {
+      "lien": "https://onape.td/poste/chargee-de-gestion-financiere-et-ressources-humaines-2/",
+      "en_continu": false,
+      "pays": [
+        "TD"
+      ],
+      "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
+      "organisme": "Humanité & Inclusion, Bagasola (Lac)",
+      "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
+      "ajoute_le": "2026-12-18",
+      "type": "emploi",
+      "source": "officielle",
+      "date_limite": "2026-12-20",
+      "nom_en": "Finance and human resources officer",
+      "verifie_le": "2026-12-18",
+      "nom_fr": "Chargé ou chargée de gestion financière et des ressources humaines"
+    },
+    {
+      "lien": "https://onape.td/poste/assistant-protection-vbg-2/",
+      "en_continu": false,
+      "pays": [
+        "TD"
+      ],
+      "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
+      "organisme": "Fédération luthérienne mondiale (FLM), Liwa (Lac)",
+      "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
+      "ajoute_le": "2026-12-18",
+      "type": "emploi",
+      "source": "officielle",
+      "date_limite": "2026-12-21",
+      "nom_en": "Protection and gender-based violence assistant",
+      "verifie_le": "2026-12-18",
+      "nom_fr": "Assistant protection et violences basées sur le genre"
+    },
+    {
+      "lien": "https://emploi.fnecm.org/offre/NET-OE-2026-009407",
+      "en_continu": false,
+      "pays": [
+        "CM"
+      ],
+      "conditions_en": "The permanent post in Douala requires at least 24 months of experience in a sewing workshop, with skills in cutting, finishing and embroidery. The posting specifies a female profile, and a related diploma is an asset but not required.",
+      "organisme": "Employeur via le FNE, Douala",
+      "conditions_fr": "Le poste est en CDI à Douala et demande au moins 24 mois d'expérience en atelier de couture, avec la maîtrise de la coupe, de la finition et de la broderie. L'annonce précise un profil féminin, et un diplôme dans le domaine est un atout sans être exigé.",
+      "ajoute_le": "2026-12-18",
+      "type": "emploi",
+      "source": "officielle",
+      "date_limite": "2027-01-01",
+      "nom_en": "Haute couture tailor",
+      "verifie_le": "2026-12-18",
+      "nom_fr": "Couturier ou couturière haute couture"
+    },
+    {
+      "lien": "https://emploi.fnecm.org/offre/NET-OE-2026-009404",
+      "en_continu": false,
+      "pays": [
+        "CM"
+      ],
+      "conditions_en": "The four permanent posts are spread across Yaoundé, Douala, Garoua and Maroua and cover reception, mail, filing and data entry. Applicants must be aged 18 to 40, and six months of experience is preferred.",
+      "organisme": "Fonds national de l'emploi (FNE), Yaoundé, Douala, Garoua et Maroua",
+      "conditions_fr": "Les quatre postes en CDI sont répartis entre Yaoundé, Douala, Garoua et Maroua et concernent l'accueil, le courrier, l'archivage et la saisie de données. Les candidats doivent avoir entre 18 et 40 ans, et six mois d'expérience sont souhaités.",
+      "ajoute_le": "2026-12-18",
+      "type": "emploi",
+      "source": "officielle",
+      "date_limite": "2026-12-31",
+      "nom_en": "Administrative officers (4 posts)",
+      "verifie_le": "2026-12-18",
+      "nom_fr": "Agents administratifs (4 postes)"
+    },
+    {
+      "lien": "https://www.iom.int/internships-iom",
+      "en_continu": true,
+      "pays": [],
+      "conditions_en": "Internships are open to people aged 19 to 36 in the final year of a bachelor's, in a master's or graduated less than a year ago, with a working knowledge of English, French or Spanish. They last two to six months, most interns receive a monthly allowance, and applications are accepted year-round through country offices.",
+      "organisme": "OIM",
+      "conditions_fr": "Les stages sont ouverts aux 19 à 36 ans en dernière année de licence, en master ou diplômés depuis moins d'un an, avec une bonne maîtrise de l'anglais, du français ou de l'espagnol. Ils durent de deux à six mois, la plupart des stagiaires reçoivent une allocation mensuelle, et on postule toute l'année auprès des bureaux de pays.",
+      "ajoute_le": "2026-12-18",
+      "type": "stage",
+      "source": "officielle",
+      "date_limite": "",
+      "nom_en": "IOM internships (International Organization for Migration)",
+      "verifie_le": "2026-12-18",
+      "nom_fr": "Stages de l'OIM (Organisation internationale pour les migrations)"
+    },
+    {
+      "lien": "https://www.unwomen.org/en/about-us/employment/internship-programme",
+      "en_continu": true,
+      "pays": [],
+      "conditions_en": "The programme welcomes students in the final year of a bachelor's, in a master's or PhD, and graduates of less than two years. Internships last two to six months throughout the year, and an allowance for daily costs may be paid to interns without other funding.",
+      "organisme": "ONU Femmes",
+      "conditions_fr": "Le programme accueille des étudiants en dernière année de licence, en master ou en doctorat, ainsi que des diplômés depuis moins de deux ans. Les stages durent de deux à six mois toute l'année, et une allocation pour les frais quotidiens peut être versée aux stagiaires qui n'ont pas d'autre financement.",
+      "ajoute_le": "2026-12-18",
+      "type": "stage",
+      "source": "officielle",
+      "date_limite": "",
+      "nom_en": "UN Women internships",
+      "verifie_le": "2026-12-18",
+      "nom_fr": "Stages d'ONU Femmes"
+    },
+    {
+      "lien": "https://onape.td/poste/gestionnaires-de-cas-2/",
+      "en_continu": false,
+      "pays": [
+        "TD"
+      ],
+      "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
+      "organisme": "Plan International, Adré (Ouaddaï)",
+      "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
+      "ajoute_le": "2026-12-19",
+      "type": "emploi",
+      "source": "officielle",
+      "date_limite": "2026-12-23",
+      "nom_en": "Case managers",
+      "verifie_le": "2026-12-19",
+      "nom_fr": "Gestionnaires de cas"
+    },
+    {
+      "lien": "https://onape.td/poste/monitoring-evaluation-research-and-learning-coordinator/",
+      "en_continu": false,
+      "pays": [
+        "TD"
+      ],
+      "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
+      "organisme": "Plan International, Adré (Ouaddaï)",
+      "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
+      "ajoute_le": "2026-12-19",
+      "type": "emploi",
+      "source": "officielle",
+      "date_limite": "2026-12-27",
+      "nom_en": "Monitoring, Evaluation, Research and Learning Coordinator",
+      "verifie_le": "2026-12-19",
+      "nom_fr": "Coordinateur suivi, évaluation, recherche et apprentissage"
+    },
+    {
+      "lien": "https://onape.td/poste/moniteur-de-protection-et-des-mouvement-mexites/",
+      "en_continu": false,
+      "pays": [
+        "TD"
+      ],
+      "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
+      "organisme": "Comité international pour l'aide d'urgence et le développement (CIAUD), Abéché (Ouaddaï)",
+      "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
+      "ajoute_le": "2026-12-19",
+      "type": "emploi",
+      "source": "officielle",
+      "date_limite": "2026-12-23",
+      "nom_en": "Protection and mixed movements monitor",
+      "verifie_le": "2026-12-19",
+      "nom_fr": "Moniteur de protection et des mouvements mixtes"
+    },
+    {
+      "lien": "https://onape.td/poste/assistant-logistique-19/",
+      "en_continu": false,
+      "pays": [
+        "TD"
+      ],
+      "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
+      "organisme": "Plan International, Iriba (Wadi-Fira)",
+      "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
+      "ajoute_le": "2026-12-19",
+      "type": "emploi",
+      "source": "officielle",
+      "date_limite": "2026-12-27",
+      "nom_en": "Logistics assistant",
+      "verifie_le": "2026-12-19",
+      "nom_fr": "Assistant logistique"
+    },
+    {
+      "lien": "https://www.who.int/careers/internship-programme",
+      "en_continu": true,
+      "pays": [],
+      "conditions_en": "Applicants must be at least 20, have completed three years of higher education and be enrolled at university or have graduated within 18 months, in public health, medicine, social sciences, management or communication. Internships last 6 to 24 weeks, a living allowance is paid to interns who need it, and openings are posted continuously on the WHO careers site.",
+      "organisme": "OMS",
+      "conditions_fr": "Il faut avoir au moins 20 ans, avoir fait trois ans d'études supérieures et être inscrit à l'université ou diplômé depuis moins de 18 mois, en santé publique, médecine, sciences sociales, gestion ou communication. Les stages durent de 6 à 24 semaines, une allocation de vie est versée aux stagiaires qui en ont besoin, et les offres sont publiées en continu sur le site carrières de l'OMS.",
+      "ajoute_le": "2026-12-19",
+      "type": "stage",
+      "source": "officielle",
+      "date_limite": "",
+      "nom_en": "WHO internships (World Health Organization)",
+      "verifie_le": "2026-12-19",
+      "nom_fr": "Stages de l'OMS (Organisation mondiale de la santé)"
+    },
+    {
+      "lien": "https://www.unfpa.org/jobs/global-internship-roster-2026",
+      "en_continu": false,
+      "pays": [],
+      "conditions_en": "The roster is for bachelor's students who have completed at least one year, master's students and graduates of less than a year, who speak English or French. Interns without other funding receive a monthly stipend, and UNFPA offices draw on this roster to recruit.",
+      "organisme": "UNFPA (Fonds des Nations unies pour la population)",
+      "conditions_fr": "La réserve s'adresse aux étudiants de licence ayant terminé au moins une année, aux étudiants de master et aux jeunes diplômés depuis moins d'un an, qui parlent anglais ou français. Les stagiaires sans autre financement reçoivent une allocation mensuelle, et les bureaux de l'UNFPA puisent dans cette réserve pour recruter.",
+      "ajoute_le": "2026-12-19",
+      "type": "stage",
+      "source": "officielle",
+      "date_limite": "2026-12-31",
+      "nom_en": "UNFPA Global Internship Roster 2026",
+      "verifie_le": "2026-12-19",
+      "nom_fr": "Réserve mondiale de stagiaires 2026 de l'UNFPA"
+    }
+  ]
 }
