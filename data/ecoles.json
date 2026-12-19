@@ -20089,6 +20089,108 @@
    "intitule_a_verifier": false,
    "annee_dates": 0,
    "lien_communique": ""
+  },
+  {
+   "nom_fr": "Uni-CV, Universidade de Cabo Verde",
+   "nom_en": "Uni-CV, University of Cabo Verde",
+   "lieu_fr": "Praia, Cap-Vert",
+   "lieu_en": "Praia, Cabo Verde",
+   "texte_fr": "Principale université publique du Cap-Vert (enseignement en portugais) : sciences et technologies, ingénierie, sciences sociales et humaines, économie et gestion, santé, éducation et sciences de la mer (campus de Mindelo).",
+   "texte_en": "Cabo Verde's main public university (taught in Portuguese): science and technology, engineering, social sciences and humanities, economics and management, health, education and marine sciences (Mindelo campus).",
+   "lien": "https://www.unicv.edu.cv",
+   "acces_fr": "Candidature sur dossier selon l'avis annuel publié par l'université, avec les résultats de fin du secondaire.",
+   "acces_en": "Application on file according to the annual notice published by the university, with end-of-secondary results.",
+   "liens": [],
+   "pays": "CV",
+   "type": "pub",
+   "domaines": [
+    "inge",
+    "eco",
+    "sante",
+    "ens",
+    "lettres"
+   ],
+   "admission": [
+    "dossier"
+   ],
+   "ville": "Praia",
+   "fiabilite": "s",
+   "statut": "Public",
+   "tutelle": "Ministério da Educação",
+   "conditions": "Fin du secondaire (12e année).",
+   "conditions_en": "End of secondary school (grade 12).",
+   "calendrier": "Avis d'admission publié chaque année : à vérifier sur le site officiel.",
+   "calendrier_en": "Admission notice published every year: check the official site.",
+   "pieces": "Selon l'avis.",
+   "pieces_en": "According to the notice.",
+   "frais": "Non publié : à vérifier.",
+   "frais_en": "Not published: to be checked.",
+   "places": "",
+   "places_en": "",
+   "contact": "",
+   "a_savoir": "",
+   "lien_admission": "https://candidatura.unicv.cv",
+   "sources": [
+    {
+     "texte_fr": "Site officiel de l'Universidade de Cabo Verde",
+     "lien": "https://www.unicv.edu.cv"
+    }
+   ],
+   "date_repere": "",
+   "intitule_a_verifier": false,
+   "annee_dates": 2026,
+   "lien_communique": ""
+  },
+  {
+   "nom_fr": "UoJ, University of Juba",
+   "nom_en": "UoJ, University of Juba",
+   "lieu_fr": "Juba, Soudan du Sud",
+   "lieu_en": "Juba, South Sudan",
+   "texte_fr": "Principale université publique du Soudan du Sud (enseignement en anglais) : médecine, ingénierie, sciences, économie, droit, éducation, sciences sociales et études de développement.",
+   "texte_en": "South Sudan's main public university (taught in English): medicine, engineering, science, economics, law, education, social sciences and development studies.",
+   "lien": "https://uoj.edu.ss",
+   "acces_fr": "Admission par le placement national du ministère de l'Enseignement supérieur ou par admission directe ; l'université a ouvert une admission directe pour l'année 2026.",
+   "acces_en": "Admission through the Ministry of Higher Education's national placement or direct admission; the university opened direct admission for the 2026 academic year.",
+   "liens": [],
+   "pays": "SS",
+   "type": "pub",
+   "domaines": [
+    "sante",
+    "inge",
+    "eco",
+    "droit",
+    "ens"
+   ],
+   "admission": [
+    "dossier"
+   ],
+   "ville": "Juba",
+   "fiabilite": "s",
+   "statut": "Public",
+   "tutelle": "Ministry of Higher Education, Science and Technology",
+   "conditions": "Certificat de fin du secondaire (South Sudan Certificate of Secondary Education ou équivalent).",
+   "conditions_en": "Secondary school certificate (South Sudan Certificate of Secondary Education or equivalent).",
+   "calendrier": "Repère 2026 : admission directe ouverte par l'université ; 2027 à vérifier.",
+   "calendrier_en": "2026 as a guide: direct admission opened by the university; 2027 to be checked.",
+   "pieces": "Selon l'avis.",
+   "pieces_en": "According to the notice.",
+   "frais": "Voir la procédure de paiement sur le site officiel.",
+   "frais_en": "See the payment procedure on the official site.",
+   "places": "",
+   "places_en": "",
+   "contact": "+211 922 660 805",
+   "a_savoir": "",
+   "lien_admission": "https://uoj.edu.ss/apply-to-the-university-of-juba/",
+   "sources": [
+    {
+     "texte_fr": "University of Juba opens direct admission for 2026 academic year, Eye Radio",
+     "lien": "https://www.eyeradio.org/university-of-juba-opens-direct-admission-for-2026-academic-year/"
+    }
+   ],
+   "date_repere": "",
+   "intitule_a_verifier": false,
+   "annee_dates": 2026,
+   "lien_communique": ""
   }
  ]
 }
