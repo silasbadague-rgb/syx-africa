@@ -446,6 +446,106 @@
    "texte_fr": "Le groupe énergétique publie ses offres d'emploi et de stage dans le monde entier, avec un filtre par pays dans son moteur de recherche.",
    "texte_en": "The energy group posts jobs and internships worldwide, with a country filter in its search engine.",
    "lien": "https://jobs.totalenergies.com/en_US/careers/SearchJobs/"
+  },
+  {
+   "nom_fr": "Standard Bank, programmes jeunes diplômés",
+   "nom_en": "Standard Bank graduate programmes",
+   "secteur": "banque",
+   "pays": [
+    "ZA",
+    "AO",
+    "BW",
+    "KE",
+    "MW",
+    "MZ",
+    "NA",
+    "NG",
+    "UG",
+    "ZM"
+   ],
+   "texte_fr": "Le premier groupe bancaire d'Afrique par ses actifs recrute chaque année de jeunes diplômés dans ses programmes de banque d'investissement, de banque de détail, de technologie et de fonctions spécialisées, en Afrique du Sud et dans ses filiales africaines (Stanbic notamment).",
+   "texte_en": "Africa's largest bank by assets recruits young graduates every year into its corporate and investment banking, personal banking, technology and specialist programmes, in South Africa and its African subsidiaries (including Stanbic).",
+   "lien": "https://careers.standardbank.com/sbg/standard-bank-group/careers/early-careers/graduate-programmes"
+  },
+  {
+   "nom_fr": "Safaricom",
+   "nom_en": "Safaricom",
+   "secteur": "telecom",
+   "pays": [
+    "KE",
+    "ET"
+   ],
+   "texte_fr": "Le premier opérateur du Kenya, créateur de M-Pesa, ouvre régulièrement des stages pour étudiants et jeunes diplômés, annoncés sur sa page carrières, et recrute aussi en Éthiopie.",
+   "texte_en": "Kenya's leading operator and the creator of M-Pesa regularly opens internships for students and young graduates on its careers page, and also recruits in Ethiopia.",
+   "lien": "https://safaricom.co.ke/career/internship-program"
+  },
+  {
+   "nom_fr": "Ethiopian Airlines",
+   "nom_en": "Ethiopian Airlines",
+   "secteur": "transport",
+   "pays": [
+    "ET"
+   ],
+   "texte_fr": "La première compagnie aérienne d'Afrique publie toutes ses offres sur son site officiel, y compris des programmes pour jeunes diplômés (pilotes, techniciens, finance, informatique), et forme dans sa propre académie à Addis-Abeba.",
+   "texte_en": "Africa's largest airline posts all its vacancies on its official site, including programmes for fresh graduates (pilots, technicians, finance, IT), and trains staff at its own academy in Addis Ababa.",
+   "lien": "https://corporate.ethiopianairlines.com/AboutEthiopian/careers/vacancies"
+  },
+  {
+   "nom_fr": "Millennium bim",
+   "nom_en": "Millennium bim",
+   "secteur": "banque",
+   "pays": [
+    "MZ"
+   ],
+   "texte_fr": "La plus grande banque du Mozambique recrute de jeunes talents et propose des stages pré-professionnels avec l'Instituto Nacional de Emprego (INEP). Les offres sont publiées sur sa page carrières.",
+   "texte_en": "Mozambique's largest bank recruits young talent and offers pre-professional internships with the Instituto Nacional de Emprego (INEP). Vacancies are posted on its careers page.",
+   "lien": "https://millenniumbim.co.mz/en/institutional/the-bank/career"
+  },
+  {
+   "nom_fr": "Jobberman",
+   "nom_en": "Jobberman",
+   "secteur": "site",
+   "pays": [
+    "NG",
+    "GH"
+   ],
+   "texte_fr": "Le principal site d'emploi du Nigeria, présent aussi au Ghana, publie des milliers d'offres et propose gratuitement des formations aux compétences professionnelles et de l'aide pour le CV.",
+   "texte_en": "Nigeria's leading job site, also present in Ghana, posts thousands of vacancies and offers free soft-skills training and CV help.",
+   "lien": "https://www.jobberman.com"
+  },
+  {
+   "nom_fr": "BrighterMonday",
+   "nom_en": "BrighterMonday",
+   "secteur": "site",
+   "pays": [
+    "KE",
+    "UG"
+   ],
+   "texte_fr": "Ce site d'emploi d'Afrique de l'Est rassemble les offres des entreprises et des ONG au Kenya et en Ouganda, avec des conseils de carrière.",
+   "texte_en": "This East African job site gathers vacancies from companies and NGOs in Kenya and Uganda, with career advice.",
+   "lien": "https://www.brightermonday.co.ke"
+  },
+  {
+   "nom_fr": "Commission de la fonction publique du Kenya (PSC)",
+   "nom_en": "Public Service Commission of Kenya (PSC)",
+   "secteur": "public",
+   "pays": [
+    "KE"
+   ],
+   "texte_fr": "Les emplois et les stages des ministères kényans sont publiés et se postulent en ligne sur le portail de recrutement de la PSC, avec un compte gratuit.",
+   "texte_en": "Jobs and internships in Kenyan ministries are posted and applied for online on the PSC recruitment portal, with a free account.",
+   "lien": "https://www.psckjobs.go.ke"
+  },
+  {
+   "nom_fr": "SA Youth (Afrique du Sud)",
+   "nom_en": "SA Youth (South Africa)",
+   "secteur": "agence",
+   "pays": [
+    "ZA"
+   ],
+   "texte_fr": "Cette plateforme publique gratuite, sans frais de données mobiles, relie les jeunes Sud-Africains sans emploi à des offres d'emploi, de stage et de formation en entreprise.",
+   "texte_en": "This free public platform, with no mobile data charges, connects unemployed young South Africans to jobs, internships and workplace training.",
+   "lien": "https://sayouth.mobi/Home/Index/EN"
   }
  ]
 }

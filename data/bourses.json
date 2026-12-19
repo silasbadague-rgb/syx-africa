@@ -1648,6 +1648,389 @@
     "*"
    ],
    "financement": "c"
+  },
+  {
+   "nom": "NSFAS (bourses de l'État sud-africain)",
+   "destination_fr": "Afrique du Sud",
+   "destination_en": "South Africa",
+   "niveaux": [
+    "Licence"
+   ],
+   "public_fr": "Sud-Africains aux revenus modestes admis dans une université publique ou un TVET college",
+   "public_en": "Low-income South Africans admitted to a public university or TVET college",
+   "texte_fr": "Le National Student Financial Aid Scheme paie les frais de scolarité, le logement, le transport et une allocation d'études des étudiants sud-africains dont le revenu familial ne dépasse pas 350 000 rands par an (600 000 rands pour les étudiants en situation de handicap). La demande se fait en ligne, gratuitement, sur myNSFAS. Pour 2027, les candidatures ont ouvert le 18 septembre et fermé le 31 octobre 2026.",
+   "texte_en": "The National Student Financial Aid Scheme pays tuition, accommodation, transport and a learning allowance for South African students whose household income is no more than R350,000 a year (R600,000 for students with disabilities). You apply online, free of charge, on myNSFAS. For 2027, applications opened on 18 September and closed on 31 October 2026.",
+   "lien": "https://www.nsfas.org.za",
+   "periode_fr": "En général de septembre à fin octobre, pour l'année suivante",
+   "periode_en": "Usually from September to late October, for the following year",
+   "domaines": [
+    "*"
+   ],
+   "financement": "c",
+   "pays_eligibles": [
+    "ZA"
+   ],
+   "mois_ouverture": 9,
+   "mois_cloture": 10
+  },
+  {
+   "nom": "HELB, prêts et bourses de l'État kényan",
+   "destination_fr": "Kenya",
+   "destination_en": "Kenya",
+   "niveaux": [
+    "Licence",
+    "Master",
+    "Doctorat"
+   ],
+   "public_fr": "Étudiants kényans des universités et des TVET, notamment ceux placés par le KUCCPS",
+   "public_en": "Kenyan university and TVET students, especially those placed by KUCCPS",
+   "texte_fr": "Le Higher Education Loans Board finance les étudiants kényans par des prêts et des bourses selon leurs besoins, ainsi que des bourses de master et de doctorat. Les demandes de première année s'ouvrent après les placements du KUCCPS : pour 2026-2027, la fenêtre a ouvert en juillet 2026. Vérifiez sur le site officiel le portail de candidature indiqué pour l'année en cours.",
+   "texte_en": "The Higher Education Loans Board funds Kenyan students through need-based loans and scholarships, plus master's and PhD scholarships. First-year applications open after KUCCPS placements: for 2026-2027, the window opened in July 2026. Check the official site for the application portal used this year.",
+   "lien": "https://www.helb.co.ke",
+   "periode_fr": "Première année : en général de juillet à août",
+   "periode_en": "First year: usually July to August",
+   "domaines": [
+    "*"
+   ],
+   "financement": "v",
+   "pays_eligibles": [
+    "KE"
+   ],
+   "mois_ouverture": 7,
+   "mois_cloture": 8
+  },
+  {
+   "nom": "Ghana Scholarships Authority",
+   "destination_fr": "Ghana et étranger",
+   "destination_en": "Ghana and abroad",
+   "niveaux": [
+    "Licence",
+    "Master",
+    "Doctorat"
+   ],
+   "public_fr": "Étudiants ghanéens",
+   "public_en": "Ghanaian students",
+   "texte_fr": "L'autorité publique des bourses du Ghana gère les bourses de l'État pour étudier au Ghana (programme local tertiary, ouvert en avril 2026 pour 2026-2027) et relaie les bourses offertes par des gouvernements étrangers, par exemple l'Algérie pour 2026-2027. Toutes les annonces officielles sont sur la page « Opportunities », et la candidature se fait sur le portail officiel.",
+   "texte_en": "Ghana's public scholarships authority manages State scholarships to study in Ghana (the local tertiary scheme, opened in April 2026 for 2026-2027) and relays scholarships offered by foreign governments, such as Algeria for 2026-2027. All official notices are on the Opportunities page, and you apply on the official portal.",
+   "lien": "https://scholarships.gov.gh/opportunities",
+   "lien2": "https://apply.scholarships.gov.gh/",
+   "lien2_texte_fr": "Portail de candidature",
+   "lien2_texte_en": "Application portal",
+   "periode_fr": "Selon chaque appel ; bourses locales en général à partir d'avril",
+   "periode_en": "Depends on each call; local scholarships usually from April",
+   "domaines": [
+    "*"
+   ],
+   "financement": "v",
+   "pays_eligibles": [
+    "GH"
+   ]
+  },
+  {
+   "nom": "PTDF Overseas Postgraduate Scholarship (Nigeria)",
+   "destination_fr": "Royaume-Uni, Allemagne, France, Malaisie",
+   "destination_en": "United Kingdom, Germany, France, Malaysia",
+   "niveaux": [
+    "Master",
+    "Doctorat"
+   ],
+   "public_fr": "Diplômés nigérians dans les domaines liés au pétrole et au gaz",
+   "public_en": "Nigerian graduates in oil and gas related fields",
+   "texte_fr": "Le Petroleum Technology Development Fund finance entièrement des masters et des doctorats dans des universités partenaires du Royaume-Uni, d'Allemagne, de France et de Malaisie, en ingénierie, géosciences, environnement, économie et droit de l'énergie. L'édition 2026 a ouvert en janvier 2026 avec une date limite fin février.",
+   "texte_en": "The Petroleum Technology Development Fund fully funds master's and PhD study at partner universities in the UK, Germany, France and Malaysia, in engineering, geosciences, environment, energy economics and law. The 2026 round opened in January 2026 with a late-February deadline.",
+   "lien": "https://scholarship.ptdf.gov.ng",
+   "periode_fr": "En général de janvier à février",
+   "periode_en": "Usually January to February",
+   "domaines": [
+    "sci",
+    "eco"
+   ],
+   "financement": "c",
+   "pays_eligibles": [
+    "NG"
+   ],
+   "mois_ouverture": 1,
+   "mois_cloture": 2
+  },
+  {
+   "nom": "Bourse de licence de Nigeria LNG (UGSS)",
+   "destination_fr": "Nigeria",
+   "destination_en": "Nigeria",
+   "niveaux": [
+    "Licence"
+   ],
+   "public_fr": "Étudiants nigérians de première année, de 16 à 25 ans, dans une université fédérale ou d'État",
+   "public_en": "Nigerian first-year students aged 16 to 25 at a federal or state university",
+   "texte_fr": "Nigeria LNG soutient chaque année des étudiants de première année inscrits dans une université publique nigériane pour toute la durée de leur licence. Il faut au moins cinq crédits au WASSCE ou au NECO en une seule session, dont mathématiques et anglais, au moins 200 à l'UTME 2026, et ne pas avoir d'autre bourse. Date limite de l'édition 2026-2027 : 31 décembre 2026.",
+   "texte_en": "Nigeria LNG supports first-year students at Nigerian public universities every year for the full length of their degree. You need at least five credits in one sitting of WASSCE or NECO, including mathematics and English, a 2026 UTME score of at least 200, and no other scholarship. Deadline for the 2026-2027 round: 31 December 2026.",
+   "lien": "https://nlngscholarships.smapply.io/prog/ugss",
+   "periode_fr": "Fin d'année (édition 2026-2027 : jusqu'au 31 décembre 2026)",
+   "periode_en": "End of the year (2026-2027 round: until 31 December 2026)",
+   "domaines": [
+    "*"
+   ],
+   "financement": "p",
+   "pays_eligibles": [
+    "NG"
+   ],
+   "date_limite": "2026-12-31"
+  },
+  {
+   "nom": "HESFB, prêts étudiants de l'État ougandais",
+   "destination_fr": "Ouganda",
+   "destination_en": "Uganda",
+   "niveaux": [
+    "Licence"
+   ],
+   "public_fr": "Étudiants ougandais admis dans un établissement d'enseignement supérieur agréé",
+   "public_en": "Ugandan students admitted to an accredited higher education institution",
+   "texte_fr": "Le Higher Education Students Financing Board prête aux étudiants ougandais les frais de scolarité et certains frais d'études, en priorité dans les filières scientifiques et techniques. Le prêt se rembourse après les études, une fois en emploi. Les appels sont annoncés sur le site officiel et relayés par les universités.",
+   "texte_en": "The Higher Education Students Financing Board lends Ugandan students their tuition and some study costs, with priority for science and technical programmes. The loan is repaid after graduation, once employed. Calls are announced on the official site and shared by universities.",
+   "lien": "https://hesfb.go.ug",
+   "periode_fr": "Voir l'appel officiel",
+   "periode_en": "See the official call",
+   "domaines": [
+    "*"
+   ],
+   "financement": "v",
+   "pays_eligibles": [
+    "UG"
+   ]
+  },
+  {
+   "nom": "HESLB, prêts et bourses de l'État tanzanien",
+   "destination_fr": "Tanzanie",
+   "destination_en": "Tanzania",
+   "niveaux": [
+    "Licence",
+    "Master",
+    "Doctorat"
+   ],
+   "public_fr": "Étudiants tanzaniens admis dans un établissement reconnu par la TCU ou la NACTVET",
+   "public_en": "Tanzanian students admitted to an institution recognised by TCU or NACTVET",
+   "texte_fr": "Le Higher Education Students' Loans Board accorde des prêts et des bourses aux étudiants tanzaniens selon leurs besoins, pour les frais de scolarité, le logement, les repas et les livres. La demande se fait en ligne, en général entre juin et août, avant la rentrée universitaire.",
+   "texte_en": "The Higher Education Students' Loans Board grants need-based loans and grants to Tanzanian students for tuition, accommodation, meals and books. You apply online, usually between June and August, before the academic year starts.",
+   "lien": "https://www.heslb.go.tz",
+   "periode_fr": "En général de juin à août",
+   "periode_en": "Usually June to August",
+   "domaines": [
+    "*"
+   ],
+   "financement": "v",
+   "pays_eligibles": [
+    "TZ"
+   ],
+   "mois_ouverture": 6,
+   "mois_cloture": 8
+  },
+  {
+   "nom": "HELSB, prêts et bourses de l'État zambien",
+   "destination_fr": "Zambie",
+   "destination_en": "Zambia",
+   "niveaux": [
+    "Licence"
+   ],
+   "public_fr": "Étudiants zambiens des universités publiques",
+   "public_en": "Zambian students at public universities",
+   "texte_fr": "Le Higher Education Loans and Scholarships Board finance les étudiants zambiens des universités publiques par des prêts et des bourses, et publie chaque année les listes provisoires des bénéficiaires par université. Les étapes de candidature sont expliquées sur le site officiel.",
+   "texte_en": "The Higher Education Loans and Scholarships Board funds Zambian students at public universities through loans and scholarships, and publishes provisional award lists for each university every year. Application steps are explained on the official site.",
+   "lien": "https://www.helsb.gov.zm",
+   "lien2": "https://helsb.gov.zm/how-to-apply-loans",
+   "lien2_texte_fr": "Comment candidater",
+   "lien2_texte_en": "How to apply",
+   "periode_fr": "Voir l'appel officiel",
+   "periode_en": "See the official call",
+   "domaines": [
+    "*"
+   ],
+   "financement": "v",
+   "pays_eligibles": [
+    "ZM"
+   ]
+  },
+  {
+   "nom": "NSFAF, aide financière de l'État namibien",
+   "destination_fr": "Namibie",
+   "destination_en": "Namibia",
+   "niveaux": [
+    "Licence"
+   ],
+   "public_fr": "Étudiants namibiens de l'enseignement supérieur et de la formation professionnelle",
+   "public_en": "Namibian higher education and vocational students",
+   "texte_fr": "Le Namibia Students Financial Assistance Fund paie les frais de scolarité et une partie des frais de vie des étudiants namibiens à l'UNAM, à la NUST, au NAMCOL et dans les centres de formation professionnelle. La demande se fait en ligne sur le site officiel, avec un appel par an.",
+   "texte_en": "The Namibia Students Financial Assistance Fund pays tuition and part of living costs for Namibian students at UNAM, NUST, NAMCOL and vocational training centres. You apply online on the official site, with one call a year.",
+   "lien": "https://nsfaf.na",
+   "periode_fr": "Un appel par an, voir le site officiel",
+   "periode_en": "One call a year, see the official site",
+   "domaines": [
+    "*"
+   ],
+   "financement": "v",
+   "pays_eligibles": [
+    "NA"
+   ]
+  },
+  {
+   "nom": "HESLGB, prêts et bourses de l'État malawite",
+   "destination_fr": "Malawi",
+   "destination_en": "Malawi",
+   "niveaux": [
+    "Licence"
+   ],
+   "public_fr": "Étudiants malawites des établissements publics et privés agréés",
+   "public_en": "Malawian students at accredited public and private institutions",
+   "texte_fr": "Le Higher Education Students' Loans and Grants Board accorde des prêts et des aides non remboursables aux étudiants malawites. Plus de 33 000 étudiants ont été retenus en 2026, et les étudiants à distance (ODeL) sont devenus éligibles. La demande se fait en ligne.",
+   "texte_en": "The Higher Education Students' Loans and Grants Board grants loans and non-repayable grants to Malawian students. More than 33,000 students were approved in 2026, and distance (ODeL) students became eligible. You apply online.",
+   "lien": "https://www.heslgb.mw",
+   "lien2": "https://sfmis.heslgb.mw/",
+   "lien2_texte_fr": "Portail de candidature",
+   "lien2_texte_en": "Application portal",
+   "periode_fr": "Voir l'appel officiel",
+   "periode_en": "See the official call",
+   "domaines": [
+    "*"
+   ],
+   "financement": "v",
+   "pays_eligibles": [
+    "MW"
+   ]
+  },
+  {
+   "nom": "INAGBE, bourses de l'État angolais",
+   "destination_fr": "Angola et étranger",
+   "destination_en": "Angola and abroad",
+   "niveaux": [
+    "Licence",
+    "Master",
+    "Doctorat"
+   ],
+   "public_fr": "Étudiants angolais",
+   "public_en": "Angolan students",
+   "texte_fr": "L'Instituto Nacional de Gestão de Bolsas de Estudo attribue chaque année 10 500 bourses internes (9 500 en licence, 1 000 en master et doctorat) et des bourses externes, par exemple au Brésil et au Portugal. En licence, il faut avoir au plus 25 ans et être en 1re ou 2e année sans redoublement ; en master et doctorat, une moyenne d'au moins 14. Pour 2026-2027, les bourses internes étaient ouvertes du 23 octobre au 6 novembre 2026, uniquement en ligne.",
+   "texte_en": "The Instituto Nacional de Gestão de Bolsas de Estudo awards 10,500 domestic scholarships every year (9,500 undergraduate, 1,000 master's and PhD) plus external scholarships, for example in Brazil and Portugal. Undergraduates must be 25 or under and in 1st or 2nd year without repeating; master's and PhD applicants need an average of at least 14. For 2026-2027, domestic scholarships were open from 23 October to 6 November 2026, online only.",
+   "lien": "https://www.inagbe.gov.ao",
+   "periode_fr": "Bourses internes : en général d'octobre à novembre",
+   "periode_en": "Domestic scholarships: usually October to November",
+   "domaines": [
+    "*"
+   ],
+   "financement": "v",
+   "pays_eligibles": [
+    "AO"
+   ],
+   "mois_ouverture": 10,
+   "mois_cloture": 11
+  },
+  {
+   "nom": "PEC-G, licence gratuite au Brésil",
+   "destination_fr": "Brésil",
+   "destination_en": "Brazil",
+   "niveaux": [
+    "Licence"
+   ],
+   "public_fr": "Ressortissants des pays qui ont un accord de coopération éducative avec le Brésil, dont de nombreux pays africains",
+   "public_en": "Nationals of countries with an education cooperation agreement with Brazil, including many African countries",
+   "texte_fr": "Le Programa de Estudantes-Convênio de Graduação permet de faire une licence gratuite dans une université publique brésilienne, puis de rentrer dans son pays. Il faut avoir au moins 18 ans, avoir fini le lycée, réussir le certificat de portugais Celpe-Bras et prouver qu'on peut couvrir ses frais de vie. Le dossier se dépose auprès de l'ambassade du Brésil ; l'appel pour 2027 a été publié en mars 2026.",
+   "texte_en": "The Programa de Estudantes-Convênio de Graduação lets you take a tuition-free degree at a Brazilian public university, then return home. You must be at least 18, have finished secondary school, pass the Celpe-Bras Portuguese certificate and show you can cover living costs. You apply through the Brazilian embassy; the call for 2027 was published in March 2026.",
+   "lien": "https://www.gov.br/pt-br/servicos/estudar-o-ensino-superior-no-brasil",
+   "periode_fr": "Appel publié en général au premier semestre, dossier à l'ambassade du Brésil",
+   "periode_en": "Call usually published in the first half of the year, file at the Brazilian embassy",
+   "domaines": [
+    "*"
+   ],
+   "financement": "p"
+  },
+  {
+   "nom": "CAPES Move África (Brésil)",
+   "destination_fr": "Brésil",
+   "destination_en": "Brazil",
+   "niveaux": [
+    "Master",
+    "Doctorat"
+   ],
+   "public_fr": "Étudiants en master ou en doctorat dans une université africaine partenaire d'une université brésilienne",
+   "public_en": "Master's or PhD students at an African university partnered with a Brazilian university",
+   "texte_fr": "Lancé en mai 2026, ce programme de la CAPES offre 2 600 bourses de séjour de recherche au Brésil (1 600 en master pour 2 à 6 mois, 1 000 en doctorat pour 4 à 10 mois), avec allocation mensuelle, billet d'avion, aide à l'installation et assurance santé. Les candidatures passent par les accords entre universités : renseignez-vous auprès du service des relations internationales de votre université.",
+   "texte_en": "Launched in May 2026, this CAPES programme offers 2,600 research-stay scholarships in Brazil (1,600 at master's level for 2 to 6 months, 1,000 at PhD level for 4 to 10 months), with a monthly allowance, airfare, settling-in grant and health insurance. Applications go through university partnerships: ask your university's international relations office.",
+   "lien": "https://www.gov.br/capes/pt-br/assuntos/noticias/capes-move-africa-oferta-2-6-mil-bolsas-para-estudantes-africanos-em-instituicoes-brasileiras",
+   "periode_fr": "Selon les appels des universités partenaires",
+   "periode_en": "According to partner universities' calls",
+   "domaines": [
+    "*"
+   ],
+   "financement": "c"
+  },
+  {
+   "nom": "Bourses Gulbenkian PALOP (master au Portugal)",
+   "destination_fr": "Portugal",
+   "destination_en": "Portugal",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Diplômés d'Angola, du Cap-Vert, de Guinée-Bissau, du Mozambique et de Sao Tomé-et-Principe, de moins de 30 ans",
+   "public_en": "Graduates from Angola, Cabo Verde, Guinea-Bissau, Mozambique and São Tomé and Príncipe, under 30",
+   "texte_fr": "La Fondation Calouste Gulbenkian finance jusqu'à 22 masters par an au Portugal en mathématiques, physique, chimie ou biologie : 1 150 euros par mois, aide à l'installation, jusqu'à 4 000 euros de frais d'inscription, billet d'avion et assurance, pendant 24 mois au plus. Il faut une licence obtenue dans un pays PALOP avec au moins 14 sur 20 et une admission en master au Portugal. Édition 2026 : du 4 février au 8 juin 2026.",
+   "texte_en": "The Calouste Gulbenkian Foundation funds up to 22 master's degrees a year in Portugal in mathematics, physics, chemistry or biology: €1,150 a month, a settling-in grant, up to €4,000 of tuition, airfare and insurance, for up to 24 months. You need a degree from a PALOP country with at least 14/20 and admission to a master's in Portugal. 2026 round: 4 February to 8 June 2026.",
+   "lien": "https://cdn.gulbenkian.pt/wp-content/uploads/2023/03/Regulamento-Palop_2026-v2.pdf",
+   "periode_fr": "En général de février à juin",
+   "periode_en": "Usually February to June",
+   "domaines": [
+    "sci"
+   ],
+   "financement": "c",
+   "pays_eligibles": [
+    "AO",
+    "CV",
+    "GW",
+    "MZ",
+    "ST"
+   ],
+   "mois_ouverture": 2,
+   "mois_cloture": 6
+  },
+  {
+   "nom": "Mandela Rhodes Scholarship",
+   "destination_fr": "Afrique du Sud",
+   "destination_en": "South Africa",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Citoyens de tout pays africain, de 19 à 29 ans",
+   "public_en": "Citizens of any African country, aged 19 to 29",
+   "texte_fr": "La Fondation Mandela Rhodes finance un Honours ou un master dans une université sud-africaine, dans tous les domaines : frais de scolarité, logement, repas, assurance maladie, allocations et billets d'avion, avec un programme de leadership. Il faut une licence avec plus de 70 % ou une mention équivalente et étudier hors de son pays d'origine. Promotion 2028 : candidatures du 9 mars au 14 avril 2027.",
+   "texte_en": "The Mandela Rhodes Foundation funds an Honours or master's degree at a South African university, in any field: tuition, accommodation, meals, medical aid, allowances and flights, with a leadership programme. You need a degree with above 70% or equivalent and must study outside your home country. Class of 2028: applications from 9 March to 14 April 2027.",
+   "lien": "https://www.mandelarhodes.org/scholarship/apply/",
+   "periode_fr": "En général de mars à avril",
+   "periode_en": "Usually March to April",
+   "domaines": [
+    "*"
+   ],
+   "financement": "c",
+   "date_limite": "2027-04-14",
+   "mois_ouverture": 3,
+   "mois_cloture": 4
+  },
+  {
+   "nom": "Rhodes Scholarships (Oxford)",
+   "destination_fr": "Royaume-Uni",
+   "destination_en": "United Kingdom",
+   "niveaux": [
+    "Master",
+    "Doctorat"
+   ],
+   "public_fr": "Jeunes diplômés d'Afrique, par circonscription : Afrique de l'Ouest, Afrique australe, Afrique de l'Est, Kenya, Zambie, Zimbabwe, ou circonscription mondiale",
+   "public_en": "Young graduates from Africa, by constituency: West Africa, Southern Africa, East Africa, Kenya, Zambia, Zimbabwe, or the global constituency",
+   "texte_fr": "La bourse Rhodes finance entièrement des études de troisième cycle à l'Université d'Oxford : frais de scolarité, allocation, billets d'avion et visa. La circonscription d'Afrique de l'Ouest couvre 17 pays, dont le Bénin, le Cap-Vert, la Côte d'Ivoire, le Ghana, la Guinée-Bissau, le Nigeria, le Sénégal et le Togo ; l'Afrique australe couvre l'Afrique du Sud, le Botswana, l'Eswatini, le Lesotho, le Malawi et la Namibie. Les autres pays passent par la circonscription mondiale. Le cycle 2026 (Afrique de l'Ouest) a fermé le 27 août 2026 ; le suivant rouvre en 2027.",
+   "texte_en": "The Rhodes Scholarship fully funds postgraduate study at the University of Oxford: tuition, stipend, flights and visa. The West Africa constituency covers 17 countries, including Benin, Cabo Verde, Côte d'Ivoire, Ghana, Guinea-Bissau, Nigeria, Senegal and Togo; Southern Africa covers South Africa, Botswana, Eswatini, Lesotho, Malawi and Namibia. Other countries apply through the global constituency. The 2026 West Africa cycle closed on 27 August 2026; the next one reopens in 2027.",
+   "lien": "https://www.rhodeshouse.ox.ac.uk/scholarships/apply/",
+   "periode_fr": "En général de juin à août ou octobre, selon la circonscription",
+   "periode_en": "Usually June to August or October, depending on the constituency",
+   "domaines": [
+    "*"
+   ],
+   "financement": "c",
+   "mois_ouverture": 6,
+   "mois_cloture": 9
   }
  ]
 }

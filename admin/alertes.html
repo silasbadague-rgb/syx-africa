@@ -24,6 +24,7 @@ li.done{opacity:.5}
  <p class="muted"><a href="./">← Administration</a></p>
  <h1>Alertes personnalisées</h1>
  <p class="muted">Les jeunes s'inscrivent sur la page « Recevoir les alertes » du site, en choisissant leur pays, leur niveau, leurs rubriques et leurs domaines, puis l'e-mail ou WhatsApp. Ici, vous envoyez les nouvelles opportunités à chacun.</p>
+ <p class="muted">Les e-mails partent aussi tout seuls chaque matin, au plus un par semaine et par inscrit, dès que le secret SYX_ADMIN_KEY est réglé sur GitHub (voir LISEZMOI.txt). Le bouton ci-dessous reste utile pour un envoi immédiat. Les messages WhatsApp, eux, se font toujours à la main ici : un e-mail de rappel vous arrive chaque semaine.</p>
  <form class="card" id="f"><label>Clé d'administration (ADMIN_KEY)<br><input id="k" type="password" autocomplete="current-password" required></label> <button type="submit">Ouvrir</button><p class="muted" id="st" role="status"></p></form>
  <div id="out" hidden>
   <div class="card"><div class="figs"><div><b id="n-mail">0</b>inscrits par e-mail</div><div><b id="n-wa">0</b>inscrits par WhatsApp</div><div><b id="n-op">0</b>opportunités ouvertes</div></div>
@@ -59,7 +60,7 @@ $('#send').addEventListener('click', async () => {
   const r = await api('POST', {action: 'envoyer'}).catch(() => null); const j = r ? await r.json().catch(() => ({})) : {};
   $('#send').disabled = false;
   if (!r || !r.ok) { $('#m-st').textContent = ERR[j.erreur || j.etat] || 'L\'envoi a échoué.'; return; }
-  $('#m-st').textContent = `${j.envoyes} e-mail${j.envoyes > 1 ? 's' : ''} envoyé${j.envoyes > 1 ? 's' : ''}${j.echecs ? `, ${j.echecs} échec${j.echecs > 1 ? 's' : ''}` : ''}${j.restants ? `. Il en reste ${j.restants} : relancez demain (limite gratuite de Brevo).` : '.'}`;
+  $('#m-st').textContent = `${j.envoyes} e-mail${j.envoyes > 1 ? 's' : ''} envoyé${j.envoyes > 1 ? 's' : ''}${j.echecs ? `, ${j.echecs} échec${j.echecs > 1 ? 's' : ''}` : ''}${j.restants ? `. Il en reste ${j.restants} : touchez encore le bouton pour continuer (au plus 300 par jour avec Brevo gratuit).` : '.'}`;
   setTimeout(load, 1500);
 });
 $('#csv').addEventListener('click', async () => {

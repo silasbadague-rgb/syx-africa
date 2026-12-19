@@ -82,8 +82,13 @@ Les jeunes choisissent sur la page « Recevoir les alertes » leur pays, leur ni
 Pour garder les inscriptions et envoyer les alertes :
 1. Liez la base D1 au projet sous le nom DB (la même que pour les comptes), et réglez ADMIN_KEY (un mot de passe long, en type « Secret »).
 2. Pour les e-mails, créez un compte gratuit sur https://www.brevo.com (300 e-mails par jour), puis réglez BREVO_API_KEY (Secret) et MAIL_FROM (l'adresse d'expédition validée chez Brevo).
-3. Une ou deux fois par semaine, ouvrez l'adresse du site suivie de /admin/alertes.html, entrez la clé, et touchez « Envoyer les e-mails ». Chaque inscrit ne reçoit que les nouvelles opportunités qui lui correspondent, avec un lien de désinscription.
-4. Pour WhatsApp, la même page prépare un message déjà écrit pour chaque inscrit : touchez « Envoyer », WhatsApp s'ouvre, appuyez sur la flèche. L'envoi automatique par WhatsApp demande l'API WhatsApp Business de Meta (payante, avec validation), à envisager quand les inscrits seront nombreux.
+3. L'envoi des e-mails est automatique : chaque matin à 7 h UTC, le fichier .github/workflows/alertes-hebdo.yml demande au site d'écrire aux inscrits qui n'ont rien reçu depuis une semaine. Chacun reçoit donc au plus un e-mail par semaine, seulement s'il y a du nouveau, avec un lien de désinscription, un lien vers Mon espace et des boutons « Partager sur WhatsApp ». Au plus 200 e-mails par matin (limite gratuite de Brevo) ; les suivants partent le lendemain.
+   Pour l'activer, une seule fois, sur GitHub : dépôt syx-africa > Settings > Secrets and variables > Actions.
+   - Onglet « Secrets », « New repository secret » : nom SYX_ADMIN_KEY, valeur identique à ADMIN_KEY dans Cloudflare.
+   - Onglet « Variables », « New repository variable » (quand le nom de domaine sera branché) : nom SITE_URL, valeur https://syxafrica.com. Sans elle, l'adresse https://syx-africa.pages.dev est utilisée.
+   Pour tester tout de suite : onglet Actions > « Alertes hebdomadaires » > « Run workflow ».
+   Le bouton « Envoyer les e-mails » de /admin/alertes.html reste disponible pour un envoi immédiat.
+4. Pour WhatsApp, un e-mail de rappel arrive chaque semaine à ADMIN_EMAIL quand des messages attendent. La page /admin/alertes.html prépare un message déjà écrit pour chaque inscrit : touchez « Envoyer », WhatsApp s'ouvre, appuyez sur la flèche. L'envoi automatique par WhatsApp demande l'API WhatsApp Business de Meta (payante, avec validation), à envisager quand les inscrits seront nombreux.
 Dans /admin, « Réglages du site », vous pouvez aussi indiquer le lien de votre chaîne WhatsApp : un bouton « Suivre la chaîne WhatsApp » apparaît alors sur la page des alertes.
 Sans base DB, le formulaire continue de préparer un e-mail d'inscription, comme avant.
 
