@@ -5125,6 +5125,62 @@ try { if (window.claude && claude.use) claude.use('dictation').then(d => { if (!
   d.onFinal(({text}) => { if (dictDone) return; dictBase = (dictBase && !text.startsWith(dictBase) ? dictBase + ' ' + text : text).trim(); $('#ask-q').value = dictBase; });
   d.onState(({state}) => { dictOn = state === 'listening'; mic.setAttribute('aria-pressed', String(dictOn)); document.body.classList.toggle('listening', dictOn); if (dictOn) micIdle(); else clearTimeout(micT); if (dictOn) micSt(lang === 'en' ? 'Listening… speak now, then tap the microphone again.' : 'Je vous écoute… parlez, puis touchez à nouveau le micro.'); else { micSt(''); if ($('#ask-q').value.trim()) $('#ask').requestSubmit(); } });
 }).catch(() => {}); } catch (e) {}
+/* messages vocaux : le navigateur enregistre, le serveur transcrit (/api/voix, Whisper de Cloudflare).
+   Marche sur tous les téléphones qui ont un micro ; la dictée du navigateur reste en secours. */
+let VOX = false, vrec = null;
+const canRec = () => !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
+if (!window.claude && isHosted() && canRec()) fetch('api/voix', {cache: 'no-store'}).then(r => r.ok ? r.json() : null).then(j => { if (j && j.ok) { VOX = true; mic.hidden = false; } }).catch(() => {});
+const L2 = (fr, en) => lang === 'en' ? en : fr;
+const voxStop = () => { if (vrec && vrec.state === 'recording') vrec.stop(); };
+const voxStart = async () => {
+  /* le contexte audio se crée pendant le toucher, sinon l'iPhone le bloque */
+  let ac = null; try { const AC = window.AudioContext || window.webkitAudioContext; if (AC) { ac = new AC(); ac.resume && ac.resume().catch(() => {}); } } catch (e) { ac = null; }
+  micSt(L2('Autorisez le micro si le téléphone le demande…', 'Allow the microphone if your phone asks…'));
+  let stream;
+  try { stream = await navigator.mediaDevices.getUserMedia({audio: {echoCancellation: true, noiseSuppression: true}}); }
+  catch (e) { try { ac && ac.close(); } catch (x) {} if (e && (e.name === 'NotAllowedError' || e.name === 'SecurityError')) micDenied(); else micSt(L2('Aucun micro trouvé sur cet appareil. Écrivez votre question.', 'No microphone found on this device. Please type your question.')); return; }
+  const type = ['audio/webm;codecs=opus', 'audio/mp4', 'audio/ogg;codecs=opus', 'audio/webm', 'audio/aac'].find(t => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t)) || '';
+  let r; try { r = type ? new MediaRecorder(stream, {mimeType: type}) : new MediaRecorder(stream); } catch (e) { r = new MediaRecorder(stream); }
+  vrec = r; const chunks = [], t0 = Date.now(); let raf = 0, heard = 0, quiet = 0, maxT = 0;
+  r.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+  r.onstop = async () => {
+    cancelAnimationFrame(raf); clearTimeout(maxT); stream.getTracks().forEach(t => t.stop()); try { ac && ac.close(); } catch (e) {}
+    vrec = null; mic.setAttribute('aria-pressed', 'false'); document.body.classList.remove('listening');
+    const mt = String(r.mimeType || type || 'audio/webm').split(';')[0] || 'audio/webm';
+    const blob = new Blob(chunks, {type: mt});
+    if (Date.now() - t0 < 700 || blob.size < 800) { micSt(L2('Je n’ai rien entendu. Touchez le micro, puis parlez.', 'I did not hear anything. Tap the microphone, then speak.')); return; }
+    micSt(L2('Je transcris votre message…', 'Transcribing your message…')); mic.disabled = true;
+    try {
+      const res = await fetch('api/voix?lang=' + (lang === 'en' ? 'en' : 'fr'), {method: 'POST', headers: {'content-type': mt}, body: blob});
+      const d = await res.json().catch(() => ({}));
+      if (!res.ok || d.error) throw new Error(d.error || 'error');
+      const txt = String(d.text || '').trim();
+      if (!txt) { micSt(L2('Je n’ai pas compris. Réessayez en parlant près du téléphone.', 'I could not understand. Try again, speaking close to the phone.')); return; }
+      micSt(''); $('#ask-q').value = txt; dictDone = false; $('#ask').requestSubmit();
+    } catch (e) {
+      const c = String(e && e.message);
+      micSt(c === 'rate_limited' ? L2('Trop de messages vocaux pour le moment. Réessayez dans un moment, ou écrivez votre question.', 'Too many voice messages right now. Try again later, or type your question.') : c === 'too_long' ? L2('Message trop long. Parlez moins d’une minute.', 'Message too long. Speak for less than a minute.') : L2('La voix n’a pas pu être transcrite. Réessayez, ou écrivez votre question.', 'Your voice could not be transcribed. Try again, or type your question.'));
+    } finally { mic.disabled = false; }
+  };
+  maxT = setTimeout(voxStop, 60000);
+  /* arrêt automatique : 2 secondes de silence après avoir parlé (si le téléphone permet de mesurer le son) */
+  try {
+    if (ac && ac.state === 'running') {
+      const an = ac.createAnalyser(); an.fftSize = 1024; ac.createMediaStreamSource(stream).connect(an); const buf = new Uint8Array(an.fftSize);
+      const tick = () => {
+        if (!vrec) return; an.getByteTimeDomainData(buf); let sq = 0; for (let i = 0; i < buf.length; i++) sq += (buf[i] - 128) * (buf[i] - 128);
+        const rms = Math.sqrt(sq / buf.length), now = Date.now();
+        if (rms > 5) { if (!heard) heard = now; quiet = 0; } else if (heard) { if (!quiet) quiet = now; if (now - quiet > 2000 && now - heard > 800) return voxStop(); }
+        if (!heard && now - t0 > 10000) return voxStop();
+        raf = requestAnimationFrame(tick);
+      };
+      tick();
+    }
+  } catch (e) {}
+  r.start(250);
+  mic.setAttribute('aria-pressed', 'true'); document.body.classList.add('listening');
+  micSt(L2('Je vous écoute… parlez, puis touchez à nouveau le micro (ou attendez deux secondes).', 'Listening… speak, then tap the microphone again (or wait two seconds).'));
+};
 let rec = null;
 const stop = () => { mic.setAttribute('aria-pressed', 'false'); document.body.classList.remove('listening'); clearTimeout(micT); rec = null; };
 mic.addEventListener('click', () => {
@@ -5135,6 +5191,7 @@ mic.addEventListener('click', () => {
     DICT.start().catch(err => { const c = String(err && (err.code || err.message || err)); if (/not_granted/.test(c)) micDenied(); else micSt(lang === 'en' ? 'The microphone could not start. Try again, or type your question.' : 'Le micro n’a pas pu démarrer. Réessayez, ou écrivez votre question.'); });
     return;
   }
+  if (VOX) { if (vrec) voxStop(); else if (!mic.disabled) voxStart(); return; }
   if (!SR) { micDenied(); return; }
   if (rec) { rec.stop(); return; }
   rec = new SR(); rec.lang = lang === 'en' ? 'en-GB' : 'fr-FR'; rec.interimResults = true; rec.maxAlternatives = 1;
