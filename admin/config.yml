@@ -477,3 +477,83 @@ collections:
               - {name: plus_en, label: "Ce que le niveau ouvre en plus (anglais)", widget: text, required: false}
           - {name: regle_fr, label: "Règle de décompte (français)", widget: text}
           - {name: regle_en, label: "Règle de décompte (anglais)", widget: text, required: false}
+
+  - name: sponsors
+    label: "Sponsors et partenaires"
+    description: "Ajoutez un sponsor (logo, lien, niveau, dates). Son logo apparaît sur la page Sponsors, dans le pied de page et, pour les niveaux Partenaire et Sponsor principal, sur la page d'accueil. Il disparaît tout seul après la date de fin. Vous modifiez aussi ici les offres de la page « Devenir sponsor »."
+    files:
+      - name: sponsors
+        label: "Sponsors et offres"
+        file: data/sponsors.json
+        fields:
+          - name: liste
+            label: "Sponsors"
+            widget: list
+            required: false
+            summary: "{{fields.nom}} ({{fields.niveau}}, jusqu'au {{fields.fin}})"
+            label_singular: "sponsor"
+            fields:
+              - {name: nom, label: "Nom de l'organisation", widget: string}
+              - {name: logo, label: "Logo (PNG ou SVG, fond clair de préférence)", widget: image, required: false}
+              - {name: lien, label: "Site de l'organisation (https://…)", widget: string, required: false}
+              - {name: niveau, label: "Niveau", widget: select, default: "soutien", options: [{label: "Soutien", value: "soutien"}, {label: "Partenaire (logo sur l'accueil)", value: "partenaire"}, {label: "Sponsor principal", value: "principal"}]}
+              - {name: texte_fr, label: "Présentation courte (français)", widget: text, required: false}
+              - {name: texte_en, label: "Présentation courte (anglais)", widget: text, required: false}
+              - {name: debut, label: "Début du partenariat", widget: datetime, format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false, required: false}
+              - {name: fin, label: "Fin du partenariat (le logo disparaît après cette date)", widget: datetime, format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false, required: false}
+              - {name: accueil, label: "Afficher aussi sur la page d'accueil", widget: boolean, default: false, required: false}
+              - {name: rubrique, label: "Rubrique soutenue (sponsor principal) : bourses, ecoles, filieres, bachelier, emplois…", widget: string, required: false}
+              - {name: actif, label: "Visible sur le site", widget: boolean, default: true}
+          - name: offres
+            label: "Offres de la page « Devenir sponsor »"
+            widget: list
+            summary: "{{fields.nom_fr}}, {{fields.prix_fr}}"
+            label_singular: "offre"
+            fields:
+              - {name: id, label: "Identifiant (sans espace)", widget: string}
+              - {name: nom_fr, label: "Nom (français)", widget: string}
+              - {name: nom_en, label: "Nom (anglais)", widget: string}
+              - {name: prix_fr, label: "Prix affiché (français)", widget: string}
+              - {name: prix_en, label: "Prix affiché (anglais)", widget: string}
+              - {name: avantages_fr, label: "Avantages (français)", widget: list, field: {name: a, label: "Avantage", widget: string}}
+              - {name: avantages_en, label: "Avantages (anglais)", widget: list, field: {name: a, label: "Advantage", widget: string}}
+
+  - name: premium
+    label: "Abonnement Premium"
+    description: "Formules, prix et mode de paiement de SYX Premium. Tant que le mode est « Préinscription », personne ne paie : les jeunes laissent seulement leurs coordonnées."
+    files:
+      - name: premium
+        label: "Réglages Premium"
+        file: data/premium.json
+        fields:
+          - {name: actif, label: "Montrer Premium sur la page d'accueil", widget: boolean, default: true}
+          - {name: devise, label: "Monnaie affichée", widget: string, default: "FCFA"}
+          - name: paiement
+            label: "Paiement"
+            widget: object
+            fields:
+              - {name: mode, label: "Mode de paiement", widget: select, default: "preinscription", options: [{label: "Préinscription, aucun paiement", value: "preinscription"}, {label: "Lien de paiement Mobile Money (agrégateur)", value: "lien"}, {label: "Numéro marchand Mobile Money, vérifié à la main", value: "manuel"}]}
+              - {name: numero_marchand, label: "Numéro marchand (mode « numéro marchand »)", widget: string, required: false}
+              - {name: nom_marchand, label: "Nom du compte marchand", widget: string, required: false}
+              - {name: operateur_marchand, label: "Opérateur du numéro marchand", widget: string, required: false}
+              - {name: whatsapp_confirmation, label: "WhatsApp pour confirmer un paiement (avec indicatif)", widget: string, required: false}
+          - {name: places_solidaires, label: "Places solidaires gratuites ce mois-ci", widget: number, value_type: int, default: 10}
+          - {name: operateurs, label: "Mobile Money proposés", widget: list, field: {name: o, label: "Opérateur", widget: string}}
+          - name: formules
+            label: "Formules"
+            widget: list
+            summary: "{{fields.nom_fr}}, {{fields.prix}} FCFA {{fields.duree_fr}}"
+            label_singular: "formule"
+            fields:
+              - {name: id, label: "Identifiant (sans espace)", widget: string}
+              - {name: nom_fr, label: "Nom (français)", widget: string}
+              - {name: nom_en, label: "Nom (anglais)", widget: string}
+              - {name: prix, label: "Prix", widget: number, value_type: int}
+              - {name: duree_fr, label: "Durée (français), par exemple « par mois »", widget: string}
+              - {name: duree_en, label: "Durée (anglais)", widget: string}
+              - {name: accroche_fr, label: "Phrase d'accroche (français)", widget: string}
+              - {name: accroche_en, label: "Phrase d'accroche (anglais)", widget: string}
+              - {name: avantages_fr, label: "Avantages (français)", widget: list, field: {name: a, label: "Avantage", widget: string}}
+              - {name: avantages_en, label: "Avantages (anglais)", widget: list, field: {name: a, label: "Advantage", widget: string}}
+              - {name: lien_paiement, label: "Lien de paiement (mode « lien », https://…)", widget: string, required: false}
+              - {name: conseillee, label: "Mettre en avant (« Le plus choisi »)", widget: boolean, default: false}

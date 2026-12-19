@@ -730,7 +730,7 @@ $('#today').textContent = fmtD(new Date(), {weekday: 'long', day: 'numeric', mon
 
 /* Chargement des contenus publiés */
 const FILES = ['bourses', 'offres', 'agriculture', 'concours', 'formations', 'ecoles', 'emplois', 'employeurs', 'actualites',
-  'actualites-brouillons', 'citations', 'gagnants', 'temoignages', 'lexique-actualites', 'ia-actualites', 'ambassadeurs', 'site', 'filieres'];
+  'actualites-brouillons', 'citations', 'gagnants', 'temoignages', 'lexique-actualites', 'ia-actualites', 'ambassadeurs', 'site', 'filieres', 'sponsors', 'premium'];
 Promise.all(FILES.map(f => fetch(`../data/${f}.json`, {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).catch(() => null)))
   .then(rs => { const D = {}; FILES.forEach((f, i) => D[f] = rs[i]); render(D); });
 
@@ -869,6 +869,8 @@ function render(D) {
       ['citations', 'Citations du jour', 'i-quote', L(D, 'citations').length, 'Une citation différente chaque jour.'],
       ['temoignages', 'Témoignages', 'i-msg', L(D, 'temoignages').length, 'Témoignages réels, avec accord.'],
       ['gagnants', 'Lettres et CV gagnants', 'i-trophy', L(D, 'gagnants').length, 'Documents anonymisés, avec accord écrit.'],
+      ['sponsors', 'Sponsors et partenaires', 'i-trophy', ((D.sponsors && D.sponsors.liste) || []).filter(x => x.actif !== false && (!x.fin || x.fin >= new Date().toISOString().slice(0, 10))).length, 'Logos, liens, niveaux et dates de fin. Offres de la page « Devenir sponsor ».'],
+      ['premium', 'Abonnement Premium', 'i-gear', null, `Formules, prix et paiement. Mode actuel : ${({preinscription: 'préinscription, aucun paiement', lien: 'lien de paiement', manuel: 'numéro marchand'})[(D.premium && D.premium.paiement && D.premium.paiement.mode) || 'preinscription'] || 'préinscription'}.`],
       ['site', 'Réglages du site', 'i-gear', null, 'Date de mise à jour, barème des ambassadeurs.']]]
   ];
   $('#cgroups').innerHTML = G.map(([g, xs]) => `<div class="cgrp"><h3>${g}</h3><div class="cgrid">${xs.map(([c, l, ic, n, d, f]) => `
