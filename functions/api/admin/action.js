@@ -6,10 +6,33 @@
 //  equipe        donner, modifier ou retirer un accès à des rubriques
 //  proposition   publier ou refuser une proposition de modification
 //  signalement   clore un signalement d'offre (traité : l'offre a été corrigée ou retirée ; classé : sans suite)
+//  supprimer     supprimer définitivement un ou plusieurs comptes (membre, organisation, ambassadeur) et tout ce qui s'y rattache
 
+import {ensureOrg} from '../organisation/_org.js';
 import {json, ensure, adminCheck, readBody, now, clean, randCode, sendMail, rubriques, CORRECTIONS, canPublish, publishChange, applyProposal, logJ, POSTES} from '../_base.js';
 
 const ROLES = ['contributeur', 'gestionnaire'];
+
+// Tout ce qui se rattache à un compte. Le contenu déjà publié sur le site (dans data/) n'est pas touché,
+// ni les fiches de la base « Partenaires », que le fondateur gère lui-même.
+const effacer = (DB, c) => [
+  // Avis de l'équipe portant sur la candidature, les actions déclarées ou les propositions de la personne, puis ceux qu'elle a donnés
+  DB.prepare("DELETE FROM avis WHERE cible = 'candidature' AND cible_id = ?").bind(c.id),
+  DB.prepare("DELETE FROM avis WHERE cible = 'contribution' AND cible_id IN (SELECT id FROM contributions WHERE compte_id = ?)").bind(c.id),
+  DB.prepare("DELETE FROM avis WHERE cible = 'proposition' AND cible_id IN (SELECT id FROM propositions WHERE compte_id = ?)").bind(c.id),
+  DB.prepare('DELETE FROM avis WHERE compte_id = ?').bind(c.id),
+  DB.prepare('DELETE FROM sessions WHERE compte_id = ?').bind(c.id),
+  DB.prepare('DELETE FROM visites WHERE compte_id = ?').bind(c.id),
+  DB.prepare('DELETE FROM contributions WHERE compte_id = ?').bind(c.id),
+  DB.prepare('DELETE FROM attestations WHERE compte_id = ?').bind(c.id),
+  DB.prepare('DELETE FROM ambassadeurs WHERE compte_id = ?').bind(c.id),
+  DB.prepare('DELETE FROM equipe WHERE compte_id = ?').bind(c.id),
+  DB.prepare('DELETE FROM propositions WHERE compte_id = ?').bind(c.id),
+  DB.prepare('DELETE FROM une WHERE compte_id = ?').bind(c.id),
+  DB.prepare('DELETE FROM organisations WHERE compte_id = ?').bind(c.id),
+  DB.prepare('DELETE FROM codes WHERE email = ?').bind(c.email),
+  DB.prepare('DELETE FROM comptes WHERE id = ?').bind(c.id)
+];
 
 export async function onRequestPost({request, env}) {
   const deny = adminCheck(request, env); if (deny) return deny;
@@ -122,6 +145,26 @@ export async function onRequestPost({request, env}) {
         } catch (e) { return json({erreur: 'publication', detail: e.message}, 502); }
       }
       break;
+    }
+    case 'supprimer': {
+      // Un compte (id) ou plusieurs (ids), 100 au plus à la fois. L'interface demande de taper SUPPRIMER avant d'envoyer.
+      const ids = [...new Set((Array.isArray(b.ids) ? b.ids : [b.id]).map(Number).filter(n => Number.isInteger(n) && n > 0))].slice(0, 100);
+      if (!ids.length || b.confirmation !== 'SUPPRIMER') break;
+      await ensureOrg(DB);
+      const faits = [];
+      for (const id of ids) {
+        const c = await compte(id); if (!c) continue;
+        const org = await DB.prepare('SELECT nom FROM organisations WHERE compte_id = ?').bind(id).first();
+        const amb = await DB.prepare('SELECT code FROM ambassadeurs WHERE compte_id = ?').bind(id).first();
+        await DB.batch(effacer(DB, c));
+        // Tables créées au premier usage : elles peuvent ne pas exister encore
+        try { await DB.prepare('DELETE FROM espace_donnees WHERE compte_id = ?').bind(id).run(); } catch (e) {}
+        try { await DB.prepare("DELETE FROM alertes WHERE canal = 'email' AND contact = ?").bind(c.email).run(); } catch (e) {}
+        faits.push(id);
+        await J('Compte supprimé', `${[c.prenom, c.nom].filter(Boolean).join(' ')} (${c.email})${org ? ' · organisation ' + org.nom : ''}${amb && amb.code ? ' · ambassadeur ' + amb.code : ''}`);
+      }
+      if (!faits.length) return json({erreur: 'introuvable'}, 404);
+      return json({ok: true, supprimes: faits.length});
     }
     case 'signalement': {
       const to = b.decision === 'traite' ? 'traite' : b.decision === 'classe' ? 'classe' : null;

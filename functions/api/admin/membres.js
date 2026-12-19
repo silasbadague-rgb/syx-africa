@@ -2,17 +2,20 @@
 // Comptes (par catégorie), candidatures, ambassadeurs avec leurs filleuls et leurs points,
 // contributions et propositions à valider, attestations, équipe.
 
-import {json, ensure, adminCheck, now, ambRules, FILLEULS_SQL, PENDING_SQL, summarize, canMail, canPublish, POSTES} from '../_base.js';
+import {ensureOrg} from '../organisation/_org.js';
+import {json, adminCheck, now, ambRules, FILLEULS_SQL, PENDING_SQL, summarize, canMail, canPublish, POSTES} from '../_base.js';
 
 export async function onRequestGet({request, env}) {
   const deny = adminCheck(request, env); if (deny) return deny;
-  await ensure(env.DB);
+  await ensureOrg(env.DB);
   const t = now(), DB = env.DB;
   const [tot, cats, pays, recents, ambs, contribs, atts, equipe, props, avis, sigs] = await DB.batch([
     DB.prepare(`SELECT COUNT(*) AS comptes, SUM(cree_le > ?) AS nouveaux_7j, SUM(derniere_visite > ?) AS actifs_30j, SUM(ref IS NOT NULL) AS parraines FROM comptes`).bind(t - 7 * 864e5, t - 30 * 864e5),
     DB.prepare('SELECT categorie, COUNT(*) AS n FROM comptes GROUP BY categorie ORDER BY n DESC'),
     DB.prepare('SELECT pays, COUNT(*) AS n FROM comptes WHERE pays IS NOT NULL GROUP BY pays ORDER BY n DESC LIMIT 15'),
-    DB.prepare('SELECT id, prenom, nom, email, pays, ville, categorie, ref, cree_le, derniere_visite FROM comptes ORDER BY cree_le DESC LIMIT 300'),
+    // Avec le nom de l'organisation et le statut d'ambassadeur, pour les reconnaître dans la liste (et les supprimer au besoin)
+    DB.prepare(`SELECT c.id, c.prenom, c.nom, c.email, c.pays, c.ville, c.categorie, c.ref, c.cree_le, c.derniere_visite, o.nom AS org, o.type AS org_type, a.statut AS amb, a.code AS amb_code
+      FROM comptes c LEFT JOIN organisations o ON o.compte_id = c.id LEFT JOIN ambassadeurs a ON a.compte_id = c.id ORDER BY c.cree_le DESC LIMIT 1000`),
     DB.prepare('SELECT a.*, c.prenom, c.nom, c.email, c.pays, c.ville FROM ambassadeurs a JOIN comptes c ON c.id = a.compte_id ORDER BY a.candidate_le DESC'),
     DB.prepare('SELECT k.*, c.prenom, c.nom FROM contributions k JOIN comptes c ON c.id = k.compte_id ORDER BY k.cree_le DESC LIMIT 300'),
     DB.prepare('SELECT t.*, c.prenom, c.nom FROM attestations t JOIN comptes c ON c.id = t.compte_id ORDER BY t.delivree_le DESC'),
