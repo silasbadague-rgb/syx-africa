@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Contenus · Espace fondateur · SYX Africa</title>
+  <style>
+    /* Bouton de retour vers l'espace fondateur, posé au-dessus de l'éditeur. */
+    .syx-back{position:fixed;left:16px;bottom:16px;z-index:9999;display:inline-flex;align-items:center;gap:8px;padding:10px 16px 10px 12px;border-radius:999px;background:#102653;color:#fff;font:600 14px/1 system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 20px rgba(16,38,83,.35);border:2px solid #DDA52B}
+    .syx-back:hover{background:#0a1a3d}
+    .syx-back svg{width:16px;height:16px}
+    @media print{.syx-back{display:none}}
+  </style>
+</head>
+<body>
+  <a class="syx-back" href="./" title="Revenir au tableau de bord"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Mon espace</a>
+  <!-- Decap CMS : l'éditeur des contenus se charge ici. La configuration est dans config.yml. -->
+  <script>window.CMS_MANUAL_INIT = true;</script>
+  <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+  <script>
+    /* La connexion GitHub passe par l'adresse du site (functions/api/auth.js), quelle qu'elle soit. */
+    CMS.init({config: {backend: {name: 'github', base_url: location.origin, auth_endpoint: 'api/auth'}}});
+  </script>
+</body>
+</html>

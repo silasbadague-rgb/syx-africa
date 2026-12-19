@@ -1,0 +1,40 @@
+// Espace fondateur : tout ce qui concerne les membres, en une seule lecture.
+// Comptes (par catégorie), candidatures, ambassadeurs avec leurs filleuls et leurs points,
+// contributions et propositions à valider, attestations, équipe.
+
+import {json, ensure, adminCheck, now, ambRules, FILLEULS_SQL, PENDING_SQL, summarize, canMail, canPublish} from '../_base.js';
+
+export async function onRequestGet({request, env}) {
+  const deny = adminCheck(request, env); if (deny) return deny;
+  await ensure(env.DB);
+  const t = now(), DB = env.DB;
+  const [tot, cats, pays, recents, ambs, contribs, atts, equipe, props] = await DB.batch([
+    DB.prepare(`SELECT COUNT(*) AS comptes, SUM(cree_le > ?) AS nouveaux_7j, SUM(derniere_visite > ?) AS actifs_30j, SUM(ref IS NOT NULL) AS parraines FROM comptes`).bind(t - 7 * 864e5, t - 30 * 864e5),
+    DB.prepare('SELECT categorie, COUNT(*) AS n FROM comptes GROUP BY categorie ORDER BY n DESC'),
+    DB.prepare('SELECT pays, COUNT(*) AS n FROM comptes WHERE pays IS NOT NULL GROUP BY pays ORDER BY n DESC LIMIT 15'),
+    DB.prepare('SELECT id, prenom, nom, email, pays, ville, categorie, ref, cree_le, derniere_visite FROM comptes ORDER BY cree_le DESC LIMIT 300'),
+    DB.prepare('SELECT a.*, c.prenom, c.nom, c.email, c.pays, c.ville FROM ambassadeurs a JOIN comptes c ON c.id = a.compte_id ORDER BY a.candidate_le DESC'),
+    DB.prepare('SELECT k.*, c.prenom, c.nom FROM contributions k JOIN comptes c ON c.id = k.compte_id ORDER BY k.cree_le DESC LIMIT 300'),
+    DB.prepare('SELECT t.*, c.prenom, c.nom FROM attestations t JOIN comptes c ON c.id = t.compte_id ORDER BY t.delivree_le DESC'),
+    DB.prepare('SELECT e.*, c.prenom, c.nom, c.email FROM equipe e JOIN comptes c ON c.id = e.compte_id ORDER BY e.ajoute_le DESC'),
+    DB.prepare('SELECT p.*, c.prenom, c.nom, c.email FROM propositions p JOIN comptes c ON c.id = p.compte_id ORDER BY (p.statut = \'en_attente\') DESC, p.cree_le DESC LIMIT 200')
+  ]);
+  const rules = await ambRules(env, request);
+  const ambassadeurs = [];
+  for (const a of ambs.results) {
+    const x = {compte_id: a.compte_id, prenom: a.prenom, nom: a.nom, email: a.email, pays: a.pays, ville: a.ville, statut: a.statut, code: a.code,
+      candidate_le: a.candidate_le, decide_le: a.decide_le, accepte_le: a.accepte_le, message: a.message, formulaire: JSON.parse(a.formulaire || '{}')};
+    if (a.statut === 'accepte' || a.statut === 'suspendu') {
+      const [f, p] = await DB.batch([DB.prepare(FILLEULS_SQL).bind(a.code), DB.prepare(PENDING_SQL).bind(a.code, t - 7 * 864e5)]);
+      const mine = contribs.results.filter(c => c.compte_id === a.compte_id);
+      x.bilan = summarize(a, f.results, (p.results[0] || {}).n || 0, mine, rules);
+      x.filleuls = f.results.map(r => ({prenom: r.prenom, nom: r.nom, categorie: r.categorie, pays: r.pays, depuis: r.cree_le, etat: r.jours >= 2 ? 'actif' : 'confirme'}));
+      x.attestations = atts.results.filter(z => z.compte_id === a.compte_id && !z.annulee).map(z => z.niveau);
+    }
+    ambassadeurs.push(x);
+  }
+  return json({etat: 'ok', reglages: {email: canMail(env), publication: canPublish(env), admin_email: !!env.ADMIN_EMAIL},
+    total: tot.results[0] || {}, categories: cats.results, pays: pays.results, comptes: recents.results, ambassadeurs,
+    contributions: contribs.results, attestations: atts.results, niveaux: rules.niveaux || [],
+    equipe: equipe.results.map(e => ({...e, rubriques: JSON.parse(e.rubriques || '[]')})), propositions: props.results});
+}
