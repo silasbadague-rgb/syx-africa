@@ -1430,6 +1430,110 @@ footer #share:hover{background:#DDA52B!important;color:#102653!important;border-
 .or-now h4{margin:0 0 8px;font-size:17px}.or-now ul{margin:0;padding-left:20px}.or-now li{margin:0 0 6px}
 .or-en{background:#eef3fa;border-radius:8px;padding:10px 14px;font-size:15px;margin:0 0 14px}
 @media (max-width:700px){.or-now{grid-template-columns:1fr}#or-cmp-t th:nth-child(2),#or-cmp-t td:nth-child(2){display:none}#or-cmp-t .or-fn{display:block;font-size:13px;margin-top:2px}#or-cmp-t th,#or-cmp-t td{padding:9px 6px}.or-two,.or-quad{grid-template-columns:1fr}.or-fiche{margin-left:-4px;margin-right:-4px}.or-tab{font-size:14px}.or-tab td:not(:first-child){white-space:normal}}
+
+/* ===== Thème équilibré (déc. 2026) : moins de bleu nuit, plus de clarté et de couleurs ===== */
+:root{--ink:light-dark(#1b2434,#f1ece4);--soft:light-dark(#4f5b6e,#b9b0a3);--rule:light-dark(#e1e7f0,#34302a);--bg:light-dark(#F6F8FB,#121110)}
+/* en-tête clair */
+header{background:rgba(255,255,255,.96);color:#102653;box-shadow:0 1px 0 #e3e9f2,0 6px 18px -14px rgba(16,38,83,.35);-webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px)}
+header::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:3px;background:linear-gradient(90deg,#DDA52B 0 25%,#0f766e 25% 50%,#2f5fb3 50% 75%,#c2410c 75%);opacity:.85;pointer-events:none}
+header .brand{color:#102653}
+header .brand svg circle{fill:#102653}
+header .brand svg path[fill]{fill:#DDA52B}
+header .brand svg path[stroke]{stroke:#fff}
+header .gs input{border-color:#cdd8e8;background:#f5f8fc;color:#1b2434}
+header .gs input:focus{border-color:#102653;background:#fff;outline:none}
+header .gs button{flex:none;white-space:nowrap;border-color:#102653;background:#102653;color:#fff}
+header .gs button:hover{background:#1d3f85}
+header .lang{border:1.5px solid #cdd8e8;color:#102653;transition:background .2s,border-color .2s}
+header .lang:hover,header .hdr-acc:hover{background:#f1f5fb;border-color:#102653}
+header .lang[aria-pressed=true]{background:#102653;color:#fff;border-color:#102653}
+.hdr-acc{color:#102653;border:1.5px solid #cdd8e8;transition:background .2s,border-color .2s}
+header .burger{border-color:#cdd8e8;color:#102653}
+header nav{border-top-color:#e9eef5}
+header nav a,#nav a{color:#33415a}
+#nav a:hover{color:var(--navd,#102653);border-bottom-color:color-mix(in srgb,var(--navc,#DDA52B) 70%,transparent)}
+#nav a[aria-current=page]{color:var(--navd,#102653);border-bottom-color:var(--navd,#102653)}
+/* titres de section : trait fin au lieu du gros trait noir */
+.hd{border-bottom:2px solid #dfe6f0;position:relative}
+.hd::after{content:"";position:absolute;left:0;bottom:-2px;width:72px;height:2px;background:linear-gradient(90deg,#DDA52B,#0f766e)}
+.tabs{border-bottom-color:#dfe6f0}
+.pull{border-top-color:#DDA52B}
+.chatbox{border-color:#cfd9e7}#ask{border-top-color:#cfd9e7}
+.si,form.f input,form.f textarea,form.f select{border-width:1.5px;border-color:#c5d1e2}
+.cp{border-width:1.5px;border-color:#9fb1cb;color:#102653}
+/* en-têtes de page : bandeau clair teinté selon la rubrique */
+.view .pagehead{color:#102653}
+.view .pagehead::before{background:radial-gradient(700px 300px at 92% -20%,color-mix(in srgb,var(--acc2,#DDA52B) 55%,transparent),transparent 70%),radial-gradient(520px 260px at -5% 120%,color-mix(in srgb,var(--navd,var(--sec,#2f5fb3)) 10%,transparent),transparent 70%),linear-gradient(120deg,color-mix(in srgb,var(--acc2,#DDA52B) 14%,#fff) 0%,color-mix(in srgb,var(--acc2,#DDA52B) 26%,#fff) 100%)!important}
+.view .pagehead::after{opacity:.0}
+.view .pagehead:not(.haspic)::after{opacity:1;filter:invert(1) hue-rotate(180deg);-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.5) 55%,#000 100%);mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.5) 55%,#000 100%)}
+.view .pagehead h1{color:#102653}
+.view .pagehead .dek,.view .pagehead .dek span{color:#3f4b60}
+.view .pagehead .muted{color:#56627a}
+.view .pagehead a:not(.btn){color:#1d4ed8}
+.view .pagehead .kick{background:#fff;color:#102653;box-shadow:0 0 0 1.5px color-mix(in srgb,var(--acc2,#DDA52B) 80%,#102653 20%)}
+.view .pagehead .kick::before{background:var(--acc2,#DDA52B);box-shadow:0 0 0 2px color-mix(in srgb,var(--acc2,#DDA52B) 40%,#102653 60%)}
+.view .pagehead h1::after,.pagehead.haspic .phtxt h1::after{background:linear-gradient(90deg,#DDA52B,color-mix(in srgb,var(--acc2,#DDA52B) 60%,#102653 40%))}
+.view .pagehead .pimg{box-shadow:0 18px 40px -16px rgba(16,38,83,.35);outline:0}
+.view .pagehead .btn.ghost,.view .pagehead .ghost{color:#102653;border-color:#102653}
+/* accueil : carte des clôtures, bandeau des règles, à la une */
+.hcard{background:#fff;color:#1b2434;border:1px solid #dfe6f0;border-top:4px solid #DDA52B;box-shadow:0 14px 34px -24px rgba(16,38,83,.45)}
+.hcard .hk{color:#8a5a00;opacity:1}
+.hcard li{border-top-color:#edf1f6}
+.hcard li a{color:#102653;font-weight:600;transition:background .2s,padding .2s}
+.hcard li a:hover{background:#f6f8fc;padding-inline:8px;border-radius:8px}
+.hcard li small{color:#5f6b80;opacity:1;font-weight:400}
+.hcard li i{background:#fdf3dc;color:#7a5200;border:1px solid #f1dba5}
+.hcard .hmore{color:#1d4ed8}
+.redband{background:linear-gradient(120deg,#fdf6e6,#eef6f3);color:#1b2434;border-top:1px solid #f0e2bd;border-bottom:1px solid #d8ebe4}
+.redband h2,.redband h3,.redband b{color:#102653}
+.redband a{color:#1d4ed8}
+.feat>div:first-child{background:radial-gradient(420px 220px at 100% 0%,rgba(255,214,120,.45),transparent 70%),linear-gradient(140deg,#0f766e,#14808a 50%,#2f5fb3)}
+/* blocs sombres secondaires : couleurs plus vives */
+.nmiss{background:linear-gradient(130deg,#7a1f3d,#a3324f 55%,#c2410c);box-shadow:0 14px 34px -22px rgba(122,31,61,.7)}
+.hp-tour{background:linear-gradient(120deg,#0f766e,#1b8f87 60%,#2f5fb3)}
+.adhd{background:radial-gradient(120% 140% at 100% 0%,#6f8f1f 0%,#3f6212 55%,#2f4d0e 100%)}
+.pe-go{background:linear-gradient(150deg,#9a3412,#c2410c)}
+.pm-bot{background:linear-gradient(120deg,#0f766e,#2f5fb3)}
+.tour-inv{background:#fff;color:#1b2434;border:1px solid #e3e9f2;border-top:4px solid #DDA52B}
+.tour-inv .lnk{color:#102653}
+/* boutons principaux : bleu plus lumineux */
+.btn:not(.gold):not(.ghost){background:linear-gradient(135deg,#2a56b0,#1b3f86);border-color:#1b3f86}
+.btn:not(.gold):not(.ghost):hover{background:linear-gradient(135deg,#3163c4,#204a9a)}
+/* pied de page clair */
+footer{background:linear-gradient(180deg,#f3f6fa,#e9eef5);color:#3f4b60;border-top:1px solid #dfe6f0;position:relative}
+footer::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,#DDA52B 0 25%,#0f766e 25% 50%,#2f5fb3 50% 75%,#c2410c 75%)}
+footer a,footer .ft a{color:#1f4fa8}
+footer b{color:#102653}
+footer .brand,footer .ft-brand .brand{color:#102653}
+footer .brand svg circle{fill:#102653}
+footer .brand svg path[fill]{fill:#DDA52B}
+footer .brand svg path[stroke]{stroke:#fff}
+footer .ft li.soon{color:#7a869a}
+footer .ft-warn{border-left-color:#c2410c;color:#4f5b6e;background:#fff7ef;border-radius:0 8px 8px 0;padding:8px 12px}
+footer .ft-warn b{color:#9a3412}
+footer .ft-bot{border-top-color:#d6deea;color:#5f6b80}
+footer .ft-bot a{color:#1f4fa8}
+footer .btn,footer #share{background:#fff!important;color:#102653!important;border:1.5px solid #102653!important}
+footer #share:hover,footer .btn:hover{background:#102653!important;color:#fff!important}
+footer .ft-cta .btn:first-of-type{background:#DDA52B!important;border-color:#DDA52B!important;color:#102653!important}
+/* animations : apparitions et survols */
+@media (prefers-reduced-motion:no-preference){
+ header::after{background-size:200% 100%;animation:thbar 14s linear infinite;background-image:linear-gradient(90deg,#DDA52B,#0f766e,#2f5fb3,#c2410c,#DDA52B)}
+ @keyframes thbar{to{background-position:200% 0}}
+ .idx a,.nk,.ncard,.row,.tools3>*,.figs>div,.pgrid>div,.nfi,.lxc,.adc,.path,.ambsteps li,.adgrid>div,.hp-q,.jobs,.hcard,.feat{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+ .idx a:hover,.nk:hover,.tools3>*:hover,.figs>div:hover,.pgrid>div:hover,.nfi:hover,.lxc:hover,.adc:hover,.path:hover,.adgrid>div:hover{transform:translateY(-3px);box-shadow:0 14px 28px -18px rgba(16,38,83,.45)}
+ .feat:hover{box-shadow:0 22px 46px -20px rgba(16,38,83,.35)}
+ .hcard li i{transition:transform .2s}.hcard li a:hover i{transform:scale(1.08)}
+ .btn{transition:transform .15s ease,box-shadow .2s ease,background .2s ease}.btn:hover{transform:translateY(-1px)}.btn:active{transform:translateY(0) scale(.98)}
+ .view.on .pagehead .kick::before{animation:thdot 2.4s ease-in-out infinite}
+ @keyframes thdot{50%{transform:scale(1.5);opacity:.6}}
+ footer .ft>*.rv{transition-duration:.6s}
+ details[open]>:not(summary){animation:thdet .3s ease both}
+ @keyframes thdet{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+}
+body.lite header::after{animation:none}
+#v-filieres .pagehead .dek,#v-filieres .pagehead .dek span{color:#4a3a2c}
+#v-filieres .pagehead .or-hub .btn.ghost{border-color:#c2410c;color:#9a3412;background:#fff}
 </style>
 </head>
 <body>
@@ -5012,7 +5116,7 @@ const io = ('IntersectionObserver' in window) ? new IntersectionObserver(es => e
 const countUp = el => { const b = el.querySelector('b'); const m = b && b.textContent.match(/^(\d+)(.*)$/); if (!m || RM) return; const end = +m[1], rest = m[2], t0 = performance.now(), d = 1100; const step = now => { const k = Math.min(1, (now - t0) / d), v = Math.round(end * (1 - Math.pow(1 - k, 3))); b.textContent = v + rest; if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); };
 const reveal = () => {
   if (!io) return;
-  document.querySelectorAll('.view.on .or-grid > li, .view.on .or-guide, .view.on .or-fh, .view.on .or-sub, .view.on .or-fb > .or-steps li, .view.on .or-ladder li, .view.on .or-pl > div, .view.on .or-ver, .view.on .or-day, .view.on .or-now > div, .view.on .or-cmpw, .view.on .or-quad > div, .view.on .or-fb > .or-next, .view.on .row, .view.on .grp, .view.on .figs > div, .view.on .idx a, .view.on .team > div, .view.on .jl a, .view.on .perks li, .view.on .login, .view.on .gd > ol > li, .view.on .gd h2, .view.on .tpl, .view.on .cpf, .view.on .pgrid > div, .view.on .mo, .view.on .pk-step, .view.on .pv-c, .view.on .pe > div, .view.on .hp-c, .view.on .jobs, .view.on .note:not(aside .note), .view.on .hcard, .view.on .feat, .view.on .ambkpi > div, .view.on .tools3 > *, .view.on .calw, .view.on #offres > h2, .view.on .ofil, .view.on #emp-dir > h2, .view.on .aht, .view.on .asteps > li, .view.on .asim, .view.on #agri-opps > h2, .view.on #agri-projet > h2, .view.on #agri-gain h2').forEach(el => {
+  document.querySelectorAll('.view.on .or-grid > li, .view.on .or-guide, .view.on .or-fh, .view.on .or-sub, .view.on .or-fb > .or-steps li, .view.on .or-ladder li, .view.on .or-pl > div, .view.on .or-ver, .view.on .or-day, .view.on .or-now > div, .view.on .or-cmpw, .view.on .or-quad > div, .view.on .or-fb > .or-next, .view.on .row, .view.on .grp, .view.on .figs > div, .view.on .idx a, .view.on .team > div, .view.on .jl a, .view.on .perks li, .view.on .login, .view.on .gd > ol > li, .view.on .gd h2, .view.on .tpl, .view.on .cpf, .view.on .pgrid > div, .view.on .mo, .view.on .pk-step, .view.on .pv-c, .view.on .pe > div, .view.on .hp-c, .view.on .jobs, .view.on .note:not(aside .note), .view.on .hcard, .view.on .feat, .view.on .ambkpi > div, .view.on .tools3 > *, .view.on .calw, .view.on #offres > h2, .view.on .ofil, .view.on #emp-dir > h2, .view.on .aht, .view.on .asteps > li, .view.on .asim, .view.on #agri-opps > h2, .view.on #agri-projet > h2, .view.on #agri-gain h2, .view.on aside.prose, .view.on .w > aside:not(.note), .view.on .adkt, .view.on .adc, .view.on .gd details.ltr, .view.on .cvs, .view.on .hp-q, .view.on .hp-tour, .view.on .nmiss, .view.on .nml li, .view.on .nk, .view.on .ncard, .view.on .nfi, .view.on .lxc, .view.on .nport, .view.on form.alf, .view.on .tjw, .view.on .tsr, .view.on .path, .view.on .or-meth, .view.on .vamb, .view.on .kpi > div, .view.on .mock, .view.on .ambsteps li, .view.on .badgebox, .view.on .adgrid > div, .view.on .aiprof, .view.on .chatbox, .view.on .pm-top, .view.on .pm-mid a, .view.on .pm-bot, .view.on .hquote, .view.on .redband .w > *, .view.on form.f, .view.on .hd, footer .ft > *').forEach(el => {
     if (el.dataset.rv) return; el.dataset.rv = 1;
     if (el.matches('.figs > div')) el.dataset.cnt = 1;
     if (RM) { el.classList.add('in'); return; }
