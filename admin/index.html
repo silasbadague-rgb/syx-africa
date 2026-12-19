@@ -235,6 +235,10 @@ html.dark .cc .top .ic{color:var(--gold)}
 .alist li em{font-style:normal;font-weight:700;font-variant-numeric:tabular-nums}
 .alist li small{display:block;color:var(--soft);font-size:12px}
 .alist.wide{grid-column:1/-1}
+.eb{display:block;height:6px;border-radius:99px;background:var(--rule);margin-top:5px;overflow:hidden}.eb i{display:block;height:100%;background:linear-gradient(90deg,#2457c5,#22b8a6);border-radius:99px}
+.etm{padding:12px 6px;border-bottom:1px dashed var(--rule);font-size:14px}.etm:last-child{border-bottom:0}.etm p{margin:0 0 4px;white-space:pre-wrap}.etm small{color:var(--soft)}
+.etag{display:inline-block;font-size:11px;font-weight:700;border-radius:99px;padding:1px 8px;margin-left:6px;background:var(--gold-soft);color:#8a5d0c}.etag.no{background:#eef1f6;color:var(--soft)}
+.efl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 12px}.efl select{border:1px solid var(--rule);border-radius:10px;padding:8px 10px;background:var(--card,#fff);font:inherit;font-size:14px}
 .cols{display:flex;align-items:flex-end;gap:3px;height:150px;padding:8px 0 0;border-bottom:1px solid var(--rule)}
 .cols div{flex:1;background:var(--bar);border-radius:4px 4px 0 0;min-height:2px;position:relative}
 .cols div:hover{opacity:.8}
@@ -652,6 +656,12 @@ html.dark .nav a.on{background:#18243d}
     <div class="amb" id="amb"></div>
    </section>
 
+   <section class="blk" id="enquete">
+    <div class="sh"><div><h2><span class="dot"></span>Enquête étudiants</h2><p>Les réponses au questionnaire « Ce que tu aurais aimé savoir après le bac », en direct. Partagez le lien dans les groupes WhatsApp, puis téléchargez les réponses en Excel.</p></div>
+     <div class="abar" style="margin:0"><button class="btn line" type="button" id="e-copy"><svg class="i"><use href="#i-files"/></svg>Copier le lien</button><a class="btn line" href="../enquete/" target="_blank" rel="noopener"><svg class="i"><use href="#i-ext"/></svg>Ouvrir le questionnaire</a><button class="btn line" type="button" id="e-reload"><svg class="i"><use href="#i-clock"/></svg>Actualiser</button></div></div>
+    <div id="enq"><div class="card load">Chargement…</div></div>
+   </section>
+
    <section class="blk" id="journal">
     <div class="sh"><div><h2><span class="dot"></span>Journal et alertes</h2><p>Qui a fait quoi, et quand, sur le site. Et ce qui doit vous être signalé dès que ça arrive, par e-mail ou par WhatsApp.</p></div></div>
     <div id="jrn"><div class="card load">Chargement…</div></div>
@@ -742,6 +752,7 @@ const TABS = [
   ['revenus', 'Revenus', 'i-coin', ['revenus']],
   ['partenaires', 'Partenaires', 'i-brief', ['partenaires']],
   ['contenus', 'Contenus du site', 'i-files', ['contenus', 'echeances', 'verifier', 'repartition']],
+  ['enquete', 'Enquête étudiants', 'i-chart', ['enquete']],
   ['journal', 'Journal et alertes', 'i-clock', ['journal']],
   ['carnet', 'Carnet et outils', 'i-note', ['carnet', 'outils']]
 ];
@@ -989,7 +1000,7 @@ function gate(kind, msg) {
     <p>${msg}</p>${kind === 'cle' ? '' : steps}
     <form id="kform"><input id="kin" type="password" autocomplete="current-password" placeholder="Votre clé ADMIN_KEY" aria-label="Clé de l'espace"><button class="btn gold" type="submit">${ico('i-lock')}Ouvrir l'audience</button></form>
     <p class="sm">La clé reste sur cet appareil. Sans elle, personne ne peut lire vos statistiques.</p></div></div>`;
-  $('#kform').onsubmit = e => { e.preventDefault(); const v = $('#kin').value.trim(); if (!v) return; try { localStorage.setItem(KK, v); } catch (x) {} loadAud(); loadMem(); loadPil(); };
+  $('#kform').onsubmit = e => { e.preventDefault(); const v = $('#kin').value.trim(); if (!v) return; try { localStorage.setItem(KK, v); } catch (x) {} loadAud(); loadMem(); loadPil(); loadEnq(); };
 }
 function loadAud() {
   const key = getKey();
@@ -1444,6 +1455,89 @@ function drawJrn() {
   document.querySelectorAll('[data-n]').forEach(c => c.onchange = () => psave({quoi: 'reglages', valeurs: {[c.dataset.n]: c.checked}}, 'Réglage enregistré.'));
 }
 loadPil();
+
+/* Enquête étudiants : réponses lues avec la même clé, résumé par question, profils, témoignages, export Excel */
+let ENQ = null, EF = {pays: '', q2: ''};
+const ENQ_URL = location.origin + '/enquete/';
+$('#e-copy').onclick = () => { (navigator.clipboard ? navigator.clipboard.writeText(ENQ_URL) : Promise.reject()).then(() => toast('Lien copié : ' + ENQ_URL)).catch(() => prompt('Copiez ce lien :', ENQ_URL)); };
+function loadEnq() {
+  const key = getKey();
+  if (!key) { $('#enq').innerHTML = needKey(); navCntSet('enquete', 0); return; }
+  fetch('../api/admin/enquete', {headers: {'x-cle-admin': key}, cache: 'no-store'}).then(r => r.json().catch(() => ({etat: 'absent'})))
+    .then(j => {
+      if (j.etat !== 'ok') { ENQ = null; $('#enq').innerHTML = j.etat === 'refuse' ? '<div class="card empty" style="padding:22px">Clé refusée. Entrez-la de nouveau dans la section Audience.</div>' : notReady(); return; }
+      ENQ = j; drawEnq();
+    })
+    .catch(() => { $('#enq').innerHTML = notReady(); });
+}
+$('#e-reload').onclick = loadEnq;
+const eQs = () => ENQ.questions.sections.flatMap(s => s.questions);
+const eLab = (q, v) => { const o = (q.options || []).find(x => x.v === v); return o ? o.fr : String(v); };
+const eVal = (q, v) => v === undefined || v === null ? '' : Array.isArray(v) ? v.map(x => eLab(q, x)).join(', ') : q.options ? eLab(q, v) : String(v);
+function eRows() { return ENQ.reponses.filter(x => (!EF.pays || x.r.q1 === EF.pays) && (!EF.q2 || x.r.q2 === EF.q2)); }
+function drawEnq() {
+  const all = ENQ.reponses, R = eRows(), Qs = eQs(), N = R.length, pct = n => N ? Math.round(n / N * 100) : 0;
+  const q = id => Qs.find(x => x.id === id);
+  const t7 = Date.now() - 7 * 864e5;
+  const sat = R.filter(x => x.r.q11).map(x => x.r.q11), satM = sat.length ? (sat.reduce((a, b) => a + b, 0) / sat.length).toFixed(1).replace('.', ',') : '—';
+  const same = R.filter(x => x.r.q12 === 'oui').length, pays = new Set(all.map(x => x.r.q1).filter(Boolean)).size;
+  navCntSet('enquete', all.filter(x => x.cree_le > Date.now() - 864e5).length);
+  if (!all.length) {
+    $('#enq').innerHTML = `<div class="card empty" style="padding:22px"><b>Aucune réponse pour l'instant.</b><br>Partagez le lien <a href="../enquete/" target="_blank" rel="noopener">${esc(ENQ_URL)}</a> dans vos groupes WhatsApp : les réponses apparaîtront ici, avec les graphiques et l'export Excel.</div>`;
+    return;
+  }
+  const count = (id) => { const m = new Map(); R.forEach(x => { const v = x.r[id]; (Array.isArray(v) ? v : v === undefined ? [] : [v]).forEach(k => m.set(k, (m.get(k) || 0) + 1)); }); return m; };
+  const card = (id, wide) => {
+    const Q = q(id), m = count(id), opts = Q.type === 'scale' ? [1, 2, 3, 4, 5].map(v => ({v, fr: v + (v === 1 ? ' · ' + Q.min_fr : v === 5 ? ' · ' + Q.max_fr : '')})) : Q.options;
+    const rows = opts.map(o => [o.fr, m.get(o.v) || 0]).filter(r => Q.type === 'scale' || Q.type !== 'select' || r[1]);
+    if (Q.type !== 'scale') rows.sort((a, b) => b[1] - a[1]);
+    const max = Math.max(1, ...rows.map(r => r[1]));
+    return `<div class="card alist ${wide ? 'wide' : ''}"><h3>${ico('i-chart')}${num(id)}. ${esc(Q.fr)}</h3><div class="sub">${Q.type === 'check' ? 'Plusieurs réponses possibles : le total dépasse 100 %.' : 'Une réponse par personne.'}</div>
+      <ol>${rows.map(([l, n]) => `<li><span>${esc(l)}<i class="eb"><i style="width:${(n / max * 100).toFixed(1)}%"></i></i></span><em>${nf(n)} · ${pct(n)} %</em></li>`).join('')}</ol></div>`;
+  };
+  const num = id => Qs.findIndex(x => x.id === id) + 1;
+  // Profils : chez les étudiants satisfaits (4 ou 5) qui referaient le même choix, ce qui revient le plus dans chaque domaine
+  const happy = R.filter(x => x.r.q11 >= 4 && x.r.q12 === 'oui');
+  const top = (rows, id, k = 3) => { const m = new Map(); rows.forEach(x => (x.r[id] || []).forEach(v => m.set(v, (m.get(v) || 0) + 1))); return [...m].sort((a, b) => b[1] - a[1]).slice(0, k).map(([v]) => eLab(q(id), v)); };
+  const prof = q('q4').options.map(o => { const g = happy.filter(x => x.r.q4 === o.v), tot = R.filter(x => x.r.q4 === o.v); return {o, g, tot}; }).filter(p => p.tot.length).sort((a, b) => b.tot.length - a.tot.length);
+  const testis = R.filter(x => x.r.q14).slice(0, 300);
+  const permis = {anonyme: 'citable anonymement', prenom: 'citable avec prénom', non: 'ne pas citer'};
+  const opt = (Q, cur) => `<option value="">${Q.id === 'q1' ? 'Tous les pays' : 'Toutes les situations'}</option>` + Q.options.filter(o => all.some(x => x.r[Q.id] === o.v)).map(o => `<option value="${o.v}" ${cur === o.v ? 'selected' : ''}>${esc(o.fr)}</option>`).join('');
+  $('#enq').innerHTML = `
+    <div class="efl"><select id="ef-pays" aria-label="Pays">${opt(q('q1'), EF.pays)}</select><select id="ef-q2" aria-label="Situation">${opt(q('q2'), EF.q2)}</select>
+      <button class="btn gold" type="button" id="e-xls"><svg class="i"><use href="#i-files"/></svg>Télécharger en Excel</button>
+      <button class="btn line" type="button" id="e-xls2">Excel sans les contacts</button></div>
+    <div class="akpis">
+      <div class="card hl"><b>${nf(N)}</b><span>réponses${N !== all.length ? ` (sur ${nf(all.length)})` : ''}</span></div>
+      <div class="card"><b>${nf(R.filter(x => x.cree_le > t7).length)}</b><span>ces 7 derniers jours</span></div>
+      <div class="card"><b>${nf(pays)}</b><span>pays représentés</span></div>
+      <div class="card"><b>${satM}<small style="font-size:14px"> / 5</small></b><span>satisfaction moyenne</span></div>
+      <div class="card"><b>${pct(same)} %</b><span>referaient le même choix</span></div>
+    </div>
+    <div class="agrid">
+      <div class="card alist wide"><h3>${ico('i-users')}Profils qui réussissent, par domaine</h3><div class="sub">Parmi les étudiants satisfaits (4 ou 5 sur 5) qui referaient le même choix : leurs matières et activités préférées, et ce qui compte pour eux. C'est la base des futurs profils du test d'orientation. Fiable à partir d'une dizaine de réponses par domaine.</div>
+        <ol>${prof.map(p => `<li><span><b>${esc(p.o.fr)}</b><small>${p.g.length ? `Matières : ${esc(top(p.g, 'q5').join(', '))} · Aime : ${esc(top(p.g, 'q6').join(', '))} · Compte : ${esc(top(p.g, 'q7', 2).join(', '))}` : 'Pas encore d\'étudiant satisfait dans ce domaine.'}</small></span><em>${nf(p.g.length)} / ${nf(p.tot.length)} satisfaits</em></li>`).join('')}</ol></div>
+      ${['q13', 'q15', 'q10', 'q17', 'q16', 'q11', 'q12', 'q8', 'q9', 'q6', 'q5', 'q7', 'q2', 'q3', 'q4', 'q1', 'q18', 'q19'].map(id => card(id)).join('')}
+      <div class="card alist wide"><h3>${ico('i-msg')}Ce qu'ils auraient aimé savoir après le bac</h3><div class="sub">Les réponses à la question 14, des plus récentes aux plus anciennes. Ne citez publiquement que celles marquées « citable ».</div>
+        ${testis.map(x => `<div class="etm"><p>${esc(x.r.q14)}</p><small>${esc(eVal(q('q1'), x.r.q1))} · ${esc(eVal(q('q2'), x.r.q2))} · ${esc(eVal(q('q4'), x.r.q4))} · ${fmtD(new Date(x.cree_le), {day: 'numeric', month: 'short'})}</small><span class="etag ${x.r.q18 === 'non' ? 'no' : ''}">${permis[x.r.q18] || ''}</span>${x.r.q18 === 'prenom' && x.contact ? `<small> · ${esc(x.contact)}</small>` : ''}</div>`).join('')}</div>
+    </div>`;
+  $('#ef-pays').onchange = e => { EF.pays = e.target.value; drawEnq(); };
+  $('#ef-q2').onchange = e => { EF.q2 = e.target.value; drawEnq(); };
+  $('#e-xls').onclick = () => enqExport(true);
+  $('#e-xls2').onclick = () => enqExport(false);
+}
+/* Fichier CSV lisible par Excel en français : point-virgule, accents conservés */
+function enqExport(withContact) {
+  const Qs = eQs(), R = eRows(), cell = v => { const s = String(v ?? ''); return /[;"\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  const head = ['N°', 'Date', 'Langue', ...Qs.filter(q => q.id !== 'q20').map((q, i) => `${i + 1}. ${q.fr}`), ...(withContact ? ['Contact'] : [])];
+  const lines = R.slice().reverse().map(x => [x.id, new Date(x.cree_le).toLocaleString('fr-FR'), x.langue === 'en' ? 'Anglais' : 'Français',
+    ...Qs.filter(q => q.id !== 'q20').map(q => eVal(q, x.r[q.id])), ...(withContact ? [x.contact || ''] : [])].map(cell).join(';'));
+  const blob = new Blob(['\ufeff' + [head.map(cell).join(';'), ...lines].join('\r\n')], {type: 'text/csv;charset=utf-8'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  a.download = `enquete-etudiants-${new Date().toISOString().slice(0, 10)}${withContact ? '' : '-sans-contacts'}.csv`;
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+loadEnq();
 
 /* Carnet personnel, gardé dans ce navigateur */
 const KT = 'syx-fondateur-taches', KN = 'syx-fondateur-notes';
