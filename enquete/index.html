@@ -131,30 +131,32 @@ select:focus,textarea:focus,.short:focus{outline:none;border-color:var(--navy);b
    Les questions viennent de questions.json. Les réponses en cours restent sur le téléphone
    jusqu'à l'envoi, pour ne rien perdre si la connexion coupe. */
 const T = {
-  fr: {kick: 'Enquête étudiants', title: 'Ce que tu aurais aimé savoir après le bac', lead: 'Aide les prochains bacheliers à mieux choisir leurs études.',
+  fr: {kick: 'Enquête étudiants', title: 'Ce que tu aurais aimé savoir après le bac', lead: 'Ton expérience peut éviter aux plus jeunes de choisir leurs études au hasard.',
     f1: 'minutes', f2: 'questions', f3: 'anonyme', anon: '100 %',
-    whyT: 'Pourquoi cette enquête ?', why1: 'Beaucoup de jeunes choisissent leur filière sans savoir où elle mène. Dis-nous ce qui t\'a manqué et ce dont tu as besoin aujourd\'hui.',
-    why2: 'Tes réponses aideront SYX Africa à mieux orienter les autres : test d\'orientation, guides, bourses et offres.',
+    whyT: 'Pourquoi cette enquête ?', why1: 'Chaque année, des milliers d\'élèves arrivent en terminale sans savoir quoi faire après le bac. Beaucoup choisissent leur filière parce qu\'un proche y a réussi, parce qu\'il n\'y avait pas d\'autre choix, ou sans savoir que d\'autres écoles, d\'autres pays et même des bourses leur étaient ouverts.',
+    why3: 'Peut-être as-tu vécu cela toi aussi. Raconte-nous ce qui t\'a manqué et ce dont tu as besoin aujourd\'hui.',
+    why2: 'Nous rassemblerons toutes les réponses pour guider les prochains bacheliers, afin qu\'ils ne vivent plus la même situation : test d\'orientation, guides, bourses et conseils sur SYX Africa.',
     consent: 'Tu n\'as pas à donner ton nom. En envoyant tes réponses, tu acceptes qu\'elles servent à améliorer l\'orientation des jeunes sur SYX Africa.',
     start: 'Commencer', resume: 'Reprendre où j\'en étais', restart: 'Recommencer', next: 'Suivant', back: 'Retour', send: 'Envoyer mes réponses', sending: 'Envoi…',
     part: (i, n) => `Partie ${i} sur ${n}`, req: 'Réponds à cette question pour continuer.', choose: 'Choisis…', upto: n => `Jusqu'à ${n} choix`, many: 'Plusieurs réponses possibles',
     left: (k, n) => `${k} sur ${n} choisis`, write: 'Écris ta réponse ici…', fix: 'Il manque quelques réponses, elles sont encadrées en rouge.',
     errNet: 'L\'envoi n\'a pas marché. Vérifie ta connexion et réessaie : tes réponses sont gardées sur ce téléphone.', errMany: 'Trop de réponses envoyées depuis cette connexion aujourd\'hui. Réessaie demain.',
     doneT: 'Merci beaucoup !', doneP: 'Tes réponses sont bien arrivées. Elles vont aider des milliers de jeunes à mieux choisir.',
-    share: 'Partager l\'enquête sur WhatsApp', shareMsg: 'Je viens de répondre à l\'enquête SYX Africa sur ce qu\'on aurait aimé savoir après le bac. 6 minutes, anonyme. Réponds toi aussi :',
+    share: 'Partager l\'enquête sur WhatsApp', shareMsg: 'Tu as choisi ta filière sans vraiment savoir ? Raconte ce qui t\'a manqué après le bac pour aider les plus jeunes à mieux choisir. Enquête SYX Africa, 6 minutes, anonyme :',
     l1: 'Faire le test d\'orientation', l1s: 'Découvre les filières qui te ressemblent.', l2: 'Voir les bourses', l2s: 'Des bourses avec le lien officiel de chaque offre.',
     l3: 'Créer mon espace gratuit', l3s: 'Garde tes favoris et reçois les alertes.', again: 'Tu as déjà répondu sur ce téléphone. Merci !', againB: 'Répondre pour une autre personne'},
-  en: {kick: 'Student survey', title: 'What you wish you had known after high school', lead: 'Help future students choose their studies better.',
+  en: {kick: 'Student survey', title: 'What you wish you had known after high school', lead: 'Your experience can help younger students stop choosing their studies by chance.',
     f1: 'minutes', f2: 'questions', f3: 'anonymous', anon: '100%',
-    whyT: 'Why this survey?', why1: 'Many young people choose their field without knowing where it leads. Tell us what you were missing and what you need today.',
-    why2: 'Your answers will help SYX Africa guide others better: aptitude test, guides, scholarships and opportunities.',
+    whyT: 'Why this survey?', why1: 'Every year, thousands of students reach their final year of high school with no idea what to do next. Many pick a field because someone close to them succeeded in it, because there was no other option, or without knowing that other schools, other countries and even scholarships were open to them.',
+    why3: 'Maybe this happened to you too. Tell us what you were missing and what you need today.',
+    why2: 'We will bring all the answers together to guide future students so they don\'t face the same situation: aptitude test, guides, scholarships and advice on SYX Africa.',
     consent: 'You don\'t need to give your name. By submitting, you agree that your answers will be used to improve student guidance on SYX Africa.',
     start: 'Start', resume: 'Continue where I left off', restart: 'Start again', next: 'Next', back: 'Back', send: 'Send my answers', sending: 'Sending…',
     part: (i, n) => `Part ${i} of ${n}`, req: 'Please answer this question to continue.', choose: 'Choose…', upto: n => `Up to ${n} choices`, many: 'Several answers possible',
     left: (k, n) => `${k} of ${n} selected`, write: 'Write your answer here…', fix: 'Some answers are missing, they are outlined in red.',
     errNet: 'Sending failed. Check your connection and try again: your answers are saved on this phone.', errMany: 'Too many answers sent from this connection today. Please try again tomorrow.',
     doneT: 'Thank you so much!', doneP: 'Your answers have arrived. They will help thousands of young people choose better.',
-    share: 'Share the survey on WhatsApp', shareMsg: 'I just answered the SYX Africa survey on what we wish we had known after high school. 6 minutes, anonymous. Answer too:',
+    share: 'Share the survey on WhatsApp', shareMsg: 'Did you choose your field without really knowing? Share what you were missing after high school to help younger students choose better. SYX Africa survey, 6 minutes, anonymous:',
     l1: 'Take the aptitude test', l1s: 'Find the fields that suit you.', l2: 'See scholarships', l2s: 'Scholarships with the official link for each offer.',
     l3: 'Create my free account', l3s: 'Save favourites and get alerts.', again: 'You already answered on this phone. Thank you!', againB: 'Answer for someone else'}
 };
@@ -203,7 +205,7 @@ function drawHome() {
     <section class="hero"><div class="tx"><span class="kick">${t('kick')}</span><h1>${t('title')}</h1><p>${t('lead')}</p></div></section>
     <div class="facts"><div><b>6</b><span>${t('f1')}</span></div><div><b>${allQ().length}</b><span>${t('f2')}</span></div><div><b>${t('anon')}</b><span>${t('f3')}</span></div></div>
     ${done ? `<div class="why"><p><b>${t('again')}</b></p></div>` : ''}
-    <div class="why"><h2>${t('whyT')}</h2><p>${t('why1')}</p><p>${t('why2')}</p></div>
+    <div class="why"><h2>${t('whyT')}</h2><p>${t('why1')}</p><p>${t('why3')}</p><p>${t('why2')}</p></div>
     <p class="small">${t('consent')}</p>
     <div style="display:grid;gap:10px;margin-top:16px">
       <button type="button" class="btn go" id="start">${started ? t('resume') : done ? t('againB') : t('start')}</button>
