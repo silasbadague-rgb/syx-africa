@@ -32,7 +32,7 @@ logo-syx-africa.svg / .png / -blanc.png
   Le logo officiel, en bleu et en blanc.
 
 sw.js / manifest.webmanifest / icons/
-  La lecture hors connexion et l'installation sur l'écran d'accueil du téléphone (« Installer l'application »). Si le réseau ne répond pas en 4 secondes, la page s'ouvre depuis le téléphone puis se met à jour toute seule. Les contenus de data/ sont toujours relus en priorité sur Internet, donc vos ajouts apparaissent tout de suite. Si vous changez la mise en page (index.html ou jeunes.js), augmentez le numéro de "syx-africa-v17" dans sw.js (v18, v19…) pour que les visiteurs reçoivent la nouvelle version.
+  La lecture hors connexion et l'installation sur l'écran d'accueil du téléphone (« Installer l'application »). Si le réseau ne répond pas en 4 secondes, la page s'ouvre depuis le téléphone puis se met à jour toute seule. Les contenus de data/ sont toujours relus en priorité sur Internet, donc vos ajouts apparaissent tout de suite. Si vous changez la mise en page (index.html ou jeunes.js), augmentez le numéro de "syx-africa-v18" dans sw.js (v19, v20…) pour que les visiteurs reçoivent la nouvelle version.
 
 jeunes.js
   Les liens directs vers une offre partagée, la fiche qui s'ouvre à l'arrivée, les alertes personnalisées, le bloc « Pour vous » et les témoignages de l'accueil, l'installation de l'application et le bandeau « hors connexion ».
