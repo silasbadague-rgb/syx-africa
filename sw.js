@@ -3,8 +3,8 @@
    - La page s'affiche depuis le téléphone si le réseau ne répond pas vite (4 secondes), puis se met à jour.
    - Les contenus (data/) sont relus sur Internet en priorité ; la copie gardée sert si la connexion manque ou traîne.
    - Photos, logo, icônes : gardés sur le téléphone, donc plus jamais retéléchargés. */
-const CACHE = 'syx-africa-v19';
-const CORE = ['./', 'index.html', 'jeunes.js', 'manifest.webmanifest', 'logo-syx-africa.png', 'logo-syx-africa.svg', 'icons/icon-192.png', 'img/hero-afrique-720.webp'];
+const CACHE = 'syx-africa-v20';
+const CORE = ['./', 'index.html', 'jeunes.js', 'entreprises.js', 'manifest.webmanifest', 'logo-syx-africa.png', 'logo-syx-africa.svg', 'icons/icon-192.png', 'img/hero-afrique-720.webp'];
 const WAIT_PAGE = 4000, WAIT_DATA = 5000;
 
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
@@ -26,8 +26,8 @@ self.addEventListener('fetch', e => {
   const r = e.request; if (r.method !== 'GET') return;
   const url = new URL(r.url); if (url.origin !== location.origin) return;
   const path = url.pathname;
-  if (path.includes('/admin') || path.includes('/api/') || path.startsWith('/o/') || path.startsWith('/espace')) return;
+  if (path.includes('/admin') || path.includes('/api/') || path.startsWith('/o/') || path.startsWith('/espace') || path === '/entreprises' || path.startsWith('/entreprises/')) return;
   if (r.mode === 'navigate') { e.respondWith(fresh(e, 'index.html', WAIT_PAGE)); return; }
-  if (path.includes('/data/') || path.endsWith('/jeunes.js') || path.endsWith('/manifest.webmanifest')) { e.respondWith(fresh(e, r, WAIT_DATA)); return; }
+  if (path.includes('/data/') || path.endsWith('/jeunes.js') || path.endsWith('/entreprises.js') || path.endsWith('/manifest.webmanifest')) { e.respondWith(fresh(e, r, WAIT_DATA)); return; }
   e.respondWith(caches.match(r).then(hit => hit || fetch(r).then(res => keep(r, res))));
 });
