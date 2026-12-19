@@ -119,16 +119,23 @@ collections:
               - {name: acces_en, label: "Voie d'admission (détail) (anglais)", widget: text, required: false, hint: "Laissez vide pour reprendre le texte français."}
               - {name: statut, label: "Statut", widget: string, required: false}
               - {name: tutelle, label: "Tutelle ou rattachement", widget: string, required: false}
-              - {name: conditions, label: "Bac et conditions", widget: text, required: false}
-              - {name: calendrier, label: "Calendrier", widget: text, required: false}
+              - {name: conditions, label: "Bac et conditions (français)", widget: text, required: false}
+              - {name: conditions_en, label: "Bac et conditions (anglais)", widget: text, required: false, hint: "Laissez vide pour reprendre le texte français."}
+              - {name: calendrier, label: "Calendrier (français)", widget: text, required: false}
+              - {name: calendrier_en, label: "Calendrier (anglais)", widget: text, required: false, hint: "Laissez vide pour reprendre le texte français."}
               - {name: date_repere, label: "Date des épreuves (pour le calendrier)", widget: datetime, format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false, picker_utc: true, required: false, hint: "La date des épreuves de la dernière session. Elle classe l'école dans le calendrier des concours."}
               - {name: annee_dates, label: "Année des dates", widget: number, value_type: int, required: false, hint: "L'année de la session dont viennent les dates. Une fois cette année ou la date des épreuves passée, le site affiche tout seul « Dates à titre indicatif, communiqué de l'année suivante en attente »."}
               - {name: lien_communique, label: "Lien du communiqué officiel", widget: string, required: false}
-              - {name: pieces, label: "Pièces du dossier", widget: text, required: false}
-              - {name: frais, label: "Frais", widget: text, required: false}
-              - {name: places, label: "Places", widget: string, required: false}
-              - {name: contact, label: "Contact", widget: text, required: false}
-              - {name: a_savoir, label: "À savoir", widget: text, required: false}
+              - {name: pieces, label: "Pièces du dossier (français)", widget: text, required: false}
+              - {name: pieces_en, label: "Pièces du dossier (anglais)", widget: text, required: false, hint: "Laissez vide pour reprendre le texte français."}
+              - {name: frais, label: "Frais (français)", widget: text, required: false}
+              - {name: frais_en, label: "Frais (anglais)", widget: text, required: false, hint: "Laissez vide pour reprendre le texte français."}
+              - {name: places, label: "Places (français)", widget: string, required: false}
+              - {name: places_en, label: "Places (anglais)", widget: string, required: false, hint: "Laissez vide pour reprendre le texte français."}
+              - {name: contact, label: "Contact (français)", widget: text, required: false}
+              - {name: contact_en, label: "Contact (anglais)", widget: text, required: false, hint: "Laissez vide pour reprendre le texte français."}
+              - {name: a_savoir, label: "À savoir (français)", widget: text, required: false}
+              - {name: a_savoir_en, label: "À savoir (anglais)", widget: text, required: false, hint: "Laissez vide pour reprendre le texte français."}
               - {name: sources, label: "Sources", widget: list, required: false, summary: "{{fields.texte_fr}}", fields: [{name: texte_fr, label: "Titre de la source", widget: string}, {name: lien, label: "Lien", widget: string}]}
               - {name: intitule_a_verifier, label: "Intitulé complet à vérifier", widget: boolean, required: false, default: false}
               - {name: liens, label: "Liens utiles", widget: list, required: false, summary: "{{fields.texte_fr}}", fields: [{name: texte_fr, label: "Texte (français)", widget: string}, {name: texte_en, label: "Texte (anglais)", widget: string, required: false}, {name: lien, label: "Lien", widget: string}]}
@@ -432,15 +439,19 @@ collections:
               - {name: texte_en, label: "Témoignage (anglais)", widget: text, required: false, hint: "Laissez vide pour reprendre le texte français."}
               - {name: conseil_fr, label: "Conseil (français)", widget: text, required: false}
               - {name: conseil_en, label: "Conseil (anglais)", widget: text, required: false, hint: "Laissez vide pour reprendre le texte français."}
+              - {name: photo, label: "Photo (facultatif)", widget: image, required: false, hint: "Seulement avec l'accord écrit de la personne. Une photo carrée et légère suffit."}
+              - {name: a_la_une, label: "Mettre sur la page d'accueil", widget: boolean, default: false, required: false, hint: "L'accueil montre jusqu'à trois témoignages, ceux cochés ici en premier."}
   - name: site
     label: "Réglages du site"
     files:
       - name: site
-        label: "Date de dernière mise à jour"
+        label: "Date de mise à jour et WhatsApp"
         file: data/site.json
         fields:
           - {name: mise_a_jour_fr, label: "Dernière mise à jour (français)", widget: string, hint: "Par exemple 13 décembre 2026"}
           - {name: mise_a_jour_en, label: "Dernière mise à jour (anglais)", widget: string, required: false}
+          - {name: whatsapp_numero, label: "Numéro WhatsApp de SYX Africa (facultatif)", widget: string, required: false, hint: "Avec l'indicatif du pays, par exemple +237 6 90 00 00 00. Sert de secours pour les inscriptions aux alertes par WhatsApp."}
+          - {name: whatsapp_chaine, label: "Lien de la chaîne WhatsApp (facultatif)", widget: string, required: false, hint: "Par exemple https://whatsapp.com/channel/... Un bouton « Suivre la chaîne WhatsApp » apparaît alors sur la page des alertes."}
       - name: ambassadeurs
         label: "Points et niveaux des ambassadeurs"
         file: data/ambassadeurs.json
