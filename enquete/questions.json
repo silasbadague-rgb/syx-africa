@@ -1,0 +1,130 @@
+{
+ "version": 1,
+ "sections": [
+  {"id": "profil", "fr": "Ton profil", "en": "Your profile", "intro_fr": "Pour mieux te connaître.", "intro_en": "To get to know you.",
+   "questions": [
+    {"id": "q1", "type": "select", "req": true, "fr": "Dans quel pays es-tu ?", "en": "Which country are you in?",
+     "options": [
+      {"v": "TD", "fr": "Tchad", "en": "Chad"}, {"v": "CM", "fr": "Cameroun", "en": "Cameroon"}, {"v": "BF", "fr": "Burkina Faso", "en": "Burkina Faso"},
+      {"v": "CI", "fr": "Côte d'Ivoire", "en": "Côte d'Ivoire"}, {"v": "SN", "fr": "Sénégal", "en": "Senegal"}, {"v": "ML", "fr": "Mali", "en": "Mali"},
+      {"v": "NE", "fr": "Niger", "en": "Niger"}, {"v": "BJ", "fr": "Bénin", "en": "Benin"}, {"v": "TG", "fr": "Togo", "en": "Togo"},
+      {"v": "GA", "fr": "Gabon", "en": "Gabon"}, {"v": "CG", "fr": "Congo", "en": "Congo"}, {"v": "CD", "fr": "RD Congo", "en": "DR Congo"},
+      {"v": "GN", "fr": "Guinée", "en": "Guinea"}, {"v": "CF", "fr": "Centrafrique", "en": "Central African Republic"}, {"v": "MG", "fr": "Madagascar", "en": "Madagascar"},
+      {"v": "MA", "fr": "Maroc", "en": "Morocco"}, {"v": "DZ", "fr": "Algérie", "en": "Algeria"}, {"v": "TN", "fr": "Tunisie", "en": "Tunisia"},
+      {"v": "NG", "fr": "Nigeria", "en": "Nigeria"}, {"v": "GH", "fr": "Ghana", "en": "Ghana"}, {"v": "KE", "fr": "Kenya", "en": "Kenya"},
+      {"v": "RW", "fr": "Rwanda", "en": "Rwanda"}, {"v": "ZA", "fr": "Afrique du Sud", "en": "South Africa"},
+      {"v": "AF", "fr": "Autre pays d'Afrique", "en": "Other African country"}, {"v": "XX", "fr": "Hors d'Afrique", "en": "Outside Africa"}]},
+    {"id": "q2", "type": "radio", "req": true, "fr": "Quelle est ta situation actuelle ?", "en": "What is your current situation?",
+     "options": [
+      {"v": "terminale", "fr": "Je prépare le bac", "en": "Preparing for my final high-school exam"},
+      {"v": "bachelier", "fr": "J'ai le bac, pas encore inscrit", "en": "Finished high school, not enrolled yet"},
+      {"v": "licence", "fr": "Licence ou BTS", "en": "Bachelor's or vocational diploma"},
+      {"v": "master", "fr": "Master ou plus", "en": "Master's or higher"},
+      {"v": "diplome", "fr": "Diplômé, je cherche un emploi", "en": "Graduate looking for a job"},
+      {"v": "autre", "fr": "Autre", "en": "Other"}]},
+    {"id": "q3", "type": "radio", "req": true, "fr": "Quelle série de bac as-tu (ou prépares-tu) ?", "en": "Which high-school track did you take?",
+     "options": [
+      {"v": "litteraire", "fr": "Littéraire (A, L)", "en": "Arts and humanities"},
+      {"v": "maths", "fr": "Scientifique maths-physique (C, S)", "en": "Science: maths and physics"},
+      {"v": "bio", "fr": "Scientifique sciences de la vie (D)", "en": "Science: biology"},
+      {"v": "eco", "fr": "Économie et gestion (B, G, ES)", "en": "Economics and business"},
+      {"v": "technique", "fr": "Technique ou professionnel (E, F, T)", "en": "Technical or vocational"},
+      {"v": "autre", "fr": "Autre", "en": "Other"}]},
+    {"id": "q4", "type": "radio", "req": true, "fr": "Dans quel domaine étudies-tu (ou veux-tu étudier) ?", "en": "What field do you study (or want to study)?",
+     "options": [
+      {"v": "sante", "fr": "Santé", "en": "Health"}, {"v": "sciences", "fr": "Sciences et ingénierie", "en": "Science and engineering"},
+      {"v": "numerique", "fr": "Informatique et numérique", "en": "IT and digital"}, {"v": "gestion", "fr": "Gestion, commerce, économie", "en": "Business and economics"},
+      {"v": "droit", "fr": "Droit et sciences politiques", "en": "Law and political science"}, {"v": "lettres", "fr": "Lettres, langues, sciences sociales", "en": "Humanities and social sciences"},
+      {"v": "agriculture", "fr": "Agriculture et environnement", "en": "Agriculture and environment"}, {"v": "enseignement", "fr": "Enseignement", "en": "Teaching"},
+      {"v": "autre", "fr": "Autre", "en": "Other"}]}
+   ]},
+  {"id": "orientation", "fr": "Ton profil d'orientation", "en": "Your guidance profile", "intro_fr": "Il n'y a pas de bonne ou de mauvaise réponse.", "intro_en": "There are no right or wrong answers.",
+   "questions": [
+    {"id": "q5", "type": "check", "max": 3, "req": true, "fr": "Tes matières préférées au lycée", "en": "Your favourite subjects in high school",
+     "options": [
+      {"v": "maths", "fr": "Mathématiques", "en": "Mathematics"}, {"v": "physique", "fr": "Physique-chimie", "en": "Physics and chemistry"},
+      {"v": "svt", "fr": "SVT, biologie", "en": "Biology"}, {"v": "langues", "fr": "Français, langues", "en": "French, languages"},
+      {"v": "histoire", "fr": "Histoire-géographie", "en": "History and geography"}, {"v": "philo", "fr": "Philosophie", "en": "Philosophy"},
+      {"v": "eco", "fr": "Économie, gestion", "en": "Economics, business"}, {"v": "info", "fr": "Informatique", "en": "Computer science"},
+      {"v": "arts", "fr": "Dessin, arts", "en": "Drawing, arts"}, {"v": "sport", "fr": "Sport", "en": "Sports"}]},
+    {"id": "q6", "type": "check", "max": 3, "req": true, "fr": "Ce que tu aimes le plus faire", "en": "What you enjoy doing most",
+     "options": [
+      {"v": "aider", "fr": "Aider et soigner les autres", "en": "Helping and caring for people"},
+      {"v": "resoudre", "fr": "Résoudre des problèmes, calculer", "en": "Solving problems, calculating"},
+      {"v": "creer", "fr": "Créer, dessiner, écrire", "en": "Creating, drawing, writing"},
+      {"v": "organiser", "fr": "Organiser, gérer, diriger", "en": "Organising, managing, leading"},
+      {"v": "convaincre", "fr": "Convaincre, vendre, négocier", "en": "Persuading, selling, negotiating"},
+      {"v": "mains", "fr": "Travailler de mes mains, la terre, les machines", "en": "Working with my hands, land or machines"},
+      {"v": "numerique", "fr": "Utiliser l'ordinateur et les outils numériques", "en": "Using computers and digital tools"},
+      {"v": "enseigner", "fr": "Enseigner, expliquer", "en": "Teaching, explaining"}]},
+    {"id": "q7", "type": "check", "max": 2, "req": true, "fr": "Ce qui compte le plus pour ton futur métier", "en": "What matters most in your future job",
+     "options": [
+      {"v": "revenu", "fr": "Bien gagner sa vie", "en": "Earning a good income"}, {"v": "stabilite", "fr": "La stabilité de l'emploi", "en": "Job security"},
+      {"v": "utile", "fr": "Être utile à mon pays", "en": "Being useful to my country"}, {"v": "passion", "fr": "Faire ce qui me passionne", "en": "Doing what I love"},
+      {"v": "entreprise", "fr": "Créer mon entreprise", "en": "Starting my own business"}, {"v": "international", "fr": "Travailler à l'international", "en": "Working internationally"}]},
+    {"id": "q8", "type": "radio", "req": true, "fr": "Combien ta famille peut-elle payer par an pour tes études ?", "en": "How much can your family pay per year for your studies?",
+     "options": [
+      {"v": "rien", "fr": "Presque rien, j'ai besoin d'une bourse", "en": "Almost nothing, I need a scholarship"},
+      {"v": "moins200", "fr": "Moins de 200 000 FCFA (environ 300 €)", "en": "Under 200,000 FCFA (about 300 €)"},
+      {"v": "200a500", "fr": "200 000 à 500 000 FCFA (300 à 760 €)", "en": "200,000 to 500,000 FCFA (300 to 760 €)"},
+      {"v": "plus500", "fr": "Plus de 500 000 FCFA (plus de 760 €)", "en": "Over 500,000 FCFA (over 760 €)"},
+      {"v": "nsp", "fr": "Je ne sais pas", "en": "I don't know"}]},
+    {"id": "q9", "type": "radio", "req": true, "fr": "Es-tu prêt à partir étudier ailleurs ?", "en": "Would you move to study elsewhere?",
+     "options": [
+      {"v": "non", "fr": "Non, je reste dans ma ville", "en": "No, I stay in my city"}, {"v": "pays", "fr": "Oui, dans une autre ville de mon pays", "en": "Yes, another city in my country"},
+      {"v": "afrique", "fr": "Oui, dans un autre pays africain", "en": "Yes, another African country"}, {"v": "monde", "fr": "Oui, hors d'Afrique", "en": "Yes, outside Africa"}]}
+   ]},
+  {"id": "choix", "fr": "Ton choix après le bac", "en": "Your choice after high school", "intro_fr": "Raconte-nous comment ça s'est passé. Si tu prépares encore le bac, réponds pour le choix que tu envisages.", "intro_en": "Tell us how it went. If you are still in high school, answer for the choice you are considering.",
+   "questions": [
+    {"id": "q10", "type": "check", "req": true, "fr": "Comment as-tu choisi (ou vas-tu choisir) ta filière ?", "en": "How did you (or will you) choose your field?",
+     "options": [
+      {"v": "parents", "fr": "Mes parents ou ma famille", "en": "My parents or family"}, {"v": "amis", "fr": "Mes amis", "en": "My friends"},
+      {"v": "conseiller", "fr": "Un enseignant ou un conseiller d'orientation", "en": "A teacher or guidance counsellor"},
+      {"v": "internet", "fr": "Internet ou les réseaux sociaux", "en": "Internet or social media"}, {"v": "notes", "fr": "Mes notes au bac", "en": "My exam results"},
+      {"v": "passion", "fr": "Ma passion pour le domaine", "en": "My passion for the field"}, {"v": "cout", "fr": "Le coût ou la proximité de l'école", "en": "Cost or distance of the school"},
+      {"v": "hasard", "fr": "Par hasard ou faute de place ailleurs", "en": "By chance or no place elsewhere"}]},
+    {"id": "q11", "type": "scale", "req": true, "fr": "Es-tu satisfait de ta filière (ou de ton projet) ?", "en": "Are you satisfied with your field (or your plan)?",
+     "min_fr": "Pas du tout", "min_en": "Not at all", "max_fr": "Très satisfait", "max_en": "Very satisfied"},
+    {"id": "q12", "type": "radio", "req": true, "fr": "Si c'était à refaire, choisirais-tu la même filière ?", "en": "If you could start again, would you choose the same field?",
+     "options": [{"v": "oui", "fr": "Oui", "en": "Yes"}, {"v": "non", "fr": "Non", "en": "No"}, {"v": "nsp", "fr": "Je ne sais pas", "en": "I don't know"}]},
+    {"id": "q13", "type": "check", "req": true, "fr": "Quelles informations t'ont manqué avant ou après le bac ?", "en": "What information were you missing before or after high school?",
+     "options": [
+      {"v": "metiers", "fr": "Les métiers et les débouchés", "en": "Careers and job prospects"}, {"v": "salaires", "fr": "Les salaires possibles", "en": "Possible salaries"},
+      {"v": "ecoles", "fr": "Les écoles et leurs frais", "en": "Schools and their fees"}, {"v": "bourses", "fr": "Les bourses", "en": "Scholarships"},
+      {"v": "admission", "fr": "Les conditions d'admission et les dates des concours", "en": "Admission requirements and exam dates"},
+      {"v": "etranger", "fr": "Les études à l'étranger", "en": "Studying abroad"}, {"v": "aptitudes", "fr": "Mes points forts (test d'orientation)", "en": "My strengths (aptitude test)"},
+      {"v": "rien", "fr": "Rien, j'étais bien informé", "en": "Nothing, I was well informed", "seul": true}]},
+    {"id": "q14", "type": "text", "req": true, "fr": "Qu'aurais-tu aimé qu'on te dise après le bac ?", "en": "What do you wish someone had told you after high school?",
+     "aide_fr": "Quelques phrases suffisent. C'est la question la plus utile pour aider les prochains bacheliers.", "aide_en": "A few sentences are enough. This is the most useful question to help future students."}
+   ]},
+  {"id": "besoins", "fr": "Tes besoins aujourd'hui", "en": "Your needs today", "intro_fr": "Ce que SYX Africa peut t'apporter.", "intro_en": "What SYX Africa can offer you.",
+   "questions": [
+    {"id": "q15", "type": "check", "req": true, "fr": "Quelles informations cherches-tu aujourd'hui ?", "en": "What information are you looking for today?",
+     "options": [
+      {"v": "bourses", "fr": "Bourses d'études", "en": "Scholarships"}, {"v": "stages", "fr": "Stages", "en": "Internships"},
+      {"v": "emploi", "fr": "Offres d'emploi, premier emploi", "en": "Job offers, first job"}, {"v": "concours", "fr": "Concours et dates d'inscription", "en": "Entrance exams and deadlines"},
+      {"v": "etranger", "fr": "Master ou études à l'étranger", "en": "Master's or studying abroad"}, {"v": "entreprise", "fr": "Créer mon entreprise", "en": "Starting a business"},
+      {"v": "cv", "fr": "CV, lettre de motivation, entretien", "en": "CV, cover letter, interviews"}, {"v": "formations", "fr": "Formations courtes, compétences numériques", "en": "Short courses, digital skills"}]},
+    {"id": "q16", "type": "check", "req": true, "fr": "Où cherches-tu ces informations ?", "en": "Where do you look for this information?",
+     "options": [
+      {"v": "whatsapp", "fr": "Groupes WhatsApp", "en": "WhatsApp groups"}, {"v": "facebook", "fr": "Facebook", "en": "Facebook"},
+      {"v": "video", "fr": "TikTok ou YouTube", "en": "TikTok or YouTube"}, {"v": "google", "fr": "Google et sites internet", "en": "Google and websites"},
+      {"v": "ecole", "fr": "Mon école ou mon université", "en": "My school or university"}, {"v": "proches", "fr": "Amis et famille", "en": "Friends and family"},
+      {"v": "enseignants", "fr": "Enseignants", "en": "Teachers"}]},
+    {"id": "q17", "type": "check", "req": true, "fr": "Sous quelle forme préfères-tu recevoir l'information ?", "en": "How do you prefer to receive information?",
+     "options": [
+      {"v": "whatsapp", "fr": "Messages courts sur WhatsApp", "en": "Short WhatsApp messages"}, {"v": "videos", "fr": "Vidéos courtes", "en": "Short videos"},
+      {"v": "articles", "fr": "Articles sur un site", "en": "Articles on a website"}, {"v": "pdf", "fr": "Guides PDF à télécharger", "en": "Downloadable PDF guides"},
+      {"v": "lives", "fr": "Lives ou webinaires", "en": "Live sessions or webinars"}, {"v": "conseiller", "fr": "Accompagnement par un conseiller", "en": "Support from an adviser"}]}
+   ]},
+  {"id": "fin", "fr": "Pour finir", "en": "To finish", "intro_fr": "Encore deux questions.", "intro_en": "Just two more questions.",
+   "questions": [
+    {"id": "q18", "type": "radio", "req": true, "fr": "Acceptes-tu que ta réponse sur ce que tu aurais aimé savoir soit citée comme témoignage ?", "en": "May we quote your answer about what you wish you had known as a testimonial?",
+     "options": [{"v": "anonyme", "fr": "Oui, de façon anonyme", "en": "Yes, anonymously"}, {"v": "prenom", "fr": "Oui, avec mon prénom et mon pays", "en": "Yes, with my first name and country"}, {"v": "non", "fr": "Non", "en": "No"}]},
+    {"id": "q19", "type": "radio", "req": true, "fr": "Veux-tu recevoir les résultats de l'enquête et les nouveautés de SYX Africa ?", "en": "Would you like the survey results and SYX Africa news?",
+     "options": [{"v": "oui", "fr": "Oui", "en": "Yes"}, {"v": "non", "fr": "Non merci", "en": "No thanks"}]},
+    {"id": "q20", "type": "short", "req": false, "si": {"q19": "oui", "q18": "prenom"}, "fr": "Ton prénom et ton numéro WhatsApp ou ton e-mail", "en": "Your first name and WhatsApp number or email",
+     "aide_fr": "Facultatif. Il ne sera jamais publié ni partagé.", "aide_en": "Optional. It will never be published or shared."}
+   ]}
+ ]
+}

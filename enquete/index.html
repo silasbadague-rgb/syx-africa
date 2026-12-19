@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Enquête étudiants · SYX Africa</title>
+<meta name="description" content="Ce que tu aurais aimé savoir après le bac. 6 minutes, anonyme. What you wish you had known after high school. 6 minutes, anonymous.">
+<meta name="theme-color" content="#102653">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SYX Africa">
+<meta property="og:title" content="Ce que tu aurais aimé savoir après le bac · What you wish you had known after high school">
+<meta property="og:description" content="Enquête SYX Africa, 6 minutes, anonyme, en français et en anglais. Aide les prochains bacheliers à mieux choisir.">
+<meta property="og:image" content="https://syx-africa.pages.dev/enquete/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://syx-africa.pages.dev/enquete/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../logo-syx-africa.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@85..90,600..800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#102653;--navy2:#0a1a3d;--gold:#DDA52B;--gold2:#c8921d;--gold-soft:#fdf3dc;--ink:#141a26;--soft:#5b6477;--rule:#e2e6ee;--bg:#f3f5f9;--ok:#1e7a46;--bad:#b42318;
+ --disp:"Archivo","Arial Narrow",system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input,textarea,select{font:inherit;color:inherit}
+a{color:var(--navy)}
+.top{background:var(--navy);color:#fff;position:sticky;top:0;z-index:5}
+.top .in{max-width:680px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px}
+.brand{display:flex;align-items:center;gap:9px;color:#fff;text-decoration:none;font-family:var(--disp);font-stretch:88%;font-weight:800;font-size:19px;margin-right:auto}
+.brand b{color:var(--gold)}
+.lang{display:flex;background:rgba(255,255,255,.12);border-radius:99px;padding:3px}
+.lang button{border:0;background:none;color:#dfe6f5;padding:5px 12px;border-radius:99px;font-size:14px;font-weight:700;cursor:pointer}
+.lang button[aria-pressed=true]{background:#fff;color:var(--navy)}
+.prog{height:5px;background:rgba(255,255,255,.14)}
+.prog i{display:block;height:100%;width:0;background:var(--gold);transition:width .35s ease}
+main{max-width:680px;margin:0 auto;padding:0 16px 120px}
+/* Accueil */
+.hero{margin:0 -16px;position:relative;color:#fff;background:var(--navy) url(../img/etudier-720.webp) center 30%/cover;min-height:300px;display:flex;align-items:flex-end}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,38,83,.15) 0%,rgba(16,38,83,.7) 45%,var(--navy) 100%)}
+.hero .tx{position:relative;padding:28px 20px 26px}
+.kick{display:inline-block;background:var(--gold);color:var(--navy2);font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:6px}
+h1{font-family:var(--disp);font-stretch:85%;font-weight:800;font-size:clamp(32px,8.5vw,46px);line-height:1.02;margin:12px 0 8px;letter-spacing:-.01em}
+.hero p{margin:0;color:#e9eefa;font-size:17px;max-width:34ch}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+.facts div{background:#fff;border-radius:14px;padding:14px 10px;text-align:center;box-shadow:0 1px 0 var(--rule)}
+.facts b{display:block;font-family:var(--disp);font-stretch:88%;font-size:24px;color:var(--navy)}
+.facts span{font-size:13px;color:var(--soft)}
+.why{background:#fff;border-radius:16px;padding:18px 18px 16px;margin-bottom:16px;border-left:5px solid var(--gold)}
+.why h2{font-family:var(--disp);font-stretch:88%;font-size:21px;margin:0 0 6px;color:var(--navy)}
+.why p{margin:0 0 8px;color:#323a4b}
+.why p:last-child{margin:0}
+.small{font-size:14px;color:var(--soft)}
+/* Sections */
+.sec{padding-top:22px}
+.step{font-size:14px;font-weight:700;color:var(--gold2);letter-spacing:.06em;text-transform:uppercase}
+.sec h2{font-family:var(--disp);font-stretch:85%;font-weight:800;font-size:30px;line-height:1.08;margin:4px 0 4px;color:var(--navy)}
+.sec .intro{margin:0 0 16px;color:var(--soft)}
+.q{background:#fff;border-radius:16px;padding:18px 16px;margin:0 0 14px;border:2px solid transparent;transition:border-color .2s}
+.q.err{border-color:var(--bad)}
+.q h3{font-size:18px;line-height:1.35;margin:0 0 4px;font-weight:700}
+.q h3 .n{display:inline-grid;place-items:center;min-width:28px;height:28px;border-radius:9px;background:var(--navy);color:#fff;font-size:14px;margin-right:8px;vertical-align:2px;padding:0 6px}
+.q .hint{font-size:14px;color:var(--soft);margin:0 0 12px}
+.q .msg{display:none;color:var(--bad);font-size:14px;font-weight:600;margin-top:8px}
+.q.err .msg{display:block}
+.opts{display:grid;gap:8px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0;pointer-events:none}
+.opt label{display:flex;align-items:center;gap:12px;padding:13px 14px;border:1.5px solid var(--rule);border-radius:12px;cursor:pointer;background:#fbfcfe;transition:background .15s,border-color .15s;-webkit-tap-highlight-color:transparent;line-height:1.3}
+.opt label:before{content:"";flex:0 0 22px;height:22px;border:2px solid #b6bfcf;border-radius:50%;background:#fff;transition:all .15s}
+.opt input[type=checkbox]+label:before{border-radius:6px}
+.opt input:checked+label{border-color:var(--navy);background:#eef3fc;font-weight:600}
+.opt input:checked+label:before{border-color:var(--navy);background:var(--navy) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.opt input:focus-visible+label{outline:3px solid var(--gold);outline-offset:2px}
+.opt input:disabled+label{opacity:.45;cursor:default}
+.cnt{font-size:13px;font-weight:700;color:var(--navy);background:var(--gold-soft);border-radius:99px;padding:2px 10px;display:inline-block;margin-bottom:10px}
+select,textarea,.short{width:100%;border:1.5px solid var(--rule);border-radius:12px;padding:13px 14px;background:#fbfcfe;font-size:17px}
+select{appearance:none;background:#fbfcfe url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%23102653' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E") right 12px center/20px no-repeat;padding-right:40px}
+textarea{min-height:130px;resize:vertical}
+select:focus,textarea:focus,.short:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(16,38,83,.12)}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.scale .opt label{flex-direction:column;justify-content:center;gap:0;padding:12px 0;font-family:var(--disp);font-size:22px;font-weight:800}
+.scale .opt label:before{display:none}
+.scale .opt input:checked+label{background:var(--navy);color:#fff}
+.scl{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);margin-top:6px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid var(--rule);z-index:5;padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.bar .in{max-width:680px;margin:0 auto;display:flex;gap:10px}
+.btn{border:0;border-radius:12px;padding:15px 20px;font-weight:800;font-size:17px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn.go{flex:1;background:var(--gold);color:var(--navy2);box-shadow:0 6px 16px -8px rgba(200,146,29,.8)}
+.btn.go:active{transform:translateY(1px)}
+.btn.back{background:#eef1f6;color:var(--navy)}
+.btn.wa{background:#1f9d55;color:#fff;width:100%}
+.btn.line{background:#fff;color:var(--navy);border:1.5px solid var(--rule);width:100%}
+.btn[disabled]{opacity:.6;cursor:wait}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+/* Fin */
+.done{text-align:center;padding:36px 4px 0}
+.done .ok{width:84px;height:84px;border-radius:50%;background:var(--gold);display:grid;place-items:center;margin:0 auto 14px;box-shadow:0 10px 30px -10px rgba(200,146,29,.9)}
+.done h2{font-family:var(--disp);font-stretch:85%;font-weight:800;font-size:34px;color:var(--navy);margin:0 0 8px;line-height:1.05}
+.done p{color:#323a4b;margin:0 auto 18px;max-width:40ch}
+.links{display:grid;gap:10px;text-align:left;margin-top:8px}
+.lk{display:flex;gap:12px;align-items:center;background:#fff;border-radius:14px;padding:14px;text-decoration:none;color:var(--ink)}
+.lk .ic{flex:0 0 42px;height:42px;border-radius:12px;background:#eef3fc;display:grid;place-items:center;color:var(--navy)}
+.lk b{display:block;color:var(--navy)}
+.lk span{font-size:14px;color:var(--soft)}
+.alert{background:#fdecea;color:var(--bad);border-radius:12px;padding:12px 14px;font-weight:600;margin:0 0 14px}
+[hidden]{display:none!important}
+@media (min-width:700px){.hero{margin:16px 0 0;border-radius:22px;overflow:hidden;min-height:340px}.hero .tx{padding:34px 32px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="in">
+  <a class="brand" href="../"><svg width="30" height="30" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#fff"/><g transform="translate(22 22) scale(.56)"><path d="M6 94 78 22" stroke="#102653" stroke-width="17" fill="none"/><path d="M58 6h36v36z" fill="#DDA52B"/><path d="M8 8 38 40M58 62 92 94" stroke="#102653" stroke-width="17" fill="none"/></g></svg><span>SYX <b>Africa</b></span></a>
+  <div class="lang" role="group" aria-label="Langue / Language"><button type="button" data-l="fr">FR</button><button type="button" data-l="en">EN</button></div>
+ </div>
+ <div class="prog" aria-hidden="true"><i id="prog"></i></div>
+</header>
+
+<main id="main">
+ <div id="screen"></div>
+</main>
+<div class="bar" id="bar" hidden><div class="in"><button type="button" class="btn back" id="back"></button><button type="button" class="btn go" id="next"></button></div></div>
+
+<script>
+'use strict';
+/* Enquête étudiants SYX Africa : une partie par écran, en français ou en anglais.
+   Les questions viennent de questions.json. Les réponses en cours restent sur le téléphone
+   jusqu'à l'envoi, pour ne rien perdre si la connexion coupe. */
+const T = {
+  fr: {kick: 'Enquête étudiants', title: 'Ce que tu aurais aimé savoir après le bac', lead: 'Aide les prochains bacheliers à mieux choisir leurs études.',
+    f1: 'minutes', f2: 'questions', f3: 'anonyme', anon: '100 %',
+    whyT: 'Pourquoi cette enquête ?', why1: 'Beaucoup de jeunes choisissent leur filière sans savoir où elle mène. Dis-nous ce qui t\'a manqué et ce dont tu as besoin aujourd\'hui.',
+    why2: 'Tes réponses aideront SYX Africa à mieux orienter les autres : test d\'orientation, guides, bourses et offres.',
+    consent: 'Tu n\'as pas à donner ton nom. En envoyant tes réponses, tu acceptes qu\'elles servent à améliorer l\'orientation des jeunes sur SYX Africa.',
+    start: 'Commencer', resume: 'Reprendre où j\'en étais', restart: 'Recommencer', next: 'Suivant', back: 'Retour', send: 'Envoyer mes réponses', sending: 'Envoi…',
+    part: (i, n) => `Partie ${i} sur ${n}`, req: 'Réponds à cette question pour continuer.', choose: 'Choisis…', upto: n => `Jusqu'à ${n} choix`, many: 'Plusieurs réponses possibles',
+    left: (k, n) => `${k} sur ${n} choisis`, write: 'Écris ta réponse ici…', fix: 'Il manque quelques réponses, elles sont encadrées en rouge.',
+    errNet: 'L\'envoi n\'a pas marché. Vérifie ta connexion et réessaie : tes réponses sont gardées sur ce téléphone.', errMany: 'Trop de réponses envoyées depuis cette connexion aujourd\'hui. Réessaie demain.',
+    doneT: 'Merci beaucoup !', doneP: 'Tes réponses sont bien arrivées. Elles vont aider des milliers de jeunes à mieux choisir.',
+    share: 'Partager l\'enquête sur WhatsApp', shareMsg: 'Je viens de répondre à l\'enquête SYX Africa sur ce qu\'on aurait aimé savoir après le bac. 6 minutes, anonyme. Réponds toi aussi :',
+    l1: 'Faire le test d\'orientation', l1s: 'Découvre les filières qui te ressemblent.', l2: 'Voir les bourses', l2s: 'Des bourses avec le lien officiel de chaque offre.',
+    l3: 'Créer mon espace gratuit', l3s: 'Garde tes favoris et reçois les alertes.', again: 'Tu as déjà répondu sur ce téléphone. Merci !', againB: 'Répondre pour une autre personne'},
+  en: {kick: 'Student survey', title: 'What you wish you had known after high school', lead: 'Help future students choose their studies better.',
+    f1: 'minutes', f2: 'questions', f3: 'anonymous', anon: '100%',
+    whyT: 'Why this survey?', why1: 'Many young people choose their field without knowing where it leads. Tell us what you were missing and what you need today.',
+    why2: 'Your answers will help SYX Africa guide others better: aptitude test, guides, scholarships and opportunities.',
+    consent: 'You don\'t need to give your name. By submitting, you agree that your answers will be used to improve student guidance on SYX Africa.',
+    start: 'Start', resume: 'Continue where I left off', restart: 'Start again', next: 'Next', back: 'Back', send: 'Send my answers', sending: 'Sending…',
+    part: (i, n) => `Part ${i} of ${n}`, req: 'Please answer this question to continue.', choose: 'Choose…', upto: n => `Up to ${n} choices`, many: 'Several answers possible',
+    left: (k, n) => `${k} of ${n} selected`, write: 'Write your answer here…', fix: 'Some answers are missing, they are outlined in red.',
+    errNet: 'Sending failed. Check your connection and try again: your answers are saved on this phone.', errMany: 'Too many answers sent from this connection today. Please try again tomorrow.',
+    doneT: 'Thank you so much!', doneP: 'Your answers have arrived. They will help thousands of young people choose better.',
+    share: 'Share the survey on WhatsApp', shareMsg: 'I just answered the SYX Africa survey on what we wish we had known after high school. 6 minutes, anonymous. Answer too:',
+    l1: 'Take the aptitude test', l1s: 'Find the fields that suit you.', l2: 'See scholarships', l2s: 'Scholarships with the official link for each offer.',
+    l3: 'Create my free account', l3s: 'Save favourites and get alerts.', again: 'You already answered on this phone. Thank you!', againB: 'Answer for someone else'}
+};
+const KEY = 'syx-enquete-v1', $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+let Q = null, L = 'fr', S = -1, A = {}, done = false;
+const load = () => { try { const j = JSON.parse(localStorage.getItem(KEY) || '{}'); A = j.a || {}; done = !!j.done; if (j.l) L = j.l; } catch (e) {} };
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify({a: A, done, l: L})); } catch (e) {} };
+const params = new URLSearchParams(location.search);
+load();
+// Français par défaut ; le lien …/enquete/?lang=en ouvre directement la version anglaise
+if (params.get('lang') === 'en' || params.get('lang') === 'fr') L = params.get('lang');
+
+const t = k => T[L][k];
+const allQ = () => Q.sections.flatMap(s => s.questions);
+const num = id => allQ().findIndex(q => q.id === id) + 1;
+const visible = q => !q.si || Object.entries(q.si).some(([k, v]) => A[k] === v);
+const answered = q => { const v = A[q.id]; return Array.isArray(v) ? v.length > 0 : v !== undefined && v !== null && String(v).trim() !== ''; };
+
+function setLang(l) {
+  L = l; document.documentElement.lang = l; save();
+  document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === l));
+  draw();
+}
+document.querySelectorAll('.lang button').forEach(b => b.onclick = () => setLang(b.dataset.l));
+
+function progress() {
+  const n = Q ? Q.sections.length : 5, p = S < 0 ? 0 : S >= n ? 100 : (S / n) * 100 + 4;
+  $('#prog').style.width = p + '%';
+}
+
+function draw() {
+  document.documentElement.lang = L;
+  document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === L));
+  if (!Q) return;
+  progress();
+  if (S < 0) return drawHome();
+  if (S >= Q.sections.length) return drawDone();
+  drawSection();
+}
+
+function drawHome() {
+  $('#bar').hidden = true;
+  const started = Object.keys(A).length > 0 && !done;
+  $('#screen').innerHTML = `
+    <section class="hero"><div class="tx"><span class="kick">${t('kick')}</span><h1>${t('title')}</h1><p>${t('lead')}</p></div></section>
+    <div class="facts"><div><b>6</b><span>${t('f1')}</span></div><div><b>${allQ().length}</b><span>${t('f2')}</span></div><div><b>${t('anon')}</b><span>${t('f3')}</span></div></div>
+    ${done ? `<div class="why"><p><b>${t('again')}</b></p></div>` : ''}
+    <div class="why"><h2>${t('whyT')}</h2><p>${t('why1')}</p><p>${t('why2')}</p></div>
+    <p class="small">${t('consent')}</p>
+    <div style="display:grid;gap:10px;margin-top:16px">
+      <button type="button" class="btn go" id="start">${started ? t('resume') : done ? t('againB') : t('start')}</button>
+      ${started ? `<button type="button" class="btn line" id="restart">${t('restart')}</button>` : ''}
+    </div>`;
+  $('#start').onclick = () => { if (done) { A = {}; done = false; save(); } go(0); };
+  if ($('#restart')) $('#restart').onclick = () => { A = {}; save(); go(0); };
+}
+
+function qHtml(q) {
+  const lab = q[L], hint = q.type === 'check' ? (q.max ? t('upto')(q.max) : t('many')) : (q['aide_' + L] || '');
+  let body = '';
+  const name = `n-${q.id}`;
+  if (q.type === 'select') {
+    body = `<select id="${name}" data-q="${q.id}" aria-label="${esc(lab)}"><option value="">${t('choose')}</option>${q.options.map(o => `<option value="${o.v}" ${A[q.id] === o.v ? 'selected' : ''}>${esc(o[L])}</option>`).join('')}</select>`;
+  } else if (q.type === 'radio' || q.type === 'check') {
+    const ty = q.type === 'radio' ? 'radio' : 'checkbox', cur = A[q.id];
+    body = (q.max ? `<span class="cnt" id="c-${q.id}"></span>` : '') + `<div class="opts">${q.options.map((o, i) => {
+      const on = ty === 'radio' ? cur === o.v : Array.isArray(cur) && cur.includes(o.v);
+      return `<div class="opt"><input type="${ty}" id="${name}-${i}" name="${name}" value="${o.v}" data-q="${q.id}" ${on ? 'checked' : ''}><label for="${name}-${i}">${esc(o[L])}</label></div>`; }).join('')}</div>`;
+  } else if (q.type === 'scale') {
+    body = `<div class="opts scale">${[1, 2, 3, 4, 5].map(v => `<div class="opt"><input type="radio" id="${name}-${v}" name="${name}" value="${v}" data-q="${q.id}" ${A[q.id] === v ? 'checked' : ''}><label for="${name}-${v}">${v}</label></div>`).join('')}</div>
+      <div class="scl"><span>1 · ${esc(q['min_' + L])}</span><span>5 · ${esc(q['max_' + L])}</span></div>`;
+  } else if (q.type === 'text') {
+    body = `<textarea id="${name}" data-q="${q.id}" maxlength="3000" placeholder="${t('write')}" aria-label="${esc(lab)}">${esc(A[q.id] || '')}</textarea>`;
+  } else {
+    body = `<input class="short" id="${name}" data-q="${q.id}" maxlength="200" autocomplete="off" value="${esc(A[q.id] || '')}" aria-label="${esc(lab)}">`;
+  }
+  return `<div class="q" id="q-${q.id}" ${visible(q) ? '' : 'hidden'}><h3><span class="n">${num(q.id)}</span>${esc(lab)}</h3>${hint ? `<p class="hint">${esc(hint)}</p>` : ''}${body}<div class="msg">${t('req')}</div></div>`;
+}
+
+function counts(q) {
+  if (!q.max) return;
+  const cur = A[q.id] || [], full = cur.length >= q.max;
+  const c = document.getElementById('c-' + q.id); if (c) c.textContent = t('left')(cur.length, q.max);
+  document.querySelectorAll(`input[data-q="${q.id}"]`).forEach(i => { i.disabled = full && !i.checked; });
+}
+
+function drawSection() {
+  const s = Q.sections[S], n = Q.sections.length;
+  $('#screen').innerHTML = `<section class="sec"><div class="step">${t('part')(S + 1, n)}</div><h2>${esc(s[L])}</h2><p class="intro">${esc(s['intro_' + L])}</p>
+    <div id="alert"></div>${s.questions.map(qHtml).join('')}
+    <div class="hp" aria-hidden="true"><label>Site <input id="site" tabindex="-1" autocomplete="off"></label></div></section>`;
+  $('#bar').hidden = false;
+  $('#back').textContent = t('back');
+  $('#next').textContent = S === n - 1 ? t('send') : t('next');
+  $('#next').disabled = false;
+  s.questions.forEach(counts);
+  $('#screen').querySelectorAll('[data-q]').forEach(el => {
+    const q = allQ().find(x => x.id === el.dataset.q);
+    const upd = () => {
+      if (q.type === 'check') {
+        let cur = [...document.querySelectorAll(`input[data-q="${q.id}"]:checked`)].map(i => i.value);
+        const solo = (q.options.find(o => o.seul) || {}).v;
+        if (solo && el.checked && cur.length > 1) { cur = el.value === solo ? [solo] : cur.filter(v => v !== solo); document.querySelectorAll(`input[data-q="${q.id}"]`).forEach(i => i.checked = cur.includes(i.value)); }
+        A[q.id] = cur; counts(q);
+      } else if (q.type === 'scale') A[q.id] = Number(el.value);
+      else A[q.id] = el.value;
+      if (!A[q.id] || (Array.isArray(A[q.id]) && !A[q.id].length)) delete A[q.id];
+      if (answered(q)) document.getElementById('q-' + q.id).classList.remove('err');
+      // Questions qui dépendent d'une autre réponse (contact)
+      s.questions.filter(x => x.si).forEach(x => { document.getElementById('q-' + x.id).hidden = !visible(x); });
+      save();
+    };
+    el.addEventListener(el.tagName === 'TEXTAREA' || el.classList.contains('short') ? 'input' : 'change', upd);
+  });
+  scrollTo({top: 0});
+}
+
+function go(i) { S = i; draw(); }
+
+$('#back').onclick = () => go(S - 1);
+$('#next').onclick = async () => {
+  const s = Q.sections[S], miss = s.questions.filter(q => q.req && visible(q) && !answered(q));
+  s.questions.forEach(q => document.getElementById('q-' + q.id).classList.toggle('err', miss.includes(q)));
+  if (miss.length) {
+    $('#alert').innerHTML = `<div class="alert">${t('fix')}</div>`;
+    document.getElementById('q-' + miss[0].id).scrollIntoView({behavior: 'smooth', block: 'center'});
+    return;
+  }
+  if (S < Q.sections.length - 1) return go(S + 1);
+  // Envoi
+  const b = $('#next'); b.disabled = true; b.textContent = t('sending');
+  const rep = {...A}; allQ().forEach(q => { if (!visible(q)) delete rep[q.id]; });
+  try {
+    const r = await fetch('../api/enquete', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({langue: L, reponses: rep, site: ($('#site') || {}).value || ''})});
+    if (r.status === 429) throw new Error('trop');
+    if (!r.ok) throw new Error('net');
+    done = true; A = {}; save(); go(Q.sections.length);
+  } catch (e) {
+    b.disabled = false; b.textContent = t('send');
+    $('#alert').innerHTML = `<div class="alert">${e.message === 'trop' ? t('errMany') : t('errNet')}</div>`;
+    $('#alert').scrollIntoView({behavior: 'smooth', block: 'center'});
+  }
+};
+
+function drawDone() {
+  $('#bar').hidden = true;
+  const url = location.origin + location.pathname + (L === 'en' ? '?lang=en' : '');
+  $('#screen').innerHTML = `<section class="done">
+    <div class="ok"><svg width="42" height="42" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#0a1a3d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <h2>${t('doneT')}</h2><p>${t('doneP')}</p>
+    <a class="btn wa" href="https://wa.me/?text=${encodeURIComponent(t('shareMsg') + ' ' + url)}" target="_blank" rel="noopener">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>${t('share')}</a>
+    <div class="links" style="margin-top:18px">
+      <a class="lk" href="../#filieres"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span><div><b>${t('l1')}</b><span>${t('l1s')}</span></div></a>
+      <a class="lk" href="../#bourses"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span><div><b>${t('l2')}</b><span>${t('l2s')}</span></div></a>
+      <a class="lk" href="../#compte"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span><div><b>${t('l3')}</b><span>${t('l3s')}</span></div></a>
+    </div></section>`;
+  scrollTo({top: 0});
+}
+
+fetch('questions.json', {cache: 'no-cache'}).then(r => r.json()).then(j => { Q = j; draw(); })
+  .catch(() => { $('#screen').innerHTML = '<p style="padding:30px 0">Impossible de charger le questionnaire. Vérifie ta connexion. / Could not load the survey. Check your connection.</p>'; });
+draw();
+</script>
+</body>
+</html>
