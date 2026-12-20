@@ -1080,7 +1080,7 @@ function drawMem() {
   const cand = j.ambassadeurs.filter(a => a.statut === 'candidature'), ambs = j.ambassadeurs.filter(a => a.statut === 'accepte' || a.statut === 'suspendu');
   const props = j.propositions.filter(p => p.statut === 'en_attente'), contr = j.contributions.filter(c => c.statut === 'en_attente');
   const sigs = (j.signalements || []).filter(x => x.statut === 'nouveau');
-  const tabs = [['candidatures', 'Candidatures', cand.length], ['ambassadeurs', 'Classement des ambassadeurs', 0], ['propositions', 'Propositions à valider', props.length], ['contributions', 'Actions déclarées', contr.length], ['signalements', 'Offres signalées', sigs.length], ['equipe', 'Équipe et accès', 0], ['comptes', 'Comptes', 0], ['attequipe', 'Attestations d\'équipe', 0], ['attestations', 'Attestations ambassadeurs', 0]];
+  const tabs = [['candidatures', 'Candidatures', cand.length], ['ambassadeurs', 'Classement des ambassadeurs', 0], ['propositions', 'Propositions à valider', props.length], ['contributions', 'Actions déclarées', contr.length], ['signalements', 'Offres signalées', sigs.length], ['equipe', 'Équipe et accès', 0], ['comptes', 'Comptes', 0], ['attequipe', 'Attestations d\'équipe', 0], ['carteequipe', 'Cartes d\'équipe', 0], ['attestations', 'Attestations ambassadeurs', 0]];
   navCntSet('membres', cand.length + props.length + contr.length + sigs.length);
   const warn = [!j.reglages.email && 'Les e-mails ne partent pas encore : ajoutez BREVO_API_KEY et MAIL_FROM dans Cloudflare. Sans eux, personne ne peut recevoir de code de connexion.',
     !j.reglages.publication && 'La publication automatique n\'est pas encore branchée : ajoutez GITHUB_TOKEN dans Cloudflare pour publier les propositions de l\'équipe en un clic.',
@@ -1089,7 +1089,7 @@ function drawMem() {
     <div class="akpis"><div class="card hl"><b>${nf(T.comptes || 0)}</b><span>comptes créés</span></div><div class="card"><b>${nf(T.nouveaux_7j || 0)}</b><span>nouveaux cette semaine</span></div><div class="card"><b>${nf(T.actifs_30j || 0)}</b><span>venus ces 30 jours</span></div><div class="card"><b>${nf(T.parraines || 0)}</b><span>inscrits par un ambassadeur</span></div><div class="card"><b>${nf(ambs.filter(a => a.statut === 'accepte').length)}</b><span>ambassadeurs actifs</span></div></div>
     <div class="mtabs">${tabs.map(([k, l, n]) => `<button type="button" data-m="${k}" class="${k === MTAB ? 'on' : ''}">${l}<span class="cnt">${n || ''}</span></button>`).join('')}</div><div id="mpane"></div>`;
   document.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { MTAB = b.dataset.m; drawMem(); });
-  ({candidatures: () => mCand(cand), ambassadeurs: () => mAmb(ambs), propositions: () => mProps(j.propositions), contributions: () => mContr(j.contributions), signalements: mSig, equipe: mEquipe, comptes: mComptes, attequipe: mAttEq, attestations: mAtt})[MTAB]();
+  ({candidatures: () => mCand(cand), ambassadeurs: () => mAmb(ambs), propositions: () => mProps(j.propositions), contributions: () => mContr(j.contributions), signalements: mSig, equipe: mEquipe, comptes: mComptes, attequipe: mAttEq, carteequipe: mCarteEq, attestations: mAtt})[MTAB]();
 }
 const act = async (body, ok) => { const [st, j] = await madmin(body); if (st === 200) { if (ok) ok(j); loadMem(); } else alert('Action impossible : ' + (j.detail || j.erreur || st)); };
 /* Avis de l'équipe (préparé par les postes dans /espace) : la décision reste la vôtre */
@@ -1196,7 +1196,7 @@ function mEquipe() {
       ${rubChecks([])}
       <div class="dec"><input id="eq-n" placeholder="Message de bienvenue (facultatif)"><button class="btn gold">Donner l'accès</button></div></form>
     ${E.length ? `<div class="card" style="padding:6px 10px"><div class="tw"><table class="mt"><tr><th>Personne</th><th>Poste</th><th>Rôle</th><th>Rubriques</th><th>Publication</th><th></th></tr>${E.map(x => `<tr><td><b>${esc(fullName(x))}</b><br><span class="muted sm">${esc(x.email)} · depuis le ${dd(x.ajoute_le)}</span></td><td>${x.poste && MEM.postes[x.poste] ? `<b>${esc(MEM.postes[x.poste].label)}</b>` : '<span class="muted">—</span>'}</td><td>${x.role === 'gestionnaire' ? 'Gestionnaire' : 'Contributeur'}</td><td class="sm">${x.rubriques.includes('*') ? '<b>Toutes</b>' : x.rubriques.map(rubLabel).map(esc).join(', ') || '<span class="muted">aucune</span>'}${x.pays ? `<br><span class="muted">fiches de ce pays seulement : ${esc(country(x.pays) || x.pays)}</span>` : ''}</td><td>${x.mode === 'directe' ? '<span class="pill warn">directe</span>' : '<span class="pill ok">avec mon accord</span>'}</td>
-      <td style="white-space:nowrap"><button class="btn line" style="padding:6px 10px;font-size:13px" data-eqa="${x.compte_id}">Attestation</button> <button class="btn line" style="padding:6px 10px;font-size:13px" data-eqe="${x.compte_id}">Modifier</button> <button class="btn no" style="padding:6px 10px;font-size:13px" data-eqx="${x.compte_id}">Retirer l'accès</button></td></tr>`).join('')}</table></div></div>` : '<div class="card empty" style="padding:22px">Personne n\'a encore d\'accès.</div>'}`;
+      <td style="white-space:nowrap"><button class="btn line" style="padding:6px 10px;font-size:13px" data-eqa="${x.compte_id}">Attestation</button> <button class="btn line" style="padding:6px 10px;font-size:13px" data-eqk="${x.compte_id}">Carte</button> <button class="btn line" style="padding:6px 10px;font-size:13px" data-eqe="${x.compte_id}">Modifier</button> <button class="btn no" style="padding:6px 10px;font-size:13px" data-eqx="${x.compte_id}">Retirer l'accès</button></td></tr>`).join('')}</table></div></div>` : '<div class="card empty" style="padding:22px">Personne n\'a encore d\'accès.</div>'}`;
   const f = $('#eq-f');
   const desc = () => { const k = $('#eq-p').value; $('#eq-pd').textContent = k ? POSTE_D[k] || '' : ''; };
   $('#eq-p').onchange = () => { const P = MEM.postes[$('#eq-p').value]; desc(); if (!P) return; $('#eq-r').value = P.role; f.querySelectorAll('.rubs input').forEach(c => c.checked = P.rubriques.includes(c.value)); };
@@ -1204,6 +1204,7 @@ function mEquipe() {
     act({quoi: 'equipe', email: $('#eq-e').value, poste: $('#eq-p').value, role: $('#eq-r').value, mode: $('#eq-m').value, rubriques: rubs, message: $('#eq-n').value}, () => alert('Accès enregistré.')); };
   $('#mpane').onclick = e => { const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.eqa) { AEQ_PICK = +b.dataset.eqa; MTAB = 'attequipe'; drawMem(); return; }
+    if (b.dataset.eqk) { CEQ_PICK = +b.dataset.eqk; MTAB = 'carteequipe'; drawMem(); return; }
     if (b.dataset.eqx && confirm('Retirer l\'accès de cette personne ?')) act({quoi: 'equipe', decision: 'retirer', id: +b.dataset.eqx});
     if (b.dataset.eqe) { const x = E.find(z => z.compte_id === +b.dataset.eqe); $('#eq-e').value = x.email; $('#eq-p').value = x.poste || ''; desc(); $('#eq-r').value = x.role; $('#eq-m').value = x.mode; f.querySelectorAll('.rubs input').forEach(c => c.checked = x.rubriques.includes(c.value)); f.scrollIntoView({block: 'center'}); } };
 }
@@ -1319,6 +1320,64 @@ function mAttEq() {
     if (b.dataset.aqx) { const m = prompt('Motif de l\'annulation (montré lors d\'une vérification) :', 'Annulée par le fondateur'); if (m !== null) act({quoi: 'attestation_equipe', decision: 'annuler', id: +b.dataset.aqx, message: m}); } };
   if (AEQ_PICK) pick(AEQ_PICK); else show();
   AEQ_PICK = null;
+}
+/* Cartes de membre de l'équipe : préparer, voir l'aperçu, délivrer, revoir, annuler.
+   La personne retrouve la sienne dans son espace privé (« Mes documents »), y ajoute sa photo et la télécharge. */
+let CEQ_PICK = null, CEQ_VIEW = null, CEQ_EN = false;
+function mCarteEq() {
+  const E = MEM.equipe || [], K = MEM.cartes_equipe || [], P = MEM.postes || {}, CE = window.SYXCarteEquipe;
+  if (!CE) { $('#mpane').innerHTML = '<div class="card empty" style="padding:22px">Le modèle de carte n\'a pas pu se charger. Actualisez la page.</div>'; return; }
+  const plusAn = iso => { const d = new Date((iso || isoDay(new Date())) + 'T12:00:00'); d.setFullYear(d.getFullYear() + 1); return isoDay(d); };
+  const today = isoDay(new Date());
+  const etat = x => x.annulee ? `<span class="pill bad">annulée</span> <span class="sm muted">${esc(x.motif || '')}</span>` : x.jusqu_au < today ? '<span class="pill warn">expirée</span>' : '<span class="pill ok">valable</span>';
+  $('#mpane').innerHTML = `<form class="card mc" id="cq-f"><h3>Délivrer une carte de membre</h3>
+      <p class="meta">Même logique que les attestations : choisissez la personne, vérifiez le poste et la validité, regardez l'aperçu, puis délivrez. La personne reçoit un e-mail et retrouve sa carte dans son espace privé, rubrique « Mes documents », où elle ajoute sa photo et la télécharge en image. Une nouvelle carte remplace la précédente.</p>
+      ${E.length ? '' : '<div class="warnb">Personne n\'est encore dans l\'équipe. Donnez d\'abord un poste dans l\'onglet « Équipe et accès ».</div>'}
+      <div class="mf"><select id="cq-c" required><option value="">Membre de l'équipe…</option>${E.map(x => `<option value="${x.compte_id}">${esc(fullName(x) || x.email)}${x.poste && P[x.poste] ? ' · ' + esc(P[x.poste].label) : ''}</option>`).join('')}</select>
+      <select id="cq-p">${Object.entries(P).map(([k, p]) => `<option value="${k}">${esc(p.label)}</option>`).join('')}<option value="">Autre poste (à écrire)</option></select>
+      <input id="cq-pl" placeholder="Intitulé du poste" hidden></div>
+      <div class="mf"><label class="sm" style="display:grid;gap:3px;flex:1;min-width:180px">Dans l'équipe depuis<input type="date" id="cq-d" required></label>
+      <label class="sm" style="display:grid;gap:3px;flex:1;min-width:180px">Valable jusqu'au<input type="date" id="cq-j" value="${plusAn(today)}" required></label></div>
+      <div class="dec"><input id="cq-msg" placeholder="Mot joint à l'e-mail (facultatif)"><button class="btn gold" type="submit">Délivrer la carte</button></div>
+    </form>
+    <div class="card mc"><div style="display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap"><h3 id="cq-vt">Aperçu</h3>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><div class="seg" id="cq-lg"><button type="button" data-lg="fr" class="${CEQ_EN ? '' : 'on'}">Français</button><button type="button" data-lg="en" class="${CEQ_EN ? 'on' : ''}">English</button></div>
+      <button class="btn line" type="button" id="cq-back" ${CEQ_VIEW ? '' : 'hidden'}>Revenir à l'aperçu</button><button class="btn gold" type="button" id="cq-dl" ${CEQ_VIEW ? '' : 'hidden'}>Télécharger l'image</button></div></div>
+      <p class="meta">Ici la carte s'affiche sans photo : la personne ajoute la sienne dans son espace. La photo reste sur son téléphone ou son ordinateur.</p>
+      <canvas id="cq-cv" style="width:100%;max-width:760px;height:auto;display:block;margin:6px auto 0;border-radius:18px;box-shadow:0 14px 34px rgba(80,58,20,.16)"></canvas></div>
+    <h3 style="margin:22px 0 10px;font-size:16px">Cartes délivrées</h3>
+    ${K.length ? `<div class="card" style="padding:6px 10px"><div class="tw"><table class="mt"><tr><th>Numéro</th><th>Personne</th><th>Poste</th><th>Validité</th><th>Délivrée le</th><th></th></tr>${K.map(x => `<tr><td><b>${esc(x.code)}</b><br>${etat(x)}</td><td>${esc(fullName(x))}<br><span class="muted sm">${esc(x.email || '')}</span></td><td>${esc(x.poste_label)}</td><td class="sm">${dd(new Date(x.depuis + 'T12:00:00'))} → ${dd(new Date(x.jusqu_au + 'T12:00:00'))}</td><td>${dd(x.delivree_le)}</td>
+      <td style="white-space:nowrap"><button class="btn line" style="padding:6px 10px;font-size:13px" data-cqv="${x.id}">Voir</button>${x.annulee ? '' : ` <button class="btn no" style="padding:6px 10px;font-size:13px" data-cqx="${x.id}">Annuler</button>`}</td></tr>`).join('')}</table></div></div>`
+      : '<div class="card empty" style="padding:22px">Aucune carte d\'équipe délivrée pour l\'instant.</div>'}`;
+  const form = () => { const c = E.find(x => x.compte_id === +$('#cq-c').value) || {}, k = $('#cq-p').value;
+    return {nom: fullName(c) || 'Prénom Nom', poste: k, poste_label: k ? P[k].label : $('#cq-pl').value.trim() || 'Intitulé du poste', ville: c.c_ville || '', pays: c.c_pays || '', code: 'SYX-EQ-APERCU', depuis: $('#cq-d').value || today, jusqu_au: $('#cq-j').value}; };
+  const show = () => { const x = CEQ_VIEW && K.find(z => z.id === CEQ_VIEW);
+    $('#cq-vt').textContent = x ? `Carte ${x.code} · ${fullName(x)}` : 'Aperçu';
+    $('#cq-back').hidden = $('#cq-dl').hidden = !x;
+    CE.draw($('#cq-cv'), x ? {nom: fullName(x), poste: x.poste || '', poste_label: x.poste_label, ville: x.ville || '', pays: x.pays || '', code: x.code, depuis: x.depuis, jusqu_au: x.jusqu_au} : form(), x ? {en: CEQ_EN, annulee: !!x.annulee} : {en: CEQ_EN, apercu: true}); };
+  const pick = id => { const c = E.find(x => x.compte_id === +id); $('#cq-c').value = c ? c.compte_id : '';
+    if (c) { $('#cq-p').value = c.poste && P[c.poste] ? c.poste : ''; $('#cq-d').value = aeqIso(c.ajoute_le); }
+    $('#cq-pl').hidden = !!$('#cq-p').value; CEQ_VIEW = null; show(); };
+  $('#cq-c').onchange = () => pick($('#cq-c').value);
+  $('#cq-p').onchange = () => { $('#cq-pl').hidden = !!$('#cq-p').value; CEQ_VIEW = null; show(); };
+  $('#cq-f').oninput = () => { CEQ_VIEW = null; show(); };
+  $('#cq-lg').onclick = e => { const b = e.target.closest('[data-lg]'); if (!b) return; CEQ_EN = b.dataset.lg === 'en'; $('#cq-lg').querySelectorAll('button').forEach(z => z.classList.toggle('on', z === b)); show(); };
+  $('#cq-back').onclick = () => { CEQ_VIEW = null; show(); };
+  $('#cq-dl').onclick = () => { const x = K.find(z => z.id === CEQ_VIEW); if (x) CE.png($('#cq-cv'), 'carte-equipe-' + x.code + '.png'); };
+  $('#cq-f').onsubmit = e => { e.preventDefault(); const a = form(), c = E.find(x => x.compte_id === +$('#cq-c').value);
+    if (!c) return alert('Choisissez la personne.');
+    if (!a.poste && !$('#cq-pl').value.trim()) return alert('Écrivez l\'intitulé du poste.');
+    if (!$('#cq-d').value || !$('#cq-j').value) return alert('Indiquez les deux dates.');
+    if (a.jusqu_au < a.depuis) return alert('La date de fin de validité est avant la date d\'arrivée.');
+    if (!confirm(`Délivrer la carte de membre de ${fullName(c)} (${a.poste_label}, valable jusqu'au ${a.jusqu_au}) ?\n\nSa carte précédente, s'il en a une, sera remplacée. La personne reçoit un e-mail et la retrouve dans son espace privé.`)) return;
+    act({quoi: 'carte_equipe', decision: 'delivrer', id: c.compte_id, poste: a.poste, poste_label: a.poste_label, depuis: a.depuis, jusqu_au: a.jusqu_au, message: $('#cq-msg').value},
+      j => { CEQ_VIEW = j.id || null; alert(`Carte ${j.code} délivrée. Elle s'affiche maintenant ci-dessous et dans l'espace de la personne.`); }); };
+  $('#mpane').onclick = e => { const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.cqv) { CEQ_VIEW = +b.dataset.cqv; show(); $('#cq-cv').scrollIntoView({block: 'center', behavior: 'smooth'}); }
+    if (b.dataset.cqx) { const m = prompt('Motif de l\'annulation (montré lors d\'une vérification) :', 'Annulée par le fondateur'); if (m !== null) act({quoi: 'carte_equipe', decision: 'annuler', id: +b.dataset.cqx, message: m}); } };
+  if (CEQ_PICK) pick(CEQ_PICK); else show();
+  CEQ_PICK = null;
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if ($('#cq-cv')) show(); });
 }
 function dl(name, rows) {
   const s = '\ufeff' + rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(';')).join('\r\n');

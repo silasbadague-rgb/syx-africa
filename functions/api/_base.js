@@ -41,6 +41,12 @@ const SCHEMA = [
     debut TEXT NOT NULL, fin TEXT, missions TEXT, lieu TEXT, numero TEXT NOT NULL UNIQUE, code TEXT NOT NULL UNIQUE,
     delivree_le INTEGER NOT NULL, annulee INTEGER NOT NULL DEFAULT 0, motif TEXT)`,
   'CREATE INDEX IF NOT EXISTS atteq_compte ON attestations_equipe (compte_id)',
+  // Cartes de membre de l'équipe : le numéro est aussi le code de vérification (aléatoire, jamais en liste)
+  `CREATE TABLE IF NOT EXISTS cartes_equipe (
+    id INTEGER PRIMARY KEY AUTOINCREMENT, compte_id INTEGER NOT NULL, poste TEXT, poste_label TEXT NOT NULL,
+    depuis TEXT NOT NULL, jusqu_au TEXT NOT NULL, code TEXT NOT NULL UNIQUE, delivree_le INTEGER NOT NULL,
+    annulee INTEGER NOT NULL DEFAULT 0, motif TEXT)`,
+  'CREATE INDEX IF NOT EXISTS carteq_compte ON cartes_equipe (compte_id)',
   // Équipe : personnes autorisées par le fondateur à modifier certaines rubriques du site
   `CREATE TABLE IF NOT EXISTS equipe (
     compte_id INTEGER PRIMARY KEY, role TEXT NOT NULL, rubriques TEXT NOT NULL, mode TEXT NOT NULL, ajoute_le INTEGER NOT NULL, note TEXT)`,
