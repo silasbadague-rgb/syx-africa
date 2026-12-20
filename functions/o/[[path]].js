@@ -51,7 +51,13 @@ export async function onRequestGet({request, env, params}) {
       img = IMAGES[f.kind] || img;
     }
   }
-  const im = origin + '/img/' + img;
+  // Image de partage remplacée depuis l'espace fondateur (data/images.json, clés partage, partage-bourse…)
+  let im = origin + '/img/' + img;
+  if (env.ASSETS) try {
+    const r = await env.ASSETS.fetch(new Request(origin + '/data/images.json'));
+    const hit = r.ok ? ((await r.json()).liste || []).find(x => x && x.cle === img.replace(/\.jpg$/, '') && x.grand) : null;
+    if (hit && /^img\/uploads\/[\w.-]+$/.test(hit.grand)) im = origin + '/' + hit.grand;
+  } catch (e) {}
   const html = `<!DOCTYPE html><html lang="${en ? 'en' : 'fr'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="SYX Africa"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">
