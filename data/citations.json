@@ -295,6 +295,326 @@
    "auteur_en": "Julius Nyerere",
    "contexte_fr": "L'éducation pour l'autonomie (Education for Self-Reliance), 1967",
    "contexte_en": "Education for Self-Reliance, 1967"
+  },
+  {
+   "texte_fr": "Peu à peu, on remplit la mesure.",
+   "texte_en": "Little by little, the measure is filled.",
+   "auteur_fr": "Proverbe swahili",
+   "auteur_en": "Swahili proverb",
+   "contexte_fr": "Kenya, Tanzanie",
+   "contexte_en": "Kenya, Tanzania"
+  },
+  {
+   "texte_fr": "Petit à petit, l'œuf finit par marcher.",
+   "texte_en": "Little by little, an egg will walk.",
+   "auteur_fr": "Proverbe éthiopien",
+   "auteur_en": "Ethiopian proverb",
+   "contexte_fr": "Éthiopie",
+   "contexte_en": "Ethiopia"
+  },
+  {
+   "texte_fr": "Quand les toiles d'araignée s'unissent, elles peuvent arrêter un lion.",
+   "texte_en": "When spider webs unite, they can tie up a lion.",
+   "auteur_fr": "Proverbe éthiopien",
+   "auteur_en": "Ethiopian proverb",
+   "contexte_fr": "Éthiopie",
+   "contexte_en": "Ethiopia"
+  },
+  {
+   "texte_fr": "Copeau après copeau, le tronc finit par céder.",
+   "texte_en": "Chip by chip, the log is finished.",
+   "auteur_fr": "Proverbe swahili",
+   "auteur_en": "Swahili proverb",
+   "contexte_fr": "Kenya, Tanzanie",
+   "contexte_en": "Kenya, Tanzania"
+  },
+  {
+   "texte_fr": "Le savoir est comme un jardin : s'il n'est pas cultivé, on ne peut pas le récolter.",
+   "texte_en": "Knowledge is like a garden: if it is not cultivated, it cannot be harvested.",
+   "auteur_fr": "Proverbe guinéen",
+   "auteur_en": "Guinean proverb",
+   "contexte_fr": "Guinée",
+   "contexte_en": "Guinea"
+  },
+  {
+   "texte_fr": "Il n'est pas interdit de retourner chercher ce que l'on a oublié.",
+   "texte_en": "It is not wrong to go back for what you have forgotten.",
+   "auteur_fr": "Proverbe akan (Sankofa)",
+   "auteur_en": "Akan (Sankofa) proverb",
+   "contexte_fr": "Ghana",
+   "contexte_en": "Ghana"
+  },
+  {
+   "texte_fr": "Doucement, doucement, on attrape le singe dans la forêt.",
+   "texte_en": "Slowly, slowly, one catches the monkey in the forest.",
+   "auteur_fr": "Proverbe wolof",
+   "auteur_en": "Wolof proverb",
+   "contexte_fr": "Sénégal",
+   "contexte_en": "Senegal"
+  },
+  {
+   "texte_fr": "Quand quelqu'un dit oui, son esprit protecteur dit oui aussi.",
+   "texte_en": "When a person says yes, their guardian spirit says yes too.",
+   "auteur_fr": "Proverbe igbo",
+   "auteur_en": "Igbo proverb",
+   "contexte_fr": "Nigeria",
+   "contexte_en": "Nigeria"
+  },
+  {
+   "texte_fr": "Une personne est une personne grâce aux autres.",
+   "texte_en": "A person is a person through other people.",
+   "auteur_fr": "Proverbe zoulou (Ubuntu)",
+   "auteur_en": "Zulu (Ubuntu) proverb",
+   "contexte_fr": "Afrique du Sud",
+   "contexte_en": "South Africa"
+  },
+  {
+   "texte_fr": "Celui qui sait patienter mange le fruit mûr.",
+   "texte_en": "The patient one eats ripe fruit.",
+   "auteur_fr": "Proverbe swahili",
+   "auteur_en": "Swahili proverb",
+   "contexte_fr": "Kenya, Tanzanie",
+   "contexte_en": "Kenya, Tanzania"
+  },
+  {
+   "texte_fr": "Si tu ne bouches pas la fissure, tu devras reconstruire le mur.",
+   "texte_en": "If you do not fill the crack, you will have to rebuild the wall.",
+   "auteur_fr": "Proverbe swahili",
+   "auteur_en": "Swahili proverb",
+   "contexte_fr": "Kenya, Tanzanie",
+   "contexte_en": "Kenya, Tanzania"
+  },
+  {
+   "texte_fr": "Un seul doigt ne peut pas écraser un pou.",
+   "texte_en": "One finger alone cannot crush a louse.",
+   "auteur_fr": "Proverbe swahili",
+   "auteur_en": "Swahili proverb",
+   "contexte_fr": "Kenya, Tanzanie",
+   "contexte_en": "Kenya, Tanzania"
+  },
+  {
+   "texte_fr": "Là où il y a la volonté, il y a un chemin.",
+   "texte_en": "Where there is a will, there is a way.",
+   "auteur_fr": "Proverbe swahili",
+   "auteur_en": "Swahili proverb",
+   "contexte_fr": "Kenya, Tanzanie",
+   "contexte_en": "Kenya, Tanzania"
+  },
+  {
+   "texte_fr": "Le savoir est un océan.",
+   "texte_en": "Knowledge is an ocean.",
+   "auteur_fr": "Proverbe swahili",
+   "auteur_en": "Swahili proverb",
+   "contexte_fr": "Kenya, Tanzanie",
+   "contexte_en": "Kenya, Tanzania"
+  },
+  {
+   "texte_fr": "Celui qui travaille au soleil mange à l'ombre.",
+   "texte_en": "One who works in the sun eats in the shade.",
+   "auteur_fr": "Proverbe swahili",
+   "auteur_en": "Swahili proverb",
+   "contexte_fr": "Kenya, Tanzanie",
+   "contexte_en": "Kenya, Tanzania"
+  },
+  {
+   "texte_fr": "C'est de ses propres mains que l'on améliore son caractère.",
+   "texte_en": "It is with one's own hands that one improves one's own character.",
+   "auteur_fr": "Proverbe yoruba",
+   "auteur_en": "Yoruba proverb",
+   "contexte_fr": "Nigeria, Bénin",
+   "contexte_en": "Nigeria, Benin"
+  },
+  {
+   "texte_fr": "Quand un enfant sait se laver les mains, il mange avec les anciens.",
+   "texte_en": "When a child learns to wash his hands, he eats with the elders.",
+   "auteur_fr": "Proverbe igbo",
+   "auteur_en": "Igbo proverb",
+   "contexte_fr": "Nigeria",
+   "contexte_en": "Nigeria"
+  },
+  {
+   "texte_fr": "Doucement, doucement n'empêche pas d'arriver.",
+   "texte_en": "Slowly, slowly does not stop you from arriving.",
+   "auteur_fr": "Proverbe haoussa",
+   "auteur_en": "Hausa proverb",
+   "contexte_fr": "Nigeria, Niger",
+   "contexte_en": "Nigeria, Niger"
+  },
+  {
+   "texte_fr": "Personne ne connaît les débuts d'un grand homme.",
+   "texte_en": "No one knows the beginnings of a great man.",
+   "auteur_fr": "Proverbe akan",
+   "auteur_en": "Akan proverb",
+   "contexte_fr": "Ghana",
+   "contexte_en": "Ghana"
+  },
+  {
+   "texte_fr": "Celui qui veut être chef demain doit d'abord apprendre à servir.",
+   "texte_en": "Whoever wants to be a leader tomorrow must first learn to serve.",
+   "auteur_fr": "Proverbe akan",
+   "auteur_en": "Akan proverb",
+   "contexte_fr": "Ghana",
+   "contexte_en": "Ghana"
+  },
+  {
+   "texte_fr": "Celui qui ne sait pas peut apprendre, et alors il saura.",
+   "texte_en": "One who does not know can learn, and then he will know.",
+   "auteur_fr": "Proverbe akan",
+   "auteur_en": "Akan proverb",
+   "contexte_fr": "Ghana",
+   "contexte_en": "Ghana"
+  },
+  {
+   "texte_fr": "Une seule tête ne tient pas conseil.",
+   "texte_en": "One head alone does not hold a council.",
+   "auteur_fr": "Proverbe akan",
+   "auteur_en": "Akan proverb",
+   "contexte_fr": "Ghana",
+   "contexte_en": "Ghana"
+  },
+  {
+   "texte_fr": "L'homme est le remède de l'homme.",
+   "texte_en": "A person is the remedy of another person.",
+   "auteur_fr": "Proverbe wolof",
+   "auteur_en": "Wolof proverb",
+   "contexte_fr": "Sénégal",
+   "contexte_en": "Senegal"
+  },
+  {
+   "texte_fr": "Celui qui apprend enseigne.",
+   "texte_en": "He who learns, teaches.",
+   "auteur_fr": "Proverbe éthiopien",
+   "auteur_en": "Ethiopian proverb",
+   "contexte_fr": "Éthiopie",
+   "contexte_en": "Ethiopia"
+  },
+  {
+   "texte_fr": "Celui qui pose des questions ne se perd jamais en chemin.",
+   "texte_en": "One who asks questions never loses the way.",
+   "auteur_fr": "Proverbe igbo",
+   "auteur_en": "Igbo proverb",
+   "contexte_fr": "Nigeria",
+   "contexte_en": "Nigeria"
+  },
+  {
+   "texte_fr": "Apprendre ne finit jamais.",
+   "texte_en": "Learning never ends.",
+   "auteur_fr": "Proverbe shona",
+   "auteur_en": "Shona proverb",
+   "contexte_fr": "Zimbabwe",
+   "contexte_en": "Zimbabwe"
+  },
+  {
+   "texte_fr": "Les mains se lavent l'une l'autre.",
+   "texte_en": "Hands wash each other.",
+   "auteur_fr": "Proverbe zoulou",
+   "auteur_en": "Zulu proverb",
+   "contexte_fr": "Afrique du Sud",
+   "contexte_en": "South Africa"
+  },
+  {
+   "texte_fr": "Un sac de sauterelles se porte à plusieurs.",
+   "texte_en": "A bag of locusts is carried together.",
+   "auteur_fr": "Proverbe tswana",
+   "auteur_en": "Tswana proverb",
+   "contexte_fr": "Botswana",
+   "contexte_en": "Botswana"
+  },
+  {
+   "texte_fr": "L'oiseau qui ne vole pas ne sait pas où le grain est mûr.",
+   "texte_en": "A bird that does not fly does not know where the grain is ripe.",
+   "auteur_fr": "Proverbe rwandais",
+   "auteur_en": "Rwandan proverb",
+   "contexte_fr": "Rwanda",
+   "contexte_en": "Rwanda"
+  },
+  {
+   "texte_fr": "Sans savoir, il n'y a pas de lumière.",
+   "texte_en": "Without knowledge, there is no light.",
+   "auteur_fr": "Proverbe somali",
+   "auteur_en": "Somali proverb",
+   "contexte_fr": "Somalie",
+   "contexte_en": "Somalia"
+  },
+  {
+   "texte_fr": "Celui qui se précipite ne goûte pas au meilleur.",
+   "texte_en": "The hasty one never tastes the sweetest.",
+   "auteur_fr": "Proverbe swahili",
+   "auteur_en": "Swahili proverb",
+   "contexte_fr": "Kenya, Tanzanie",
+   "contexte_en": "Kenya, Tanzania"
+  },
+  {
+   "texte_fr": "L'intelligence est comme les cheveux : chacun a les siens.",
+   "texte_en": "Wisdom is like hair: everyone has their own.",
+   "auteur_fr": "Proverbe swahili",
+   "auteur_en": "Swahili proverb",
+   "contexte_fr": "Kenya, Tanzanie",
+   "contexte_en": "Kenya, Tanzania"
+  },
+  {
+   "texte_fr": "Si tu vois un bateau flotter, c'est que quelqu'un l'a construit.",
+   "texte_en": "If you see a boat afloat, someone built it.",
+   "auteur_fr": "Proverbe swahili",
+   "auteur_en": "Swahili proverb",
+   "contexte_fr": "Kenya, Tanzanie",
+   "contexte_en": "Kenya, Tanzania"
+  },
+  {
+   "texte_fr": "Qui veut ce qui est sous le lit doit se baisser.",
+   "texte_en": "Whoever wants what is under the bed must bend down.",
+   "auteur_fr": "Proverbe swahili",
+   "auteur_en": "Swahili proverb",
+   "contexte_fr": "Kenya, Tanzanie",
+   "contexte_en": "Kenya, Tanzania"
+  },
+  {
+   "texte_fr": "Celui qui pose des questions ne peut pas éviter les réponses.",
+   "texte_en": "One who asks questions cannot avoid the answers.",
+   "auteur_fr": "Proverbe camerounais",
+   "auteur_en": "Cameroonian proverb",
+   "contexte_fr": "Cameroun",
+   "contexte_en": "Cameroon"
+  },
+  {
+   "texte_fr": "Une saison s'en va, une autre arrive.",
+   "texte_en": "One season goes, another comes.",
+   "auteur_fr": "Proverbe yoruba",
+   "auteur_en": "Yoruba proverb",
+   "contexte_fr": "Nigeria, Bénin",
+   "contexte_en": "Nigeria, Benin"
+  },
+  {
+   "texte_fr": "Un seul arbre ne fait pas une forêt.",
+   "texte_en": "One tree does not make a forest.",
+   "auteur_fr": "Proverbe ewe",
+   "auteur_en": "Ewe proverb",
+   "contexte_fr": "Togo, Ghana",
+   "contexte_en": "Togo, Ghana"
+  },
+  {
+   "texte_fr": "Qui s'efforce réussit.",
+   "texte_en": "Whoever strives, succeeds.",
+   "auteur_fr": "Proverbe arabe",
+   "auteur_en": "Arabic proverb",
+   "contexte_fr": "Afrique du Nord",
+   "contexte_en": "North Africa"
+  },
+  {
+   "texte_fr": "Le chemin se demande à ceux qui sont passés avant.",
+   "texte_en": "The way is asked of those who have walked it before.",
+   "auteur_fr": "Proverbe zoulou",
+   "auteur_en": "Zulu proverb",
+   "contexte_fr": "Afrique du Sud",
+   "contexte_en": "South Africa"
+  },
+  {
+   "texte_fr": "Qui veut le miel doit supporter les piqûres des abeilles.",
+   "texte_en": "Whoever wants honey must bear the bee stings.",
+   "auteur_fr": "Proverbe marocain",
+   "auteur_en": "Moroccan proverb",
+   "contexte_fr": "Maroc",
+   "contexte_en": "Morocco"
   }
  ]
 }
