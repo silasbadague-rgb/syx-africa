@@ -12,6 +12,15 @@ import {ensureOrg} from '../organisation/_org.js';
 import {json, ensure, adminCheck, readBody, now, clean, randCode, sendMail, rubriques, CORRECTIONS, canPublish, publishChange, applyProposal, logJ, POSTES} from '../_base.js';
 
 const ROLES = ['contributeur', 'gestionnaire'];
+// Accès donné automatiquement à chaque ambassadeur accepté : les fiches de son pays, en mode validation
+export const AMB_RUBRIQUES = ['evenements', 'ecoles'];
+// Une mise à jour publiée, proposée par un ambassadeur actif, compte comme une contribution validée (et rapporte ses points)
+const creditAmb = async (DB, p, label, t) => {
+  if (!await DB.prepare("SELECT 1 FROM ambassadeurs WHERE compte_id = ? AND statut = 'accepte'").bind(p.compte_id).first()) return;
+  const quoi = {ajout: 'ajout', modif: 'modification', suppression: 'retrait', correction: 'correction'}[p.action] || p.action;
+  await DB.prepare("INSERT INTO contributions (compte_id, type, description, statut, cree_le, decide_le, message) VALUES (?, 'contribution', ?, 'valide', ?, ?, ?)")
+    .bind(p.compte_id, `Mise à jour publiée : ${label} (${quoi})`, p.cree_le || t, t, `Proposition n° ${p.id}`).run();
+};
 
 // Tout ce qui se rattache à un compte. Le contenu déjà publié sur le site (dans data/) n'est pas touché,
 // ni les fiches de la base « Partenaires », que le fondateur gère lui-même.
@@ -52,8 +61,12 @@ export async function onRequestPost({request, env}) {
         const cc = /^[A-Z]{2}$/.test(c.pays || '') ? c.pays : 'AF';
         let code; for (let i = 0; i < 8; i++) { code = `SYX-${cc}-${randCode(4)}`; if (!await DB.prepare('SELECT 1 FROM ambassadeurs WHERE code = ?').bind(code).first()) break; }
         await DB.prepare("UPDATE ambassadeurs SET statut = 'accepte', code = ?, decide_le = ?, accepte_le = ?, message = ? WHERE compte_id = ?").bind(code, t, t, msg || null, b.id).run();
+        // Accès automatique aux événements et aux écoles de son pays, chaque proposition passant par le fondateur
+        const acces = /^[A-Z]{2}$/.test(c.pays || '') && !await DB.prepare('SELECT 1 FROM equipe WHERE compte_id = ?').bind(b.id).first();
+        if (acces) await DB.prepare("INSERT INTO equipe (compte_id, role, rubriques, mode, ajoute_le, note, poste, pays) VALUES (?, 'contributeur', ?, 'validation', ?, ?, NULL, ?)")
+          .bind(b.id, JSON.stringify(AMB_RUBRIQUES), t, 'Accès automatique d\'ambassadeur', c.pays).run();
         await sendMail(env, c.email, 'Bienvenue parmi les ambassadeurs SYX Africa',
-          `Bonjour ${c.prenom},\n\nVotre candidature au programme Ambassadeurs est acceptée.${msg ? '\n\n' + msg : ''}\n\nVotre code d'ambassadeur : ${code}\nVotre lien de parrainage : ${site}/?ref=${code}\n\nVotre carte, vos filleuls et vos points sont dans votre espace : ${site}/espace/\n\nRappel : un ambassadeur ne demande jamais d'argent.`);
+          `Bonjour ${c.prenom},\n\nVotre candidature au programme Ambassadeurs est acceptée.${msg ? '\n\n' + msg : ''}\n\nVotre code d'ambassadeur : ${code}\nVotre lien de parrainage : ${site}/?ref=${code}\n\nVotre carte, vos filleuls et vos points sont dans votre espace : ${site}/espace/${acces ? '\n\nVous pouvez aussi mettre à jour les événements, portes ouvertes et écoles de votre pays depuis la rubrique « Contribuer » de votre espace. Chaque mise à jour publiée après validation vous rapporte les points d\'une contribution.' : ''}\n\nRappel : un ambassadeur ne demande jamais d'argent.`);
         await J('Ambassadeur accepté', `${c.prenom} ${c.nom || ''} · ${code}`);
         return json({ok: true, code});
       }
@@ -127,6 +140,7 @@ export async function onRequestPost({request, env}) {
       if (!p || p.statut !== 'en_attente') return json({erreur: 'introuvable'}, 404);
       if (b.decision === 'refuser' || (b.decision === 'traitee' && p.action === 'correction')) {
         await DB.prepare('UPDATE propositions SET statut = ?, decide_le = ?, message = ? WHERE id = ?').bind(b.decision === 'refuser' ? 'refusee' : 'publiee', t, msg || null, p.id).run();
+        if (b.decision === 'traitee') await creditAmb(DB, p, CORRECTIONS[p.rubrique] || ((await rubriques(env, request))[p.rubrique] || {}).label || p.rubrique, t);
         await J(b.decision === 'refuser' ? 'Proposition refusée' : 'Correction traitée', `${p.rubrique} · n° ${p.id}`);
         return json({ok: true});
       }
@@ -140,6 +154,7 @@ export async function onRequestPost({request, env}) {
         try {
           const url = await publishChange(env, R.file, d => applyProposal(d, prop, R.fields), `${R.label} : ${p.action} proposée par ${c ? c.prenom : 'un membre'}, validée par le fondateur`);
           await DB.prepare("UPDATE propositions SET statut = 'publiee', decide_le = ?, message = ?, commit_url = ?, apres = ? WHERE id = ?").bind(t, msg || null, url, prop.apres, p.id).run();
+          await creditAmb(DB, p, R.label, t);
           await J('Proposition publiée', `${R.label} · ${p.action} · proposée par ${c ? c.prenom : '?'}`);
           return json({ok: true, url});
         } catch (e) { return json({erreur: 'publication', detail: e.message}, 502); }

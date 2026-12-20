@@ -35,10 +35,10 @@ export async function onRequestGet({request, env}) {
       out.ambassadeur.attestations = a.results;
     }
   }
-  const eq = await env.DB.prepare('SELECT role, rubriques, mode, poste FROM equipe WHERE compte_id = ?').bind(me.id).first();
+  const eq = await env.DB.prepare('SELECT role, rubriques, mode, poste, pays FROM equipe WHERE compte_id = ?').bind(me.id).first();
   if (eq) {
     const props = await env.DB.prepare('SELECT id, rubrique, action, apres, texte, statut, cree_le, decide_le, message FROM propositions WHERE compte_id = ? ORDER BY cree_le DESC LIMIT 60').bind(me.id).all();
-    out.equipe = {poste: POSTES[eq.poste] ? eq.poste : null, poste_label: POSTES[eq.poste] ? POSTES[eq.poste].label : null, role: eq.role, rubriques: JSON.parse(eq.rubriques || '[]'), mode: eq.mode, propositions: props.results};
+    out.equipe = {poste: POSTES[eq.poste] ? eq.poste : null, poste_label: POSTES[eq.poste] ? POSTES[eq.poste].label : null, role: eq.role, rubriques: JSON.parse(eq.rubriques || '[]'), mode: eq.mode, pays: eq.pays || null, propositions: props.results};
   }
   return json(out);
 }
