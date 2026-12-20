@@ -38,7 +38,7 @@ export async function onRequestGet({request, env}) {
   // Attestations de fonction : seulement celles de la personne connectée, jamais celles des autres
   const atq = await env.DB.prepare('SELECT poste, poste_label, engagement, debut, fin, missions, lieu, numero, code, delivree_le, annulee FROM attestations_equipe WHERE compte_id = ? ORDER BY delivree_le DESC').bind(me.id).all();
   if (atq.results.length) out.attestations_equipe = atq.results;
-  const crt = await env.DB.prepare('SELECT poste, poste_label, depuis, jusqu_au, code, delivree_le, annulee FROM cartes_equipe WHERE compte_id = ? ORDER BY delivree_le DESC').bind(me.id).all();
+  const crt = await env.DB.prepare('SELECT poste, poste_label, depuis, jusqu_au, code, delivree_le, annulee, nationalite FROM cartes_equipe WHERE compte_id = ? ORDER BY delivree_le DESC').bind(me.id).all();
   if (crt.results.length) out.cartes_equipe = crt.results;
   const eq = await env.DB.prepare('SELECT role, rubriques, mode, poste, pays FROM equipe WHERE compte_id = ?').bind(me.id).first();
   if (eq) {

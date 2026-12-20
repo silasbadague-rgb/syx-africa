@@ -1254,11 +1254,11 @@ function mAttEq() {
   if (!AE) { $('#mpane').innerHTML = '<div class="card empty" style="padding:22px">Le modèle d\'attestation n\'a pas pu se charger. Actualisez la page.</div>'; return; }
   const lieu0 = (() => { try { return localStorage.getItem('syx-att-lieu') || ''; } catch (e) { return ''; } })();
   $('#mpane').innerHTML = `<form class="card mc" id="aq-f"><h3>Délivrer une attestation de fonction</h3>
-      <p class="meta">Choisissez un membre de l'équipe : son poste et sa date d'arrivée se remplissent tout seuls. L'aperçu se met à jour pendant que vous écrivez. Une fois délivrée, la personne reçoit un e-mail et retrouve son attestation dans son espace privé, rubrique « Mon attestation », où elle peut l'enregistrer en PDF. Personne d'autre ne la voit.</p>
+      <p class="meta">Choisissez un membre de l'équipe : son poste, la fonction écrite sur l'attestation et sa date d'arrivée se remplissent tout seuls, et vous pouvez modifier la fonction avant de délivrer. L'aperçu se met à jour pendant que vous écrivez. Une fois délivrée, la personne reçoit un e-mail et retrouve son attestation dans son espace privé, rubrique « Mon attestation », où elle peut l'enregistrer en PDF. Personne d'autre ne la voit.</p>
       ${E.length ? '' : '<div class="warnb">Personne n\'est encore dans l\'équipe. Donnez d\'abord un poste dans l\'onglet « Équipe et accès ».</div>'}
       <div class="mf"><select id="aq-c" required><option value="">Membre de l'équipe…</option>${E.map(x => `<option value="${x.compte_id}">${esc(fullName(x) || x.email)}${x.poste && P[x.poste] ? ' · ' + esc(P[x.poste].label) : ''}</option>`).join('')}</select>
-      <select id="aq-p">${Object.entries(P).map(([k, p]) => `<option value="${k}">${esc(p.label)}</option>`).join('')}<option value="">Autre poste (à écrire)</option></select>
-      <input id="aq-pl" placeholder="Intitulé du poste" hidden>
+      <select id="aq-p">${Object.entries(P).map(([k, p]) => `<option value="${k}">${esc(p.label)}</option>`).join('')}<option value="">Autre poste</option></select>
+      <input id="aq-pl" placeholder="Fonction écrite sur le document" title="Préremplie depuis le poste, vous pouvez la modifier">
       <select id="aq-g"><option value="benevole">À titre bénévole</option><option value="stage">Dans le cadre d'un stage</option><option value="autre">Sans précision</option></select></div>
       <div class="mf" style="align-items:center"><label class="sm" style="display:grid;gap:3px;flex:1;min-width:180px">Début<input type="date" id="aq-d" required></label>
       <label class="sm" style="display:grid;gap:3px;flex:1;min-width:180px">Fin<input type="date" id="aq-fi"></label>
@@ -1280,7 +1280,7 @@ function mAttEq() {
   const f = $('#aq-f'), mis = () => (AE.MISSIONS[$('#aq-p').value] || AE.MISSIONS[''])[0];
   let misTouched = false;
   const form = () => { const c = E.find(x => x.compte_id === +$('#aq-c').value) || {}, k = $('#aq-p').value;
-    return {numero: 'SYX-EQ-' + new Date().getFullYear() + '-APERCU', code: 'APERCU', nom: fullName(c) || 'Prénom Nom', poste: k, poste_label: k ? P[k].label : $('#aq-pl').value.trim() || 'Intitulé du poste',
+    return {numero: 'SYX-EQ-' + new Date().getFullYear() + '-APERCU', code: 'APERCU', nom: fullName(c) || 'Prénom Nom', poste: k, poste_label: $('#aq-pl').value.trim() || (k ? P[k].label : 'Fonction'),
       engagement: $('#aq-g').value, debut: $('#aq-d').value || isoDay(new Date()), fin: $('#aq-en').checked ? '' : $('#aq-fi').value, missions: $('#aq-m').value.trim(), lieu: $('#aq-l').value.trim(), date: isoDay(new Date())}; };
   const show = () => { const x = AEQ_VIEW && A.find(z => z.id === AEQ_VIEW);
     $('#aq-vt').textContent = x ? `Attestation ${x.numero} · ${fullName(x)}` : 'Aperçu';
@@ -1288,10 +1288,11 @@ function mAttEq() {
     AE.mount($('#aq-box'), x ? aeqData(x) : form(), x ? {en: AEQ_EN, sig: aeqSig(), esign: !aeqSig(), annulee: !!x.annulee} : {en: AEQ_EN, apercu: true, sig: aeqSig()}); };
   const pick = id => { const c = E.find(x => x.compte_id === +id); $('#aq-c').value = c ? c.compte_id : '';
     if (c) { $('#aq-p').value = c.poste && P[c.poste] ? c.poste : ''; $('#aq-d').value = aeqIso(c.ajoute_le); if (!$('#aq-l').value && c.c_ville) $('#aq-l').value = c.c_ville; }
-    $('#aq-pl').hidden = !!$('#aq-p').value; if (!misTouched) $('#aq-m').value = mis(); AEQ_VIEW = null; show(); };
+    $('#aq-pl').value = $('#aq-p').value ? P[$('#aq-p').value].label : ''; if (!misTouched) $('#aq-m').value = mis(); AEQ_VIEW = null; show(); };
   $('#aq-m').value = mis();
+  $('#aq-pl').value = (P[$('#aq-p').value] || {}).label || '';
   $('#aq-c').onchange = () => pick($('#aq-c').value);
-  $('#aq-p').onchange = () => { $('#aq-pl').hidden = !!$('#aq-p').value; if (!misTouched) $('#aq-m').value = mis(); AEQ_VIEW = null; show(); };
+  $('#aq-p').onchange = () => { $('#aq-pl').value = $('#aq-p').value ? P[$('#aq-p').value].label : ''; if (!misTouched) $('#aq-m').value = mis(); AEQ_VIEW = null; show(); };
   $('#aq-m').oninput = () => { misTouched = true; };
   $('#aq-en').onchange = () => { $('#aq-fi').disabled = $('#aq-en').checked; if ($('#aq-en').checked) $('#aq-fi').value = ''; };
   $('#aq-fi').disabled = true;
@@ -1306,7 +1307,7 @@ function mAttEq() {
   $('#aq-vp').onclick = () => { const x = A.find(z => z.id === AEQ_VIEW); if (x) prt(x); };
   f.onsubmit = e => { e.preventDefault(); const a = form(), c = E.find(x => x.compte_id === +$('#aq-c').value);
     if (!c) return alert('Choisissez la personne.');
-    if (!a.poste && !$('#aq-pl').value.trim()) return alert('Écrivez l\'intitulé du poste.');
+    if (!$('#aq-pl').value.trim()) return alert('Écrivez la fonction qui figurera sur le document.');
     if (!$('#aq-d').value) return alert('Indiquez la date de début.');
     if (!$('#aq-en').checked && !$('#aq-fi').value) return alert('Indiquez la date de fin, ou cochez « Toujours en poste ».');
     if (a.fin && a.fin < a.debut) return alert('La date de fin est avant la date de début.');
@@ -1325,6 +1326,10 @@ function mAttEq() {
 /* Cartes de membre de l'équipe : préparer, voir l'aperçu, délivrer, revoir, annuler.
    La personne retrouve la sienne dans son espace privé (« Mes documents »), y ajoute sa photo et la télécharge. */
 let CEQ_PICK = null, CEQ_VIEW = null, CEQ_EN = false;
+// Pays d'Afrique (ceux qui ont un drapeau sur la carte), triés par nom
+const NAT = ['DZ','AO','BJ','BW','BF','BI','CV','CM','CF','KM','CG','CD','CI','DJ','EG','ER','SZ','ET','GA','GM','GH','GN','GW','GQ','KE','LS','LR','LY','MG','MW','ML','MA','MU','MR','MZ','NA','NE','NG','UG','RW','ST','SN','SC','SL','SO','SD','SS','TZ','TD','TG','TN','ZM','ZW','ZA'];
+const natNom = cc => { try { return new Intl.DisplayNames(['fr'], {type: 'region'}).of(cc); } catch (e) { return cc; } };
+const natOpts = () => NAT.map(cc => [cc, natNom(cc)]).sort((a, b) => a[1].localeCompare(b[1], 'fr')).map(([cc, n]) => `<option value="${cc}">${esc(n)}</option>`).join('');
 function mCarteEq() {
   const E = MEM.equipe || [], K = MEM.cartes_equipe || [], P = MEM.postes || {}, CE = window.SYXCarteEquipe;
   if (!CE) { $('#mpane').innerHTML = '<div class="card empty" style="padding:22px">Le modèle de carte n\'a pas pu se charger. Actualisez la page.</div>'; return; }
@@ -1332,11 +1337,12 @@ function mCarteEq() {
   const today = isoDay(new Date());
   const etat = x => x.annulee ? `<span class="pill bad">annulée</span> <span class="sm muted">${esc(x.motif || '')}</span>` : x.jusqu_au < today ? '<span class="pill warn">expirée</span>' : '<span class="pill ok">valable</span>';
   $('#mpane').innerHTML = `<form class="card mc" id="cq-f"><h3>Délivrer une carte de membre</h3>
-      <p class="meta">Même logique que les attestations : choisissez la personne, vérifiez le poste et la validité, regardez l'aperçu, puis délivrez. La personne reçoit un e-mail et retrouve sa carte dans son espace privé, rubrique « Mes documents », où elle ajoute sa photo et la télécharge en image. Une nouvelle carte remplace la précédente.</p>
+      <p class="meta">Même logique que les attestations : choisissez la personne, vérifiez le poste et la validité, regardez l'aperçu, puis délivrez. La fonction écrite sur la carte se remplit depuis son poste, et vous pouvez la modifier juste avant de délivrer. La personne reçoit un e-mail et retrouve sa carte dans son espace privé, rubrique « Mes documents », où elle ajoute sa photo et la télécharge en image. Une nouvelle carte remplace la précédente.</p>
       ${E.length ? '' : '<div class="warnb">Personne n\'est encore dans l\'équipe. Donnez d\'abord un poste dans l\'onglet « Équipe et accès ».</div>'}
       <div class="mf"><select id="cq-c" required><option value="">Membre de l'équipe…</option>${E.map(x => `<option value="${x.compte_id}">${esc(fullName(x) || x.email)}${x.poste && P[x.poste] ? ' · ' + esc(P[x.poste].label) : ''}</option>`).join('')}</select>
-      <select id="cq-p">${Object.entries(P).map(([k, p]) => `<option value="${k}">${esc(p.label)}</option>`).join('')}<option value="">Autre poste (à écrire)</option></select>
-      <input id="cq-pl" placeholder="Intitulé du poste" hidden></div>
+      <select id="cq-p">${Object.entries(P).map(([k, p]) => `<option value="${k}">${esc(p.label)}</option>`).join('')}<option value="">Autre poste</option></select>
+      <input id="cq-pl" placeholder="Fonction écrite sur le document" title="Préremplie depuis le poste, vous pouvez la modifier">
+      <select id="cq-n" title="Nationalité"><option value="">Nationalité…</option>${natOpts()}</select></div>
       <div class="mf"><label class="sm" style="display:grid;gap:3px;flex:1;min-width:180px">Dans l'équipe depuis<input type="date" id="cq-d" required></label>
       <label class="sm" style="display:grid;gap:3px;flex:1;min-width:180px">Valable jusqu'au<input type="date" id="cq-j" value="${plusAn(today)}" required></label></div>
       <div class="dec"><input id="cq-msg" placeholder="Mot joint à l'e-mail (facultatif)"><button class="btn gold" type="submit">Délivrer la carte</button></div>
@@ -1347,31 +1353,34 @@ function mCarteEq() {
       <p class="meta">Ici la carte s'affiche sans photo : la personne ajoute la sienne dans son espace. La photo reste sur son téléphone ou son ordinateur.</p>
       <canvas id="cq-cv" style="width:100%;max-width:760px;height:auto;display:block;margin:6px auto 0;border-radius:18px;box-shadow:0 14px 34px rgba(80,58,20,.16)"></canvas></div>
     <h3 style="margin:22px 0 10px;font-size:16px">Cartes délivrées</h3>
-    ${K.length ? `<div class="card" style="padding:6px 10px"><div class="tw"><table class="mt"><tr><th>Numéro</th><th>Personne</th><th>Poste</th><th>Validité</th><th>Délivrée le</th><th></th></tr>${K.map(x => `<tr><td><b>${esc(x.code)}</b><br>${etat(x)}</td><td>${esc(fullName(x))}<br><span class="muted sm">${esc(x.email || '')}</span></td><td>${esc(x.poste_label)}</td><td class="sm">${dd(new Date(x.depuis + 'T12:00:00'))} → ${dd(new Date(x.jusqu_au + 'T12:00:00'))}</td><td>${dd(x.delivree_le)}</td>
+    ${K.length ? `<div class="card" style="padding:6px 10px"><div class="tw"><table class="mt"><tr><th>Numéro</th><th>Personne</th><th>Poste</th><th>Validité</th><th>Délivrée le</th><th></th></tr>${K.map(x => `<tr><td><b>${esc(x.code)}</b><br>${etat(x)}</td><td>${esc(fullName(x))}<br><span class="muted sm">${esc(x.email || '')}</span></td><td>${esc(x.poste_label)}${x.nationalite ? `<br><span class="muted sm">${esc(natNom(x.nationalite))}</span>` : ''}</td><td class="sm">${dd(new Date(x.depuis + 'T12:00:00'))} → ${dd(new Date(x.jusqu_au + 'T12:00:00'))}</td><td>${dd(x.delivree_le)}</td>
       <td style="white-space:nowrap"><button class="btn line" style="padding:6px 10px;font-size:13px" data-cqv="${x.id}">Voir</button>${x.annulee ? '' : ` <button class="btn no" style="padding:6px 10px;font-size:13px" data-cqx="${x.id}">Annuler</button>`}</td></tr>`).join('')}</table></div></div>`
       : '<div class="card empty" style="padding:22px">Aucune carte d\'équipe délivrée pour l\'instant.</div>'}`;
   const form = () => { const c = E.find(x => x.compte_id === +$('#cq-c').value) || {}, k = $('#cq-p').value;
-    return {nom: fullName(c) || 'Prénom Nom', poste: k, poste_label: k ? P[k].label : $('#cq-pl').value.trim() || 'Intitulé du poste', ville: c.c_ville || '', pays: c.c_pays || '', code: 'SYX-EQ-APERCU', depuis: $('#cq-d').value || today, jusqu_au: $('#cq-j').value}; };
+    return {nom: fullName(c) || 'Prénom Nom', poste: k, poste_label: $('#cq-pl').value.trim() || (k ? P[k].label : 'Fonction'), ville: c.c_ville || '', nationalite: $('#cq-n').value, code: 'SYX-EQ-APERCU', depuis: $('#cq-d').value || today, jusqu_au: $('#cq-j').value}; };
   const show = () => { const x = CEQ_VIEW && K.find(z => z.id === CEQ_VIEW);
     $('#cq-vt').textContent = x ? `Carte ${x.code} · ${fullName(x)}` : 'Aperçu';
     $('#cq-back').hidden = $('#cq-dl').hidden = !x;
-    CE.draw($('#cq-cv'), x ? {nom: fullName(x), poste: x.poste || '', poste_label: x.poste_label, ville: x.ville || '', pays: x.pays || '', code: x.code, depuis: x.depuis, jusqu_au: x.jusqu_au} : form(), x ? {en: CEQ_EN, annulee: !!x.annulee} : {en: CEQ_EN, apercu: true}); };
+    CE.draw($('#cq-cv'), x ? {nom: fullName(x), poste: x.poste || '', poste_label: x.poste_label, ville: x.ville || '', nationalite: x.nationalite || x.pays || '', code: x.code, depuis: x.depuis, jusqu_au: x.jusqu_au} : form(), x ? {en: CEQ_EN, annulee: !!x.annulee} : {en: CEQ_EN, apercu: true}); };
   const pick = id => { const c = E.find(x => x.compte_id === +id); $('#cq-c').value = c ? c.compte_id : '';
-    if (c) { $('#cq-p').value = c.poste && P[c.poste] ? c.poste : ''; $('#cq-d').value = aeqIso(c.ajoute_le); }
-    $('#cq-pl').hidden = !!$('#cq-p').value; CEQ_VIEW = null; show(); };
+    if (c) { $('#cq-p').value = c.poste && P[c.poste] ? c.poste : ''; $('#cq-d').value = aeqIso(c.ajoute_le);
+      const cc = c.c_pays || ''; if (cc && !$('#cq-n').querySelector(`option[value="${cc}"]`)) $('#cq-n').insertAdjacentHTML('beforeend', `<option value="${esc(cc)}">${esc(natNom(cc))}</option>`); $('#cq-n').value = cc; }
+    $('#cq-pl').value = $('#cq-p').value ? P[$('#cq-p').value].label : ''; CEQ_VIEW = null; show(); };
+  $('#cq-pl').value = (P[$('#cq-p').value] || {}).label || '';
   $('#cq-c').onchange = () => pick($('#cq-c').value);
-  $('#cq-p').onchange = () => { $('#cq-pl').hidden = !!$('#cq-p').value; CEQ_VIEW = null; show(); };
+  $('#cq-p').onchange = () => { $('#cq-pl').value = $('#cq-p').value ? P[$('#cq-p').value].label : ''; CEQ_VIEW = null; show(); };
   $('#cq-f').oninput = () => { CEQ_VIEW = null; show(); };
   $('#cq-lg').onclick = e => { const b = e.target.closest('[data-lg]'); if (!b) return; CEQ_EN = b.dataset.lg === 'en'; $('#cq-lg').querySelectorAll('button').forEach(z => z.classList.toggle('on', z === b)); show(); };
   $('#cq-back').onclick = () => { CEQ_VIEW = null; show(); };
   $('#cq-dl').onclick = () => { const x = K.find(z => z.id === CEQ_VIEW); if (x) CE.png($('#cq-cv'), 'carte-equipe-' + x.code + '.png'); };
   $('#cq-f').onsubmit = e => { e.preventDefault(); const a = form(), c = E.find(x => x.compte_id === +$('#cq-c').value);
     if (!c) return alert('Choisissez la personne.');
-    if (!a.poste && !$('#cq-pl').value.trim()) return alert('Écrivez l\'intitulé du poste.');
+    if (!$('#cq-pl').value.trim()) return alert('Écrivez la fonction qui figurera sur le document.');
     if (!$('#cq-d').value || !$('#cq-j').value) return alert('Indiquez les deux dates.');
+    if (!$('#cq-n').value) return alert('Choisissez la nationalité.');
     if (a.jusqu_au < a.depuis) return alert('La date de fin de validité est avant la date d\'arrivée.');
     if (!confirm(`Délivrer la carte de membre de ${fullName(c)} (${a.poste_label}, valable jusqu'au ${a.jusqu_au}) ?\n\nSa carte précédente, s'il en a une, sera remplacée. La personne reçoit un e-mail et la retrouve dans son espace privé.`)) return;
-    act({quoi: 'carte_equipe', decision: 'delivrer', id: c.compte_id, poste: a.poste, poste_label: a.poste_label, depuis: a.depuis, jusqu_au: a.jusqu_au, message: $('#cq-msg').value},
+    act({quoi: 'carte_equipe', decision: 'delivrer', id: c.compte_id, nationalite: a.nationalite, poste: a.poste, poste_label: a.poste_label, depuis: a.depuis, jusqu_au: a.jusqu_au, message: $('#cq-msg').value},
       j => { CEQ_VIEW = j.id || null; alert(`Carte ${j.code} délivrée. Elle s'affiche maintenant ci-dessous et dans l'espace de la personne.`); }); };
   $('#mpane').onclick = e => { const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.cqv) { CEQ_VIEW = +b.dataset.cqv; show(); $('#cq-cv').scrollIntoView({block: 'center', behavior: 'smooth'}); }

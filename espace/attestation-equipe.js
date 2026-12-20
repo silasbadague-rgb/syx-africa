@@ -9,6 +9,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    a : {numero, code, nom, poste, poste_label, engagement ('benevole'|'stage'|'autre'), debut, fin, missions, lieu, date}
    o : {apercu, esign, sig (image de signature), annulee, en} */
 (function () {
+  const SELF = (document.currentScript && document.currentScript.src) || location.href;
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
   const MISSIONS = {
     contenus: ['Mise à jour des bourses, offres, concours et événements publiés sur la plateforme, vérification de leurs sources officielles et relecture des propositions de modification.',
@@ -135,13 +136,20 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   window.SYXAttEquipe = {html, mount, print, MISSIONS, months};
 
   /* ===== Carte de membre de l'équipe (même gabarit que la carte d'ambassadeur, 1012 × 638, PNG) =====
-     d : {nom, poste, poste_label, ville, pays, code, depuis, jusqu_au, photo (Image)} ; o : {apercu, annulee, en} */
+     d : {nom, poste, poste_label, ville, nationalite (code pays), code, depuis, jusqu_au, photo (Image)} ; o : {apercu, annulee, en}
+     Les drapeaux (drapeaux.js) se chargent à la première carte affichée. */
   const CW = 1012, CH = 638, CK = 2;
   const CC = {paper: '#FBF7EE', paper2: '#F3EAD6', ink: '#1C2333', soft: '#5E5A52', gold: '#C9952F', gold2: '#DDA52B', goldInk: '#8A6420', navy: '#102653', line: '#E4D6B8'};
   const paysNom = (cc, en) => { if (!cc) return ''; try { return new Intl.DisplayNames([en ? 'en' : 'fr'], {type: 'region'}).of(cc); } catch (e) { return cc; } };
   const moisAn = (d, en) => { const t = d ? new Date(String(d).slice(0, 10) + 'T12:00:00') : new Date(); return isNaN(t) ? '' : t.toLocaleDateString(en ? 'en-GB' : 'fr-FR', {month: 'long', year: 'numeric'}); };
-  const card = (c, d, o = {}) => {
+  let flagsP = null; const flagCache = {};
+  const loadFlags = () => flagsP || (flagsP = window.SYX_FLAGS ? Promise.resolve() : new Promise(r => { const s = document.createElement('script'); s.src = new URL('drapeaux.js', SELF).href; s.onload = r; s.onerror = () => { flagsP = null; r(); }; document.head.appendChild(s); }));
+  const flagImg = cc => flagCache[cc] || (flagCache[cc] = loadFlags().then(() => new Promise(r => { const F = window.SYX_FLAGS || {}; if (!F[cc]) return r(null); const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = 'data:image/svg+xml,' + encodeURIComponent(F[cc]); })));
+  const card = async (c, d, o = {}) => {
     if (!c || !c.getContext) return; const x = c.getContext('2d'); if (!x) return;
+    const tok = c._tok = (c._tok || 0) + 1; // seul le dernier dessin demandé s'affiche
+    const nat = d.nationalite || d.pays || '', fl = nat ? await flagImg(nat) : null;
+    if (c._tok !== tok) return;
     if (c.width !== CW * CK) { c.width = CW * CK; c.height = CH * CK; }
     const W = CW, H = CH, en = !!o.en, C = CC, F = 'Inter, "Segoe UI", Roboto, Arial, sans-serif', M = 56;
     const rr = (X, Y, w, h, r) => { x.beginPath(); if (x.roundRect) x.roundRect(X, Y, w, h, r); else x.rect(X, Y, w, h); };
@@ -161,8 +169,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     x.fillStyle = C.gold2; x.beginPath(); x.moveTo(58, 6); x.lineTo(94, 6); x.lineTo(94, 42); x.closePath(); x.fill(); x.restore();
     x.textBaseline = 'alphabetic'; x.fillStyle = C.navy; x.font = `800 32px ${F}`; x.fillText('SYX Africa', M + 72, 72);
     x.fillStyle = C.goldInk; x.font = `700 12px ${F}`; x.fillText(sp(en ? 'Official team member' : 'Membre officiel de l’équipe'), M + 73, 94);
-    x.font = `800 16px ${F}`; const rt = sp(en ? 'Team' : 'Équipe', 2), rw = x.measureText(rt).width + 40; rr(W - M - rw, 50, rw, 40, 20); x.fillStyle = C.gold2; x.fill();
-    x.fillStyle = C.navy; x.textAlign = 'center'; x.fillText(rt, W - M - rw / 2, 76); x.textAlign = 'left';
+    /* mention en gros « ÉQUIPE · poste » : la carte d'ambassadeur porte « AMBASSADEUR · pays » */
+    let ps = 16; const rtx = () => sp((en ? 'Team' : 'Équipe') + ' · ' + posteOf(d, en), 1);
+    x.font = `800 ${ps}px ${F}`; while (x.measureText(rtx()).width > 400 && ps > 11) { ps -= 1; x.font = `800 ${ps}px ${F}`; }
+    const rt = rtx(), rw = x.measureText(rt).width + 40; rr(W - M - rw, 50, rw, 40, 20); x.fillStyle = C.gold2; x.fill();
+    x.fillStyle = C.navy; x.textAlign = 'center'; x.fillText(rt, W - M - rw / 2, 70 + ps * .36); x.textAlign = 'left';
     x.fillStyle = C.gold; x.fillRect(M, 122, W - 2 * M, 1.5);
     const PX = M, PY = 160, PW = 200, PH = 262;
     x.save(); x.shadowColor = 'rgba(60,40,10,.18)'; x.shadowBlur = 16; x.shadowOffsetY = 5; rr(PX - 6, PY - 6, PW + 12, PH + 12, 18); x.fillStyle = '#fff'; x.fill(); x.restore();
@@ -177,24 +188,27 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     const IX = PX + PW + 44, QS = 124, QX = W - M - QS - 12, IW = QX - 30 - IX;
     const lab = (t, X, Y) => { x.fillStyle = C.goldInk; x.font = `700 11.5px ${F}`; x.fillText(sp(t), X, Y); };
     const nom = d.nom || '';
-    lab(en ? 'Full name' : 'Prénom et nom', IX, 180);
-    x.fillStyle = C.ink; let f = 38; x.font = `800 ${f}px ${F}`; while (x.measureText(nom).width > IW + 140 && f > 24) { f -= 2; x.font = `800 ${f}px ${F}`; } x.fillText(fit(nom, IW + 140), IX, 220);
+    lab(en ? 'Full name' : 'Prénom et nom', IX, 168);
+    x.fillStyle = C.ink; let f = 36; x.font = `800 ${f}px ${F}`; while (x.measureText(nom).width > IW + 140 && f > 24) { f -= 2; x.font = `800 ${f}px ${F}`; } x.fillText(fit(nom, IW + 140), IX, 204);
     const val = (t, X, Y, mw, w = 600, s = 20, col = C.ink) => { x.fillStyle = col; x.font = `${w} ${s}px ${F}`; x.fillText(fit(t || '—', mw), X, Y); };
     const C2 = IX + Math.min(230, IW / 2 + 10);
-    lab(en ? 'Role' : 'Poste', IX, 268); val(posteOf(d, en), IX, 298, IW + 140, 800, 24, C.navy);
-    lab(en ? 'Team member since' : 'Dans l’équipe depuis', IX, 348); val(moisAn(d.depuis, en), IX, 376, C2 - IX - 16);
-    lab(en ? 'Valid until' : 'Valable jusqu’à', C2, 348); val(moisAn(d.jusqu_au, en), C2, 376, IX + IW - C2);
-    lab(en ? 'Card number' : 'Numéro de carte', IX, 426);
+    lab(en ? 'Role' : 'Poste', IX, 246); val(posteOf(d, en), IX, 274, IW + 140, 800, 23, C.navy);
+    lab(en ? 'City' : 'Ville', IX, 318); val(d.ville, IX, 345, C2 - IX - 16);
+    lab(en ? 'Nationality' : 'Nationalité', C2, 318);
+    if (fl) { x.drawImage(fl, C2, 328, 27, 20); x.strokeStyle = 'rgba(0,0,0,.18)'; x.lineWidth = 1; x.strokeRect(C2 + .5, 328.5, 26, 19); }
+    val(paysNom(nat, en), C2 + (fl ? 36 : 0), 345, IX + IW - C2 - 36);
+    lab(en ? 'Team member since' : 'Dans l’équipe depuis', IX, 389); val(moisAn(d.depuis, en), IX, 416, C2 - IX - 16);
+    lab(en ? 'Valid until' : 'Valable jusqu’à', C2, 389); val(moisAn(d.jusqu_au, en), C2, 416, IX + IW - C2);
+    lab(en ? 'Card number' : 'Numéro de carte', IX, 460);
     x.font = `800 21px ${F}`; const cd = sp(d.code || '', 2), cw = x.measureText(cd).width + 32;
-    rr(IX, 438, cw, 42, 9); x.fillStyle = '#fff'; x.fill(); x.strokeStyle = C.line; x.lineWidth = 1.5; x.stroke(); x.fillStyle = C.navy; x.fillText(cd, IX + 16, 466);
-    const lieu = [d.ville, paysNom(d.pays, en)].filter(Boolean).join(', ');
-    if (lieu) { x.fillStyle = C.soft; x.font = `600 15px ${F}`; x.fillText(fit(lieu, W - IX - M), IX + cw + 18, 466); }
+    rr(IX, 471, cw, 42, 9); x.fillStyle = '#fff'; x.fill(); x.strokeStyle = C.line; x.lineWidth = 1.5; x.stroke(); x.fillStyle = C.navy; x.fillText(cd, IX + 16, 499);
     const QY = 200, site = (o.site || location.origin).replace(/\/$/, ''), vurl = site + '/?verif=' + encodeURIComponent(d.code || '') + '#verifier-amb';
     rr(QX - 12, QY - 12, QS + 24, QS + 24, 14); x.fillStyle = '#fff'; x.fill(); x.strokeStyle = C.line; x.lineWidth = 1.5; x.stroke();
     try { const q = qrcode(0, 'M'); q.addData(vurl); q.make(); const n = q.getModuleCount(), m = QS / n; x.fillStyle = C.ink; for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (q.isDark(r, k)) x.fillRect(QX + k * m, QY + r * m, m + .3, m + .3); } catch (e) {}
     x.textAlign = 'center'; x.fillStyle = C.soft; x.font = `600 13px ${F}`; x.fillText(en ? 'Scan to verify' : 'Scannez pour vérifier', QX + QS / 2, QY + QS + 36); x.textAlign = 'left';
-    x.fillStyle = C.navy; x.fillRect(0, H - 66, W, 66); x.fillStyle = C.gold2; x.fillRect(0, H - 66, W, 4);
-    x.fillStyle = '#fff'; x.font = `600 15px ${F}`; x.fillText(en ? 'SYX Africa team  ·  Never asks for money  ·  Check this card on syxafrica.com' : 'Équipe SYX Africa  ·  Ne demande jamais d’argent  ·  Vérifiez cette carte sur syxafrica.com', M, H - 26);
+    /* bandeau du bas or (celui des ambassadeurs est marine) */
+    x.fillStyle = C.gold2; x.fillRect(0, H - 66, W, 66); x.fillStyle = C.navy; x.fillRect(0, H - 66, W, 4);
+    x.fillStyle = C.navy; x.font = `700 15px ${F}`; x.fillText(en ? 'SYX Africa team  ·  Never asks for money  ·  Check this card on syxafrica.com' : 'Équipe SYX Africa  ·  Ne demande jamais d’argent  ·  Vérifiez cette carte sur syxafrica.com', M, H - 26);
     const wm = o.annulee ? (en ? 'REVOKED · NOT VALID' : 'ANNULÉE · NON VALIDE') : o.apercu ? (en ? 'PREVIEW · NOT VALID' : 'APERÇU · NON VALIDE') : '';
     if (wm) { x.save(); x.translate(W / 2 - 30, H / 2 + 20); x.rotate(-0.28); x.font = `800 50px ${F}`; x.textAlign = 'center'; x.fillStyle = 'rgba(176,42,42,.17)'; x.fillText(wm, 0, 0); x.restore(); }
     x.restore(); x.setTransform(1, 0, 0, 1, 0, 0);
