@@ -1475,7 +1475,7 @@ function drawJour() {
     ['#verifier', '', 'i-alert', CONT.ready ? CONT.urgent : null, 'point du site à corriger', 'points du site à corriger']
   ];
   const todo = tiles.reduce((s, x) => s + (x[3] || 0), 0);
-  $('#jour').innerHTML = `<div class="jh"><h2>Votre journée</h2><p>${nouv == null ? 'Les comptes s\'afficheront ici une fois la clé entrée.' : `${nouv ? plural(nouv, 'nouveau membre', 'nouveaux membres') : 'Aucun nouveau membre'} ces dernières 24 heures · `}${todo ? `<b style="color:var(--ink)">${plural(todo, 'chose vous attend', 'choses vous attendent')}</b>` : 'Tout est à jour'}</p></div>
+  $('#jour').innerHTML = `<div class="jh"><h2>Votre journée</h2><p>${nouv == null ? 'Les comptes s\'afficheront ici une fois la clé entrée. ' : `${nouv ? plural(nouv, 'nouveau membre', 'nouveaux membres') : 'Aucun nouveau membre'} ces dernières 24 heures · `}${todo ? `<b style="color:var(--ink)">${plural(todo, 'chose vous attend', 'choses vous attendent')}</b>` : 'Tout est à jour'}</p></div>
     <div class="jt">${tiles.map(([h, tab, ic, n, one, many]) => `<a href="${h}" ${tab ? `data-tab="${tab}"` : ''} class="${n ? 'on' : ''}"><span class="ic">${ico(ic)}</span><b>${n == null ? '—' : nf(n)}</b><span>${n === 1 ? one : many}</span></a>`).join('')}</div>`;
   $('#jour').querySelectorAll('[data-tab]').forEach(a => a.onclick = () => { MTAB = a.dataset.tab; if (MEM) drawMem(); });
   navCntSet('accueil', todo);

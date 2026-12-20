@@ -485,7 +485,7 @@ footer .ft-bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10p
  .fbtn{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;min-height:48px;padding:0 16px;border:1.5px solid var(--navy);border-radius:10px;background:#fff;color:var(--navy);font:inherit;font-weight:700;font-size:16px;margin:0 0 14px;cursor:pointer}
  .fbtn small{font-weight:500;color:#5b6b85;font-size:14px}
  .page aside{display:none}
- .page aside.tool{display:block;background:#fff;border:1px solid #dbe3ee;border-radius:12px;padding:14px 16px;margin-bottom:16px}
+ .page aside.tool,.page aside.info{display:block;background:#fff;border:1px solid #dbe3ee;border-radius:12px;padding:14px 16px;margin-bottom:16px}
  .page aside.open{display:block;background:#fff;border:1px solid #dbe3ee;border-radius:12px;padding:14px 16px;margin-bottom:16px}
  /* accueil allégé */
  #v-accueil:not(.more) .hm{display:none}
@@ -1758,7 +1758,7 @@ body.lite header::after{animation:none}
 
 <!-- ================= ECOLES ================= -->
 <section class="view" id="v-ecoles">
- <div class="w pagehead"><p class="kick"><span class="fr">Rubrique</span><span class="en">Section</span></p><h1><span class="fr">Écoles et universités</span><span class="en">Schools and universities</span></h1><p class="dek"><span class="fr">Un annuaire des universités, grandes écoles et instituts du Tchad et du Cameroun, avec pour chacun la voie d'admission, le calendrier et le lien officiel, ainsi que des écoles reconnues ailleurs en Afrique.</span><span class="en">A directory of universities, grandes écoles and institutes in Chad and Cameroon, each with its admission route, calendar and official link, plus recognised schools elsewhere in Africa.</span></p>
+ <div class="w pagehead"><p class="kick"><span class="fr">Rubrique</span><span class="en">Section</span></p><h1><span class="fr">Écoles et universités</span><span class="en">Schools and universities</span></h1><p class="dek"><span class="fr">Un annuaire des universités, grandes écoles et instituts de toute l'Afrique, avec pour chacun la voie d'admission, le calendrier et le lien officiel. Le Tchad et le Cameroun y sont couverts en détail.</span><span class="en">A directory of universities, grandes écoles and institutes across Africa, each with its admission route, calendar and official link. Chad and Cameroon are covered in detail.</span></p>
   <p class="eband"><a class="btn" href="#bachelier"><span class="fr">Guide du bachelier</span><span class="en">Guide for new graduates</span></a> <a class="btn ghost" href="#calendrier"><span class="fr">Calendrier des concours</span><span class="en">Exam calendar</span></a></p></div>
  <div class="w"><div class="etabs" id="etabs" role="tablist" aria-label="Pays / Country"></div></div>
  <div class="w sec page" style="padding-top:8px">
@@ -6034,6 +6034,8 @@ window.addEventListener('hashchange', drawBbar);
 new MutationObserver(drawBbar).observe(document.querySelector('header .favn'), {childList: true, attributes: true, characterData: true, subtree: true});
 /* filtres derrière un bouton */
 document.querySelectorAll('.page > aside:not(.tool)').forEach(a => {
+  /* un encadré sans champ (rôle, conseils, sommaire…) reste visible : seul un vrai filtre se cache derrière « Filtrer » */
+  if (!a.querySelector('input, select')) { a.classList.add('info'); return; }
   const b = document.createElement('button'); b.type = 'button'; b.className = 'fbtn'; b.setAttribute('aria-expanded', 'false');
   const label = () => { const c = a.querySelector('.count'); b.innerHTML = `<span>${lang === 'en' ? (a.classList.contains('open') ? 'Hide filters' : 'Filter') : (a.classList.contains('open') ? 'Masquer les filtres' : 'Filtrer')}</span><small>${c ? esc(c.textContent) : ''}</small>`; };
   b.addEventListener('click', () => { a.classList.toggle('open'); b.setAttribute('aria-expanded', a.classList.contains('open')); label(); });
@@ -6177,8 +6179,14 @@ if (location.protocol === 'https:' || location.hostname === 'localhost') fetch('
   document.body.classList.add('comptes-ouverts');
   const sb = document.querySelector('#v-compte .soonbar');
   if (sb) sb.innerHTML = `<b><span class="fr">Les comptes sont ouverts</span><span class="en">Accounts are open</span></b><span class="fr">Connectez-vous ou créez votre compte en une minute, avec un code reçu par e-mail.</span><span class="en">Sign in or create your account in a minute, with a code sent by e-mail.</span> <a class="btn" href="espace/"><span class="fr">${connecte ? 'Ouvrir mon espace' : 'Se connecter'}</span><span class="en">${connecte ? 'Open my space' : 'Sign in'}</span></a>`;
-  const lf = document.querySelector('#v-compte form.acct');
-  if (lf) lf.outerHTML = `<div class="alf acct"><a class="btn" href="espace/" style="text-align:center"><span class="fr">${connecte ? 'Ouvrir mon espace' : 'Se connecter ou créer un compte'}</span><span class="en">${connecte ? 'Open my space' : 'Sign in or create an account'}</span></a></div>`;
+  /* tous les formulaires d'attente de la page (connexion, profil jeune, organisation) deviennent un lien vers l'espace ouvert */
+  document.querySelectorAll('#v-compte form.acct').forEach(lf => { const org = !!lf.closest('#tab-org'); lf.outerHTML = `<div class="alf"><a class="btn" href="${org ? 'entreprises/' : 'espace/'}" style="text-align:center"><span class="fr">${org ? 'Ouvrir l’espace des organisations' : connecte ? 'Ouvrir mon espace' : 'Se connecter ou créer un compte'}</span><span class="en">${org ? 'Open the organisations’ space' : connecte ? 'Open my space' : 'Sign in or create an account'}</span></a></div>`; });
+  const dk = document.querySelector('#v-compte .pagehead .dek');
+  if (dk) dk.innerHTML = '<span class="fr">Créez votre profil pour recevoir les offres qui vous correspondent et suivre vos candidatures. Les organisations publient et gèrent leurs offres depuis leur propre espace.</span><span class="en">Create your profile to receive matching offers and track your applications. Organisations publish and manage their offers from their own space.</span>';
+  const asb = document.querySelector('#amb .soonbar');
+  if (asb) asb.innerHTML = '<b><span class="fr">Candidature depuis votre compte</span><span class="en">Apply from your account</span></b><span class="fr">Connectez-vous à <a href="espace/#ambassadeur">Mon espace</a>, rubrique « Ambassadeur », pour envoyer votre candidature. L’aperçu de la carte ci-dessous fonctionne aussi sans compte.</span><span class="en">Sign in to <a href="espace/#ambassadeur">My space</a>, “Ambassador” section, to send your application. The card preview below also works without an account.</span>';
+  document.querySelectorAll('a[href="#amb"] .fr').forEach(s => { s.textContent = s.textContent.replace('le futur espace ambassadeur', 'l’espace ambassadeur'); });
+  document.querySelectorAll('a[href="#amb"] .en').forEach(s => { s.textContent = s.textContent.replace('the future ambassador area', 'the ambassador area'); });
   const af = document.querySelector('.pf[data-k="amb"]');
   if (af) af.addEventListener('submit', e => {
     e.preventDefault(); e.stopImmediatePropagation();
