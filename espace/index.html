@@ -326,6 +326,7 @@ const ERR = {
   expire: ['Ce code a expiré ou a déjà servi. Demandez-en un nouveau.', 'This code has expired or was already used. Ask for a new one.'],
   champs: ['Il manque des informations obligatoires.', 'Some required information is missing.'],
   acces: ['Vous n\'avez pas accès à cette rubrique.', 'You do not have access to this section.'],
+  pays: ['Votre accès est limité aux fiches de votre pays : choisissez votre pays dans le champ « Pays ».', 'Your access is limited to entries from your country: choose your country in the "Country" field.'],
   introuvable: ['Cet élément a déjà été décidé par le fondateur. Actualisez la page.', 'This item has already been decided by the founder. Refresh the page.'],
   deja: ['Vous avez déjà une candidature en cours.', 'You already have an application in progress.']
 };
@@ -862,7 +863,7 @@ async function paneEquipe() {
   const all = E.rubriques.includes('*'), list = Object.keys(RUBS).filter(k => all || E.rubriques.includes(k)), corr = Object.keys(CORR).filter(k => all || E.rubriques.includes(k));
   const st = {en_attente: ['warn', t('À valider', 'Pending')], publiee: ['ok', t('Publiée', 'Published')], refusee: ['bad', t('Refusée', 'Declined')]};
   $('#pane').innerHTML = `<div class="card pad" style="margin-bottom:14px"><h2 class="s">${E.role === 'gestionnaire' ? t('Gestionnaire', 'Manager') : t('Contributeur', 'Contributor')}</h2>
-      <p class="muted" style="margin:4px 0 0">${E.mode === 'directe' ? t('Vos modifications sont publiées tout de suite.', 'Your changes are published immediately.') : t('Vos propositions sont publiées après l\'accord du fondateur.', 'Your proposals are published once the founder approves.')} ${t('Une fois publiées, elles apparaissent sur le site en une à deux minutes.', 'Once published, they appear on the site within one or two minutes.')}</p>
+      <p class="muted" style="margin:4px 0 0">${E.mode === 'directe' ? t('Vos modifications sont publiées tout de suite.', 'Your changes are published immediately.') : t('Vos propositions sont publiées après l\'accord du fondateur.', 'Your proposals are published once the founder approves.')} ${t('Une fois publiées, elles apparaissent sur le site en une à deux minutes.', 'Once published, they appear on the site within one or two minutes.')}${E.pays ? ' ' + t('Votre accès porte sur les fiches de votre pays', 'Your access covers entries from your country') + ` (<b>${esc(country(E.pays))}</b>). ` + (ME.ambassadeur && ME.ambassadeur.statut === 'accepte' ? t('Chaque mise à jour publiée vous rapporte les points d\'une contribution.', 'Each published update earns you the points of a contribution.') : '') : ''}</p>
       <div class="tabs" style="margin:14px 0 0">${list.map(k => `<button type="button" data-r="${k}" class="${k === CUR ? 'on' : ''}">${esc(RUBS[k].label)}</button>`).join('')}${corr.map(k => `<button type="button" data-r="${k}" class="${k === CUR ? 'on' : ''}">${esc(t(...CORR[k]))}</button>`).join('')}</div></div>
     <div id="ed"></div>
     <div class="card pad" style="margin-top:14px"><h2 class="s">${t('Mes propositions', 'My proposals')}</h2>${E.propositions.length ? `<table class="t">${E.propositions.map(p => `<tr><td>${esc(RUBS[p.rubrique] ? RUBS[p.rubrique].label : (CORR[p.rubrique] ? t(...CORR[p.rubrique]) : p.rubrique))} · ${esc({ajout: t('ajout', 'addition'), modif: t('modification', 'edit'), suppression: t('suppression', 'removal'), correction: t('correction', 'correction')}[p.action])}<br><span class="sm muted">${fmtD(p.cree_le)}${p.message ? ' · ' + esc(p.message) : ''}</span></td><td style="text-align:right"><span class="pill ${(st[p.statut] || [''])[0]}">${(st[p.statut] || ['', p.statut])[1]}</span></td></tr>`).join('')}</table>` : `<p class="empty">${t('Aucune proposition pour le moment.', 'No proposals yet.')}</p>`}</div>`;
@@ -873,7 +874,8 @@ async function paneEquipe() {
   if (!DATA) { try { DATA = (await (await fetch('../' + R.file, {cache: 'no-cache'})).json()).liste || []; } catch (e) { DATA = []; } }
   $('#ed').innerHTML = `<div class="card pad"><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between"><div><h2 class="s">${esc(R.label)}</h2><p class="muted sm" style="margin:2px 0 0">${esc(R.desc || '')}</p></div><button class="btn gold" type="button" id="add">+ ${t('Ajouter', 'Add')}</button></div>
     <input class="i" id="q" placeholder="${t('Rechercher dans', 'Search in')} ${esc(R.label)} (${DATA.length})" style="margin-top:12px"><div class="items" id="items"></div></div>`;
-  const draw = () => { const q = $('#q').value.toLowerCase(); $('#items').innerHTML = DATA.map((x, i) => [x, i]).filter(([x]) => !q || JSON.stringify(x).toLowerCase().includes(q)).slice(0, 200).map(([x, i]) => `<div class="it"><span>${esc(summary(R, x))}</span><span class="acts"><button class="btn line" data-e="${i}">${t('Modifier', 'Edit')}</button>${E.role === 'gestionnaire' ? `<button class="btn red" data-d="${i}">${t('Retirer', 'Remove')}</button>` : ''}</span></div>`).join('') || `<p class="empty">${t('Aucun résultat.', 'No results.')}</p>`; };
+  const mine = x => !E.pays || String(Array.isArray(x.pays) ? x.pays.join(',') : x.pays || '').toUpperCase() === E.pays;
+  const draw = () => { const q = $('#q').value.toLowerCase(); $('#items').innerHTML = DATA.map((x, i) => [x, i]).filter(([x]) => mine(x) && (!q || JSON.stringify(x).toLowerCase().includes(q))).slice(0, 200).map(([x, i]) => `<div class="it"><span>${esc(summary(R, x))}</span><span class="acts"><button class="btn line" data-e="${i}">${t('Modifier', 'Edit')}</button>${E.role === 'gestionnaire' ? `<button class="btn red" data-d="${i}">${t('Retirer', 'Remove')}</button>` : ''}</span></div>`).join('') || `<p class="empty">${t('Aucun résultat.', 'No results.')}</p>`; };
   $('#q').oninput = draw; draw();
   $('#add').onclick = () => editorItem(R, null);
   $('#items').onclick = async e => {
@@ -919,7 +921,7 @@ const readFields = (fields, root) => {
   return o;
 };
 function editorItem(R, i) {
-  const x = i == null ? {} : DATA[i];
+  const x = i == null ? (ME.equipe.pays ? {pays: ME.equipe.pays} : {}) : DATA[i];
   $('#ed').innerHTML = `<form class="card pad" id="it"><h2 class="s">${i == null ? t('Nouvelle fiche', 'New entry') : t('Modifier', 'Edit')} · ${esc(R.label)}</h2>${i == null ? '' : `<p class="muted sm">${esc(summary(R, x))}</p>`}
     ${R.fields.map(f => fieldHtml(f, x[f.n], '')).join('')}
     <label class="f">${t('Note pour le fondateur (facultatif)', 'Note for the founder (optional)')}<small>${t('Par exemple la source qui confirme le changement.', 'For example the source confirming the change.')}</small><input class="i" id="note" maxlength="300"></label>

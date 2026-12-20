@@ -35,6 +35,11 @@ export async function onRequestPost({request, env}) {
   if (action === 'suppression' && eq.role !== 'gestionnaire') return json({erreur: 'acces'}, 403);
   const apres = action === 'suppression' ? null : cleanItem(R.fields, b.apres || {});
   if (apres) { const miss = missingFields(R.fields, apres); if (miss.length) return json({erreur: 'champs', manque: miss}, 400); }
+  // Accès limité à un pays (ambassadeurs) : la fiche proposée et la fiche modifiée doivent être de ce pays
+  if (eq.pays) {
+    const pp = x => x && typeof x === 'object' ? String(Array.isArray(x.pays) ? x.pays.join(',') : x.pays || '').toUpperCase() : '';
+    if ((apres && pp(apres) !== eq.pays) || (action !== 'ajout' && pp(b.avant) !== eq.pays)) return json({erreur: 'pays', pays: eq.pays}, 403);
+  }
   const avant = action === 'ajout' ? null : JSON.stringify(b.avant ?? null);
   const idx = Number.isInteger(b.index) ? b.index : null;
   const note = clean(b.note, 300) || null;
