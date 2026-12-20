@@ -3,6 +3,7 @@
 //  ambassadeur   suspendre ou réactiver un ambassadeur
 //  contribution  valider ou refuser une contribution déclarée
 //  attestation   délivrer une attestation (niveau) ou l'annuler
+//  attestation_equipe  délivrer l'attestation de fonction d'un membre de l'équipe (poste, dates) ou l'annuler
 //  equipe        donner, modifier ou retirer un accès à des rubriques
 //  proposition   publier ou refuser une proposition de modification
 //  signalement   clore un signalement d'offre (traité : l'offre a été corrigée ou retirée ; classé : sans suite)
@@ -34,6 +35,7 @@ const effacer = (DB, c) => [
   DB.prepare('DELETE FROM visites WHERE compte_id = ?').bind(c.id),
   DB.prepare('DELETE FROM contributions WHERE compte_id = ?').bind(c.id),
   DB.prepare('DELETE FROM attestations WHERE compte_id = ?').bind(c.id),
+  DB.prepare('DELETE FROM attestations_equipe WHERE compte_id = ?').bind(c.id),
   DB.prepare('DELETE FROM ambassadeurs WHERE compte_id = ?').bind(c.id),
   DB.prepare('DELETE FROM equipe WHERE compte_id = ?').bind(c.id),
   DB.prepare('DELETE FROM propositions WHERE compte_id = ?').bind(c.id),
@@ -112,6 +114,34 @@ export async function onRequestPost({request, env}) {
           `Bonjour ${c.prenom},\n\nFélicitations : votre attestation de niveau ${niveau} vient d'être délivrée.\n\nNuméro : ${numero}\nCode de vérification : ${code}\n\nVous pouvez la télécharger depuis votre espace : ${site}/espace/\nToute personne peut la vérifier sur le site avec ce code.${msg ? '\n\n' + msg : ''}`);
         await J('Attestation délivrée', `${numero} · niveau ${niveau} · ${c.prenom}`);
         return json({ok: true, numero, code});
+      }
+      break;
+    }
+    case 'attestation_equipe': {
+      if (b.decision === 'annuler') {
+        const x = await DB.prepare('SELECT numero FROM attestations_equipe WHERE id = ?').bind(b.id).first();
+        if (!x) return json({erreur: 'introuvable'}, 404);
+        await DB.prepare('UPDATE attestations_equipe SET annulee = 1, motif = ? WHERE id = ?').bind(msg || 'Annulée par le fondateur', b.id).run();
+        await J('Attestation d\'équipe annulée', `${x.numero}${msg ? ' · ' + msg : ''}`);
+        return json({ok: true});
+      }
+      if (b.decision === 'delivrer') {
+        const c = await compte(b.id);
+        if (!c) return json({erreur: 'compte-inconnu'}, 404);
+        const poste = POSTES[b.poste] ? b.poste : null, label = poste ? POSTES[poste].label : clean(b.poste_label, 80);
+        const iso = v => /^\d{4}-\d{2}-\d{2}$/.test(String(v || '')) ? String(v) : null;
+        const debut = iso(b.debut), fin = iso(b.fin);
+        if (!label) return json({erreur: 'poste'}, 400);
+        if (!debut || (b.fin && !fin) || (fin && fin < debut)) return json({erreur: 'dates'}, 400);
+        const engagement = ['benevole', 'stage', 'autre'].includes(b.engagement) ? b.engagement : 'benevole';
+        const n = ((await DB.prepare('SELECT COUNT(*) AS n FROM attestations_equipe').first()).n || 0) + 1;
+        const numero = `SYX-EQ-${new Date(t).getUTCFullYear()}-${String(n).padStart(4, '0')}`, code = randCode(8);
+        const r = await DB.prepare('INSERT INTO attestations_equipe (compte_id, poste, poste_label, engagement, debut, fin, missions, lieu, numero, code, delivree_le) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
+          .bind(c.id, poste, label, engagement, debut, fin, clean(b.missions, 600) || null, clean(b.lieu, 80) || null, numero, code, t).run();
+        await sendMail(env, c.email, 'Votre attestation de fonction SYX Africa',
+          `Bonjour ${c.prenom},\n\nLe fondateur de SYX Africa vient de vous délivrer votre attestation de fonction : ${label}.\n\nNuméro : ${numero}\n\nElle est dans votre espace privé, rubrique « Mon attestation », où vous pouvez la voir et l'enregistrer en PDF : ${site}/espace/#attestation\nElle n'est visible que par vous. Toute personne à qui vous la montrez peut en vérifier l'authenticité sur le site avec le code de vérification imprimé dessus (${code}).${msg ? '\n\n' + msg : ''}`);
+        await J('Attestation d\'équipe délivrée', `${numero} · ${label} · ${c.prenom} ${c.nom || ''}`);
+        return json({ok: true, id: r.meta && r.meta.last_row_id, numero});
       }
       break;
     }
