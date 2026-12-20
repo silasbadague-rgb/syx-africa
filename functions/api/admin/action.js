@@ -3,6 +3,7 @@
 //  ambassadeur   suspendre ou réactiver un ambassadeur
 //  contribution  valider ou refuser une contribution déclarée
 //  attestation   délivrer une attestation (niveau) ou l'annuler
+//  carte_equipe  délivrer la carte de membre d'un membre de l'équipe (poste, validité) ou l'annuler
 //  attestation_equipe  délivrer l'attestation de fonction d'un membre de l'équipe (poste, dates) ou l'annuler
 //  equipe        donner, modifier ou retirer un accès à des rubriques
 //  proposition   publier ou refuser une proposition de modification
@@ -36,6 +37,7 @@ const effacer = (DB, c) => [
   DB.prepare('DELETE FROM contributions WHERE compte_id = ?').bind(c.id),
   DB.prepare('DELETE FROM attestations WHERE compte_id = ?').bind(c.id),
   DB.prepare('DELETE FROM attestations_equipe WHERE compte_id = ?').bind(c.id),
+  DB.prepare('DELETE FROM cartes_equipe WHERE compte_id = ?').bind(c.id),
   DB.prepare('DELETE FROM ambassadeurs WHERE compte_id = ?').bind(c.id),
   DB.prepare('DELETE FROM equipe WHERE compte_id = ?').bind(c.id),
   DB.prepare('DELETE FROM propositions WHERE compte_id = ?').bind(c.id),
@@ -114,6 +116,34 @@ export async function onRequestPost({request, env}) {
           `Bonjour ${c.prenom},\n\nFélicitations : votre attestation de niveau ${niveau} vient d'être délivrée.\n\nNuméro : ${numero}\nCode de vérification : ${code}\n\nVous pouvez la télécharger depuis votre espace : ${site}/espace/\nToute personne peut la vérifier sur le site avec ce code.${msg ? '\n\n' + msg : ''}`);
         await J('Attestation délivrée', `${numero} · niveau ${niveau} · ${c.prenom}`);
         return json({ok: true, numero, code});
+      }
+      break;
+    }
+    case 'carte_equipe': {
+      if (b.decision === 'annuler') {
+        const x = await DB.prepare('SELECT code FROM cartes_equipe WHERE id = ?').bind(b.id).first();
+        if (!x) return json({erreur: 'introuvable'}, 404);
+        await DB.prepare('UPDATE cartes_equipe SET annulee = 1, motif = ? WHERE id = ?').bind(msg || 'Annulée par le fondateur', b.id).run();
+        await J('Carte d\'équipe annulée', `${x.code}${msg ? ' · ' + msg : ''}`);
+        return json({ok: true});
+      }
+      if (b.decision === 'delivrer') {
+        const c = await compte(b.id);
+        if (!c) return json({erreur: 'compte-inconnu'}, 404);
+        const poste = POSTES[b.poste] ? b.poste : null, label = poste ? POSTES[poste].label : clean(b.poste_label, 80);
+        const iso = v => /^\d{4}-\d{2}-\d{2}$/.test(String(v || '')) ? String(v) : null;
+        const depuis = iso(b.depuis), jusqu = iso(b.jusqu_au);
+        if (!label) return json({erreur: 'poste'}, 400);
+        if (!depuis || !jusqu || jusqu < depuis) return json({erreur: 'dates'}, 400);
+        let code; for (let i = 0; i < 8; i++) { code = `SYX-EQ-${randCode(6)}`; if (!await DB.prepare('SELECT 1 FROM cartes_equipe WHERE code = ?').bind(code).first()) break; }
+        // Une seule carte valable à la fois : la précédente est remplacée
+        await DB.prepare("UPDATE cartes_equipe SET annulee = 1, motif = 'Remplacée par une nouvelle carte' WHERE compte_id = ? AND annulee = 0").bind(c.id).run();
+        const r = await DB.prepare('INSERT INTO cartes_equipe (compte_id, poste, poste_label, depuis, jusqu_au, code, delivree_le) VALUES (?, ?, ?, ?, ?, ?, ?)')
+          .bind(c.id, poste, label, depuis, jusqu, code, t).run();
+        await sendMail(env, c.email, 'Votre carte de membre de l\'équipe SYX Africa',
+          `Bonjour ${c.prenom},\n\nLe fondateur de SYX Africa vient de vous délivrer votre carte de membre de l'équipe : ${label}.\n\nNuméro de carte : ${code}\n\nElle est dans votre espace privé, rubrique « Mes documents », où vous pouvez ajouter votre photo et la télécharger : ${site}/espace/#attestation\nElle n'est visible que par vous. Toute personne à qui vous la montrez peut la vérifier sur le site avec son numéro ou son QR code.${msg ? '\n\n' + msg : ''}`);
+        await J('Carte d\'équipe délivrée', `${code} · ${label} · ${c.prenom} ${c.nom || ''}`);
+        return json({ok: true, id: r.meta && r.meta.last_row_id, code});
       }
       break;
     }

@@ -530,7 +530,7 @@ const NAV = () => {
     ['ambassadeur', 'award', t('Ambassadeur', 'Ambassador')]
   ];
   if (ME.equipe && ME.equipe.poste) L.push(['poste', 'team', t('Mon poste', 'My role')]);
-  if ((ME.attestations_equipe || []).length) L.push(['attestation', 'cert', t('Mon attestation', 'My certificate')]);
+  if ((ME.attestations_equipe || []).length || (ME.cartes_equipe || []).length) L.push(['attestation', 'cert', t('Mes documents', 'My documents')]);
   if (ME.equipe && ME.equipe.rubriques.length) L.push(['equipe', 'edit', t('Mettre à jour le site', 'Update the site')]);
   L.push(['parametres', 'gear', t('Paramètres', 'Settings')]);
   return L;
@@ -946,28 +946,47 @@ function editorItem(R, i) {
   };
 }
 
-/* ===== Mon attestation : l'attestation de fonction délivrée par le fondateur (api/compte/moi).
-   Privée : seule la personne connectée la voit ici, et l'enregistre en PDF. ===== */
-let ATTSEL = '';
+/* ===== Mes documents : la carte de membre et l'attestation de fonction délivrées par le fondateur (api/compte/moi).
+   Privés : seule la personne connectée les voit ici, et les télécharge. ===== */
+let ATTSEL = '', CPHOTO;
 const myAtts = () => ME.attestations_equipe || [];
-const attBanner = () => { const A = myAtts().filter(x => !x.annulee); if (!A.length) return '';
-  return `<div class="card posteb"><div>${ico('cert', 22)}</div><div style="flex:1"><b>${t('Votre attestation de fonction est disponible', 'Your certificate of service is available')}</b><span class="sm muted">${esc(A[0].numero)} · ${t('délivrée le', 'issued on')} ${fmtD(A[0].delivree_le)}</span></div><button class="btn gold" data-go="attestation">${t('Voir mon attestation', 'See my certificate')}</button></div>`; };
+const myCards = () => ME.cartes_equipe || [];
+const attBanner = () => { const A = myAtts().filter(x => !x.annulee), K = myCards().filter(x => !x.annulee); if (!A.length && !K.length) return '';
+  const what = A.length && K.length ? t('Votre carte de membre et votre attestation sont disponibles', 'Your member card and certificate are available') : K.length ? t('Votre carte de membre de l’équipe est disponible', 'Your team member card is available') : t('Votre attestation de fonction est disponible', 'Your certificate of service is available');
+  const sub = [K[0] && t('carte ', 'card ') + K[0].code, A[0] && A[0].numero].filter(Boolean).join(' · ');
+  return `<div class="card posteb"><div>${ico('cert', 22)}</div><div style="flex:1"><b>${what}</b><span class="sm muted">${esc(sub)}</span></div><button class="btn gold" data-go="attestation">${t('Voir mes documents', 'See my documents')}</button></div>`; };
+const photoKey = 'syx-equipe-photo';
 function paneAttestation() {
-  const A = myAtts(), AE = window.SYXAttEquipe, c = ME.compte;
+  const A = myAtts(), K = myCards(), c = ME.compte, nom = [c.prenom, c.nom].filter(Boolean).join(' ');
   const x = A.find(z => z.numero === ATTSEL) || A.find(z => !z.annulee) || A[0];
-  $('#pane').innerHTML = head(t('Mon attestation', 'My certificate'), t('Votre attestation de fonction dans l’équipe SYX Africa, délivrée par le fondateur. Elle n’est visible que par vous : enregistrez-la en PDF pour la joindre à un CV ou à une candidature.', 'Your certificate of service in the SYX Africa team, issued by the founder. Only you can see it: save it as a PDF to attach it to a CV or an application.'))
-    + (!x ? `<div class="card pad empty">${t('Aucune attestation pour l’instant.', 'No certificate yet.')}</div>` : `<div class="card pad">
+  const k = K.find(z => !z.annulee) || K[0], today = new Date().toISOString().slice(0, 10);
+  $('#pane').innerHTML = head(t('Mes documents', 'My documents'), t('Votre carte de membre et votre attestation de fonction dans l’équipe SYX Africa, délivrées par le fondateur. Elles ne sont visibles que par vous.', 'Your member card and certificate of service in the SYX Africa team, issued by the founder. Only you can see them.'))
+    + (k ? `<div class="card pad" style="margin-bottom:16px"><h2 class="s">${t('Ma carte de membre', 'My member card')}</h2>
+      ${k.annulee ? `<p class="msg on bad">${t('Cette carte a été annulée. Elle n’est plus valable.', 'This card has been revoked. It is no longer valid.')}</p>` : k.jusqu_au < today ? `<p class="msg on bad">${t('Cette carte a expiré. Demandez-en une nouvelle au fondateur.', 'This card has expired. Ask the founder for a new one.')}</p>` : ''}
+      <canvas id="crd-c" style="width:100%;max-width:640px;height:auto;display:block;margin:10px 0 14px;border-radius:18px;box-shadow:0 14px 34px rgba(80,58,20,.16)"></canvas>
+      ${k.annulee ? '' : `<p style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0"><button class="btn gold" id="crd-dl">${t('Télécharger ma carte', 'Download my card')}</button><label class="btn line" style="margin:0">${t('Ajouter ma photo', 'Add my photo')}<input type="file" id="crd-ph" accept="image/*" hidden></label><a class="btn line" href="../?verif=${encodeURIComponent(k.code)}#verifier-amb" target="_blank" rel="noopener">${t('Voir la page de vérification', 'See the verification page')}</a></p>
+      <p class="sm muted" style="margin-top:10px">${t('Votre photo reste sur cet appareil : elle n’est jamais envoyée sur le site. La carte se télécharge en image, à garder sur votre téléphone ou à imprimer.', 'Your photo stays on this device: it is never sent to the site. The card downloads as an image, to keep on your phone or print.')}</p><p class="msg" id="crd-m"></p>`}</div>` : '')
+    + (x ? `<div class="card pad"><h2 class="s">${t('Mon attestation', 'My certificate')}</h2>
       ${A.length > 1 ? `<p><label class="sm">${t('Attestation', 'Certificate')} <select id="att-s">${A.map(z => `<option value="${esc(z.numero)}"${z === x ? ' selected' : ''}>${esc(z.numero)} · ${esc(z.poste_label)}${z.annulee ? ' (' + t('annulée', 'revoked') + ')' : ''}</option>`).join('')}</select></label></p>` : ''}
       ${x.annulee ? `<p class="msg on bad">${t('Cette attestation a été annulée par le fondateur. Elle n’est plus valable.', 'This certificate has been revoked by the founder. It is no longer valid.')}</p>` : ''}
       <div id="att-box" style="margin:6px 0 14px"></div>
       ${x.annulee ? '' : `<p style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0"><button class="btn gold" id="att-pdf">${t('Télécharger en PDF', 'Download as PDF')}</button><a class="btn line" href="../?verif=${encodeURIComponent(x.code)}#verifier-amb" target="_blank" rel="noopener">${t('Voir la page de vérification', 'See the verification page')}</a></p>
       <p class="sm muted" style="margin-top:10px">${t('Dans la fenêtre qui s’ouvre, choisissez « Enregistrer au format PDF » (sur téléphone : Partager, puis Imprimer ou Enregistrer en PDF), en orientation paysage.', 'In the window that opens, choose “Save as PDF” (on a phone: Share, then Print or Save as PDF), in landscape.')}
-      ${t('Code de vérification :', 'Verification code:')} <b>${esc(x.code)}</b>. ${t('Toute personne à qui vous montrez l’attestation peut vérifier qu’elle est authentique avec ce code. Ne le publiez pas ailleurs.', 'Anyone you show the certificate to can check it is genuine with this code. Do not post it elsewhere.')}</p>`}</div>`);
+      ${t('Code de vérification :', 'Verification code:')} <b>${esc(x.code)}</b>. ${t('Toute personne à qui vous montrez l’attestation peut vérifier qu’elle est authentique avec ce code. Ne le publiez pas ailleurs.', 'Anyone you show the certificate to can check it is genuine with this code. Do not post it elsewhere.')}</p>`}</div>` : '');
+  const ready = fn => window.SYXAttEquipe ? fn() : window.addEventListener('load', fn, {once: true});
+  if (k) {
+    const drawK = async () => { const CE = window.SYXCarteEquipe; if (!CE || !$('#crd-c')) return;
+      if (CPHOTO === undefined) { let src = null; try { src = localStorage.getItem(photoKey); } catch (e) {} CPHOTO = await CE.loadImg(src); }
+      CE.draw($('#crd-c'), {nom, poste: k.poste || '', poste_label: k.poste_label, ville: c.ville || '', pays: c.pays || '', code: k.code, depuis: k.depuis, jusqu_au: k.jusqu_au, photo: CPHOTO}, {en: lang === 'en', annulee: !!k.annulee}); };
+    ready(drawK); if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawK);
+    if ($('#crd-ph')) $('#crd-ph').onchange = async e => { const f = e.target.files && e.target.files[0]; e.target.value = ''; if (!f || !window.SYXCarteEquipe) return;
+      try { const d = await window.SYXCarteEquipe.cropPhoto(f); try { localStorage.setItem(photoKey, d); } catch (x) {} CPHOTO = await window.SYXCarteEquipe.loadImg(d); drawK(); } catch (x) { say($('#crd-m'), 'bad', t('Cette image n’a pas pu être lue. Essayez une photo JPG ou PNG.', 'This image could not be read. Try a JPG or PNG photo.')); } };
+    if ($('#crd-dl')) $('#crd-dl').onclick = () => window.SYXCarteEquipe && window.SYXCarteEquipe.png($('#crd-c'), 'carte-equipe-' + k.code + '.png');
+  }
   if (!x) return;
-  const data = {numero: x.numero, code: x.code, nom: [c.prenom, c.nom].filter(Boolean).join(' '), poste: x.poste || '', poste_label: x.poste_label, engagement: x.engagement, debut: x.debut, fin: x.fin || '', missions: x.missions || '', lieu: x.lieu || '', date: new Date(x.delivree_le).toISOString().slice(0, 10)};
+  const data = {numero: x.numero, code: x.code, nom, poste: x.poste || '', poste_label: x.poste_label, engagement: x.engagement, debut: x.debut, fin: x.fin || '', missions: x.missions || '', lieu: x.lieu || '', date: new Date(x.delivree_le).toISOString().slice(0, 10)};
   const o = {en: lang === 'en', esign: true, annulee: !!x.annulee};
-  const draw = () => { if (window.SYXAttEquipe) window.SYXAttEquipe.mount($('#att-box'), data, o); else $('#att-box').innerHTML = `<div class="empty">${t('Chargement…', 'Loading…')}</div>`; };
-  if (AE) draw(); else window.addEventListener('load', draw, {once: true});
+  ready(() => window.SYXAttEquipe.mount($('#att-box'), data, o));
   if ($('#att-s')) $('#att-s').onchange = e => { ATTSEL = e.target.value; paneAttestation(); };
   if ($('#att-pdf')) $('#att-pdf').onclick = () => window.SYXAttEquipe && window.SYXAttEquipe.print(data, o, (lang === 'en' ? 'SYX-certificate-' : 'SYX-attestation-') + x.numero);
 }
