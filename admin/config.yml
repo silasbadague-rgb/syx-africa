@@ -588,3 +588,26 @@ collections:
               - {name: avantages_en, label: "Avantages (anglais)", widget: list, field: {name: a, label: "Advantage", widget: string}}
               - {name: lien_paiement, label: "Lien de paiement (mode « lien », https://…)", widget: string, required: false}
               - {name: conseillee, label: "Mettre en avant (« Le plus choisi »)", widget: boolean, default: false}
+
+  # Images du site : le plus simple est de passer par l'espace fondateur (onglet « Citations et images »),
+  # qui recadre et allège la photo tout seul. Ce formulaire sert de secours.
+  - name: images
+    label: "Images du site"
+    description: "Remplacez une photo des pages. Le plus simple : l'onglet « Citations et images » de votre espace, qui recadre et allège la photo. Pour revenir à la photo d'origine, supprimez la ligne."
+    files:
+      - name: images
+        label: "Images du site"
+        file: data/images.json
+        fields:
+          - name: liste
+            label: "Images remplacées"
+            widget: list
+            summary: "{{fields.cle}}"
+            label_singular: "image"
+            fields:
+              - {name: cle, label: "Emplacement", widget: select, options: [{label: "Accueil, grande photo du haut", value: "accueil"}, {label: "À propos", value: "apropos"}, {label: "Filières et orientation", value: "filieres"}, {label: "Formations", value: "formations"}, {label: "Stages et emplois", value: "emplois"}, {label: "Organisations et entreprises", value: "organisations"}, {label: "Suis-je éligible ?", value: "eligibilite"}, {label: "Agriculture", value: "agriculture"}, {label: "Aperçu de partage général", value: "partage"}, {label: "Aperçu de partage d'une bourse", value: "partage-bourse"}, {label: "Aperçu de partage d'un emploi", value: "partage-emploi"}, {label: "Aperçu de partage d'une formation", value: "partage-formation"}]}
+              - {name: grand, label: "Image (1200 pixels de large, paysage)", widget: image}
+              - {name: petit, label: "Version légère pour téléphone (720 pixels, facultatif)", widget: image, required: false}
+              - {name: alt_fr, label: "Description de l'image (français, pour les malvoyants)", widget: string, required: false}
+              - {name: alt_en, label: "Description de l'image (anglais)", widget: string, required: false}
+              - {name: change_le, label: "Changée le", widget: datetime, format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false, required: false}

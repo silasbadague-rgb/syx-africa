@@ -668,6 +668,17 @@ html.dark .nav a.on{background:#18243d}
     <div id="jrn"><div class="card load">Chargement…</div></div>
    </section>
 
+   <section class="blk" id="citations-img">
+    <div class="sh"><div><h2><span class="dot"></span>Citations en image</h2><p>Les citations de l'accueil, mises en page en image pour WhatsApp, Facebook, Instagram et LinkedIn. Choisissez la citation, le format et le style, puis téléchargez ou partagez. Le site n'est pas modifié.</p></div><a class="btn line" href="contenus.html#/collections/citations/entries/citations"><svg class="i"><use href="#i-edit"/></svg>Modifier les citations</a></div>
+    <div id="qx-box"><div class="card load">Chargement…</div></div>
+   </section>
+
+   <section class="blk" id="images">
+    <div class="sh"><div><h2><span class="dot"></span>Images du site</h2><p>Chaque photo qui apparaît sur les pages, et les aperçus montrés quand on partage un lien. « Changer » recadre la nouvelle photo au bon format et l'allège pour les petites connexions avant de la publier.</p></div></div>
+    <div id="im-msg" hidden></div>
+    <div id="im-box"><div class="card load">Chargement…</div></div>
+   </section>
+
    <section class="blk" id="carnet">
     <div class="sh"><div><h2><span class="dot"></span>Mon carnet</h2><p>Vos tâches et vos idées. Elles restent dans ce navigateur, sur cet appareil, et ne sont jamais publiées.</p></div></div>
     <div class="nb">
@@ -755,6 +766,7 @@ const TABS = [
   ['contenus', 'Contenus du site', 'i-files', ['contenus', 'echeances', 'verifier', 'repartition']],
   ['enquete', 'Enquête étudiants', 'i-chart', ['enquete']],
   ['journal', 'Journal et alertes', 'i-clock', ['journal']],
+  ['visuels', 'Citations et images', 'i-quote', ['citations-img', 'images']],
   ['carnet', 'Carnet et outils', 'i-note', ['carnet', 'outils']]
 ];
 const TAB_OF = {}; TABS.forEach(t => t[3].forEach(id => TAB_OF[id] = t[0]));
@@ -1771,5 +1783,6 @@ drawT();
 try { $('#notes').value = localStorage.getItem(KN) || ''; } catch (e) {}
 let nt; $('#notes').oninput = () => { clearTimeout(nt); $('#notes-s').textContent = 'Enregistrement…'; nt = setTimeout(() => { try { localStorage.setItem(KN, $('#notes').value); } catch (e) {} $('#notes-s').textContent = 'Enregistré automatiquement.'; }, 500); };
 </script>
+<script src="visuels.js"></script>
 </body>
 </html>
