@@ -17,7 +17,7 @@ export async function onRequestGet({request, env}) {
   // sur l'attestation), jamais avec le numéro qui se suit : impossible de dresser la liste de l'équipe en devinant.
   const q = await env.DB.prepare('SELECT q.poste_label, q.numero, q.debut, q.fin, q.delivree_le, q.annulee, c.prenom, c.nom, c.pays FROM attestations_equipe q JOIN comptes c ON c.id = q.compte_id WHERE q.code = ?').bind(code).first();
   if (q) return json({etat: q.annulee ? 'annulee' : 'valide', type: 'equipe', numero: q.numero, poste: q.poste_label, nom: nom(q), pays: q.pays, debut: q.debut, fin: q.fin, delivree_le: q.delivree_le});
-  const k = await env.DB.prepare('SELECT k.poste_label, k.code, k.depuis, k.jusqu_au, k.annulee, c.prenom, c.nom, c.ville, c.pays FROM cartes_equipe k JOIN comptes c ON c.id = k.compte_id WHERE k.code = ?').bind(code).first();
+  const k = await env.DB.prepare('SELECT k.poste_label, k.code, k.depuis, k.jusqu_au, k.annulee, c.prenom, c.nom, c.ville, COALESCE(k.nationalite, c.pays) AS pays FROM cartes_equipe k JOIN comptes c ON c.id = k.compte_id WHERE k.code = ?').bind(code).first();
   if (k) return json({etat: k.annulee ? 'annulee' : k.jusqu_au < new Date().toISOString().slice(0, 10) ? 'expiree' : 'valide', type: 'carte_equipe', code: k.code, poste: k.poste_label, nom: nom(k), ville: k.ville, pays: k.pays, depuis: k.depuis, jusqu_au: k.jusqu_au});
   return json({etat: 'inconnu'});
 }

@@ -977,7 +977,7 @@ function paneAttestation() {
   if (k) {
     const drawK = async () => { const CE = window.SYXCarteEquipe; if (!CE || !$('#crd-c')) return;
       if (CPHOTO === undefined) { let src = null; try { src = localStorage.getItem(photoKey); } catch (e) {} CPHOTO = await CE.loadImg(src); }
-      CE.draw($('#crd-c'), {nom, poste: k.poste || '', poste_label: k.poste_label, ville: c.ville || '', pays: c.pays || '', code: k.code, depuis: k.depuis, jusqu_au: k.jusqu_au, photo: CPHOTO}, {en: lang === 'en', annulee: !!k.annulee}); };
+      CE.draw($('#crd-c'), {nom, poste: k.poste || '', poste_label: k.poste_label, ville: c.ville || '', nationalite: k.nationalite || c.pays || '', code: k.code, depuis: k.depuis, jusqu_au: k.jusqu_au, photo: CPHOTO}, {en: lang === 'en', annulee: !!k.annulee}); };
     ready(drawK); if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawK);
     if ($('#crd-ph')) $('#crd-ph').onchange = async e => { const f = e.target.files && e.target.files[0]; e.target.value = ''; if (!f || !window.SYXCarteEquipe) return;
       try { const d = await window.SYXCarteEquipe.cropPhoto(f); try { localStorage.setItem(photoKey, d); } catch (x) {} CPHOTO = await window.SYXCarteEquipe.loadImg(d); drawK(); } catch (x) { say($('#crd-m'), 'bad', t('Cette image n’a pas pu être lue. Essayez une photo JPG ou PNG.', 'This image could not be read. Try a JPG or PNG photo.')); } };

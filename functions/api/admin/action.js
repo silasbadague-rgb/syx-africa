@@ -130,7 +130,7 @@ export async function onRequestPost({request, env}) {
       if (b.decision === 'delivrer') {
         const c = await compte(b.id);
         if (!c) return json({erreur: 'compte-inconnu'}, 404);
-        const poste = POSTES[b.poste] ? b.poste : null, label = poste ? POSTES[poste].label : clean(b.poste_label, 80);
+        const poste = POSTES[b.poste] ? b.poste : null, label = clean(b.poste_label, 80) || (poste ? POSTES[poste].label : ''); // intitulé modifiable par le fondateur
         const iso = v => /^\d{4}-\d{2}-\d{2}$/.test(String(v || '')) ? String(v) : null;
         const depuis = iso(b.depuis), jusqu = iso(b.jusqu_au);
         if (!label) return json({erreur: 'poste'}, 400);
@@ -138,8 +138,10 @@ export async function onRequestPost({request, env}) {
         let code; for (let i = 0; i < 8; i++) { code = `SYX-EQ-${randCode(6)}`; if (!await DB.prepare('SELECT 1 FROM cartes_equipe WHERE code = ?').bind(code).first()) break; }
         // Une seule carte valable à la fois : la précédente est remplacée
         await DB.prepare("UPDATE cartes_equipe SET annulee = 1, motif = 'Remplacée par une nouvelle carte' WHERE compte_id = ? AND annulee = 0").bind(c.id).run();
-        const r = await DB.prepare('INSERT INTO cartes_equipe (compte_id, poste, poste_label, depuis, jusqu_au, code, delivree_le) VALUES (?, ?, ?, ?, ?, ?, ?)')
-          .bind(c.id, poste, label, depuis, jusqu, code, t).run();
+        // Nationalité (code pays à deux lettres), choisie par le fondateur, sinon le pays du compte
+        const nat = /^[A-Z]{2}$/.test(String(b.nationalite || '')) ? b.nationalite : (/^[A-Z]{2}$/.test(c.pays || '') ? c.pays : null);
+        const r = await DB.prepare('INSERT INTO cartes_equipe (compte_id, poste, poste_label, depuis, jusqu_au, code, delivree_le, nationalite) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')
+          .bind(c.id, poste, label, depuis, jusqu, code, t, nat).run();
         await sendMail(env, c.email, 'Votre carte de membre de l\'équipe SYX Africa',
           `Bonjour ${c.prenom},\n\nLe fondateur de SYX Africa vient de vous délivrer votre carte de membre de l'équipe : ${label}.\n\nNuméro de carte : ${code}\n\nElle est dans votre espace privé, rubrique « Mes documents », où vous pouvez ajouter votre photo et la télécharger : ${site}/espace/#attestation\nElle n'est visible que par vous. Toute personne à qui vous la montrez peut la vérifier sur le site avec son numéro ou son QR code.${msg ? '\n\n' + msg : ''}`);
         await J('Carte d\'équipe délivrée', `${code} · ${label} · ${c.prenom} ${c.nom || ''}`);
@@ -158,7 +160,7 @@ export async function onRequestPost({request, env}) {
       if (b.decision === 'delivrer') {
         const c = await compte(b.id);
         if (!c) return json({erreur: 'compte-inconnu'}, 404);
-        const poste = POSTES[b.poste] ? b.poste : null, label = poste ? POSTES[poste].label : clean(b.poste_label, 80);
+        const poste = POSTES[b.poste] ? b.poste : null, label = clean(b.poste_label, 80) || (poste ? POSTES[poste].label : ''); // intitulé modifiable par le fondateur
         const iso = v => /^\d{4}-\d{2}-\d{2}$/.test(String(v || '')) ? String(v) : null;
         const debut = iso(b.debut), fin = iso(b.fin);
         if (!label) return json({erreur: 'poste'}, 400);

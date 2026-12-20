@@ -109,7 +109,7 @@ export const ensure = async db => {
   if (ready) return;
   await db.batch(SCHEMA.map(s => db.prepare(s)));
   // Colonnes ajoutées après la création des premières bases : l'erreur « colonne déjà présente » est normale
-  for (const sql of ['ALTER TABLE equipe ADD COLUMN poste TEXT', 'ALTER TABLE equipe ADD COLUMN pays TEXT']) { try { await db.prepare(sql).run(); } catch (e) {} }
+  for (const sql of ['ALTER TABLE equipe ADD COLUMN poste TEXT', 'ALTER TABLE equipe ADD COLUMN pays TEXT', 'ALTER TABLE cartes_equipe ADD COLUMN nationalite TEXT']) { try { await db.prepare(sql).run(); } catch (e) {} }
   ready = true;
 };
 

@@ -6061,8 +6061,11 @@ const drawCard = async (c, d, preview) => {
   x.textBaseline = 'alphabetic'; x.fillStyle = C.navy; x.font = `800 32px ${F}`; x.fillText('SYX Africa', M + 72, 72);
   x.fillStyle = C.goldInk; x.font = `700 12px ${F}`; x.fillText(sp(en ? 'Official ambassador programme' : 'Programme officiel des ambassadeurs'), M + 73, 94);
   const role = d.genre === 'f' ? (en ? 'Ambassador' : 'Ambassadrice') : (en ? 'Ambassador' : 'Ambassadeur');
-  x.font = `800 16px ${F}`; const rt = sp(role, 2), rw = x.measureText(rt).width + 40; rr(W - M - rw, 50, rw, 40, 20); x.fillStyle = C.navy; x.fill();
-  x.fillStyle = '#fff'; x.textAlign = 'center'; x.fillText(rt, W - M - rw / 2, 76); x.textAlign = 'left';
+  /* mention en gros « AMBASSADEUR · pays » : la carte de l'équipe porte « ÉQUIPE · poste », sur un bandeau or */
+  let ps = 16; const rtx = () => sp(role + (d.pays ? ' · ' + paysNom(d.pays) : ''), 1);
+  x.font = `800 ${ps}px ${F}`; while (x.measureText(rtx()).width > 400 && ps > 11) { ps -= 1; x.font = `800 ${ps}px ${F}`; }
+  const rt = rtx(), rw = x.measureText(rt).width + 40; rr(W - M - rw, 50, rw, 40, 20); x.fillStyle = C.navy; x.fill();
+  x.fillStyle = '#fff'; x.textAlign = 'center'; x.fillText(rt, W - M - rw / 2, 70 + ps * .36); x.textAlign = 'left';
   x.fillStyle = C.gold; x.fillRect(M, 122, W - 2 * M, 1.5);
   /* photo */
   const PX = M, PY = 160, PW = 200, PH = 262;
