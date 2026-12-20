@@ -423,7 +423,7 @@ footer .ft-bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10p
 .ct-sig{display:grid;justify-items:center;text-align:center}.ct-sigbox{height:74px;width:240px;border-bottom:1px solid #1C2333;display:flex;align-items:flex-end;justify-content:center;margin-bottom:8px}
 .ct-sigimg{max-height:100px;max-width:240px;mix-blend-mode:multiply;margin-bottom:-18px}.ct-sigph{font:italic 26px Georgia,serif;color:#c9c1ad;margin-bottom:8px}
 .ct-esig{display:grid;gap:2px;margin-bottom:8px;font:italic 17px Georgia,serif;color:#8A6420}.ct-esig small{font:600 10px Inter,Arial,sans-serif;letter-spacing:.02em;color:#6B6455;font-style:normal;white-space:nowrap}
-#md-state[hidden],#md-body[hidden],#md-att[hidden],#md-none[hidden]{display:none!important}
+#md-state[hidden],#md-adm[hidden],#md-body[hidden],#md-att[hidden],#md-none[hidden]{display:none!important}
 .ct-sig b{font-size:14.5px;color:#1C2333}.ct-sig span{font-size:12.5px;color:#5E5A52}
 .ct-wm{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-24deg);font:800 140px/1 Inter,Arial,sans-serif;letter-spacing:.08em;color:rgba(176,42,42,.08);pointer-events:none;white-space:nowrap}
 .dl-asl{display:grid;gap:4px;font-weight:600;font-size:15px;flex:1 1 300px;max-width:440px}.certtools{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:12px}
@@ -2757,6 +2757,7 @@ body.lite header::after{animation:none}
  <div class="w pagehead"><p class="kick"><span class="fr">Programme ambassadeurs</span><span class="en">Ambassador programme</span></p><h1><span class="fr">Ma carte et mes attestations</span><span class="en">My card and certificates</span></h1><p class="dek"><span class="fr">Votre carte officielle et vos attestations, prêtes à télécharger. Chacune porte un code que tout le monde peut vérifier sur le site.</span><span class="en">Your official card and certificates, ready to download. Each one carries a code anyone can check on the site.</span></p></div>
  <div class="w sec" style="padding-top:8px">
   <div class="soonbar" id="md-state" role="status"><b><span class="fr">Chargement…</span><span class="en">Loading…</span></b></div>
+  <div class="note sm" id="md-adm" hidden></div>
   <div id="md-body" hidden>
    <h2 style="font-size:24px;margin-top:8px"><span class="fr">Ma carte d'ambassadeur</span><span class="en">My ambassador card</span></h2>
    <div class="badgebox">
@@ -2772,8 +2773,8 @@ body.lite header::after{animation:none}
    <h2 style="font-size:24px;margin-top:36px"><span class="fr">Mes attestations</span><span class="en">My certificates</span></h2>
    <p class="muted" id="md-none"><span class="fr">Aucune attestation pour l'instant. Le fondateur la délivre quand un niveau est atteint, et vous la recevez par e-mail.</span><span class="en">No certificate yet. The founder issues it when a level is reached, and you receive it by e-mail.</span></p>
    <div id="md-att" hidden>
-    <div class="certtools"><label class="dl-asl"><span class="fr">Attestation</span><span class="en">Certificate</span><select class="si" id="md-asel"></select></label><button class="btn" type="button" id="md-print"><span class="fr">Enregistrer en PDF</span><span class="en">Save as PDF</span></button></div>
-    <p class="muted sm"><span class="fr">Dans la fenêtre d'impression, choisissez « Enregistrer au format PDF ».</span><span class="en">In the print window, choose "Save as PDF".</span></p>
+    <div class="certtools"><label class="dl-asl"><span class="fr">Attestation</span><span class="en">Certificate</span><select class="si" id="md-asel"></select></label><button class="btn" type="button" id="md-pdf"><span class="fr">Télécharger le PDF</span><span class="en">Download the PDF</span></button><button class="btn ghost" type="button" id="md-print"><span class="fr">Imprimer</span><span class="en">Print</span></button></div>
+    <p class="muted sm" id="md-pmsg" aria-live="polite"><span class="fr">Le PDF se télécharge directement. Pour l'imprimer sur papier, utilisez « Imprimer ».</span><span class="en">The PDF downloads directly. To print it on paper, use "Print".</span></p>
     <div class="certbox" id="md-cert"></div>
    </div>
   </div>
@@ -5519,7 +5520,7 @@ const saveFile = async (name, blob, msgEl) => {
       if (dl) { try { await dl.save({filename: name, data: blob}); } catch (e) { if (/decline|cancel|denied|reject/i.test(String(e && (e.code || e.message)))) { say(en ? 'Download cancelled.' : 'Téléchargement annulé.'); return; } await dl.save({filename: name, data: new Uint8Array(await blob.arrayBuffer())}); } say(en ? 'Your PDF is ready.' : 'Votre PDF est prêt.'); return; }
     }
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
-    say(en ? 'Your PDF is downloading.' : 'Votre PDF est en cours de téléchargement.');
+    const pdf = /\.pdf$/i.test(name); say(en ? (pdf ? 'Your PDF is downloading.' : 'Your file is downloading.') : (pdf ? 'Votre PDF est en cours de téléchargement.' : 'Votre fichier est en cours de téléchargement.'));
   } catch (e) { say(en ? 'The download did not work in this window. Open the site in your browser and try again.' : 'Le téléchargement n’a pas fonctionné dans cette fenêtre. Ouvrez le site dans votre navigateur et réessayez.'); }
 };
 const favPdf = async () => {
@@ -6248,6 +6249,19 @@ const certPrint = (a, o, title) => { let p = document.getElementById('cprint'); 
   p.innerHTML = certHTML(a, o); const t0 = document.title; document.title = title; document.body.classList.add('cprint');
   const done = () => { document.body.classList.remove('cprint'); document.title = t0; p.innerHTML = ''; removeEventListener('afterprint', done); };
   addEventListener('afterprint', done); setTimeout(() => { window.print(); if (!('onafterprint' in window)) setTimeout(done, 500); }, 120); };
+/* Vrai fichier PDF (sans passer par l'impression, qui échoue souvent sur téléphone) : html2canvas + jsPDF */
+let h2cP = null;
+const loadH2C = () => h2cP || (h2cP = new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js'; s.onload = () => window.html2canvas ? ok(window.html2canvas) : ko(new Error('load')); s.onerror = () => { h2cP = null; ko(new Error('load')); }; document.head.appendChild(s); }));
+const certPdf = async (a, o, name, msgEl) => { const en = lang === 'en', say = t => { if (msgEl) msgEl.textContent = t; };
+  say(en ? 'Preparing the PDF…' : 'Préparation du PDF…');
+  const w = document.createElement('div'); w.setAttribute('aria-hidden', 'true'); w.style.cssText = 'position:fixed;left:-20000px;top:0;width:1123px;height:794px;overflow:hidden;background:#FCF9F2'; w.innerHTML = certHTML(a, o); document.body.append(w);
+  try { const [h2c, J] = await Promise.all([loadH2C(), loadPdf()]); if (document.fonts && document.fonts.ready) await document.fonts.ready;
+    await Promise.all([...w.querySelectorAll('img')].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })));
+    const c = await h2c(w.firstElementChild, {scale: 2, backgroundColor: '#FCF9F2', useCORS: true, logging: false});
+    const d = new J({unit: 'mm', format: 'a4', orientation: 'landscape', compress: true}); d.setProperties({title: name.replace(/\.pdf$/, '')}); d.addImage(c.toDataURL('image/jpeg', .92), 'JPEG', 0, 0, 297, 210);
+    await saveFile(name, d.output('blob'), msgEl);
+  } catch (e) { say(en ? 'The PDF could not be prepared here. Use "Print", then choose "Save as PDF".' : 'Le PDF n’a pas pu être préparé ici. Utilisez « Imprimer », puis choisissez « Enregistrer au format PDF ».'); }
+  finally { w.remove(); } };
 const CERT_EX = [{niveau: 1, debut: '2027-02-01', fin: '2027-07-31', date: '2027-08-05', inscrits: 52, contributions: 7, organisations: 1, partenariats: 0},
   {niveau: 2, debut: '2027-02-01', fin: '2027-08-31', date: '2027-09-06', inscrits: 96, contributions: 9, organisations: 1, partenariats: 0},
   {niveau: 3, debut: '2027-02-01', fin: '2028-01-31', date: '2028-02-07', inscrits: 180, contributions: 20, organisations: 3, partenariats: 1}]
@@ -6263,6 +6277,12 @@ if ($('#cert-ex')) {
 
 /* ===== Ma carte et mes attestations : documents officiels de l'ambassadeur connecté (api/compte/moi) ===== */
 let MD = null, mdPhoto = null;
+/* Vue fondateur : ?amb=<compte>#mes-documents, ouverte depuis /admin. Elle lit les données avec la clé fondateur
+   enregistrée sur cet appareil (la même que /admin) et n'affiche rien sans elle. */
+const MD_Q = new URLSearchParams(location.search), MD_ADM = +MD_Q.get('amb') || 0;
+const mdKey = () => { try { return localStorage.getItem('syx-fondateur-cle') || ''; } catch (e) { return ''; } };
+const mdSig = () => { try { return localStorage.getItem('syx-signature') || ''; } catch (e) { return ''; } };
+const mdOpt = () => MD && MD.admin && mdSig() ? {sig: mdSig()} : {esign: true};
 const mdState = (fr, en, link) => { const s = $('#md-state'); s.hidden = false; $('#md-body').hidden = true; s.innerHTML = `<b><span class="fr">${fr[0]}</span><span class="en">${en[0]}</span></b><span class="fr">${fr[1]}</span><span class="en">${en[1]}</span>` + (link ? ` <a class="btn" href="espace/"><span class="fr">Ouvrir Mon espace</span><span class="en">Open My space</span></a>` : ''); };
 const mdAmb = () => { const c = MD.compte || {}, a = MD.ambassadeur || {}, depuis = a.accepte_le ? new Date(a.accepte_le) : new Date(), fin = new Date(depuis); fin.setFullYear(fin.getFullYear() + 1);
   return {nom: [c.prenom, c.nom].filter(Boolean).join(' '), ville: c.ville || '', pays: c.pays || '', genre: $('#md-g').value, code: a.code || '', depuis: depuis.toISOString(), jusqu_au: fin.toISOString(), photo: mdPhoto}; };
@@ -6271,21 +6291,35 @@ const mdCert = () => { const a = MD.ambassadeur, x = (a.attestations || []).find
   return {numero: x.numero, niveau: x.niveau, nom: m.nom, genre: m.genre, ville: m.ville, pays: m.pays, lieu: m.ville, debut: iso(a.accepte_le || x.delivree_le), fin: iso(x.delivree_le), date: iso(x.delivree_le), inscrits: B.actifs || 0, contributions: K.valides || 0, organisations: K.organisations || 0, partenariats: K.partenariats || 0}; };
 const drawMD = () => { if (!MD || !MD.ambassadeur) return; drawCard($('#md-c'), mdAmb(), false);
   const A = (MD.ambassadeur.attestations || []).filter(t => !t.annulee); $('#md-none').hidden = !!A.length; $('#md-att').hidden = !A.length;
-  if (A.length) { const v = $('#md-asel').value; $('#md-asel').innerHTML = A.map(t => `<option value="${esc(t.numero)}"${t.numero === v ? ' selected' : ''}>${esc(t.numero)} · ${lang === 'en' ? 'level' : 'niveau'} ${t.niveau}</option>`).join(''); certMount($('#md-cert'), mdCert(), {esign: true}); } };
+  if (A.length) { const v = $('#md-asel').value; $('#md-asel').innerHTML = A.map(t => `<option value="${esc(t.numero)}"${t.numero === v ? ' selected' : ''}>${esc(t.numero)} · ${lang === 'en' ? 'level' : 'niveau'} ${t.niveau}</option>`).join(''); certMount($('#md-cert'), mdCert(), mdOpt()); } };
 const loadMD = () => { if (!$('#md-c') || MD) return;
+  if (MD_ADM) return loadMDAdm();
   if (location.protocol !== 'https:' && location.hostname !== 'localhost') return mdState(['Disponible sur le site en ligne', 'Cette page lit votre compte : ouvrez-la depuis le site en ligne.'], ['Available on the live site', 'This page reads your account: open it from the live site.']);
   fetch('api/compte/moi', {credentials: 'same-origin', cache: 'no-store'}).then(r => r.status === 401 ? {connecte: false} : r.ok ? r.json() : Promise.reject()).then(j => {
     if (!j.connecte) return mdState(['Connectez-vous', 'Vos documents apparaissent ici une fois connecté à votre compte.'], ['Sign in', 'Your documents appear here once you are signed in.'], 1);
     if (!j.ambassadeur || j.ambassadeur.statut !== 'accepte' || !j.ambassadeur.code) return mdState(['Réservé aux ambassadeurs acceptés', 'La carte et les attestations sont délivrées une fois votre candidature acceptée. Vous pouvez la déposer depuis Mon espace.'], ['For accepted ambassadors', 'The card and certificates are issued once your application is accepted. You can apply from My space.'], 1);
     MD = j; $('#md-state').hidden = true; $('#md-body').hidden = false; drawMD();
   }).catch(() => mdState(['Comptes indisponibles', 'Le serveur des comptes ne répond pas. Réessayez dans un moment.'], ['Accounts unavailable', 'The account server is not responding. Try again in a moment.'])); };
+const loadMDAdm = () => { const k = mdKey();
+  if (!k) return mdState(['Clé fondateur nécessaire', 'Ouvrez d’abord l’espace fondateur (/admin) sur cet appareil et entrez votre clé, puis revenez sur ce lien.'], ['Founder key needed', 'First open the founder space (/admin) on this device and enter your key, then come back to this link.']);
+  fetch('api/admin/membres', {headers: {'x-cle-admin': k}, cache: 'no-store'}).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(j => {
+    const a = (j.ambassadeurs || []).find(x => +x.compte_id === MD_ADM);
+    if (!a || !a.code) return mdState(['Ambassadeur introuvable', 'Ce compte n’est pas, ou plus, un ambassadeur accepté.'], ['Ambassador not found', 'This account is not, or no longer, an accepted ambassador.']);
+    MD = {admin: true, compte: {prenom: a.prenom, nom: a.nom, ville: a.ville, pays: a.pays}, ambassadeur: {statut: a.statut, code: a.code, accepte_le: a.accepte_le, bilan: a.bilan, attestations: (j.attestations || []).filter(t => +t.compte_id === MD_ADM)}};
+    const want = MD_Q.get('att'); if (want) $('#md-asel').innerHTML = `<option value="${esc(want)}" selected></option>`;
+    const nm = esc([a.prenom, a.nom].filter(Boolean).join(' ')), sg = !!mdSig();
+    $('#md-adm').innerHTML = `<p><b><span class="fr">Vue fondateur : documents de ${nm}</span><span class="en">Founder view: documents of ${nm}</span></b>${a.statut === 'suspendu' ? ' <span class="fr">(suspendu)</span><span class="en">(suspended)</span>' : ''}<br>` + (sg ? '<span class="fr">Les attestations portent votre signature enregistrée sur cet appareil.</span><span class="en">Certificates carry your signature saved on this device.</span>' : '<span class="fr">Aucune signature enregistrée sur cet appareil : les attestations portent la mention « Délivrée électroniquement ». Vous pouvez enregistrer votre signature dans l’outil « Lettre de recommandation » de l’espace fondateur.</span><span class="en">No signature saved on this device: certificates say “Issued electronically”. You can save your signature in the founder space’s recommendation-letter tool.</span>') + ' <span class="fr">La photo choisie ici reste sur cet appareil et n’est pas enregistrée.</span><span class="en">A photo chosen here stays on this device and is not saved.</span></p>';
+    $('#md-adm').hidden = false; $('#md-state').hidden = true; $('#md-body').hidden = false; drawMD();
+  }).catch(s => mdState(s === 401 || s === 403 ? ['Clé fondateur refusée', 'Ouvrez l’espace fondateur (/admin), entrez à nouveau votre clé, puis revenez sur ce lien.'] : ['Comptes indisponibles', 'Le serveur des comptes ne répond pas. Réessayez dans un moment.'], s === 401 || s === 403 ? ['Founder key refused', 'Open the founder space (/admin), enter your key again, then come back to this link.'] : ['Accounts unavailable', 'The account server is not responding. Try again in a moment.'])); };
 if ($('#md-c')) {
-  loadBadgePhoto((() => { try { return localStorage.getItem('syx-amb-photo'); } catch (e) { return null; } })()).then(i => { mdPhoto = i; if (MD) drawMD(); });
-  const ph = async e => { const f = e.target.files && e.target.files[0]; e.target.value = ''; if (!f) return; try { const d = await cropPhoto(f); try { localStorage.setItem('syx-amb-photo', d); } catch (x) {} mdPhoto = await loadBadgePhoto(d); drawMD(); } catch (x) { $('#md-msg').textContent = lang === 'en' ? 'This image could not be read. Try a JPG or PNG photo.' : 'Cette image n’a pas pu être lue. Essayez une photo JPG ou PNG.'; } };
+  if (!MD_ADM) loadBadgePhoto((() => { try { return localStorage.getItem('syx-amb-photo'); } catch (e) { return null; } })()).then(i => { mdPhoto = i; if (MD) drawMD(); });
+  const ph = async e => { const f = e.target.files && e.target.files[0]; e.target.value = ''; if (!f) return; try { const d = await cropPhoto(f); if (!MD_ADM) try { localStorage.setItem('syx-amb-photo', d); } catch (x) {} mdPhoto = await loadBadgePhoto(d); drawMD(); } catch (x) { $('#md-msg').textContent = lang === 'en' ? 'This image could not be read. Try a JPG or PNG photo.' : 'Cette image n’a pas pu être lue. Essayez une photo JPG ou PNG.'; } };
   $('#md-ph').addEventListener('change', ph); $('#md-cam').addEventListener('change', ph);
   $('#md-g').addEventListener('change', drawMD); $('#md-asel').addEventListener('change', drawMD);
   $('#md-dl').addEventListener('click', () => $('#md-c').toBlob(b => { if (b) saveFile('carte-ambassadeur-' + (MD.ambassadeur.code || 'syx') + '.png', b, $('#md-msg')); }, 'image/png'));
-  $('#md-print').addEventListener('click', () => { const a = mdCert(); if (a) certPrint(a, {esign: true}, (lang === 'en' ? 'SYX-certificate-' : 'SYX-attestation-') + a.numero); });
+  const mdName = a => (lang === 'en' ? 'SYX-certificate-' : 'SYX-attestation-') + a.numero;
+  $('#md-print').addEventListener('click', () => { const a = mdCert(); if (a) certPrint(a, mdOpt(), mdName(a)); });
+  $('#md-pdf').addEventListener('click', () => { const a = mdCert(); if (a) certPdf(a, mdOpt(), mdName(a) + '.pdf', $('#md-pmsg')); });
   $('#lang').addEventListener('click', () => setTimeout(drawMD, 0));
   const go = () => { if (location.hash === '#mes-documents') loadMD(); }; addEventListener('hashchange', go); go();
 }
