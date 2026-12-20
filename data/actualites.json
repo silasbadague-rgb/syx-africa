@@ -960,6 +960,60 @@
    ],
    "date_iso": "2026-12-18",
    "date_limite": ""
+  },
+  {
+   "date_fr": "18 décembre 2026",
+   "date_en": "18 December 2026",
+   "secteur_fr": "RD Congo",
+   "secteur_en": "DR Congo",
+   "titre_fr": "RD Congo : le FMI valide une nouvelle revue et débloque 755 millions de dollars",
+   "titre_en": "DR Congo: the IMF approves a new review and releases $755 million",
+   "texte_fr": "Le conseil d'administration du FMI a approuvé le 18 décembre la quatrième revue du programme de la RD Congo au titre de la facilité élargie de crédit, un prêt à taux réduit accordé en échange de réformes. Selon Financial Afrik, environ 755 millions de dollars sont débloqués. Les finances publiques sont sous pression à cause du conflit dans l'Est, du ralentissement des mines et d'une épidémie d'Ebola, et le communiqué détaillé du FMI n'était pas encore disponible.",
+   "texte_en": "The IMF Executive Board approved on 18 December the fourth review of DR Congo's programme under the Extended Credit Facility, a low-interest loan granted in exchange for reforms. According to Financial Afrik, about $755 million is released. Public finances are under pressure from the conflict in the East, the mining slowdown and an Ebola outbreak, and the IMF's detailed statement was not yet available.",
+   "source": "Financial Afrik",
+   "lien": "https://www.financialafrik.com/2026/12/19/rdc-le-fmi-debloque-755-millions-de-dollars-sur-fond-de-tensions-budgetaires/",
+   "rubrique": "eco",
+   "pays": [
+    "CD"
+   ],
+   "date_iso": "2026-12-18",
+   "date_limite": ""
+  },
+  {
+   "date_fr": "19 décembre 2026",
+   "date_en": "19 December 2026",
+   "secteur_fr": "Cameroun",
+   "secteur_en": "Cameroon",
+   "titre_fr": "Cameroun : quatre investisseurs locaux reprennent SOSUCAM",
+   "titre_en": "Cameroon: four local investors take over SOSUCAM",
+   "texte_fr": "Le groupe français Castel, par sa filiale Somdia, cède la Société sucrière du Cameroun à un groupe de quatre investisseurs camerounais conduit par l'avocat d'affaires Joseph Pagop Noupoué. Le conseil d'administration de SOSUCAM a approuvé le 18 décembre la finalisation de l'opération, signée quatre mois plus tôt après de longues discussions avec l'État. L'entreprise, jugée stratégique, est lourdement endettée, et le prix de la vente n'a pas été rendu public.",
+   "texte_en": "French group Castel, through its subsidiary Somdia, is selling the Cameroon Sugar Company to a group of four Cameroonian investors led by business lawyer Joseph Pagop Noupoué. SOSUCAM's board approved the completion of the deal on 18 December, signed four months earlier after long talks with the state. The company, seen as strategic, is heavily indebted, and the sale price has not been made public.",
+   "source": "Financial Afrik",
+   "lien": "https://www.financialafrik.com/2026/12/19/cameroun-quatre-investisseurs-locaux-prennent-le-controle-de-sosucam/",
+   "rubrique": "eco",
+   "pays": [
+    "CM"
+   ],
+   "date_iso": "2026-12-19",
+   "date_limite": ""
+  },
+  {
+   "date_fr": "19 décembre 2026",
+   "date_en": "19 December 2026",
+   "secteur_fr": "Finance internationale",
+   "secteur_en": "International finance",
+   "titre_fr": "Le Sénégalais Makhtar Diop quittera la direction de la SFI en juin 2027",
+   "titre_en": "Senegal's Makhtar Diop to leave the helm of IFC in June 2027",
+   "texte_fr": "Makhtar Diop, directeur général de la Société financière internationale, la branche de la Banque mondiale qui finance les entreprises privées, prendra sa retraite le 30 juin 2027 après plus de 25 ans dans le groupe. Le président de la Banque mondiale, Ajay Banga, lancera en janvier la recherche de son successeur. Sous sa direction, les engagements annuels de la SFI ont dépassé 100 milliards de dollars.",
+   "texte_en": "Makhtar Diop, managing director of the International Finance Corporation, the World Bank arm that finances private companies, will retire on 30 June 2027 after more than 25 years in the group. World Bank president Ajay Banga will start the search for his successor in January. Under his leadership, IFC's annual commitments have exceeded $100 billion.",
+   "source": "Financial Afrik",
+   "lien": "https://www.financialafrik.com/2026/12/19/banque-mondiale-ajay-banga-ouvre-la-succession-de-makhtar-diop-a-la-sfi/",
+   "rubrique": "eco",
+   "pays": [
+    "SN"
+   ],
+   "date_iso": "2026-12-19",
+   "date_limite": ""
   }
  ]
 }

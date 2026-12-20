@@ -1030,7 +1030,7 @@
    "en_continu": false,
    "lien": "https://onape.td/poste/assistant-monitoring-et-evaluation-2/",
    "source": "officielle",
-   "verifie_le": "2026-12-19",
+   "verifie_le": "2026-12-20",
    "ajoute_le": "2026-12-18"
   },
   {
@@ -1047,7 +1047,7 @@
    "en_continu": false,
    "lien": "https://onape.td/poste/hygienistes-2/",
    "source": "officielle",
-   "verifie_le": "2026-12-19",
+   "verifie_le": "2026-12-20",
    "ajoute_le": "2026-12-18"
   },
   {
@@ -1064,7 +1064,7 @@
    "en_continu": false,
    "lien": "https://onape.td/poste/finance-officer-de-preojet-fhraoc/",
    "source": "officielle",
-   "verifie_le": "2026-12-19",
+   "verifie_le": "2026-12-20",
    "ajoute_le": "2026-12-18"
   },
   {
@@ -1081,7 +1081,7 @@
    "en_continu": false,
    "lien": "https://onape.td/poste/charge-de-capitalisation-3/",
    "source": "officielle",
-   "verifie_le": "2026-12-19",
+   "verifie_le": "2026-12-20",
    "ajoute_le": "2026-12-18"
   },
   {
@@ -1098,7 +1098,7 @@
    "en_continu": false,
    "lien": "https://onape.td/poste/officier-de-protection-de-lenfant-projet-fhraoc/",
    "source": "officielle",
-   "verifie_le": "2026-12-19",
+   "verifie_le": "2026-12-20",
    "ajoute_le": "2026-12-18"
   },
   {
@@ -1349,7 +1349,7 @@
    "en_continu": false,
    "lien": "https://onape.td/poste/gestionnaires-de-cas-2/",
    "source": "officielle",
-   "verifie_le": "2026-12-19",
+   "verifie_le": "2026-12-20",
    "ajoute_le": "2026-12-19"
   },
   {
@@ -1366,7 +1366,7 @@
    "en_continu": false,
    "lien": "https://onape.td/poste/monitoring-evaluation-research-and-learning-coordinator/",
    "source": "officielle",
-   "verifie_le": "2026-12-19",
+   "verifie_le": "2026-12-20",
    "ajoute_le": "2026-12-19"
   },
   {
@@ -1383,7 +1383,7 @@
    "en_continu": false,
    "lien": "https://onape.td/poste/moniteur-de-protection-et-des-mouvement-mexites/",
    "source": "officielle",
-   "verifie_le": "2026-12-19",
+   "verifie_le": "2026-12-20",
    "ajoute_le": "2026-12-19"
   },
   {
@@ -1400,7 +1400,7 @@
    "en_continu": false,
    "lien": "https://onape.td/poste/assistant-logistique-19/",
    "source": "officielle",
-   "verifie_le": "2026-12-19",
+   "verifie_le": "2026-12-20",
    "ajoute_le": "2026-12-19"
   },
   {
@@ -1434,89 +1434,157 @@
    "ajoute_le": "2026-12-19"
   },
   {
-   "nom_fr": "Stages de Safaricom (Kenya)",
-   "nom_en": "Safaricom internships (Kenya)",
-   "organisme": "Safaricom",
-   "type": "stage",
-   "pays": [
-    "KE"
-   ],
-   "conditions_fr": "Safaricom ouvre plusieurs vagues de stages par an pour les étudiants en fin de cursus et les jeunes diplômés, dans la technologie, la finance, le marketing et les opérations. Les vagues sont annoncées sur la page officielle.",
-   "conditions_en": "Safaricom opens several internship intakes a year for final-year students and young graduates, in technology, finance, marketing and operations. Intakes are announced on the official page.",
-   "date_limite": "",
-   "en_continu": true,
-   "lien": "https://safaricom.co.ke/career/internship-program",
-   "source": "officielle",
-   "verifie_le": "2026-12-19",
-   "ajoute_le": "2026-12-19"
-  },
-  {
-   "nom_fr": "Programmes jeunes diplômés de Standard Bank",
-   "nom_en": "Standard Bank graduate programmes",
-   "organisme": "Standard Bank Group",
-   "type": "jeunes",
-   "pays": [
-    "ZA"
-   ],
-   "conditions_fr": "Programmes rémunérés de 12 à 24 mois pour jeunes diplômés en banque d'investissement, banque de détail, technologie et fonctions spécialisées. Les candidatures s'ouvrent par programme sur la page officielle.",
-   "conditions_en": "Paid 12- to 24-month programmes for young graduates in corporate and investment banking, personal banking, technology and specialist functions. Applications open programme by programme on the official page.",
-   "date_limite": "",
-   "en_continu": true,
-   "lien": "https://careers.standardbank.com/sbg/standard-bank-group/careers/early-careers/graduate-programmes",
-   "source": "officielle",
-   "verifie_le": "2026-12-19",
-   "ajoute_le": "2026-12-19"
-  },
-  {
-   "nom_fr": "Stages et emplois de la fonction publique kényane",
-   "nom_en": "Kenyan public service jobs and internships",
-   "organisme": "Public Service Commission of Kenya",
-   "type": "stage",
-   "pays": [
-    "KE"
-   ],
-   "conditions_fr": "La PSC publie les postes et le programme de stages de la fonction publique pour les jeunes diplômés kényans. On postule en ligne avec un compte gratuit ; les dossiers incomplets ne sont pas examinés.",
-   "conditions_en": "The PSC posts vacancies and the public service internship programme for young Kenyan graduates. You apply online with a free account; incomplete applications are not considered.",
-   "date_limite": "",
-   "en_continu": true,
-   "lien": "https://www.psckjobs.go.ke",
-   "source": "officielle",
-   "verifie_le": "2026-12-19",
-   "ajoute_le": "2026-12-19"
-  },
-  {
-   "nom_fr": "Offres d'emploi et de stage de SA Youth",
-   "nom_en": "SA Youth jobs and learnerships",
-   "organisme": "Presidential Youth Employment Intervention",
-   "type": "jeunes",
-   "pays": [
-    "ZA"
-   ],
-   "conditions_fr": "Les jeunes Sud-Africains sans emploi s'inscrivent gratuitement, sans frais de données, et reçoivent des offres d'emploi, de stage et de formation en entreprise adaptées à leur profil.",
-   "conditions_en": "Unemployed young South Africans register for free, with no data charges, and receive job, internship and workplace training offers matched to their profile.",
-   "date_limite": "",
-   "en_continu": true,
-   "lien": "https://sayouth.mobi/Home/Index/EN",
-   "source": "officielle",
-   "verifie_le": "2026-12-19",
-   "ajoute_le": "2026-12-19"
-  },
-  {
-   "nom_fr": "Offres d'Ethiopian Airlines (dont jeunes diplômés)",
-   "nom_en": "Ethiopian Airlines vacancies (including fresh graduates)",
-   "organisme": "Ethiopian Airlines Group",
+   "nom_fr": "Assistant logistique",
+   "nom_en": "Logistics assistant",
+   "organisme": "Fédération luthérienne mondiale, Mandelia (Chari-Baguirmi)",
    "type": "emploi",
    "pays": [
-    "ET"
+    "TD"
    ],
-   "conditions_fr": "La compagnie publie en continu ses postes, dont des programmes de formation pour jeunes diplômés (élèves pilotes, techniciens de maintenance, hôtesses et stewards, finance, informatique), avec les conditions de chaque poste.",
-   "conditions_en": "The airline posts vacancies on a rolling basis, including training programmes for fresh graduates (trainee pilots, maintenance technicians, cabin crew, finance, IT), with each position's requirements.",
-   "date_limite": "",
-   "en_continu": true,
-   "lien": "https://corporate.ethiopianairlines.com/AboutEthiopian/careers/vacancies",
+   "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
+   "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
+   "date_limite": "2026-12-21",
+   "en_continu": false,
+   "lien": "https://onape.td/poste/assistant-logistique-20/",
    "source": "officielle",
-   "verifie_le": "2026-12-19",
-   "ajoute_le": "2026-12-19"
+   "verifie_le": "2026-12-20",
+   "ajoute_le": "2026-12-20"
+  },
+  {
+   "nom_fr": "Assistant MEAL (suivi, évaluation, redevabilité et apprentissage)",
+   "nom_en": "MEAL assistant (monitoring, evaluation, accountability and learning)",
+   "organisme": "INTERSOS, Goz Beïda (Sila)",
+   "type": "emploi",
+   "pays": [
+    "TD"
+   ],
+   "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
+   "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
+   "date_limite": "2027-01-02",
+   "en_continu": false,
+   "lien": "https://onape.td/poste/assistant-meal-9/",
+   "source": "officielle",
+   "verifie_le": "2026-12-20",
+   "ajoute_le": "2026-12-20"
+  },
+  {
+   "nom_fr": "Assistant MEAL (suivi, évaluation, redevabilité et apprentissage)",
+   "nom_en": "MEAL assistant (monitoring, evaluation, accountability and learning)",
+   "organisme": "INTERSOS, Bol (Lac)",
+   "type": "emploi",
+   "pays": [
+    "TD"
+   ],
+   "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
+   "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
+   "date_limite": "2027-01-02",
+   "en_continu": false,
+   "lien": "https://onape.td/poste/assistant-meal-8/",
+   "source": "officielle",
+   "verifie_le": "2026-12-20",
+   "ajoute_le": "2026-12-20"
+  },
+  {
+   "nom_fr": "Chargé de capitalisation",
+   "nom_en": "Knowledge capitalisation officer",
+   "organisme": "INTERSOS, Koukou (Sila)",
+   "type": "emploi",
+   "pays": [
+    "TD"
+   ],
+   "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
+   "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
+   "date_limite": "2027-01-02",
+   "en_continu": false,
+   "lien": "https://onape.td/poste/charge-de-capitalisation-4/",
+   "source": "officielle",
+   "verifie_le": "2026-12-20",
+   "ajoute_le": "2026-12-20"
+  },
+  {
+   "nom_fr": "Coordinateur",
+   "nom_en": "Coordinator",
+   "organisme": "ACTED Tchad, Bol (Lac)",
+   "type": "emploi",
+   "pays": [
+    "TD"
+   ],
+   "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
+   "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
+   "date_limite": "",
+   "en_continu": false,
+   "lien": "https://onape.td/poste/coordinateur-6/",
+   "source": "officielle",
+   "verifie_le": "2026-12-20",
+   "ajoute_le": "2026-12-20"
+  },
+  {
+   "nom_fr": "Chargé(e) de gestion de l'information",
+   "nom_en": "Information management officer",
+   "organisme": "Comité international pour l'aide d'urgence et le développement (CIAUD), Abéché (Ouaddaï)",
+   "type": "emploi",
+   "pays": [
+    "TD"
+   ],
+   "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
+   "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
+   "date_limite": "2026-12-23",
+   "en_continu": false,
+   "lien": "https://onape.td/poste/chargee-de-gestion-de-linformation-iom/",
+   "source": "officielle",
+   "verifie_le": "2026-12-20",
+   "ajoute_le": "2026-12-20"
+  },
+  {
+   "nom_fr": "Agent commercial (7 postes)",
+   "nom_en": "Sales agent (7 posts)",
+   "organisme": "Employeur inscrit au FNE, Yaoundé (Essos)",
+   "type": "emploi",
+   "pays": [
+    "CM"
+   ],
+   "conditions_fr": "Le contrat est un CDD pour sept postes à Yaoundé. Il faut le baccalauréat, une expérience de 24 mois est souhaitée et l'âge demandé va de 22 à 40 ans. La candidature passe par le Fonds national de l'emploi.",
+   "conditions_en": "This is a fixed-term contract for seven posts in Yaoundé. Applicants need the baccalauréat, 24 months of experience is preferred and the age range is 22 to 40. Applications go through the National Employment Fund (FNE).",
+   "date_limite": "2026-12-23",
+   "en_continu": false,
+   "lien": "https://emploi.fnecm.org/offre/J01-OE-2026-001603",
+   "source": "officielle",
+   "verifie_le": "2026-12-20",
+   "ajoute_le": "2026-12-20"
+  },
+  {
+   "nom_fr": "Commercial (2 postes)",
+   "nom_en": "Sales representative (2 posts)",
+   "organisme": "Employeur inscrit au FNE, Yaoundé (avenue Kennedy)",
+   "type": "emploi",
+   "pays": [
+    "CM"
+   ],
+   "conditions_fr": "Le contrat est un CDD pour deux postes à Yaoundé. Il faut le baccalauréat et 12 mois d'expérience, et la candidature passe par le Fonds national de l'emploi.",
+   "conditions_en": "This is a fixed-term contract for two posts in Yaoundé. Applicants need the baccalauréat and 12 months of experience, and applications go through the National Employment Fund (FNE).",
+   "date_limite": "2026-12-23",
+   "en_continu": false,
+   "lien": "https://emploi.fnecm.org/offre/J01-OE-2026-001605",
+   "source": "officielle",
+   "verifie_le": "2026-12-20",
+   "ajoute_le": "2026-12-20"
+  },
+  {
+   "nom_fr": "Community manager",
+   "nom_en": "Community manager",
+   "organisme": "Employeur inscrit au FNE, Yaoundé (Mendong)",
+   "type": "emploi",
+   "pays": [
+    "CM"
+   ],
+   "conditions_fr": "Le poste est un CDI à Yaoundé. Il faut 18 mois d'expérience dans l'animation de réseaux sociaux et avoir entre 22 et 35 ans, et la candidature passe par le Fonds national de l'emploi.",
+   "conditions_en": "This is a permanent contract in Yaoundé. Applicants need 18 months of experience running social media accounts and must be aged 22 to 35, and applications go through the National Employment Fund (FNE).",
+   "date_limite": "2026-12-21",
+   "en_continu": false,
+   "lien": "https://emploi.fnecm.org/offre/J01-OE-2026-001600",
+   "source": "officielle",
+   "verifie_le": "2026-12-20",
+   "ajoute_le": "2026-12-20"
   }
  ]
 }
