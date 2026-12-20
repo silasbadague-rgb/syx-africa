@@ -121,7 +121,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
      <div class="ce-foot">
       <div class="ce-fait"><p>${en ? `Issued in ${esc(a.lieu || '')}` : `Fait à ${esc(a.lieu || '')}`}<br>${en ? 'on ' + day(a.date, 1) : 'le ' + day(a.date)}</p><div class="ce-qr">${qr(vurl, 62, '#1C2333')}<span>${en ? 'Verification code' : 'Code de vérification'} <b style="color:#1C2333;letter-spacing:.08em">${esc(a.code || '')}</b><br>${en ? 'Scan or enter this code on syxafrica.com to check this certificate.' : 'Scannez ou saisissez ce code sur syxafrica.com pour vérifier cette attestation.'}</span></div></div>
       ${seal(yr, en, u)}
-      <div class="ce-sig"><div class="ce-sigbox">${sig}</div><b>Silas Badague Yingmon</b><span>${en ? 'Founder, SYX Africa' : 'Fondateur, SYX Africa'}</span></div>
+      <div class="ce-sig"><div class="ce-sigbox">${sig}</div><b>Silas Badagué Yingmon</b><span>${en ? 'Founder, SYX Africa' : 'Fondateur, SYX Africa'}</span></div>
      </div>
     </div>${wm ? `<div class="ce-wm" aria-hidden="true">${wm}</div>` : ''}</div>`;
   };
