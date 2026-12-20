@@ -13,5 +13,9 @@ export async function onRequestGet({request, env}) {
   if (a) return json({etat: a.statut === 'accepte' ? 'valide' : 'inactif', type: 'carte', nom: nom(a), ville: a.ville, pays: a.pays, depuis: a.accepte_le});
   const t = await env.DB.prepare('SELECT t.niveau, t.numero, t.delivree_le, t.annulee, c.prenom, c.nom, c.pays FROM attestations t JOIN comptes c ON c.id = t.compte_id WHERE t.code = ? OR t.numero = ?').bind(code, code).first();
   if (t) return json({etat: t.annulee ? 'annulee' : 'valide', type: 'attestation', niveau: t.niveau, numero: t.numero, nom: nom(t), pays: t.pays, delivree_le: t.delivree_le});
+  // Attestation de fonction d'un membre de l'équipe : seulement avec son code de vérification (aléatoire, imprimé
+  // sur l'attestation), jamais avec le numéro qui se suit : impossible de dresser la liste de l'équipe en devinant.
+  const q = await env.DB.prepare('SELECT q.poste_label, q.numero, q.debut, q.fin, q.delivree_le, q.annulee, c.prenom, c.nom, c.pays FROM attestations_equipe q JOIN comptes c ON c.id = q.compte_id WHERE q.code = ?').bind(code).first();
+  if (q) return json({etat: q.annulee ? 'annulee' : 'valide', type: 'equipe', numero: q.numero, poste: q.poste_label, nom: nom(q), pays: q.pays, debut: q.debut, fin: q.fin, delivree_le: q.delivree_le});
   return json({etat: 'inconnu'});
 }

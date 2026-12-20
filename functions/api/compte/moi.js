@@ -35,6 +35,9 @@ export async function onRequestGet({request, env}) {
       out.ambassadeur.attestations = a.results;
     }
   }
+  // Attestations de fonction : seulement celles de la personne connectée, jamais celles des autres
+  const atq = await env.DB.prepare('SELECT poste, poste_label, engagement, debut, fin, missions, lieu, numero, code, delivree_le, annulee FROM attestations_equipe WHERE compte_id = ? ORDER BY delivree_le DESC').bind(me.id).all();
+  if (atq.results.length) out.attestations_equipe = atq.results;
   const eq = await env.DB.prepare('SELECT role, rubriques, mode, poste, pays FROM equipe WHERE compte_id = ?').bind(me.id).first();
   if (eq) {
     const props = await env.DB.prepare('SELECT id, rubrique, action, apres, texte, statut, cree_le, decide_le, message FROM propositions WHERE compte_id = ? ORDER BY cree_le DESC LIMIT 60').bind(me.id).all();

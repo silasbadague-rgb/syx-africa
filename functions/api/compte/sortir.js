@@ -17,6 +17,7 @@ export async function onRequestPost({request, env}) {
       env.DB.prepare('DELETE FROM contributions WHERE compte_id = ?').bind(id),
       env.DB.prepare('DELETE FROM ambassadeurs WHERE compte_id = ?').bind(id),
       env.DB.prepare('UPDATE attestations SET annulee = 1, motif = ? WHERE compte_id = ?').bind('Compte supprimé', id),
+      env.DB.prepare('UPDATE attestations_equipe SET annulee = 1, motif = ? WHERE compte_id = ?').bind('Compte supprimé', id),
       env.DB.prepare('DELETE FROM codes WHERE email = ?').bind(me.email),
       env.DB.prepare('DELETE FROM comptes WHERE id = ?').bind(id)
     ]);

@@ -567,6 +567,7 @@ html.dark .sh h2{color:var(--ink)}
 html.dark .hero{background:linear-gradient(135deg,#142037,#0f1520)}
 html.dark .nav a.on{background:#18243d}
 </style>
+<script src="../espace/attestation-equipe.js" defer></script>
 </head>
 <body>
 <div class="app">
@@ -1079,7 +1080,7 @@ function drawMem() {
   const cand = j.ambassadeurs.filter(a => a.statut === 'candidature'), ambs = j.ambassadeurs.filter(a => a.statut === 'accepte' || a.statut === 'suspendu');
   const props = j.propositions.filter(p => p.statut === 'en_attente'), contr = j.contributions.filter(c => c.statut === 'en_attente');
   const sigs = (j.signalements || []).filter(x => x.statut === 'nouveau');
-  const tabs = [['candidatures', 'Candidatures', cand.length], ['ambassadeurs', 'Classement des ambassadeurs', 0], ['propositions', 'Propositions à valider', props.length], ['contributions', 'Actions déclarées', contr.length], ['signalements', 'Offres signalées', sigs.length], ['equipe', 'Équipe et accès', 0], ['comptes', 'Comptes', 0], ['attestations', 'Attestations', 0]];
+  const tabs = [['candidatures', 'Candidatures', cand.length], ['ambassadeurs', 'Classement des ambassadeurs', 0], ['propositions', 'Propositions à valider', props.length], ['contributions', 'Actions déclarées', contr.length], ['signalements', 'Offres signalées', sigs.length], ['equipe', 'Équipe et accès', 0], ['comptes', 'Comptes', 0], ['attequipe', 'Attestations d\'équipe', 0], ['attestations', 'Attestations ambassadeurs', 0]];
   navCntSet('membres', cand.length + props.length + contr.length + sigs.length);
   const warn = [!j.reglages.email && 'Les e-mails ne partent pas encore : ajoutez BREVO_API_KEY et MAIL_FROM dans Cloudflare. Sans eux, personne ne peut recevoir de code de connexion.',
     !j.reglages.publication && 'La publication automatique n\'est pas encore branchée : ajoutez GITHUB_TOKEN dans Cloudflare pour publier les propositions de l\'équipe en un clic.',
@@ -1088,7 +1089,7 @@ function drawMem() {
     <div class="akpis"><div class="card hl"><b>${nf(T.comptes || 0)}</b><span>comptes créés</span></div><div class="card"><b>${nf(T.nouveaux_7j || 0)}</b><span>nouveaux cette semaine</span></div><div class="card"><b>${nf(T.actifs_30j || 0)}</b><span>venus ces 30 jours</span></div><div class="card"><b>${nf(T.parraines || 0)}</b><span>inscrits par un ambassadeur</span></div><div class="card"><b>${nf(ambs.filter(a => a.statut === 'accepte').length)}</b><span>ambassadeurs actifs</span></div></div>
     <div class="mtabs">${tabs.map(([k, l, n]) => `<button type="button" data-m="${k}" class="${k === MTAB ? 'on' : ''}">${l}<span class="cnt">${n || ''}</span></button>`).join('')}</div><div id="mpane"></div>`;
   document.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { MTAB = b.dataset.m; drawMem(); });
-  ({candidatures: () => mCand(cand), ambassadeurs: () => mAmb(ambs), propositions: () => mProps(j.propositions), contributions: () => mContr(j.contributions), signalements: mSig, equipe: mEquipe, comptes: mComptes, attestations: mAtt})[MTAB]();
+  ({candidatures: () => mCand(cand), ambassadeurs: () => mAmb(ambs), propositions: () => mProps(j.propositions), contributions: () => mContr(j.contributions), signalements: mSig, equipe: mEquipe, comptes: mComptes, attequipe: mAttEq, attestations: mAtt})[MTAB]();
 }
 const act = async (body, ok) => { const [st, j] = await madmin(body); if (st === 200) { if (ok) ok(j); loadMem(); } else alert('Action impossible : ' + (j.detail || j.erreur || st)); };
 /* Avis de l'équipe (préparé par les postes dans /espace) : la décision reste la vôtre */
@@ -1195,13 +1196,14 @@ function mEquipe() {
       ${rubChecks([])}
       <div class="dec"><input id="eq-n" placeholder="Message de bienvenue (facultatif)"><button class="btn gold">Donner l'accès</button></div></form>
     ${E.length ? `<div class="card" style="padding:6px 10px"><div class="tw"><table class="mt"><tr><th>Personne</th><th>Poste</th><th>Rôle</th><th>Rubriques</th><th>Publication</th><th></th></tr>${E.map(x => `<tr><td><b>${esc(fullName(x))}</b><br><span class="muted sm">${esc(x.email)} · depuis le ${dd(x.ajoute_le)}</span></td><td>${x.poste && MEM.postes[x.poste] ? `<b>${esc(MEM.postes[x.poste].label)}</b>` : '<span class="muted">—</span>'}</td><td>${x.role === 'gestionnaire' ? 'Gestionnaire' : 'Contributeur'}</td><td class="sm">${x.rubriques.includes('*') ? '<b>Toutes</b>' : x.rubriques.map(rubLabel).map(esc).join(', ') || '<span class="muted">aucune</span>'}${x.pays ? `<br><span class="muted">fiches de ce pays seulement : ${esc(country(x.pays) || x.pays)}</span>` : ''}</td><td>${x.mode === 'directe' ? '<span class="pill warn">directe</span>' : '<span class="pill ok">avec mon accord</span>'}</td>
-      <td style="white-space:nowrap"><button class="btn line" style="padding:6px 10px;font-size:13px" data-eqe="${x.compte_id}">Modifier</button> <button class="btn no" style="padding:6px 10px;font-size:13px" data-eqx="${x.compte_id}">Retirer l'accès</button></td></tr>`).join('')}</table></div></div>` : '<div class="card empty" style="padding:22px">Personne n\'a encore d\'accès.</div>'}`;
+      <td style="white-space:nowrap"><button class="btn line" style="padding:6px 10px;font-size:13px" data-eqa="${x.compte_id}">Attestation</button> <button class="btn line" style="padding:6px 10px;font-size:13px" data-eqe="${x.compte_id}">Modifier</button> <button class="btn no" style="padding:6px 10px;font-size:13px" data-eqx="${x.compte_id}">Retirer l'accès</button></td></tr>`).join('')}</table></div></div>` : '<div class="card empty" style="padding:22px">Personne n\'a encore d\'accès.</div>'}`;
   const f = $('#eq-f');
   const desc = () => { const k = $('#eq-p').value; $('#eq-pd').textContent = k ? POSTE_D[k] || '' : ''; };
   $('#eq-p').onchange = () => { const P = MEM.postes[$('#eq-p').value]; desc(); if (!P) return; $('#eq-r').value = P.role; f.querySelectorAll('.rubs input').forEach(c => c.checked = P.rubriques.includes(c.value)); };
   f.onsubmit = e => { e.preventDefault(); const rubs = [...f.querySelectorAll('.rubs input:checked')].map(x => x.value); if (!rubs.length && !$('#eq-p').value) return alert('Choisissez un poste ou cochez au moins une rubrique.');
     act({quoi: 'equipe', email: $('#eq-e').value, poste: $('#eq-p').value, role: $('#eq-r').value, mode: $('#eq-m').value, rubriques: rubs, message: $('#eq-n').value}, () => alert('Accès enregistré.')); };
   $('#mpane').onclick = e => { const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.eqa) { AEQ_PICK = +b.dataset.eqa; MTAB = 'attequipe'; drawMem(); return; }
     if (b.dataset.eqx && confirm('Retirer l\'accès de cette personne ?')) act({quoi: 'equipe', decision: 'retirer', id: +b.dataset.eqx});
     if (b.dataset.eqe) { const x = E.find(z => z.compte_id === +b.dataset.eqe); $('#eq-e').value = x.email; $('#eq-p').value = x.poste || ''; desc(); $('#eq-r').value = x.role; $('#eq-m').value = x.mode; f.querySelectorAll('.rubs input').forEach(c => c.checked = x.rubriques.includes(c.value)); f.scrollIntoView({block: 'center'}); } };
 }
@@ -1236,6 +1238,87 @@ function mAtt() {
   const A = MEM.attestations;
   $('#mpane').innerHTML = A.length ? `<div class="card" style="padding:6px 10px"><table class="mt"><tr><th>Numéro</th><th>Ambassadeur</th><th>Niveau</th><th>Code</th><th>Délivrée le</th><th></th></tr>${A.map(x => `<tr><td>${esc(x.numero)}</td><td>${esc(fullName(x))}</td><td>${x.niveau}</td><td>${esc(x.code)}</td><td>${dd(x.delivree_le)}</td><td>${x.annulee ? `<span class="pill bad">annulée</span> <span class="sm muted">${esc(x.motif || '')}</span>` : `<button class="btn no" style="padding:6px 10px;font-size:13px" data-ax="${x.id}">Annuler</button>`}</td></tr>`).join('')}</table></div>` : '<div class="card empty" style="padding:22px">Aucune attestation délivrée. Elles se délivrent depuis le classement des ambassadeurs, quand un niveau est atteint.</div>';
   $('#mpane').onclick = e => { const b = e.target.closest('[data-ax]'); if (!b) return; const m = prompt('Motif de l\'annulation (visible lors de la vérification) :', 'Abus constaté'); if (m !== null) act({quoi: 'attestation', decision: 'annuler', id: +b.dataset.ax, message: m}); };
+}
+/* Attestations de fonction de l'équipe : préparer, voir l'aperçu, délivrer, imprimer, annuler.
+   La personne retrouve la sienne, et seulement la sienne, dans son espace privé (« Mon attestation »). */
+let AEQ_PICK = null, AEQ_VIEW = null, AEQ_EN = false;
+const aeqSig = () => { try { return localStorage.getItem('syx-signature') || ''; } catch (e) { return ''; } };
+const aeqIso = ms => { const d = new Date(ms); return isNaN(d) ? '' : isoDay(d); };
+const isoDay = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const aeqPer = x => x.fin ? `du ${dd(new Date(x.debut + 'T12:00:00'))} au ${dd(new Date(x.fin + 'T12:00:00'))}` : `depuis le ${dd(new Date(x.debut + 'T12:00:00'))}`;
+const aeqData = x => ({numero: x.numero, code: x.code, nom: fullName(x), poste: x.poste || '', poste_label: x.poste_label, engagement: x.engagement, debut: x.debut, fin: x.fin || '', missions: x.missions || '', lieu: x.lieu || '', date: aeqIso(x.delivree_le)});
+function mAttEq() {
+  const E = MEM.equipe || [], A = MEM.attestations_equipe || [], P = MEM.postes || {}, AE = window.SYXAttEquipe;
+  if (!AE) { $('#mpane').innerHTML = '<div class="card empty" style="padding:22px">Le modèle d\'attestation n\'a pas pu se charger. Actualisez la page.</div>'; return; }
+  const lieu0 = (() => { try { return localStorage.getItem('syx-att-lieu') || ''; } catch (e) { return ''; } })();
+  $('#mpane').innerHTML = `<form class="card mc" id="aq-f"><h3>Délivrer une attestation de fonction</h3>
+      <p class="meta">Choisissez un membre de l'équipe : son poste et sa date d'arrivée se remplissent tout seuls. L'aperçu se met à jour pendant que vous écrivez. Une fois délivrée, la personne reçoit un e-mail et retrouve son attestation dans son espace privé, rubrique « Mon attestation », où elle peut l'enregistrer en PDF. Personne d'autre ne la voit.</p>
+      ${E.length ? '' : '<div class="warnb">Personne n\'est encore dans l\'équipe. Donnez d\'abord un poste dans l\'onglet « Équipe et accès ».</div>'}
+      <div class="mf"><select id="aq-c" required><option value="">Membre de l'équipe…</option>${E.map(x => `<option value="${x.compte_id}">${esc(fullName(x) || x.email)}${x.poste && P[x.poste] ? ' · ' + esc(P[x.poste].label) : ''}</option>`).join('')}</select>
+      <select id="aq-p">${Object.entries(P).map(([k, p]) => `<option value="${k}">${esc(p.label)}</option>`).join('')}<option value="">Autre poste (à écrire)</option></select>
+      <input id="aq-pl" placeholder="Intitulé du poste" hidden>
+      <select id="aq-g"><option value="benevole">À titre bénévole</option><option value="stage">Dans le cadre d'un stage</option><option value="autre">Sans précision</option></select></div>
+      <div class="mf" style="align-items:center"><label class="sm" style="display:grid;gap:3px;flex:1;min-width:180px">Début<input type="date" id="aq-d" required></label>
+      <label class="sm" style="display:grid;gap:3px;flex:1;min-width:180px">Fin<input type="date" id="aq-fi"></label>
+      <label class="sm" style="flex:1;min-width:180px;display:flex;gap:6px;align-items:center"><input type="checkbox" id="aq-en" checked style="min-width:0;flex:none"> Toujours en poste (pas de date de fin)</label>
+      <label class="sm" style="display:grid;gap:3px;flex:1;min-width:180px">Fait à<input id="aq-l" value="${esc(lieu0)}" placeholder="Ville où vous signez" required></label></div>
+      <div class="dec" style="margin-top:0"><textarea id="aq-m" rows="2" placeholder="Principales missions"></textarea></div>
+      <div class="dec"><input id="aq-msg" placeholder="Mot joint à l'e-mail (facultatif)"><button class="btn gold" type="submit">Délivrer l'attestation</button><button class="btn line" type="button" id="aq-pr">Imprimer l'aperçu</button></div>
+    </form>
+    <div class="card mc"><div style="display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap"><h3 id="aq-vt">Aperçu</h3>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><div class="seg" id="aq-lg"><button type="button" data-lg="fr" class="${AEQ_EN ? '' : 'on'}">Français</button><button type="button" data-lg="en" class="${AEQ_EN ? 'on' : ''}">English</button></div>
+      <label class="btn line" style="margin:0">${aeqSig() ? 'Changer ma signature' : 'Ajouter ma signature'}<input type="file" id="aq-sig" accept="image/*" hidden></label>${aeqSig() ? '<button class="btn line" type="button" id="aq-sigx">Retirer la signature</button>' : ''}
+      <button class="btn line" type="button" id="aq-back" ${AEQ_VIEW ? '' : 'hidden'}>Revenir à l'aperçu</button><button class="btn gold" type="button" id="aq-vp" ${AEQ_VIEW ? '' : 'hidden'}>Imprimer ou enregistrer en PDF</button></div></div>
+      <p class="meta" id="aq-vm">Votre signature (image) reste dans ce navigateur : elle s'imprime sur vos exemplaires, jamais publiée. L'exemplaire du membre porte la mention « Délivrée électroniquement » et un code de vérification.</p>
+      <div id="aq-box"></div></div>
+    <h3 style="margin:22px 0 10px;font-size:16px">Attestations délivrées</h3>
+    ${A.length ? `<div class="card" style="padding:6px 10px"><div class="tw"><table class="mt"><tr><th>Numéro</th><th>Personne</th><th>Poste</th><th>Période</th><th>Délivrée le</th><th></th></tr>${A.map(x => `<tr><td><b>${esc(x.numero)}</b><br><span class="muted sm">code ${esc(x.code)}</span></td><td>${esc(fullName(x))}<br><span class="muted sm">${esc(x.email || '')}</span></td><td>${esc(x.poste_label)}</td><td class="sm">${aeqPer(x)}</td><td>${dd(x.delivree_le)}</td>
+      <td style="white-space:nowrap">${x.annulee ? `<span class="pill bad">annulée</span> <span class="sm muted">${esc(x.motif || '')}</span> ` : ''}<button class="btn line" style="padding:6px 10px;font-size:13px" data-aqv="${x.id}">Voir</button> <button class="btn line" style="padding:6px 10px;font-size:13px" data-aqp="${x.id}">PDF</button>${x.annulee ? '' : ` <button class="btn no" style="padding:6px 10px;font-size:13px" data-aqx="${x.id}">Annuler</button>`}</td></tr>`).join('')}</table></div></div>`
+      : '<div class="card empty" style="padding:22px">Aucune attestation d\'équipe délivrée pour l\'instant.</div>'}`;
+  const f = $('#aq-f'), mis = () => (AE.MISSIONS[$('#aq-p').value] || AE.MISSIONS[''])[0];
+  let misTouched = false;
+  const form = () => { const c = E.find(x => x.compte_id === +$('#aq-c').value) || {}, k = $('#aq-p').value;
+    return {numero: 'SYX-EQ-' + new Date().getFullYear() + '-APERCU', code: 'APERCU', nom: fullName(c) || 'Prénom Nom', poste: k, poste_label: k ? P[k].label : $('#aq-pl').value.trim() || 'Intitulé du poste',
+      engagement: $('#aq-g').value, debut: $('#aq-d').value || isoDay(new Date()), fin: $('#aq-en').checked ? '' : $('#aq-fi').value, missions: $('#aq-m').value.trim(), lieu: $('#aq-l').value.trim(), date: isoDay(new Date())}; };
+  const show = () => { const x = AEQ_VIEW && A.find(z => z.id === AEQ_VIEW);
+    $('#aq-vt').textContent = x ? `Attestation ${x.numero} · ${fullName(x)}` : 'Aperçu';
+    $('#aq-back').hidden = $('#aq-vp').hidden = !x;
+    AE.mount($('#aq-box'), x ? aeqData(x) : form(), x ? {en: AEQ_EN, sig: aeqSig(), esign: !aeqSig(), annulee: !!x.annulee} : {en: AEQ_EN, apercu: true, sig: aeqSig()}); };
+  const pick = id => { const c = E.find(x => x.compte_id === +id); $('#aq-c').value = c ? c.compte_id : '';
+    if (c) { $('#aq-p').value = c.poste && P[c.poste] ? c.poste : ''; $('#aq-d').value = aeqIso(c.ajoute_le); if (!$('#aq-l').value && c.c_ville) $('#aq-l').value = c.c_ville; }
+    $('#aq-pl').hidden = !!$('#aq-p').value; if (!misTouched) $('#aq-m').value = mis(); AEQ_VIEW = null; show(); };
+  $('#aq-m').value = mis();
+  $('#aq-c').onchange = () => pick($('#aq-c').value);
+  $('#aq-p').onchange = () => { $('#aq-pl').hidden = !!$('#aq-p').value; if (!misTouched) $('#aq-m').value = mis(); AEQ_VIEW = null; show(); };
+  $('#aq-m').oninput = () => { misTouched = true; };
+  $('#aq-en').onchange = () => { $('#aq-fi').disabled = $('#aq-en').checked; if ($('#aq-en').checked) $('#aq-fi').value = ''; };
+  $('#aq-fi').disabled = true;
+  f.oninput = () => { if ($('#aq-fi').value && $('#aq-en').checked) { $('#aq-en').checked = false; $('#aq-fi').disabled = false; } AEQ_VIEW = null; show(); };
+  f.onchange = f.oninput;
+  $('#aq-lg').onclick = e => { const b = e.target.closest('[data-lg]'); if (!b) return; AEQ_EN = b.dataset.lg === 'en'; $('#aq-lg').querySelectorAll('button').forEach(z => z.classList.toggle('on', z === b)); show(); };
+  $('#aq-sig').onchange = e => { const file = e.target.files && e.target.files[0]; e.target.value = ''; if (!file) return; const r = new FileReader(); r.onload = () => { try { localStorage.setItem('syx-signature', r.result); } catch (x) {} mAttEq(); }; r.readAsDataURL(file); };
+  if ($('#aq-sigx')) $('#aq-sigx').onclick = () => { try { localStorage.removeItem('syx-signature'); } catch (x) {} mAttEq(); };
+  $('#aq-pr').onclick = () => AE.print(form(), {en: AEQ_EN, apercu: true, sig: aeqSig()}, 'Apercu-attestation-SYX');
+  $('#aq-back').onclick = () => { AEQ_VIEW = null; show(); };
+  const prt = x => AE.print(aeqData(x), {en: AEQ_EN, sig: aeqSig(), esign: !aeqSig(), annulee: !!x.annulee}, (AEQ_EN ? 'SYX-certificate-' : 'SYX-attestation-') + x.numero);
+  $('#aq-vp').onclick = () => { const x = A.find(z => z.id === AEQ_VIEW); if (x) prt(x); };
+  f.onsubmit = e => { e.preventDefault(); const a = form(), c = E.find(x => x.compte_id === +$('#aq-c').value);
+    if (!c) return alert('Choisissez la personne.');
+    if (!a.poste && !$('#aq-pl').value.trim()) return alert('Écrivez l\'intitulé du poste.');
+    if (!$('#aq-d').value) return alert('Indiquez la date de début.');
+    if (!$('#aq-en').checked && !$('#aq-fi').value) return alert('Indiquez la date de fin, ou cochez « Toujours en poste ».');
+    if (a.fin && a.fin < a.debut) return alert('La date de fin est avant la date de début.');
+    if (!a.lieu) return alert('Indiquez la ville où vous signez (« Fait à »).');
+    try { localStorage.setItem('syx-att-lieu', a.lieu); } catch (x) {}
+    if (!confirm(`Délivrer l'attestation de ${fullName(c)} (${a.poste_label}, ${a.fin ? 'du ' + a.debut + ' au ' + a.fin : 'depuis le ' + a.debut}) ?\n\nLa personne reçoit un e-mail et la retrouve dans son espace privé.`)) return;
+    act({quoi: 'attestation_equipe', decision: 'delivrer', id: c.compte_id, poste: a.poste, poste_label: a.poste_label, engagement: a.engagement, debut: a.debut, fin: a.fin, missions: a.missions === mis() ? '' : a.missions, lieu: a.lieu, message: $('#aq-msg').value},
+      j => { AEQ_PICK = null; AEQ_VIEW = j.id || null; alert(`Attestation ${j.numero} délivrée. Elle s'affiche maintenant ci-dessous et dans l'espace de la personne.`); }); };
+  $('#mpane').onclick = e => { const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.aqv) { AEQ_VIEW = +b.dataset.aqv; show(); $('#aq-box').scrollIntoView({block: 'center', behavior: 'smooth'}); }
+    if (b.dataset.aqp) { const x = A.find(z => z.id === +b.dataset.aqp); if (x) prt(x); }
+    if (b.dataset.aqx) { const m = prompt('Motif de l\'annulation (montré lors d\'une vérification) :', 'Annulée par le fondateur'); if (m !== null) act({quoi: 'attestation_equipe', decision: 'annuler', id: +b.dataset.aqx, message: m}); } };
+  if (AEQ_PICK) pick(AEQ_PICK); else show();
+  AEQ_PICK = null;
 }
 function dl(name, rows) {
   const s = '\ufeff' + rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(';')).join('\r\n');

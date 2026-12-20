@@ -284,6 +284,7 @@ fieldset{border:0;padding:0;margin:16px 0 0}legend{font-weight:600;font-size:14p
 table.kv td:first-child{color:var(--soft);font-size:13px;width:34%;vertical-align:top}table.kv del{color:var(--bad)}
 .posteb{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:0 0 14px;padding:14px 16px}.posteb b{display:block}
 </style>
+<script src="attestation-equipe.js" defer></script>
 </head>
 <body>
 <header class="top"><div class="in"><a href="../"><img src="../logo-syx-africa.svg" alt="SYX Africa"></a><div><b>SYX Africa</b><br><span id="t-top">Mon espace</span></div><div class="sp"></div>
@@ -448,6 +449,7 @@ const IC = {
   ext: 'M14 4h6v6M20 4l-9 9M18 14v6H4V6h6',
   check: 'M5 12l5 5L20 7',
   plus: 'M12 5v14M5 12h14',
+  cert: 'M6 3h8l4 4v6M6 3v18h6M9 9h6M9 13h4M17 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
   arrow: 'M5 12h14M13 6l6 6-6 6'
 };
 const ico = (k, s = 20) => `<svg class="ico" width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[k]}"/></svg>`;
@@ -528,6 +530,7 @@ const NAV = () => {
     ['ambassadeur', 'award', t('Ambassadeur', 'Ambassador')]
   ];
   if (ME.equipe && ME.equipe.poste) L.push(['poste', 'team', t('Mon poste', 'My role')]);
+  if ((ME.attestations_equipe || []).length) L.push(['attestation', 'cert', t('Mon attestation', 'My certificate')]);
   if (ME.equipe && ME.equipe.rubriques.length) L.push(['equipe', 'edit', t('Mettre à jour le site', 'Update the site')]);
   L.push(['parametres', 'gear', t('Paramètres', 'Settings')]);
   return L;
@@ -561,7 +564,7 @@ function render() {
   $('#out2').onclick = $('#out3').onclick = () => $('#out').click();
   $('#more').onclick = () => $('#sheet').classList.remove('hide');
   $('#sheet').onclick = e => { if (e.target.id === 'sheet') $('#sheet').classList.add('hide'); };
-  ({accueil: paneAccueil, 'pour-vous': panePourVous, favoris: paneFavoris, candidatures: paneCand, alertes: paneAlertes, profil: paneProfil, ambassadeur: paneAmbWrap, poste: panePoste, equipe: paneEquipe, parametres: paneParam})[TAB]();
+  ({accueil: paneAccueil, 'pour-vous': panePourVous, favoris: paneFavoris, candidatures: paneCand, alertes: paneAlertes, profil: paneProfil, ambassadeur: paneAmbWrap, poste: panePoste, attestation: paneAttestation, equipe: paneEquipe, parametres: paneParam})[TAB]();
   // Les clics sur les liens internes (data-go) restent dans l'espace
   $('#pane').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b && $('#pane').contains(b)) { e.preventDefault(); go(b.dataset.go); } });
 }
@@ -943,6 +946,32 @@ function editorItem(R, i) {
   };
 }
 
+/* ===== Mon attestation : l'attestation de fonction délivrée par le fondateur (api/compte/moi).
+   Privée : seule la personne connectée la voit ici, et l'enregistre en PDF. ===== */
+let ATTSEL = '';
+const myAtts = () => ME.attestations_equipe || [];
+const attBanner = () => { const A = myAtts().filter(x => !x.annulee); if (!A.length) return '';
+  return `<div class="card posteb"><div>${ico('cert', 22)}</div><div style="flex:1"><b>${t('Votre attestation de fonction est disponible', 'Your certificate of service is available')}</b><span class="sm muted">${esc(A[0].numero)} · ${t('délivrée le', 'issued on')} ${fmtD(A[0].delivree_le)}</span></div><button class="btn gold" data-go="attestation">${t('Voir mon attestation', 'See my certificate')}</button></div>`; };
+function paneAttestation() {
+  const A = myAtts(), AE = window.SYXAttEquipe, c = ME.compte;
+  const x = A.find(z => z.numero === ATTSEL) || A.find(z => !z.annulee) || A[0];
+  $('#pane').innerHTML = head(t('Mon attestation', 'My certificate'), t('Votre attestation de fonction dans l’équipe SYX Africa, délivrée par le fondateur. Elle n’est visible que par vous : enregistrez-la en PDF pour la joindre à un CV ou à une candidature.', 'Your certificate of service in the SYX Africa team, issued by the founder. Only you can see it: save it as a PDF to attach it to a CV or an application.'))
+    + (!x ? `<div class="card pad empty">${t('Aucune attestation pour l’instant.', 'No certificate yet.')}</div>` : `<div class="card pad">
+      ${A.length > 1 ? `<p><label class="sm">${t('Attestation', 'Certificate')} <select id="att-s">${A.map(z => `<option value="${esc(z.numero)}"${z === x ? ' selected' : ''}>${esc(z.numero)} · ${esc(z.poste_label)}${z.annulee ? ' (' + t('annulée', 'revoked') + ')' : ''}</option>`).join('')}</select></label></p>` : ''}
+      ${x.annulee ? `<p class="msg on bad">${t('Cette attestation a été annulée par le fondateur. Elle n’est plus valable.', 'This certificate has been revoked by the founder. It is no longer valid.')}</p>` : ''}
+      <div id="att-box" style="margin:6px 0 14px"></div>
+      ${x.annulee ? '' : `<p style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0"><button class="btn gold" id="att-pdf">${t('Télécharger en PDF', 'Download as PDF')}</button><a class="btn line" href="../?verif=${encodeURIComponent(x.code)}#verifier-amb" target="_blank" rel="noopener">${t('Voir la page de vérification', 'See the verification page')}</a></p>
+      <p class="sm muted" style="margin-top:10px">${t('Dans la fenêtre qui s’ouvre, choisissez « Enregistrer au format PDF » (sur téléphone : Partager, puis Imprimer ou Enregistrer en PDF), en orientation paysage.', 'In the window that opens, choose “Save as PDF” (on a phone: Share, then Print or Save as PDF), in landscape.')}
+      ${t('Code de vérification :', 'Verification code:')} <b>${esc(x.code)}</b>. ${t('Toute personne à qui vous montrez l’attestation peut vérifier qu’elle est authentique avec ce code. Ne le publiez pas ailleurs.', 'Anyone you show the certificate to can check it is genuine with this code. Do not post it elsewhere.')}</p>`}</div>`);
+  if (!x) return;
+  const data = {numero: x.numero, code: x.code, nom: [c.prenom, c.nom].filter(Boolean).join(' '), poste: x.poste || '', poste_label: x.poste_label, engagement: x.engagement, debut: x.debut, fin: x.fin || '', missions: x.missions || '', lieu: x.lieu || '', date: new Date(x.delivree_le).toISOString().slice(0, 10)};
+  const o = {en: lang === 'en', esign: true, annulee: !!x.annulee};
+  const draw = () => { if (window.SYXAttEquipe) window.SYXAttEquipe.mount($('#att-box'), data, o); else $('#att-box').innerHTML = `<div class="empty">${t('Chargement…', 'Loading…')}</div>`; };
+  if (AE) draw(); else window.addEventListener('load', draw, {once: true});
+  if ($('#att-s')) $('#att-s').onchange = e => { ATTSEL = e.target.value; paneAttestation(); };
+  if ($('#att-pdf')) $('#att-pdf').onclick = () => window.SYXAttEquipe && window.SYXAttEquipe.print(data, o, (lang === 'en' ? 'SYX-certificate-' : 'SYX-attestation-') + x.numero);
+}
+
 /* ===== Espace équipe : le tableau de bord de chaque poste (« Mon poste ») =====
    La personne prépare le travail et donne son avis ; le fondateur garde la décision finale dans /admin.
    Les données viennent de /api/equipe/poste (selon le poste) et des fichiers data/ du site. */
@@ -971,7 +1000,7 @@ const editBtn = (rub, i, label) => canEdit(rub) ? `<button class="btn line" data
 
 async function panePoste() {
   const E = ME.equipe;
-  $('#pane').innerHTML = head(esc(E.poste_label || ''), esc(t(...(POSTE_TXT[E.poste] || ['', '']))) + ' ' + t('Vous préparez et donnez votre avis ; le fondateur garde la décision finale.', 'You prepare and give your opinion; the founder keeps the final decision.'), `<button class="btn line" id="p-rl">${t('Actualiser', 'Refresh')}</button>`) + `<div id="pp"><div class="card pad empty">${t('Chargement…', 'Loading…')}</div></div>`;
+  $('#pane').innerHTML = head(esc(E.poste_label || ''), esc(t(...(POSTE_TXT[E.poste] || ['', '']))) + ' ' + t('Vous préparez et donnez votre avis ; le fondateur garde la décision finale.', 'You prepare and give your opinion; the founder keeps the final decision.'), `<button class="btn line" id="p-rl">${t('Actualiser', 'Refresh')}</button>`) + attBanner() + `<div id="pp"><div class="card pad empty">${t('Chargement…', 'Loading…')}</div></div>`;
   $('#p-rl').onclick = () => { PST = null; Object.keys(DATAF).forEach(k => delete DATAF[k]); panePoste(); };
   await loadRubs();
   if (!PST) {

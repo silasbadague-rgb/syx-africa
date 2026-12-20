@@ -9,7 +9,7 @@ export async function onRequestGet({request, env}) {
   const deny = adminCheck(request, env); if (deny) return deny;
   await ensureOrg(env.DB);
   const t = now(), DB = env.DB;
-  const [tot, cats, pays, recents, ambs, contribs, atts, equipe, props, avis, sigs] = await DB.batch([
+  const [tot, cats, pays, recents, ambs, contribs, atts, equipe, props, avis, sigs, atteq] = await DB.batch([
     DB.prepare(`SELECT COUNT(*) AS comptes, SUM(cree_le > ?) AS nouveaux_7j, SUM(derniere_visite > ?) AS actifs_30j, SUM(ref IS NOT NULL) AS parraines FROM comptes`).bind(t - 7 * 864e5, t - 30 * 864e5),
     DB.prepare('SELECT categorie, COUNT(*) AS n FROM comptes GROUP BY categorie ORDER BY n DESC'),
     DB.prepare('SELECT pays, COUNT(*) AS n FROM comptes WHERE pays IS NOT NULL GROUP BY pays ORDER BY n DESC LIMIT 15'),
@@ -19,11 +19,13 @@ export async function onRequestGet({request, env}) {
     DB.prepare('SELECT a.*, c.prenom, c.nom, c.email, c.pays, c.ville FROM ambassadeurs a JOIN comptes c ON c.id = a.compte_id ORDER BY a.candidate_le DESC'),
     DB.prepare('SELECT k.*, c.prenom, c.nom FROM contributions k JOIN comptes c ON c.id = k.compte_id ORDER BY k.cree_le DESC LIMIT 300'),
     DB.prepare('SELECT t.*, c.prenom, c.nom FROM attestations t JOIN comptes c ON c.id = t.compte_id ORDER BY t.delivree_le DESC'),
-    DB.prepare('SELECT e.*, c.prenom, c.nom, c.email FROM equipe e JOIN comptes c ON c.id = e.compte_id ORDER BY e.ajoute_le DESC'),
+    DB.prepare('SELECT e.*, c.prenom, c.nom, c.email, c.ville AS c_ville, c.pays AS c_pays FROM equipe e JOIN comptes c ON c.id = e.compte_id ORDER BY e.ajoute_le DESC'),
     DB.prepare('SELECT p.*, c.prenom, c.nom, c.email FROM propositions p JOIN comptes c ON c.id = p.compte_id ORDER BY (p.statut = \'en_attente\') DESC, p.cree_le DESC LIMIT 200'),
     // Avis de l'équipe sur ce qui attend une décision, et offres signalées par les visiteurs
     DB.prepare('SELECT a.cible, a.cible_id, a.avis, a.note, a.cree_le, c.prenom, c.nom, e.poste FROM avis a JOIN comptes c ON c.id = a.compte_id LEFT JOIN equipe e ON e.compte_id = a.compte_id WHERE a.cree_le > ? ORDER BY a.cree_le').bind(t - 120 * 864e5),
-    DB.prepare('SELECT id, page, titre, lien, motif, detail, contact, statut, cree_le, decide_le, message FROM signalements ORDER BY (statut = \'nouveau\') DESC, cree_le DESC LIMIT 200')
+    DB.prepare('SELECT id, page, titre, lien, motif, detail, contact, statut, cree_le, decide_le, message FROM signalements ORDER BY (statut = \'nouveau\') DESC, cree_le DESC LIMIT 200'),
+    // Attestations de fonction de l'équipe
+    DB.prepare('SELECT q.*, c.prenom, c.nom, c.email, c.ville, c.pays FROM attestations_equipe q JOIN comptes c ON c.id = q.compte_id ORDER BY q.delivree_le DESC')
   ]);
   const rules = await ambRules(env, request);
   const ambassadeurs = [];
@@ -41,7 +43,7 @@ export async function onRequestGet({request, env}) {
   }
   return json({etat: 'ok', reglages: {email: canMail(env), publication: canPublish(env), admin_email: !!env.ADMIN_EMAIL},
     total: tot.results[0] || {}, categories: cats.results, pays: pays.results, comptes: recents.results, ambassadeurs,
-    contributions: contribs.results, attestations: atts.results, niveaux: rules.niveaux || [],
+    contributions: contribs.results, attestations: atts.results, attestations_equipe: atteq.results, niveaux: rules.niveaux || [],
     equipe: equipe.results.map(e => ({...e, rubriques: JSON.parse(e.rubriques || '[]')})), propositions: props.results,
     avis: avis.results, signalements: sigs.results, postes: Object.fromEntries(Object.entries(POSTES).map(([k, p]) => [k, {label: p.label, role: p.role, rubriques: p.rubriques}]))});
 }
