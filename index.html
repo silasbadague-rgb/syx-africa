@@ -363,8 +363,8 @@ footer .ft-bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10p
 .tick{background:#eef3fa;border-bottom:1px solid #d6e0ee;font-size:14px;overflow:hidden}.tick .w{display:flex;align-items:center;gap:14px;padding-block:9px}.tick b{flex:none;color:#102653;text-transform:uppercase;letter-spacing:.06em;font-size:12px}.tick .vp{overflow:hidden;flex:1;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}.tick .tr{display:flex;gap:36px;width:max-content}.tick a{color:var(--ink);text-decoration:none;white-space:nowrap}.tick a:hover{text-decoration:underline}.tick a i{font-style:normal;font-weight:700;color:#102653;margin-left:6px}
 .row,.jl a,.idx a,.team>div,.perks li{transition:background-color .2s ease,transform .2s ease,box-shadow .2s ease}
 @media (hover:hover){.row:hover{background:#f6f9fd}.jl a:hover,.team>div:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(16,38,83,.10)}.idx a:hover{background:#f6f9fd}.btn{transition:transform .15s ease,box-shadow .15s ease}.btn:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(16,38,83,.18)}}
-@media (prefers-reduced-motion:no-preference){.rv{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}.rv.in{opacity:1;transform:none}.tick .tr{animation:tk 45s linear infinite}.tick:hover .tr,.tick:focus-within .tr{animation-play-state:paused}@keyframes tk{to{transform:translateX(-50%)}}}
-@media (prefers-reduced-motion:reduce){.tick .tr{animation:tk 90s linear infinite}.tick:hover .tr,.tick:focus-within .tr{animation-play-state:paused}@keyframes tk{to{transform:translateX(-50%)}}}
+@media (prefers-reduced-motion:no-preference){.rv{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}.rv.in{opacity:1;transform:none}.tick .tr{animation:tk var(--dur,300s) linear infinite}.tick:hover .tr,.tick:focus-within .tr{animation-play-state:paused}@keyframes tk{to{transform:translateX(-50%)}}}
+@media (prefers-reduced-motion:reduce){.tick .tr{animation:tk calc(var(--dur,300s) * 2) linear infinite}.tick:hover .tr,.tick:focus-within .tr{animation-play-state:paused}@keyframes tk{to{transform:translateX(-50%)}}}
 /* annuaire des écoles */
 .eband{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}
 .etabs{display:flex;gap:6px;overflow-x:auto;border-bottom:1px solid #d6deea;margin-top:8px;scrollbar-width:none}
@@ -613,7 +613,7 @@ footer .ft-bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10p
 .nt-l i{width:8px;height:8px;border-radius:50%;background:#102653;animation:ntp 1.6s ease-in-out infinite}
 @keyframes ntp{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
 .nt-vp{flex:1;min-width:0;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 3%,#000 95%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 95%,transparent)}
-.nt-tr{display:flex;width:max-content;animation:ntk var(--dur,80s) linear infinite;will-change:transform}
+.nt-tr{display:flex;width:max-content;animation:ntk var(--dur,300s) linear infinite;will-change:transform}
 .nt:hover .nt-tr,.nt:focus-within .nt-tr,.nt.hold .nt-tr{animation-play-state:paused}
 .nt-g{display:flex;align-items:center}
 @keyframes ntk{to{transform:translateX(-50%)}}
@@ -626,9 +626,9 @@ footer .ft-bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10p
 .nt-t{font-weight:600}
 .nt-s{flex:none;width:7px;height:7px;margin:0 6px 0 22px;background:#DDA52B;transform:rotate(45deg);border-radius:1px}
 @media(max-width:640px){.nt{border-radius:12px;margin:0 0 16px}.nt-l{padding:0 12px;font-size:11px}.nt-l::after{display:none}.nt-i{padding:13px 2px 13px 16px;font-size:16.5px;gap:8px}.nt-d{display:none}.nt-s{margin-left:16px}}
-@media(prefers-reduced-motion:reduce){.nt-tr{animation-duration:calc(var(--dur,80s) * 2)}.nt-l i{animation:none}}
-body.lite .nt-tr,body.lite .tick .tr{animation-name:ntk!important;animation-duration:var(--dur,80s)!important;animation-iteration-count:infinite!important;animation-timing-function:linear!important}
-body.lite .tick .tr{animation-name:tk!important;animation-duration:60s!important}
+@media(prefers-reduced-motion:reduce){.nt-tr{animation-duration:calc(var(--dur,300s) * 2)}.nt-l i{animation:none}}
+body.lite .nt-tr,body.lite .tick .tr{animation-name:ntk!important;animation-duration:var(--dur,300s)!important;animation-iteration-count:infinite!important;animation-timing-function:linear!important}
+body.lite .tick .tr{animation-name:tk!important}
 
 /* ===== Aide ===== */
 .hdr-help{display:inline-flex;align-items:center;gap:6px}
@@ -1100,7 +1100,7 @@ footer #share:hover{background:#DDA52B!important;color:#102653!important;border-
 
 #otick{background:linear-gradient(90deg,#fff8e8,#fdf1d8);border-bottom:1px solid #f1d9a6;border-top:1px solid #f1d9a6}
 #otick b{color:#8a5600}
-#otick .tr{animation:tk var(--dur,80s) linear infinite}
+#otick .tr{animation:tk var(--dur,300s) linear infinite}
 #otick:hover .tr,#otick:focus-within .tr,#otick.held .tr{animation-play-state:paused}
 #otick a{display:inline-flex;align-items:center;gap:6px}
 #otick a .flag{width:18px;height:auto}
@@ -1698,7 +1698,7 @@ body.lite .rb .rb-lg{display:none}
 .mur-v{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
 .mur-t{display:flex;width:max-content}.mur-t>div{display:flex;gap:14px;padding-right:14px}
 .mur-t span{display:flex;align-items:center;justify-content:center;width:92px;height:76px;background:#fff;border:1px solid #dfe5ee;border-radius:8px}.mur-t img{display:block;width:56px;height:56px;object-fit:contain}
-@media(prefers-reduced-motion:no-preference){.mur-t{animation:ntk 70s linear infinite}.mur-v:hover .mur-t{animation-play-state:paused}}
+@media(prefers-reduced-motion:no-preference){.mur-t{animation:ntk var(--dur,120s) linear infinite}.mur-v:hover .mur-t{animation-play-state:paused}}
 @media(prefers-reduced-motion:reduce){.mur-v{overflow-x:auto}.caf-m [data-k]{transition:none!important}}
 body.lite .mur{display:none}body.lite .caf-m [data-k]{transition:none!important}
 /* carte : fond clair, comme un atlas */
@@ -4686,8 +4686,14 @@ const drawNT = () => {
   box.hidden = !L.length; if (!L.length) return;
   const one = L.map(n => { const rub = n[6] || 'eco'; return `<a class="nt-i r-${rub}" href="${esc(n[5])}" target="_blank" rel="noopener"><span class="nt-r">${esc((NRUB[rub] || NRUB.eco)[k])}</span><span class="nt-d">${esc(T(n[0]))}</span><span class="nt-t">${esc(T(n[2]))}</span></a>`; }).join('<span class="nt-s" aria-hidden="true"></span>');
   tr.innerHTML = `<div class="nt-g">${one}<span class="nt-s" aria-hidden="true"></span></div><div class="nt-g" aria-hidden="true">${one.replace(/<a /g, '<a tabindex="-1" ')}<span class="nt-s"></span></div>`;
-  requestAnimationFrame(() => { const w = tr.firstElementChild ? tr.firstElementChild.scrollWidth : 2000; tr.style.setProperty('--dur', Math.max(60, Math.round(w / 30)) + 's'); });
 };
+/* Vitesse des messages qui défilent, en pixels par seconde : baisser le nombre pour ralentir.
+   La durée suit la largeur réelle du contenu, donc la vitesse reste la même quand on ajoute des offres ou des actualités. */
+const VIT_TEXTE = 35, VIT_LOGOS = 20;
+if ('ResizeObserver' in window) {
+  const ro = new ResizeObserver(es => es.forEach(({target: tr}) => { const w = tr.offsetWidth / 2; if (w) tr.style.setProperty('--dur', Math.round(w / (tr.id === 'mur-t' ? VIT_LOGOS : VIT_TEXTE)) + 's'); }));
+  document.querySelectorAll('.tick .tr,.nt-tr,.mur-t').forEach(tr => ro.observe(tr));
+}
 document.addEventListener('touchstart', e => { const t = e.target.closest && e.target.closest('.nt'); document.querySelectorAll('.nt.hold').forEach(x => x !== t && x.classList.remove('hold')); if (t) t.classList.add('hold'); }, {passive: true});
 const drawNewsX = () => {
   try { drawArch(); } catch (e) {} try { drawLex(); } catch (e) {} try { drawNT(); } catch (e) {}
@@ -6290,7 +6296,6 @@ const drawOTick = () => {
   el.hidden = !items.length; if (!items.length) return;
   const one = items.map(([o, k]) => { const n = o.dl ? daysTo(o.dl) : null; const tag = k === 'new' ? `<em class="onew">${lang === 'en' ? 'New' : 'Nouveau'}</em>` : ''; const when = n === null ? '' : `<i class="${n <= 3 ? 'urg' : ''}">${n === 0 ? (lang === 'en' ? 'today' : 'aujourd’hui') : n === 1 ? (lang === 'en' ? 'tomorrow' : 'demain') : (lang === 'en' ? n + ' days' : n + ' j')}</i>`; return `<a href="${esc(o.u)}" target="_blank" rel="noopener">${tag}${o.pays && o.pays.length === 1 ? flag(o.pays[0]) + ' ' : ''}${esc(T(o.n))}${when}</a>`; }).join('');
   $('#otick-tr').innerHTML = `<span style="display:flex;gap:36px">${one}</span><span style="display:flex;gap:36px" aria-hidden="true">${one}</span>`;
-  $('#otick-tr').style.setProperty('--dur', Math.max(40, items.length * 6) + 's');
 };
 { let tmo; document.addEventListener('touchstart', e => { const t = e.target.closest('.tick'); if (!t) return; t.classList.add('held'); clearTimeout(tmo); tmo = setTimeout(() => t.classList.remove('held'), 4000); }, {passive: true}); }
 document.addEventListener('click', e => { const b = e.target.closest('[data-oty]'); if (b) { oTy = b.dataset.oty; oMax = 12; drawOffres(); } if (e.target.closest('[data-omore]')) { oMax += 12; drawOffres(); } });
