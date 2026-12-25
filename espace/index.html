@@ -285,6 +285,7 @@ table.kv td:first-child{color:var(--soft);font-size:13px;width:34%;vertical-alig
 .posteb{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:0 0 14px;padding:14px 16px}.posteb b{display:block}
 </style>
 <script src="attestation-equipe.js" defer></script>
+<script src="connexion.js"></script>
 </head>
 <body>
 <header class="top"><div class="in"><a href="../"><img src="../logo-syx-africa.svg" alt="SYX Africa"></a><div><b>SYX Africa</b><br><span id="t-top">Mon espace</span></div><div class="sp"></div>
@@ -294,7 +295,7 @@ table.kv td:first-child{color:var(--soft);font-size:13px;width:34%;vertical-alig
 <script>
 'use strict';
 /* Mon espace SYX Africa : compte, programme Ambassadeurs et équipe de mise à jour du site.
-   Connexion par code envoyé par e-mail, sans mot de passe. Toutes les données passent par /api. */
+   Connexion par e-mail ou numéro et mot de passe (connexion.js). Toutes les données passent par /api. */
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 let lang = 'fr'; try { lang = localStorage.getItem('lang') || ((navigator.language || '').startsWith('en') ? 'en' : 'fr'); } catch (e) {}
@@ -340,13 +341,13 @@ function chrome() {
   $('#t-back').textContent = t('Retour au site', 'Back to the site');
   $('#out').textContent = t('Se déconnecter', 'Sign out');
 }
-$('#lang').onclick = () => { lang = lang === 'en' ? 'fr' : 'en'; CAT = null; catP = null; try { localStorage.setItem('lang', lang); } catch (e) {} try { regionNames = new Intl.DisplayNames([lang], {type: 'region'}); } catch (e) {} chrome(); render(); };
-$('#out').onclick = async () => { await api('compte/sortir', {}); ME = null; render(); };
+$('#lang').onclick = () => { SYXConnexion.retenir(); lang = lang === 'en' ? 'fr' : 'en'; CAT = null; catP = null; try { localStorage.setItem('lang', lang); } catch (e) {} try { regionNames = new Intl.DisplayNames([lang], {type: 'region'}); } catch (e) {} chrome(); render(); };
+$('#out').onclick = async () => { await api('compte/sortir', {}); ME = null; STATE = 'out'; render(); };
 
 let ME = null, TAB = location.hash.slice(1) || '', STATE = 'load';
 async function load() {
   const r = await api('compte/moi');
-  if (r.s === 200) { ME = r.j; STATE = 'in'; render(); syncPull().then(() => { const f = document.activeElement; if (STATE === 'in' && !(f && /INPUT|TEXTAREA|SELECT/.test(f.tagName)) && ['accueil', 'favoris', 'candidatures', 'pour-vous', 'alertes'].includes(TAB)) refresh(); }); return; }
+  if (r.s === 200) { ME = r.j; STATE = 'in'; try { localStorage.setItem('syx-deja', '1'); } catch (e) {} render(); syncPull().then(() => { const f = document.activeElement; if (STATE === 'in' && !(f && /INPUT|TEXTAREA|SELECT/.test(f.tagName)) && ['accueil', 'favoris', 'candidatures', 'pour-vous', 'alertes'].includes(TAB)) refresh(); }); return; }
   else if (r.s === 401) { ME = null; STATE = 'out'; }
   else { STATE = 'closed'; }
   render();
@@ -358,47 +359,11 @@ function loginView() {
   return `<div class="card login"><div class="art"><div class="kick">SYX Africa</div><h1>${t('Votre espace', 'Your space')}</h1>
     <p>${t('Un seul compte pour tout :', 'One account for everything:')}</p>
     <ul><li>${t('suivre vos opportunités sur tous vos appareils', 'follow your opportunities on all your devices')}</li><li>${t('devenir ambassadeur et suivre vos filleuls', 'become an ambassador and follow your referrals')}</li><li>${t('aider à mettre à jour le site, si le fondateur vous en donne l\'accès', 'help update the site, if the founder gives you access')}</li></ul>
-    <p class="sm">${t('Pas de mot de passe : un code à six chiffres vous est envoyé par e-mail à chaque connexion.', 'No password: a six-digit code is e-mailed to you each time you sign in.')}</p>
     ${ref ? `<p class="sm">${t('Vous venez de la part de l\'ambassadeur', 'You were invited by ambassador')} <b>${esc(ref)}</b>.</p>` : ''}</div>
-    <form id="lf" autocomplete="on">
-      <h2 class="s" id="lf-h">${t('Se connecter ou créer un compte', 'Sign in or create an account')}</h2>
-      <label class="f">${t('Votre adresse e-mail', 'Your e-mail address')}<input class="i" id="lf-e" type="email" required autocomplete="email" inputmode="email"></label>
-      <div id="lf-code" class="hide">
-        <p class="sm muted">${t('Code envoyé. Vérifiez votre boîte mail, y compris le dossier « Spam ».', 'Code sent. Check your inbox, including the "Spam" folder.')} <button type="button" class="btn line" id="lf-re" style="padding:4px 10px;font-size:13px">${t('Renvoyer le code', 'Resend the code')}</button></p>
-        <label class="f">${t('Code reçu par e-mail', 'Code received by e-mail')}<input class="i otp" id="lf-c" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="••••••"></label>
-      </div>
-      <div id="lf-p" class="hide">
-        <p class="sm" style="margin:14px 0 0"><b>${t('Bienvenue ! Quelques informations pour créer votre compte :', 'Welcome! A few details to create your account:')}</b></p>
-        <label class="f">${t('Prénom', 'First name')}<input class="i" id="lf-pr" maxlength="60" autocomplete="given-name"></label>
-        <label class="f">${t('Nom', 'Last name')}<small>${t('Seule l\'initiale est montrée à votre ambassadeur.', 'Only the initial is shown to your ambassador.')}</small><input class="i" id="lf-nm" maxlength="60" autocomplete="family-name"></label>
-        <label class="f">${t('Pays', 'Country')}<select class="i" id="lf-py"><option value=""></option>${paysTries().map(p => `<option value="${p}">${esc(country(p))}</option>`).join('')}</select></label>
-        <label class="f">${t('Vous êtes', 'You are')}<select class="i" id="lf-ct">${Object.keys(CATS).map(k => `<option value="${k}">${esc(cat(k))}</option>`).join('')}</select></label>
-      </div>
-      <button class="btn gold" type="submit" id="lf-b" style="margin-top:16px;width:100%">${t('Recevoir mon code', 'Send me a code')}</button>
-      <div class="msg" id="lf-m" role="status"></div>
-      <p class="sm muted" style="margin-top:14px">${t('En créant un compte, vous acceptez la', 'By creating an account, you accept the')} <a href="../#confidentialite">${t('politique de confidentialité', 'privacy policy')}</a>. ${t('Vous pouvez supprimer votre compte à tout moment.', 'You can delete your account at any time.')}</p>
-    </form></div>`;
+    <div class="cx" id="cx"></div></div>`;
 }
-function bindLogin() {
-  let step = 'email';
-  const m = $('#lf-m'), b = $('#lf-b');
-  const send = async () => {
-    b.disabled = true; const r = await api('compte/code', {email: $('#lf-e').value, ref: refCode(), langue: lang}); b.disabled = false;
-    if (r.s !== 200) return say(m, 'bad', errText(r.j));
-    step = 'code'; $('#lf-code').classList.remove('hide'); $('#lf-e').readOnly = true; b.textContent = t('Valider et entrer', 'Confirm and sign in'); m.className = 'msg'; $('#lf-c').focus();
-  };
-  $('#lf-re').onclick = send;
-  $('#lf').onsubmit = async e => {
-    e.preventDefault();
-    if (step === 'email') return send();
-    const body = {email: $('#lf-e').value, code: $('#lf-c').value, ref: refCode(), langue: lang};
-    if (step === 'profil') { Object.assign(body, {prenom: $('#lf-pr').value, nom: $('#lf-nm').value, pays: $('#lf-py').value, categorie: $('#lf-ct').value}); if (!body.prenom.trim()) return say(m, 'bad', t('Indiquez votre prénom.', 'Please enter your first name.')); }
-    b.disabled = true; const r = await api('compte/entrer', body); b.disabled = false;
-    if (r.s === 200) return load();
-    if (r.j.erreur === 'profil') { step = 'profil'; $('#lf-p').classList.remove('hide'); b.textContent = t('Créer mon compte', 'Create my account'); m.className = 'msg'; $('#lf-pr').focus(); return; }
-    say(m, 'bad', errText(r.j));
-  };
-}
+const CX = {t, api: (...a) => api(...a), country: c => country(c), langue: () => lang, ref: refCode, pays: paysTries, cats: () => Object.keys(CATS).map(k => [k, cat(k)]), entrer: () => load()};
+const bindLogin = () => SYXConnexion.monter($('#cx'), CX);
 
 /* ===== Espace connecté : tableau de bord avec menu ===== */
 /* Données gardées sur le téléphone (mêmes clés que le site, donc les favoris et candidatures du site apparaissent ici)
@@ -592,6 +557,7 @@ function paneAccueil() {
     const stepsDone = F.reduce((n, f) => n + (steps()[f.n] || []).length, 0);
     $('#pane').innerHTML = `
     ${fresh ? `<div class="welcome">${ico('check', 22)}<div><b>${t('Votre compte est créé. Bienvenue dans votre espace !', 'Your account is ready. Welcome to your space!')}</b><br>${t('Tout se passe ici : vos opportunités, vos candidatures et vos alertes. Le menu vous emmène dans chaque partie.', 'Everything happens here: your opportunities, applications and alerts. The menu takes you to each part.')}</div></div>` : ''}
+    ${c.mot_de_passe && c.telephone ? '' : `<div class="card posteb"><div style="flex:1"><b>${c.mot_de_passe ? t('Ajoutez votre numéro de téléphone', 'Add your phone number') : t('Choisissez votre mot de passe', 'Choose your password')}</b><span class="sm muted">${c.mot_de_passe ? t('Vous pourrez aussi vous connecter avec lui.', 'You will also be able to sign in with it.') : t('La connexion se fait maintenant avec un mot de passe. Choisissez le vôtre pour pouvoir revenir.', 'Signing in now uses a password. Choose yours so you can come back.')}</span></div><button class="btn gold" data-go="parametres">${c.mot_de_passe ? t('Ajouter', 'Add') : t('Choisir', 'Choose')}</button></div>`}
     <section class="hero"><div><p class="kick">${new Date().toLocaleDateString(lang === 'en' ? 'en-GB' : 'fr-FR', {weekday: 'long', day: 'numeric', month: 'long'})}</p><h1>${t('Bonjour', 'Hello')} ${esc(c.prenom)}</h1>
       <p>${next ? t(`Prochaine échéance : <b>${esc(next.n)}</b>, ${inDays(daysLeft(next.dl))}.`, `Next deadline: <b>${esc(next.n)}</b>, ${inDays(daysLeft(next.dl))}.`) : t('Aucune échéance proche. C’est le bon moment pour repérer de nouvelles opportunités.', 'No deadline coming up. A good time to spot new opportunities.')}</p>
       <div class="hbtn"><button class="btn gold" data-go="pour-vous">${ico('spark', 18)} ${t('Voir mes opportunités', 'See my opportunities')}</button><button class="btn line" data-go="candidatures">${t('Mes candidatures', 'My applications')}</button></div></div>
@@ -758,7 +724,7 @@ function paneAlertes() {
 let EDIT = false;
 function paneProfil() {
   const c = ME.compte;
-  const rows = [[t('Prénom', 'First name'), c.prenom], [t('Nom', 'Last name'), c.nom], [t('E-mail', 'E-mail'), c.email], [t('Pays', 'Country'), country(c.pays)], [t('Ville', 'City'), c.ville], [t('Vous êtes', 'You are'), cat(c.categorie)], [t('Membre depuis le', 'Member since'), fmtD(c.cree_le)]];
+  const rows = [[t('Prénom', 'First name'), c.prenom], [t('Nom', 'Last name'), c.nom], [t('E-mail', 'E-mail'), c.email], ...(c.telephone ? [[t('Téléphone', 'Phone'), c.telephone]] : []), [t('Pays', 'Country'), country(c.pays)], [t('Ville', 'City'), c.ville], [t('Vous êtes', 'You are'), cat(c.categorie)], [t('Membre depuis le', 'Member since'), fmtD(c.cree_le)]];
   if (c.ref) rows.push([t('Invité par l’ambassadeur', 'Invited by ambassador'), c.ref]);
   $('#pane').innerHTML = head(t('Mon profil', 'My profile'), t('Ces informations servent à vous proposer les bonnes opportunités. Rien n’est vendu ni partagé.', 'This information is used to suggest the right opportunities. Nothing is sold or shared.'), EDIT ? '' : `<button class="btn gold" id="pe">${ico('edit', 16)} ${t('Modifier', 'Edit')}</button>`) +
     `<div class="dgrid"><div class="col">${EDIT ? `<form class="card pad" id="pf"><h2 class="s">${t('Modifier mon profil', 'Edit my profile')}</h2>
@@ -771,7 +737,7 @@ function paneProfil() {
       : `<div class="card pad pcard"><div class="pid"><i class="av big">${esc(initials(c))}</i><div><h2 class="s">${esc(c.prenom)} ${esc(c.nom || '')}</h2><p class="muted sm" style="margin:2px 0 0">${esc(cat(c.categorie))}${c.pays ? ' · ' + esc(country(c.pays)) : ''}</p></div></div>
         <dl>${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v ? esc(v) : `<button class="lnk" data-edit>${t('Ajouter', 'Add')}</button>`}</dd></div>`).join('')}</dl><div class="msg" id="pf-m"></div></div>`}</div>
       <div class="col"><div class="card pad"><h2 class="s">${t('Mes préférences d’opportunités', 'My opportunity preferences')}</h2>${alerte() ? `<p class="sm">${t('Niveau', 'Level')} : <b>${esc(alerte().niveau || '—')}</b><br>${t('Rubriques', 'Sections')} : <b>${esc((alerte().interets || []).map(k => { const x = INTS.find(i => i[0] === k); return x ? t(x[1], x[2]) : k; }).join(', ') || t('toutes', 'all'))}</b></p>` : `<p class="muted sm">${t('Indiquez votre niveau d’études et vos domaines pour des suggestions plus justes.', 'Give your level of study and fields for better suggestions.')}</p>`}<button class="btn line" data-go="alertes">${t('Modifier mes préférences', 'Edit my preferences')}</button></div>
-        <div class="card pad"><h2 class="s">${t('Mon compte', 'My account')}</h2><p class="muted sm">${t('Connexion sans mot de passe, par un code reçu sur', 'Password-free sign-in, with a code sent to')} <b>${esc(c.email)}</b>.</p><button class="btn line" data-go="parametres">${ico('gear', 16)} ${t('Paramètres et données', 'Settings and data')}</button></div></div></div>`;
+        <div class="card pad"><h2 class="s">${t('Mon compte', 'My account')}</h2><p class="muted sm">${t('Vous vous connectez avec', 'You sign in with')} <b>${esc(c.email)}</b>${c.telephone ? ` ${t('ou', 'or')} <b>${esc(c.telephone)}</b>` : ''} ${t('et votre mot de passe.', 'and your password.')}</p><button class="btn line" data-go="parametres">${ico('gear', 16)} ${t('Paramètres et données', 'Settings and data')}</button></div></div></div>`;
   if ($('#pe')) $('#pe').onclick = () => { EDIT = true; paneProfil(); };
   document.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => { EDIT = true; paneProfil(); });
   if ($('#pc')) $('#pc').onclick = () => { EDIT = false; paneProfil(); };
@@ -783,11 +749,13 @@ function paneProfil() {
 function paneParam() {
   const c = ME.compte;
   $('#pane').innerHTML = head(t('Paramètres', 'Settings'), '') + `<div class="dgrid"><div class="col">
+    <div class="card pad" id="sx"></div>
     <div class="card pad"><h2 class="s">${t('Langue', 'Language')}</h2><div class="chips" style="margin-top:10px"><button type="button" data-l="fr" class="${lang === 'fr' ? 'on' : ''}">Français</button><button type="button" data-l="en" class="${lang === 'en' ? 'on' : ''}">English</button></div></div>
     <div class="card pad"><h2 class="s">${t('Sur tous mes appareils', 'On all my devices')}</h2><p class="muted sm">${t('Vos favoris, candidatures, étapes cochées et alertes sont gardés sur ce téléphone et recopiés sur votre compte à chaque ouverture de votre espace. Connectez-vous sur un autre appareil pour les retrouver.', 'Your saved items, applications, ticked steps and alerts are kept on this phone and copied to your account each time you open your space. Sign in on another device to find them there.')}</p>
       <p class="sm">${SYNC.ok ? `<span class="pill ok">${t('À jour', 'Up to date')}</span> ${t('dernière copie à', 'last copy at')} ${new Date(SYNC.t).toLocaleTimeString(lang === 'en' ? 'en-GB' : 'fr-FR', {hour: '2-digit', minute: '2-digit'})}` : SYNC.ok === false ? `<span class="pill warn">${t('Pas encore copié', 'Not copied yet')}</span>` : '…'}</p><button class="btn line" id="sy">${t('Copier maintenant', 'Copy now')}</button></div></div>
     <div class="col"><div class="card pad"><h2 class="s">${t('Mes données', 'My data')}</h2><p class="muted sm">${t('Compte créé le', 'Account created on')} ${fmtD(c.cree_le)}. ${t('Nous ne gardons que votre profil et ce que vous enregistrez dans cet espace. Rien n’est vendu ni partagé.', 'We only keep your profile and what you save in this space. Nothing is sold or shared.')}</p><button class="btn line" id="exp">${t('Télécharger mes données', 'Download my data')}</button></div>
     <div class="card pad danger"><h2 class="s">${t('Supprimer mon compte', 'Delete my account')}</h2><p class="muted sm">${t('Votre compte et toutes vos données sont effacés tout de suite. Cette action est définitive.', 'Your account and all your data are erased immediately. This cannot be undone.')}</p><button class="btn red" type="button" id="del">${t('Supprimer définitivement', 'Delete permanently')}</button></div></div></div>`;
+  SYXConnexion.securite($('#sx'), CX, c, paneParam);
   document.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { if (b.dataset.l !== lang) $('#lang').click(); });
   $('#sy').onclick = async () => { $('#sy').disabled = true; await syncPull(); paneParam(); };
   $('#exp').onclick = () => { const blob = new Blob([JSON.stringify({compte: c, favoris: favs(), candidatures: apps(), etapes: steps(), alertes: alerte()}, null, 2)], {type: 'application/json'}); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'SYX-Africa-mes-donnees.json'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 3000); };

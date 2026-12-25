@@ -1,6 +1,6 @@
 // Espace des organisations : la fiche de l'organisation connectée, ses publications et ses demandes « À la une ».
 // GET pour tout lire ; POST pour créer ou modifier la fiche de l'organisation.
-// La connexion se fait avec le même code par e-mail que « Mon espace » (/api/compte/code puis /api/compte/entrer).
+// La connexion se fait avec le même compte que « Mon espace » (/api/compte/connexion).
 
 import {json, readBody, readSession, now, clean, cleanLong, validEmail, notify, logJ} from '../_base.js';
 import {ensureOrg, TYPES_ORG, ORG_SQL, orgOut, ETAT, safeUrl, offresOrg} from './_org.js';
