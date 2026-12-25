@@ -147,6 +147,8 @@ h2.s{font-size:20px;margin:0 0 4px}
 .pub .it small{display:block;color:var(--soft)}
 .mess{font-size:13px;margin-top:4px;color:var(--ink);background:var(--tint);border-radius:8px;padding:6px 9px}
 @media (max-width:820px){.lay{grid-template-columns:1fr}.row2{grid-template-columns:1fr}}
+/* Téléphone : l'en-tête tient dans la largeur (le logo ramène déjà au site) */
+@media (max-width:560px){#t-back{display:none}.top .in{gap:10px}.top span{font-size:10px;letter-spacing:.06em}}
 </style>
 </head>
 <body>
@@ -333,7 +335,7 @@ function statusBox(o) {
   if (o.statut === 'refusee') return `<div class="st bad"><div><b>${t('Organisation refusée', 'Organisation refused')}</b><p>${t('Corrigez la fiche de votre organisation (onglet « Mon organisation ») pour demander une nouvelle vérification.', 'Correct your organisation profile (“My organisation” tab) to ask for a new check.')}</p>${o.message ? `<p class="mess">${esc(o.message)}</p>` : ''}</div></div>`;
   return `<div class="st warn"><div><b>${t('Vérification en cours', 'Check in progress')}</b><p>${t('L\'équipe vérifie votre organisation, en général sous 2 jours ouvrés. Vous pouvez déjà préparer et envoyer vos publications : elles seront mises en ligne après la vérification.', 'The team is checking your organisation, usually within 2 working days. You can already prepare and send your posts: they will go live after the check.')}</p></div></div>`;
 }
-function tabs() { return [['tableau', t('Tableau de bord', 'Dashboard')], ['publier', t('Publier', 'Publish')], ['publications', t('Mes publications', 'My posts')], ['une', t('À la une', 'Featured')], ['organisation', t('Mon organisation', 'My organisation')]]; }
+function tabs() { return [['tableau', t('Tableau de bord', 'Dashboard')], ['publier', t('Publier', 'Publish')], ['publications', t('Mes publications', 'My posts')], ['une', t('À la une', 'Featured')], ['organisation', t('Mon organisation', 'My organisation')], ['compte', t('Connexion et mot de passe', 'Sign-in and password')]]; }
 function render() {
   chrome();
   $('#out').classList.toggle('hide', STATE !== 'in');
@@ -346,9 +348,14 @@ function render() {
   const ini = esc((o.nom || '?').trim()[0].toUpperCase());
   $('#app').innerHTML = `<div class="hello"><div class="org-h"><div class="lg" ${o.logo ? `style="background-image:url('${esc(o.logo)}')"` : ''}>${o.logo ? '' : ini}</div><div><h1>${esc(o.nom)}</h1><p class="muted" style="margin:2px 0 0">${esc(T(TYPES[o.type] || TYPES.autre))}${o.pays ? ' · ' + esc(o.pays === 'XX' ? t('Hors d\'Afrique', 'Outside Africa') : country(o.pays)) : ''} · ${esc(ME.compte.email)}</p></div></div>
     <a class="btn gold" href="#publier">${t('Publier une offre', 'Publish an offer')}</a></div>
-    ${statusBox(o)}<nav class="tabs">${tabs().map(([k, l]) => `<button type="button" data-tab="${k}" class="${k === TAB ? 'on' : ''}">${esc(l)}</button>`).join('')}</nav><div id="pane"></div>`;
+    ${statusBox(o)}${ME.compte.mot_de_passe || TAB === 'compte' ? '' : `<div class="st warn"><div><b>${t('Choisissez votre mot de passe', 'Choose your password')}</b><p>${t('La connexion se fait maintenant avec un mot de passe.', 'Signing in now uses a password.')} <a href="#compte">${t('Choisir le mien', 'Choose mine')}</a></p></div></div>`}<nav class="tabs">${tabs().map(([k, l]) => `<button type="button" data-tab="${k}" class="${k === TAB ? 'on' : ''}">${esc(l)}</button>`).join('')}</nav><div id="pane"></div>`;
   document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { TAB = b.dataset.tab; history.replaceState(null, '', '#' + TAB); render(); });
-  ({tableau: paneDash, publier: panePublier, publications: panePubs, une: paneUne, organisation: () => { $('#pane').innerHTML = `<div class="lay">${orgForm(o)}${sideRules()}</div>`; bindOrgForm(); }})[TAB]();
+  ({tableau: paneDash, publier: panePublier, publications: panePubs, une: paneUne, organisation: () => { $('#pane').innerHTML = `<div class="lay">${orgForm(o)}${sideRules()}</div>`; bindOrgForm(); }, compte: paneCompte})[TAB]();
+}
+// Même carte que dans « Mon espace » (Paramètres) : numéro et mot de passe du compte connecté
+function paneCompte() {
+  $('#pane').innerHTML = `<div class="lay"><div class="card pad" id="sx"></div>${sideRules()}</div>`;
+  SYXConnexion.securite($('#sx'), CX, ME.compte, render);
 }
 function sideRules() {
   return `<aside class="card pad side"><h3>${t('Nos règles', 'Our rules')}</h3><ul>
