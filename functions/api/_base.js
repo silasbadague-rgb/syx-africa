@@ -30,7 +30,12 @@ const SCHEMA = [
   'CREATE INDEX IF NOT EXISTS comptes_ref ON comptes (ref)',
   // Jours où chaque compte est venu (sert à savoir si un filleul est « actif »)
   'CREATE TABLE IF NOT EXISTS visites (compte_id INTEGER NOT NULL, jour TEXT NOT NULL, PRIMARY KEY (compte_id, jour))',
-  // Codes de connexion envoyés par e-mail (et inscriptions en attente de confirmation)
+  // Ce qui sert à se connecter : numéro de téléphone et empreinte du mot de passe (jamais le mot de passe lui-même).
+  // À part de `comptes`, pour que l'empreinte ne parte jamais avec un profil. Pas de ligne, ou mdp vide : compte d'avant les mots de passe.
+  `CREATE TABLE IF NOT EXISTS identifiants (
+    compte_id INTEGER PRIMARY KEY, telephone TEXT, tel_cle TEXT UNIQUE, mdp TEXT, mdp_le INTEGER,
+    essais INTEGER NOT NULL DEFAULT 0, fenetre INTEGER NOT NULL DEFAULT 0)`,
+  // Codes envoyés par e-mail : confirmation à l'inscription (en attente tant qu'il n'est pas saisi) et mot de passe oublié
   `CREATE TABLE IF NOT EXISTS codes (
     email TEXT PRIMARY KEY, hash TEXT NOT NULL, expire INTEGER NOT NULL, essais INTEGER NOT NULL DEFAULT 0,
     envois INTEGER NOT NULL DEFAULT 0, fenetre INTEGER NOT NULL, ref TEXT, cree_le INTEGER NOT NULL)`,
@@ -204,7 +209,7 @@ const escHtml = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt
 export const mailHtml = (text, big) => `<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#f3f5f9;font-family:Arial,sans-serif;color:#141a26">
 <div style="max-width:520px;margin:0 auto;padding:28px 18px"><div style="background:#102653;color:#fff;border-radius:16px 16px 0 0;padding:14px 24px;font-weight:bold;font-size:20px"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="padding-right:12px;vertical-align:middle"><img src="{{SITE}}/logo-syx-africa-blanc.png" width="44" height="44" alt="" style="display:block;width:44px;height:44px;border:0"></td><td style="vertical-align:middle;color:#fff;font-family:Arial,sans-serif;font-weight:bold;font-size:20px;letter-spacing:.02em">SYX Africa</td></tr></table></div>
 <div style="background:#fff;border-radius:0 0 16px 16px;padding:24px;line-height:1.55;font-size:15px">${big ? `<div style="font-size:34px;letter-spacing:8px;font-weight:bold;text-align:center;margin:8px 0 20px;color:#102653">${escHtml(big)}</div>` : ''}${escHtml(text).replace(/\n/g, '<br>')}</div>
-<p style="font-size:12px;color:#5b6477;text-align:center">SYX Africa ne vous demandera jamais d'argent en dehors de la page Premium du site, ni de mot de passe.</p></div></body></html>`;
+<p style="font-size:12px;color:#5b6477;text-align:center">SYX Africa ne vous demandera jamais d'argent en dehors de la page Premium du site, ni votre mot de passe par message ou par téléphone.</p></div></body></html>`;
 
 /* Règles du programme Ambassadeurs, lues dans data/ambassadeurs.json (modifiable dans l'éditeur) */
 export const ambRules = async (env, request) => {
