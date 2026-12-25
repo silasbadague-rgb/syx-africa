@@ -5325,8 +5325,12 @@ const slimData = q => {
   }));
 };
 let DATA_Q = null;
+const SITE_INTRO_RE = /c.?est quoi|qu.?est[- ]ce qu|que fait|a quoi sert|presente|je suis nouve|comment (ca|tout ca) marche|comment utiliser|what is this|what does (this|the) site|how does (this|it) work|new here|i.?m new/;
 const local = q => {
   if (isChat(q)) return chatReply(q);
+  if (SITE_INTRO_RE.test(norm(q))) return lang === 'en'
+    ? `${NOM} is a free site that helps young people from all 54 African countries choose their field and find scholarships, schools, free courses, internships, jobs and competitions. It does not award anything itself: it gathers checked information and sends you to the official sites, where you apply for free.\n• Choose your field and take the guidance test: [Choose your field](#filieres)\n• See what you can apply for: [What can I apply for?](#eligibilite)\n• Browse [Scholarships](#bourses), [Schools](#ecoles), [Internships and jobs](#emplois), [Free courses](#formations) and [Competitions](#concours)\n• Save what interests you and track your applications: [My saved items](#favoris), [My applications](#candidatures)\nTell me your country, your level and what you are looking for, and I will suggest options.`
+    : `${NOM} est un site gratuit qui aide les jeunes des 54 pays d'Afrique à choisir leur filière et à trouver bourses, écoles, formations gratuites, stages, emplois et concours. Il ne délivre rien lui-même : il rassemble des informations vérifiées et vous renvoie vers les sites officiels, où vous postulez gratuitement.\n• Choisir votre filière et faire le test d'orientation : [Choisir sa filière](#filieres)\n• Voir à quoi vous avez droit : [À quoi ai-je droit ?](#eligibilite)\n• Parcourir les [Bourses](#bourses), les [Écoles](#ecoles), les [Stages et emplois](#emplois), les [Formations gratuites](#formations) et les [Concours](#concours)\n• Garder ce qui vous intéresse et suivre vos candidatures : [Mes favoris](#favoris), [Mes candidatures](#candidatures)\nDites-moi votre pays, votre niveau et ce que vous cherchez, et je vous propose des pistes.`;
   const w = norm(q).split(/[^a-z0-9]+/).filter(x => x.length > 3);
   const r = ALL.map(x => [x, w.filter(k => norm([x[0]].flat().join(' ') + ' ' + x[1]).includes(k)).length]).filter(x => x[1]).sort((a, b) => b[1] - a[1]).slice(0, 5);
   if (!r.length) return T(UI.nf);
@@ -5435,6 +5439,12 @@ $('#ask').addEventListener('submit', async e => {
   if (!extra) syxLog('question', q);
   $('#ask-q').value = '';
   bubble('u', q);
+  /* connexion lente : on attend que l'assistant intelligent soit prêt (et on réessaie une fois) avant de répondre en mode recherche */
+  if (!ai && aiWait && !(isChat(q) && !artCtx && !extra)) {
+    busy = true; const wait = bubble('a', '…'); const upTo = (pr, ms) => Promise.race([pr, new Promise(r => setTimeout(r, ms))]);
+    await upTo(aiWait, 8000); if (!ai && !window.claude && isHosted()) await upTo(aiConnect(), 8000);
+    wait.remove(); busy = false;
+  }
   if (!ai || (isChat(q) && !artCtx && !extra)) { if (ai) hist.push({role: 'user', content: q, short: q}, {role: 'assistant', content: chatReply(q)}); speak(bubble('a', smartLocal(q)).textContent); return; }
   busy = true; $('#ask-b').disabled = true;
   const out = bubble('a', '…');
@@ -6071,7 +6081,9 @@ $('#trf').addEventListener('submit', e => { e.preventDefault(); drawTraj(true); 
 drawHero(); drawTick(); reveal(); drawCarte(); cafInit();
 if (window.claude && window.claude.use) window.claude.use('sample').then(s => { if (s) { ai = s; $('#ai-mode').textContent = T(UI.modeA); } }).catch(() => {});
 /* Site hébergé : l'assistant intelligent passe par la fonction du serveur /api/assistant (clé AI_API_KEY côté hébergeur). */
-if (!window.claude && isHosted()) fetch('api/assistant', {cache: 'no-store'}).then(r => r.ok ? r.json() : null).then(j => {
+/* aiWait : la vérification en cours ; une question posée avant la fin l'attend au lieu de passer en mode recherche */
+let aiWait = null;
+const aiConnect = () => (aiWait = fetch('api/assistant', {cache: 'no-store'}).then(r => r.ok ? r.json() : null).then(j => {
   if (!j || !j.ok || ai) return;
   ai = async (msgs, opt) => {
     let r; try { r = await fetch('api/assistant', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({messages: msgs.map(m => ({role: m.role, content: String(m.content)})), tier: opt && opt.modelTier})}); }
@@ -6082,7 +6094,8 @@ if (!window.claude && isHosted()) fetch('api/assistant', {cache: 'no-store'}).th
     return {text: d.text};
   };
   $('#ai-mode').textContent = T(UI.modeA);
-}).catch(() => {});
+}).catch(() => {}));
+if (!window.claude && isHosted()) aiConnect();
 /* ===== Contenus modifiables (dossier data/, géré depuis /admin) =====
    Sur le site hébergé, les listes viennent des fichiers data/*.json que l'espace d'administration modifie.
    Les listes écrites ci-dessus restent en secours (aperçu, ou fichier introuvable). */
