@@ -55,7 +55,8 @@
    "date_repere": "2026-07-20",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "/img/logos/undj.webp"
   },
   {
    "nom_fr": "UDM, Université de Moundou",
@@ -115,7 +116,8 @@
    "date_repere": "2026-08-24",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "/img/logos/univ-moundou.webp"
   },
   {
    "nom_fr": "UNABA, Université Adam Barka d'Abéché",
@@ -225,7 +227,8 @@
    "date_repere": "2026-12-17",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "/img/logos/univ-roi-faycal.webp"
   },
   {
    "nom_fr": "US, Université de Sarh",
@@ -277,7 +280,8 @@
    "date_repere": "",
    "intitule_a_verifier": false,
    "annee_dates": 2027,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "/img/logos/univ-sarh.webp"
   },
   {
    "nom_fr": "UPM, Université Polytechnique de Mongo (Polytechnique de Mongo)",
@@ -438,7 +442,8 @@
    "date_repere": "2026-09-15",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "/img/logos/unt-tchad.webp"
   },
   {
    "nom_fr": "Université de Doba",
@@ -1370,7 +1375,8 @@
    ],
    "date_repere": "",
    "intitule_a_verifier": false,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "/img/logos/uy1.webp"
   },
   {
    "nom_fr": "UY2, Université de Yaoundé II (Soa)",
@@ -1421,7 +1427,8 @@
    ],
    "date_repere": "",
    "intitule_a_verifier": false,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "/img/logos/uy2.webp"
   },
   {
    "nom_fr": "UD, Université de Douala",
@@ -1474,7 +1481,8 @@
    ],
    "date_repere": "",
    "intitule_a_verifier": false,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "/img/logos/univ-douala.webp"
   },
   {
    "nom_fr": "UDs, Université de Dschang",
@@ -1527,7 +1535,8 @@
    ],
    "date_repere": "",
    "intitule_a_verifier": false,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "/img/logos/univ-dschang.webp"
   },
   {
    "nom_fr": "UB, University of Buea",
@@ -1581,7 +1590,8 @@
    ],
    "date_repere": "",
    "intitule_a_verifier": false,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "/img/logos/univ-buea.webp"
   },
   {
    "nom_fr": "UBa, University of Bamenda",
@@ -1638,7 +1648,8 @@
    ],
    "date_repere": "",
    "intitule_a_verifier": false,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "/img/logos/univ-bamenda.webp"
   },
   {
    "nom_fr": "UN, Université de Ngaoundéré",
@@ -1691,7 +1702,8 @@
    ],
    "date_repere": "",
    "intitule_a_verifier": false,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "/img/logos/univ-ngaoundere.webp"
   },
   {
    "nom_fr": "UMa, Université de Maroua",
@@ -1744,7 +1756,8 @@
    ],
    "date_repere": "",
    "intitule_a_verifier": false,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "/img/logos/univ-maroua.webp"
   },
   {
    "nom_fr": "UBe, Université de Bertoua",
@@ -1753,7 +1766,7 @@
    "lieu_en": "Bertoua, Cameroon",
    "texte_fr": "Facultés en cours de développement (sciences, etc.). Grandes écoles et instituts : ENS Bertoua, ISABEE, ESSUT (dont architecture), ESTM Batouri.",
    "texte_en": "Recent state university (2022) in the East region with an ENS, an agriculture school (ISABEE), an architecture and urbanism school (ESSUT) and a mining school (ESTM).",
-   "lien": "https://infospratiques.cm/orientation-post-bac-cameroun-2026/",
+   "lien": "https://www.univ-bertoua.cm",
    "acces_fr": "Facultés classiques : pré-inscription en ligne puis inscription sur dossier (sans concours, sauf filières sélectives). Grandes écoles, instituts et filières santé : concours (voir les fiches dédiées).",
    "acces_en": "Standard faculties admit new bac holders on file after online pre-registration (usually mid-July to end of September; tuition about 50,000 FCFA a year at state universities, to be confirmed). Its schools and health programmes recruit by competitive exam.",
    "liens": [],
@@ -1785,7 +1798,7 @@
    "contact": "À compléter.",
    "contact_en": "To be completed.",
    "a_savoir": "",
-   "lien_admission": "",
+   "lien_admission": "https://inscriptions.univ-bertoua.net",
    "sources": [
     {
      "texte_fr": "Orientation post-bac Cameroun 2026, Infos Pratiques (source secondaire)",
@@ -1794,7 +1807,8 @@
    ],
    "date_repere": "",
    "intitule_a_verifier": false,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "/img/logos/univ-bertoua.webp"
   },
   {
    "nom_fr": "UEb, Université d'Ebolowa",
@@ -1855,7 +1869,7 @@
    "lieu_en": "Garoua, Cameroon",
    "texte_fr": "Facultés dont médecine et sciences biomédicales (FMSB, concours). Grandes écoles et instituts : ESSEC Garoua, IBAI.",
    "texte_en": "Recent state university (2022) in the North region with a medical faculty, a business school (ESSEC) and an agricultural institute (IBAI).",
-   "lien": "https://infospratiques.cm/orientation-post-bac-cameroun-2026/",
+   "lien": "https://www.univ-garoua.cm",
    "acces_fr": "Facultés classiques : pré-inscription en ligne puis inscription sur dossier (sans concours, sauf filières sélectives). Grandes écoles, instituts et filières santé : concours (voir les fiches dédiées).",
    "acces_en": "Standard faculties admit new bac holders on file after online pre-registration (usually mid-July to end of September; tuition about 50,000 FCFA a year at state universities, to be confirmed). Its schools and health programmes recruit by competitive exam.",
    "liens": [],
@@ -1887,7 +1901,7 @@
    "contact": "À compléter.",
    "contact_en": "To be completed.",
    "a_savoir": "",
-   "lien_admission": "",
+   "lien_admission": "https://preinscriptions.univ-garoua.cm/",
    "sources": [
     {
      "texte_fr": "Orientation post-bac Cameroun 2026, Infos Pratiques (source secondaire)",
@@ -1896,7 +1910,8 @@
    ],
    "date_repere": "",
    "intitule_a_verifier": false,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "/img/logos/univ-garoua.webp"
   },
   {
    "nom_fr": "ENAFM, Examen national d'aptitude à la formation médicale, pharmaceutique et odonto-stomatologique",
@@ -2022,7 +2037,8 @@
    "presentation_fr": "L'École nationale supérieure polytechnique forme des ingénieurs de conception en génie civil, électrique, informatique, industriel, mécanique et télécommunications.",
    "presentation_en": "The National Advanced School of Engineering trains design engineers in civil, electrical, computer, industrial, mechanical and telecom engineering.",
    "annee_dates": 2026,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "/img/logos/enspy.webp"
   },
   {
    "nom_fr": "ENS Yaoundé, École Normale Supérieure de Yaoundé",
@@ -2079,7 +2095,8 @@
    "date_repere": "2026-03-15",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "/img/logos/ens-yaounde.webp"
   },
   {
    "nom_fr": "IUT Bois, Institut Universitaire de Technologie du Bois de Mbalmayo",
@@ -2132,7 +2149,8 @@
    "date_repere": "2026-09-11",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "/img/logos/uy1.webp"
   },
   {
    "nom_fr": "ESSTIC / ASMAC, École Supérieure des Sciences et Techniques de l'Information et de la Communication",
@@ -2189,7 +2207,8 @@
    "date_repere": "2026-04-21",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "/img/logos/uy2.webp"
   },
   {
    "nom_fr": "ENSPD, École Nationale Supérieure Polytechnique de Douala",
@@ -2241,7 +2260,8 @@
    "date_repere": "2026-08-02",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "/img/logos/univ-douala.webp"
   },
   {
    "nom_fr": "ENSET Douala, École Normale Supérieure d'Enseignement Technique de Douala",
@@ -2293,7 +2313,8 @@
    "date_repere": "2026-03-14",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "/img/logos/enset-douala.webp"
   },
   {
    "nom_fr": "ESSEC Douala, École Supérieure des Sciences Économiques et Commerciales de Douala",
@@ -2349,7 +2370,8 @@
    "date_repere": "2026-08-25",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "/img/logos/univ-douala.webp"
   },
   {
    "nom_fr": "IUT Douala, Institut Universitaire de Technologie de Douala",
@@ -2406,7 +2428,8 @@
    "date_repere": "2026-07-07",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "/img/logos/iut-douala.webp"
   },
   {
    "nom_fr": "IBA, Institut des Beaux-Arts de Nkongsamba",
@@ -2463,7 +2486,8 @@
    "date_repere": "2026-06-12",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "/img/logos/univ-douala.webp"
   },
   {
    "nom_fr": "ENSAHV, École Nationale Supérieure d'Agronomie, d'Halieutique et Vétérinaire",
@@ -2517,7 +2541,8 @@
    "date_repere": "2026-09-12",
    "intitule_a_verifier": true,
    "annee_dates": 2026,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "/img/logos/univ-douala.webp"
   },
   {
    "nom_fr": "FASA, Faculté d'Agronomie et des Sciences Agricoles",
@@ -2574,7 +2599,8 @@
    "date_repere": "2026-08-28",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "/img/logos/univ-dschang.webp"
   },
   {
    "nom_fr": "IUT-FV, Institut Universitaire de Technologie Fotso Victor de Bandjoun",
@@ -2626,7 +2652,8 @@
    "date_repere": "2026-08-19",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "/img/logos/iut-fv.webp"
   },
   {
    "nom_fr": "IBAF, Institut des Beaux-Arts de Foumban",
@@ -2678,7 +2705,8 @@
    "date_repere": "2026-09-08",
    "intitule_a_verifier": true,
    "annee_dates": 2026,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "/img/logos/univ-dschang.webp"
   },
   {
    "nom_fr": "COT, College of Technology",
@@ -2731,7 +2759,8 @@
    "date_repere": "2026-08-15",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "/img/logos/univ-buea.webp"
   },
   {
    "nom_fr": "FET, Faculty of Engineering and Technology",
@@ -2783,7 +2812,8 @@
    "date_repere": "2026-09-23",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "/img/logos/univ-buea.webp"
   },
   {
    "nom_fr": "HTTTC Kumba, Higher Technical Teacher Training College de Kumba",
@@ -2835,7 +2865,8 @@
    "date_repere": "2026-03-14",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "/img/logos/univ-buea.webp"
   },
   {
    "nom_fr": "FHS Buea, Faculty of Health Sciences (filières paramédicales)",
@@ -2887,7 +2918,8 @@
    "date_repere": "2026-09-09",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "/img/logos/univ-buea.webp"
   },
   {
    "nom_fr": "NAHPI / ENSPB, National Higher Polytechnic Institute (ENSP Bamenda)",
@@ -2943,7 +2975,8 @@
    "date_repere": "2026-09-20",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "/img/logos/univ-bamenda.webp"
   },
   {
    "nom_fr": "COLTECH, College of Technology",
@@ -2999,7 +3032,8 @@
    "date_repere": "2026-09-19",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "/img/logos/univ-bamenda.webp"
   },
   {
    "nom_fr": "HTTC / HTTTC Bambili, Higher Teacher Training College et Higher Technical Teacher Training College de Bambili",
@@ -3051,7 +3085,8 @@
    "date_repere": "2026-03-12",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "/img/logos/univ-bamenda.webp"
   },
   {
    "nom_fr": "HICM / HITL, Higher Institute of Commerce and Management et Higher Institute of Transport and Logistics",
@@ -3104,7 +3139,8 @@
    "date_repere": "2026-09-27",
    "intitule_a_verifier": true,
    "annee_dates": 2026,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "/img/logos/univ-bamenda.webp"
   },
   {
    "nom_fr": "ENSAI, École Nationale Supérieure des Sciences Agro-Industrielles",
@@ -3157,7 +3193,8 @@
    "date_repere": "2026-09-26",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "/img/logos/ensai.webp"
   },
   {
    "nom_fr": "EGCIM, École de Génie Chimique et des Industries Minérales",
@@ -3209,7 +3246,8 @@
    "date_repere": "",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "/img/logos/univ-ngaoundere.webp"
   },
   {
    "nom_fr": "EGEM, École de Géologie et d'Exploitation Minière",
@@ -3261,7 +3299,8 @@
    "date_repere": "2026-10-25",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "/img/logos/univ-ngaoundere.webp"
   },
   {
    "nom_fr": "IUT Ngaoundéré, Institut Universitaire de Technologie de Ngaoundéré",
@@ -3313,7 +3352,8 @@
    "date_repere": "2026-08-29",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "/img/logos/univ-ngaoundere.webp"
   },
   {
    "nom_fr": "ESMV, École des Sciences et de Médecine Vétérinaire",
@@ -3366,7 +3406,8 @@
    "date_repere": "2026-10-10",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "/img/logos/univ-ngaoundere.webp"
   },
   {
    "nom_fr": "ENSPM, École Nationale Supérieure Polytechnique de Maroua",
@@ -3425,7 +3466,8 @@
    "date_repere": "2026-10-04",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "/img/logos/univ-maroua.webp"
   },
   {
    "nom_fr": "ENS Maroua, École Normale Supérieure de Maroua",
@@ -3477,7 +3519,8 @@
    "date_repere": "2026-03-13",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "/img/logos/univ-maroua.webp"
   },
   {
    "nom_fr": "ENSMIP, École Nationale Supérieure des Mines et des Industries Pétrolières",
@@ -3529,7 +3572,8 @@
    "date_repere": "2026-10-10",
    "intitule_a_verifier": true,
    "annee_dates": 2026,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "/img/logos/univ-maroua.webp"
   },
   {
    "nom_fr": "ENS Bertoua, École Normale Supérieure de Bertoua",
@@ -3581,7 +3625,8 @@
    "date_repere": "2026-03-12",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "/img/logos/univ-bertoua.webp"
   },
   {
    "nom_fr": "ESSUT, École Supérieure des Sciences et Techniques de l'Urbanisme (dont architecture)",
@@ -3637,7 +3682,8 @@
    "date_repere": "2026-10-10",
    "intitule_a_verifier": true,
    "annee_dates": 2026,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "/img/logos/univ-bertoua.webp"
   },
   {
    "nom_fr": "ISABEE Bertoua, Institut Supérieur d'Agriculture, du Bois, de l'Eau et de l'Environnement",
@@ -3689,7 +3735,8 @@
    "date_repere": "2026-09-19",
    "intitule_a_verifier": true,
    "annee_dates": 2026,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "/img/logos/univ-bertoua.webp"
   },
   {
    "nom_fr": "ESTM, École Supérieure des Techniques Minières de Batouri",
@@ -3741,7 +3788,8 @@
    "date_repere": "2026-10-11",
    "intitule_a_verifier": true,
    "annee_dates": 2026,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "/img/logos/univ-bertoua.webp"
   },
   {
    "nom_fr": "ENSET Ebolowa, École Normale Supérieure d'Enseignement Technique d'Ebolowa",
@@ -4003,7 +4051,8 @@
    "date_repere": "2026-09-12",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "/img/logos/univ-garoua.webp"
   },
   {
    "nom_fr": "IBAI (intitulé complet à vérifier)",
@@ -4053,7 +4102,8 @@
    "date_repere": "2026-10-10",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "/img/logos/univ-garoua.webp"
   },
   {
    "nom_fr": "ENSTP, École Nationale Supérieure des Travaux Publics",
@@ -4114,7 +4164,8 @@
    "date_repere": "2026-08-14",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "/img/logos/enstp-cm.webp"
   },
   {
    "nom_fr": "SUP'PTIC, École Nationale Supérieure des Postes, des Télécommunications et des TIC",
@@ -4230,7 +4281,8 @@
    "date_repere": "2026-04-04",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "/img/logos/enam.webp"
   },
   {
    "nom_fr": "EMIA, École Militaire Interarmées",
@@ -4345,7 +4397,8 @@
    "date_repere": "2026-10-06",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "/img/logos/uy2.webp"
   },
   {
    "nom_fr": "IFORD, Institut de Formation et de Recherche Démographiques",
@@ -4449,7 +4502,8 @@
    "date_repere": "2026-09-14",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "/img/logos/univ-buea.webp"
   },
   {
    "nom_fr": "UdM, Université des Montagnes",
@@ -4458,7 +4512,7 @@
    "lieu_en": "Bangangté, Cameroon",
    "texte_fr": "Médecine, pharmacie, odontologie (225 places via l'examen national 2026), sciences et technologies, etc.",
    "texte_en": "Private non-profit university known for medicine, pharmacy and dentistry.",
-   "lien": "https://infospratiques.cm/examen-national-aptitude-formation-medicale-2026/",
+   "lien": "https://udm.aed-cm.org",
    "acces_fr": "Étude de dossier et/ou concours propre ; pour la médecine, examen national obligatoire.",
    "acces_en": "Admission is usually on file or by the institution's own exam. Check that the institution and programme are on the MINESUP list of authorised private institutions before paying.",
    "liens": [],
@@ -4503,7 +4557,8 @@
    ],
    "date_repere": "",
    "intitule_a_verifier": false,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "/img/logos/udm.webp"
   },
   {
    "nom_fr": "Catholic University of Cameroon, Bamenda (CATUC), School of Health and Medical Sciences",
@@ -4512,7 +4567,7 @@
    "lieu_en": "Kumbo and Bamenda, Cameroon",
    "texte_fr": "Médecine (50 places via l'examen national 2026) et autres filières.",
    "texte_en": "Private Catholic university with a medical school in Kumbo.",
-   "lien": "https://infospratiques.cm/examen-national-aptitude-formation-medicale-2026/",
+   "lien": "https://www.catuc.org",
    "acces_fr": "Étude de dossier et/ou concours propre ; pour la médecine, examen national obligatoire.",
    "acces_en": "Admission is usually on file or by the institution's own exam. Check that the institution and programme are on the MINESUP list of authorised private institutions before paying.",
    "liens": [],
@@ -4543,7 +4598,7 @@
    "contact_en": "To be completed.",
    "a_savoir": "Vérifiez que l'établissement et la filière figurent sur la liste MINESUP des IPES autorisés avant de payer.",
    "a_savoir_en": "Check that the institution and the programme are on the MINESUP list of authorised private institutions (IPES) before paying.",
-   "lien_admission": "",
+   "lien_admission": "https://www.catuc.org/admissions",
    "sources": [
     {
      "texte_fr": "Examen national d'aptitude à la formation médicale 2026-2027, Infos Pratiques",
@@ -4556,7 +4611,8 @@
    ],
    "date_repere": "",
    "intitule_a_verifier": false,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "/img/logos/catuc.webp"
   },
   {
    "nom_fr": "ICTU, ICT University",
@@ -4611,7 +4667,8 @@
    ],
    "date_repere": "",
    "intitule_a_verifier": false,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "/img/logos/ictu.webp"
   },
   {
    "nom_fr": "UCAC, Université Catholique d'Afrique Centrale",
@@ -4663,7 +4720,8 @@
    ],
    "date_repere": "",
    "intitule_a_verifier": false,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "/img/logos/ucac.webp"
   },
   {
    "nom_fr": "UAC, Université Adventiste Cosendai",
@@ -4812,7 +4870,8 @@
    ],
    "date_repere": "",
    "intitule_a_verifier": false,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "/img/logos/cuib.webp"
   },
   {
    "nom_fr": "ISSEA, Institut Sous-régional de Statistique et d'Économie Appliquée",
@@ -4885,7 +4944,8 @@
    "presentation_fr": "École de la CEMAC, l'ISSEA forme les ingénieurs statisticiens économistes (ISE) en trois ans après une licence, ou en cinq ans après le baccalauréat scientifique, ainsi que les analystes statisticiens (AS). Ses diplômés travaillent dans les instituts de statistique, les banques centrales, les banques, les assurances et les organisations internationales.",
    "presentation_en": "A CEMAC school, ISSEA trains statistician-economist engineers (ISE) in three years after a bachelor's, or five years after a science baccalaureate, as well as statistical analysts (AS). Graduates work in statistics institutes, central banks, banks, insurers and international organisations.",
    "annee_dates": 2027,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "/img/logos/issea.webp"
   },
   {
    "nom_fr": "ENSEA, École nationale supérieure de statistique et d'économie appliquée",

@@ -1660,6 +1660,11 @@ body.lite header::after{animation:none}
 @media(max-width:899px){.rb .shm .share{top:auto;bottom:44px}.list>.row.rb,.list>.row.rb.nolg{grid-template-columns:minmax(0,1fr);padding:18px;gap:0}.rb .rb-lg{width:52px;height:52px;margin-bottom:12px}.row.rb .side{border-left:0;border-top:1px solid #e8ecf2;padding:12px 0 0;margin-top:10px}.rb .rb-a{grid-column:1;gap:2px 20px}.rb .rb-a .rb-go{width:100%;justify-content:center;margin-bottom:4px}}
 body.lite .rb .rb-lg{display:none}
 #v-bourses>.pagehead{margin-bottom:0}#btick{margin-top:0}
+.list>.row.rb.ec{grid-template-columns:60px minmax(0,1fr)}.list>.row.rb.ec.nolg{grid-template-columns:minmax(0,1fr)}
+.rb .rb-f{display:flex;flex-wrap:wrap;gap:2px 18px;margin-top:6px}.rb .rb-f:empty{display:none}
+.rb .rb-f .fiab{margin:0;padding:0;background:none;border-radius:0;font-size:13.5px;font-weight:600;color:#5b677d}.rb .rb-f .fiab-v{color:#13693c}.rb .rb-f .fiab-old,.rb .rb-f .fiab-s{color:#7a5600}
+.rb .fiche,.rb .fiche[open]{border:0;background:none;padding:0;margin-top:6px}.rb .fiche summary{background:none;padding:0;margin:0;border-radius:0;font-size:14.5px;font-weight:600;color:#14408f}.rb .fiche summary:hover{background:none;text-decoration:underline}
+@media(max-width:899px){.list>.row.rb.ec{grid-template-columns:minmax(0,1fr)}}
 /* animations des fiches de bourses */
 .rb .rb-t .hot::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:currentColor;margin-right:7px}
 @media (prefers-reduced-motion:no-preference){
@@ -3833,7 +3838,7 @@ const mapEcole = x => {
   if (x.acces_fr) e.acc = two2(x, 'acces');
   if (x.liens && x.liens.length) { e.liens = x.liens.map(l => [two2(l, 'texte'), l.lien]); if (!e.u) e.u = e.liens[0][1]; }
   if (x.presentation_fr) e.pres = two2(x, 'presentation');
-  e.pays = x.pays || 'XX'; e.type = x.type || 'intl'; e.doms = x.domaines || []; e.adm = x.admission || []; e.ville = x.ville || ''; e.fiab = x.fiabilite || '';
+  e.pays = x.pays || 'XX'; e.type = x.type || 'intl'; e.doms = x.domaines || []; e.adm = x.admission || []; e.ville = x.ville || ''; e.fiab = x.fiabilite || ''; e.logo = x.logo || '';
   const tx = k => () => (lang === 'en' && x[k + '_en']) || x[k] || '';
   e.f = {statut: x.statut, tutelle: x.tutelle, calendrier_en_ok: !!(x.conditions_en || x.calendrier_en || x.pieces_en)}; [['conditions', 'conditions'], ['calendrier', 'calendrier'], ['pieces', 'pieces'], ['frais', 'frais'], ['places', 'places'], ['contact', 'contact'], ['savoir', 'a_savoir']].forEach(([a, k]) => Object.defineProperty(e.f, a, {get: tx(k), enumerable: true}));
   e.ladm = x.lien_admission || ''; e.src = (x.sources || []).map(s => [[s.texte_fr || s.lien, s.texte_en || s.texte_fr || s.lien], s.lien]); e.dr = x.date_repere ? String(x.date_repere).slice(0, 10) : '';
@@ -4475,7 +4480,12 @@ const ficheHtml = e => {
   const links = [...(e.lcom ? [[L('Communiqué officiel', 'Official notice'), e.lcom]] : []), ...(e.ladm ? [[L('Page officielle des admissions', 'Official admissions page'), e.ladm]] : []), ...(e.u && e.u !== e.ladm ? [[L('Site officiel', 'Official website'), e.u]] : []), ...(e.liens || []).map(([l, u]) => [T(l), u])].filter((x, i, a) => a.findIndex(y => y[1] === x[1]) === i);
   return `<details class="fiche"><summary>${L('Voir la fiche complète', 'See the full profile')}</summary>${en && e.f && e.f.statut && !e.f.calendrier_en_ok ? '<p class="muted">Some details below are given in French, as published by the institution.</p>' : ''}<dl class="fdl">${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>${links.length ? `<ul class="lk">${links.map(([l, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} →</a></li>`).join('')}</ul>` : ''}${e.src && e.src.length ? `<p class="fsrc"><b>${L('Sources', 'Sources')}</b> ${e.src.map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(T(t))}</a>`).join(' · ')}</p>` : ''}</details>`;
 };
-const sRow = e => row({share: 'ecoles', ic: 'school', cat: T(e.l), title: T(e.n), url: e.ladm || e.u, desc: T(e.pres || e.t),
+/* fiche d'école : même présentation que les bourses, pour les pays dont les logos ont été vérifiés (champ « logo » de data/ecoles.json) */
+const EC_LOGO = ['CM', 'TD'], EC_MIN = /(^|\.)(minesup\.gov\.cm|mesrsfp\.gouv\.td)$/, EC_SRC = /(^|\.)(alwihdainfo\.com|flashtchad\.com|lesdepechesdutchad\.com|hamama-media\.com|tchadinfos\.com|enseignementsuptchad\.net|unirank\.org|infospratiques\.cm)$/;
+const ecRow = e => { const en = lang === 'en', n = T(e.n), u = e.ladm || e.u, h = u ? logoHost(u) : '', [wa, menu] = shareLinks(n, 'ecoles');
+  const go = EC_SRC.test(h) ? (en ? 'See the source page' : 'Voir la page source') : EC_MIN.test(h) ? (en ? 'Ministry page' : 'Page du ministère') : e.ladm ? (en ? 'See admissions' : 'Voir les admissions') : (en ? 'Visit website' : 'Voir le site');
+  return `<li class="row rb ec${e.logo ? '' : ' nolg'}">${e.logo ? `<div class="rb-lg"><img src="${esc(e.logo)}" alt="" width="60" height="60" loading="lazy" decoding="async"></div>` : ''}<div><h3>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>` : esc(n)}</h3><div class="rb-l">${flagsIn(T(e.l))}<span>${esc(T(e.l))}</span></div><p>${esc(T(e.pres || e.t))}</p><div class="rb-t">${[T(ETYPES[e.type] || ETYPES.intl), ...e.adm.map(a => T(EADM[a]))].map(x => `<span>${esc(x)}</span>`).join('')}</div><div class="rb-f">${fiabTag(e)}${staleTag(e.dy, e.dr)}</div>${ficheHtml(e)}</div><div class="rb-a">${u ? `<a class="rb-go" href="${esc(u)}" target="_blank" rel="noopener">${go} <span aria-hidden="true">↗</span></a>` : ''}${wa}${favBtn(n, u, 'ecoles')}${appBtn(n, u, 'ecoles')}${menu}</div></li>`; };
+const sRow = e => e.logo || EC_LOGO.includes(e.pays) ? ecRow(e) : row({share: 'ecoles', ic: 'school', cat: T(e.l), title: T(e.n), url: e.ladm || e.u, desc: T(e.pres || e.t),
   lv: [T(ETYPES[e.type] || ETYPES.intl), ...e.adm.map(a => T(EADM[a]))], more: fiabTag(e) + staleTag(e.dy, e.dr) + ficheHtml(e)});
 let eOnly = null;
 const drawEcoles = () => {
