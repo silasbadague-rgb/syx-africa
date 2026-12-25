@@ -1525,6 +1525,7 @@ footer #share:hover{background:#DDA52B!important;color:#102653!important;border-
 @keyframes pmok{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
 .pm-err{margin:10px 0 0;padding:10px 14px;border-radius:10px;background:light-dark(#fdeceb,#311715);color:light-dark(#b42318,#ff8a80);font-weight:600}
 #pm-btn[disabled]{opacity:.7;cursor:progress}
+#nav a[data-p=premium]{color:#9a5b00;font-weight:800}#nav a[data-p=premium]::before{content:"★ ";color:#DDA52B}.dr-pm{color:#9a5b00!important;font-weight:800}
 .ft-sp{width:100%;font-size:14px}.ft-sp a{color:inherit}
 .sp-mini,.sp-logo{overflow:hidden}.sp-mini img,.sp-logo img{display:block;width:auto!important;height:auto!important;max-width:100%!important;max-height:52px!important;margin:0!important;object-fit:contain;border-radius:0;aspect-ratio:auto}.sp-principal .sp-logo img{max-height:78px!important}.sp-mini img{max-height:32px!important}
 
@@ -3335,10 +3336,10 @@ const MAJ = ["18 décembre 2026", "18 December 2026"];
 const PAGES = [
  ["accueil",["Accueil","Home"]],["bourses",["Bourses","Scholarships"]],["ecoles",["Écoles","Schools"]],["emplois",["Stages et emplois","Internships and jobs"]],
  ["formations",["Formations gratuites","Free courses"]],["concours",["Concours et prix","Competitions"]],["entreprendre",["Entreprendre","Business"]],
- ["agriculture",["Agriculture","Agriculture"]],["guides",["Guides pratiques","Guides"]],["ressources",["FAQ","FAQ"]],["assistant",["Assistant IA","AI assistant"]],["apropos",["À propos","About"]],["contact",["Contact","Contact"]]
+ ["agriculture",["Agriculture","Agriculture"]],["guides",["Guides pratiques","Guides"]],["ressources",["FAQ","FAQ"]],["assistant",["Assistant IA","AI assistant"]],["premium",["Premium","Premium"]],["apropos",["À propos","About"]],["contact",["Contact","Contact"]]
 ];
 
-const HIDDEN = [["aide",["Aide","Help"]],["mes-documents",["Ma carte et mes attestations","My card and certificates"]],["reglement",["Règlement des ambassadeurs","Ambassador rules"]],["bachelier",["Guide du bachelier","Guide for new graduates"]],["calendrier",["Calendrier des concours","Exam calendar"]],["agenda",["Journées et portes ouvertes","Key days and open days"]],["compte",["Mon compte","My account"]],["favoris",["Mes favoris","My saved items"]],["candidatures",["Mes candidatures","My applications"]],["gagnants",["Lettres et CV gagnants","Winning letters and CVs"]],["verification",["Comment nous vérifions","How we check"]],["confidentialite",["Confidentialité","Privacy"]],["conditions",["Conditions d'utilisation","Terms of use"]],["signaler",["Signaler un problème","Report a problem"]],["charte",["Charte de fiabilité","Reliability charter"]],["resultats",["Nos résultats","Our results"]],["ambassadeurs",["Ambassadeurs","Ambassadors"]],["premium",["SYX Premium","SYX Premium"]],["sponsors",["Sponsors et partenaires","Sponsors and partners"]],["devenir-sponsor",["Devenir sponsor","Become a sponsor"]]];
+const HIDDEN = [["aide",["Aide","Help"]],["mes-documents",["Ma carte et mes attestations","My card and certificates"]],["reglement",["Règlement des ambassadeurs","Ambassador rules"]],["bachelier",["Guide du bachelier","Guide for new graduates"]],["calendrier",["Calendrier des concours","Exam calendar"]],["agenda",["Journées et portes ouvertes","Key days and open days"]],["compte",["Mon compte","My account"]],["favoris",["Mes favoris","My saved items"]],["candidatures",["Mes candidatures","My applications"]],["gagnants",["Lettres et CV gagnants","Winning letters and CVs"]],["verification",["Comment nous vérifions","How we check"]],["confidentialite",["Confidentialité","Privacy"]],["conditions",["Conditions d'utilisation","Terms of use"]],["signaler",["Signaler un problème","Report a problem"]],["charte",["Charte de fiabilité","Reliability charter"]],["resultats",["Nos résultats","Our results"]],["ambassadeurs",["Ambassadeurs","Ambassadors"]],["sponsors",["Sponsors et partenaires","Sponsors and partners"]],["devenir-sponsor",["Devenir sponsor","Become a sponsor"]]];
 const NIVEAUX = {Tous:["Tous","All"],Licence:["Licence","Bachelor's"],Master:["Master","Master's"],Doctorat:["Doctorat","PhD"],Leadership:["Leadership","Leadership"],Lycée:["Lycée","Secondary school"]};
 
 /* Les 54 pays africains, sans priorité de région ni de langue, classés par ordre alphabétique (re-triés dans la langue affichée). Un élément sans "pays" est ouvert à toute l'Afrique. */
@@ -6365,7 +6366,7 @@ const MGROUPS = [
 const drawDrawer = () => {
   const g = $('#dr-groups'); if (!g) return;
   const cur = location.hash.slice(1) || 'accueil';
-  g.innerHTML = `<div class="dr-g"><a href="#accueil"${cur === 'accueil' ? ' aria-current="page"' : ''}>${esc(pname('accueil'))}</a></div>` + MGROUPS.map(([h, list]) => `<div class="dr-g"><h3>${esc(T(h))}</h3>${list.filter(id => ids.includes(id)).map(id => `<a href="#${id}"${cur === id ? ' aria-current="page"' : ''}>${esc(pname(id))}</a>`).join('')}</div>`).join('');
+  g.innerHTML = `<div class="dr-g"><a href="#accueil"${cur === 'accueil' ? ' aria-current="page"' : ''}>${esc(pname('accueil'))}</a><a href="#premium" class="dr-pm"${cur === 'premium' ? ' aria-current="page"' : ''}>★ SYX Premium</a></div>` + MGROUPS.map(([h, list]) => `<div class="dr-g"><h3>${esc(T(h))}</h3>${list.filter(id => ids.includes(id)).map(id => `<a href="#${id}"${cur === id ? ' aria-current="page"' : ''}>${esc(pname(id))}</a>`).join('')}</div>`).join('');
   $('#gq2').placeholder = $('#gq').placeholder;
   const lb = document.querySelector('header .lite-btn'); $('#dr-lite').setAttribute('aria-pressed', lb ? lb.getAttribute('aria-pressed') : 'false');
 };
@@ -6999,6 +7000,7 @@ try { drawLex(); } catch (e) {}
   const NIV = {principal: ['Sponsor principal', 'Lead sponsor'], partenaire: ['Partenaires', 'Partners'], soutien: ['Soutiens', 'Supporters']};
   const logo = (s, cls) => { const u = safeUrl(s.lien), img = s.logo ? `<img src="${esc(s.logo)}" alt="${esc(s.nom)}" loading="lazy">` : `<b>${esc(s.nom)}</b>`; return u ? `<a class="${cls}" href="${esc(u)}" target="_blank" rel="sponsored noopener" title="${esc(s.nom)}">${img}</a>` : `<span class="${cls}" title="${esc(s.nom)}">${img}</span>`; };
 
+  const REFMSG = ['Ce numéro est un numéro de téléphone, pas la référence du paiement. Après votre envoi, Orange Money vous envoie un SMS de confirmation : recopiez le code de la transaction qu’il contient (souvent après « Ref », « ID » ou « Trans »).', 'This is a phone number, not the payment reference. After you send the money, Orange Money texts you a confirmation: copy the transaction code it contains (often after “Ref”, “ID” or “Trans”).'];
   const drawPremium = () => {
     const box = $('#pm-plans'); if (!box) return;
     const ps = $('#pm-pays'), pc = ps.value; ps.innerHTML = PAYS.map(([c, n]) => `<option value="${c}">${esc(T(n))}</option>`).join(''); ps.value = pc || ((typeof pays === 'string' && pays) || 'TD');
@@ -7075,6 +7077,11 @@ try { drawLex(); } catch (e) {}
     const wa = (PM.paiement.whatsapp_confirmation || '').replace(/[^\d]/g, '');
     const viaMail = () => sendMail(NOM + ', ' + subj, body, out, extra + (wa && m === 'manuel' && !sol ? ` <a href="https://wa.me/${wa}?text=${encodeURIComponent(subj + '\n' + body)}" target="_blank" rel="noopener">${L('Ou envoyer par WhatsApp', 'Or send by WhatsApp')}</a>` : ''));
     /* d'abord l'enregistrement dans l'espace fondateur (/admin > Revenus) ; sinon, envoi par e-mail comme avant */
+    /* la référence n'est pas un numéro de téléphone (le sien ou celui du compte Orange Money) */
+    const d8 = v => String(v || '').replace(/\D/g, '').slice(-8), rf = String(fd.get('reference') || '').trim();
+    if (m === 'manuel' && !sol && rf && /^[\d\s+().-]+$/.test(rf) && d8(rf).length === 8 && [fd.get('whatsapp'), PM.paiement.numero_marchand].some(x => d8(x) === d8(rf))) {
+      out.innerHTML = `<p class="pm-err" role="alert">${esc(L(REFMSG[0], REFMSG[1]))}</p>`; const r = $('#pm-ref'); if (r) r.focus(); return;
+    }
     if (!isHosted()) return viaMail();
     const payload = {nom: fd.get('nom'), email: fd.get('email'), telephone: fd.get('whatsapp'), formule: p ? p.id : '', pays: fd.get('pays'), message: [`objectif: ${fd.get('objectif') || ''}`, fd.get('niveau') ? `niveau: ${fd.get('niveau')}` : '', fd.get('domaine') ? `domaine: ${fd.get('domaine')}` : '', `langue: ${lang}`, `operateur: ${fd.get('operateur') || ''}`, `solidaire: ${sol ? 'oui' : 'non'}`, `mode: ${sol ? 'place solidaire' : m}`, fd.get('reference') ? `reference: ${fd.get('reference')}` : ''].filter(Boolean).join('\n')};
     payload.formule_nom = p ? two(p, 'nom') : ''; payload.langue = lang;
@@ -7089,6 +7096,7 @@ try { drawLex(); } catch (e) {}
           ok.innerHTML = `<div class="pm-ok-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h3>${esc(sol ? L('Demande de place solidaire enregistrée', 'Sponsored place request saved') : m === 'preinscription' ? L('Préinscription enregistrée', 'Pre-registration saved') : L('Demande enregistrée', 'Request saved'))}</h3><p>${esc(L(`Merci ${fd.get('nom')}. Votre demande${p ? ' pour ' + two(p, 'nom') : ''} est bien arrivée chez nous.`, `Thank you ${fd.get('nom')}. Your request${p ? ' for ' + two(p, 'nom') : ''} has reached us.`))}${extra}</p>${j.mail && em ? `<p class="sm">${esc(L(`Une confirmation vient d’être envoyée à ${em}. Pensez à regarder dans les courriers indésirables.`, `A confirmation has just been sent to ${em}. Check your spam folder too.`))}</p>` : ''}<p><button type="button" class="btn ghost" data-pm-again>${esc(L('Faire une autre demande', 'Make another request'))}</button></p>`;
           f.style.display = 'none'; f.after(ok); ok.scrollIntoView({behavior: 'smooth', block: 'center'}); setTimeout(() => ok.focus({preventScroll: true}), 400);
           ok.querySelector('[data-pm-again]').addEventListener('click', () => { ok.remove(); f.reset(); f.style.display = ''; updBtn(); f.scrollIntoView({block: 'start'}); });
+        } else if (s === 400 && j.erreur === 'reference') { out.innerHTML = `<p class="pm-err" role="alert">${esc(L(REFMSG[0], REFMSG[1]))}</p>`; const r = $('#pm-ref'); if (r) r.focus(); }
         } else if (s === 400 && j.erreur === 'champs') { out.innerHTML = `<p class="pm-err" role="alert">${esc(L('Indiquez votre nom, puis une adresse e-mail valide ou un numéro WhatsApp complet avec l’indicatif.', 'Give your name, then a valid email address or a full WhatsApp number with the country code.'))}</p>`; out.scrollIntoView({block: 'center'}); }
         else if (s === 429) { out.innerHTML = `<p class="pm-err" role="alert">${esc(L('Trop de demandes depuis cette connexion. Réessayez dans une heure.', 'Too many requests from this connection. Try again in an hour.'))}</p>`; }
         else { viaMail(); out.scrollIntoView({block: 'center'}); }

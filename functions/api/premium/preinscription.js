@@ -12,12 +12,27 @@ export async function onRequestPost({request, env}) {
   const h = (hits.get(ip) || []).filter(x => t - x < 3600e3); if (h.length >= 60) return json({erreur: 'trop'}, 429); h.push(t); hits.set(ip, h);
   const nom = clean(b.nom, 120), email = clean(b.email, 254).toLowerCase(), telephone = clean(b.telephone, 40);
   if (!nom || (!validEmail(email) && telephone.replace(/\D/g, '').length < 8)) return json({erreur: 'champs'}, 400);
+  const msg0 = String(b.message || ''), ref0 = ((msg0.match(/^reference: ?(.*)$/m) || [])[1] || '').trim(), paye0 = /^mode: manuel$/m.test(msg0) && !/solidaire: oui/.test(msg0) && ref0;
+  /* Paiement déclaré : les prix et le compte officiel viennent de data/premium.json */
+  let pm = {};
+  if (paye0) try { const r = await env.ASSETS.fetch(new Request(siteUrl(env) + '/data/premium.json')); if (r.ok) pm = await r.json(); } catch (e) {}
+  const d8 = v => String(v || '').replace(/\D/g, '').slice(-8);
+  // une référence qui n'est qu'un numéro de téléphone (le sien ou celui du compte) n'est pas une référence de paiement
+  if (paye0 && /^[\d\s+().-]+$/.test(ref0) && d8(ref0).length === 8 && [telephone, (pm.paiement || {}).numero_marchand].some(x => d8(x) === d8(ref0))) return json({erreur: 'reference'}, 400);
   await ensure(env.DB);
   const formule = clean(b.formule, 40) || null;
+  const dejaRef = paye0 ? await env.DB.prepare("SELECT nom, cree_le FROM premium WHERE message LIKE ? ESCAPE '\\' ORDER BY id DESC LIMIT 1").bind('%reference: ' + ref0.replace(/[\\%_]/g, c => '\\' + c) + '%').first().catch(() => null) : null;
   await env.DB.prepare('INSERT INTO premium (nom, email, telephone, pays, formule, message, cree_le) VALUES (?, ?, ?, ?, ?, ?, ?)')
     .bind(nom, validEmail(email) ? email : null, telephone || null, clean(b.pays, 60) || null, formule, cleanLong(b.message, 1000) || null, t).run();
   await logJ(env, nom, 'Préinscription Premium', formule || '');
-  await notify(env, 'premium', `Préinscription Premium : ${nom}`, `${nom} se préinscrit à SYX Premium${formule ? ' (' + formule + ')' : ''}.\n${email ? 'E-mail : ' + email + '\n' : ''}${telephone ? 'Téléphone : ' + telephone + '\n' : ''}${/reference: /.test(String(b.message || '')) ? 'Paiement déclaré, à vérifier dans Orange Money : ' + (String(b.message).match(/reference: (.*)/) || [])[1] + '\n' : ''}\nSuivi : ${new URL(request.url).origin}/admin/#revenus`);
+  const f0 = (pm.formules || []).find(x => x.id === formule) || {}, pay0 = pm.paiement || {}, dev0 = pm.devise || 'FCFA';
+  const fnom0 = clean(b.formule_nom, 80) || formule || '';
+  const montant0 = f0.prix ? `${Number(f0.prix).toLocaleString('fr-FR').replace(/\u202f|\u00a0/g, ' ')} ${dev0}` : '';
+  const paysNom = (() => { try { return new Intl.DisplayNames(['fr'], {type: 'region'}).of(clean(b.pays, 60)); } catch (e) { return clean(b.pays, 60); } })();
+  const coord = `${email ? 'E-mail : ' + email + '\n' : ''}${telephone ? 'Téléphone : ' + telephone + '\n' : ''}${b.pays ? 'Pays : ' + paysNom + '\n' : ''}`;
+  if (paye0) await notify(env, 'premium', `Paiement Premium à vérifier : ${nom}${montant0 ? ' (' + montant0 + ')' : ''}`,
+    `${nom} déclare avoir payé SYX Premium. Vérifiez la réception dans ${pay0.operateur_marchand || 'Orange Money'}${pay0.numero_marchand ? ' (' + pay0.numero_marchand + ')' : ''} avant d'ouvrir l'accès.\n\nFormule : ${fnom0}\n${montant0 ? 'Montant attendu : ' + montant0 + '\n' : ''}Référence indiquée : ${ref0}\n${dejaRef ? `ATTENTION : cette référence a déjà été donnée par ${dejaRef.nom} le ${new Date(dejaRef.cree_le).toLocaleDateString('fr-FR')}. Vérifiez bien avant d'ouvrir l'accès.\n` : ''}${coord}\nSuivi : ${siteUrl(env)}/admin/#revenus`);
+  else await notify(env, 'premium', `Préinscription Premium : ${nom}`, `${nom} se préinscrit à SYX Premium${fnom0 ? ' (' + fnom0 + ')' : ''}.\n${coord}\nSuivi : ${siteUrl(env)}/admin/#revenus`);
   /* Confirmation envoyée au jeune, s'il a donné son e-mail */
   let mail = false;
   if (validEmail(email) && canMail(env)) {
@@ -26,8 +41,6 @@ export async function onRequestPost({request, env}) {
     let txt, subject;
     if (paye) {
       /* Paiement Mobile Money déclaré : la référence est à vérifier par le fondateur avant d'ouvrir l'accès */
-      let pm = {};
-      try { const r = await env.ASSETS.fetch(new Request(siteUrl(env) + '/data/premium.json')); if (r.ok) pm = await r.json(); } catch (e) {}
       const f = (pm.formules || []).find(x => x.id === formule) || {}, pay = pm.paiement || {}, dev = pm.devise || 'FCFA';
       const montant = f.prix ? `${Number(f.prix).toLocaleString('fr-FR').replace(/\u202f|\u00a0/g, ' ')} ${dev}` : '';
       const compte = pay.numero_marchand ? `${pay.operateur_marchand || 'Mobile Money'} ${pay.numero_marchand}${pay.nom_marchand ? ', au nom de ' + pay.nom_marchand : ''}` : '';
