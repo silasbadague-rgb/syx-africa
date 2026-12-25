@@ -565,6 +565,7 @@ collections:
         file: data/premium.json
         fields:
           - {name: actif, label: "Montrer Premium sur la page d'accueil", widget: boolean, default: true}
+          - {name: afficher_prix, label: "Afficher les prix (désactivé : formules sans prix, préinscription seulement)", widget: boolean, default: true}
           - {name: devise, label: "Monnaie affichée", widget: string, default: "FCFA"}
           - name: paiement
             label: "Paiement"

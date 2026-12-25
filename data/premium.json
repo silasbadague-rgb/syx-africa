@@ -1,5 +1,6 @@
 {
  "actif": true,
+ "afficher_prix": false,
  "devise": "FCFA",
  "paiement": {
   "mode": "manuel",
