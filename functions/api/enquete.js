@@ -20,6 +20,9 @@ export const questions = async (env, request) => {
 };
 
 /* Garde seulement les réponses qui correspondent aux questions et à leurs options */
+/* Âge et situation qui vont rarement ensemble : la personne a confirmé dans la page, la réponse est gardée et marquée « à vérifier » */
+export const ageOdd = r => ({moins16: ['licence', 'master', 'diplome'], '16-18': ['master', 'diplome'], '19-21': ['master'], plus30: ['terminale']}[r.q37] || []).includes(r.q2);
+
 export const cleanAnswers = (Q, raw) => {
   const out = {}, missing = [];
   // Une question liée à une autre réponse (« si ») n'est posée, et donc obligatoire, que si cette réponse est donnée
@@ -57,6 +60,7 @@ export async function onRequestPost({request, env}) {
   // Prénom, e-mail et WhatsApp sont rangés à part, pour pouvoir partager les réponses sans eux
   const c = {prenom: rep.q20, email: rep.q21, whatsapp: rep.q22};
   ['q20', 'q21', 'q22'].forEach(k => delete rep[k]);
+  if (ageOdd(rep)) rep._verifier = 1;
   const contact = c.prenom || c.email || c.whatsapp ? JSON.stringify(c) : null;
   await env.DB.prepare('INSERT INTO enquete (cree_le, jour, langue, pays, reponses, contact, visiteur, version) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')
     .bind(now(), today(), b.langue === 'en' ? 'en' : 'fr', rep.q1 || null, JSON.stringify(rep), contact, visiteur, Q.version || 1).run();

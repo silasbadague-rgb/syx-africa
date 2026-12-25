@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Enquête étudiants · SYX Africa</title>
-<meta name="description" content="Du bac aux études supérieures : ce que tu aurais aimé savoir. 8 minutes, anonyme. From high school to higher education: what you wish you had known. 8 minutes, anonymous.">
+<meta name="description" content="Du bac aux études supérieures : ce que tu aurais aimé savoir. 6 à 9 minutes, anonyme. From high school to higher education: what you wish you had known. 6 to 9 minutes, anonymous.">
 <meta name="theme-color" content="#102653">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SYX Africa">
 <meta property="og:title" content="Du bac aux études supérieures : ce que tu aurais aimé savoir · From high school to higher education">
-<meta property="og:description" content="Enquête SYX Africa, 8 minutes, anonyme, en français et en anglais. Aide les prochains bacheliers à mieux choisir.">
+<meta property="og:description" content="Enquête SYX Africa, 6 à 9 minutes, anonyme, en français et en anglais. Aide les prochains bacheliers à mieux choisir.">
 <meta property="og:image" content="https://syxafrica.com/enquete/partage.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -132,31 +132,31 @@ select:focus,textarea:focus,.short:focus{outline:none;border-color:var(--navy);b
    jusqu'à l'envoi, pour ne rien perdre si la connexion coupe. */
 const T = {
   fr: {kick: 'Enquête étudiants', title: 'Du bac aux études supérieures : ce que tu aurais aimé savoir', lead: 'Ton expérience peut éviter aux plus jeunes de choisir leurs études au hasard, et de s\'y perdre ensuite.',
-    f1: 'minutes', f2: 'questions', f3: 'anonyme', anon: '100 %',
+    f1: 'minutes', f2: 'à ton profil', adapt: 'Adapté', f3: 'anonyme', anon: '100 %',
     whyT: 'Pourquoi cette enquête ?', why1: 'Chaque année, des milliers d\'élèves arrivent en terminale sans savoir quoi faire après le bac. Beaucoup choisissent leur filière parce qu\'un proche y a réussi, parce qu\'il n\'y avait pas d\'autre choix, ou sans savoir que d\'autres écoles, d\'autres pays et même des bourses leur étaient ouverts.',
     why3: 'Puis, à l\'université ou en école, d\'autres difficultés arrivent : les frais, le logement, les cours, les stages, la peur de ne pas trouver d\'emploi. Peut-être as-tu vécu cela toi aussi. Raconte-nous ce qui t\'a manqué et ce dont tu as besoin aujourd\'hui.',
     why2: 'Nous rassemblerons toutes les réponses pour guider les prochains bacheliers et étudiants, afin qu\'ils ne vivent plus les mêmes situations : test d\'orientation, guides, bourses et conseils sur SYX Africa.',
     consent: 'Tu n\'as pas à donner ton nom. En envoyant tes réponses, tu acceptes qu\'elles servent à améliorer l\'orientation des jeunes sur SYX Africa.',
     start: 'Commencer', resume: 'Reprendre où j\'en étais', restart: 'Recommencer', next: 'Suivant', back: 'Retour', send: 'Envoyer mes réponses', sending: 'Envoi…',
     part: (i, n) => `Partie ${i} sur ${n}`, req: 'Réponds à cette question pour continuer.', fmt: 'Vérifie ce champ : indique au moins un e-mail ou un numéro WhatsApp valide.', choose: 'Choisis…', upto: n => `Jusqu'à ${n} choix`, many: 'Plusieurs réponses possibles',
-    left: (k, n) => `${k} sur ${n} choisis`, write: 'Écris ta réponse ici…', fix: 'Il manque quelques réponses, elles sont encadrées en rouge.',
+    left: (k, n) => `${k} sur ${n} choisis`, write: 'Écris ta réponse ici…', fix: 'Il manque quelques réponses, elles sont encadrées en rouge.', odd: 'Ton âge et ta situation vont rarement ensemble. Peux-tu vérifier ? Si c\'est bien ton cas, pas de souci, continue.', oddFix: 'Je corrige', oddOk: 'Oui, c\'est bien ça',
     errNet: 'L\'envoi n\'a pas marché. Vérifie ta connexion et réessaie : tes réponses sont gardées sur ce téléphone.', errMany: 'Trop de réponses envoyées depuis cette connexion aujourd\'hui. Réessaie demain.',
     doneT: 'Merci beaucoup !', doneP: 'Tes réponses sont bien arrivées. Elles vont aider des milliers de jeunes à mieux choisir.',
-    share: 'Partager l\'enquête sur WhatsApp', shareMsg: 'Tu as choisi ta filière sans vraiment savoir ? Raconte ce qui t\'a manqué après le bac et dans tes études pour aider les plus jeunes à mieux choisir. Enquête SYX Africa, 8 minutes, anonyme :',
+    share: 'Partager l\'enquête sur WhatsApp', shareMsg: 'Tu as choisi ta filière sans vraiment savoir ? Raconte ce qui t\'a manqué après le bac et dans tes études pour aider les plus jeunes à mieux choisir. Enquête SYX Africa, 6 à 9 minutes, anonyme :',
     l1: 'Faire le test d\'orientation', l1s: 'Découvre les filières qui te ressemblent.', l2: 'Voir les bourses', l2s: 'Des bourses avec le lien officiel de chaque offre.',
     l3: 'Créer mon espace gratuit', l3s: 'Garde tes favoris et reçois les alertes.', again: 'Tu as déjà répondu sur ce téléphone. Merci !', againB: 'Répondre pour une autre personne'},
   en: {kick: 'Student survey', title: 'From high school to higher education: what you wish you had known', lead: 'Your experience can help younger students stop choosing their studies by chance, and stop getting lost along the way.',
-    f1: 'minutes', f2: 'questions', f3: 'anonymous', anon: '100%',
+    f1: 'minutes', f2: 'to your profile', adapt: 'Tailored', f3: 'anonymous', anon: '100%',
     whyT: 'Why this survey?', why1: 'Every year, thousands of students reach their final year of high school with no idea what to do next. Many pick a field because someone close to them succeeded in it, because there was no other option, or without knowing that other schools, other countries and even scholarships were open to them.',
     why3: 'Then, at university or college, new challenges arrive: fees, housing, courses, internships, the fear of not finding a job. Maybe this happened to you too. Tell us what you were missing and what you need today.',
     why2: 'We will bring all the answers together to guide future students so they don\'t face the same situations: aptitude test, guides, scholarships and advice on SYX Africa.',
     consent: 'You don\'t need to give your name. By submitting, you agree that your answers will be used to improve student guidance on SYX Africa.',
     start: 'Start', resume: 'Continue where I left off', restart: 'Start again', next: 'Next', back: 'Back', send: 'Send my answers', sending: 'Sending…',
     part: (i, n) => `Part ${i} of ${n}`, req: 'Please answer this question to continue.', fmt: 'Check this field: give at least one valid email or WhatsApp number.', choose: 'Choose…', upto: n => `Up to ${n} choices`, many: 'Several answers possible',
-    left: (k, n) => `${k} of ${n} selected`, write: 'Write your answer here…', fix: 'Some answers are missing, they are outlined in red.',
+    left: (k, n) => `${k} of ${n} selected`, write: 'Write your answer here…', fix: 'Some answers are missing, they are outlined in red.', odd: 'Your age and situation rarely go together. Could you check? If it\'s really your case, no problem, carry on.', oddFix: 'Let me fix it', oddOk: 'Yes, that\'s right',
     errNet: 'Sending failed. Check your connection and try again: your answers are saved on this phone.', errMany: 'Too many answers sent from this connection today. Please try again tomorrow.',
     doneT: 'Thank you so much!', doneP: 'Your answers have arrived. They will help thousands of young people choose better.',
-    share: 'Share the survey on WhatsApp', shareMsg: 'Did you choose your field without really knowing? Share what you were missing after high school and during your studies to help younger students choose better. SYX Africa survey, 8 minutes, anonymous:',
+    share: 'Share the survey on WhatsApp', shareMsg: 'Did you choose your field without really knowing? Share what you were missing after high school and during your studies to help younger students choose better. SYX Africa survey, 6 to 9 minutes, anonymous:',
     l1: 'Take the aptitude test', l1s: 'Find the fields that suit you.', l2: 'See scholarships', l2s: 'Scholarships with the official link for each offer.',
     l3: 'Create my free account', l3s: 'Save favourites and get alerts.', again: 'You already answered on this phone. Thank you!', againB: 'Answer for someone else'}
 };
@@ -176,6 +176,10 @@ const num = id => allQ().findIndex(q => q.id === id) + 1;
 const visible = q => !q.si || Object.entries(q.si).some(([k, v]) => Array.isArray(v) ? v.includes(A[k]) : A[k] === v);
 // Parties posées à cette personne : une partie dont toutes les questions dépendent d'une autre réponse est sautée
 const secs = () => Q.sections.filter(s => s.questions.some(visible));
+// Même règle que le serveur (functions/api/enquete.js) : âge et situation qui vont rarement ensemble
+const ageOdd = r => ({moins16: ['licence', 'master', 'diplome'], '16-18': ['master', 'diplome'], '19-21': ['master'], plus30: ['terminale']}[r.q37] || []).includes(r.q2);
+// Texte d'une question ou d'une partie, adapté à la situation choisie (variantes « var » de questions.json)
+const tx = (o, k) => ((o.var && o.var[A.q2]) || {})[k] || o[k] || '';
 const validFmt = q => { const v = String(A[q.id] || '').trim(); return q.type === 'email' ? /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v) : q.type === 'tel' ? /^\+?[\d\s().-]{6,30}$/.test(v) : true; };
 const answered = q => { const v = A[q.id]; return Array.isArray(v) ? v.length > 0 : v !== undefined && v !== null && String(v).trim() !== ''; };
 
@@ -206,7 +210,7 @@ function drawHome() {
   const started = Object.keys(A).length > 0 && !done;
   $('#screen').innerHTML = `
     <section class="hero"><div class="tx"><span class="kick">${t('kick')}</span><h1>${t('title')}</h1><p>${t('lead')}</p></div></section>
-    <div class="facts"><div><b>8</b><span>${t('f1')}</span></div><div><b>${allQ().filter(q => !q.si).length}</b><span>${t('f2')}</span></div><div><b>${t('anon')}</b><span>${t('f3')}</span></div></div>
+    <div class="facts"><div><b>6-9</b><span>${t('f1')}</span></div><div><b>${t('adapt')}</b><span>${t('f2')}</span></div><div><b>${t('anon')}</b><span>${t('f3')}</span></div></div>
     ${done ? `<div class="why"><p><b>${t('again')}</b></p></div>` : ''}
     <div class="why"><h2>${t('whyT')}</h2><p>${t('why1')}</p><p>${t('why3')}</p><p>${t('why2')}</p></div>
     <p class="small">${t('consent')}</p>
@@ -219,7 +223,7 @@ function drawHome() {
 }
 
 function qHtml(q) {
-  const lab = q[L], hint = q.type === 'check' ? (q.max ? t('upto')(q.max) : t('many')) : (q['aide_' + L] || '');
+  const lab = tx(q, L), hint = q.type === 'check' ? (q.max ? t('upto')(q.max) : t('many')) : tx(q, 'aide_' + L);
   let body = '';
   const name = `n-${q.id}`;
   if (q.type === 'select') {
@@ -250,7 +254,7 @@ function counts(q) {
 
 function drawSection() {
   const s = secs()[S], n = secs().length;
-  $('#screen').innerHTML = `<section class="sec"><div class="step">${t('part')(S + 1, n)}</div><h2>${esc(s[L])}</h2><p class="intro">${esc(s['intro_' + L])}</p>
+  $('#screen').innerHTML = `<section class="sec"><div class="step">${t('part')(S + 1, n)}</div><h2>${esc(tx(s, L))}</h2><p class="intro">${esc(tx(s, 'intro_' + L))}</p>
     <div id="alert"></div>${s.questions.map(qHtml).join('')}
     <div class="hp" aria-hidden="true"><label>Site <input id="site" tabindex="-1" autocomplete="off"></label></div></section>`;
   $('#bar').hidden = false;
@@ -269,6 +273,7 @@ function drawSection() {
       } else if (q.type === 'scale') A[q.id] = Number(el.value);
       else A[q.id] = el.value;
       if (!A[q.id] || (Array.isArray(A[q.id]) && !A[q.id].length)) delete A[q.id];
+      if (q.id === 'q37' || q.id === 'q2') delete A.__ageOk;
       if (answered(q)) document.getElementById('q-' + q.id).classList.remove('err');
       // Questions qui dépendent d'une autre réponse (contact)
       s.questions.filter(x => x.si).forEach(x => { document.getElementById('q-' + x.id).hidden = !visible(x); });
@@ -291,6 +296,14 @@ $('#next').onclick = async () => {
   if (miss.length) {
     $('#alert').innerHTML = `<div class="alert">${t('fix')}</div>`;
     document.getElementById('q-' + miss[0].id).scrollIntoView({behavior: 'smooth', block: 'center'});
+    return;
+  }
+  // Âge et situation peu compatibles : on demande de vérifier, sans bloquer (certains parcours sont atypiques)
+  if (s.id === 'profil' && ageOdd(A) && !A.__ageOk) {
+    $('#alert').innerHTML = `<div class="alert" style="background:#fdf3dc;color:#5c3d05">${t('odd')}<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button type="button" class="btn back" id="odd-fix">${t('oddFix')}</button><button type="button" class="btn go" id="odd-ok" style="flex:0 1 auto">${t('oddOk')}</button></div></div>`;
+    $('#alert').scrollIntoView({behavior: 'smooth', block: 'center'});
+    $('#odd-fix').onclick = () => document.getElementById('q-q37').scrollIntoView({behavior: 'smooth', block: 'center'});
+    $('#odd-ok').onclick = () => { A.__ageOk = 1; save(); go(S + 1); };
     return;
   }
   if (S < secs().length - 1) return go(S + 1);
