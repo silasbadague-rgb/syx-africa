@@ -1646,7 +1646,7 @@ body.lite header::after{animation:none}
 .rb details.xd[open]{flex:1 1 100%;background:#f7f9fc;border:1px solid #e3e8f0;border-radius:6px;padding:0 14px 12px;margin:4px 0 8px;box-shadow:none}
 .rb details.xd[open]>*:not(summary){margin-left:0;margin-right:0}
 .row.rb .side{background:none;border:0;border-left:1px solid #e3e8f0;border-radius:0;padding:0 0 0 18px;margin:0}
-.rb .rb-a{grid-column:2/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 15px;margin-top:12px;padding-top:14px;border-top:1px solid #e8ecf2}
+.rb .rb-a{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 15px;margin-top:12px;padding-top:14px;border-top:1px solid #e8ecf2}
 .rb.nolg .rb-a{grid-column:1/-1}
 .rb .rb-a .rb-go{background:#102653;gap:7px;color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:0 15px;min-height:44px;display:inline-flex;align-items:center;border-radius:6px}.rb .rb-a .rb-go:hover{background:#1b3a78}
 .rb .rb-a .sh-wa,.rb .rb-a .fav,.rb .rb-a .trk,.rb .shm>summary{display:inline-flex;align-items:center;gap:7px;min-height:44px;min-width:0;padding:0;margin:0;background:none;border:0;border-radius:0;box-shadow:none;color:#2c3a54;font:inherit;font-size:14.5px;font-weight:600;text-decoration:none;cursor:pointer}
@@ -1659,6 +1659,7 @@ body.lite header::after{animation:none}
 .rb .shm .share a:hover,.rb .shm .share button:hover{background:#f0f4fa}
 @media(max-width:899px){.rb .shm .share{top:auto;bottom:44px}.list>.row.rb,.list>.row.rb.nolg{grid-template-columns:minmax(0,1fr);padding:18px;gap:0}.rb .rb-lg{width:52px;height:52px;margin-bottom:12px}.row.rb .side{border-left:0;border-top:1px solid #e8ecf2;padding:12px 0 0;margin-top:10px}.rb .rb-a{grid-column:1;gap:2px 20px}.rb .rb-a .rb-go{width:100%;justify-content:center;margin-bottom:4px}}
 body.lite .rb .rb-lg{display:none}
+#v-bourses>.pagehead{margin-bottom:0}#btick{margin-top:0}
 /* animations des fiches de bourses */
 .rb .rb-t .hot::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:currentColor;margin-right:7px}
 @media (prefers-reduced-motion:no-preference){
@@ -1788,6 +1789,7 @@ body.lite .rb .rb-lg{display:none}
 <!-- ================= BOURSES ================= -->
 <section class="view" id="v-bourses">
  <div class="w pagehead"><p class="kick"><span class="fr">Rubrique</span><span class="en">Section</span></p><h1><span class="fr">Bourses d'études</span><span class="en">Scholarships</span></h1><p class="dek"><span class="fr">Programmes de licence, de master, de doctorat et de leadership ouverts aux jeunes de toute l'Afrique.</span><span class="en">Bachelor's, master's, PhD and leadership programmes open to young people across Africa.</span></p></div>
+ <div class="tick" id="btick" hidden><div class="w"><b><span class="fr">Clôture bientôt</span><span class="en">Closing soon</span></b><div class="vp"><div class="tr" id="btick-tr"></div></div></div></div>
  <div class="w sec page">
   <aside>
    <input class="si" id="q" type="search" aria-label="Filtrer / Filter">
@@ -4449,7 +4451,7 @@ const ph = (t, ic, u) => { const h = u && !document.body.classList.contains('lit
 const row = o => `<li class="row"><div class="cat">${o.ic ? ph(o.title, o.ic, o.url) : ''}${o.cat ? flagsIn(o.cat) : ''}${esc(o.cat)}</div><div><h3>${o.url ? `<a href="${esc(o.url)}" target="_blank" rel="noopener">${esc(o.title)}</a>` : esc(o.title)}</h3><p>${esc(o.desc)}</p>${(o.lv || []).map(l => `<span class="lv">${esc(l)}</span>`).join('')}${o.more || ''}${o.rel || ''}${o.bour ? costBox(o.bour) + trustBox(o.bour) + stepsBox(o.bour.n, o.bour.dl) : ''}${o.share ? favBtn(o.title, o.url, o.share) + appBtn(o.title, o.url, o.share) + shareBar(o.title, o.share, o.bour && o.bour.dl) + qaSoon() : ''}</div><div class="side">${(o.side || []).map(([k, v]) => `<b>${esc(k)}</b>${esc(v)}`).join('<br>')}</div></li>`;
 /* fiche de bourse : logo de l'organisme (champ « logo » de data/bourses.json), un bouton principal, le partage rangé dans un menu */
 const PRESSE = /(^|\.)(moussonews\.com|beninwebtv\.bj|ami\.mr|acp\.cd|idaraty\.tn)$/;
-const shareLinks = (title, page, dl) => { const d = document.createElement('div'); d.innerHTML = shareBar(title, page, dl); const wa = d.querySelector('.sh-wa'); wa.querySelector('span').textContent = 'WhatsApp'; const w = wa.outerHTML; wa.remove(); return [w, `<details class="shm"><summary>${lang === 'en' ? 'Share' : 'Partager'}</summary><div class="share">${d.firstElementChild.innerHTML}</div></details>`]; };
+const shareLinks = (title, page, dl) => { const d = document.createElement('div'); d.innerHTML = shareBar(title, page, dl); const wa = d.querySelector('.sh-wa'); const w = wa.outerHTML; wa.remove(); return [w, `<details class="shm"><summary>${lang === 'en' ? 'Share' : 'Partager'}</summary><div class="share">${d.firstElementChild.innerHTML}</div></details>`]; };
 const bRow = b => { const en = lang === 'en', cd = countdown(b), [wa, menu] = shareLinks(b.n, 'bourses', b.dl), lieu = T(b.d);
   const side = [[T(UI2.pour), T(b.p)], ...(b.dl ? [[en ? 'Deadline' : 'Date limite', fmtDate(b.dl)]] : []), [T(UI2.per), T(b.per)]];
   return `<li class="row rb${b.logo ? '' : ' nolg'}">${b.logo ? `<div class="rb-lg"><img src="${esc(b.logo)}" alt="" width="60" height="60" loading="lazy" decoding="async"></div>` : ''}<div><h3>${b.u ? `<a href="${esc(b.u)}" target="_blank" rel="noopener">${esc(b.n)}</a>` : esc(b.n)}</h3><div class="rb-l">${flagsIn(lieu)}<span>${esc(lieu)}</span></div><p>${esc(T(b.t))}</p><div class="rb-t">${b.niv.map(n => `<span>${esc(T(NIVEAUX[n]))}</span>`).join('')}<span class="f-${esc(b.fin || 'c')}">${esc(T(FINL[b.fin || 'c']))}</span>${cd ? `<span class="${b.dl && daysLeft(b.dl) >= 0 ? (daysLeft(b.dl) <= 14 ? 'hot' : 'open') : 'off'}">${esc(cd)}</span>` : ''}</div>${b.u2 ? (b.u2[1][0] === '#' ? `<a class="go" href="${b.u2[1]}">${esc(T(b.u2[0]))} →</a>` : extLink(b.u2[1], T(b.u2[0]))) : ''}<div class="rb-x">${costBox(b) + trustBox(b) + stepsBox(b.n, b.dl)}</div></div><div class="side">${side.map(([k, v]) => `<b>${esc(k)}</b>${esc(v)}`).join('<br>')}</div><div class="rb-a">${b.u ? `<a class="rb-go" href="${esc(b.u)}" target="_blank" rel="noopener">${PRESSE.test(logoHost(b.u)) ? (en ? 'See the source page' : 'Voir la page source') : (en ? 'See the official call' : 'Voir l’appel officiel')} <span aria-hidden="true">↗</span></a>` : ''}${wa}${favBtn(b.n, b.u, 'bourses')}${appBtn(b.n, b.u, 'bourses')}${menu}</div></li>`; };
@@ -5481,6 +5483,7 @@ const drawTick = () => {
   const items = BOURSES.filter(b => b.dl && daysLeft(b.dl) >= 0).sort((a, b) => a.dl.localeCompare(b.dl));
   $('#tick').hidden = !items.length;
   let one = items.map(b => { const n = daysLeft(b.dl); return `<a href="${esc(b.dlu || b.u)}" target="_blank" rel="noopener">${esc(b.n)}<i>${n === 0 ? (lang === 'en' ? 'today' : "aujourd'hui") : (lang === 'en' ? n + ' days' : n + ' jours')}</i></a>`; }).join('');
+  const bt = $('#btick'); if (bt) { bt.hidden = !items.length; $('#btick-tr').innerHTML = `<span style="display:flex;gap:36px">${one}</span><span style="display:flex;gap:36px" aria-hidden="true">${one}</span>`; }
   try { const P = (typeof pays === 'string' && pays) || ''; const offs = OFFRES.filter(o => o.dl && daysTo(o.dl) >= 0 && daysTo(o.dl) <= 10 && (!o.pays || !o.pays.length || (P && o.pays.includes(P)))).sort((a, b) => a.dl.localeCompare(b.dl)).slice(0, 8);
     if (offs.length) { $('#tick').hidden = false; one += offs.map(o => { const n = daysTo(o.dl); return `<a href="#emplois">${lang === 'en' ? 'Job · ' : 'Emploi · '}${esc(T(o.n))}<i>${n === 0 ? (lang === 'en' ? 'today' : "aujourd'hui") : (lang === 'en' ? n + ' days' : n + ' jours')}</i></a>`; }).join(''); } } catch (e) {}
   $('#tick-tr').innerHTML = `<span style="display:flex;gap:36px">${one}</span><span style="display:flex;gap:36px" aria-hidden="true">${one}</span>`;
