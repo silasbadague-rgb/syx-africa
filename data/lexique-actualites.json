@@ -1,6 +1,30 @@
 {
  "liste": [
   {
+   "terme_fr": "Banque africaine de développement (BAD)",
+   "terme_en": "African Development Bank (AfDB)",
+   "variantes": [
+    "banque africaine de developpement",
+    "bad",
+    "bafd"
+   ],
+   "definition_fr": "La BAD est une banque publique dont les actionnaires sont les pays africains et des pays d'autres continents, et dont le siège est à Abidjan. Elle prête de l'argent ou fait des dons aux États et aux entreprises pour financer des routes, de l'électricité, de l'eau ou l'agriculture. Ses prêts sont souvent moins chers que ceux des banques commerciales.",
+   "definition_en": "The AfDB is a public bank whose shareholders are African countries and countries from other continents, headquartered in Abidjan. It lends money or gives grants to governments and companies to finance roads, electricity, water or farming. Its loans are often cheaper than those of commercial banks.",
+   "origine": "claude",
+   "masquer": false
+  },
+  {
+   "terme_fr": "BCEAO",
+   "terme_en": "BCEAO",
+   "variantes": [
+    "bceao"
+   ],
+   "definition_fr": "La Banque centrale des États de l'Afrique de l'Ouest émet le franc CFA utilisé par huit pays de l'UEMOA, dont le Sénégal, la Côte d'Ivoire et le Mali. Elle fixe le taux directeur, surveille les banques et cherche à garder les prix stables. Son siège est à Dakar.",
+   "definition_en": "The Central Bank of West African States issues the CFA franc used by eight WAEMU countries, including Senegal, Côte d'Ivoire and Mali. It sets the policy rate, supervises banks and aims to keep prices stable. Its headquarters are in Dakar.",
+   "origine": "claude",
+   "masquer": false
+  },
+  {
    "terme_fr": "Mobile Money",
    "terme_en": "Mobile money",
    "variantes": [

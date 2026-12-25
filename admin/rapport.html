@@ -196,7 +196,7 @@ const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 const deM = m => /^[aeiouéo]/i.test(mName(m)) ? `d'${mName(m)}` : `de ${mName(m)}`;
 const nextM = m => { const [y, mo] = m.split('-').map(Number); const d = new Date(y, mo, 1); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`; };
 let regionNames; try { regionNames = new Intl.DisplayNames(['fr'], {type: 'region'}); } catch (e) {}
-const country = c => c === 'XX' ? 'International' : (regionNames && /^[A-Z]{2}$/.test(c) ? regionNames.of(c) : c);
+const country = c => c === 'XX' ? 'Pays inconnu' : c === 'T1' ? 'Réseau Tor' : (regionNames && /^[A-Z]{2}$/.test(c) ? regionNames.of(c) : c);
 const CATL = {lyceen: 'Lycéens et élèves', etudiant: 'Étudiants', diplome: 'Jeunes diplômés', emploi: 'En recherche d\'emploi', entrepreneur: 'Porteurs de projet', autre: 'Autres'};
 const PAGES = {accueil: 'Accueil', bourses: 'Bourses', ecoles: 'Écoles', filieres: 'Filières', offres: 'Offres', emplois: 'Emplois', assistant: 'Assistant', recherche: 'Recherche', ambassadeurs: 'Ambassadeurs', compte: 'Compte', formations: 'Formations', actualites: 'Actualités', concours: 'Concours', agriculture: 'Agriculture'};
 const pageName = p => PAGES[p] || (p ? cap(p.replace(/-/g, ' ')) : '—');
@@ -216,9 +216,9 @@ $('#pdf').onclick = () => print();
 
 /* Évolution par rapport au mois précédent */
 const pct = (a, b) => b ? Math.round((a - b) / b * 100) : null;
-const chip = (a, b, prevName) => { if (PARTIAL) return ''; const p = pct(a || 0, b || 0); if (p == null) return (a ? '<span class="dl">nouveau</span>' : '');
+const chip = (a, b, prevName) => { if (PARTIAL || b === null) return ''; const p = pct(a || 0, b || 0); if (p == null) return (a ? '<span class="dl">nouveau</span>' : '');
   return `<span class="dl ${p > 0 ? 'up' : p < 0 ? 'down' : ''}">${p > 0 ? '▲ +' : p < 0 ? '▼ ' : ''}${p} % vs ${prevName}</span>`; };
-const trend = (a, b, prevName) => { if (PARTIAL) return ''; a = a || 0; b = b || 0; const p = pct(a, b);
+const trend = (a, b, prevName) => { if (PARTIAL || b === null) return ''; a = a || 0; b = b || 0; const p = pct(a, b);
   if (p == null) return a ? `premier mois où cette mesure est disponible` : '';
   if (p === 0) return `au même niveau qu'en ${prevName}`;
   return `${p > 0 ? 'en hausse' : 'en recul'} de ${Math.abs(p)} % par rapport à ${prevName}`; };
@@ -273,6 +273,9 @@ function draw(R, D) {
   PARTIAL = M === months[0];
   const asOf = now.toLocaleDateString('fr-FR', {day: 'numeric', month: 'long'});
   const c = R.courant, p = R.precedent, a = c.audience || {}, ap = p.audience || {}, pn = mName(p.mois);
+  /* Le filtre contre les robots a commencé pendant l'un de ces deux mois : comparer les visites serait trompeur */
+  const compteChange = !PARTIAL && ap.anciennes > 0 && a.anciennes < a.visites;
+  if (compteChange) ['visites', 'vues', 'recherches', 'questions'].forEach(k => ap[k] = null);
   const revT = c.revenus.reduce((s, x) => s + x.montant, 0), revP = p.revenus.reduce((s, x) => s + x.montant, 0);
   const cat0 = c.categories[0], comptesN = c.comptes.n || 0;
   const amb = c.ambassadeurs || {}, signes = c.signes || [];
@@ -351,7 +354,7 @@ function draw(R, D) {
 
     <div class="sec"><div class="sh"><span class="n">02</span><h2>Audience</h2><span class="r">Mesure anonyme, sans cookie</span></div>
       <div class="kp">${kpi(nf(a.visites), 'visites', a.visites, ap.visites)}${kpi(nf(a.vues), 'pages consultées', a.vues, ap.vues)}${kpi(nf(a.recherches), 'recherches sur le site', a.recherches, ap.recherches)}${kpi(nf(a.questions), 'questions à l\'assistant', a.questions, ap.questions)}</div>
-      <div class="box" style="margin-top:14px"><h3>Visites par jour</h3><div class="s">Une visite correspond à un visiteur sur une journée.</div>${lineChart(c.parJour)}</div>
+      <div class="box" style="margin-top:14px"><h3>Visites par jour</h3><div class="s">Une visite correspond à un visiteur sur une journée. ${!a.visites ? '' : !a.anciennes ? 'Seules les visites confirmées par un geste sont comptées, robots écartés.' : a.anciennes < a.visites ? `${nf(a.anciennes)} visites datent d'avant le filtre contre les robots et n'ont pas pu être vérifiées.` : 'Ce mois date d\'avant le filtre contre les robots.'}</div>${lineChart(c.parJour)}</div>
       <div class="two">
         <div class="box"><h3>Rubriques les plus consultées</h3><div class="s">Pages vues sur le mois.</div>${rank(c.pages, x => `<li><span>${esc(pageName(x.page))}</span><span></span><em>${nf(x.n)}</em></li>`)}</div>
         <div class="box"><h3>D'où viennent les visiteurs</h3><div class="s">Visites par pays.</div>${c.pays.length ? hbars(c.pays.slice(0, 6).map(x => [country(x.pays), x.n])) : '<p class="empty">Rien sur ce mois.</p>'}</div>
