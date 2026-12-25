@@ -28,6 +28,7 @@ espace/
   - Créer un compte : nom, e-mail et numéro avec l'indicatif du pays ; un code reçu par e-mail, une seule fois ; puis le mot de passe et sa confirmation.
   - Se connecter : l'e-mail ou le numéro, avec le mot de passe. Aucun code n'est envoyé.
   - Mot de passe oublié : un code reçu par e-mail, puis le nouveau mot de passe et sa confirmation.
+  Une personne connectée change son numéro ou son mot de passe dans Paramètres (Mon espace) ou dans l'onglet « Connexion et mot de passe » (espace des organisations).
   Les comptes créés avant les mots de passe ne perdent rien : à leur prochaine connexion, la page leur envoie un code et leur fait choisir un mot de passe.
   Les mots de passe ne sont jamais gardés en clair : personne, pas même vous, ne peut les lire. Si quelqu'un a perdu le sien, il passe par « Mot de passe oublié ».
 

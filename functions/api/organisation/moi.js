@@ -14,7 +14,8 @@ export async function onRequestGet({request, env}) {
   if (!me) return json({connecte: false}, 401);
   const DB = env.DB;
   const org = await DB.prepare(ORG_SQL).bind(me.id).first();
-  const out = {connecte: true, compte: {prenom: me.prenom, nom: me.nom, email: me.email}, organisation: orgOut(org), offres: await offresOrg(env, request)};
+  const acces = await DB.prepare('SELECT telephone, mdp IS NOT NULL AS a_mdp FROM identifiants WHERE compte_id = ?').bind(me.id).first();
+  const out = {connecte: true, compte: {prenom: me.prenom, nom: me.nom, email: me.email, telephone: (acces && acces.telephone) || null, mot_de_passe: !!(acces && acces.a_mdp)}, organisation: orgOut(org), offres: await offresOrg(env, request)};
   if (org) {
     const [une, props] = await DB.batch([
       DB.prepare(`SELECT u.*, p.statut AS p_statut, p.message AS p_message, p.decide_le AS p_decide FROM une u LEFT JOIN propositions p ON p.id = u.prop_id WHERE u.compte_id = ? ORDER BY u.cree_le DESC LIMIT 50`).bind(me.id),
