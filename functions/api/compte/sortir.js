@@ -13,6 +13,7 @@ export async function onRequestPost({request, env}) {
     const id = me.id;
     await env.DB.batch([
       env.DB.prepare('DELETE FROM sessions WHERE compte_id = ?').bind(id),
+      env.DB.prepare('DELETE FROM identifiants WHERE compte_id = ?').bind(id),
       env.DB.prepare('DELETE FROM visites WHERE compte_id = ?').bind(id),
       env.DB.prepare('DELETE FROM contributions WHERE compte_id = ?').bind(id),
       env.DB.prepare('DELETE FROM ambassadeurs WHERE compte_id = ?').bind(id),

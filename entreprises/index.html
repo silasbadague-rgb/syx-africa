@@ -147,17 +147,20 @@ h2.s{font-size:20px;margin:0 0 4px}
 .pub .it small{display:block;color:var(--soft)}
 .mess{font-size:13px;margin-top:4px;color:var(--ink);background:var(--tint);border-radius:8px;padding:6px 9px}
 @media (max-width:820px){.lay{grid-template-columns:1fr}.row2{grid-template-columns:1fr}}
+/* Téléphone : l'en-tête tient dans la largeur (le logo ramène déjà au site) */
+@media (max-width:560px){#t-back{display:none}.top .in{gap:10px}.top span{font-size:10px;letter-spacing:.06em}}
 </style>
 </head>
 <body>
 <header class="top"><div class="in"><a href="../"><img src="../logo-syx-africa.svg" alt="SYX Africa"></a><div><b>SYX Africa</b><br><span id="t-top">Espace des organisations</span></div><div class="sp"></div>
  <button type="button" id="lang">English</button><a href="../" id="t-back">Retour au site</a><button type="button" id="out" class="hide">Se déconnecter</button></div></header>
 <main class="wrap" id="app"><div class="card pad empty">…</div></main>
+<script src="../espace/connexion.js"></script>
 <script>
 'use strict';
 /* Espace des organisations SYX Africa : écoles, entreprises, fondations, ONG et institutions publient elles-mêmes
    leurs offres, bourses, formations, concours et rentrées, tiennent leur fiche à jour et demandent une mise « À la une ».
-   Connexion par code envoyé par e-mail (le même compte que « Mon espace »). Rien n'est mis en ligne sans la validation du fondateur. */
+   Connexion par e-mail ou numéro et mot de passe, avec le même compte que « Mon espace » (espace/connexion.js). Rien n'est mis en ligne sans la validation du fondateur. */
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 let lang = 'fr'; try { lang = localStorage.getItem('lang') || ((navigator.language || '').startsWith('en') ? 'en' : 'fr'); } catch (e) {}
@@ -276,7 +279,7 @@ function chrome() {
   $('#out').textContent = t('Se déconnecter', 'Sign out');
   document.title = t('Espace des organisations · SYX Africa', 'Organisations\' space · SYX Africa');
 }
-$('#lang').onclick = () => { lang = lang === 'en' ? 'fr' : 'en'; try { localStorage.setItem('lang', lang); } catch (e) {} setRN(); render(); };
+$('#lang').onclick = () => { SYXConnexion.retenir(); lang = lang === 'en' ? 'fr' : 'en'; try { localStorage.setItem('lang', lang); } catch (e) {} setRN(); render(); };
 $('#out').onclick = async () => { await api('compte/sortir', {}); ME = null; STATE = 'out'; render(); };
 addEventListener('hashchange', () => { const h = location.hash.slice(1); if (h && h !== TAB) { TAB = h; render(); } });
 
@@ -288,39 +291,12 @@ const PITCH = () => `<ul><li>${t('Publiez gratuitement vos offres d\'emploi et d
 function loginView() {
   return `<div class="card login"><div class="art"><div class="kick">${t('Écoles, entreprises, fondations, ONG', 'Schools, companies, foundations, NGOs')}</div><h1>${t('Espace des organisations', 'Organisations\' space')}</h1>
     <p>${t('Touchez des jeunes de toute l\'Afrique qui cherchent une bourse, une école ou un emploi.', 'Reach young people across Africa looking for a scholarship, a school or a job.')}</p>${PITCH()}
-    <p class="sm">${t('Publier est gratuit. Chaque publication est vérifiée par l\'équipe avant d\'être mise en ligne : c\'est ce qui fait la confiance des jeunes.', 'Publishing is free. Every post is checked by the team before going live: that is what makes young people trust it.')}</p></div>
-    <form id="lf" autocomplete="on">
-      <h2 class="s">${t('Se connecter ou créer le compte de votre organisation', 'Sign in or create your organisation\'s account')}</h2>
-      <label class="f">${t('Votre adresse e-mail professionnelle', 'Your professional e-mail address')}<small>${t('De préférence une adresse au nom de votre organisation : la vérification est plus rapide.', 'Preferably an address on your organisation\'s domain: checking is faster.')}</small><input class="i" id="lf-e" type="email" required autocomplete="email" inputmode="email"></label>
-      <div id="lf-code" class="hide"><p class="sm muted">${t('Code envoyé. Vérifiez votre boîte mail, y compris le dossier « Spam ».', 'Code sent. Check your inbox, including the "Spam" folder.')} <button type="button" class="btn line" id="lf-re" style="padding:4px 10px;font-size:13px">${t('Renvoyer le code', 'Resend the code')}</button></p>
-        <label class="f">${t('Code reçu par e-mail', 'Code received by e-mail')}<input class="i otp" id="lf-c" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="••••••"></label></div>
-      <div id="lf-p" class="hide"><p class="sm" style="margin:14px 0 0"><b>${t('Bienvenue ! Qui gère ce compte ?', 'Welcome! Who manages this account?')}</b></p>
-        <div class="row2"><label class="f">${t('Prénom', 'First name')}<input class="i" id="lf-pr" maxlength="60" autocomplete="given-name"></label><label class="f">${t('Nom', 'Last name')}<input class="i" id="lf-nm" maxlength="60" autocomplete="family-name"></label></div></div>
-      <button class="btn gold" type="submit" id="lf-b" style="margin-top:16px;width:100%">${t('Recevoir mon code', 'Send me a code')}</button>
-      <div class="msg" id="lf-m" role="status"></div>
-      <p class="sm muted" style="margin-top:14px">${t('Pas de mot de passe : un code à six chiffres arrive par e-mail à chaque connexion. Vous préférez envoyer une offre sans compte ?', 'No password: a six-digit code arrives by e-mail each time. Prefer to send an offer without an account?')} <a href="../#organisations">${t('Formulaire simple', 'Simple form')}</a>.</p>
-    </form></div>`;
+    <p class="sm">${t('Publier est gratuit. Chaque publication est vérifiée par l\'équipe avant d\'être mise en ligne : c\'est ce qui fait la confiance des jeunes.', 'Publishing is free. Every post is checked by the team before going live: that is what makes young people trust it.')}</p>
+    <p class="sm">${t('Vous préférez envoyer une offre sans compte ?', 'Prefer to send an offer without an account?')} <a href="../#organisations">${t('Formulaire simple', 'Simple form')}</a>.</p></div>
+    <div class="cx" id="cx"></div></div>`;
 }
-function bindLogin() {
-  let step = 'email';
-  const m = $('#lf-m'), b = $('#lf-b');
-  const send = async () => {
-    b.disabled = true; const r = await api('compte/code', {email: $('#lf-e').value, langue: lang}); b.disabled = false;
-    if (r.s !== 200) return say(m, 'bad', errText(r.j));
-    step = 'code'; $('#lf-code').classList.remove('hide'); $('#lf-e').readOnly = true; b.textContent = t('Valider et entrer', 'Confirm and sign in'); m.className = 'msg'; $('#lf-c').focus();
-  };
-  $('#lf-re').onclick = send;
-  $('#lf').onsubmit = async e => {
-    e.preventDefault();
-    if (step === 'email') return send();
-    const body = {email: $('#lf-e').value, code: $('#lf-c').value, langue: lang};
-    if (step === 'profil') { Object.assign(body, {prenom: $('#lf-pr').value, nom: $('#lf-nm').value, categorie: 'autre'}); if (!body.prenom.trim()) return say(m, 'bad', t('Indiquez votre prénom.', 'Please enter your first name.')); }
-    b.disabled = true; const r = await api('compte/entrer', body); b.disabled = false;
-    if (r.s === 200) return load();
-    if (r.j.erreur === 'profil') { step = 'profil'; $('#lf-p').classList.remove('hide'); b.textContent = t('Créer le compte', 'Create the account'); m.className = 'msg'; $('#lf-pr').focus(); return; }
-    say(m, 'bad', errText(r.j));
-  };
-}
+const CX = {t, api: (...a) => api(...a), country: c => country(c), langue: () => lang, ref: () => '', org: true, entrer: () => load()};
+const bindLogin = () => SYXConnexion.monter($('#cx'), CX);
 
 /* ===== Fiche de l'organisation ===== */
 function orgForm(o) {
@@ -359,7 +335,7 @@ function statusBox(o) {
   if (o.statut === 'refusee') return `<div class="st bad"><div><b>${t('Organisation refusée', 'Organisation refused')}</b><p>${t('Corrigez la fiche de votre organisation (onglet « Mon organisation ») pour demander une nouvelle vérification.', 'Correct your organisation profile (“My organisation” tab) to ask for a new check.')}</p>${o.message ? `<p class="mess">${esc(o.message)}</p>` : ''}</div></div>`;
   return `<div class="st warn"><div><b>${t('Vérification en cours', 'Check in progress')}</b><p>${t('L\'équipe vérifie votre organisation, en général sous 2 jours ouvrés. Vous pouvez déjà préparer et envoyer vos publications : elles seront mises en ligne après la vérification.', 'The team is checking your organisation, usually within 2 working days. You can already prepare and send your posts: they will go live after the check.')}</p></div></div>`;
 }
-function tabs() { return [['tableau', t('Tableau de bord', 'Dashboard')], ['publier', t('Publier', 'Publish')], ['publications', t('Mes publications', 'My posts')], ['une', t('À la une', 'Featured')], ['organisation', t('Mon organisation', 'My organisation')]]; }
+function tabs() { return [['tableau', t('Tableau de bord', 'Dashboard')], ['publier', t('Publier', 'Publish')], ['publications', t('Mes publications', 'My posts')], ['une', t('À la une', 'Featured')], ['organisation', t('Mon organisation', 'My organisation')], ['compte', t('Connexion et mot de passe', 'Sign-in and password')]]; }
 function render() {
   chrome();
   $('#out').classList.toggle('hide', STATE !== 'in');
@@ -372,9 +348,14 @@ function render() {
   const ini = esc((o.nom || '?').trim()[0].toUpperCase());
   $('#app').innerHTML = `<div class="hello"><div class="org-h"><div class="lg" ${o.logo ? `style="background-image:url('${esc(o.logo)}')"` : ''}>${o.logo ? '' : ini}</div><div><h1>${esc(o.nom)}</h1><p class="muted" style="margin:2px 0 0">${esc(T(TYPES[o.type] || TYPES.autre))}${o.pays ? ' · ' + esc(o.pays === 'XX' ? t('Hors d\'Afrique', 'Outside Africa') : country(o.pays)) : ''} · ${esc(ME.compte.email)}</p></div></div>
     <a class="btn gold" href="#publier">${t('Publier une offre', 'Publish an offer')}</a></div>
-    ${statusBox(o)}<nav class="tabs">${tabs().map(([k, l]) => `<button type="button" data-tab="${k}" class="${k === TAB ? 'on' : ''}">${esc(l)}</button>`).join('')}</nav><div id="pane"></div>`;
+    ${statusBox(o)}${ME.compte.mot_de_passe || TAB === 'compte' ? '' : `<div class="st warn"><div><b>${t('Choisissez votre mot de passe', 'Choose your password')}</b><p>${t('La connexion se fait maintenant avec un mot de passe.', 'Signing in now uses a password.')} <a href="#compte">${t('Choisir le mien', 'Choose mine')}</a></p></div></div>`}<nav class="tabs">${tabs().map(([k, l]) => `<button type="button" data-tab="${k}" class="${k === TAB ? 'on' : ''}">${esc(l)}</button>`).join('')}</nav><div id="pane"></div>`;
   document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { TAB = b.dataset.tab; history.replaceState(null, '', '#' + TAB); render(); });
-  ({tableau: paneDash, publier: panePublier, publications: panePubs, une: paneUne, organisation: () => { $('#pane').innerHTML = `<div class="lay">${orgForm(o)}${sideRules()}</div>`; bindOrgForm(); }})[TAB]();
+  ({tableau: paneDash, publier: panePublier, publications: panePubs, une: paneUne, organisation: () => { $('#pane').innerHTML = `<div class="lay">${orgForm(o)}${sideRules()}</div>`; bindOrgForm(); }, compte: paneCompte})[TAB]();
+}
+// Même carte que dans « Mon espace » (Paramètres) : numéro et mot de passe du compte connecté
+function paneCompte() {
+  $('#pane').innerHTML = `<div class="lay"><div class="card pad" id="sx"></div>${sideRules()}</div>`;
+  SYXConnexion.securite($('#sx'), CX, ME.compte, render);
 }
 function sideRules() {
   return `<aside class="card pad side"><h3>${t('Nos règles', 'Our rules')}</h3><ul>

@@ -13,6 +13,16 @@ const SCHEMA = [
     id INTEGER PRIMARY KEY AUTOINCREMENT, ts INTEGER NOT NULL, jour TEXT NOT NULL, type TEXT NOT NULL,
     page TEXT, texte TEXT, nb INTEGER, langue TEXT, pays TEXT, visiteur TEXT)`,
   'CREATE INDEX IF NOT EXISTS ev_type_jour ON evenements (type, jour)',
+  // Une ligne par visiteur et par jour : geste humain constaté, robot reconnu, réseau de serveurs
+  `CREATE TABLE IF NOT EXISTS visiteurs (
+    jour TEXT NOT NULL, visiteur TEXT NOT NULL, pays TEXT, humain INTEGER NOT NULL DEFAULT 0,
+    robot TEXT, serveur TEXT, vues INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (jour, visiteur))`,
+  // Ce que comptent l'audience, la croissance et le rapport : les visites confirmées par un geste, et celles
+  // d'avant ce filtre (ancien = 1), dont on ne peut plus savoir si elles étaient humaines
+  `CREATE VIEW IF NOT EXISTS visites_comptees AS
+    SELECT e.id, e.ts, e.jour, e.type, e.page, e.texte, e.nb, e.langue, e.pays, e.visiteur, v.visiteur IS NULL AS ancien
+    FROM evenements e LEFT JOIN visiteurs v ON v.jour = e.jour AND v.visiteur = e.visiteur
+    WHERE v.visiteur IS NULL OR (v.humain = 1 AND v.robot IS NULL)`,
   // Comptes : une ligne par personne, créée seulement quand l'adresse e-mail est confirmée par le code
   `CREATE TABLE IF NOT EXISTS comptes (
     id INTEGER PRIMARY KEY AUTOINCREMENT, email TEXT NOT NULL UNIQUE, prenom TEXT, nom TEXT, pays TEXT, ville TEXT,
@@ -20,7 +30,12 @@ const SCHEMA = [
   'CREATE INDEX IF NOT EXISTS comptes_ref ON comptes (ref)',
   // Jours où chaque compte est venu (sert à savoir si un filleul est « actif »)
   'CREATE TABLE IF NOT EXISTS visites (compte_id INTEGER NOT NULL, jour TEXT NOT NULL, PRIMARY KEY (compte_id, jour))',
-  // Codes de connexion envoyés par e-mail (et inscriptions en attente de confirmation)
+  // Ce qui sert à se connecter : numéro de téléphone et empreinte du mot de passe (jamais le mot de passe lui-même).
+  // À part de `comptes`, pour que l'empreinte ne parte jamais avec un profil. Pas de ligne, ou mdp vide : compte d'avant les mots de passe.
+  `CREATE TABLE IF NOT EXISTS identifiants (
+    compte_id INTEGER PRIMARY KEY, telephone TEXT, tel_cle TEXT UNIQUE, mdp TEXT, mdp_le INTEGER,
+    essais INTEGER NOT NULL DEFAULT 0, fenetre INTEGER NOT NULL DEFAULT 0)`,
+  // Codes envoyés par e-mail : confirmation à l'inscription (en attente tant qu'il n'est pas saisi) et mot de passe oublié
   `CREATE TABLE IF NOT EXISTS codes (
     email TEXT PRIMARY KEY, hash TEXT NOT NULL, expire INTEGER NOT NULL, essais INTEGER NOT NULL DEFAULT 0,
     envois INTEGER NOT NULL DEFAULT 0, fenetre INTEGER NOT NULL, ref TEXT, cree_le INTEGER NOT NULL)`,
@@ -184,15 +199,17 @@ export const sendMail = async (env, to, subject, text, html) => {
   const r = await fetch('https://api.brevo.com/v3/smtp/email', {
     method: 'POST',
     headers: {'api-key': env.BREVO_API_KEY, 'content-type': 'application/json', accept: 'application/json'},
-    body: JSON.stringify({sender: {email: env.MAIL_FROM, name: 'SYX Africa'}, to: [{email: to}], subject, textContent: text, htmlContent: html || mailHtml(text)})
+    body: JSON.stringify({sender: {email: env.MAIL_FROM, name: 'SYX Africa'}, to: [{email: to}], subject, textContent: text, htmlContent: (html || mailHtml(text)).replace(/\{\{SITE\}\}/g, siteUrl(env))})
   });
   return r.ok;
 };
+/* Adresse publique du site, pour les images des e-mails (le logo). SITE_URL dans Cloudflare la remplace, par exemple https://syxafrica.com. */
+export const siteUrl = env => String((env && env.SITE_URL) || 'https://syx-africa.pages.dev').replace(/\/+$/, '');
 const escHtml = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
-export const mailHtml = (text, big) => `<!doctype html><html><body style="margin:0;background:#f3f5f9;font-family:Arial,sans-serif;color:#141a26">
-<div style="max-width:520px;margin:0 auto;padding:28px 18px"><div style="background:#102653;color:#fff;border-radius:16px 16px 0 0;padding:18px 24px;font-weight:bold;font-size:18px">SYX Africa</div>
+export const mailHtml = (text, big) => `<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#f3f5f9;font-family:Arial,sans-serif;color:#141a26">
+<div style="max-width:520px;margin:0 auto;padding:28px 18px"><div style="background:#102653;color:#fff;border-radius:16px 16px 0 0;padding:14px 24px;font-weight:bold;font-size:20px"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="padding-right:12px;vertical-align:middle"><img src="{{SITE}}/logo-syx-africa-blanc.png" width="44" height="44" alt="" style="display:block;width:44px;height:44px;border:0"></td><td style="vertical-align:middle;color:#fff;font-family:Arial,sans-serif;font-weight:bold;font-size:20px;letter-spacing:.02em">SYX Africa</td></tr></table></div>
 <div style="background:#fff;border-radius:0 0 16px 16px;padding:24px;line-height:1.55;font-size:15px">${big ? `<div style="font-size:34px;letter-spacing:8px;font-weight:bold;text-align:center;margin:8px 0 20px;color:#102653">${escHtml(big)}</div>` : ''}${escHtml(text).replace(/\n/g, '<br>')}</div>
-<p style="font-size:12px;color:#5b6477;text-align:center">SYX Africa ne vous demandera jamais d'argent ni de mot de passe.</p></div></body></html>`;
+<p style="font-size:12px;color:#5b6477;text-align:center">SYX Africa ne vous demandera jamais d'argent en dehors de la page Premium du site, ni votre mot de passe par message ou par téléphone.</p></div></body></html>`;
 
 /* Règles du programme Ambassadeurs, lues dans data/ambassadeurs.json (modifiable dans l'éditeur) */
 export const ambRules = async (env, request) => {

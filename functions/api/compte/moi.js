@@ -16,6 +16,8 @@ export async function onRequestGet({request, env}) {
     env.DB.prepare('UPDATE comptes SET derniere_visite = ? WHERE id = ?').bind(t, me.id)
   ]);
   const out = {connecte: true, compte: {prenom: me.prenom, nom: me.nom, email: me.email, pays: me.pays, ville: me.ville, categorie: me.categorie, cree_le: me.cree_le, ref: me.ref}};
+  const acces = await env.DB.prepare('SELECT telephone, mdp IS NOT NULL AS a_mdp FROM identifiants WHERE compte_id = ?').bind(me.id).first();
+  out.compte.telephone = (acces && acces.telephone) || null; out.compte.mot_de_passe = !!(acces && acces.a_mdp);
   const amb = await env.DB.prepare('SELECT * FROM ambassadeurs WHERE compte_id = ?').bind(me.id).first();
   if (amb) {
     out.ambassadeur = {statut: amb.statut, code: amb.statut === 'accepte' ? amb.code : null, candidate_le: amb.candidate_le, accepte_le: amb.accepte_le, message: amb.message};

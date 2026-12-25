@@ -22,7 +22,15 @@ admin/
   La lettre de recommandation se prépare dans admin/lettre.html : depuis le classement des ambassadeurs, le bouton « Lettre » la pré-remplit avec l'activité de la personne. Vous ajoutez votre observation, votre signature (gardée dans votre navigateur, jamais publiée), puis « Enregistrer en PDF ».
 
 espace/
-  « Mon espace », la page des membres : connexion par code reçu par e-mail, puis un tableau de bord avec un menu (sur le côté à l'ordinateur, en bas sur le téléphone) : Tableau de bord, Pour vous (opportunités choisies selon le profil), Mes favoris, Mes candidatures, Mes alertes, Mon profil, Ambassadeur (lien de parrainage, filleuls, points, niveaux, attestations), Mettre à jour le site (pour les personnes à qui vous donnez l'accès) et Paramètres. Les favoris, candidatures, étapes cochées et alertes sont recopiés sur le compte (api/compte/donnees) pour être retrouvés sur tous les appareils. espace/rubriques.json décrit les champs de chaque rubrique : il reprend admin/config.yml. Si vous ajoutez un champ dans config.yml, ajoutez-le aussi là (ou demandez-le à Claude).
+  « Mon espace », la page des membres : connexion avec un e-mail ou un numéro de téléphone et un mot de passe, puis un tableau de bord avec un menu (sur le côté à l'ordinateur, en bas sur le téléphone) : Tableau de bord, Pour vous (opportunités choisies selon le profil), Mes favoris, Mes candidatures, Mes alertes, Mon profil, Ambassadeur (lien de parrainage, filleuls, points, niveaux, attestations), Mettre à jour le site (pour les personnes à qui vous donnez l'accès) et Paramètres. Les favoris, candidatures, étapes cochées et alertes sont recopiés sur le compte (api/compte/donnees) pour être retrouvés sur tous les appareils. espace/rubriques.json décrit les champs de chaque rubrique : il reprend admin/config.yml. Si vous ajoutez un champ dans config.yml, ajoutez-le aussi là (ou demandez-le à Claude).
+
+  Les trois parcours sont séparés (espace/connexion.js, partagé avec /entreprises) :
+  - Créer un compte : nom, e-mail et numéro avec l'indicatif du pays ; un code reçu par e-mail, une seule fois ; puis le mot de passe et sa confirmation.
+  - Se connecter : l'e-mail ou le numéro, avec le mot de passe. Aucun code n'est envoyé.
+  - Mot de passe oublié : un code reçu par e-mail, puis le nouveau mot de passe et sa confirmation.
+  Une personne connectée change son numéro ou son mot de passe dans Paramètres (Mon espace) ou dans l'onglet « Connexion et mot de passe » (espace des organisations).
+  Les comptes créés avant les mots de passe ne perdent rien : à leur prochaine connexion, la page leur envoie un code et leur fait choisir un mot de passe.
+  Les mots de passe ne sont jamais gardés en clair : personne, pas même vous, ne peut les lire. Si quelqu'un a perdu le sien, il passe par « Mot de passe oublié ».
 
 functions/api/
   Le petit serveur du site (Cloudflare Pages Functions) : statistiques, comptes, ambassadeurs, équipe et publication des propositions. Les données sont dans la base Cloudflare D1 liée sous le nom DB.
@@ -173,7 +181,7 @@ Dans Cloudflare, projet Pages du site :
 2. Settings > Variables and Secrets, ajoutez (en « Secret » pour les clés) :
    ADMIN_KEY       une longue phrase que vous seul connaissez. Elle ouvre l'Audience et les Membres dans /admin.
    ADMIN_EMAIL     votre adresse, pour recevoir les nouvelles candidatures.
-   BREVO_API_KEY   la clé API de Brevo (brevo.com, gratuit jusqu'à 300 e-mails par jour), pour envoyer les codes de connexion.
+   BREVO_API_KEY   la clé API de Brevo (brevo.com, gratuit jusqu'à 300 e-mails par jour), pour envoyer les codes de confirmation (création du compte et mot de passe oublié).
    MAIL_FROM       l'adresse d'expédition, validée dans Brevo (par exemple contact@syxafrica.com).
    GITHUB_TOKEN    un jeton GitHub « fine-grained », limité au dépôt syx-africa, avec le droit Contents en lecture et écriture. Il sert à publier les propositions de l'équipe.
    Les alertes (candidatures, propositions, Premium, inscriptions) se règlent ensuite dans l'espace fondateur, section « Journal et alertes ».
@@ -183,6 +191,12 @@ Dans Cloudflare, projet Pages du site :
  vous pouvez modifier chaque texte d'un clic, puis « Télécharger en PDF ».
 3. Deployments > relancer le dernier déploiement. Les tables se créent toutes seules.
 4. Ouvrez /admin, tapez votre ADMIN_KEY dans la section Audience : les statistiques et les membres s'affichent.
+Des visites fiables, et la protection du site
+  - Une visite est comptée quand la personne touche l'écran, bouge la souris ou tape au clavier. Une page ouverte sans aucun geste n'est pas comptée ; elle est indiquée à part.
+  - Les robots reconnus sont écartés et listés dans l'Audience (functions/api/_robots.js). Une personne ne compte qu'une fois par jour sur le même appareil.
+  - Dès que vous ouvrez l'Audience avec votre clé, vos propres visites ne comptent plus sur cet appareil. Un bouton en bas de l'Audience permet de changer.
+  - Les visites d'avant ce filtre restent affichées, mais personne ne peut plus savoir si elles étaient humaines.
+  - functions/api/_middleware.js met en pause une connexion qui envoie plus de 300 demandes par minute au serveur du site ou qui essaie 20 mauvaises clés, et refuse les formulaires envoyés par un programme. Aucun pays n'est bloqué.
 Pour donner un accès à quelqu'un : la personne crée son compte sur /espace, puis dans /admin > Membres et équipe > Équipe et accès, vous tapez son e-mail et cochez ses rubriques.
 
 L'espace équipe : un tableau de bord par poste
@@ -197,7 +211,7 @@ L'espace équipe : un tableau de bord par poste
 
 L'espace des organisations (/entreprises/)
 ------------------------------------------
-Les écoles, entreprises, fondations, ONG et institutions créent un compte (même code par e-mail que /espace), présentent leur organisation, puis publient elles-mêmes offres d'emploi et de stage, bourses, formations, concours et rentrées, et mettent à jour la fiche de leur école ou de leur entreprise.
+Les écoles, entreprises, fondations, ONG et institutions créent un compte (même connexion que /espace), présentent leur organisation, puis publient elles-mêmes offres d'emploi et de stage, bourses, formations, concours et rentrées, et mettent à jour la fiche de leur école ou de leur entreprise.
 Tout passe par vous, dans /admin › Membres et équipe › Propositions à valider :
   - « ORGANISATION À VALIDER » : « Marquer comme traitée » valide l'organisation, « Refuser » la refuse (votre message lui est montré).
   - leurs offres, bourses, fiches… : « Publier sur le site » les met en ligne (vous pouvez corriger avant), « Refuser » avec un message.

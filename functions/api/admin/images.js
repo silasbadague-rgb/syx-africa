@@ -28,7 +28,11 @@ const EMPLACEMENTS = {
 const MAX = 4 * 1024 * 1024;
 const FICHIER = 'data/images.json';
 
-const b64bytes = s => { try { return Uint8Array.from(atob(String(s || '')), c => c.charCodeAt(0)); } catch (e) { return null; } };
+// On ne décode que le début de l'image (sa signature) : décoder toute l'image dépasserait le temps de calcul
+// accordé à chaque requête par l'offre gratuite de Cloudflare. GitHub reçoit l'image telle quelle, en base64.
+const B64 = /^[A-Za-z0-9+/]+={0,2}$/;
+const head = s => { s = String(s || ''); if (s.length < 24 || !B64.test(s.slice(0, 64)) || !B64.test(s.slice(-64))) return null; try { return Uint8Array.from(atob(s.slice(0, 24)), c => c.charCodeAt(0)); } catch (e) { return null; } };
+const size = s => Math.floor(String(s).length * 3 / 4);
 const kind = b => !b || b.length < 12 ? null
   : (b[0] === 0x52 && b[1] === 0x49 && b[2] === 0x46 && b[3] === 0x46 && b[8] === 0x57 && b[9] === 0x45 && b[10] === 0x42 && b[11] === 0x50) ? 'webp'
   : (b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) ? 'jpg'
@@ -42,7 +46,9 @@ async function commit(env, change, message) {
   const repo = env.GITHUB_REPO || 'silasbadague-rgb/syx-africa', branch = env.GITHUB_BRANCH || 'main';
   const api = `https://api.github.com/repos/${repo}`;
   const h = {authorization: `Bearer ${env.GITHUB_TOKEN}`, accept: 'application/vnd.github+json', 'user-agent': 'syx-africa-espace', 'x-github-api-version': '2022-11-28', 'content-type': 'application/json'};
-  const gh = async (path, opt) => { const r = await fetch(api + path, {headers: h, ...opt}); if (!r.ok) throw new Error(`GitHub ${r.status} (${path.split('?')[0]})`); return r.json(); };
+  const gh = async (path, opt) => { const r = await fetch(api + path, {headers: h, ...opt});
+    if (!r.ok) { let m = ''; try { m = (await r.json()).message || ''; } catch (e) {} throw new Error(`GitHub ${r.status} ${path.split('?')[0].split('/').slice(0, 3).join('/')}${m ? ' : ' + m : ''}`); }
+    return r.json(); };
   const ref = await gh(`/git/ref/heads/${branch}`);
   const head = ref.object.sha, base = (await gh(`/git/commits/${head}`)).tree.sha;
   let data = {liste: []};
@@ -68,25 +74,36 @@ async function commit(env, change, message) {
   return {url: c.html_url || '', liste: data.liste};
 }
 
+// Si quelqu'un d'autre a publié pendant ce temps (« not a fast forward »), on recommence une fois sur la nouvelle version
+const commitSur = async (env, change, message) => { try { return await commit(env, change, message); } catch (e) { if (/GitHub (409|422)/.test(e.message)) return commit(env, change, message); throw e; } };
+
 export async function onRequestPost({request, env}) {
   const deny = adminCheck(request, env); if (deny) return deny;
   const [b, err] = await readBody(request); if (err) return err;
   if (!canPublish(env)) return json({etat: 'sans-github'}, 503);
+  // Vérification, sans rien modifier : le jeton GitHub peut-il écrire dans le dépôt ?
+  if (b.quoi === 'etat') {
+    const repo = env.GITHUB_REPO || 'silasbadague-rgb/syx-africa';
+    const r = await fetch(`https://api.github.com/repos/${repo}`, {headers: {authorization: `Bearer ${env.GITHUB_TOKEN}`, accept: 'application/vnd.github+json', 'user-agent': 'syx-africa-espace', 'x-github-api-version': '2022-11-28'}});
+    if (!r.ok) return json({etat: 'github-refuse', detail: `GitHub ${r.status}`});
+    const j = await r.json();
+    return json({etat: j.permissions && j.permissions.push === false ? 'github-lecture' : 'ok'});
+  }
   const cle = String(b.cle || ''), E = EMPLACEMENTS[cle];
   if (!E) return json({erreur: 'emplacement inconnu'}, 400);
   const old = it => it ? [it.grand, it.petit].filter(Boolean) : [];
 
   try {
     if (b.quoi === 'remplacer') {
-      const g = b64bytes(b.grand), p = E[0] === 'page' && b.petit ? b64bytes(b.petit) : null;
+      const g = head(b.grand), p = E[0] === 'page' && b.petit ? head(b.petit) : null;
       const kg = kind(g), kp = p ? kind(p) : null;
       if (!kg || (p && !kp)) return json({erreur: 'image illisible'}, 400);
-      if (g.length > MAX || (p && p.length > MAX)) return json({erreur: 'image trop lourde'}, 413);
+      if (size(b.grand) > MAX || (p && size(b.petit) > MAX)) return json({erreur: 'image trop lourde'}, 413);
       const stamp = new Date().toISOString().replace(/\D/g, '').slice(0, 14);
       const nomG = `img/uploads/site-${cle}-${stamp}-1200.${kg}`, nomP = p ? `img/uploads/site-${cle}-${stamp}-720.${kp}` : '';
       const files = [[nomG, b.grand]]; if (p) files.push([nomP, b.petit]);
       let remove = [];
-      const r = await commit(env, data => {
+      const r = await commitSur(env, data => {
         const i = data.liste.findIndex(x => x && x.cle === cle);
         if (i >= 0) remove = old(data.liste[i]);
         const it = {cle, grand: nomG};
@@ -101,7 +118,7 @@ export async function onRequestPost({request, env}) {
       return json({ok: true, commit: r.url, liste: r.liste});
     }
     if (b.quoi === 'origine') {
-      const r = await commit(env, data => {
+      const r = await commitSur(env, data => {
         const i = data.liste.findIndex(x => x && x.cle === cle);
         const remove = i >= 0 ? old(data.liste[i]) : [];
         if (i >= 0) data.liste.splice(i, 1);

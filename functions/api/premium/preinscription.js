@@ -1,7 +1,7 @@
 // Préinscription à SYX Premium, depuis la page Premium du site.
 // Enregistrée dans la base, puis le fondateur la passe en « actif » depuis /admin › Revenus une fois le paiement reçu.
 
-import {json, ensure, readBody, now, clean, cleanLong, validEmail, notify, logJ} from '../_base.js';
+import {json, ensure, readBody, now, clean, cleanLong, validEmail, notify, logJ, canMail, sendMail} from '../_base.js';
 
 const hits = new Map();
 
@@ -18,5 +18,14 @@ export async function onRequestPost({request, env}) {
     .bind(nom, validEmail(email) ? email : null, telephone || null, clean(b.pays, 60) || null, formule, cleanLong(b.message, 1000) || null, t).run();
   await logJ(env, nom, 'Préinscription Premium', formule || '');
   await notify(env, 'premium', `Préinscription Premium : ${nom}`, `${nom} se préinscrit à SYX Premium${formule ? ' (' + formule + ')' : ''}.\n${email ? 'E-mail : ' + email + '\n' : ''}${telephone ? 'Téléphone : ' + telephone + '\n' : ''}\nSuivi : ${new URL(request.url).origin}/admin/#revenus`);
-  return json({ok: true});
+  /* Confirmation envoyée au jeune, s'il a donné son e-mail */
+  let mail = false;
+  if (validEmail(email) && canMail(env)) {
+    const en = b.langue === 'en', fnom = clean(b.formule_nom, 80) || formule, solidaire = /solidaire: oui/.test(String(b.message || ''));
+    const txt = en
+      ? `Hello ${nom},\n\nYour ${solidaire ? 'request for a sponsored Premium place' : 'SYX Premium pre-registration'} has been received${fnom ? ' (plan: ' + fnom + ')' : ''}.\n\nYou pay nothing today. We will write to you on WhatsApp${telephone ? ' (' + telephone + ')' : ''} or by email to confirm the next steps.\n\nPayment for Premium is only ever made from the Premium page of the site, never to a person.\n\nThe SYX Africa team`
+      : `Bonjour ${nom},\n\nVotre ${solidaire ? 'demande de place solidaire Premium' : 'préinscription à SYX Premium'} est bien enregistrée${fnom ? ' (formule : ' + fnom + ')' : ''}.\n\nVous ne payez rien aujourd'hui. Nous vous écrirons sur WhatsApp${telephone ? ' (' + telephone + ')' : ''} ou par e-mail pour la suite.\n\nLe paiement de Premium se fait uniquement depuis la page Premium du site, jamais à une personne.\n\nL'équipe SYX Africa`;
+    mail = await sendMail(env, email, en ? 'Your SYX Premium pre-registration is confirmed' : 'Votre préinscription SYX Premium est confirmée', txt).catch(() => false);
+  }
+  return json({ok: true, mail});
 }

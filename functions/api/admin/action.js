@@ -33,6 +33,7 @@ const effacer = (DB, c) => [
   DB.prepare("DELETE FROM avis WHERE cible = 'proposition' AND cible_id IN (SELECT id FROM propositions WHERE compte_id = ?)").bind(c.id),
   DB.prepare('DELETE FROM avis WHERE compte_id = ?').bind(c.id),
   DB.prepare('DELETE FROM sessions WHERE compte_id = ?').bind(c.id),
+  DB.prepare('DELETE FROM identifiants WHERE compte_id = ?').bind(c.id),
   DB.prepare('DELETE FROM visites WHERE compte_id = ?').bind(c.id),
   DB.prepare('DELETE FROM contributions WHERE compte_id = ?').bind(c.id),
   DB.prepare('DELETE FROM attestations WHERE compte_id = ?').bind(c.id),
