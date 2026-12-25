@@ -29,7 +29,7 @@ export const onRequestPost = async ({request, env}) => {
   if (!env.DB) return json({erreur: 'non_branche'}, 503);
   const ip = request.headers.get('cf-connecting-ip') || '?', t = Date.now();
   const l = (hits.get(ip) || []).filter(x => t - x < 3600e3); l.push(t); hits.set(ip, l); if (hits.size > 5000) hits.clear();
-  if (l.length > 10) return json({erreur: 'trop'}, 429);
+  if (l.length > 60) return json({erreur: 'trop'}, 429);
   let b; try { b = await request.json(); } catch (e) { return json({erreur: 'format'}, 400); }
   if (b.site) return json({ok: true}); // champ piège laissé vide par les vrais visiteurs
   const canal = b.canal === 'whatsapp' ? 'whatsapp' : 'email';

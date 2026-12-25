@@ -9,7 +9,7 @@ export async function onRequestPost({request, env}) {
   if (!env.DB) return json({erreur: 'sans-base'}, 503);
   const [b, err] = await readBody(request); if (err) return err;
   const ip = request.headers.get('cf-connecting-ip') || '', t = now();
-  const h = (hits.get(ip) || []).filter(x => t - x < 3600e3); if (h.length >= 10) return json({erreur: 'trop'}, 429); h.push(t); hits.set(ip, h);
+  const h = (hits.get(ip) || []).filter(x => t - x < 3600e3); if (h.length >= 60) return json({erreur: 'trop'}, 429); h.push(t); hits.set(ip, h);
   const nom = clean(b.nom, 120), email = clean(b.email, 254).toLowerCase(), telephone = clean(b.telephone, 40);
   if (!nom || (!validEmail(email) && telephone.replace(/\D/g, '').length < 8)) return json({erreur: 'champs'}, 400);
   await ensure(env.DB);
