@@ -615,4 +615,5 @@ collections:
               - {name: petit, label: "Version légère pour téléphone (720 pixels, facultatif)", widget: image, required: false}
               - {name: alt_fr, label: "Description de l'image (français, pour les malvoyants)", widget: string, required: false}
               - {name: alt_en, label: "Description de l'image (anglais)", widget: string, required: false}
+              - {name: credit, label: "Nom du photographe (facultatif, affiché en bas de la photo)", widget: string, required: false}
               - {name: change_le, label: "Changée le", widget: datetime, format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false, required: false}
