@@ -17,7 +17,7 @@ export async function onRequestPost({request, env}) {
   await env.DB.prepare('INSERT INTO premium (nom, email, telephone, pays, formule, message, cree_le) VALUES (?, ?, ?, ?, ?, ?, ?)')
     .bind(nom, validEmail(email) ? email : null, telephone || null, clean(b.pays, 60) || null, formule, cleanLong(b.message, 1000) || null, t).run();
   await logJ(env, nom, 'Préinscription Premium', formule || '');
-  await notify(env, 'premium', `Préinscription Premium : ${nom}`, `${nom} se préinscrit à SYX Premium${formule ? ' (' + formule + ')' : ''}.\n${email ? 'E-mail : ' + email + '\n' : ''}${telephone ? 'Téléphone : ' + telephone + '\n' : ''}\nSuivi : ${new URL(request.url).origin}/admin/#revenus`);
+  await notify(env, 'premium', `Préinscription Premium : ${nom}`, `${nom} se préinscrit à SYX Premium${formule ? ' (' + formule + ')' : ''}.\n${email ? 'E-mail : ' + email + '\n' : ''}${telephone ? 'Téléphone : ' + telephone + '\n' : ''}${/reference: /.test(String(b.message || '')) ? 'Paiement déclaré, à vérifier dans Orange Money : ' + (String(b.message).match(/reference: (.*)/) || [])[1] + '\n' : ''}\nSuivi : ${new URL(request.url).origin}/admin/#revenus`);
   /* Confirmation envoyée au jeune, s'il a donné son e-mail */
   let mail = false;
   if (validEmail(email) && canMail(env)) {
