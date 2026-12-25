@@ -5046,9 +5046,9 @@ const pcDraw = async (cv, k) => {
   const tx = (t, x, y, col, al = 'left') => { c.textAlign = al; c.fillStyle = col; c.fillText(t, x, y); };
   const G = c.createLinearGradient(0, 230, 0, 470); G.addColorStop(0, 'rgba(235,245,253,1)'); G.addColorStop(.55, 'rgba(235,245,253,.9)'); G.addColorStop(1, 'rgba(235,245,253,0)'); c.fillStyle = G; c.fillRect(0, 230, W, 240);
   // en-tête : logo du site
-  c.textBaseline = 'alphabetic'; c.fillStyle = VT; c.fillRect(0, 0, W, 236); c.fillStyle = '#f0b432'; c.fillRect(0, 236, W, 8);
-  c.font = `800 74px ${fT}`; { const w = c.measureText('SYX Africa').width, x = 540 - (w + 128) / 2; c.fillStyle = '#fff'; c.beginPath(); c.arc(x + 52, 112, 56, 0, 7); c.fill(); if (logo) c.drawImage(logo, x, 60, 104, 104); tx('SYX Africa', x + 128, 138, '#fff'); }
-  c.font = `500 36px ${fB}`; tx(en ? 'Scholarships, schools and jobs for young Africans' : 'Bourses, écoles et emplois pour les jeunes d’Afrique', 540, 207, '#e0f1e8', 'center');
+  c.textBaseline = 'alphabetic'; c.fillStyle = '#f0b432'; c.fillRect(0, 0, W, 236); c.fillStyle = VT; c.fillRect(0, 236, W, 8);
+  c.font = `800 74px ${fT}`; { const w = c.measureText('SYX Africa').width, x = 540 - (w + 128) / 2; c.fillStyle = '#fff'; c.beginPath(); c.arc(x + 52, 112, 56, 0, 7); c.fill(); if (logo) c.drawImage(logo, x, 60, 104, 104); tx('SYX Africa', x + 128, 138, NV); }
+  c.font = `500 36px ${fB}`; tx(en ? 'Scholarships, schools and jobs for young Africans' : 'Bourses, écoles et emplois pour les jeunes d’Afrique', 540, 207, NV, 'center');
   // pays
   const nm = fit(nom, 760, 104, 46, 800, fT), f = +c.font.match(/(\d+)px/)[1], tw = c.measureText(nm).width, x0 = 540 - (tw + 178) / 2;
   c.save(); rr(x0, 290, 144, 108, 10); c.clip(); if (dr) c.drawImage(dr, x0, 290, 144, 108); c.restore(); c.strokeStyle = 'rgba(18,51,42,.2)'; c.lineWidth = 2; rr(x0, 290, 144, 108, 10); c.stroke(); tx(nm, x0 + 178, 344 + f * .36, NV);
