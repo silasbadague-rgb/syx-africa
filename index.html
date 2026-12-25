@@ -1670,14 +1670,17 @@ body.lite .rb .rb-lg{display:none}
 .rb .fiche,.rb .fiche[open]{border:0;background:none;padding:0;margin-top:6px}.rb .fiche summary{background:none;padding:0;margin:0;border-radius:0;font-size:14.5px;font-weight:600;color:#14408f}.rb .fiche summary:hover{background:none;text-decoration:underline}
 @media(max-width:899px){.list>.row.rb.ec{grid-template-columns:minmax(0,1fr)}}
 /* accueil : carte d'Afrique et mur des logos */
-.caf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:12px 40px;align-items:center;margin-top:22px;padding:26px 34px;background:#0c1d42;color:#fff;border-radius:16px;overflow:hidden}
+.caf{display:grid;grid-template-columns:minmax(0,.74fr) minmax(0,1.26fr);gap:12px 40px;align-items:center;margin-top:22px;padding:30px 34px;background:radial-gradient(circle at 74% 46%,#1f4f93 0,#163a74 30%,#0e2450 62%,#0a1a3c 100%);color:#fff;border-radius:16px;overflow:hidden;position:relative}.caf-t{position:relative;z-index:2}
 .caf h2{margin:0 0 8px;color:#fff;font-size:clamp(25px,2.7vw,34px);line-height:1.12}.caf-p{margin:0 0 18px;color:#c3cee3;font-size:16.5px;max-width:42ch}
 .lead .caf select{width:100%;max-width:330px;min-height:46px;padding:0 12px;border:0;border-radius:8px;color:#102653;font:inherit;font-size:16px}
 .caf-r{min-height:212px;padding-top:20px;scroll-margin-bottom:84px}.caf-r .n{display:flex;align-items:center;gap:12px;margin:0 0 12px;font-weight:800;font-size:23px;line-height:1.15}.caf-r .flag{width:42px;height:auto;border-radius:3px}
 .caf-r ul{list-style:none;margin:0 0 18px;padding:0}.caf-r li{display:flex;align-items:baseline;gap:12px;padding:5px 0;color:#d7dfee;font-size:16px}.caf-r li b{min-width:2.1ch;color:#f0bd4a;font-size:27px;line-height:1;font-variant-numeric:tabular-nums;text-align:right}
 .caf-r a{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:8px;background:#DDA52B;color:#102653;font-weight:700;text-decoration:none}.caf-r a:hover{background:#ebb743}
-.lead .caf-m svg{display:block;width:100%;height:auto;max-height:470px;overflow:visible}
-.caf-m{min-height:300px}.caf-m [data-k]{fill:#1c3568;stroke:#0c1d42;stroke-width:1.1;stroke-linejoin:round;cursor:pointer;outline:0;transition:fill .55s ease}
+.lead .caf-m svg{display:block;width:100%;height:auto;max-height:600px;overflow:visible}
+.caf-m{min-height:300px;position:relative;z-index:1}.caf-m .fd{fill:#24497f;fill-opacity:.62;stroke:#5d83bd;stroke-opacity:.45;stroke-width:.8;pointer-events:none}.caf-m .gr{fill:none;stroke:#a9c6f2;stroke-opacity:.1;stroke-width:.8;pointer-events:none}.caf-m .co{fill:none;stroke:#8fbcf5;stroke-linejoin:round;pointer-events:none}
+.caf-m text{font-family:inherit;text-anchor:middle;pointer-events:none;user-select:none}.caf-m .me{fill:#9dbbe6;fill-opacity:.8;font-style:italic;letter-spacing:.09em}.caf-m .re{fill:#a5bde0;fill-opacity:.62;letter-spacing:.2em;font-weight:600}.caf-m .of{fill:none;stroke:#dbe7fb;stroke-opacity:.55;stroke-width:.8;pointer-events:none;opacity:0;transition:opacity .45s ease}.caf-m.pret .of{opacity:1}.caf-m .no{fill:#102653;font-weight:700;opacity:0;transition:opacity .45s ease}.caf-m.pret .no{opacity:1}.caf-m.ch .no{fill:#fff3d6}.caf-m .no.mer,.caf-m.ch .no.mer{fill:#e3edfd;font-weight:600}.caf-m.ch .no.cache{opacity:0}
+.caf-e{position:absolute;left:0;top:0;z-index:3;display:flex;align-items:center;gap:8px;padding:7px 12px;border-radius:8px;background:#fff;color:#102653;font-size:15px;font-weight:700;line-height:1.1;white-space:nowrap;box-shadow:0 6px 20px rgba(3,10,30,.45);pointer-events:none}.caf-e[hidden]{display:none}.caf-e .flag{width:24px;height:auto;border-radius:2px}.caf-e::after{content:"";position:absolute;left:var(--px,50%);bottom:-6px;width:12px;height:12px;margin-left:-6px;background:#fff;transform:rotate(45deg);border-radius:2px}.caf-e.bas::after{bottom:auto;top:-6px}
+.caf-m .caf-m [data-k]{fill:#1c3568;stroke:#0e2450;stroke-width:1.1;stroke-linejoin:round;cursor:pointer;outline:0;transition:fill .55s ease}
 .caf-m .eh{fill:#1c3568;stroke:#6f82aa;stroke-width:1;stroke-dasharray:3 3}
 .caf-m .l{fill:#DDA52B}.caf-m .pt{stroke:none}.caf-m .hz{fill:transparent;stroke:none}
 .caf-m.pret [data-k]{transition:fill .18s ease}.caf-m.pret .l:hover{fill:#f3cb6c}.caf-m.ch .l{fill:#8d6f34}.caf-m.ch .l:hover{fill:#c99a3a}.caf-m.ch .l.s{fill:#ffd976;stroke:#fff;stroke-width:2}
@@ -1688,7 +1691,7 @@ body.lite .rb .rb-lg{display:none}
 @media(prefers-reduced-motion:no-preference){.mur-t{animation:ntk 70s linear infinite}.mur-v:hover .mur-t{animation-play-state:paused}}
 @media(prefers-reduced-motion:reduce){.mur-v{overflow-x:auto}.caf-m [data-k]{transition:none!important}}
 body.lite .mur{display:none}body.lite .caf-m [data-k]{transition:none!important}
-@media(max-width:820px){.caf{grid-template-columns:minmax(0,1fr);padding:24px 18px}.caf-m{order:3}.caf-t{display:contents}.caf h2{order:0;margin-bottom:-4px}.caf-p{order:1;margin:0}.lead .caf select{order:2;max-width:none}.caf-r{order:4;min-height:196px;padding-top:8px}.caf-r a{width:100%;justify-content:center}.mur-t span{width:80px;height:68px}.mur-t img{width:50px;height:50px}}
+@media(max-width:820px){.caf{grid-template-columns:minmax(0,1fr);padding:24px 18px}.caf-m{order:3}.caf-t{display:contents}.caf-t>:not(.sr){position:relative;z-index:2}.caf h2{order:0;margin-bottom:-4px}.caf-p{order:1;margin:0}.lead .caf select{order:2;max-width:none}.caf-r{order:4;min-height:196px;padding-top:8px}.caf-r a{width:100%;justify-content:center}.mur-t span{width:80px;height:68px}.mur-t img{width:50px;height:50px}}
 /* animations d'origine du site conservées sur les fiches : apparition, survol, point qui clignote */
 .rb .rb-t .hot::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.9;margin-right:7px;animation:ntp 1.2s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){.rb .rb-t .hot::before{animation:none}}
@@ -4803,7 +4806,7 @@ let cafD = null, cafK = '', cafGo = 0;
 const MUR = ['mastercard-foundation', 'daad', 'chevening', 'banque-mondiale', 'union-europeenne', 'gates-cambridge', 'fulbright', 'turkiye-burslari', 'study-in-japan', 'isdb', 'commonwealth-scholarships', 'pau', 'ares', 'aims', 'mandela-rhodes', 'stipendium-hungaricum', 'senghor', 'study-in-korea', 'uemoa', 'amci', 'csc', 'rhodes', 'yale'];
 const cafShow = () => {
   const en = lang === 'en', out = $('#caf-r'), m = $('#caf-m'); if (!out) return;
-  m.querySelectorAll('.s').forEach(e => e.classList.remove('s')); m.classList.toggle('ch', !!cafK);
+  m.querySelectorAll('.s').forEach(e => e.classList.remove('s')); m.classList.toggle('ch', !!cafK); cafTag(cafK);
   if (!cafK) { out.innerHTML = ''; return; }
   const p = m.querySelector(`[data-k="${cafK}"]`); if (p) { p.classList.add('s'); p.parentNode.appendChild(p); }
   const nm = paysName(cafK), own = BOURSES.filter(b => !b.closed && b.pays && b.pays.includes(cafK)).length, tous = BOURSES.filter(b => !b.closed && !b.pays).length;
@@ -4818,13 +4821,47 @@ const cafLight = () => {
 };
 const cafMap = () => {
   const m = $('#caf-m'), P = cafD.pays, a = k => `data-k="${k}" data-y="${P[k].y || P[k].p[1]}"`;
-  m.innerHTML = `<svg viewBox="0 0 600 640" aria-hidden="true">${Object.keys(P).map(k => k === 'EH' ? `<path class="eh" d="${P[k].d}"/>` : P[k].d ? `<path ${a(k)} d="${P[k].d}"><title>${esc(T(paysName(k)))}</title></path>` : `<g ${a(k)}><circle class="hz" cx="${P[k].p[0]}" cy="${P[k].p[1]}" r="17"/><circle class="pt" cx="${P[k].p[0]}" cy="${P[k].p[1]}" r="5"/><title>${esc(T(paysName(k)))}</title></g>`).join('')}</svg>`;
-  const v = m.firstElementChild; try { const b = v.getBBox(); if (b.width) v.setAttribute('viewBox', [b.x - 4, b.y - 4, b.width + 8, b.height + 8].map(Math.round).join(' ')); } catch (e) {}
+  const D = cafD, sea = (k, c, z) => D.mers ? `<text class="${c}" data-m="${k}" x="${D.mers[k][0]}" y="${D.mers[k][1]}" data-z="${z}"></text>` : '';
+  m.innerHTML = `<svg viewBox="0 0 600 640" aria-hidden="true">${D.fond ? `<path class="gr" d="${D.grat}"/>${[[30, .05], [18, .08], [8, .14]].map(([w, o]) => `<path class="co" d="${D.cote}" stroke-width="${w}" stroke-opacity="${o}"/>`).join('')}<path class="fd" d="${D.fond}"/>` : ''}<g class="af">${Object.keys(P).map(k => k === 'EH' ? `<path class="eh" d="${P[k].d}"/>` : P[k].d ? `<path ${a(k)} d="${P[k].d}"/>` : `<g ${a(k)}><circle class="hz" cx="${P[k].p[0]}" cy="${P[k].p[1]}" r="17"/><circle class="pt" cx="${P[k].p[0]}" cy="${P[k].p[1]}" r="5"/></g>`).join('')}</g>${sea('atl', 'me', 14)}${sea('ind', 'me', 14)}${sea('med', 'me', 11)}${sea('mo', 're', 10.5)}<g class="nx"></g></svg><div class="caf-e" hidden></div>`;
+  const v = m.firstElementChild; try { const b = v.querySelector('.af').getBBox(); if (b.width) v.setAttribute('viewBox', [b.x - 6, b.y - 30, b.width + 12, b.height + 38].map(Math.round).join(' ')); } catch (e) {}
+  cafNoms();
+};
+/* noms écrits sur les pays, seulement là où ils tiennent à une taille lisible */
+/* petits pays : nom écrit dans l'océan, [x, y, ancre, trait vers le pays] */
+const CAFO = {CV: [16, 189, 'middle'], SN: [51, 217, 'end', 61, 211], GM: [51, 231, 'end', 64, 224], GW: [51, 245, 'end', 66, 238], GN: [63, 260, 'end', 80, 246], SL: [75, 275, 'end', 90, 266], LR: [88, 291, 'end', 105, 284], CI: [119, 313, 'middle', 138, 293], GH: [168, 306, 'middle', 170, 290], TG: [189, 323, 'middle', 189.5, 281], BJ: [213, 306, 'middle', 202, 278], ST: [212, 340, 'middle'], GQ: [239, 356, 'end', 247, 319], CG: [254, 373, 'end', 270, 362], TN: [280, 50, 'start', 268, 62], ER: [500, 199, 'start', 474, 213], DJ: [510, 222, 'start', 496, 236], SO: [553, 292, 'start', 540, 284], KM: [503, 409, 'middle'], SC: [585, 352, 'middle'], MU: [588, 476, 'middle'], MG: [536, 519, 'start', 522, 505], MZ: [436, 537, 'start', 418, 512], SZ: [428, 553, 'start', 407, 530], LS: [414, 569, 'start', 385, 552]};
+/* noms placés à la main dans des pays étroits */
+const CAFI = {CM: [271, 299], ZW: [395, 474], BF: [168, 235], UG: [420, 320]};
+const CAFN = {CF: ['Centrafrique', 'Cent. African Rep.'], CD: ['RD Congo', 'DR Congo'], ST: ['São Tomé', 'São Tomé'], GQ: ['Guinée équat.', 'Eq. Guinea']};
+const cafNoms = () => {
+  const m = $('#caf-m'), v = m && m.querySelector('svg'); if (!v || !cafD) return; const en = lang === 'en';
+  const vb = v.viewBox.baseVal, bx = v.getBoundingClientRect(), z = Math.min(bx.width / vb.width, bx.height / vb.height); if (!z) return;
+  const M = {atl: ['Océan Atlantique', 'Atlantic Ocean'], ind: ['Océan Indien', 'Indian Ocean'], med: ['Méditerranée', 'Mediterranean'], mo: ['MOYEN-ORIENT', 'MIDDLE EAST']}, small = z < .7;
+  const put = (e, l, x, y, px) => { const f = px / z; e.setAttribute('font-size', f.toFixed(1)); e.innerHTML = l.map((t, i) => `<tspan x="${x}" y="${(y + f * .35 + (i - (l.length - 1) / 2) * f * 1.12).toFixed(1)}">${esc(t)}</tspan>`).join(''); };
+  v.querySelectorAll('[data-m]').forEach(e => { const [x, y] = cafD.mers[e.dataset.m], n = T(M[e.dataset.m]); put(e, small && e.dataset.m !== 'med' || e.dataset.m === 'ind' || e.dataset.m === 'atl' ? n.split(/[ -]/) : [n], x, y, small ? e.dataset.z * .8 : +e.dataset.z); });
+  const c = cafNoms.c || (cafNoms.c = document.createElement('canvas').getContext('2d')), out = [];
+  for (const k in cafD.pays) { const t = cafD.pays[k].t; if (!t || (!small && CAFO[k])) continue;
+    const n = T(CAFN[k] || paysName(k)), w = n.split(' '), cut = [[n]]; for (let i = 1; i < w.length; i++) cut.push([w.slice(0, i).join(' '), w.slice(i).join(' ')]);
+    let ok = null; for (const px of small ? [11, 10, 9.5] : [14, 13, 12, 11, 10.5]) { for (const l of cut) { c.font = `700 ${px}px ${getComputedStyle(m).fontFamily}`; const need = Math.max(...l.map(x => c.measureText(x).width)) / z - 3, h = l.length * px * 1.12 / z, b = h <= 16 ? t[0] : h <= 31 ? t[1] : 0; if (b && b[2] >= need) { ok = [l, b, px]; break; } } if (ok) break; }
+    if (!ok && !small && CAFI[k]) ok = [k === 'BF' ? cut[1] : cut[0], CAFI[k], 10 * Math.min(1, z / .93)];
+    if (ok) out.push([k, ...ok]); }
+  const g = v.querySelector('.nx'), F = (10.5 * Math.min(1, z / .93) / z).toFixed(1); g.innerHTML = out.map(o => `<text class="no" data-n="${o[0]}"></text>`).join('') + (small ? '' : Object.entries(CAFO).map(([k, [x, y, an, X, Y]]) => (X ? `<path class="of" d="M${x + (an === 'end' ? 3 : an === 'start' ? -3 : 0)},${an === 'middle' ? y - F * .85 : y - F * .3}L${X},${Y}"/>` : '') + `<text class="no mer" data-n="${k}" x="${x}" y="${y}" style="text-anchor:${an}" font-size="${F}">${esc(T(CAFN[k] || paysName(k)))}</text>`).join('')); out.forEach((o, i) => put(g.children[i], o[1], o[2][0], o[2][1], o[3]));
+  cafTag(cafK);
+};
+/* étiquette avec le drapeau, au-dessus du pays touché ou survolé */
+const cafTag = k => {
+  const m = $('#caf-m'), t = m && m.querySelector('.caf-e'); if (!t) return;
+  m.querySelectorAll('.no').forEach(e => e.classList.toggle('cache', e.dataset.n === k));
+  const p = k && m.querySelector(`[data-k="${k}"]`); if (!p) { t.hidden = true; return; }
+  t.innerHTML = `${flag(k)}<span>${esc(T(paysName(k)))}</span>`; t.hidden = false;
+  const v = m.querySelector('svg'), P = cafD.pays[k], c = P.p || (P.t && P.t[0] ? P.t[0] : [0, 0]), q = v.createSVGPoint(); q.x = c[0]; q.y = c[1];
+  let s = P.p || (P.t && P.t[0]) ? q.matrixTransform(v.getScreenCTM()) : null; const r = m.getBoundingClientRect(), b = p.getBoundingClientRect(); if (!s) s = {x: b.left + b.width / 2, y: b.top + b.height / 2};
+  const x = s.x - r.left, y = s.y - r.top, w = t.offsetWidth, h = t.offsetHeight, left = Math.max(-6, Math.min(r.width - w + 6, x - w / 2)), low = y - h - 14 < -20;
+  t.classList.toggle('bas', low); t.style.transform = `translate(${Math.round(left)}px,${Math.round(low ? y + 14 : y - h - 12)}px)`; t.style.setProperty('--px', `${Math.round(Math.max(14, Math.min(w - 14, x - left)))}px`);
 };
 const drawCarte = () => {
   const sel = $('#caf-s'); if (!sel) return; const en = lang === 'en';
   sel.innerHTML = `<option value="">${en ? 'Or choose from the list' : 'Ou choisissez dans la liste'}</option>` + PAYS.filter(p => p[0] !== 'XX').map(([k, n]) => `<option value="${k}"${k === cafK ? ' selected' : ''}>${esc(T(n))}</option>`).join('');
-  if (cafD) $('#caf-m').querySelectorAll('[data-k] title').forEach(t => { t.textContent = T(paysName(t.parentNode.dataset.k)); });
+  cafNoms();
   cafShow();
 };
 const drawMur = () => {
@@ -4835,6 +4872,8 @@ const cafInit = () => {
   const box = $('#caf'); if (!box) return;
   $('#caf-s').addEventListener('change', e => cafPick(e.target.value));
   $('#caf-m').addEventListener('click', e => { const p = e.target.closest('[data-k]'); if (p) cafPick(p.dataset.k); });
+  if (matchMedia('(hover:hover)').matches) { $('#caf-m').addEventListener('pointerover', e => { const p = e.target.closest('[data-k]'); cafTag(p ? p.dataset.k : cafK); }); $('#caf-m').addEventListener('pointerleave', () => cafTag(cafK)); }
+  let rz = 0; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(cafNoms, 150); });
   const load = () => { if (load.f) return; load.f = 1; if (!document.body.classList.contains('lite')) drawMur(); fetch('data/carte-afrique.json').then(r => r.json()).then(d => { cafD = d; cafMap(); if (cafK) cafShow(); requestAnimationFrame(() => requestAnimationFrame(cafLight)); }).catch(() => { box.style.gridTemplateColumns = 'minmax(0,1fr)'; $('#caf-m').hidden = true; }); };
   if (!('IntersectionObserver' in window)) { cafGo = 1; load(); return; }
   new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { o.disconnect(); load(); } }, {rootMargin: '500px'}).observe(box);
