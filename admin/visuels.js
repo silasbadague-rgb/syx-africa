@@ -321,12 +321,16 @@ function imgsUI() {
 }
 const KK = 'syx-fondateur-cle';
 const getKey = () => { try { return localStorage.getItem(KK) || ''; } catch (e) { return ''; } };
+/* Chaque réponse est lue comme du texte : une page d'erreur de Cloudflare (pas du JSON) est signalée telle quelle */
 const api = body => fetch('../api/admin/images', {method: 'POST', headers: {'content-type': 'application/json', 'x-cle-admin': getKey()}, body: JSON.stringify(body)})
-  .then(r => r.json().catch(() => ({})).then(j => [r.status, j])).catch(() => [0, {}]);
+  .then(r => r.text().then(t => { let j; try { j = JSON.parse(t); } catch (e) { const m = t.match(/Error (\d{4})|<title>([^<]{0,90})/i); j = {brut: m ? (m[1] ? 'erreur Cloudflare ' + m[1] : m[2].trim()) : 'réponse illisible'}; } return [r.status, j]; }))
+  .catch(e => [0, {brut: String(e && e.message || e)}]);
 const why = (st, j) => st === 401 ? 'La clé de votre espace n\'est pas la bonne.' : j.etat === 'sans-cle' ? 'La clé ADMIN_KEY n\'est pas encore réglée dans Cloudflare.'
   : j.etat === 'sans-github' ? 'La publication n\'est pas encore branchée (GITHUB_TOKEN dans Cloudflare). En attendant, passez par l\'éditeur : <a href="contenus.html#/collections/images/entries/images">Images du site</a>.'
-  : j.etat === 'sans-base' ? 'La base Cloudflare n\'est pas liée.' : j.erreur === 'image trop lourde' ? 'L\'image est trop lourde.' : st === 0 ? 'Pas de connexion. Réessayez.'
-  : 'La publication a échoué' + (j.detail ? ' (' + esc(j.detail) + ')' : '') + '. Réessayez dans un instant.';
+  : j.etat === 'sans-base' ? 'La base Cloudflare n\'est pas liée.' : j.erreur === 'image trop lourde' ? 'L\'image est trop lourde.' : j.erreur === 'image illisible' ? 'L\'image n\'a pas pu être lue par le serveur. Réessayez avec une photo JPEG.'
+  : st === 0 ? 'La connexion a coupé pendant l\'envoi. Réessayez' + (j.brut ? ' (' + esc(j.brut) + ')' : '') + '.'
+  : /GitHub 40[134]/.test(j.detail || '') ? 'GitHub refuse la publication : le jeton GITHUB_TOKEN réglé dans Cloudflare n\'a pas le droit d\'écrire dans le dépôt (' + esc(j.detail) + '). Il faut un jeton avec l\'accès « Contents : Read and write ».'
+  : 'La publication a échoué (' + esc(j.detail || j.brut || ('code ' + st)) + '). Réessayez dans un instant ; si ça recommence, envoyez ce message à Claude.';
 function revert(k) {
   const s = SLOTS.find(x => x[0] === k);
   if (!confirm(`Remettre la photo d'origine pour « ${s[1]} » ?`)) return;
@@ -341,7 +345,11 @@ const toast = (t, bad) => { const p = $('#im-msg'); if (!p) return; p.innerHTML 
 let ED = null;
 function openEditor(k, file) {
   const s = SLOTS.find(x => x[0] === k), [, n, , , W, H, , kind] = s;
-  const im = new Image(); im.onload = () => start(); im.onerror = () => toast('Ce fichier n\'est pas une image lisible (essayez une photo JPEG ou PNG).', true);
+  const heic = /hei[cf]/i.test(file.type) || /\.hei[cf]$/i.test(file.name);
+  if (file.size > 40 * 1024 * 1024) { toast('Cette photo est trop lourde (plus de 40 Mo). Choisissez-en une plus légère.', true); return; }
+  const im = new Image(); im.onload = () => start();
+  im.onerror = () => toast(heic ? 'Ce navigateur ne sait pas ouvrir les photos HEIC de l\'iPhone. Ouvrez votre espace dans Safari, ou réglez l\'iPhone sur « Le plus compatible » (Réglages › Appareil photo › Formats), ou envoyez-vous la photo en JPEG.'
+    : 'Cette photo n\'a pas pu être ouverte (' + esc(file.name) + '). Si elle vient de Google Photos ou d\'un autre nuage, téléchargez-la d\'abord sur l\'appareil, ou essayez une photo JPEG ou PNG.', true);
   im.src = URL.createObjectURL(file);
   let d = $('#imx'); if (!d) { d = document.createElement('dialog'); d.id = 'imx'; d.className = 'imx'; document.body.appendChild(d); }
   function start() {
@@ -410,5 +418,11 @@ Promise.all(['citations', 'images'].map(f => fetch(`../data/${f}.json`, {cache: 
   Q = (c && Array.isArray(c.liste) ? c.liste : []).filter(q => q && q.texte_fr);
   IMGS = i && Array.isArray(i.liste) ? i.liste : [];
   quoteUI(); imgsUI();
+  /* On vérifie tout de suite que la publication est possible, pour prévenir avant le choix d'une photo */
+  if (getKey()) api({quoi: 'etat'}).then(([st, j]) => {
+    if (j.etat === 'ok') return;
+    if (j.etat === 'github-refuse' || j.etat === 'github-lecture') toast('La publication des images ne marchera pas encore : GitHub refuse le jeton GITHUB_TOKEN réglé dans Cloudflare' + (j.detail ? ' (' + esc(j.detail) + ')' : '') + '. Il faut un jeton qui a l\'accès « Contents : Read and write » au dépôt syx-africa. En attendant, passez par l\'éditeur : <a href="contenus.html#/collections/images/entries/images">Images du site</a>.', true);
+    else if (st && st !== 400) toast(why(st, j), true);
+  });
 });
 })();
