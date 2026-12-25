@@ -242,6 +242,17 @@ html.dark .cc .top .ic{color:var(--gold)}
 .cols{display:flex;align-items:flex-end;gap:3px;height:150px;padding:8px 0 0;border-bottom:1px solid var(--rule)}
 .cols div{flex:1;background:var(--bar);border-radius:4px 4px 0 0;min-height:2px;position:relative}
 .cols div:hover{opacity:.8}
+.cols div.anc,.lg i.anc{background:repeating-linear-gradient(45deg,var(--soft) 0 2px,var(--rule) 2px 6px)}
+.cols .pile{display:flex;flex-direction:column;justify-content:flex-end;background:none;height:100%;min-height:0}
+.cols .pile i{display:block;background:var(--bar)}.cols .pile i.anc{background:repeating-linear-gradient(45deg,var(--soft) 0 2px,var(--rule) 2px 6px)}.cols .pile i:first-child{border-radius:4px 4px 0 0}
+.lg{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--soft);margin-top:8px}.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--bar)}
+.ract{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn[disabled]{opacity:.65;cursor:default}.btn.tourne .i{animation:tourne 1s linear infinite}@keyframes tourne{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.btn.tourne .i{animation:none}}
+.fia{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.fia b{display:block;font-family:var(--disp);font-size:22px;font-weight:800}.fia span{font-size:13px;color:var(--soft)}
+.fia+p{margin:12px 0 0;font-size:13px;color:var(--soft)}
+.alist ol.pays{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));column-gap:24px}
+@media (max-width:700px){.fia{grid-template-columns:repeat(2,1fr)}}
 .cols-x{display:flex;justify-content:space-between;font-size:12px;color:var(--soft);margin-top:6px}
 .gate{padding:22px;display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start}
 .gate .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--navy);color:var(--gold)}
@@ -603,8 +614,9 @@ html.dark .nav a.on{background:#18243d}
    </section>
 
    <section class="blk" id="audience">
-    <div class="sh"><div><h2><span class="dot"></span>Audience</h2><p>Qui vient, ce que les gens cherchent, ce qu'ils demandent à l'assistant, et ce qu'ils n'ont pas trouvé. Mesure anonyme, sans cookie.</p></div>
-     <div class="seg" id="aseg"><button data-d="7">7 jours</button><button data-d="30" class="on">30 jours</button><button data-d="90">3 mois</button></div></div>
+    <div class="sh"><div><h2><span class="dot"></span>Audience</h2><p>Qui vient, ce que les gens cherchent, ce qu'ils demandent à l'assistant, et ce qu'ils n'ont pas trouvé. Mesure anonyme, sans cookie, robots écartés.</p></div>
+     <div class="ract"><div class="seg" id="aseg"><button data-d="7">7 jours</button><button data-d="30" class="on">30 jours</button><button data-d="90">3 mois</button></div>
+     <button class="btn line" type="button" id="a-reload"><svg class="i"><use href="#i-clock"/></svg>Actualiser</button></div></div>
     <div id="aud"><div class="card load">Chargement…</div></div>
    </section>
 
@@ -786,6 +798,21 @@ const left = n => n < 0 ? `passée depuis ${-n} j` : n === 0 ? 'aujourd\'hui' : 
 
 let regionNames; try { regionNames = new Intl.DisplayNames(['fr'], {type: 'region'}); } catch (e) {}
 const country = c => c === 'XX' ? 'International' : (regionNames && /^[A-Z]{2}$/.test(c) ? regionNames.of(c) : c);
+
+/* Pays d'une visite : Cloudflare répond XX quand il ne sait pas, et T1 pour le réseau Tor */
+const paysV = c => !c || c === 'XX' ? 'Pays inconnu' : c === 'T1' ? 'Réseau Tor (pays masqué)' : country(c);
+
+/* Boutons Actualiser : ils montrent que la lecture est en cours, puis l'heure de la dernière mise à jour.
+   Chaque fonction de lecture répond true si les chiffres ont bien été relus. */
+async function actualiser(b, ...lectures) {
+  if (b.disabled) return;
+  const ic = b.querySelector('svg').outerHTML, dire = t => b.innerHTML = ic + t;
+  b.disabled = true; b.classList.add('tourne'); dire('Actualisation…');
+  const [ok] = await Promise.all([Promise.all(lectures.map(f => Promise.resolve(f(true)).catch(() => false))).then(a => a.every(Boolean)), new Promise(z => setTimeout(z, 500))]);
+  b.disabled = false; b.classList.remove('tourne');
+  dire(ok ? `À jour à ${new Date().toLocaleTimeString('fr-FR', {hour: '2-digit', minute: '2-digit', second: '2-digit'})}` : 'Échec, réessayer');
+  clearTimeout(b._t); if (ok) b._t = setTimeout(() => dire('Actualiser'), 6000);
+}
 
 /* Thème : clair par défaut, sombre au choix */
 const themeBtn = () => { $('#theme').textContent = document.documentElement.classList.contains('dark') ? 'Mode clair' : 'Mode sombre'; };
@@ -1001,7 +1028,7 @@ let aDays = 30;
 const PAGES = {accueil: 'Accueil', bourses: 'Bourses', ecoles: 'Écoles', filieres: 'Filières', offres: 'Offres', emplois: 'Emplois', assistant: 'Assistant', recherche: 'Recherche', ambassadeurs: 'Ambassadeurs', compte: 'Compte', formations: 'Formations', actualites: 'Actualités', concours: 'Concours', agriculture: 'Agriculture'};
 const pageName = p => PAGES[p] || (p ? p.charAt(0).toUpperCase() + p.slice(1).replace(/-/g, ' ') : '—');
 const getKey = () => { try { return localStorage.getItem(KK) || ''; } catch (e) { return ''; } };
-const noStats = () => { try { return !!localStorage.getItem('syx-no-stats'); } catch (e) { return false; } };
+const noStats = () => { try { return localStorage.getItem('syx-no-stats') === '1'; } catch (e) { return false; } };
 function gate(kind, msg) {
   const steps = `<ol>
     <li>Dans Cloudflare, ouvrez <b>Storage &amp; Databases › D1</b> et créez une base nommée <code>syx-africa</code>.</li>
@@ -1015,20 +1042,29 @@ function gate(kind, msg) {
     <p class="sm">La clé reste sur cet appareil. Sans elle, personne ne peut lire vos statistiques.</p></div></div>`;
   $('#kform').onsubmit = e => { e.preventDefault(); const v = $('#kin').value.trim(); if (!v) return; try { localStorage.setItem(KK, v); } catch (x) {} loadAud(); loadMem(); loadPil(); loadEnq(); };
 }
-function loadAud() {
-  const key = getKey();
+const TROP = 'Trop d\'essais ou de demandes depuis votre connexion. Par sécurité, l\'accès est en pause : réessayez dans un quart d\'heure.';
+let audN = 0;
+function loadAud(garder) {
+  const key = getKey(), tour = ++audN;
   if (!key) return gate('cle', 'Les statistiques de visite sont privées. Tapez la clé que vous avez réglée dans Cloudflare sous le nom ADMIN_KEY.');
-  $('#aud').innerHTML = '<div class="card load">Chargement des statistiques…</div>';
-  fetch(`../api/admin/stats?jours=${aDays}`, {headers: {'x-cle-admin': key}, cache: 'no-store'})
+  if (!garder) $('#aud').innerHTML = '<div class="card load">Chargement des statistiques…</div>';
+  return fetch(`../api/admin/stats?jours=${aDays}`, {headers: {'x-cle-admin': key}, cache: 'no-store'})
     .then(r => r.json().catch(() => ({etat: r.status === 404 ? 'absent' : 'erreur'})).then(j => [r.status, j]))
     .then(([st, j]) => {
-      if (j.etat === 'ok') return drawAud(j);
+      if (tour !== audN) return true; // une lecture plus récente est partie (autre période)
+      if (j.etat === 'ok') {
+        // Cet appareil est celui du fondateur : ses visites ne comptent pas, sauf s'il en décide autrement plus bas
+        try { if (localStorage.getItem('syx-no-stats') === null) localStorage.setItem('syx-no-stats', '1'); } catch (e) {}
+        drawAud(j); return true;
+      }
+      if (st === 429) { if (garder) toast(TROP); else $('#aud').innerHTML = `<div class="card empty" style="padding:22px">${TROP}</div>`; return false; }
+      if (garder && !['refuse', 'sans-base', 'sans-cle'].includes(j.etat)) return false;
       if (j.etat === 'refuse') { try { localStorage.removeItem(KK); } catch (e) {} return gate('cle', 'Cette clé n\'est pas la bonne. Vérifiez la valeur de ADMIN_KEY dans Cloudflare et recommencez.'); }
       if (j.etat === 'sans-base') return gate('base', 'Votre clé est bonne, mais aucune base de données n\'est encore liée au site. Quatre réglages suffisent, une seule fois :');
       if (j.etat === 'sans-cle') return gate('base', 'Le site n\'a pas encore de clé ADMIN_KEY. Quatre réglages suffisent, une seule fois :');
       gate('base', 'Les statistiques ne répondent pas. Elles ne fonctionnent qu\'une fois le site en ligne sur Cloudflare Pages, avec ces réglages :');
     })
-    .catch(() => gate('base', 'Les statistiques ne répondent pas. Elles ne fonctionnent qu\'une fois le site en ligne sur Cloudflare Pages, avec ces réglages :'));
+    .catch(() => garder ? false : gate('base', 'Les statistiques ne répondent pas. Elles ne fonctionnent qu\'une fois le site en ligne sur Cloudflare Pages, avec ces réglages :'));
 }
 function drawAud(j) {
   const t = j.total || {}, n = v => nf(v || 0);
@@ -1039,31 +1075,41 @@ function drawAud(j) {
   const fd = d => fmtD(new Date(d + 'T00:00:00'), {day: 'numeric', month: 'short'});
   const list = (title, ic, sub, rows, fmt, cls = '') => `<div class="card alist ${cls}"><h3>${ico(ic)}${title}</h3><div class="sub">${sub}</div>${rows && rows.length ? `<ol>${rows.map(fmt).join('')}</ol>` : '<p class="muted sm">Rien pour cette période.</p>'}</div>`;
   const langs = Object.fromEntries((j.langues || []).map(x => [x.langue, x.n])); const lt = (langs.fr || 0) + (langs.en || 0);
+  const F = j.fiabilite || {}, ecartes = (F.robots || 0) + (F.serveurs || 0), anc = days.map(d => (byDay.get(d) || {}).anciens || 0);
+  const detail = x => [x.anciennes && `${nf(x.anciennes)} d'avant le filtre, dont ${nf(x.anciennes_actives)} avec plusieurs actions`, x.sans_geste && `${nf(x.sans_geste)} sans geste`, (x.robots + x.serveurs) && `${plural(x.robots + x.serveurs, 'robot écarté', 'robots écartés')}`].filter(Boolean).join(' · ');
+  const barre = (v, i) => { const t = `${fd(days[i])} : ${plural(v, 'visite', 'visites')}${anc[i] ? `, dont ${nf(anc[i])} d'avant le filtre` : ''}`;
+    return `<div class="pile" title="${t}">${v - anc[i] ? `<i style="height:${((v - anc[i]) / max * 100).toFixed(1)}%"></i>` : ''}${anc[i] ? `<i class="anc" style="height:${(anc[i] / max * 100).toFixed(1)}%"></i>` : ''}</div>`; };
   $('#aud').innerHTML = `
     <div class="akpis">
-      <div class="card hl"><b>${n(t.visiteurs)}</b><span>visites (${per})</span></div>
+      <div class="card hl"><b>${n(t.visiteurs)}</b><span>visites (${per})${F.anciennes ? `, dont ${nf(F.anciennes)} d'avant le filtre` : ''}</span></div>
       <div class="card"><b>${n(t.vues)}</b><span>pages vues</span></div>
       <div class="card"><b>${n(t.recherches)}</b><span>recherches</span></div>
       <div class="card"><b>${n(t.questions)}</b><span>questions à l'assistant</span></div>
       <div class="card"><b>${n(t.sans_resultat)}</b><span>recherches sans résultat</span></div>
     </div>
     <div class="agrid">
+      <div class="card alist wide"><h3>${ico('i-users')}De vraies personnes ?</h3><div class="sub">Une visite est confirmée quand la personne touche l'écran, bouge la souris ou tape au clavier.</div>
+        <div class="fia"><div><b>${n(F.confirmees)}</b><span>visites confirmées par un geste</span></div><div><b>${n(F.sans_geste)}</b><span>pages ouvertes sans aucun geste, non comptées</span></div><div><b>${nf(ecartes)}</b><span>robots et serveurs écartés</span></div><div><b>${n(F.anciennes)}</b><span>visites d'avant le filtre, impossibles à vérifier</span></div></div>
+        <p>${F.depuis ? `Filtre actif depuis le ${fmtD(new Date(F.depuis + 'T00:00:00'))}. ` : 'Le filtre commencera à la prochaine visite. '}Un robot très élaboré peut imiter un geste : ces chiffres sont fiables, pas infaillibles.</p></div>
       <div class="card alist wide"><h3>${ico('i-chart')}Visites par jour</h3><div class="sub">Une visite = un visiteur sur une journée.${lt ? ` ${Math.round((langs.fr || 0) / lt * 100)} % en français, ${Math.round((langs.en || 0) / lt * 100)} % en anglais.` : ''}</div>
-        <div class="cols" role="img" aria-label="Visites par jour">${vals.map((v, i) => `<div style="height:${(v / max * 100).toFixed(1)}%" title="${fd(days[i])} : ${plural(v, 'visite', 'visites')}"></div>`).join('')}</div>
-        <div class="cols-x"><span>${fd(days[0])}</span><span>${fd(days[days.length - 1])}</span></div></div>
+        <div class="cols" role="img" aria-label="Visites par jour">${vals.map(barre).join('')}</div>
+        <div class="cols-x"><span>${fd(days[0])}</span><span>${fd(days[days.length - 1])}</span></div>${anc.some(Boolean) ? '<div class="lg"><span><i></i>Confirmées par un geste</span><span><i class="anc"></i>Avant le filtre, non vérifiables</span></div>' : ''}</div>
+      <div class="card alist wide"><h3>${ico('i-globe')}Pays des visiteurs</h3><div class="sub">Tous les pays, d'après la connexion. Un nouveau pays s'ajoute tout seul dès sa première visite. Un VPN peut afficher un autre pays que le vrai.</div>
+        ${j.pays && j.pays.length ? `<ol class="pays">${j.pays.map(x => `<li><span>${esc(paysV(x.pays))}<small>${detail(x)}</small></span><em>${nf(x.n)}</em></li>`).join('')}</ol>` : '<p class="muted sm">Rien pour cette période.</p>'}</div>
       ${list('Introuvables : à ajouter au site', 'i-alert', 'Recherches qui n\'ont donné aucun résultat. Ce sont les manques à combler en priorité.', j.introuvables, x => `<li><span>${esc(x.texte)}<small>dernière fois le ${fd(x.jour)}</small></span><em>${x.n}×</em></li>`)}
       ${list('Recherches les plus fréquentes', 'i-search', 'Ce que les visiteurs tapent le plus souvent, avec le nombre moyen de résultats.', j.recherches, x => `<li><span>${esc(x.texte)}<small>${x.resultats == null ? '' : plural(x.resultats, 'résultat', 'résultats') + ' en moyenne'}</small></span><em>${x.n}×</em></li>`)}
       ${list('Questions fréquentes à l\'assistant', 'i-msg', 'Les questions posées plusieurs fois. De bonnes idées de pages ou de guides.', j.questionsFrequentes, x => `<li><span>${esc(x.texte)}</span><em>${x.n}×</em></li>`)}
       ${list('Recherches rares', 'i-search', 'Tapées une seule fois : des besoins de niche ou des fautes de frappe.', j.rares, x => `<li><span>${esc(x.texte)}<small>${fd(x.jour)}${x.resultats === 0 ? ' · aucun résultat' : ''}</small></span><em>1×</em></li>`)}
       ${list('Pages les plus vues', 'i-files', 'Les rubriques qui attirent le plus.', j.pages, x => `<li><span>${esc(pageName(x.page))}</span><em>${nf(x.n)}</em></li>`)}
-      ${list('Pays des visiteurs', 'i-globe', 'D\'après la connexion, sans adresse enregistrée.', j.pays, x => `<li><span>${esc(country(x.pays))}</span><em>${nf(x.n)}</em></li>`)}
-      ${list('Dernières questions à l\'assistant', 'i-msg', 'Les 40 plus récentes, sans nom ni e-mail.', j.questions, x => `<li><span>${esc(x.texte)}<small>${fd(x.jour)}${x.pays ? ' · ' + esc(country(x.pays)) : ''}</small></span><em>${x.langue === 'en' ? 'EN' : 'FR'}</em></li>`, 'wide')}
+      ${list('Robots écartés', 'i-alert', 'Reconnus à leur signature ou à leur réseau. Ils ne comptent dans aucun chiffre.', j.robots, x => `<li><span>${esc(x.nom)}</span><em>${nf(x.n)}</em></li>`)}
+      ${list('Dernières questions à l\'assistant', 'i-msg', 'Les 40 plus récentes, sans nom ni e-mail.', j.questions, x => `<li><span>${esc(x.texte)}<small>${fd(x.jour)}${x.pays ? ' · ' + esc(paysV(x.pays)) : ''}</small></span><em>${x.langue === 'en' ? 'EN' : 'FR'}</em></li>`, 'wide')}
     </div>
-    <div class="abar"><button class="btn line" type="button" id="nostat">${noStats() ? 'Recommencer à compter mes visites' : 'Ne pas compter mes visites sur cet appareil'}</button><button class="btn line" type="button" id="kout">${ico('i-lock')}Oublier la clé sur cet appareil</button></div>`;
-  $('#nostat').onclick = () => { try { noStats() ? localStorage.removeItem('syx-no-stats') : localStorage.setItem('syx-no-stats', '1'); } catch (e) {} drawAud(j); };
+    <div class="abar"><button class="btn line" type="button" id="nostat">${noStats() ? 'Vos visites ne comptent pas ici. Les compter' : 'Ne pas compter mes visites sur cet appareil'}</button><button class="btn line" type="button" id="kout">${ico('i-lock')}Oublier la clé sur cet appareil</button></div>`;
+  $('#nostat').onclick = () => { try { noStats() ? localStorage.setItem('syx-no-stats', '0') : localStorage.setItem('syx-no-stats', '1'); } catch (e) {} drawAud(j); };
   $('#kout').onclick = () => { try { localStorage.removeItem(KK); } catch (e) {} loadAud(); };
 }
 document.querySelectorAll('#aseg button').forEach(b => b.onclick = () => { aDays = +b.dataset.d; document.querySelectorAll('#aseg button').forEach(x => x.classList.toggle('on', x === b)); loadAud(); });
+$('#a-reload').onclick = e => actualiser(e.currentTarget, loadAud, loadPil);
 loadAud();
 setTimeout(loadMem, 0);
 
@@ -1075,18 +1121,19 @@ const CORRL = {filieres: 'Filières et métiers', rentree: 'Rentrée et inscript
 const dd = ms => ms ? fmtD(new Date(ms), {day: 'numeric', month: 'short', year: 'numeric'}) : '—';
 const fullName = x => [x.prenom, x.nom].filter(Boolean).join(' ');
 const madmin = (body) => fetch('../api/admin/action', {method: 'POST', headers: {'content-type': 'application/json', 'x-cle-admin': getKey()}, body: JSON.stringify(body)}).then(r => r.json().then(j => [r.status, j]).catch(() => [r.status, {}]));
-function loadMem() {
+function loadMem(garder) {
   const key = getKey();
   if (!key) { $('#mem').innerHTML = `<div class="card pad empty" style="padding:22px">Entrez d'abord la clé de votre espace dans la section <a href="#audience">Audience</a>, juste au-dessus.</div>`; return; }
-  Promise.all([fetch('../api/admin/membres', {headers: {'x-cle-admin': key}, cache: 'no-store'}).then(r => r.json().catch(() => ({etat: 'absent'}))),
+  return Promise.all([fetch('../api/admin/membres', {headers: {'x-cle-admin': key}, cache: 'no-store'}).then(r => r.json().catch(() => ({etat: 'absent'}))),
     RUBS ? RUBS : fetch('../espace/rubriques.json').then(r => r.json()).catch(() => ({}))])
     .then(([j, rb]) => {
       RUBS = rb;
+      if (j.etat === 'trop' || j.etat === 'bloque') { if (garder) toast(TROP); else $('#mem').innerHTML = `<div class="card empty" style="padding:22px">${TROP}</div>`; return false; }
       if (j.etat !== 'ok') { $('#mem').innerHTML = `<div class="card empty" style="padding:22px">${j.etat === 'refuse' ? 'Clé refusée. Entrez-la de nouveau dans la section Audience.' : 'Les comptes ne répondent pas encore. Ils fonctionnent une fois le site en ligne sur Cloudflare, avec la base de données liée (voir la section Audience).'}</div>`; return; }
-      MEM = j; drawMem(); drawJour();
-    }).catch(() => { $('#mem').innerHTML = '<div class="card empty" style="padding:22px">Les comptes ne répondent pas encore. Ils fonctionnent une fois le site en ligne sur Cloudflare.</div>'; });
+      MEM = j; drawMem(); drawJour(); return true;
+    }).catch(() => { if (garder) return false; $('#mem').innerHTML = '<div class="card empty" style="padding:22px">Les comptes ne répondent pas encore. Ils fonctionnent une fois le site en ligne sur Cloudflare.</div>'; });
 }
-$('#m-reload').onclick = () => { loadMem(); loadPil(); };
+$('#m-reload').onclick = e => actualiser(e.currentTarget, loadMem, loadPil);
 function drawMem() {
   const j = MEM, T = j.total || {};
   const cand = j.ambassadeurs.filter(a => a.statut === 'candidature'), ambs = j.ambassadeurs.filter(a => a.statut === 'accepte' || a.statut === 'suspendu');
@@ -1441,17 +1488,18 @@ addEventListener('scroll', () => TIP.style.display = 'none', {passive: true});
 
 const needKey = () => `<div class="card empty" style="padding:22px">Entrez d'abord la clé de votre espace dans la section <a href="#audience">Audience</a>.</div>`;
 const notReady = () => `<div class="card empty" style="padding:22px">Cette partie fonctionne une fois le site en ligne sur Cloudflare, avec la base de données liée. Les étapes sont dans la section <a href="#audience">Audience</a>.</div>`;
-function loadPil() {
+function loadPil(garder) {
   const key = getKey();
   if (!key) { ['#evo', '#rev', '#part', '#jrn'].forEach(s => $(s).innerHTML = needKey()); PIL = null; drawJour(); return; }
-  Promise.all([pfetch(),
+  return Promise.all([pfetch(),
     SPONS ? SPONS : fetch('../data/sponsors.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : {}).catch(() => ({})),
     PREMF ? PREMF : fetch('../data/premium.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : {}).catch(() => ({}))])
     .then(([[st, j], s, p]) => {
       SPONS = s || {}; PREMF = p || {};
+      if (garder && j.etat !== 'ok' && j.etat !== 'refuse') return false; // on garde les derniers chiffres lus
       if (j.etat !== 'ok') { PIL = null; ['#evo', '#rev', '#part', '#jrn'].forEach(x => $(x).innerHTML = j.etat === 'refuse' ? '<div class="card empty" style="padding:22px">Clé refusée. Entrez-la de nouveau dans la section Audience.</div>' : notReady()); drawJour(); return; }
-      PIL = j; drawEvo(); drawRev(); drawPart(); drawJrn(); drawJour();
-    });
+      PIL = j; drawEvo(); drawRev(); drawPart(); drawJrn(); drawJour(); return true;
+    }).catch(() => { if (!garder) ['#evo', '#rev', '#part', '#jrn'].forEach(x => $(x).innerHTML = '<div class="card empty" style="padding:22px">Pas de réponse du site. Vérifiez votre connexion, puis touchez « Actualiser ».</div>'); return false; });
 }
 
 /* Votre journée : tout ce qui vous attend, en un coup d'œil */
@@ -1506,19 +1554,20 @@ function mapAfr(rows) {
   const step = n => n ? Math.min(4, Math.floor(Math.sqrt(n / max) * 5 - 1e-9)) : -1;
   const cells = []; for (let r = 0; r < 9; r++) for (let c = 0; c < 9; c++) cells.push(null);
   AFR.forEach(([k, r, c]) => cells[r * 9 + c] = k);
-  const outside = rows.filter(r => !af.has(r.pays)).slice(0, 6);
+  const outside = rows.filter(r => !af.has(r.pays));
   const totAf = rows.filter(r => af.has(r.pays)).reduce((s, r) => s + r.n, 0), tot = rows.reduce((s, r) => s + r.n, 0);
   return `<div class="card gc"><h3>${ico('i-globe')}D'où viennent vos visiteurs</h3><div class="sub">${tot ? `${Math.round(totAf / tot * 100)} % des visites des 3 derniers mois viennent d'Afrique.` : 'Les pays s\'afficheront dès les premières visites.'}</div>
     <div class="afr" role="img" aria-label="Carte des visites par pays d'Afrique">${cells.map(k => { if (!k) return '<i></i>'; const n = m.get(k) || 0, s = step(n);
       return `<span class="${n ? 'v' + (s < 2 ? ' l' : '') : ''}" style="${n ? `background:${SEQ[s]}` : ''}" data-tip="<b>${esc(country(k))}</b>${plural(n, 'visite', 'visites')}">${k}</span>`; }).join('')}</div>
     <div class="scale"><span>moins</span>${SEQ.map(c => `<i style="background:${c}"></i>`).join('')}<span>plus</span></div>
-    ${outside.length ? `<div class="world">Hors d'Afrique : ${outside.map(r => `${esc(country(r.pays))} (${nf(r.n)})`).join(', ')}</div>` : ''}</div>`;
+    ${outside.length ? `<div class="world">Hors d'Afrique : ${outside.map(r => `${esc(paysV(r.pays))} (${nf(r.n)})`).join(', ')}</div>` : ''}</div>`;
 }
 function drawEvo() {
-  const E = PIL.evolution, top = PIL.paysVisiteurs.slice(0, 8);
-  $('#evo').innerHTML = `<div class="g3">${wkChart('Visites', 'i-eye', E.visites, ['visite', 'visites'], 'var(--bar)')}${wkChart('Nouveaux membres', 'i-users', E.comptes, ['membre', 'membres'], DARK() ? '#00a888' : '#00b894')}${wkChart('Nouveaux ambassadeurs', 'i-star', E.ambassadeurs, ['ambassadeur', 'ambassadeurs'], DARK() ? '#d28e05' : '#f2a600')}</div>
+  const E = PIL.evolution, top = PIL.paysVisiteurs;
+  const filtre = PIL.filtreDepuis && PIL.filtreDepuis >= weeks(12)[0] ? `<p class="muted sm" style="margin:0 0 12px">Depuis le ${fmtD(new Date(PIL.filtreDepuis + 'T00:00:00'))}, seules les visites confirmées par un geste sont comptées. Une baisse à cette date vient du filtre, pas forcément du public.</p>` : '';
+  $('#evo').innerHTML = `${filtre}<div class="g3">${wkChart('Visites', 'i-eye', E.visites, ['visite', 'visites'], 'var(--bar)')}${wkChart('Nouveaux membres', 'i-users', E.comptes, ['membre', 'membres'], DARK() ? '#00a888' : '#00b894')}${wkChart('Nouveaux ambassadeurs', 'i-star', E.ambassadeurs, ['ambassadeur', 'ambassadeurs'], DARK() ? '#d28e05' : '#f2a600')}</div>
     <div class="g2">${mapAfr(PIL.paysVisiteurs)}
-      <div class="card alist"><h3>${ico('i-chart')}Pays les plus présents</h3><div class="sub">Visites des 3 derniers mois, par pays.</div>${top.length ? `<ol>${top.map(r => `<li><span>${esc(country(r.pays))}</span><em>${nf(r.n)}</em></li>`).join('')}</ol>` : '<p class="muted sm">Rien pour l\'instant.</p>'}</div></div>`;
+      <div class="card alist"><h3>${ico('i-chart')}Tous les pays</h3><div class="sub">Visites des 3 derniers mois. Un nouveau pays s'ajoute tout seul.</div>${top.length ? `<ol style="max-height:440px;overflow:auto" tabindex="0" aria-label="Visites par pays">${top.map(r => `<li><span>${esc(paysV(r.pays))}</span><em>${nf(r.n)}</em></li>`).join('')}</ol>` : '<p class="muted sm">Rien pour l\'instant.</p>'}</div></div>`;
 }
 
 /* Revenus */
@@ -1643,17 +1692,18 @@ loadPil();
 let ENQ = null, EF = {pays: '', q2: ''};
 const ENQ_URL = location.origin + '/enquete/';
 $('#e-copy').onclick = () => { (navigator.clipboard ? navigator.clipboard.writeText(ENQ_URL) : Promise.reject()).then(() => toast('Lien copié : ' + ENQ_URL)).catch(() => prompt('Copiez ce lien :', ENQ_URL)); };
-function loadEnq() {
+function loadEnq(garder) {
   const key = getKey();
   if (!key) { $('#enq').innerHTML = needKey(); navCntSet('enquete', 0); return; }
-  fetch('../api/admin/enquete', {headers: {'x-cle-admin': key}, cache: 'no-store'}).then(r => r.json().catch(() => ({etat: 'absent'})))
+  return fetch('../api/admin/enquete', {headers: {'x-cle-admin': key}, cache: 'no-store'}).then(r => r.json().catch(() => ({etat: 'absent'})))
     .then(j => {
+      if (garder && j.etat !== 'ok' && j.etat !== 'refuse') return false;
       if (j.etat !== 'ok') { ENQ = null; $('#enq').innerHTML = j.etat === 'refuse' ? '<div class="card empty" style="padding:22px">Clé refusée. Entrez-la de nouveau dans la section Audience.</div>' : notReady(); return; }
-      ENQ = j; drawEnq();
+      ENQ = j; drawEnq(); return true;
     })
-    .catch(() => { $('#enq').innerHTML = notReady(); });
+    .catch(() => { if (garder) return false; $('#enq').innerHTML = notReady(); });
 }
-$('#e-reload').onclick = loadEnq;
+$('#e-reload').onclick = e => actualiser(e.currentTarget, loadEnq);
 const eQs = () => ENQ.questions.sections.flatMap(s => s.questions);
 const eLab = (q, v) => { const o = (q.options || []).find(x => x.v === v); return o ? o.fr : String(v); };
 const eVal = (q, v) => v === undefined || v === null ? '' : Array.isArray(v) ? v.map(x => eLab(q, x)).join(', ') : q.options ? eLab(q, v) : String(v);
