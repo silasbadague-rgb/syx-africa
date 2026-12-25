@@ -1705,7 +1705,7 @@ body.lite .mur{display:none}body.lite .caf-m [data-k]{transition:none!important}
 .caf{background:radial-gradient(circle at 74% 46%,#f0f6f3 0,#e0ede6 42%,#d3e6dc 100%);color:#12332a;box-shadow:inset 0 0 0 1px #cae1d6}.caf h2{color:#12332a}.caf-p{color:#4d6259}.caf-r li{color:#12332a}.caf-r li b{color:#8a5a00}.lead .caf select{border:1px solid #b5d1c3;background-color:#fff}
 .caf-m .fd{fill:#f6f3ea;fill-opacity:.95;stroke:#cdd8d2;stroke-opacity:.9}.caf-m .gr{stroke:#0b8a5e;stroke-opacity:.16}.caf-m .co{stroke:#fff}.caf-m [data-k]{fill:#b5d5c5;stroke:#fff}.caf-m .eh{fill:#e4e6e8;stroke:#849b93}.caf-m .l{fill:#DDA52B}.caf-m.pret .l:hover{fill:#efbd4c}.caf-m.ch .l{fill:#edd093}.caf-m.ch .l:hover{fill:#e5b954}.caf-m.ch .l.s{fill:#d08e0c;stroke:#006b49}
 .caf-m .me{fill:#0b8a5e;fill-opacity:.9}.caf-m .re{fill:#73867f;fill-opacity:.9}.caf-m.ch .no{fill:#12332a}.caf-m .no.mer,.caf-m.ch .no.mer{fill:#12332a}.caf-m .of{stroke:#006b49}.caf-e{background:#006b49;color:#fff;box-shadow:0 6px 18px rgba(18,51,42,.3)}.caf-e::after{background:#006b49}.caf-r a{background:#006b49;color:#fff}.caf-r a:hover{background:#006b49}.caf-r .caf-sh{border-color:#006b49;color:#12332a;background:rgba(255,255,255,.55)}.caf-r .caf-sh:hover{background:#fff;border-color:#006b49}
-@media(max-width:820px){.caf{grid-template-columns:minmax(0,1fr);padding:24px 18px}.caf-m{order:3}.caf{scroll-margin-top:84px}.caf-t{display:contents}.caf-t>:not(.sr){position:relative;z-index:2}.caf h2{order:0;margin-bottom:-4px}.caf-p{order:1;margin:0}.lead .caf select{order:2;max-width:none}.caf-r{order:4;min-height:196px;padding-top:8px}.caf-r a,.caf-r .caf-sh{width:100%;justify-content:center}.mur-t span{width:80px;height:68px}.mur-t img{width:50px;height:50px}}
+@media(max-width:820px){.caf{grid-template-columns:minmax(0,1fr);padding:24px 18px}.caf-m{order:3;margin:0 -12px}.caf{scroll-margin-top:84px}.caf-t{display:contents}.caf-t>:not(.sr){position:relative;z-index:2}.caf h2{order:0;margin-bottom:-4px}.caf-p{order:1;margin:0}.lead .caf select{order:2;max-width:none}.caf-r{order:4;min-height:196px;padding-top:8px}.caf-r a,.caf-r .caf-sh{width:100%;justify-content:center}.mur-t span{width:80px;height:68px}.mur-t img{width:50px;height:50px}}
 /* carte: chiffres du pays choisi */
 .caf-r .n{font-size:clamp(28px,3vw,38px);gap:16px;margin-bottom:16px}.caf-r .n>span:not(.flag){font-size:clamp(30px,3vw,38px);font-weight:800;line-height:1.1}.caf-r .n .flag{width:62px;box-shadow:0 0 0 1px rgba(18,51,42,.16)}
 .cf-g,.cf-p{background:#fff;border-radius:12px;box-shadow:0 1px 0 rgba(18,51,42,.08),0 8px 22px rgba(18,51,42,.08)}.cf-g b,.cf-p b{display:block;color:#8a5a00;font-family:var(--disp);font-weight:800;line-height:.95;font-variant-numeric:tabular-nums}.cf-g strong,.cf-p strong{display:block;color:#12332a;line-height:1.2}.cf-g span,.cf-p span{display:block;color:#4d6259;line-height:1.35}
@@ -4980,19 +4980,34 @@ const CAFO = {CV: [16, 189, 'middle'], SN: [51, 217, 'end', 61, 211], GM: [51, 2
 /* noms placés à la main dans des pays étroits */
 const CAFI = {CM: [271, 299], ZW: [395, 474], BF: [168, 235], UG: [420, 320], CF: [330, 285], BW: [358, 495]};
 const CAFN = {EH: ['Sahara occidental', 'Western Sahara'], CF: ['Centrafrique', 'Cent. African Rep.'], CD: ['RD Congo', 'DR Congo'], ST: ['São Tomé', 'São Tomé'], GQ: ['Guinée équat.', 'Eq. Guinea']};
+/* téléphone : les 55 noms, placés à la main pour tenir à une taille lisible, [x, y, ancre, trait : départ x, y, arrivée x, y] ; « | » dans un nom = retour à la ligne */
+const CAFP = {MA: [126, 64, 'end', 129, 66, 139, 80], EH: [82, 104, 'end', 85, 108, 95, 128], TN: [280, 50, 'start', 277, 48, 268, 62], DZ: [198, 124, 'middle'], LY: [309, 137, 'middle'], EG: [399, 160, 'middle'], MR: [118, 175, 'middle'], ML: [180, 200, 'middle'], NE: [255, 202, 'middle'], TD: [316, 228, 'middle'], SD: [398, 226, 'middle'], NG: [246, 249, 'middle'], BF: [171, 235, 'middle'], CV: [-4, 189, 'start'],
+  SN: [59, 222, 'end', 60, 216, 66, 213], GM: [57, 240, 'end', 58, 233, 66, 224], GW: [57, 258, 'end', 58, 250, 66, 239], GN: [59, 294, 'end', 61, 286, 82, 248], SL: [101, 312, 'end', 82, 297, 90, 267], LR: [132, 330, 'end', 115, 315, 107, 286], CI: [152, 350, 'end', 143, 335, 138, 294], GH: [180, 368, 'end', 173, 353, 170, 291], TG: [197, 386, 'end', 190, 371, 189.5, 281], BJ: [213, 404, 'end', 205, 389, 202, 278], ST: [232, 422, 'end', 226, 407, 229, 332], GQ: [246, 440, 'end', 240, 425, 247, 320], GA: [255, 458, 'end', 249, 443, 258, 341], CG: [265, 476, 'end', 260, 461, 272, 364],
+  CM: [268, 306, 'middle'], CF: [315, 285, 'middle'], SS: [409, 264, 'middle'], ET: [477, 277, 'middle'], ER: [500, 199, 'start', 497, 195, 474, 213], DJ: [514, 222, 'start', 511, 219, 497, 235], SO: [524, 314, 'start', 534, 299, 536, 278], UG: [416, 313, 'middle'], KE: [466, 333, 'middle'], RW: [505, 348, 'start', 502, 343, 404, 344], BI: [505, 366, 'start', 502, 360, 404, 356], TZ: [436, 382, 'middle'], CD: [347, 366, 'middle'], AO: [304, 440, 'middle'], ZM: [378, 440, 'middle'], MW: [488, 444, 'start', 485, 439, 438, 440], ZW: [398, 476, 'middle'], NA: [309, 480, 'middle'], BW: [358, 499, 'middle'], ZA: [345, 570, 'middle'],
+  KM: [501, 411, 'middle'], SC: [596, 387, 'end'], MU: [596, 476, 'end'], MG: [594, 532, 'end', 522, 518, 522, 498], MZ: [440, 552, 'start', 437, 546, 418, 512], SZ: [428, 571, 'start', 425, 565, 407, 530], LS: [414, 589, 'start', 411, 583, 385, 552]};
+const CAFPN = {EH: ['Sahara|occidental', 'Western|Sahara'], CF: ['Centrafrique', 'Central|Afr. Rep.'], BF: ['Burkina|Faso', 'Burkina|Faso'], GW: ['Guinée-|Bissau', 'Guinea-|Bissau'], SS: ['Soudan|du Sud', 'South|Sudan'], ZA: ['Afrique|du Sud', 'South|Africa']};
+const CAFPM = {atl: [120, 545], ind: [562, 581], med: [350, 78], mo: [510, 141]};
 const cafNoms = () => {
   const m = $('#caf-m'), v = m && m.querySelector('svg'); if (!v || !cafD) return; const en = lang === 'en';
   const vb = v.viewBox.baseVal, bx = v.getBoundingClientRect(), z = Math.min(bx.width / vb.width, bx.height / vb.height); if (!z) return;
-  const M = {atl: ['Océan Atlantique', 'Atlantic Ocean'], ind: ['Océan Indien', 'Indian Ocean'], med: ['Méditerranée', 'Mediterranean'], mo: ['MOYEN-ORIENT', 'MIDDLE EAST']}, small = z < .7;
+  const M = {atl: ['Océan Atlantique', 'Atlantic Ocean'], ind: ['Océan Indien', 'Indian Ocean'], med: ['Méditerranée', 'Mediterranean'], mo: ['MOYEN-ORIENT', 'MIDDLE EAST']}, small = z < .85;
   const put = (e, l, x, y, px) => { const f = px / z; e.setAttribute('font-size', f.toFixed(1)); e.innerHTML = l.map((t, i) => `<tspan x="${x}" y="${(y + f * .35 + (i - (l.length - 1) / 2) * f * 1.12).toFixed(1)}">${esc(t)}</tspan>`).join(''); };
-  v.querySelectorAll('[data-m]').forEach(e => { const [x, y] = cafD.mers[e.dataset.m], n = T(M[e.dataset.m]); put(e, small && e.dataset.m !== 'med' || e.dataset.m === 'ind' || e.dataset.m === 'atl' ? n.split(/[ -]/) : [n], x, y, small ? e.dataset.z * .8 : +e.dataset.z); });
+  v.querySelectorAll('[data-m]').forEach(e => { const [x, y] = (small ? CAFPM : cafD.mers)[e.dataset.m], n = T(M[e.dataset.m]); put(e, small && e.dataset.m !== 'med' || e.dataset.m === 'ind' || e.dataset.m === 'atl' ? n.split(/[ -]/) : [n], x, y, small ? e.dataset.z * .8 : +e.dataset.z); });
+  if (small) {
+    const F = Math.min(17, 10 / z), H = F * 1.06;
+    v.querySelector('.nx').innerHTML = Object.entries(CAFP).map(([k, [x, y, an, x1, y1, x2, y2]]) => {
+      const l = T(CAFPN[k] || CAFN[k] || paysName(k)).split('|'), y0 = k === 'EH' || k === 'CF' ? y - (l.length - 1) * H : y;
+      return (x2 ? `<path class="of" d="M${x1},${y1}L${x2},${y2}"/>` : '') + `<text class="no${x2 || !cafD.pays[k].d ? ' mer' : ''}" data-n="${k}" style="text-anchor:${an}" font-size="${F.toFixed(1)}">${l.map((t, i) => `<tspan x="${x}" y="${(y0 + i * H).toFixed(1)}">${esc(t)}</tspan>`).join('')}</text>`;
+    }).join('');
+    cafTag(cafK); return;
+  }
   const c = cafNoms.c || (cafNoms.c = document.createElement('canvas').getContext('2d')), out = [];
-  for (const k in cafD.pays) { const t = cafD.pays[k].t; if (!t || (!small && CAFO[k]) || k === 'MA') continue;
+  for (const k in cafD.pays) { const t = cafD.pays[k].t; if (!t || CAFO[k] || k === 'MA') continue;
     const n = T(CAFN[k] || paysName(k)), w = n.split(' '), cut = [[n]]; for (let i = 1; i < w.length; i++) cut.push([w.slice(0, i).join(' '), w.slice(i).join(' ')]);
-    let ok = null; for (const px of small ? [11, 10, 9.5] : [14, 13, 12, 11, 10.5]) { for (const l of cut) { c.font = `700 ${px}px ${getComputedStyle(m).fontFamily}`; const need = Math.max(...l.map(x => c.measureText(x).width)) / z - 3, h = l.length * px * 1.12 / z, b = h <= 16 ? t[0] : h <= 31 ? t[1] : 0; if (b && b[2] >= need) { ok = [l, b, px]; break; } } if (ok) break; }
-    if (!ok && !small && CAFI[k]) ok = [k === 'BF' ? cut[1] : cut[0], CAFI[k], 10 * Math.min(1, z / .93)];
+    let ok = null; for (const px of [14, 13, 12, 11, 10.5]) { for (const l of cut) { c.font = `700 ${px}px ${getComputedStyle(m).fontFamily}`; const need = Math.max(...l.map(x => c.measureText(x).width)) / z - 3, h = l.length * px * 1.12 / z, b = h <= 16 ? t[0] : h <= 31 ? t[1] : 0; if (b && b[2] >= need) { ok = [l, b, px]; break; } } if (ok) break; }
+    if (!ok && CAFI[k]) ok = [k === 'BF' ? cut[1] : cut[0], CAFI[k], 10 * Math.min(1, z / .93)];
     if (ok) out.push([k, ...ok]); }
-  const g = v.querySelector('.nx'), F = ((small ? 9.5 : 10.5 * Math.min(1, z / .93)) / z).toFixed(1); g.innerHTML = out.map(o => `<text class="no" data-n="${o[0]}"></text>`).join('') + (Object.entries(CAFO).filter(([k]) => !small || k === 'EH' || k === 'MA').map(([k, [x, y, an, X, Y]]) => (X ? `<path class="of" d="M${x + (an === 'end' ? 3 : an === 'start' ? -3 : 0)},${an === 'middle' ? y - F * .85 : y - F * .3}L${X},${Y}"/>` : '') + `<text class="no mer" data-n="${k}" x="${x}" y="${y}" style="text-anchor:${an}" font-size="${F}">${k === 'EH' ? T(CAFN.EH).split(' ').map((t, i) => `<tspan x="${x}" y="${y + (i - 1) * F * 1.12}">${esc(t)}</tspan>`).join('') : esc(T(CAFN[k] || paysName(k)))}</text>`).join('')); out.forEach((o, i) => put(g.children[i], o[1], o[2][0], o[2][1], o[3]));
+  const g = v.querySelector('.nx'), F = (10.5 * Math.min(1, z / .93) / z).toFixed(1); g.innerHTML = out.map(o => `<text class="no" data-n="${o[0]}"></text>`).join('') + (Object.entries(CAFO).map(([k, [x, y, an, X, Y]]) => (X ? `<path class="of" d="M${x + (an === 'end' ? 3 : an === 'start' ? -3 : 0)},${an === 'middle' ? y - F * .85 : y - F * .3}L${X},${Y}"/>` : '') + `<text class="no mer" data-n="${k}" x="${x}" y="${y}" style="text-anchor:${an}" font-size="${F}">${k === 'EH' ? T(CAFN.EH).split(' ').map((t, i) => `<tspan x="${x}" y="${y + (i - 1) * F * 1.12}">${esc(t)}</tspan>`).join('') : esc(T(CAFN[k] || paysName(k)))}</text>`).join('')); out.forEach((o, i) => put(g.children[i], o[1], o[2][0], o[2][1], o[3]));
   cafTag(cafK);
 };
 /* étiquette avec le drapeau, au-dessus du pays touché ou survolé */
@@ -5013,7 +5028,7 @@ const pcDraw = async (cv, k) => {
   const fT = getComputedStyle($('.hero h1') || document.querySelector('h1')).fontFamily, fB = getComputedStyle(document.body).fontFamily;
   try { await Promise.all([document.fonts.load(`800 90px ${fT}`), document.fonts.load(`700 40px ${fB}`), document.fonts.load(`500 40px ${fB}`)]); } catch (e) {}
   const [logo, dr] = await Promise.all([fetch('logo-syx-africa.svg').then(r => r.text()).then(t => pcImg('data:image/svg+xml,' + encodeURIComponent(t.replace('<svg ', '<svg width="300" height="300" ').replace('z" fill="#ffffff"', 'z" fill="#DDA52B"')))).catch(() => null).then(i => i || pcImg('logo-syx-africa.png')), pcImg('data:image/svg+xml,' + encodeURIComponent(FLAGS[k].replace('<svg ', '<svg width="640" height="480" ')))]);
-  const g = c.createRadialGradient(540, 930, 60, 540, 930, 1150); g.addColorStop(0, '#f3f9fe'); g.addColorStop(.42, '#dbebf9'); g.addColorStop(1, '#c3dcf2'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+  const g = c.createRadialGradient(540, 930, 60, 540, 930, 1150); g.addColorStop(0, '#f2fafe'); g.addColorStop(.42, '#d8effb'); g.addColorStop(1, '#bfe3f6'); c.fillStyle = g; c.fillRect(0, 0, W, H);
   // carte
   const z = .93, ox = 610 - 312 * z, oy = 668 - 320 * z, p = d => new Path2D(d);
   c.save(); c.beginPath(); c.rect(0, 0, W, 1010); c.clip(); c.translate(ox, oy); c.scale(z, z); c.lineJoin = 'round';
@@ -5023,33 +5038,33 @@ const pcDraw = async (cv, k) => {
   const dot = (q, f, r) => { c.beginPath(); c.arc(q[0], q[1], r, 0, 7); c.fillStyle = f; c.fill(); };
   c.strokeStyle = '#ffffff'; c.lineWidth = 1;
   for (const x in P) { if (x === k) continue; if (P[x].d) { const q = p(P[x].d); c.fillStyle = x === 'EH' ? '#e4e6e8' : '#e3bd6a'; c.fill(q, 'evenodd'); c.stroke(q); } else dot(P[x].p, '#e3bd6a', 4.5); }
-  let m; if (P[k].d) { const q = p(P[k].d), t = document.createElementNS('http://www.w3.org/2000/svg', 'path'), sv = $('#caf-m svg'); c.shadowColor = 'rgba(255,255,255,.95)'; c.shadowBlur = 45; c.fillStyle = '#c9850a'; c.fill(q, 'evenodd'); c.shadowBlur = 0; c.strokeStyle = '#102653'; c.lineWidth = 2.6; c.stroke(q); t.setAttribute('d', P[k].d); sv.appendChild(t); const b = t.getBBox(); t.remove(); m = [b.x + b.width / 2, b.y + b.height / 2, Math.max(b.width, b.height)]; } else { dot(P[k].p, '#c9850a', 7); m = [...P[k].p, 10]; }
-  if (m[2] < 48) { c.strokeStyle = '#102653'; c.lineWidth = 3; c.beginPath(); c.arc(m[0], m[1], Math.max(22, m[2] / 2 + 10), 0, 7); c.stroke(); }
+  let m; if (P[k].d) { const q = p(P[k].d), t = document.createElementNS('http://www.w3.org/2000/svg', 'path'), sv = $('#caf-m svg'); c.shadowColor = 'rgba(255,255,255,.95)'; c.shadowBlur = 45; c.fillStyle = '#c9850a'; c.fill(q, 'evenodd'); c.shadowBlur = 0; c.strokeStyle = '#006b49'; c.lineWidth = 2.6; c.stroke(q); t.setAttribute('d', P[k].d); sv.appendChild(t); const b = t.getBBox(); t.remove(); m = [b.x + b.width / 2, b.y + b.height / 2, Math.max(b.width, b.height)]; } else { dot(P[k].p, '#c9850a', 7); m = [...P[k].p, 10]; }
+  if (m[2] < 48) { c.strokeStyle = '#006b49'; c.lineWidth = 3; c.beginPath(); c.arc(m[0], m[1], Math.max(22, m[2] / 2 + 10), 0, 7); c.stroke(); }
   c.restore();
-  const rr = (x, y, w, h, q) => { c.beginPath(); c.roundRect ? c.roundRect(x, y, w, h, q) : c.rect(x, y, w, h); }, NV = '#102653', OR = '#8a5a00', GR = '#46556f';
+  const rr = (x, y, w, h, q) => { c.beginPath(); c.roundRect ? c.roundRect(x, y, w, h, q) : c.rect(x, y, w, h); }, NV = '#12332a', VT = '#006b49', OR = '#006b49', GR = '#41574e';
   const fit = (t, w, max, min, po, fam) => { let f = max; for (;;) { c.font = `${po} ${f}px ${fam}`; if (c.measureText(t).width <= w || f <= min) break; f -= 2; } if (c.measureText(t).width > w) { while (t.length > 4 && c.measureText(t + '…').width > w) t = t.slice(0, -1); t = t.trimEnd() + '…'; } return t; };
   const tx = (t, x, y, col, al = 'left') => { c.textAlign = al; c.fillStyle = col; c.fillText(t, x, y); };
   const G = c.createLinearGradient(0, 230, 0, 470); G.addColorStop(0, 'rgba(235,245,253,1)'); G.addColorStop(.55, 'rgba(235,245,253,.9)'); G.addColorStop(1, 'rgba(235,245,253,0)'); c.fillStyle = G; c.fillRect(0, 230, W, 240);
   // en-tête : logo du site
-  c.textBaseline = 'alphabetic'; c.fillStyle = NV; c.fillRect(0, 0, W, 236); c.fillStyle = '#DDA52B'; c.fillRect(0, 236, W, 8);
+  c.textBaseline = 'alphabetic'; c.fillStyle = VT; c.fillRect(0, 0, W, 236); c.fillStyle = '#f0b432'; c.fillRect(0, 236, W, 8);
   c.font = `800 74px ${fT}`; { const w = c.measureText('SYX Africa').width, x = 540 - (w + 128) / 2; c.fillStyle = '#fff'; c.beginPath(); c.arc(x + 52, 112, 56, 0, 7); c.fill(); if (logo) c.drawImage(logo, x, 60, 104, 104); tx('SYX Africa', x + 128, 138, '#fff'); }
-  c.font = `500 36px ${fB}`; tx(en ? 'Scholarships, schools and jobs for young Africans' : 'Bourses, écoles et emplois pour les jeunes d’Afrique', 540, 207, '#d5e0f3', 'center');
+  c.font = `500 36px ${fB}`; tx(en ? 'Scholarships, schools and jobs for young Africans' : 'Bourses, écoles et emplois pour les jeunes d’Afrique', 540, 207, '#e0f1e8', 'center');
   // pays
   const nm = fit(nom, 760, 104, 46, 800, fT), f = +c.font.match(/(\d+)px/)[1], tw = c.measureText(nm).width, x0 = 540 - (tw + 178) / 2;
-  c.save(); rr(x0, 290, 144, 108, 10); c.clip(); if (dr) c.drawImage(dr, x0, 290, 144, 108); c.restore(); c.strokeStyle = 'rgba(16,38,83,.2)'; c.lineWidth = 2; rr(x0, 290, 144, 108, 10); c.stroke(); tx(nm, x0 + 178, 344 + f * .36, NV);
+  c.save(); rr(x0, 290, 144, 108, 10); c.clip(); if (dr) c.drawImage(dr, x0, 290, 144, 108); c.restore(); c.strokeStyle = 'rgba(18,51,42,.2)'; c.lineWidth = 2; rr(x0, 290, 144, 108, 10); c.stroke(); tx(nm, x0 + 178, 344 + f * .36, NV);
   // légende de la carte
   [['#c9850a', nom, 1], ['#e3bd6a', en ? 'Other African countries' : 'Autres pays d’Afrique']].forEach(([col, t, b], i) => { const y = 842 + i * 56; rr(52, y, 40, 40, 6); c.fillStyle = col; c.fill(); if (b) { c.strokeStyle = NV; c.lineWidth = 3; c.stroke(); } tx(fit(t, 372, 34, 24, b ? 700 : 500, fB), 108, y + 32, NV); });
   // chiffres
   const no = N.ouv.length, L = N.ouv.slice(0, 3), duo = [[N.prep, 'prep'], N.ec ? [N.ec, 'ec'] : [N.ver, 'ver']].filter(q => q[0]), top = 966;
-  c.save(); c.shadowColor = 'rgba(16,38,83,.18)'; c.shadowBlur = 40; c.shadowOffsetY = 10; c.fillStyle = '#fff'; rr(36, top, 1008, 732, 28); c.fill(); c.restore();
-  let y = top; const li = q => { c.fillStyle = '#dde5ef'; c.fillRect(84, q, 912, 2); };
+  c.save(); c.shadowColor = 'rgba(18,51,42,.18)'; c.shadowBlur = 40; c.shadowOffsetY = 10; c.fillStyle = '#fff'; rr(36, top, 1008, 732, 28); c.fill(); c.restore();
+  let y = top; const li = q => { c.fillStyle = '#dde8e1'; c.fillRect(84, q, 912, 2); };
   if (no) { const [a, b] = cafL(no, 'ouv'); c.font = `800 178px ${fT}`; const w = c.measureText(no).width; tx(no, 88, y + 168, OR); const X = 88 + w + 36; tx(fit(a, 1008 - X, 54, 34, 800, fB), X, y + 98, NV); tx(fit(b, 1008 - X, 38, 26, 500, fB), X, y + 154, GR); y += 212; li(y); }
   duo.forEach(([n, q], i) => { const X = 88 + i * 466, w = duo.length > 1 ? 430 : 900, [a, b] = cafL(n, q); c.font = `800 92px ${fT}`; tx(n, X, y + 98, OR); tx(fit(a, w, 42, 28, 800, fB), X, y + 154, NV); tx(fit(b, w, 35, 24, 500, fB), X, y + 202, GR); });
   if (duo.length) { y += 236; li(y); }
   if (L.length) { c.font = `800 38px ${fB}`; tx(en ? 'Next deadlines' : 'Prochaines dates limites', 88, y + 62, NV); L.forEach((b, i) => { const Y = y + 122 + i * 58; c.font = `800 37px ${fB}`; const d = new Date(b.dl + 'T12:00:00').toLocaleDateString(en ? 'en-GB' : 'fr-FR', {day: 'numeric', month: 'long'}), w = c.measureText(d).width; tx(d, 996, Y, OR, 'right'); tx(fit(b.n.replace(/\s*\([^)]*\)/g, ''), 884 - w, 36, 28, 500, fB), 88, Y, NV); }); }
   // invitation
-  const q = en ? 'What about your country?' : 'Et ton pays ?'; c.font = `600 44px ${fB}`; const a = c.measureText(q).width; c.font = `800 50px ${fB}`; const b = c.measureText('syxafrica.com').width, pw = a + b + 26 + 100; c.fillStyle = NV; rr(540 - pw / 2, 1732, pw, 104, 16); c.fill();
-  c.font = `600 44px ${fB}`; tx(q, 540 - pw / 2 + 50, 1799, '#fff'); c.font = `800 50px ${fB}`; tx('syxafrica.com', 540 - pw / 2 + 76 + a, 1801, '#f0bd4a');
+  const q = en ? 'What about your country?' : 'Et ton pays ?'; c.font = `600 44px ${fB}`; const a = c.measureText(q).width; c.font = `800 50px ${fB}`; const b = c.measureText('syxafrica.com').width, pw = a + b + 26 + 100; c.fillStyle = VT; rr(540 - pw / 2, 1732, pw, 104, 16); c.fill();
+  c.font = `600 44px ${fB}`; tx(q, 540 - pw / 2 + 50, 1799, '#fff'); c.font = `800 50px ${fB}`; tx('syxafrica.com', 540 - pw / 2 + 76 + a, 1801, '#ffd67a');
   const dj = new Date().toLocaleDateString(en ? 'en-GB' : 'fr-FR', {day: 'numeric', month: 'long', year: 'numeric'}); c.font = `600 32px ${fB}`; tx(en ? `Figures as of ${dj}. Free, no sign-up.` : `Chiffres du ${dj}. Gratuit, sans inscription.`, 540, 1886, NV, 'center');
 };
 const pcOpen = async k => {
