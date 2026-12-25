@@ -670,7 +670,7 @@ html.dark .nav a.on{background:#18243d}
    </section>
 
    <section class="blk" id="enquete">
-    <div class="sh"><div><h2><span class="dot"></span>Enquête étudiants</h2><p>Les réponses au questionnaire « Ce que tu aurais aimé savoir après le bac », en direct. Partagez le lien dans les groupes WhatsApp, puis téléchargez les réponses en Excel.</p></div>
+    <div class="sh"><div><h2><span class="dot"></span>Enquête étudiants</h2><p>Les réponses au questionnaire « Du bac aux études supérieures », en direct. Partagez le lien dans les groupes WhatsApp, puis téléchargez les réponses en Excel.</p></div>
      <div class="abar" style="margin:0"><button class="btn line" type="button" id="e-copy"><svg class="i"><use href="#i-files"/></svg>Copier le lien</button><a class="btn line" href="../enquete/" target="_blank" rel="noopener"><svg class="i"><use href="#i-ext"/></svg>Ouvrir le questionnaire</a><button class="btn line" type="button" id="e-reload"><svg class="i"><use href="#i-clock"/></svg>Actualiser</button></div></div>
     <div id="enq"><div class="card load">Chargement…</div></div>
    </section>
@@ -1689,7 +1689,9 @@ function drawJrn() {
 loadPil();
 
 /* Enquête étudiants : réponses lues avec la même clé, résumé par question, profils, témoignages, export Excel */
-let ENQ = null, EF = {pays: '', q2: ''};
+let ENQ = null, EF = {pays: '', q2: '', age: 'cible', q34: '', q35: '', verif: ''};
+// Cible de l'enquête : 16 à 30 ans. Les premières réponses, reçues avant la question sur l'âge, restent visibles (« âge non renseigné »)
+const ECIBLE = ['16-18', '19-21', '22-25', '26-30'];
 const ENQ_URL = location.origin + '/enquete/';
 $('#e-copy').onclick = () => { (navigator.clipboard ? navigator.clipboard.writeText(ENQ_URL) : Promise.reject()).then(() => toast('Lien copié : ' + ENQ_URL)).catch(() => prompt('Copiez ce lien :', ENQ_URL)); };
 function loadEnq(garder) {
@@ -1707,7 +1709,10 @@ $('#e-reload').onclick = e => actualiser(e.currentTarget, loadEnq);
 const eQs = () => ENQ.questions.sections.flatMap(s => s.questions);
 const eLab = (q, v) => { const o = (q.options || []).find(x => x.v === v); return o ? o.fr : String(v); };
 const eVal = (q, v) => v === undefined || v === null ? '' : Array.isArray(v) ? v.map(x => eLab(q, x)).join(', ') : q.options ? eLab(q, v) : String(v);
-function eRows() { return ENQ.reponses.filter(x => (!EF.pays || x.r.q1 === EF.pays) && (!EF.q2 || x.r.q2 === EF.q2)); }
+function eRows() { return ENQ.reponses.filter(x => (!EF.pays || x.r.q1 === EF.pays) && (!EF.q2 || x.r.q2 === EF.q2)
+  && (!EF.age || (EF.age === 'cible' ? !x.r.q37 || ECIBLE.includes(x.r.q37) : EF.age === 'nr' ? !x.r.q37 : x.r.q37 === EF.age))
+  && (!EF.q34 || x.r.q34 === EF.q34) && (!EF.q35 || x.r.q35 === EF.q35)
+  && (!EF.verif || (EF.verif === 'sans' ? !x.r._verifier : !!x.r._verifier))); }
 function drawEnq() {
   const all = ENQ.reponses, R = eRows(), Qs = eQs(), N = R.length, pct = n => N ? Math.round(n / N * 100) : 0;
   const q = id => Qs.find(x => x.id === id);
@@ -1727,7 +1732,7 @@ function drawEnq() {
     const max = Math.max(1, ...rows.map(r => r[1]));
     // Pourcentages calculés sur les personnes qui ont répondu à cette question (certaines ne sont posées qu'aux étudiants)
     const base = R.filter(x => x.r[id] !== undefined && !(Array.isArray(x.r[id]) && !x.r[id].length)).length, pq = n => base ? Math.round(n / base * 100) : 0;
-    return `<div class="card alist ${wide ? 'wide' : ''}"><h3>${ico('i-chart')}${num(id)}. ${esc(Q.fr)}</h3><div class="sub">${Q.si ? `Posée aux étudiants et diplômés : ${plural(base, 'réponse', 'réponses')}. ` : ''}${Q.type === 'check' ? 'Plusieurs réponses possibles : le total dépasse 100 %.' : 'Une réponse par personne.'}</div>
+    return `<div class="card alist ${wide ? 'wide' : ''}"><h3>${ico('i-chart')}${num(id)}. ${esc(Q.fr)}</h3><div class="sub">${Q.si ? `Posée à une partie des répondants (${esc(eSi(Q))}) : ${plural(base, 'réponse', 'réponses')}. ` : ''}${Q.type === 'check' ? 'Plusieurs réponses possibles : le total dépasse 100 %.' : 'Une réponse par personne.'}</div>
       <ol>${rows.map(([l, n]) => `<li><span>${esc(l)}<i class="eb"><i style="width:${(n / max * 100).toFixed(1)}%"></i></i></span><em>${nf(n)} · ${pq(n)} %</em></li>`).join('')}</ol></div>`;
   };
   const num = id => Qs.findIndex(x => x.id === id) + 1;
@@ -1737,9 +1742,12 @@ function drawEnq() {
   const prof = q('q4').options.map(o => { const g = happy.filter(x => x.r.q4 === o.v), tot = R.filter(x => x.r.q4 === o.v); return {o, g, tot}; }).filter(p => p.tot.length).sort((a, b) => b.tot.length - a.tot.length);
   const testis = R.filter(x => x.r.q14).slice(0, 300);
   const permis = {anonyme: 'citable anonymement', prenom: 'citable avec prénom', non: 'ne pas citer'};
-  const opt = (Q, cur) => `<option value="">${Q.id === 'q1' ? 'Tous les pays' : 'Toutes les situations'}</option>` + Q.options.filter(o => all.some(x => x.r[Q.id] === o.v)).map(o => `<option value="${o.v}" ${cur === o.v ? 'selected' : ''}>${esc(o.fr)}</option>`).join('');
+  const opt = (Q, cur) => !Q ? '' : `<option value="">${{q1: 'Tous les pays', q2: 'Toutes les situations', q34: 'Tous les genres', q35: 'Tous les lieux de vie'}[Q.id]}</option>` + Q.options.filter(o => all.some(x => x.r[Q.id] === o.v)).map(o => `<option value="${o.v}" ${cur === o.v ? 'selected' : ''}>${esc(o.fr)}</option>`).join('');
   $('#enq').innerHTML = `
     <div class="efl"><select id="ef-pays" aria-label="Pays">${opt(q('q1'), EF.pays)}</select><select id="ef-q2" aria-label="Situation">${opt(q('q2'), EF.q2)}</select>
+      <select id="ef-age" aria-label="Âge"><option value="cible" ${EF.age === 'cible' ? 'selected' : ''}>Cible : 16 à 30 ans</option><option value="" ${EF.age === '' ? 'selected' : ''}>Tous les âges</option>${q('q37') ? q('q37').options.map(o => `<option value="${o.v}" ${EF.age === o.v ? 'selected' : ''}>${esc(o.fr)}</option>`).join('') : ''}<option value="nr" ${EF.age === 'nr' ? 'selected' : ''}>Âge non renseigné</option></select>
+      <select id="ef-q34" aria-label="Genre">${opt(q('q34'), EF.q34)}</select><select id="ef-q35" aria-label="Lieu de vie">${opt(q('q35'), EF.q35)}</select>
+      <select id="ef-verif" aria-label="Cohérence"><option value="">Toutes les réponses</option><option value="sans" ${EF.verif === 'sans' ? 'selected' : ''}>Sans les réponses à vérifier</option><option value="seul" ${EF.verif === 'seul' ? 'selected' : ''}>Seulement à vérifier (${nf(all.filter(x => x.r._verifier).length)})</option></select>
       <button class="btn gold" type="button" id="e-xls"><svg class="i"><use href="#i-files"/></svg>Télécharger en Excel</button>
       <button class="btn line" type="button" id="e-xls2">Excel sans les contacts</button></div>
     <div class="akpis">
@@ -1751,15 +1759,17 @@ function drawEnq() {
     </div>
     <div class="agrid">
       ${(() => { const dist = id => { const Q = q(id); if (!Q) return ''; const m = count(id), b = R.filter(x => x.r[id] !== undefined).length;
-          return `<li><span><b>${esc({q1: 'Pays', q34: 'Genre', q35: 'Lieu de vie', q2: 'Situation', q36: 'Canal de réception'}[id])}</b><small>${b ? Q.options.map(o => [o.fr, m.get(o.v) || 0]).filter(r => r[1]).sort((x, y) => y[1] - x[1]).map(([l, n]) => `${esc(l)} ${Math.round(n / b * 100)} %`).join(' · ') : 'Pas encore de réponse.'}</small></span><em>${nf(b)}</em></li>`; };
-        return `<div class="card alist wide"><h3>${ico('i-users')}Qui a répondu</h3><div class="sub">Pour repérer les biais : si un groupe domine (un seul pays, surtout des garçons, surtout la capitale, un seul canal), partagez l'enquête là où il manque des réponses avant de tirer des conclusions.</div><ol>${['q1', 'q34', 'q35', 'q2', 'q36'].map(dist).join('')}</ol></div>`; })()}
+          return `<li><span><b>${esc({q1: 'Pays', q37: 'Âge', q34: 'Genre', q35: 'Lieu de vie', q2: 'Situation', q36: 'Canal de réception'}[id])}</b><small>${b ? Q.options.map(o => [o.fr, m.get(o.v) || 0]).filter(r => r[1]).sort((x, y) => id === 'q37' ? 0 : y[1] - x[1]).map(([l, n]) => `${esc(l)} ${Math.round(n / b * 100)} %`).join(' · ') : 'Pas encore de réponse.'}</small></span><em>${nf(b)}</em></li>`; };
+        return `<div class="card alist wide"><h3>${ico('i-users')}Qui a répondu</h3><div class="sub">Pour repérer les biais : si un groupe domine (un seul pays, une seule tranche d'âge, surtout des garçons, surtout la capitale, un seul canal), partagez l'enquête là où il manque des réponses avant de tirer des conclusions.</div><ol>${['q1', 'q37', 'q34', 'q35', 'q2', 'q36'].map(dist).join('')}</ol></div>`; })()}
       <div class="card alist wide"><h3>${ico('i-users')}Profils qui réussissent, par domaine</h3><div class="sub">Parmi les étudiants satisfaits (4 ou 5 sur 5) qui referaient le même choix : leurs matières et activités préférées, et ce qui compte pour eux. C'est la base des futurs profils du test d'orientation. Fiable à partir d'une dizaine de réponses par domaine.</div>
         <ol>${prof.map(p => `<li><span><b>${esc(p.o.fr)}</b><small>${p.g.length ? `Matières : ${esc(top(p.g, 'q5').join(', '))} · Aime : ${esc(top(p.g, 'q6').join(', '))} · Compte : ${esc(top(p.g, 'q7', 2).join(', '))}` : 'Pas encore d\'étudiant satisfait dans ce domaine.'}</small></span><em>${nf(p.g.length)} / ${nf(p.tot.length)} satisfaits</em></li>`).join('')}</ol></div>
-      ${['q13', 'q15', 'q28', 'q29', 'q10', 'q17', 'q16', 'q11', 'q12', 'q31', 'q30', 'q32', 'q8', 'q9', 'q6', 'q5', 'q7', 'q2', 'q3', 'q4', 'q1', 'q18', 'q19'].filter(id => q(id)).map(id => card(id)).join('')}
+      ${['q13', 'q15', 'q38', 'q39', 'q41', 'q28', 'q29', 'q42', 'q43', 'q10', 'q17', 'q16', 'q11', 'q12', 'q31', 'q30', 'q32', 'q8', 'q9', 'q6', 'q5', 'q7', 'q2', 'q3', 'q4', 'q1', 'q18', 'q19'].filter(id => q(id)).map(id => card(id)).join('')}
       ${enqEcoles(R)}
       ${enqPrevenir(R)}
       <div class="card alist wide"><h3>${ico('i-msg')}Ce qu'ils auraient aimé savoir après le bac</h3><div class="sub">Les réponses à la question 14, des plus récentes aux plus anciennes. Ne citez publiquement que celles marquées « citable ».</div>
         ${testis.map(x => `<div class="etm"><p>${esc(x.r.q14)}</p><small>${esc(eVal(q('q1'), x.r.q1))} · ${esc(eVal(q('q2'), x.r.q2))} · ${esc(eVal(q('q4'), x.r.q4))} · ${fmtD(new Date(x.cree_le), {day: 'numeric', month: 'short'})}</small><span class="etag ${x.r.q18 === 'non' ? 'no' : ''}">${permis[x.r.q18] || ''}</span>${x.r.q18 === 'prenom' && x.contact.prenom ? `<small> · ${esc(x.contact.prenom)}</small>` : ''}</div>`).join('')}</div>
+      ${(() => { const T = R.filter(x => x.r.q40).slice(0, 300); return q('q40') ? `<div class="card alist wide"><h3>${ico('i-msg')}Ce que les élèves aimeraient qu'on leur explique avant de choisir</h3><div class="sub">Les réponses à la question ${num('q40')}, posée en terminale et aux bacheliers pas encore inscrits. ${plural(T.length, 'réponse', 'réponses')}.</div>
+        ${T.length ? T.map(x => `<div class="etm"><p>${esc(x.r.q40)}</p><small>${esc(ePays(x.r.q1))} · ${esc(eVal(q('q2'), x.r.q2))} · ${esc(eVal(q('q4'), x.r.q4))} · ${fmtD(new Date(x.cree_le), {day: 'numeric', month: 'short'})}</small></div>`).join('') : '<p class="muted sm">Aucune réponse pour l\'instant.</p>'}</div>` : ''; })()}
       ${(() => { const T = R.filter(x => x.r.q33).slice(0, 300); return q('q33') ? `<div class="card alist wide"><h3>${ico('i-msg')}Ce qu'ils auraient aimé savoir avant d'entrer dans le supérieur</h3><div class="sub">Les réponses à la question ${num('q33')}, des plus récentes aux plus anciennes. ${plural(T.length, 'réponse', 'réponses')}.</div>
         ${T.length ? T.map(x => `<div class="etm"><p>${esc(x.r.q33)}</p><small>${esc(ePays(x.r.q1))} · ${esc(eVal(q('q2'), x.r.q2))} · ${esc(eVal(q('q4'), x.r.q4))} · ${fmtD(new Date(x.cree_le), {day: 'numeric', month: 'short'})}</small><span class="etag ${x.r.q18 === 'non' ? 'no' : ''}">${permis[x.r.q18] || ''}</span></div>`).join('') : '<p class="muted sm">Aucune réponse pour l\'instant.</p>'}</div>` : ''; })()}
       ${enqListe(R, q)}
@@ -1767,10 +1777,12 @@ function drawEnq() {
   enqBind();
   $('#ef-pays').onchange = e => { EF.pays = e.target.value; drawEnq(); };
   $('#ef-q2').onchange = e => { EF.q2 = e.target.value; drawEnq(); };
+  ['age', 'q34', 'q35', 'verif'].forEach(k => { const el = $('#ef-' + k); if (el) el.onchange = e => { EF[k] = e.target.value; drawEnq(); }; });
   $('#e-xls').onclick = () => enqExport(true);
   $('#e-xls2').onclick = () => enqExport(false);
 }
 const CONTACT_Q = ['q20', 'q21', 'q22'];
+const eSi = Q => { const v = Q.si && Q.si.q2; if (!v) return 'selon une autre réponse'; const S = eQs().find(z => z.id === 'q2'); return (Array.isArray(v) ? v : [v]).map(x => eLab(S, x)).join(', '); };
 const ePays = v => v ? eLab(eQs().find(z => z.id === 'q1'), v) : '';
 const ENQ_MSG = 'Bonjour ! Merci d\'avoir répondu à l\'enquête SYX Africa. Comme promis, voici le lien du site : bourses, écoles, emplois et test d\'orientation pour les jeunes d\'Afrique. ' + location.origin + '/';
 const waNum = n => String(n || '').replace(/[^\d]/g, '');
@@ -1816,7 +1828,7 @@ function enqListe(R, q) {
   return `<div class="card alist wide" id="e-liste"><h3>${ico('i-files')}Toutes les réponses</h3><div class="sub">Effacez ici les réponses de test ou les doublons. Une réponse effacée ne peut pas être récupérée : téléchargez l'Excel avant si besoin.</div>
     <div class="abar" style="margin:4px 0 8px"><button class="btn line" type="button" id="e-del-sel" disabled>Effacer la sélection</button><button class="btn line" type="button" id="e-del-all" style="color:#b42318">Effacer toutes les réponses</button></div>
     <div class="tw"><table class="mt"><tr><th><input type="checkbox" id="e-ck-all" aria-label="Tout sélectionner"></th><th>N°</th><th>Date</th><th>Pays</th><th>Situation</th><th>Domaine</th><th>Contact</th><th>Ce qu'il aurait aimé savoir</th><th></th></tr>
-    ${R.map(x => `<tr><td><input type="checkbox" data-eck="${x.id}" aria-label="Sélectionner la réponse ${x.id}"></td><td class="sm">${x.id}</td><td class="sm">${fmtD(new Date(x.cree_le), {day: 'numeric', month: 'short'})}</td><td class="sm">${esc(ePays(x.r.q1))}</td><td class="sm">${esc(eVal(q('q2'), x.r.q2))}</td><td class="sm">${esc(eVal(q('q4'), x.r.q4))}</td><td class="sm">${esc([x.contact.prenom, x.contact.email, x.contact.whatsapp, x.contact.texte].filter(Boolean).join(' · '))}</td><td class="sm">${esc(String(x.r.q14 || '').slice(0, 90))}${String(x.r.q14 || '').length > 90 ? '…' : ''}</td><td><button class="btn no" style="padding:5px 10px;font-size:13px" type="button" data-edel="${x.id}">Effacer</button></td></tr>`).join('')}</table></div></div>`;
+    ${R.map(x => `<tr><td><input type="checkbox" data-eck="${x.id}" aria-label="Sélectionner la réponse ${x.id}"></td><td class="sm">${x.id}${x.r._verifier ? ' <span class="etag" title="Âge et situation peu compatibles, confirmés par la personne">à vérifier</span>' : ''}</td><td class="sm">${fmtD(new Date(x.cree_le), {day: 'numeric', month: 'short'})}</td><td class="sm">${esc(ePays(x.r.q1))}</td><td class="sm">${esc(eVal(q('q2'), x.r.q2))}</td><td class="sm">${esc(eVal(q('q4'), x.r.q4))}</td><td class="sm">${esc([x.contact.prenom, x.contact.email, x.contact.whatsapp, x.contact.texte].filter(Boolean).join(' · '))}</td><td class="sm">${esc(String(x.r.q14 || '').slice(0, 90))}${String(x.r.q14 || '').length > 90 ? '…' : ''}</td><td><button class="btn no" style="padding:5px 10px;font-size:13px" type="button" data-edel="${x.id}">Effacer</button></td></tr>`).join('')}</table></div></div>`;
 }
 const epost = body => fetch('../api/admin/enquete', {method: 'POST', headers: {'content-type': 'application/json', 'x-cle-admin': getKey()}, body: JSON.stringify(body)}).then(r => r.json().then(j => [r.status, j]).catch(() => [r.status, {}]));
 async function enqDel(body, what) {
@@ -1841,8 +1853,8 @@ function enqBind() {
 /* Fichier CSV lisible par Excel en français : point-virgule, accents conservés */
 function enqExport(withContact) {
   const Qs = eQs(), R = eRows(), cell = v => { const s = String(v ?? ''); return /[;"\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
-  const head = ['N°', 'Date', 'Langue', ...Qs.filter(q => !CONTACT_Q.includes(q.id)).map((q, i) => `${i + 1}. ${q.fr}`), ...(withContact ? ['Prénom', 'E-mail', 'WhatsApp'] : [])];
-  const lines = R.slice().reverse().map(x => [x.id, new Date(x.cree_le).toLocaleString('fr-FR'), x.langue === 'en' ? 'Anglais' : 'Français',
+  const head = ['N°', 'Date', 'Langue', 'À vérifier', ...Qs.filter(q => !CONTACT_Q.includes(q.id)).map((q, i) => `${i + 1}. ${q.fr}`), ...(withContact ? ['Prénom', 'E-mail', 'WhatsApp'] : [])];
+  const lines = R.slice().reverse().map(x => [x.id, new Date(x.cree_le).toLocaleString('fr-FR'), x.langue === 'en' ? 'Anglais' : 'Français', x.r._verifier ? 'oui' : '',
     ...Qs.filter(q => !CONTACT_Q.includes(q.id)).map(q => eVal(q, x.r[q.id])), ...(withContact ? [x.contact.prenom || '', x.contact.email || x.contact.texte || '', x.contact.whatsapp || ''] : [])].map(cell).join(';'));
   const blob = new Blob(['\ufeff' + [head.map(cell).join(';'), ...lines].join('\r\n')], {type: 'text/csv;charset=utf-8'});
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob);

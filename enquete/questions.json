@@ -143,6 +143,45 @@
      ]
     },
     {
+     "id": "q37",
+     "type": "radio",
+     "req": true,
+     "fr": "Quel âge as-tu ?",
+     "en": "How old are you?",
+     "options": [
+      {
+       "v": "moins16",
+       "fr": "Moins de 16 ans",
+       "en": "Under 16"
+      },
+      {
+       "v": "16-18",
+       "fr": "16 à 18 ans",
+       "en": "16 to 18"
+      },
+      {
+       "v": "19-21",
+       "fr": "19 à 21 ans",
+       "en": "19 to 21"
+      },
+      {
+       "v": "22-25",
+       "fr": "22 à 25 ans",
+       "en": "22 to 25"
+      },
+      {
+       "v": "26-30",
+       "fr": "26 à 30 ans",
+       "en": "26 to 30"
+      },
+      {
+       "v": "plus30",
+       "fr": "Plus de 30 ans",
+       "en": "Over 30"
+      }
+     ]
+    },
+    {
      "id": "q34",
      "type": "radio",
      "req": true,
@@ -272,8 +311,8 @@
      "id": "q4",
      "type": "radio",
      "req": true,
-     "fr": "Dans quel domaine étudies-tu (ou veux-tu étudier) ?",
-     "en": "What field do you study (or want to study)?",
+     "fr": "Dans quel domaine étudies-tu (ou as-tu étudié) ?",
+     "en": "What field do you study (or did you study)?",
      "options": [
       {
        "v": "sante",
@@ -320,7 +359,17 @@
        "fr": "Autre",
        "en": "Other"
       }
-     ]
+     ],
+     "var": {
+      "terminale": {
+       "fr": "Dans quel domaine veux-tu étudier ?",
+       "en": "What field do you want to study?"
+      },
+      "bachelier": {
+       "fr": "Dans quel domaine veux-tu étudier ?",
+       "en": "What field do you want to study?"
+      }
+     }
     }
    ]
   },
@@ -328,8 +377,8 @@
    "id": "ecole",
    "fr": "Ton école",
    "en": "Your school",
-   "intro_fr": "Parle-nous de l'école, de l'université ou du centre de formation où tu étudies (ou de ta dernière école). Tes réponses nous aident à repérer les écoles qui manquent encore sur SYX Africa. Tout est facultatif.",
-   "intro_en": "Tell us about the school, university or training centre where you study (or your last one). Your answers help us find schools still missing from SYX Africa. Everything is optional.",
+   "intro_fr": "Parle-nous de l'université, de l'école ou du centre de formation où tu étudies (ou de ton dernier établissement). Tes réponses nous aident à repérer les écoles qui manquent encore sur SYX Africa. Tout est facultatif.",
+   "intro_en": "Tell us about the university, school or training centre where you study (or your last one). Your answers help us find schools still missing from SYX Africa. Everything is optional.",
    "questions": [
     {
      "id": "q23",
@@ -338,14 +387,30 @@
      "fr": "Nom de ton école ou université",
      "en": "Name of your school or university",
      "aide_fr": "Le nom complet si possible, par exemple : Université de N'Djamena, ISM Dakar…",
-     "aide_en": "The full name if possible, for example: University of Ghana, ISM Dakar…"
+     "aide_en": "The full name if possible, for example: University of Ghana, ISM Dakar…",
+     "si": {
+      "q2": [
+       "licence",
+       "master",
+       "diplome",
+       "autre"
+      ]
+     }
     },
     {
      "id": "q24",
      "type": "short",
      "req": false,
      "fr": "Dans quelle ville se trouve-t-elle ?",
-     "en": "Which city is it in?"
+     "en": "Which city is it in?",
+     "si": {
+      "q2": [
+       "licence",
+       "master",
+       "diplome",
+       "autre"
+      ]
+     }
     },
     {
      "id": "q25",
@@ -369,7 +434,15 @@
        "fr": "Je ne sais pas",
        "en": "I don't know"
       }
-     ]
+     ],
+     "si": {
+      "q2": [
+       "licence",
+       "master",
+       "diplome",
+       "autre"
+      ]
+     }
     },
     {
      "id": "q26",
@@ -423,7 +496,15 @@
        "fr": "Autre",
        "en": "Other"
       }
-     ]
+     ],
+     "si": {
+      "q2": [
+       "licence",
+       "master",
+       "diplome",
+       "autre"
+      ]
+     }
     },
     {
      "id": "q27",
@@ -432,7 +513,15 @@
      "fr": "Décris ton école en quelques mots",
      "en": "Describe your school in a few words",
      "aide_fr": "Les formations proposées, les diplômes, les frais, ce que tu en penses, ce que les futurs étudiants doivent savoir…",
-     "aide_en": "Programmes offered, degrees, fees, what you think of it, what future students should know…"
+     "aide_en": "Programmes offered, degrees, fees, what you think of it, what future students should know…",
+     "si": {
+      "q2": [
+       "licence",
+       "master",
+       "diplome",
+       "autre"
+      ]
+     }
     }
    ]
   },
@@ -662,15 +751,116 @@
    "id": "choix",
    "fr": "Ton choix après le bac",
    "en": "Your choice after high school",
-   "intro_fr": "Raconte-nous comment ça s'est passé. Si tu prépares encore le bac, réponds pour le choix que tu envisages.",
-   "intro_en": "Tell us how it went. If you are still in high school, answer for the choice you are considering.",
+   "intro_fr": "Raconte-nous comment s'est passé ton choix de filière.",
+   "intro_en": "Tell us how you chose your field.",
    "questions": [
+    {
+     "id": "q38",
+     "type": "radio",
+     "req": true,
+     "si": {
+      "q2": [
+       "terminale",
+       "bachelier"
+      ]
+     },
+     "fr": "Sais-tu déjà ce que tu veux faire après le bac ?",
+     "en": "Do you already know what you want to do after high school?",
+     "options": [
+      {
+       "v": "precis",
+       "fr": "Oui, j'ai un projet précis",
+       "en": "Yes, I have a clear plan"
+      },
+      {
+       "v": "idees",
+       "fr": "J'hésite entre plusieurs idées",
+       "en": "I'm hesitating between several ideas"
+      },
+      {
+       "v": "aucune",
+       "fr": "Non, je ne sais pas encore",
+       "en": "No, I don't know yet"
+      }
+     ]
+    },
+    {
+     "id": "q39",
+     "type": "scale",
+     "req": true,
+     "si": {
+      "q2": [
+       "terminale",
+       "bachelier"
+      ]
+     },
+     "fr": "Te sens-tu bien informé pour choisir tes études ?",
+     "en": "Do you feel well informed to choose your studies?",
+     "min_fr": "Pas du tout",
+     "min_en": "Not at all",
+     "max_fr": "Très bien informé",
+     "max_en": "Very well informed"
+    },
+    {
+     "id": "q41",
+     "type": "check",
+     "req": true,
+     "si": {
+      "q2": [
+       "bachelier"
+      ]
+     },
+     "fr": "Qu'est-ce qui t'empêche de t'inscrire pour l'instant ?",
+     "en": "What is stopping you from enrolling for now?",
+     "options": [
+      {
+       "v": "frais",
+       "fr": "Les frais d'inscription",
+       "en": "Enrolment fees"
+      },
+      {
+       "v": "place",
+       "fr": "Pas de place, ou concours raté",
+       "en": "No place, or failed an entrance exam"
+      },
+      {
+       "v": "bourse",
+       "fr": "J'attends une bourse",
+       "en": "I'm waiting for a scholarship"
+      },
+      {
+       "v": "choix",
+       "fr": "Je ne sais pas quoi choisir",
+       "en": "I don't know what to choose"
+      },
+      {
+       "v": "etranger",
+       "fr": "J'attends de partir étudier à l'étranger",
+       "en": "I'm waiting to study abroad"
+      },
+      {
+       "v": "famille",
+       "fr": "Raisons familiales ou travail",
+       "en": "Family reasons or work"
+      },
+      {
+       "v": "calendrier",
+       "fr": "Les inscriptions ne sont pas encore ouvertes",
+       "en": "Enrolment isn't open yet"
+      },
+      {
+       "v": "autre",
+       "fr": "Autre",
+       "en": "Other"
+      }
+     ]
+    },
     {
      "id": "q10",
      "type": "check",
      "req": true,
-     "fr": "Comment as-tu choisi (ou vas-tu choisir) ta filière ?",
-     "en": "How did you (or will you) choose your field?",
+     "fr": "Comment as-tu choisi ta filière ?",
+     "en": "How did you choose your field?",
      "options": [
       {
        "v": "parents",
@@ -712,18 +902,36 @@
        "fr": "Par hasard ou faute de place ailleurs",
        "en": "By chance or no place elsewhere"
       }
-     ]
+     ],
+     "var": {
+      "terminale": {
+       "fr": "Comment comptes-tu choisir ta filière ?",
+       "en": "How will you choose your field?"
+      },
+      "bachelier": {
+       "fr": "Comment comptes-tu choisir ta filière ?",
+       "en": "How will you choose your field?"
+      }
+     }
     },
     {
      "id": "q11",
      "type": "scale",
      "req": true,
-     "fr": "Es-tu satisfait de ta filière (ou de ton projet) ?",
-     "en": "Are you satisfied with your field (or your plan)?",
+     "fr": "Es-tu satisfait de ta filière ?",
+     "en": "Are you satisfied with your field?",
      "min_fr": "Pas du tout",
      "min_en": "Not at all",
      "max_fr": "Très satisfait",
-     "max_en": "Very satisfied"
+     "max_en": "Very satisfied",
+     "si": {
+      "q2": [
+       "licence",
+       "master",
+       "diplome",
+       "autre"
+      ]
+     }
     },
     {
      "id": "q12",
@@ -747,14 +955,22 @@
        "fr": "Je ne sais pas",
        "en": "I don't know"
       }
-     ]
+     ],
+     "si": {
+      "q2": [
+       "licence",
+       "master",
+       "diplome",
+       "autre"
+      ]
+     }
     },
     {
      "id": "q13",
      "type": "check",
      "req": true,
-     "fr": "Quelles informations t'ont manqué avant ou après le bac ?",
-     "en": "What information were you missing before or after high school?",
+     "fr": "Quelles informations t'ont manqué pour choisir tes études ?",
+     "en": "What information were you missing to choose your studies?",
      "options": [
       {
        "v": "metiers",
@@ -793,11 +1009,21 @@
       },
       {
        "v": "rien",
-       "fr": "Rien, j'étais bien informé",
-       "en": "Nothing, I was well informed",
+       "fr": "Rien, je suis bien informé",
+       "en": "Nothing, I am well informed",
        "seul": true
       }
-     ]
+     ],
+     "var": {
+      "terminale": {
+       "fr": "Quelles informations te manquent pour choisir tes études ?",
+       "en": "What information are you missing to choose your studies?"
+      },
+      "bachelier": {
+       "fr": "Quelles informations te manquent pour choisir tes études ?",
+       "en": "What information are you missing to choose your studies?"
+      }
+     }
     },
     {
      "id": "q14",
@@ -806,9 +1032,46 @@
      "fr": "Qu'aurais-tu aimé qu'on te dise après le bac ?",
      "en": "What do you wish someone had told you after high school?",
      "aide_fr": "Quelques phrases suffisent. C'est la question la plus utile pour aider les prochains bacheliers.",
-     "aide_en": "A few sentences are enough. This is the most useful question to help future students."
+     "aide_en": "A few sentences are enough. This is the most useful question to help future students.",
+     "si": {
+      "q2": [
+       "licence",
+       "master",
+       "diplome",
+       "autre"
+      ]
+     }
+    },
+    {
+     "id": "q40",
+     "type": "text",
+     "req": false,
+     "si": {
+      "q2": [
+       "terminale",
+       "bachelier"
+      ]
+     },
+     "fr": "Qu'aimerais-tu qu'on t'explique avant de choisir tes études ?",
+     "en": "What would you like explained to you before choosing your studies?",
+     "aide_fr": "Facultatif, mais très utile : tes questions guideront les contenus de SYX Africa.",
+     "aide_en": "Optional but very useful: your questions will guide SYX Africa's content."
     }
-   ]
+   ],
+   "var": {
+    "terminale": {
+     "fr": "Ton projet après le bac",
+     "en": "Your plan after high school",
+     "intro_fr": "Où en es-tu dans ton choix d'études ?",
+     "intro_en": "Where are you in choosing your studies?"
+    },
+    "bachelier": {
+     "fr": "Ton projet après le bac",
+     "en": "Your plan after high school",
+     "intro_fr": "Tu as ton bac : où en es-tu dans ton inscription ?",
+     "intro_en": "You have finished high school: where are you with enrolling?"
+    }
+   }
   },
   {
    "id": "superieur",
@@ -878,7 +1141,13 @@
        "en": "Nothing in particular",
        "seul": true
       }
-     ]
+     ],
+     "var": {
+      "diplome": {
+       "fr": "Qu'est-ce qui a été le plus difficile pendant tes études ?",
+       "en": "What was hardest during your studies?"
+      }
+     }
     },
     {
      "id": "q29",
@@ -896,7 +1165,13 @@
      "min_fr": "Pas du tout",
      "min_en": "Not at all",
      "max_fr": "Très bien",
-     "max_en": "Very well"
+     "max_en": "Very well",
+     "var": {
+      "diplome": {
+       "fr": "Ta formation t'a-t-elle bien préparé au monde du travail ?",
+       "en": "Did your programme prepare you well for work?"
+      }
+     }
     },
     {
      "id": "q30",
@@ -927,7 +1202,13 @@
        "fr": "Non, pas encore",
        "en": "Not yet"
       }
-     ]
+     ],
+     "var": {
+      "diplome": {
+       "fr": "As-tu fait un stage pendant tes études ?",
+       "en": "Did you do an internship during your studies?"
+      }
+     }
     },
     {
      "id": "q31",
@@ -958,7 +1239,13 @@
        "fr": "Non",
        "en": "No"
       }
-     ]
+     ],
+     "var": {
+      "diplome": {
+       "fr": "As-tu changé, ou pensé à changer, de filière pendant tes études ?",
+       "en": "Did you change, or think about changing, your field during your studies?"
+      }
+     }
     },
     {
      "id": "q32",
@@ -968,7 +1255,7 @@
       "q2": [
        "licence",
        "master",
-       "diplome"
+       "autre"
       ]
      },
      "fr": "Après ton diplôme actuel, quel est ton projet ?",
@@ -1015,9 +1302,83 @@
      "fr": "Qu'aurais-tu aimé savoir avant d'entrer dans le supérieur ?",
      "en": "What do you wish you had known before starting higher education?",
      "aide_fr": "Facultatif. Ce que personne ne t'a dit sur l'université ou l'école, et que les nouveaux étudiants doivent savoir.",
-     "aide_en": "Optional. What nobody told you about university or school, and that new students should know."
+     "aide_en": "Optional. What nobody told you about university or school, and that new students should know.",
+     "var": {
+      "diplome": {
+       "fr": "Qu'aurais-tu aimé savoir avant d'entrer dans le supérieur ?",
+       "en": "What do you wish you had known before starting higher education?"
+      }
+     }
+    },
+    {
+     "id": "q42",
+     "type": "radio",
+     "req": true,
+     "si": {
+      "q2": [
+       "diplome"
+      ]
+     },
+     "fr": "Aujourd'hui, quelle est ta situation ?",
+     "en": "What is your situation today?",
+     "options": [
+      {
+       "v": "emploi_lie",
+       "fr": "J'ai un emploi lié à mes études",
+       "en": "I have a job related to my studies"
+      },
+      {
+       "v": "emploi_autre",
+       "fr": "J'ai un emploi sans lien avec mes études",
+       "en": "I have a job unrelated to my studies"
+      },
+      {
+       "v": "stage",
+       "fr": "Je suis en stage ou en volontariat",
+       "en": "I'm doing an internship or volunteering"
+      },
+      {
+       "v": "cherche",
+       "fr": "Je cherche un emploi",
+       "en": "I'm looking for a job"
+      },
+      {
+       "v": "activite",
+       "fr": "J'ai créé ma propre activité",
+       "en": "I started my own business"
+      },
+      {
+       "v": "etudes",
+       "fr": "J'ai repris des études",
+       "en": "I went back to studying"
+      }
+     ]
+    },
+    {
+     "id": "q43",
+     "type": "scale",
+     "req": true,
+     "si": {
+      "q2": [
+       "diplome"
+      ]
+     },
+     "fr": "Ton diplôme t'aide-t-il à trouver du travail ?",
+     "en": "Does your degree help you find work?",
+     "min_fr": "Pas du tout",
+     "min_en": "Not at all",
+     "max_fr": "Beaucoup",
+     "max_en": "A lot"
     }
-   ]
+   ],
+   "var": {
+    "diplome": {
+     "fr": "Tes études et ton diplôme",
+     "en": "Your studies and degree",
+     "intro_fr": "Avec le recul, comment se sont passées tes études, et que t'apporte ton diplôme ?",
+     "intro_en": "Looking back, how did your studies go, and what does your degree bring you?"
+    }
+   }
   },
   {
    "id": "besoins",
