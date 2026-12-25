@@ -3012,6 +3012,340 @@
    "mois_cloture": 0,
    "pays_verifie_le": "2026-12-25",
    "pays_source": "https://www.aucegypt.edu/ar/node/175"
+  },
+  {
+   "nom": "Beit Trust Postgraduate Scholarships",
+   "logo": "",
+   "destination_fr": "Afrique du Sud et Royaume-Uni",
+   "destination_en": "South Africa and United Kingdom",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Ressortissants de Zambie, du Zimbabwe et du Malawi",
+   "public_en": "Nationals of Zambia, Zimbabwe and Malawi",
+   "texte_fr": "Le Beit Trust finance des masters dans des universités partenaires britanniques et sud-africaines, comme Le Cap et Stellenbosch. Les études commencent en septembre 2027 au Royaume-Uni et en janvier 2028 en Afrique du Sud.",
+   "texte_en": "The Beit Trust funds master's degrees at partner universities in the UK and South Africa, such as Cape Town and Stellenbosch. Studies start in September 2027 in the UK and January 2028 in South Africa.",
+   "lien": "https://beittrust.org.uk/beit-trust-scholarships/",
+   "periode_fr": "Du 1er décembre 2026 au 12 février 2027",
+   "periode_en": "1 December 2026 to 12 February 2027",
+   "domaines": [
+    "*"
+   ],
+   "financement": "c",
+   "pays_eligibles": [
+    "MW",
+    "ZM",
+    "ZW"
+   ],
+   "date_limite": "2027-02-12",
+   "lien_date_limite": "https://beittrust.org.uk/beit-trust-scholarships/",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 0,
+   "pays_verifie_le": "2026-12-25",
+   "pays_source": "https://beittrust.org.uk/beit-trust-scholarships/"
+  },
+  {
+   "nom": "Mastercard Foundation Scholars Program, Université Makerere",
+   "logo": "/img/logos/mak-ac-ug.webp",
+   "destination_fr": "Ouganda",
+   "destination_en": "Uganda",
+   "niveaux": [
+    "Licence",
+    "Master"
+   ],
+   "public_fr": "Jeunes Africains admis à Makerere et qui manquent de moyens",
+   "public_en": "Young Africans admitted to Makerere who lack the means",
+   "texte_fr": "En 2026, l'université a offert 245 bourses de licence et 13 de master. La demande d'admission se fait d'abord, puis celle de la bourse, gratuitement.",
+   "texte_en": "In 2026 the university offered 245 undergraduate and 13 master's scholarships. Apply for admission first, then for the scholarship, free of charge.",
+   "lien": "https://cs.mak.ac.ug/funding/scholarships/2026/mastercard",
+   "periode_fr": "Le dernier appel s'est clos le 5 juin 2026, le prochain est attendu au printemps 2027",
+   "periode_en": "The last call closed on 5 June 2026, the next one is expected in spring 2027",
+   "domaines": [
+    "*"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "",
+   "lien_date_limite": "",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 0
+  },
+  {
+   "nom": "Africa Climate Collaborative, Université Makerere",
+   "logo": "/img/logos/mak-ac-ug.webp",
+   "destination_fr": "Ouganda",
+   "destination_en": "Uganda",
+   "niveaux": [
+    "Master",
+    "Doctorat"
+   ],
+   "public_fr": "Diplômés d'une université africaine, admis à Makerere, avec des difficultés financières",
+   "public_en": "Graduates of an African university, admitted to Makerere, facing financial hardship",
+   "texte_fr": "Avec la Mastercard Foundation, l'université a proposé 50 bourses de master et 12 de doctorat sur le climat pour 2026-2027.",
+   "texte_en": "With the Mastercard Foundation, the university offered 50 master's and 12 PhD scholarships on climate for 2026-27.",
+   "lien": "https://climatecollaborative.mak.ac.ug/scholarships",
+   "periode_fr": "Appel publié vers mars 2026, le prochain est à surveiller au printemps 2027",
+   "periode_en": "Call published around March 2026, watch for the next one in spring 2027",
+   "domaines": [
+    "agri",
+    "sci",
+    "dev"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "",
+   "lien_date_limite": "",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 0
+  },
+  {
+   "nom": "Japan Africa Dream Scholarship (Banque africaine de développement)",
+   "logo": "",
+   "destination_fr": "Japon",
+   "destination_en": "Japan",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Africains de 35 ans au plus, avec une expérience professionnelle",
+   "public_en": "Africans aged 35 or under, with work experience",
+   "texte_fr": "La Banque africaine de développement et le Japon financent des masters en énergie, agriculture, santé, environnement et ingénierie. On postule par une université japonaise partenaire, pas auprès de la banque.",
+   "texte_en": "The African Development Bank and Japan fund master's degrees in energy, agriculture, health, environment and engineering. You apply through a partner Japanese university, not to the bank.",
+   "lien": "https://www.hiroshima-u.ac.jp/en/iao/JADS",
+   "periode_fr": "La date dépend de l'université partenaire, plusieurs ferment en janvier",
+   "periode_en": "The date depends on the partner university, several close in January",
+   "domaines": [
+    "sci",
+    "agri",
+    "sante"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "",
+   "lien_date_limite": "",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 0,
+   "date_a_confirmer": true
+  },
+  {
+   "nom": "Bourses de l'Université Bocconi, masters en économie et finance",
+   "logo": "",
+   "destination_fr": "Italie",
+   "destination_en": "Italy",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Candidats internationaux à un master de Bocconi",
+   "public_en": "International applicants to a Bocconi master's",
+   "texte_fr": "Bocconi étudie automatiquement les meilleurs dossiers pour une exonération complète des frais. Pour l'aide sur critères sociaux, la demande du premier tour s'ouvre le 28 janvier 2027, et celle du second tour du 4 au 18 mars.",
+   "texte_en": "Bocconi automatically considers the best applications for a full tuition waiver. For need-based support, first-round applications open on 28 January 2027, and second-round ones run from 4 to 18 March.",
+   "lien": "https://www.unibocconi.it/en/applying-bocconi/master-science-and-ma-programs/funding/bocconi-graduate-merit-awards-ay-2027-28",
+   "periode_fr": "Aide sociale, premier tour du 28 janvier au 8 février 2027",
+   "periode_en": "Need-based support, first round 28 January to 8 February 2027",
+   "domaines": [
+    "eco",
+    "dev"
+   ],
+   "financement": "p",
+   "pays_eligibles": [],
+   "date_limite": "2027-02-08",
+   "lien_date_limite": "https://www.unibocconi.it/en/applying-bocconi/master-science-and-ma-programs/funding/deadlines-and-procedures-master-science-programs",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 0,
+   "date_ouverture": "2027-01-28"
+  },
+  {
+   "nom": "Bourses de la Toulouse School of Economics",
+   "logo": "",
+   "destination_fr": "France",
+   "destination_en": "France",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Étudiants admis dans un master de TSE en économie, mathématiques ou statistique",
+   "public_en": "Students admitted to a TSE master's in economics, mathematics or statistics",
+   "texte_fr": "TSE accorde des bourses au mérite qui couvrent une partie ou la totalité des frais, et la fondation Jean-Jacques Laffont verse 5 000 € aux meilleurs dossiers de master.",
+   "texte_en": "TSE offers merit scholarships covering part or all of the fees, and the Jean-Jacques Laffont foundation awards €5,000 to the best master's students.",
+   "lien": "https://www.tse-fr.eu/scholarships",
+   "periode_fr": "Campagne d'hiver annoncée jusqu'au 1er février 2027, à confirmer sur le site",
+   "periode_en": "Winter campaign announced until 1 February 2027, to be confirmed on the website",
+   "domaines": [
+    "eco",
+    "sci"
+   ],
+   "financement": "p",
+   "pays_eligibles": [],
+   "date_limite": "2027-02-01",
+   "lien_date_limite": "https://www.tse-fr.eu/scholarships",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 0,
+   "date_a_confirmer": true
+  },
+  {
+   "nom": "KU Leuven Scholarship for Africa",
+   "logo": "",
+   "destination_fr": "Belgique",
+   "destination_en": "Belgium",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Étudiants africains candidats à un master de la KU Leuven",
+   "public_en": "African students applying to a KU Leuven master's",
+   "texte_fr": "Cette bourse est réservée à des étudiants africains. Il faut envoyer un dossier complet de master avec l'annexe de bourse, puis enregistrer sa candidature en ligne.",
+   "texte_en": "This scholarship is reserved for African students. Submit a complete master's application with the scholarship annexe, then register your candidacy online.",
+   "lien": "https://www.kuleuven.be/scholarships/year/2027-2028/registration",
+   "periode_fr": "Clôture annoncée le 15 janvier 2027, à confirmer sur le site",
+   "periode_en": "Closing announced for 15 January 2027, to be confirmed on the website",
+   "domaines": [
+    "*"
+   ],
+   "financement": "v",
+   "pays_eligibles": [],
+   "date_limite": "2027-01-15",
+   "lien_date_limite": "https://www.kuleuven.be/scholarships/year/2027-2028/registration",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 0,
+   "date_a_confirmer": true
+  },
+  {
+   "nom": "Bourses Master Mind, Université d'Anvers",
+   "logo": "",
+   "destination_fr": "Belgique",
+   "destination_en": "Belgium",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Étudiants internationaux avec un très bon dossier",
+   "public_en": "International students with a very strong record",
+   "texte_fr": "Le gouvernement flamand attribue ces bourses d'excellence pour certains masters de l'Université d'Anvers. La liste des masters concernés est sur la page officielle.",
+   "texte_en": "The Flemish government awards these excellence scholarships for selected master's degrees at the University of Antwerp. The list of eligible degrees is on the official page.",
+   "lien": "https://www.uantwerpen.be/en/study/scholarships/master-mind/",
+   "periode_fr": "Clôture le 1er février 2027",
+   "periode_en": "Closes 1 February 2027",
+   "domaines": [
+    "*"
+   ],
+   "financement": "p",
+   "pays_eligibles": [],
+   "date_limite": "2027-02-01",
+   "lien_date_limite": "https://www.uantwerpen.be/en/study/scholarships/master-mind/",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 0
+  },
+  {
+   "nom": "Bourses de la Fondation Heinrich Böll",
+   "logo": "",
+   "destination_fr": "Allemagne",
+   "destination_en": "Germany",
+   "niveaux": [
+    "Master",
+    "Doctorat"
+   ],
+   "public_fr": "Étudiants et doctorants internationaux qui veulent étudier en Allemagne",
+   "public_en": "International students and PhD candidates who want to study in Germany",
+   "texte_fr": "La fondation soutient des étudiants engagés pour l'écologie, la démocratie et les droits humains. Les règles changent en mars 2027 pour les masters et un bon niveau d'allemand est demandé : lisez bien les conditions avant de postuler.",
+   "texte_en": "The foundation supports students committed to ecology, democracy and human rights. The rules for master's students change in March 2027 and a good level of German is expected, so read the conditions carefully before applying.",
+   "lien": "https://www.boell.de/scholarships",
+   "periode_fr": "Du 15 janvier au 1er mars 2027, puis du 15 juillet au 1er septembre 2027",
+   "periode_en": "15 January to 1 March 2027, then 15 July to 1 September 2027",
+   "domaines": [
+    "*"
+   ],
+   "financement": "p",
+   "pays_eligibles": [
+    "AO",
+    "BF",
+    "BI",
+    "BJ",
+    "BW",
+    "CD",
+    "CF",
+    "CG",
+    "CI",
+    "CM",
+    "CV",
+    "DJ",
+    "DZ",
+    "EG",
+    "ER",
+    "ET",
+    "GA",
+    "GH",
+    "GM",
+    "GN",
+    "GQ",
+    "GW",
+    "KE",
+    "KM",
+    "LR",
+    "LS",
+    "LY",
+    "MA",
+    "MG",
+    "ML",
+    "MR",
+    "MU",
+    "MW",
+    "MZ",
+    "NA",
+    "NE",
+    "NG",
+    "RW",
+    "SD",
+    "SL",
+    "SN",
+    "SO",
+    "SS",
+    "ST",
+    "SZ",
+    "TD",
+    "TG",
+    "TN",
+    "TZ",
+    "UG",
+    "ZA",
+    "ZM",
+    "ZW"
+   ],
+   "date_limite": "2027-03-01",
+   "lien_date_limite": "https://www.boell.de/scholarships",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 0,
+   "date_ouverture": "2027-01-15"
+  },
+  {
+   "nom": "Bourses de la Fondation ISAE-SUPAERO, aéronautique et espace",
+   "logo": "",
+   "destination_fr": "France",
+   "destination_en": "France",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Étudiants étrangers qui s'inscrivent au master d'ingénierie aérospatiale ou au cursus ingénieur",
+   "public_en": "International students enrolling in the aerospace engineering master's or the engineering degree",
+   "texte_fr": "La fondation de cette école de Toulouse offre des bourses d'excellence aux étudiants étrangers. Pour le master, une lettre de motivation pour la bourse se dépose avec la candidature.",
+   "texte_en": "The foundation of this Toulouse school offers excellence scholarships to international students. For the master's, a motivation letter for the scholarship is submitted with the application.",
+   "lien": "https://fondation-isae-supaero.org/etudiants/",
+   "periode_fr": "Avant la fin du mois de novembre de chaque année",
+   "periode_en": "Before the end of November each year",
+   "domaines": [
+    "sci"
+   ],
+   "financement": "p",
+   "pays_eligibles": [],
+   "date_limite": "",
+   "lien_date_limite": "",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 0
   }
  ]
 }
