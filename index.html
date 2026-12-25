@@ -1525,6 +1525,7 @@ footer #share:hover{background:#DDA52B!important;color:#102653!important;border-
 @keyframes pmok{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
 .pm-err{margin:10px 0 0;padding:10px 14px;border-radius:10px;background:light-dark(#fdeceb,#311715);color:light-dark(#b42318,#ff8a80);font-weight:600}
 #pm-btn[disabled]{opacity:.7;cursor:progress}
+#nav a[data-p=premium]{color:#9a5b00;font-weight:800}#nav a[data-p=premium]::before{content:"★ ";color:#DDA52B}.dr-pm{color:#9a5b00!important;font-weight:800}
 .ft-sp{width:100%;font-size:14px}.ft-sp a{color:inherit}
 .sp-mini,.sp-logo{overflow:hidden}.sp-mini img,.sp-logo img{display:block;width:auto!important;height:auto!important;max-width:100%!important;max-height:52px!important;margin:0!important;object-fit:contain;border-radius:0;aspect-ratio:auto}.sp-principal .sp-logo img{max-height:78px!important}.sp-mini img{max-height:32px!important}
 
@@ -3334,10 +3335,10 @@ const MAJ = ["18 décembre 2026", "18 December 2026"];
 const PAGES = [
  ["accueil",["Accueil","Home"]],["bourses",["Bourses","Scholarships"]],["ecoles",["Écoles","Schools"]],["emplois",["Stages et emplois","Internships and jobs"]],
  ["formations",["Formations gratuites","Free courses"]],["concours",["Concours et prix","Competitions"]],["entreprendre",["Entreprendre","Business"]],
- ["agriculture",["Agriculture","Agriculture"]],["guides",["Guides pratiques","Guides"]],["ressources",["FAQ","FAQ"]],["assistant",["Assistant IA","AI assistant"]],["apropos",["À propos","About"]],["contact",["Contact","Contact"]]
+ ["agriculture",["Agriculture","Agriculture"]],["guides",["Guides pratiques","Guides"]],["ressources",["FAQ","FAQ"]],["assistant",["Assistant IA","AI assistant"]],["premium",["Premium","Premium"]],["apropos",["À propos","About"]],["contact",["Contact","Contact"]]
 ];
 
-const HIDDEN = [["aide",["Aide","Help"]],["mes-documents",["Ma carte et mes attestations","My card and certificates"]],["reglement",["Règlement des ambassadeurs","Ambassador rules"]],["bachelier",["Guide du bachelier","Guide for new graduates"]],["calendrier",["Calendrier des concours","Exam calendar"]],["agenda",["Journées et portes ouvertes","Key days and open days"]],["compte",["Mon compte","My account"]],["favoris",["Mes favoris","My saved items"]],["candidatures",["Mes candidatures","My applications"]],["gagnants",["Lettres et CV gagnants","Winning letters and CVs"]],["verification",["Comment nous vérifions","How we check"]],["confidentialite",["Confidentialité","Privacy"]],["conditions",["Conditions d'utilisation","Terms of use"]],["signaler",["Signaler un problème","Report a problem"]],["charte",["Charte de fiabilité","Reliability charter"]],["resultats",["Nos résultats","Our results"]],["ambassadeurs",["Ambassadeurs","Ambassadors"]],["premium",["SYX Premium","SYX Premium"]],["sponsors",["Sponsors et partenaires","Sponsors and partners"]],["devenir-sponsor",["Devenir sponsor","Become a sponsor"]]];
+const HIDDEN = [["aide",["Aide","Help"]],["mes-documents",["Ma carte et mes attestations","My card and certificates"]],["reglement",["Règlement des ambassadeurs","Ambassador rules"]],["bachelier",["Guide du bachelier","Guide for new graduates"]],["calendrier",["Calendrier des concours","Exam calendar"]],["agenda",["Journées et portes ouvertes","Key days and open days"]],["compte",["Mon compte","My account"]],["favoris",["Mes favoris","My saved items"]],["candidatures",["Mes candidatures","My applications"]],["gagnants",["Lettres et CV gagnants","Winning letters and CVs"]],["verification",["Comment nous vérifions","How we check"]],["confidentialite",["Confidentialité","Privacy"]],["conditions",["Conditions d'utilisation","Terms of use"]],["signaler",["Signaler un problème","Report a problem"]],["charte",["Charte de fiabilité","Reliability charter"]],["resultats",["Nos résultats","Our results"]],["ambassadeurs",["Ambassadeurs","Ambassadors"]],["sponsors",["Sponsors et partenaires","Sponsors and partners"]],["devenir-sponsor",["Devenir sponsor","Become a sponsor"]]];
 const NIVEAUX = {Tous:["Tous","All"],Licence:["Licence","Bachelor's"],Master:["Master","Master's"],Doctorat:["Doctorat","PhD"],Leadership:["Leadership","Leadership"],Lycée:["Lycée","Secondary school"]};
 
 /* Les 54 pays africains, sans priorité de région ni de langue, classés par ordre alphabétique (re-triés dans la langue affichée). Un élément sans "pays" est ouvert à toute l'Afrique. */
@@ -6364,7 +6365,7 @@ const MGROUPS = [
 const drawDrawer = () => {
   const g = $('#dr-groups'); if (!g) return;
   const cur = location.hash.slice(1) || 'accueil';
-  g.innerHTML = `<div class="dr-g"><a href="#accueil"${cur === 'accueil' ? ' aria-current="page"' : ''}>${esc(pname('accueil'))}</a></div>` + MGROUPS.map(([h, list]) => `<div class="dr-g"><h3>${esc(T(h))}</h3>${list.filter(id => ids.includes(id)).map(id => `<a href="#${id}"${cur === id ? ' aria-current="page"' : ''}>${esc(pname(id))}</a>`).join('')}</div>`).join('');
+  g.innerHTML = `<div class="dr-g"><a href="#accueil"${cur === 'accueil' ? ' aria-current="page"' : ''}>${esc(pname('accueil'))}</a><a href="#premium" class="dr-pm"${cur === 'premium' ? ' aria-current="page"' : ''}>★ SYX Premium</a></div>` + MGROUPS.map(([h, list]) => `<div class="dr-g"><h3>${esc(T(h))}</h3>${list.filter(id => ids.includes(id)).map(id => `<a href="#${id}"${cur === id ? ' aria-current="page"' : ''}>${esc(pname(id))}</a>`).join('')}</div>`).join('');
   $('#gq2').placeholder = $('#gq').placeholder;
   const lb = document.querySelector('header .lite-btn'); $('#dr-lite').setAttribute('aria-pressed', lb ? lb.getAttribute('aria-pressed') : 'false');
 };
