@@ -5,7 +5,8 @@
 //   - mot de passe oublié  : code (usage « mdp »), verifier, puis mdp.
 // Ce fichier n'exporte aucun gestionnaire de requête : il ne crée donc aucune adresse.
 
-import {json, sha, now, today, clean, validEmail, same, randToken, cookieFor, SESSION_DAYS, sendMail, salut, nomComplet, signature, siteUrl} from '../_base.js';
+import {json, sha, now, today, clean, validEmail, same, randToken, cookieFor, SESSION_DAYS, sendMail, salut, nomComplet, siteUrl} from '../_base.js';
+import {lettre} from '../_mail.js';
 
 /* ----- Numéro de téléphone : indicatif du pays + numéro national -----
    `telephone` est le numéro à afficher et à appeler (+237699…). `cle` sert à retrouver le compte :
@@ -68,9 +69,15 @@ export const poserMdp = async (env, id, mdp) => env.DB.prepare(`INSERT INTO iden
   ON CONFLICT (compte_id) DO UPDATE SET mdp = excluded.mdp, mdp_le = excluded.mdp_le, essais = 0`).bind(id, await hacher(mdp), now()).run();
 
 // Prévient la personne par e-mail que son mot de passe a changé
-export const prevenir = (env, c, en) => sendMail(env, c.email, en ? 'Your SYX Africa password has been changed' : 'Le mot de passe de votre compte SYX Africa a été changé',
-  en ? `${salut(nomComplet(c), true, c.civilite)}\n\nFor your security, we are letting you know that the password of your SYX Africa account has just been changed.\n\nIf it was you, there is nothing more to do.\n\nIf it was not you, open the sign-in page and tap "Forgot password?" to choose a new one straight away: ${siteUrl(env)}/espace/\n\n${signature(env, true)}`
-    : `${salut(nomComplet(c), false, c.civilite)}\n\nPour votre sécurité, nous vous informons que le mot de passe de votre compte SYX Africa vient d’être changé.\n\nSi c’est bien vous, vous n’avez rien à faire.\n\nSi ce n’est pas vous, ouvrez la page de connexion et touchez « Mot de passe oublié ? » pour en choisir un nouveau sans attendre : ${siteUrl(env)}/espace/\n\n${signature(env, false)}`).catch(() => false);
+export const prevenir = (env, c, en) => {
+  const m = lettre(env, en ? {en, titre: 'Your password has been changed', apercu: 'A security notice about your SYX Africa account.', salut: salut(nomComplet(c), true, c.civilite), blocs: [
+    'For your security, we are letting you know that the password of your SYX Africa account has just been changed.', 'If it was you, there is nothing more to do.',
+    {avis: 'If it was not you, open the sign-in page and tap "Forgot password?" to choose a new one straight away.', ton: 'alerte'}, {bouton: ['Open the sign-in page', `${siteUrl(env)}/espace/`], ton: 'nuit'}]}
+    : {en, titre: 'Votre mot de passe a été changé', apercu: 'Une information de sécurité sur votre compte SYX Africa.', salut: salut(nomComplet(c), false, c.civilite), blocs: [
+    'Pour votre sécurité, nous vous informons que le mot de passe de votre compte SYX Africa vient d’être changé.', 'Si c’est bien vous, vous n’avez rien à faire.',
+    {avis: 'Si ce n’est pas vous, ouvrez la page de connexion et touchez « Mot de passe oublié ? » pour en choisir un nouveau sans attendre.', ton: 'alerte'}, {bouton: ['Ouvrir la page de connexion', `${siteUrl(env)}/espace/`], ton: 'nuit'}]});
+  return sendMail(env, c.email, en ? 'Your SYX Africa password has been changed' : 'Le mot de passe de votre compte SYX Africa a été changé', m.text, m.html).catch(() => false);
+};
 
 /* Limite par adresse IP (large : beaucoup de téléphones partagent la même chez les opérateurs) */
 const vues = new Map();

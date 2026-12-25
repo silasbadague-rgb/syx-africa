@@ -3,7 +3,8 @@
 //   {usage: 'mdp', email} ou {usage: 'mdp', indicatif, numero}   choisir un nouveau mot de passe
 // La connexion de tous les jours ne passe pas par ici : voir connexion.js.
 
-import {json, ensure, readBody, now, canMail, sendMail, mailHtml, signature} from '../_base.js';
+import {json, ensure, readBody, now, canMail, sendMail} from '../_base.js';
+import {lettre} from '../_mail.js';
 import {trouver, tropDepuisIp, empreinteCode, USAGES} from './_identifiants.js';
 
 export async function onRequestPost({request, env}) {
@@ -35,12 +36,13 @@ export async function onRequestPost({request, env}) {
       ref = COALESCE(codes.ref, excluded.ref)`)
     .bind(email, await empreinteCode(env, code, email, b.usage), t + 15 * 60e3, t, ref, t, fresh ? 1 : 0, fresh ? 1 : 0).run();
 
-  const text = inscription
-    ? (en ? `Hello,\n\nThank you for joining SYX Africa. Here is the code to confirm your email address and create your account. It is valid for 15 minutes.\n\nYou will then choose your password, which you will use to sign in from now on.\n\nIf you did not request this code, you can simply ignore this email.\n\n${signature(env, true)}`
-      : `Bonjour,\n\nMerci de rejoindre SYX Africa. Voici le code qui confirme votre adresse e-mail et crée votre compte. Il est valable 15 minutes.\n\nVous choisirez ensuite votre mot de passe, qui vous servira à vous connecter.\n\nSi vous n’avez pas demandé ce code, ignorez simplement cet e-mail.\n\n${signature(env, false)}`)
-    : (en ? `Hello,\n\nYou asked to choose a new password for your SYX Africa account. Here is your code. It is valid for 15 minutes.\n\nFor your security, never share this code with anyone, not even someone who says they are from SYX Africa.\n\nIf you did not make this request, ignore this email: nothing changes on your account.\n\n${signature(env, true)}`
-      : `Bonjour,\n\nVous avez demandé à choisir un nouveau mot de passe pour votre compte SYX Africa. Voici votre code. Il est valable 15 minutes.\n\nPour votre sécurité, ne communiquez ce code à personne, même à quelqu’un qui dit venir de SYX Africa.\n\nSi vous n’êtes pas à l’origine de cette demande, ignorez cet e-mail : rien ne change sur votre compte.\n\n${signature(env, false)}`);
-  const ok = await sendMail(env, email, en ? `${code} is your SYX Africa code` : `${code} est votre code SYX Africa`, code + '\n\n' + text, mailHtml(text, code, en));
+  // Volontairement sobre : le code en grand, sans bouton ni image à cliquer
+  const m = lettre(env, inscription
+    ? (en ? {en, banniere: false, titre: 'Confirm your email address', apercu: `${code} is your code. It is valid for 15 minutes.`, salut: 'Hello,', blocs: ['Thank you for joining SYX Africa. Here is the code to confirm your email address and create your account.', {code}, 'It is valid for 15 minutes. You will then choose your password, which you will use to sign in from now on.', {petit: 'If you did not request this code, you can simply ignore this email.'}]}
+      : {en, banniere: false, titre: 'Confirmez votre adresse e-mail', apercu: `${code} est votre code. Il est valable 15 minutes.`, salut: 'Bonjour,', blocs: ['Merci de rejoindre SYX Africa. Voici le code qui confirme votre adresse e-mail et crée votre compte.', {code}, 'Il est valable 15 minutes. Vous choisirez ensuite votre mot de passe, qui vous servira à vous connecter.', {petit: 'Si vous n’avez pas demandé ce code, ignorez simplement cet e-mail.'}]})
+    : (en ? {en, banniere: false, titre: 'Choose a new password', apercu: `${code} is your code. It is valid for 15 minutes.`, salut: 'Hello,', blocs: ['You asked to choose a new password for your SYX Africa account. Here is your code.', {code}, 'It is valid for 15 minutes.', {avis: 'For your security, never share this code with anyone, not even someone who says they are from SYX Africa.', ton: 'alerte'}, {petit: 'If you did not make this request, ignore this email: nothing changes on your account.'}]}
+      : {en, banniere: false, titre: 'Choisissez un nouveau mot de passe', apercu: `${code} est votre code. Il est valable 15 minutes.`, salut: 'Bonjour,', blocs: ['Vous avez demandé à choisir un nouveau mot de passe pour votre compte SYX Africa. Voici votre code.', {code}, 'Il est valable 15 minutes.', {avis: 'Pour votre sécurité, ne communiquez ce code à personne, même à quelqu’un qui dit venir de SYX Africa.', ton: 'alerte'}, {petit: 'Si vous n’êtes pas à l’origine de cette demande, ignorez cet e-mail : rien ne change sur votre compte.'}]}));
+  const ok = await sendMail(env, email, en ? `${code} is your SYX Africa code` : `${code} est votre code SYX Africa`, m.text, m.html);
   if (!ok) return json({erreur: 'envoi'}, 502);
   // Ménage : codes de plus de 7 jours jamais confirmés
   if (Math.random() < 0.05) await env.DB.prepare('DELETE FROM codes WHERE cree_le < ? AND email NOT IN (SELECT email FROM comptes)').bind(t - 7 * 864e5).run();

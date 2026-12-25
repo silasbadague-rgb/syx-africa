@@ -11,7 +11,8 @@
 //  supprimer     supprimer définitivement un ou plusieurs comptes (membre, organisation, ambassadeur) et tout ce qui s'y rattache
 
 import {ensureOrg} from '../organisation/_org.js';
-import {json, ensure, adminCheck, readBody, now, clean, randCode, sendMail, rubriques, CORRECTIONS, canPublish, publishChange, applyProposal, logJ, POSTES, siteUrl, salut, nomComplet, signature} from '../_base.js';
+import {json, ensure, adminCheck, readBody, now, clean, randCode, sendMail, rubriques, CORRECTIONS, canPublish, publishChange, applyProposal, logJ, POSTES, siteUrl, salut, nomComplet} from '../_base.js';
+import {lettre} from '../_mail.js';
 
 const ROLES = ['contributeur', 'gestionnaire'];
 // Accès donné automatiquement à chaque ambassadeur accepté : les fiches de son pays, en mode validation
@@ -56,8 +57,9 @@ export async function onRequestPost({request, env}) {
   const msg = clean(b.message, 1000);
   const compte = id => DB.prepare('SELECT * FROM comptes WHERE id = ?').bind(id).first();
   // E-mail à un membre, dans sa langue, appelé par son nom complet, avec la formule d'aide et la signature
-  const ecrire = (c, fr, en) => { const e = c.langue === 'en'; return sendMail(env, c.email, e ? en[0] : fr[0], `${salut(nomComplet(c), e, c.civilite)}\n\n${e ? en[1] : fr[1]}\n\n${signature(env, e)}`); };
-  const note = m => m ? '\n\n' + m : '';
+  // fr / en : {sujet, titre, apercu, blocs} (voir lettre dans _mail.js)
+  const ecrire = (c, fr, en) => { const e = c.langue === 'en', x = e ? en : fr; const m = lettre(env, {...x, en: e, salut: salut(nomComplet(c), e, c.civilite), blocs: x.blocs.filter(Boolean)}); return sendMail(env, c.email, x.sujet, m.text, m.html); };
+  const espace = (fr, en, hash = '') => ({fr: {bouton: ['Ouvrir mon espace', `${site}/espace/${hash}`]}, en: {bouton: ['Open my space', `${site}/espace/${hash}`]}});
 
   const J = (action, detail) => logJ(env, 'Fondateur', action, detail);
   switch (b.quoi) {
@@ -74,16 +76,30 @@ export async function onRequestPost({request, env}) {
         if (acces) await DB.prepare("INSERT INTO equipe (compte_id, role, rubriques, mode, ajoute_le, note, poste, pays) VALUES (?, 'contributeur', ?, 'validation', ?, ?, NULL, ?)")
           .bind(b.id, JSON.stringify(AMB_RUBRIQUES), t, 'Accès automatique d\'ambassadeur', c.pays).run();
         await ecrire(c,
-          ['Bienvenue parmi les ambassadeurs SYX Africa', `Merci pour votre candidature. Nous avons le plaisir de vous annoncer qu’elle est acceptée : vous faites désormais partie des ambassadeurs SYX Africa.${note(msg)}\n\nVotre code d’ambassadeur : ${code}\nVotre lien de parrainage : ${site}/?ref=${code}\n\nVotre carte, vos filleuls et vos points vous attendent dans votre espace : ${site}/espace/${acces ? '\n\nVous pouvez aussi mettre à jour les événements, les portes ouvertes et les écoles de votre pays depuis la rubrique « Contribuer » de votre espace. Chaque mise à jour publiée après validation vous rapporte les points d’une contribution.' : ''}\n\nPour rappel, un ambassadeur ne demande jamais d’argent, à personne.`],
-          ['Welcome to the SYX Africa ambassadors', `Thank you for your application. We are pleased to tell you that it has been accepted: you are now a SYX Africa ambassador.${note(msg)}\n\nYour ambassador code: ${code}\nYour referral link: ${site}/?ref=${code}\n\nYour card, your referrals and your points are waiting for you in your space: ${site}/espace/${acces ? '\n\nYou can also update the events, open days and schools of your country from the "Contribute" section of your space. Each update published after review earns you the points of a contribution.' : ''}\n\nAs a reminder, an ambassador never asks anyone for money.`]);
+          {sujet: 'Bienvenue parmi les ambassadeurs SYX Africa', titre: 'Bienvenue parmi les ambassadeurs', apercu: 'Votre candidature est acceptée. Voici votre code d’ambassadeur.', blocs: [
+            'Merci pour votre candidature. Nous avons le plaisir de vous annoncer qu’elle est acceptée : vous faites désormais partie des ambassadeurs SYX Africa.', msg,
+            {recap: [['Votre code', code], ['Votre lien de parrainage', `${site}/?ref=${code}`]], titre: 'Vos informations d’ambassadeur'},
+            'Votre carte, vos filleuls et vos points vous attendent dans votre espace.', espace().fr,
+            acces ? 'Vous pouvez aussi mettre à jour les événements, les portes ouvertes et les écoles de votre pays depuis la rubrique « Contribuer » de votre espace. Chaque mise à jour publiée après validation vous rapporte les points d’une contribution.' : '',
+            {avis: 'Pour rappel, un ambassadeur ne demande jamais d’argent, à personne.'}]},
+          {sujet: 'Welcome to the SYX Africa ambassadors', titre: 'Welcome to the ambassadors', apercu: 'Your application has been accepted. Here is your ambassador code.', blocs: [
+            'Thank you for your application. We are pleased to tell you that it has been accepted: you are now a SYX Africa ambassador.', msg,
+            {recap: [['Your code', code], ['Your referral link', `${site}/?ref=${code}`]], titre: 'Your ambassador details'},
+            'Your card, your referrals and your points are waiting for you in your space.', espace().en,
+            acces ? 'You can also update the events, open days and schools of your country from the "Contribute" section of your space. Each update published after review earns you the points of a contribution.' : '',
+            {avis: 'As a reminder, an ambassador never asks anyone for money.'}]});
         await J('Ambassadeur accepté', `${c.prenom} ${c.nom || ''} · ${code}`);
         return json({ok: true, code});
       }
       if (b.decision === 'refuser') {
         await DB.prepare("UPDATE ambassadeurs SET statut = 'refuse', decide_le = ?, message = ? WHERE compte_id = ?").bind(t, msg || null, b.id).run();
         await ecrire(c,
-          ['Votre candidature au programme Ambassadeurs', `Merci sincèrement pour votre candidature et pour l’intérêt que vous portez à SYX Africa. Après examen, nous ne pouvons pas la retenir pour le moment.${note(msg)}\n\nCette décision n’enlève rien à votre engagement. Vous pourrez déposer une nouvelle candidature plus tard depuis votre espace, et nous la lirons avec la même attention : ${site}/espace/`],
-          ['Your application to the Ambassadors programme', `Thank you sincerely for your application and for your interest in SYX Africa. After careful review, we are unable to accept it at this time.${note(msg)}\n\nThis decision takes nothing away from your commitment. You may apply again later from your space, and we will read your application with the same care: ${site}/espace/`]);
+          {sujet: 'Votre candidature au programme Ambassadeurs', titre: 'Merci pour votre candidature', blocs: [
+            'Merci sincèrement pour votre candidature et pour l’intérêt que vous portez à SYX Africa. Après examen, nous ne pouvons pas la retenir pour le moment.', msg,
+            'Cette décision n’enlève rien à votre engagement. Vous pourrez déposer une nouvelle candidature plus tard depuis votre espace, et nous la lirons avec la même attention.', espace().fr]},
+          {sujet: 'Your application to the Ambassadors programme', titre: 'Thank you for your application', blocs: [
+            'Thank you sincerely for your application and for your interest in SYX Africa. After careful review, we are unable to accept it at this time.', msg,
+            'This decision takes nothing away from your commitment. You may apply again later from your space, and we will read your application with the same care.', espace().en]});
         await J('Candidature refusée', `${c.prenom} ${c.nom || ''}`);
         return json({ok: true});
       }
@@ -119,8 +135,14 @@ export async function onRequestPost({request, env}) {
         await DB.prepare('INSERT INTO attestations (compte_id, niveau, numero, code, delivree_le) VALUES (?, ?, ?, ?, ?)').bind(b.id, niveau, numero, code, t).run();
         const c = await compte(b.id);
         await ecrire(c,
-          ['Votre attestation d’ambassadeur SYX Africa', `Félicitations, et merci pour votre engagement auprès des jeunes. Votre attestation d’ambassadeur de niveau ${niveau} vient de vous être délivrée.\n\nNuméro : ${numero}\nCode de vérification : ${code}\n\nVous pouvez la télécharger depuis votre espace : ${site}/espace/\nToute personne peut en vérifier l’authenticité sur le site avec ce code.${note(msg)}`],
-          ['Your SYX Africa ambassador certificate', `Congratulations, and thank you for your commitment to young people. Your level ${niveau} ambassador certificate has just been issued.\n\nNumber: ${numero}\nVerification code: ${code}\n\nYou can download it from your space: ${site}/espace/\nAnyone can check that it is genuine on the site with this code.${note(msg)}`]);
+          {sujet: 'Votre attestation d’ambassadeur SYX Africa', titre: 'Félicitations, votre attestation est prête', blocs: [
+            `Félicitations, et merci pour votre engagement auprès des jeunes. Votre attestation d’ambassadeur de niveau ${niveau} vient de vous être délivrée.`,
+            {recap: [['Numéro', numero], ['Code de vérification', code]], titre: 'Votre attestation'},
+            'Vous pouvez la télécharger depuis votre espace. Toute personne peut en vérifier l’authenticité sur le site avec ce code.', espace().fr, msg]},
+          {sujet: 'Your SYX Africa ambassador certificate', titre: 'Congratulations, your certificate is ready', blocs: [
+            `Congratulations, and thank you for your commitment to young people. Your level ${niveau} ambassador certificate has just been issued.`,
+            {recap: [['Number', numero], ['Verification code', code]], titre: 'Your certificate'},
+            'You can download it from your space. Anyone can check that it is genuine on the site with this code.', espace().en, msg]});
         await J('Attestation délivrée', `${numero} · niveau ${niveau} · ${c.prenom}`);
         return json({ok: true, numero, code});
       }
@@ -150,8 +172,16 @@ export async function onRequestPost({request, env}) {
         const r = await DB.prepare('INSERT INTO cartes_equipe (compte_id, poste, poste_label, depuis, jusqu_au, code, delivree_le, nationalite) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')
           .bind(c.id, poste, label, depuis, jusqu, code, t, nat).run();
         await ecrire(c,
-          ['Votre carte de membre de l’équipe SYX Africa', `Merci pour votre engagement au sein de l’équipe. Le fondateur de SYX Africa vient de vous délivrer votre carte de membre : ${label}.\n\nNuméro de carte : ${code}\n\nElle se trouve dans votre espace privé, rubrique « Mes documents ». Vous pouvez y ajouter votre photo et la télécharger : ${site}/espace/#attestation\n\nElle n’est visible que par vous. Toute personne à qui vous la montrez peut la vérifier sur le site avec son numéro ou son QR code.${note(msg)}`],
-          ['Your SYX Africa team member card', `Thank you for your commitment to the team. The founder of SYX Africa has just issued your member card: ${label}.\n\nCard number: ${code}\n\nIt is in your private space, in "My documents", where you can add your photo and download it: ${site}/espace/#attestation\n\nOnly you can see it. Anyone you show it to can check it on the site with its number or QR code.${note(msg)}`]);
+          {sujet: 'Votre carte de membre de l’équipe SYX Africa', titre: 'Votre carte de membre est prête', blocs: [
+            'Merci pour votre engagement au sein de l’équipe. Le fondateur de SYX Africa vient de vous délivrer votre carte de membre.',
+            {recap: [['Fonction', label], ['Numéro de carte', code]]},
+            'Elle se trouve dans votre espace privé, rubrique « Mes documents ». Vous pouvez y ajouter votre photo et la télécharger.', espace(0, 0, '#attestation').fr,
+            {petit: 'Elle n’est visible que par vous. Toute personne à qui vous la montrez peut la vérifier sur le site avec son numéro ou son QR code.'}, msg]},
+          {sujet: 'Your SYX Africa team member card', titre: 'Your member card is ready', blocs: [
+            'Thank you for your commitment to the team. The founder of SYX Africa has just issued your member card.',
+            {recap: [['Role', label], ['Card number', code]]},
+            'It is in your private space, in "My documents", where you can add your photo and download it.', espace(0, 0, '#attestation').en,
+            {petit: 'Only you can see it. Anyone you show it to can check it on the site with its number or QR code.'}, msg]});
         await J('Carte d\'équipe délivrée', `${code} · ${label} · ${c.prenom} ${c.nom || ''}`);
         return json({ok: true, id: r.meta && r.meta.last_row_id, code});
       }
@@ -179,8 +209,16 @@ export async function onRequestPost({request, env}) {
         const r = await DB.prepare('INSERT INTO attestations_equipe (compte_id, poste, poste_label, engagement, debut, fin, missions, lieu, numero, code, delivree_le) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
           .bind(c.id, poste, label, engagement, debut, fin, clean(b.missions, 600) || null, clean(b.lieu, 80) || null, numero, code, t).run();
         await ecrire(c,
-          ['Votre attestation de fonction SYX Africa', `Merci pour le travail accompli au sein de SYX Africa. Le fondateur vient de vous délivrer votre attestation de fonction : ${label}.\n\nNuméro : ${numero}\n\nElle se trouve dans votre espace privé, rubrique « Mes documents », où vous pouvez la consulter et l’enregistrer en PDF : ${site}/espace/#attestation\n\nElle n’est visible que par vous. Toute personne à qui vous la montrez peut en vérifier l’authenticité sur le site avec le code imprimé dessus (${code}).${note(msg)}`],
-          ['Your SYX Africa certificate of role', `Thank you for your work with SYX Africa. The founder has just issued your certificate of role: ${label}.\n\nNumber: ${numero}\n\nIt is in your private space, in "My documents", where you can view it and save it as a PDF: ${site}/espace/#attestation\n\nOnly you can see it. Anyone you show it to can check that it is genuine on the site with the code printed on it (${code}).${note(msg)}`]);
+          {sujet: 'Votre attestation de fonction SYX Africa', titre: 'Votre attestation de fonction est prête', blocs: [
+            'Merci pour le travail accompli au sein de SYX Africa. Le fondateur vient de vous délivrer votre attestation de fonction.',
+            {recap: [['Fonction', label], ['Numéro', numero], ['Code de vérification', code]]},
+            'Elle se trouve dans votre espace privé, rubrique « Mes documents », où vous pouvez la consulter et l’enregistrer en PDF.', espace(0, 0, '#attestation').fr,
+            {petit: 'Elle n’est visible que par vous. Toute personne à qui vous la montrez peut en vérifier l’authenticité sur le site avec le code imprimé dessus.'}, msg]},
+          {sujet: 'Your SYX Africa certificate of role', titre: 'Your certificate of role is ready', blocs: [
+            'Thank you for your work with SYX Africa. The founder has just issued your certificate of role.',
+            {recap: [['Role', label], ['Number', numero], ['Verification code', code]]},
+            'It is in your private space, in "My documents", where you can view it and save it as a PDF.', espace(0, 0, '#attestation').en,
+            {petit: 'Only you can see it. Anyone you show it to can check that it is genuine on the site with the code printed on it.'}, msg]});
         await J('Attestation d\'équipe délivrée', `${numero} · ${label} · ${c.prenom} ${c.nom || ''}`);
         return json({ok: true, id: r.meta && r.meta.last_row_id, numero});
       }
@@ -203,8 +241,14 @@ export async function onRequestPost({request, env}) {
         .bind(c.id, role, JSON.stringify(rubs), mode, t, msg || null, poste).run();
       await J(prev ? 'Accès modifié' : 'Accès donné', `${c.prenom} (${c.email}) · ${poste ? POSTES[poste].label + ' · ' : ''}${role} · ${rubs.join(', ') || 'aucune rubrique'} · ${mode}`);
       if (!prev) await ecrire(c,
-        ['Bienvenue dans l’équipe SYX Africa', `Nous sommes heureux de vous accueillir dans l’équipe SYX Africa, et nous vous remercions de votre engagement.\n\n${poste ? `Le fondateur vous confie le poste « ${POSTES[poste].label} ». Votre tableau de bord vous attend dans la rubrique « Mon poste » de votre espace.` : 'Le fondateur vous donne accès à la mise à jour de certaines rubriques du site.'}${note(msg)}\n\nPour commencer, ouvrez votre espace : ${site}/espace/`],
-        ['Welcome to the SYX Africa team', `We are glad to welcome you to the SYX Africa team, and we thank you for your commitment.\n\n${poste ? `The founder entrusts you with the role "${POSTES[poste].label}". Your dashboard is waiting for you in the "My role" section of your space.` : 'The founder gives you access to update some sections of the site.'}${note(msg)}\n\nTo get started, open your space: ${site}/espace/`]);
+        {sujet: 'Bienvenue dans l’équipe SYX Africa', titre: 'Bienvenue dans l’équipe', blocs: [
+          'Nous sommes heureux de vous accueillir dans l’équipe SYX Africa, et nous vous remercions de votre engagement.',
+          poste ? `Le fondateur vous confie le poste « ${POSTES[poste].label} ». Votre tableau de bord vous attend dans la rubrique « Mon poste » de votre espace.` : 'Le fondateur vous donne accès à la mise à jour de certaines rubriques du site.', msg,
+          espace().fr]},
+        {sujet: 'Welcome to the SYX Africa team', titre: 'Welcome to the team', blocs: [
+          'We are glad to welcome you to the SYX Africa team, and we thank you for your commitment.',
+          poste ? `The founder entrusts you with the role "${POSTES[poste].label}". Your dashboard is waiting for you in the "My role" section of your space.` : 'The founder gives you access to update some sections of the site.', msg,
+          espace().en]});
       return json({ok: true});
     }
     case 'proposition': {

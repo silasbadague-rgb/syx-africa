@@ -7,6 +7,7 @@
 // Ordre : bourses, concours, stages, formations, puis au plus 2 emplois qui visent son pays. Rien qui ferme dans moins de 3 jours.
 import {loadItems, matches, RUB, ensure as ensureAlertes} from '../alertes/_commun.js';
 import {ensure, sendMail, canMail, siteUrl, salut} from '../_base.js';
+import {gabarit, carteOpp, para, petit, intertitre, signer} from '../_mail.js';
 
 const SANS_ALERTES = ['relecture'];
 const PALIERS = [30, 7, 2];
@@ -108,15 +109,14 @@ const composer = (x, origin) => {
   const fin = en ? `You receive these alerts as a SYX Premium subscriber. Would you like help with an application? Write to us from the Contact page: ${origin}/#contact` : `Vous recevez ces alertes en tant qu’abonné SYX Premium. Vous souhaitez de l’aide pour une candidature ? Écrivez-nous depuis la page Contact : ${origin}/#contact`;
   const sign = en ? 'Kind regards,\nThe SYX Africa team' : 'Bien cordialement,\nL’équipe SYX Africa';
   const text = `${hello}\n\n${premier ? (en ? 'Thank you for your trust: your Premium access is now open. From now on, you will receive new opportunities as soon as they are published, and a reminder 30, 7 and 2 days before each deadline that concerns you.\n\n' : 'Merci de votre confiance : votre accès Premium est maintenant ouvert. Vous recevrez désormais les nouvelles opportunités dès leur publication, et un rappel 30, 7 et 2 jours avant chaque date limite qui vous concerne.\n\n') : ''}${blocsTxt.join('\n\n')}\n\n${fin}\n\n${sign}`;
-  const item = (it, extra) => `<p style="margin:0 0 14px"><a href="${escHtml(link(it))}" style="color:#0b4a8f;font-weight:bold">${escHtml(name(it))}</a><br><span style="color:#5b6477;font-size:13px">${extra}</span></p>`;
-  const html = `<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#f3f5f9;font-family:Arial,sans-serif;color:#141a26"><div style="max-width:560px;margin:0 auto;padding:28px 18px">
-<div style="background:#102653;color:#fff;border-radius:16px 16px 0 0;padding:14px 24px"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="padding-right:12px;vertical-align:middle"><img src="{{SITE}}/logo-syx-africa-blanc.png" width="44" height="44" alt="" style="display:block;width:44px;height:44px;border:0"></td><td style="vertical-align:middle;color:#fff;font-family:Arial,sans-serif;font-weight:bold;font-size:20px">SYX Africa <span style="color:#DDA52B;font-size:13px;letter-spacing:.08em">PREMIUM</span></td></tr></table></div>
-<div style="background:#fff;border-radius:0 0 16px 16px;padding:24px;line-height:1.55;font-size:15px"><p>${escHtml(hello)}</p>
-${premier ? `<p>${escHtml(en ? 'Thank you for your trust: your Premium access is now open. From now on, you will receive new opportunities as soon as they are published, and a reminder 30, 7 and 2 days before each deadline that concerns you.' : 'Merci de votre confiance : votre accès Premium est maintenant ouvert. Vous recevrez désormais les nouvelles opportunités dès leur publication, et un rappel 30, 7 et 2 jours avant chaque date limite qui vous concerne.')}</p>` : ''}
-${rappels.length ? `<p style="font-weight:bold;margin-top:18px">${escHtml(tR)}</p>${rappels.map(({it, j}) => item(it, `<b style="color:${j <= 2 ? '#b42318' : j <= 7 ? '#9a5b00' : '#5b6477'}">${escHtml((en ? 'Closes ' : 'Ferme ') + quand(j))}</b> · ${escHtml(fmt(it.dl, en))}`)).join('')}` : ''}
-${nouv.length ? `<p style="font-weight:bold;margin-top:18px">${escHtml(tN)}</p>${nouv.map(it => item(it, it.dl ? `${en ? 'Deadline' : 'Date limite'} : ${escHtml(fmt(it.dl, en))}` : escHtml(en ? 'No fixed deadline' : 'Sans date limite fixe'))).join('')}` : ''}
-<p style="font-size:13px;color:#5b6477;margin-top:20px">${escHtml(fin)}</p><p style="margin:16px 0 0">${escHtml(sign).replace(/\n/g, '<br>')}</p></div>
-<p style="font-size:12px;color:#5b6477;text-align:center">${en ? 'SYX Africa will never ask you for money outside the Premium page of the site, nor for your password.' : 'SYX Africa ne vous demandera jamais d’argent en dehors de la page Premium du site, ni votre mot de passe.'}</p></div></body></html>`;
+  const card = (it, j) => carteOpp({it, nom: name(it), url: link(it), en, date: it.dl ? fmt(it.dl, en) : '', jours: j != null ? j : (it.dl ? jours(it.dl, new Date().toISOString().slice(0, 10)) : null)});
+  const ouvert = en ? 'Thank you for your trust: your Premium access is now open. From now on, you will receive new opportunities as soon as they are published, and a reminder 30, 7 and 2 days before each deadline that concerns you.' : 'Merci de votre confiance : votre accès Premium est maintenant ouvert. Vous recevrez désormais les nouvelles opportunités dès leur publication, et un rappel 30, 7 et 2 jours avant chaque date limite qui vous concerne.';
+  const titre = rappels.length && rappels[0].j <= 7 ? (en ? 'A deadline is coming up' : 'Une date limite approche') : premier ? (en ? 'Your Premium alerts start today' : 'Vos alertes Premium commencent') : (en ? 'New for you, first' : 'Du nouveau pour vous, en avant-première');
+  const corps = [para(hello), premier ? para(ouvert) : '',
+    rappels.length ? intertitre(en ? 'Deadlines coming up' : 'Dates limites qui approchent') + rappels.map(({it, j}) => card(it, j)).join('') : '',
+    nouv.length ? intertitre(premier ? (en ? 'Open opportunities for your profile' : 'Les opportunités ouvertes pour votre profil') : (en ? 'Just published' : 'Tout juste publiées')) + nouv.map(it => card(it)).join('') : '',
+    petit(en ? 'You receive these alerts as a SYX Premium subscriber.' : 'Vous recevez ces alertes en tant qu’abonné SYX Premium.'), signer({SITE_URL: origin}, en).html].join('\n');
+  const html = gabarit({en, titre, badge: 'PREMIUM', apercu: rappels.length ? `${name(rappels[0].it)} : ${quand(rappels[0].j)}` : (nouv[0] ? name(nouv[0]) : ''), corps});
   return {subject, text, html};
 };
 
