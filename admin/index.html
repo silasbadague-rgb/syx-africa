@@ -1418,7 +1418,7 @@ const srcC = k => (SRC[k] || SRC.autre)[DARK() ? 2 : 1];
 const ETAPES = [['a_contacter', 'À contacter', '#94a3b8'], ['contacte', 'Contacté', '#257de0'], ['repondu', 'A répondu', '#6a4ce2'], ['discussion', 'En discussion', '#f2a600'], ['signe', 'Signé', '#1e7a46'], ['refuse', 'Refusé', '#b42318']];
 const PTYPES = {ecole: 'École ou université', employeur: 'Employeur', sponsor: 'Sponsor', media: 'Média', institution: 'Institution publique', ong: 'ONG ou fondation', autre: 'Autre'};
 const PSTAT = {preinscrit: ['Préinscrit', 'warn'], actif: ['Actif', 'ok'], expire: ['Expiré', ''], annule: ['Annulé', 'bad']};
-const FORMULES = {mois: 'Un mois', candidature: 'Une candidature', annee: 'Une année'};
+const FORMULES = {relecture: 'Relecture seule', mois: 'Un mois', candidature: 'Une candidature', annee: 'Une année'};
 const money = n => `${nf(Math.round(n || 0))} FCFA`;
 const isoD = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const todayIso = isoD(new Date());
