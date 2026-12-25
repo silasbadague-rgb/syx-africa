@@ -1,6 +1,6 @@
 // Espace fondateur : remplacer une image du site, ou remettre l'image d'origine.
 // Réservé : clé ADMIN_KEY dans l'en-tête x-cle-admin, et GITHUB_TOKEN réglé dans Cloudflare pour publier.
-//  remplacer  { quoi: 'remplacer', cle, grand: base64, petit?: base64, alt_fr?, alt_en? }
+//  remplacer  { quoi: 'remplacer', cle, grand: base64, petit?: base64, alt_fr?, alt_en?, credit? (nom du photographe) }
 //             Les images arrivent déjà recadrées et compressées par l'espace (WebP ou JPEG).
 //             Elles sont déposées dans img/uploads/ sous un nom neuf (les téléphones gardent les anciennes photos
 //             en mémoire : un nom neuf garantit que tout le monde voit la nouvelle), et data/images.json est mis à jour,
@@ -110,6 +110,7 @@ export async function onRequestPost({request, env}) {
         if (nomP) it.petit = nomP;
         const af = txt(b.alt_fr, 220), ae = txt(b.alt_en, 220);
         if (af) it.alt_fr = af; if (ae) it.alt_en = ae;
+        const cr = E[0] === 'page' ? txt(b.credit, 120) : ''; if (cr) it.credit = cr;
         it.change_le = new Date().toISOString().slice(0, 10);
         if (i >= 0) data.liste[i] = it; else data.liste.push(it);
         return {files, remove};

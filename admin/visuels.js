@@ -307,7 +307,7 @@ function imgsUI() {
   const card = ([k, n, where, def, w, h, hash, kind]) => {
     const o = cur(k), src = local[k] || (o ? '../' + o.grand : '../' + def);
     return `<div class="card im-c"><div class="ph"><img src="${esc(src)}" alt="" loading="lazy">${o ? `<span class="pill ok">Changée${o.change_le ? ' le ' + esc(fmtD(o.change_le)) : ''}</span>` : '<span class="pill">Photo d\'origine</span>'}</div>
-     <div class="bd"><h3>${esc(n)}</h3><p>${esc(where)}</p><p>${w} × ${h} pixels${kind === 'page' ? ', allégée pour les téléphones' : ', en JPEG pour WhatsApp'}</p>
+     <div class="bd"><h3>${esc(n)}</h3><p>${esc(where)}</p>${o && o.credit ? `<p>Photo : ${esc(o.credit)}</p>` : ''}<p>${w} × ${h} pixels${kind === 'page' ? ', allégée pour les téléphones' : ', en JPEG pour WhatsApp'}</p>
      <div class="ac"><label class="btn gold">${ico('i-edit')}Changer<input type="file" accept="image/*" data-chg="${k}" hidden></label>
       ${kind === 'page' ? `<a class="btn line" href="../#${hash}" target="_blank" rel="noopener">${ico('i-ext')}Voir</a>` : ''}
       <a class="btn line" href="${esc(src)}" download>${ico('i-files')}Télécharger</a>
@@ -360,6 +360,7 @@ function openEditor(k, file) {
       <p class="muted sm" style="margin:0">Glissez la photo pour choisir ce qui reste dans le cadre. Le cadre est exactement celui du site (${W} × ${H}).</p>
       <div class="two"><label>Ce que montre la photo (français)<input type="text" id="imx-af" maxlength="200" placeholder="Ex. : Des étudiantes révisent ensemble à la bibliothèque"></label>
        <label>In English (optional)<input type="text" id="imx-ae" maxlength="200" placeholder="Ex.: Students studying together in the library"></label></div>
+      ${kind === 'page' ? `<label style="font-size:13px;font-weight:650;display:grid;gap:4px">Nom du photographe (facultatif)<input type="text" id="imx-cr" maxlength="120" placeholder="Ex. : Aïcha Mahamat"><span class="muted sm" style="font-weight:400">S'il est rempli, « Photo : ce nom » s'affiche en petit en bas de la photo. Laissé vide, rien ne s'affiche.</span></label>` : ''}
       ${getKey() ? '' : '<label style="font-size:13px;font-weight:650;display:grid;gap:4px">Clé de votre espace (ADMIN_KEY)<input type="password" id="imx-k" autocomplete="current-password"></label>'}
      </div>
      <div class="ft"><span class="muted sm" id="imx-s">La phrase de description aide les malvoyants et Google.</span><span style="display:flex;gap:8px"><button class="btn line" type="button" data-x>Annuler</button><button class="btn gold" type="button" id="imx-go">${ico('i-check')}Publier sur le site</button></span></div>`;
@@ -404,6 +405,7 @@ async function publish() {
   } else grand = await out(ED.W, 'image/jpeg', .86);
   st.textContent = `Publication… (${Math.round((grand.size + (petit ? petit.size : 0)) / 1024)} ko)`;
   const body = {quoi: 'remplacer', cle: ED.k, grand: await b64(grand), alt_fr: $('#imx-af').value.trim(), alt_en: $('#imx-ae').value.trim()};
+  if ($('#imx-cr')) body.credit = $('#imx-cr').value.trim();
   if (petit) body.petit = await b64(petit);
   const [code, j] = await api(body);
   go.disabled = false;

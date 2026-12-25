@@ -797,6 +797,7 @@ body.lite .lead.hero h1 mark{-webkit-text-fill-color:#b57e0c;color:#b57e0c;backg
 #v-filieres .or-pic{position:relative}
 #v-filieres .or-pic figcaption{position:absolute;right:8px;bottom:8px;font-size:11px;line-height:1.3;color:#fff;background:rgba(0,0,0,.45);padding:3px 8px;border-radius:6px}
 #v-filieres .or-pic figcaption a{color:#fff;text-decoration:underline}
+.imgcred{position:absolute;right:8px;bottom:8px;z-index:2;font-size:11px;line-height:1.3;color:#fff;background:rgba(0,0,0,.45);padding:3px 8px;border-radius:6px;pointer-events:none;max-width:calc(100% - 16px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #v-preparer .pagehead{--g1:#5a240f;--g2:#80361a;--g3:#a44b24;--acc2:#ffd5bf;--sec:#a44b24}
 #v-eligibilite .pagehead{--g1:#073757;--g2:#0b5585;--g3:#126fa8;--acc2:#bfe6ff;--sec:#126fa8}
 #v-entreprendre .pagehead,#v-reseaux .pagehead{--g1:#18205f;--g2:#28358f;--g3:#3a4bb3;--acc2:#cdd6ff;--sec:#3a4bb3}
@@ -6269,12 +6270,18 @@ const IMG_KEY = 'syx-images';
 const imgCredit = im => { const f = im.closest('figure'); if (!f) return null; return f.querySelector('figcaption[data-credit]') || [...f.querySelectorAll('figcaption')].find(c => /^\s*(Photo|Crédit|Credit)\b/i.test(c.textContent)) || null; };
 const applyImgs = L => { (L || []).forEach(x => { if (!x || !x.cle || !x.grand) return; document.querySelectorAll('img[data-img="' + x.cle + '"]').forEach(im => {
   const g = x.grand, p = x.petit || '';
-  if (im.dataset.imgOn === g) return; if (!im.dataset.imgOn) im.dataset.imgOrig = JSON.stringify([im.getAttribute('src'), im.getAttribute('srcset') || '', im.alt]); im.dataset.imgOn = g;
+  if (im.dataset.imgOn === g) { imgByline(im, x.credit); return; } if (!im.dataset.imgOn) im.dataset.imgOrig = JSON.stringify([im.getAttribute('src'), im.getAttribute('srcset') || '', im.alt]); im.dataset.imgOn = g;
   if (p && p !== g) { im.srcset = p + ' 720w, ' + g + ' 1200w'; im.src = p; } else { im.removeAttribute('srcset'); im.src = g; }
   /* Le crédit de la photo d'origine (exigé par sa licence) ne s'applique pas à la nouvelle photo : on le cache.
      Sans description donnée pour la nouvelle photo, on ne garde pas celle de l'ancienne. */
   const cr = imgCredit(im); if (cr) cr.hidden = true;
-  im.alt = (lang === 'en' ? (x.alt_en || x.alt_fr) : x.alt_fr) || ''; }); }); };
+  im.alt = (lang === 'en' ? (x.alt_en || x.alt_fr) : x.alt_fr) || '';
+  imgByline(im, x.credit); }); }); };
+/* Nom du photographe donné dans l'espace fondateur : petite mention en bas de la photo (rien s'il est vide) */
+const imgByline = (im, name) => { const f = im.closest('figure'); if (!f) return; let el = f.querySelector('.imgcred');
+  if (!name) { if (el) el.remove(); return; }
+  if (!el) { el = document.createElement('span'); el.className = 'imgcred'; if (getComputedStyle(f).position === 'static') f.style.position = 'relative'; f.appendChild(el); }
+  el.textContent = (lang === 'en' ? 'Photo: ' : 'Photo : ') + name; };
 if (isHosted()) {
   try { applyImgs(JSON.parse(localStorage.getItem(IMG_KEY) || '[]')); } catch (e) {}
   fetch('data/images.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).then(j => { if (!j) return; const L = Array.isArray(j.liste) ? j.liste : [];
@@ -6282,7 +6289,7 @@ if (isHosted()) {
     /* Image remise d'origine depuis l'espace fondateur : on reprend la photo prévue dans la page */
     document.querySelectorAll('img[data-img-on]').forEach(im => { if (L.some(x => x && x.cle === im.dataset.img && x.grand)) return;
       try { const [src, set, alt] = JSON.parse(im.dataset.imgOrig); if (set) im.srcset = set; else im.removeAttribute('srcset'); im.src = src; im.alt = alt; } catch (e) {}
-      const cr = imgCredit(im); if (cr) cr.hidden = false;
+      const cr = imgCredit(im); if (cr) cr.hidden = false; imgByline(im, '');
       delete im.dataset.imgOn; delete im.dataset.imgOrig; });
     applyImgs(L); }).catch(() => {});
 }
