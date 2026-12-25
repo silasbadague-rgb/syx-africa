@@ -50,8 +50,8 @@
    "date_limite": "",
    "lien_date_limite": "",
    "cloturee": true,
-   "mois_ouverture": 7,
-   "mois_cloture": 9
+   "mois_ouverture": 8,
+   "mois_cloture": 10
   },
   {
    "nom": "Commonwealth Master's & Shared Scholarships",
@@ -93,8 +93,8 @@
    "date_limite": "",
    "lien_date_limite": "",
    "cloturee": true,
-   "mois_ouverture": 9,
-   "mois_cloture": 11
+   "mois_ouverture": 10,
+   "mois_cloture": 12
   },
   {
    "nom": "DAAD In-Country/In-Region",
@@ -116,12 +116,63 @@
     "*"
    ],
    "financement": "c",
-   "pays_eligibles": [],
+   "pays_eligibles": [
+    "AO",
+    "BF",
+    "BI",
+    "BJ",
+    "BW",
+    "CD",
+    "CF",
+    "CG",
+    "CI",
+    "CM",
+    "CV",
+    "DJ",
+    "ER",
+    "ET",
+    "GA",
+    "GH",
+    "GM",
+    "GN",
+    "GQ",
+    "GW",
+    "KE",
+    "KM",
+    "LR",
+    "LS",
+    "MG",
+    "ML",
+    "MR",
+    "MU",
+    "MW",
+    "MZ",
+    "NA",
+    "NE",
+    "NG",
+    "RW",
+    "SC",
+    "SL",
+    "SN",
+    "SO",
+    "SS",
+    "ST",
+    "SZ",
+    "TD",
+    "TG",
+    "TZ",
+    "UG",
+    "ZA",
+    "ZM",
+    "ZW"
+   ],
    "date_limite": "",
    "lien_date_limite": "",
    "cloturee": false,
-   "mois_ouverture": 9,
-   "mois_cloture": 10
+   "mois_ouverture": 10,
+   "mois_cloture": 11,
+   "pays_verifie_le": "2026-12-25",
+   "pays_source": "https://www.daad-ghana.org/en/2025/10/02/in-country-in-region-scholarship-programme-2026-27/"
   },
   {
    "nom": "France Excellence Eiffel",
@@ -149,8 +200,8 @@
    "date_limite": "2027-01-06",
    "lien_date_limite": "https://www.campusfrance.org/fr/le-programme-de-bourses-d-excellence-eiffel",
    "cloturee": false,
-   "mois_ouverture": 9,
-   "mois_cloture": 0
+   "mois_ouverture": 10,
+   "mois_cloture": 1
   },
   {
    "nom": "Campus France",
@@ -178,7 +229,8 @@
    "lien_date_limite": "",
    "cloturee": false,
    "mois_ouverture": 0,
-   "mois_cloture": 0
+   "mois_cloture": 0,
+   "pays_a_verifier": true
   },
   {
    "nom": "Swiss Government Excellence Scholarships",
@@ -188,13 +240,13 @@
    "niveaux": [
     "Doctorat"
    ],
-   "public_fr": "Chercheurs de nombreux pays, dont la plupart des pays africains",
-   "public_en": "Researchers from many countries, including most African countries",
+   "public_fr": "Chercheurs titulaires d’un master, venant des 54 pays africains",
+   "public_en": "Researchers with a master’s degree, from all 54 African countries",
    "texte_fr": "La Confédération suisse finance des doctorats et des séjours de recherche dans les universités suisses. Le dossier passe par l'ambassade de Suisse de votre pays, et un professeur d'accueil doit soutenir votre projet.",
    "texte_en": "Switzerland funds PhDs and research stays at Swiss universities. You apply through the Swiss embassy in your country, and a host professor must support your project.",
    "lien": "https://www.sbfi.admin.ch/en/swiss-government-excellence-scholarships",
-   "periode_fr": "Ouverture vers août, clôture selon le pays entre octobre et décembre",
-   "periode_en": "Opens around August, closes between October and December depending on country",
+   "periode_fr": "Appel clos en octobre ou novembre 2026 selon le pays, prochain appel en août 2027",
+   "periode_en": "Call closed in October or November 2026 depending on the country, next call in August 2027",
    "domaines": [
     "*"
    ],
@@ -202,9 +254,11 @@
    "pays_eligibles": [],
    "date_limite": "",
    "lien_date_limite": "",
-   "cloturee": false,
-   "mois_ouverture": 7,
-   "mois_cloture": 11
+   "cloturee": true,
+   "mois_ouverture": 8,
+   "mois_cloture": 12,
+   "pays_verifie_le": "2026-12-25",
+   "pays_source": "https://www.sbfi.admin.ch/dam/en/sd-web/tFFyoJ2KGeGB/2026-07-13_Africa_List_of_countries_and_territories_complete.pdf"
   },
   {
    "nom": "Bourses ARES de formations internationales",
@@ -219,8 +273,8 @@
    "texte_fr": "L'ARES finance des masters de spécialisation et des formations courtes en Belgique, en français, pour des professionnels déjà en poste. La liste des pays éligibles figure dans le document d'appel.",
    "texte_en": "ARES funds specialised master's degrees and short courses in Belgium, taught in French, for working professionals. The list of eligible countries is in the call document.",
    "lien": "https://ares-ac.be/fr/bourses-de-formations-internationales-2027-2028",
-   "periode_fr": "Appel publié vers août, clôture en général à l'automne",
-   "periode_en": "Call published around August, usually closing in the autumn",
+   "periode_fr": "Appel clos le 18 septembre 2026, prochain appel prévu en août 2027",
+   "periode_en": "Call closed on 18 September 2026, next call planned for August 2027",
    "domaines": [
     "agri",
     "sante",
@@ -228,12 +282,36 @@
     "sci"
    ],
    "financement": "c",
-   "pays_eligibles": [],
+   "pays_eligibles": [
+    "BF",
+    "BI",
+    "BJ",
+    "CD",
+    "CI",
+    "CM",
+    "ET",
+    "GN",
+    "KE",
+    "MA",
+    "MG",
+    "ML",
+    "MZ",
+    "NE",
+    "RW",
+    "SN",
+    "TN",
+    "TZ",
+    "UG",
+    "ZA",
+    "ZW"
+   ],
    "date_limite": "",
    "lien_date_limite": "",
-   "cloturee": false,
-   "mois_ouverture": 7,
-   "mois_cloture": 10
+   "cloturee": true,
+   "mois_ouverture": 8,
+   "mois_cloture": 11,
+   "pays_verifie_le": "2026-12-25",
+   "pays_source": "https://ares-ac.be/fr/bourses-de-formations-internationales-2027-2028"
   },
   {
    "nom": "Université Senghor",
@@ -261,8 +339,9 @@
    "date_limite": "",
    "lien_date_limite": "",
    "cloturee": false,
-   "mois_ouverture": 0,
-   "mois_cloture": 2
+   "mois_ouverture": 1,
+   "mois_cloture": 3,
+   "pays_a_verifier": true
   },
   {
    "nom": "IsDB Scholarship Programmes",
@@ -288,32 +367,41 @@
    ],
    "financement": "c",
    "pays_eligibles": [
-    "BJ",
     "BF",
-    "CM",
-    "KM",
+    "BJ",
     "CI",
+    "CM",
     "DJ",
+    "DZ",
+    "EG",
     "GA",
+    "GM",
     "GN",
-    "ML",
+    "GW",
+    "KM",
+    "LY",
     "MA",
+    "ML",
     "MR",
+    "MZ",
     "NE",
+    "NG",
+    "SD",
+    "SL",
     "SN",
+    "SO",
     "TD",
     "TG",
     "TN",
-    "DZ",
-    "NG",
-    "UG",
-    "XX"
+    "UG"
    ],
    "date_limite": "2027-01-08",
    "lien_date_limite": "https://www.isdb.org/scholarships/call-for-applicants",
    "cloturee": false,
-   "mois_ouverture": 10,
-   "mois_cloture": 0
+   "mois_ouverture": 11,
+   "mois_cloture": 1,
+   "pays_verifie_le": "2026-12-25",
+   "pays_source": "https://www.isdb.org/isdb-member-countries"
   },
   {
    "nom": "Joint Japan/World Bank Graduate Scholarship",
@@ -337,12 +425,62 @@
     "sante"
    ],
    "financement": "c",
-   "pays_eligibles": [],
+   "pays_eligibles": [
+    "AO",
+    "BF",
+    "BI",
+    "BJ",
+    "CD",
+    "CF",
+    "CG",
+    "CI",
+    "CM",
+    "CV",
+    "DJ",
+    "EG",
+    "ER",
+    "ET",
+    "GH",
+    "GM",
+    "GN",
+    "GW",
+    "KE",
+    "KM",
+    "LR",
+    "LS",
+    "LY",
+    "MA",
+    "MG",
+    "ML",
+    "MR",
+    "MW",
+    "MZ",
+    "NA",
+    "NE",
+    "NG",
+    "RW",
+    "SD",
+    "SL",
+    "SN",
+    "SO",
+    "SS",
+    "ST",
+    "SZ",
+    "TD",
+    "TG",
+    "TN",
+    "TZ",
+    "UG",
+    "ZM",
+    "ZW"
+   ],
    "date_limite": "",
    "lien_date_limite": "",
    "cloturee": false,
    "mois_ouverture": 0,
-   "mois_cloture": 0
+   "mois_cloture": 0,
+   "pays_verifie_le": "2026-12-25",
+   "pays_source": "https://www.worldbank.org/en/programs/scholarships/brief/countries-eligible-for-jjwbgsp-scholarship"
   },
   {
    "nom": "Türkiye Burslari",
@@ -369,8 +507,8 @@
    "date_limite": "2027-02-20",
    "lien_date_limite": "https://www.turkiyeburslari.gov.tr/calendar",
    "cloturee": false,
-   "mois_ouverture": 0,
-   "mois_cloture": 1
+   "mois_ouverture": 1,
+   "mois_cloture": 2
   },
   {
    "nom": "Stipendium Hungaricum",
@@ -394,26 +532,42 @@
    ],
    "financement": "c",
    "pays_eligibles": [
+    "AO",
     "BF",
     "BI",
-    "TD",
-    "GQ",
-    "MG",
-    "MA",
-    "DZ",
+    "BW",
     "CD",
-    "RW",
+    "CV",
+    "DZ",
+    "EG",
+    "ER",
+    "ET",
+    "GM",
+    "GQ",
+    "GW",
     "KE",
+    "LR",
+    "LY",
+    "MA",
+    "MG",
+    "MU",
+    "MZ",
     "NG",
+    "RW",
+    "SC",
+    "SD",
+    "SL",
+    "TD",
     "TZ",
-    "UG",
-    "ET"
+    "UG"
    ],
    "date_limite": "2027-01-15",
    "lien_date_limite": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/BA_MA_OTM_Call_for_Applications_2027_28.pdf",
    "cloturee": false,
-   "mois_ouverture": 10,
-   "mois_cloture": 0
+   "mois_ouverture": 11,
+   "mois_cloture": 1,
+   "pays_verifie_le": "2026-12-25",
+   "pays_source": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/BA_MA_OTM_Call_for_Applications_2027_28.pdf"
   },
   {
    "nom": "Pan African University (PAU)",
@@ -441,8 +595,8 @@
    "date_limite": "",
    "lien_date_limite": "",
    "cloturee": false,
-   "mois_ouverture": 10,
-   "mois_cloture": 11
+   "mois_ouverture": 11,
+   "mois_cloture": 12
   },
   {
    "nom": "AIMS",
@@ -499,7 +653,11 @@
    "lien_date_limite": "",
    "cloturee": false,
    "mois_ouverture": 0,
-   "mois_cloture": 0
+   "mois_cloture": 0,
+   "pays_a_verifier": true,
+   "pays_exclus": [
+    "MA"
+   ]
   },
   {
    "nom": "Erasmus Mundus",
@@ -524,8 +682,8 @@
    "date_limite": "",
    "lien_date_limite": "",
    "cloturee": false,
-   "mois_ouverture": 9,
-   "mois_cloture": 0
+   "mois_ouverture": 10,
+   "mois_cloture": 1
   },
   {
    "nom": "Chinese Government Scholarship (CSC)",
@@ -552,8 +710,8 @@
    "date_limite": "",
    "lien_date_limite": "",
    "cloturee": false,
-   "mois_ouverture": 0,
-   "mois_cloture": 3
+   "mois_ouverture": 1,
+   "mois_cloture": 4
   },
   {
    "nom": "Global Korea Scholarship (GKS)",
@@ -575,12 +733,52 @@
     "*"
    ],
    "financement": "c",
-   "pays_eligibles": [],
+   "pays_eligibles": [
+    "AO",
+    "BI",
+    "BJ",
+    "BW",
+    "CD",
+    "CF",
+    "CI",
+    "CM",
+    "CV",
+    "DZ",
+    "EG",
+    "ET",
+    "GA",
+    "GH",
+    "GQ",
+    "KE",
+    "LR",
+    "LY",
+    "MA",
+    "MG",
+    "MR",
+    "MU",
+    "MW",
+    "MZ",
+    "NG",
+    "RW",
+    "SD",
+    "SN",
+    "SO",
+    "ST",
+    "TG",
+    "TN",
+    "TZ",
+    "UG",
+    "ZA",
+    "ZM",
+    "ZW"
+   ],
    "date_limite": "",
    "lien_date_limite": "",
    "cloturee": false,
-   "mois_ouverture": 1,
-   "mois_cloture": 2
+   "mois_ouverture": 2,
+   "mois_cloture": 3,
+   "pays_verifie_le": "2026-12-25",
+   "pays_source": "https://www.esteri.it/wp-content/uploads/2026/02/2026-GKS-G-Application-Guidelines-English.pdf"
   },
   {
    "nom": "Mandela Washington Fellowship (YALI)",
@@ -606,8 +804,8 @@
    "date_limite": "",
    "lien_date_limite": "",
    "cloturee": true,
-   "mois_ouverture": 8,
-   "mois_cloture": 9
+   "mois_ouverture": 9,
+   "mois_cloture": 10
   },
   {
    "nom": "Ibrahim Leadership Fellowships",
@@ -633,8 +831,8 @@
    "date_limite": "",
    "lien_date_limite": "",
    "cloturee": true,
-   "mois_ouverture": 9,
-   "mois_cloture": 10
+   "mois_ouverture": 10,
+   "mois_cloture": 11
   },
   {
    "nom": "Bourses AfOx de la Mastercard Foundation (MBA Oxford)",
@@ -707,7 +905,8 @@
    "lien_date_limite": "",
    "cloturee": false,
    "mois_ouverture": 0,
-   "mois_cloture": 0
+   "mois_cloture": 0,
+   "pays_a_verifier": true
   },
   {
    "nom": "Lester B. Pearson International Scholarship",
@@ -788,7 +987,8 @@
    "lien_date_limite": "",
    "cloturee": false,
    "mois_ouverture": 0,
-   "mois_cloture": 0
+   "mois_cloture": 0,
+   "pays_a_verifier": true
   },
   {
    "nom": "DAAD EPOS",
@@ -819,7 +1019,8 @@
    "lien_date_limite": "",
    "cloturee": false,
    "mois_ouverture": 0,
-   "mois_cloture": 0
+   "mois_cloture": 0,
+   "pays_a_verifier": true
   },
   {
    "nom": "Aga Khan Foundation International Scholarship",
@@ -834,18 +1035,27 @@
    "texte_fr": "La fondation accorde un financement, moitié bourse et moitié prêt, pour un master dans une bonne université. La liste des pays éligibles est publiée chaque année.",
    "texte_en": "The foundation provides funding, half grant and half loan, for a master's at a good university. The list of eligible countries is published every year.",
    "lien": "https://the.akdn/en/international-scholarships",
-   "periode_fr": "Clôture souvent fin mars",
-   "periode_en": "Often closes at the end of March",
+   "periode_fr": "Prochain cycle annoncé pour début 2027",
+   "periode_en": "Next cycle announced for early 2027",
    "domaines": [
     "*"
    ],
    "financement": "p",
-   "pays_eligibles": [],
+   "pays_eligibles": [
+    "EG",
+    "KE",
+    "MG",
+    "MZ",
+    "TZ",
+    "UG"
+   ],
    "date_limite": "",
    "lien_date_limite": "",
    "cloturee": false,
    "mois_ouverture": 0,
-   "mois_cloture": 0
+   "mois_cloture": 0,
+   "pays_verifie_le": "2026-12-25",
+   "pays_source": "https://the.akdn/en/international-scholarships"
   },
   {
    "nom": "DAAD Leadership for Africa",
@@ -866,12 +1076,20 @@
     "*"
    ],
    "financement": "c",
-   "pays_eligibles": [],
+   "pays_eligibles": [
+    "BJ",
+    "CI",
+    "CM",
+    "GH",
+    "MR"
+   ],
    "date_limite": "",
    "lien_date_limite": "",
    "cloturee": false,
    "mois_ouverture": 0,
-   "mois_cloture": 0
+   "mois_cloture": 0,
+   "pays_verifie_le": "2026-12-25",
+   "pays_source": "https://daad.de/en/the-daad/what-we-do/sustainable-development/funding-programmes/funding-programmes-for-students-a-z/leadership-for-africa/scholarship-west-and-central-africa"
   },
   {
    "nom": "Bourses d'excellence du Québec (PBEEE)",
@@ -1139,7 +1357,8 @@
    "lien_date_limite": "",
    "cloturee": false,
    "mois_ouverture": 0,
-   "mois_cloture": 0
+   "mois_cloture": 0,
+   "pays_a_verifier": true
   },
   {
    "nom": "Bourses nationales d'études supérieures (DGCOB)",
@@ -1373,17 +1592,51 @@
    "niveaux": [
     "Master"
    ],
-   "public_fr": "Diplômés de pays d'Afrique, dont la Guinée équatoriale",
-   "public_en": "Graduates from African countries, including Equatorial Guinea",
+   "public_fr": "Agents publics titulaires de 29 pays africains, personnel enseignant compris",
+   "public_en": "Permanent public employees from 29 African countries, teaching staff included",
    "texte_fr": "Bourses de master en Espagne, programme « África-Med Máster » 2026/2027. Bourses nationales équato-guinéennes : à vérifier. Appel 2026/2027 publié en juillet 2026 ; prochain appel à vérifier.",
    "texte_en": "Spanish government master's scholarships open to Equatoguinean graduates. Apply online under the annual MAEC-AECID call (2026/2027 call published in July 2026).",
    "lien": "https://exteriores.gob.es/Embajadas/malabo/es/Comunicacion/Noticias/Paginas/Articulos/20260706_NOT1.aspx",
-   "periode_fr": "Appel publié vers juillet",
-   "periode_en": "Call published around July",
+   "periode_fr": "Appel clos le 15 juillet 2026, le prochain est attendu vers l’été 2027",
+   "periode_en": "Call closed on 15 July 2026, next one expected around summer 2027",
    "domaines": [
     "*"
    ],
-   "financement": "c"
+   "financement": "c",
+   "pays_eligibles": [
+    "AO",
+    "CD",
+    "CI",
+    "CM",
+    "CV",
+    "DZ",
+    "EG",
+    "ET",
+    "GA",
+    "GH",
+    "GN",
+    "GQ",
+    "GW",
+    "KE",
+    "LY",
+    "MA",
+    "ML",
+    "MR",
+    "MZ",
+    "NA",
+    "NE",
+    "NG",
+    "SD",
+    "SN",
+    "TD",
+    "TN",
+    "TZ",
+    "ZA",
+    "ZW"
+   ],
+   "pays_verifie_le": "2026-12-25",
+   "pays_source": "https://exteriores.gob.es/Embajadas/argel/es/Comunicacion/Noticias/Paginas/20260707_NOT03.aspx",
+   "cloturee": true
   },
   {
    "nom": "Bourses d'études de troisième cycle (État congolais)",
@@ -1461,7 +1714,8 @@
    "domaines": [
     "*"
    ],
-   "financement": "c"
+   "financement": "c",
+   "pays_a_verifier": true
   },
   {
    "nom": "Bourses de la coopération algérienne",
@@ -1481,7 +1735,11 @@
    "domaines": [
     "*"
    ],
-   "financement": "p"
+   "financement": "p",
+   "pays_a_verifier": true,
+   "pays_exclus": [
+    "DZ"
+   ]
   },
   {
    "nom": "Bourses et aides de l'État togolais et bourses de coopération",
@@ -1627,7 +1885,12 @@
    "domaines": [
     "*"
    ],
-   "financement": "p"
+   "financement": "p",
+   "pays_a_verifier": true,
+   "pays_exclus": [
+    "MA"
+   ],
+   "doublon_de": "AMCI"
   },
   {
    "nom": "Programme de bourses DAFI (HCR) pour réfugiés",
@@ -1647,7 +1910,8 @@
    "domaines": [
     "*"
    ],
-   "financement": "c"
+   "financement": "c",
+   "pays_a_verifier": true
   },
   {
    "nom": "Mastercard Foundation Scholars Program, University of Rwanda",
@@ -1688,7 +1952,11 @@
    "domaines": [
     "*"
    ],
-   "financement": "p"
+   "financement": "p",
+   "pays_a_verifier": true,
+   "pays_exclus": [
+    "TN"
+   ]
   },
   {
    "nom": "Australia Awards Africa",
@@ -1703,12 +1971,41 @@
    "texte_fr": "Financées par le gouvernement australien, ces bourses couvrent le billet d'avion aller-retour, les frais de scolarité, une contribution aux frais de vie et l'assurance santé pour un master en Australie. Comme la liste des pays éligibles change selon les années, il faut vérifier son pays dans les informations de la promotion en cours.",
    "texte_en": "Funded by the Australian government, these scholarships cover return airfare, tuition, a living-expense contribution and health cover for a master's in Australia. Since the list of eligible countries changes over the years, check your country in the current intake information.",
    "lien": "https://www.dfat.gov.au/geo/africa-middle-east/development-assistance-in-sub-saharan-africa/australia-awards-africa",
-   "periode_fr": "Candidatures pour les masters généralement entre janvier et avril",
-   "periode_en": "Master's applications usually between January and April",
+   "periode_fr": "Prochain appel annoncé à partir du 1er février 2027",
+   "periode_en": "Next round announced from 1 February 2027",
    "domaines": [
     "*"
    ],
-   "financement": "c"
+   "financement": "c",
+   "pays_eligibles": [
+    "AO",
+    "BW",
+    "CD",
+    "CI",
+    "DZ",
+    "EG",
+    "ET",
+    "GH",
+    "GM",
+    "GN",
+    "KE",
+    "MA",
+    "MG",
+    "MU",
+    "MW",
+    "MZ",
+    "NA",
+    "NG",
+    "RW",
+    "SL",
+    "TZ",
+    "UG",
+    "ZA",
+    "ZM",
+    "ZW"
+   ],
+   "pays_verifie_le": "2026-12-25",
+   "pays_source": "https://oasis.dfat.gov.au/"
   },
   {
    "nom": "NSFAS (bourses de l'État sud-africain)",
@@ -2010,7 +2307,8 @@
    "domaines": [
     "*"
    ],
-   "financement": "p"
+   "financement": "p",
+   "pays_a_verifier": true
   },
   {
    "nom": "CAPES Move África (Brésil)",
