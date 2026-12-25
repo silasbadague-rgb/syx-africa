@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Enquête étudiants · SYX Africa</title>
-<meta name="description" content="Ce que tu aurais aimé savoir après le bac. 6 minutes, anonyme. What you wish you had known after high school. 6 minutes, anonymous.">
+<meta name="description" content="Ce que tu aurais aimé savoir après le bac. 7 minutes, anonyme. What you wish you had known after high school. 7 minutes, anonymous.">
 <meta name="theme-color" content="#102653">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SYX Africa">
 <meta property="og:title" content="Ce que tu aurais aimé savoir après le bac · What you wish you had known after high school">
-<meta property="og:description" content="Enquête SYX Africa, 6 minutes, anonyme, en français et en anglais. Aide les prochains bacheliers à mieux choisir.">
+<meta property="og:description" content="Enquête SYX Africa, 7 minutes, anonyme, en français et en anglais. Aide les prochains bacheliers à mieux choisir.">
 <meta property="og:image" content="https://syxafrica.com/enquete/partage.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -142,7 +142,7 @@ const T = {
     left: (k, n) => `${k} sur ${n} choisis`, write: 'Écris ta réponse ici…', fix: 'Il manque quelques réponses, elles sont encadrées en rouge.',
     errNet: 'L\'envoi n\'a pas marché. Vérifie ta connexion et réessaie : tes réponses sont gardées sur ce téléphone.', errMany: 'Trop de réponses envoyées depuis cette connexion aujourd\'hui. Réessaie demain.',
     doneT: 'Merci beaucoup !', doneP: 'Tes réponses sont bien arrivées. Elles vont aider des milliers de jeunes à mieux choisir.',
-    share: 'Partager l\'enquête sur WhatsApp', shareMsg: 'Tu as choisi ta filière sans vraiment savoir ? Raconte ce qui t\'a manqué après le bac pour aider les plus jeunes à mieux choisir. Enquête SYX Africa, 6 minutes, anonyme :',
+    share: 'Partager l\'enquête sur WhatsApp', shareMsg: 'Tu as choisi ta filière sans vraiment savoir ? Raconte ce qui t\'a manqué après le bac pour aider les plus jeunes à mieux choisir. Enquête SYX Africa, 7 minutes, anonyme :',
     l1: 'Faire le test d\'orientation', l1s: 'Découvre les filières qui te ressemblent.', l2: 'Voir les bourses', l2s: 'Des bourses avec le lien officiel de chaque offre.',
     l3: 'Créer mon espace gratuit', l3s: 'Garde tes favoris et reçois les alertes.', again: 'Tu as déjà répondu sur ce téléphone. Merci !', againB: 'Répondre pour une autre personne'},
   en: {kick: 'Student survey', title: 'What you wish you had known after high school', lead: 'Your experience can help younger students stop choosing their studies by chance.',
@@ -156,7 +156,7 @@ const T = {
     left: (k, n) => `${k} of ${n} selected`, write: 'Write your answer here…', fix: 'Some answers are missing, they are outlined in red.',
     errNet: 'Sending failed. Check your connection and try again: your answers are saved on this phone.', errMany: 'Too many answers sent from this connection today. Please try again tomorrow.',
     doneT: 'Thank you so much!', doneP: 'Your answers have arrived. They will help thousands of young people choose better.',
-    share: 'Share the survey on WhatsApp', shareMsg: 'Did you choose your field without really knowing? Share what you were missing after high school to help younger students choose better. SYX Africa survey, 6 minutes, anonymous:',
+    share: 'Share the survey on WhatsApp', shareMsg: 'Did you choose your field without really knowing? Share what you were missing after high school to help younger students choose better. SYX Africa survey, 7 minutes, anonymous:',
     l1: 'Take the aptitude test', l1s: 'Find the fields that suit you.', l2: 'See scholarships', l2s: 'Scholarships with the official link for each offer.',
     l3: 'Create my free account', l3s: 'Save favourites and get alerts.', again: 'You already answered on this phone. Thank you!', againB: 'Answer for someone else'}
 };
@@ -204,7 +204,7 @@ function drawHome() {
   const started = Object.keys(A).length > 0 && !done;
   $('#screen').innerHTML = `
     <section class="hero"><div class="tx"><span class="kick">${t('kick')}</span><h1>${t('title')}</h1><p>${t('lead')}</p></div></section>
-    <div class="facts"><div><b>6</b><span>${t('f1')}</span></div><div><b>${allQ().filter(q => !q.si).length}</b><span>${t('f2')}</span></div><div><b>${t('anon')}</b><span>${t('f3')}</span></div></div>
+    <div class="facts"><div><b>7</b><span>${t('f1')}</span></div><div><b>${allQ().filter(q => !q.si).length}</b><span>${t('f2')}</span></div><div><b>${t('anon')}</b><span>${t('f3')}</span></div></div>
     ${done ? `<div class="why"><p><b>${t('again')}</b></p></div>` : ''}
     <div class="why"><h2>${t('whyT')}</h2><p>${t('why1')}</p><p>${t('why3')}</p><p>${t('why2')}</p></div>
     <p class="small">${t('consent')}</p>

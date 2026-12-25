@@ -277,6 +277,118 @@
    ]
   },
   {
+   "id": "ecole",
+   "fr": "Ton école",
+   "en": "Your school",
+   "intro_fr": "Parle-nous de l'école, de l'université ou du centre de formation où tu étudies (ou de ta dernière école). Tes réponses nous aident à repérer les écoles qui manquent encore sur SYX Africa. Tout est facultatif.",
+   "intro_en": "Tell us about the school, university or training centre where you study (or your last one). Your answers help us find schools still missing from SYX Africa. Everything is optional.",
+   "questions": [
+    {
+     "id": "q23",
+     "type": "short",
+     "req": false,
+     "fr": "Nom de ton école ou université",
+     "en": "Name of your school or university",
+     "aide_fr": "Le nom complet si possible, par exemple : Université de N'Djamena, ISM Dakar…",
+     "aide_en": "The full name if possible, for example: University of Ghana, ISM Dakar…"
+    },
+    {
+     "id": "q24",
+     "type": "short",
+     "req": false,
+     "fr": "Dans quelle ville se trouve-t-elle ?",
+     "en": "Which city is it in?"
+    },
+    {
+     "id": "q25",
+     "type": "radio",
+     "req": false,
+     "fr": "Est-ce une école publique ou privée ?",
+     "en": "Is it a public or private school?",
+     "options": [
+      {
+       "v": "public",
+       "fr": "Publique",
+       "en": "Public"
+      },
+      {
+       "v": "prive",
+       "fr": "Privée",
+       "en": "Private"
+      },
+      {
+       "v": "nsp",
+       "fr": "Je ne sais pas",
+       "en": "I don't know"
+      }
+     ]
+    },
+    {
+     "id": "q26",
+     "type": "check",
+     "req": false,
+     "fr": "Dans quels domaines ton école forme-t-elle ?",
+     "en": "Which fields does your school teach?",
+     "options": [
+      {
+       "v": "sante",
+       "fr": "Santé",
+       "en": "Health"
+      },
+      {
+       "v": "sciences",
+       "fr": "Sciences et ingénierie",
+       "en": "Science and engineering"
+      },
+      {
+       "v": "numerique",
+       "fr": "Informatique et numérique",
+       "en": "IT and digital"
+      },
+      {
+       "v": "gestion",
+       "fr": "Gestion, commerce, économie",
+       "en": "Business and economics"
+      },
+      {
+       "v": "droit",
+       "fr": "Droit et sciences politiques",
+       "en": "Law and political science"
+      },
+      {
+       "v": "lettres",
+       "fr": "Lettres, langues, sciences sociales",
+       "en": "Humanities and social sciences"
+      },
+      {
+       "v": "agriculture",
+       "fr": "Agriculture et environnement",
+       "en": "Agriculture and environment"
+      },
+      {
+       "v": "enseignement",
+       "fr": "Enseignement",
+       "en": "Teaching"
+      },
+      {
+       "v": "autre",
+       "fr": "Autre",
+       "en": "Other"
+      }
+     ]
+    },
+    {
+     "id": "q27",
+     "type": "text",
+     "req": false,
+     "fr": "Décris ton école en quelques mots",
+     "en": "Describe your school in a few words",
+     "aide_fr": "Les formations proposées, les diplômes, les frais, ce que tu en penses, ce que les futurs étudiants doivent savoir…",
+     "aide_en": "Programmes offered, degrees, fees, what you think of it, what future students should know…"
+    }
+   ]
+  },
+  {
    "id": "orientation",
    "fr": "Ton profil d'orientation",
    "en": "Your guidance profile",
