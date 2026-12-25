@@ -18,7 +18,10 @@ const SCRIPT = /curl\/|wget\/|python|scrapy|go-http-client|node-fetch|axios|undi
 // « Cubot » est une marque de téléphones : ce n'est pas un robot.
 const GENERIQUE = /(?<!cu)bot\b|crawler|spider|slurp|scraper/i;
 
-export const estScript = ua => !ua || SCRIPT.test(ua) || AUTOMATE.test(ua);
+// Pour les formulaires : Electron n'est pas écarté, car de vraies applications l'utilisent (Claude, Slack, Teams…)
+// et ouvrent les liens partagés dans leur propre fenêtre.
+const PILOTE = /headless|phantomjs|selenium|puppeteer|playwright/i;
+export const estScript = ua => !ua || SCRIPT.test(ua) || PILOTE.test(ua);
 
 /* Nom du robot, ou null si rien ne l'indique */
 export const nomRobot = (ua, automate) => {
