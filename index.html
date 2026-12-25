@@ -1666,6 +1666,26 @@ body.lite .rb .rb-lg{display:none}
 .rb .rb-f .fiab{margin:0;padding:0;background:none;border-radius:0;font-size:13.5px;font-weight:600;color:#5b677d}.rb .rb-f .fiab-v{color:#13693c}.rb .rb-f .fiab-old,.rb .rb-f .fiab-s{color:#7a5600}
 .rb .fiche,.rb .fiche[open]{border:0;background:none;padding:0;margin-top:6px}.rb .fiche summary{background:none;padding:0;margin:0;border-radius:0;font-size:14.5px;font-weight:600;color:#14408f}.rb .fiche summary:hover{background:none;text-decoration:underline}
 @media(max-width:899px){.list>.row.rb.ec{grid-template-columns:minmax(0,1fr)}}
+/* accueil : carte d'Afrique et mur des logos */
+.caf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:12px 40px;align-items:center;margin-top:22px;padding:26px 34px;background:#0c1d42;color:#fff;border-radius:16px;overflow:hidden}
+.caf h2{margin:0 0 8px;color:#fff;font-size:clamp(25px,2.7vw,34px);line-height:1.12}.caf-p{margin:0 0 18px;color:#c3cee3;font-size:16.5px;max-width:42ch}
+.lead .caf select{width:100%;max-width:330px;min-height:46px;padding:0 12px;border:0;border-radius:8px;color:#102653;font:inherit;font-size:16px}
+.caf-r{min-height:212px;padding-top:20px;scroll-margin-bottom:84px}.caf-r .n{display:flex;align-items:center;gap:12px;margin:0 0 12px;font-weight:800;font-size:23px;line-height:1.15}.caf-r .flag{width:42px;height:auto;border-radius:3px}
+.caf-r ul{list-style:none;margin:0 0 18px;padding:0}.caf-r li{display:flex;align-items:baseline;gap:12px;padding:5px 0;color:#d7dfee;font-size:16px}.caf-r li b{min-width:2.1ch;color:#f0bd4a;font-size:27px;line-height:1;font-variant-numeric:tabular-nums;text-align:right}
+.caf-r a{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:8px;background:#DDA52B;color:#102653;font-weight:700;text-decoration:none}.caf-r a:hover{background:#ebb743}
+.lead .caf-m svg{display:block;width:100%;height:auto;max-height:470px;overflow:visible}
+.caf-m{min-height:300px}.caf-m [data-k]{fill:#1c3568;stroke:#0c1d42;stroke-width:1.1;stroke-linejoin:round;cursor:pointer;outline:0;transition:fill .55s ease}
+.caf-m .eh{fill:#1c3568;stroke:#6f82aa;stroke-width:1;stroke-dasharray:3 3}
+.caf-m .l{fill:#DDA52B}.caf-m .pt{stroke:none}.caf-m .hz{fill:transparent;stroke:none}
+.caf-m.pret [data-k]{transition:fill .18s ease}.caf-m.pret .l:hover{fill:#f3cb6c}.caf-m.ch .l{fill:#8d6f34}.caf-m.ch .l:hover{fill:#c99a3a}.caf-m.ch .l.s{fill:#ffd976;stroke:#fff;stroke-width:2}
+.mur{margin:26px 0 6px}.mur h2{margin:0 0 12px;font-size:17px;color:#3f4b61;font-family:inherit;font-weight:600;letter-spacing:0}
+.mur-v{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.mur-t{display:flex;width:max-content}.mur-t>div{display:flex;gap:14px;padding-right:14px}
+.mur-t span{display:flex;align-items:center;justify-content:center;width:92px;height:76px;background:#fff;border:1px solid #dfe5ee;border-radius:8px}.mur-t img{display:block;width:56px;height:56px;object-fit:contain}
+@media(prefers-reduced-motion:no-preference){.mur-t{animation:ntk 70s linear infinite}.mur-v:hover .mur-t{animation-play-state:paused}}
+@media(prefers-reduced-motion:reduce){.mur-v{overflow-x:auto}.caf-m [data-k]{transition:none!important}}
+body.lite .mur{display:none}body.lite .caf-m [data-k]{transition:none!important}
+@media(max-width:820px){.caf{grid-template-columns:minmax(0,1fr);padding:24px 18px}.caf-m{order:3}.caf-t{display:contents}.caf h2{order:0;margin-bottom:-4px}.caf-p{order:1;margin:0}.lead .caf select{order:2;max-width:none}.caf-r{order:4;min-height:196px;padding-top:8px}.caf-r a{width:100%;justify-content:center}.mur-t span{width:80px;height:68px}.mur-t img{width:50px;height:50px}}
 /* animations d'origine du site conservées sur les fiches : apparition, survol, point qui clignote */
 .rb .rb-t .hot::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.9;margin-right:7px;animation:ntp 1.2s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){.rb .rb-t .hot::before{animation:none}}
@@ -1722,6 +1742,16 @@ body.lite .rb .rb-lg{display:none}
    <select id="hp"></select>
    <button class="btn" type="submit"><span class="fr">Rechercher</span><span class="en">Search</span></button>
   </form></div>
+  <div class="w hrow"><section class="caf" id="caf" aria-labelledby="caf-h">
+   <div class="caf-t">
+    <h2 id="caf-h"><span class="fr">Touchez votre pays</span><span class="en">Tap your country</span></h2>
+    <p class="caf-p"><span class="fr">La carte vous montre les bourses ouvertes à vos compatriotes et les écoles recensées chez vous.</span><span class="en">The map shows the scholarships open to people from your country and the schools listed there.</span></p>
+    <label class="sr" for="caf-s">Votre pays / Your country</label><select id="caf-s"></select>
+    <div class="caf-r" id="caf-r" aria-live="polite"></div>
+   </div>
+   <div class="caf-m" id="caf-m"></div>
+  </section></div>
+  <div class="w hrow"><section class="mur" id="mur" aria-labelledby="mur-h" hidden><h2 id="mur-h"><span class="fr">Des opportunités proposées par</span><span class="en">Opportunities offered by</span></h2><div class="mur-v"><div class="mur-t" id="mur-t"></div></div></section></div>
   <div class="w hrow hcards">
     <div class="hcard">
      <p class="hk"><span class="fr">Prochaines clôtures</span><span class="en">Closing next</span></p>
@@ -4755,6 +4785,48 @@ const drawPays = () => {
     `<h2 style="margin-top:40px">${en ? 'Job and internship searches for this country' : 'Recherches d’emplois et de stages pour ce pays'}</h2><div class="jl">${JOBLINKS.map(([n, d, f]) => `<a href="${esc(f('', cn))}" target="_blank" rel="noopener"><b>${esc(T(n))} →</b><span>${esc(T(d))}</span></a>`).join('')}</div>`;
 };
 const FOOTX = {explore: ['bourses', 'ecoles', 'emplois', 'formations', 'concours', 'fellowships', 'entreprendre', 'agriculture', 'actualites'], tools: ['aide', 'eligibilite', 'parcours', 'preparer', 'favoris', 'candidatures', 'gagnants', 'premium', 'pays', 'etranger', 'guides', 'ressources', 'assistant', 'alertes'], about: ['apropos', 'compte', 'organisations', 'verification', 'charte', 'resultats', 'signaler', 'ambassadeurs', 'reglement', 'participer', 'sponsors', 'devenir-sponsor', 'contact']};
+/* accueil : carte d'Afrique (contours dans data/carte-afrique.json, chargés à l'approche) et mur des logos */
+let cafD = null, cafK = '', cafGo = 0;
+const MUR = ['mastercard-foundation', 'daad', 'chevening', 'banque-mondiale', 'union-europeenne', 'gates-cambridge', 'fulbright', 'turkiye-burslari', 'study-in-japan', 'isdb', 'commonwealth-scholarships', 'pau', 'ares', 'aims', 'mandela-rhodes', 'stipendium-hungaricum', 'senghor', 'study-in-korea', 'uemoa', 'amci', 'csc', 'rhodes', 'yale'];
+const cafShow = () => {
+  const en = lang === 'en', out = $('#caf-r'), m = $('#caf-m'); if (!out) return;
+  m.querySelectorAll('.s').forEach(e => e.classList.remove('s')); m.classList.toggle('ch', !!cafK);
+  if (!cafK) { out.innerHTML = ''; return; }
+  const p = m.querySelector(`[data-k="${cafK}"]`); if (p) { p.classList.add('s'); p.parentNode.appendChild(p); }
+  const nm = paysName(cafK), own = BOURSES.filter(b => !b.closed && b.pays && b.pays.includes(cafK)).length, tous = BOURSES.filter(b => !b.closed && !b.pays).length;
+  const ec = ecState === 2 ? ECOLES.filter(e => e.pays === cafK).length : (cafD && cafD.ecoles[cafK]) || 0;
+  const li = (n, a, b) => n ? `<li><b>${n}</b><span>${n > 1 ? b : a}</span></li>` : '';
+  out.innerHTML = `<p class="n">${flag(cafK)}<span>${esc(T(nm))}</span></p><ul>${en ? li(tous, 'scholarship open to all of Africa', 'scholarships open to all of Africa') + li(own, 'more for a list of countries including yours', 'more for a list of countries including yours') + li(ec, 'school or university listed', 'schools and universities listed') : li(tous, "bourse ouverte à toute l'Afrique", "bourses ouvertes à toute l'Afrique") + li(own, 'de plus, réservée à une liste de pays dont le vôtre', 'de plus, réservées à une liste de pays dont le vôtre') + li(ec, 'école ou université recensée', 'écoles et universités recensées')}</ul><a href="#pays" data-cp="${cafK}">${en ? 'See everything for my country' : 'Voir tout pour mon pays'}</a>`;
+};
+const cafLight = () => {
+  const m = $('#caf-m'), e = [...m.querySelectorAll('[data-k]')]; if (!e.length || cafGo !== 1) return; cafGo = 2;
+  if (RM || document.body.classList.contains('lite')) { e.forEach(x => x.classList.add('l')); m.classList.add('pret'); return; }
+  e.sort((a, b) => b.dataset.y - a.dataset.y).forEach((x, i) => setTimeout(() => x.classList.add('l'), 150 + i * 42)); setTimeout(() => m.classList.add('pret'), 150 + e.length * 42 + 600);
+};
+const cafMap = () => {
+  const m = $('#caf-m'), P = cafD.pays, a = k => `data-k="${k}" data-y="${P[k].y || P[k].p[1]}"`;
+  m.innerHTML = `<svg viewBox="0 0 600 640" aria-hidden="true">${Object.keys(P).map(k => k === 'EH' ? `<path class="eh" d="${P[k].d}"/>` : P[k].d ? `<path ${a(k)} d="${P[k].d}"><title>${esc(T(paysName(k)))}</title></path>` : `<g ${a(k)}><circle class="hz" cx="${P[k].p[0]}" cy="${P[k].p[1]}" r="17"/><circle class="pt" cx="${P[k].p[0]}" cy="${P[k].p[1]}" r="5"/><title>${esc(T(paysName(k)))}</title></g>`).join('')}</svg>`;
+  const v = m.firstElementChild; try { const b = v.getBBox(); if (b.width) v.setAttribute('viewBox', [b.x - 4, b.y - 4, b.width + 8, b.height + 8].map(Math.round).join(' ')); } catch (e) {}
+};
+const drawCarte = () => {
+  const sel = $('#caf-s'); if (!sel) return; const en = lang === 'en';
+  sel.innerHTML = `<option value="">${en ? 'Or choose from the list' : 'Ou choisissez dans la liste'}</option>` + PAYS.filter(p => p[0] !== 'XX').map(([k, n]) => `<option value="${k}"${k === cafK ? ' selected' : ''}>${esc(T(n))}</option>`).join('');
+  if (cafD) $('#caf-m').querySelectorAll('[data-k] title').forEach(t => { t.textContent = T(paysName(t.parentNode.dataset.k)); });
+  cafShow();
+};
+const drawMur = () => {
+  if (!$('#mur-t').firstChild) { const h = MUR.map(x => [x, BOURSES.find(b => b.logo && b.logo.endsWith('/' + x + '.webp'))]).filter(x => x[1]).map(([x, b]) => `<span><img src="${esc(b.logo)}" alt="" width="56" height="56" decoding="async"></span>`).join(''); if (h) { $('#mur-t').innerHTML = `<div>${h}</div><div aria-hidden="true">${h}</div>`; $('#mur').hidden = false; } }
+};
+const cafPick = k => { cafK = k; $('#caf-s').value = k; cafShow(); const o = $('#caf-r'); if (k && o.getBoundingClientRect().bottom > innerHeight - 70) o.scrollIntoView({block: 'end', behavior: RM ? 'auto' : 'smooth'}); };
+const cafInit = () => {
+  const box = $('#caf'); if (!box) return;
+  $('#caf-s').addEventListener('change', e => cafPick(e.target.value));
+  $('#caf-m').addEventListener('click', e => { const p = e.target.closest('[data-k]'); if (p) cafPick(p.dataset.k); });
+  const load = () => { if (load.f) return; load.f = 1; if (!document.body.classList.contains('lite')) drawMur(); fetch('data/carte-afrique.json').then(r => r.json()).then(d => { cafD = d; cafMap(); if (cafK) cafShow(); requestAnimationFrame(() => requestAnimationFrame(cafLight)); }).catch(() => { box.style.gridTemplateColumns = 'minmax(0,1fr)'; $('#caf-m').hidden = true; }); };
+  if (!('IntersectionObserver' in window)) { cafGo = 1; load(); return; }
+  new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { o.disconnect(); load(); } }, {rootMargin: '500px'}).observe(box);
+  new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { o.disconnect(); cafGo = 1; cafLight(); } }, {threshold: .35}).observe($('#caf-m'));
+};
 const drawFoot = () => {
   const li = ids => ids.map(id => `<li><a href="#${id}">${esc(pname(id))}</a></li>`).join('');
   $('#ft-exp').innerHTML = li(FOOTX.explore);
@@ -4768,7 +4840,7 @@ const render = () => {
   try { sortPays(); } catch (e) {}
   document.body.classList.toggle('L-en', lang === 'en');
   $('#nav').innerHTML = PAGES.map(([id, t]) => `<a href="#${id}" data-p="${id}">${esc(T(t))}</a>`).join('');
-  drawFoot(); try { drawTiers(); } catch (e) {} try { drawAP(); } catch (e) {} if (typeof drawTick === 'function' && $('#tick-tr')) try { drawTick(); } catch (e) {} try { drawHero(); } catch (e) {} try { drawFav(); } catch (e) {} try { drawPrep(); drawTraj(false); } catch (e) {} try { drawResults(); } catch (e) {} try { drawApps(); } catch (e) {} try { drawGagnants(); } catch (e) {}
+  drawFoot(); try { drawTiers(); } catch (e) {} try { drawAP(); } catch (e) {} if (typeof drawTick === 'function' && $('#tick-tr')) try { drawTick(); } catch (e) {} try { drawHero(); } catch (e) {} try { drawCarte(); } catch (e) {} try { drawFav(); } catch (e) {} try { drawPrep(); drawTraj(false); } catch (e) {} try { drawResults(); } catch (e) {} try { drawApps(); } catch (e) {} try { drawGagnants(); } catch (e) {}
   { const en = lang === 'en', nf = FORMATIONS.length, ne = (ECOLES.length || ECOLES_N); $('#ab-figs').innerHTML = [[BOURSES.length, en ? 'scholarships listed with their source' : 'bourses avec leur source'], [nf, en ? 'free courses' : 'formations gratuites'], [ne, en ? 'schools and universities' : 'écoles et universités'], [PAYS.length - 1, en ? 'African countries covered' : 'pays africains couverts'], ['100 %', en ? 'free, no sign-up' : 'gratuit, sans inscription']].map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join(''); }
   $('#maj').textContent = T(MAJ);
   $('#fpays').innerHTML = `<option value="">${lang === 'en' ? 'All countries' : 'Tous les pays'}</option>` + PAYS.map(([c, n]) => `<option value="${c}"${c === pays ? ' selected' : ''}>${esc(T(n))}</option>`).join('');
@@ -5769,7 +5841,7 @@ document.addEventListener('click', e => { if (e.target.closest('#plan-pdf')) pla
 try { drawFav(); } catch (e) {}
 try { drawPrep(); drawTraj(false); } catch (e) {} try { drawResults(); } catch (e) {} try { drawApps(); } catch (e) {} try { drawGagnants(); } catch (e) {}
 $('#trf').addEventListener('submit', e => { e.preventDefault(); drawTraj(true); }); $('#tr-goal').addEventListener('change', () => drawTraj(true)); $('#tr-niv').addEventListener('change', () => drawTraj(true)); $('#tr-pays').addEventListener('change', () => drawTraj(true)); $('#tr-proj').addEventListener('change', () => drawTraj(true)); $('#tr-serie').addEventListener('change', () => drawTraj(true));
-drawHero(); drawTick(); reveal();
+drawHero(); drawTick(); reveal(); drawCarte(); cafInit();
 if (window.claude && window.claude.use) window.claude.use('sample').then(s => { if (s) { ai = s; $('#ai-mode').textContent = T(UI.modeA); } }).catch(() => {});
 /* Site hébergé : l'assistant intelligent passe par la fonction du serveur /api/assistant (clé AI_API_KEY côté hébergeur). */
 if (!window.claude && isHosted()) fetch('api/assistant', {cache: 'no-store'}).then(r => r.ok ? r.json() : null).then(j => {
