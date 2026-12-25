@@ -16,7 +16,7 @@ export async function onRequestPost({request, env}) {
 
   const ip = request.headers.get('cf-connecting-ip') || '';
   const t = now(), hits = (ipHits.get(ip) || []).filter(x => t - x < 3600e3);
-  if (hits.length >= 12) return json({erreur: 'trop'}, 429);
+  if (hits.length >= 60) return json({erreur: 'trop'}, 429);
   hits.push(t); ipHits.set(ip, hits); if (ipHits.size > 5000) ipHits.clear();
 
   await ensure(env.DB);
