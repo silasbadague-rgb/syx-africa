@@ -26,7 +26,8 @@ export const ageOdd = r => ({moins16: ['licence', 'master', 'diplome'], '16-18':
 export const cleanAnswers = (Q, raw) => {
   const out = {}, missing = [];
   // Une question liée à une autre réponse (« si ») n'est posée, et donc obligatoire, que si cette réponse est donnée
-  const shown = q => !q.si || Object.entries(q.si).some(([k, v]) => Array.isArray(v) ? v.includes(raw && raw[k]) : (raw && raw[k]) === v);
+  const R = raw || {}, match = c => Object.entries(c).some(([k, v]) => Array.isArray(v) ? v.includes(R[k]) : R[k] === v);
+  const shown = q => (!q.si || match(q.si)) && !(q.sauf && match(q.sauf));
   for (const q of Q.sections.flatMap(s => s.questions)) {
     if (!shown(q)) continue;
     const v = raw ? raw[q.id] : undefined, ok = (q.options || []).map(o => o.v);

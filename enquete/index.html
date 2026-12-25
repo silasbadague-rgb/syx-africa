@@ -140,7 +140,7 @@ const T = {
     start: 'Commencer', resume: 'Reprendre où j\'en étais', restart: 'Recommencer', next: 'Suivant', back: 'Retour', send: 'Envoyer mes réponses', sending: 'Envoi…',
     part: (i, n) => `Partie ${i} sur ${n}`, req: 'Réponds à cette question pour continuer.', fmt: 'Vérifie ce champ : indique au moins un e-mail ou un numéro WhatsApp valide.', choose: 'Choisis…', upto: n => `Jusqu'à ${n} choix`, many: 'Plusieurs réponses possibles',
     left: (k, n) => `${k} sur ${n} choisis`, write: 'Écris ta réponse ici…', fix: 'Il manque quelques réponses, elles sont encadrées en rouge.', odd: 'Ton âge et ta situation vont rarement ensemble. Peux-tu vérifier ? Si c\'est bien ton cas, pas de souci, continue.', oddFix: 'Je corrige', oddOk: 'Oui, c\'est bien ça',
-    errNet: 'L\'envoi n\'a pas marché. Vérifie ta connexion et réessaie : tes réponses sont gardées sur ce téléphone.', errMany: 'Trop de réponses envoyées depuis cette connexion aujourd\'hui. Réessaie demain.',
+    errNet: 'L\'envoi n\'a pas marché. Vérifie ta connexion et réessaie : tes réponses sont gardées sur ce téléphone.', errMany: 'Trop de réponses envoyées depuis cette connexion aujourd\'hui. Réessaie demain.', errSrv: c => `Le site n'a pas pu enregistrer tes réponses (code ${c}). Ce n'est pas ta connexion. Tes réponses sont gardées sur ce téléphone : réessaie dans quelques minutes.`, errMiss: n => `Il manque ${n > 1 ? n + ' réponses obligatoires' : 'une réponse obligatoire'}. Nous t'y avons ramené : elle${n > 1 ? 's sont encadrées' : ' est encadrée'} en rouge.`,
     doneT: 'Merci beaucoup !', doneP: 'Tes réponses sont bien arrivées. Elles vont aider des milliers de jeunes à mieux choisir.',
     share: 'Partager l\'enquête sur WhatsApp', shareMsg: 'Tu as choisi ta filière sans vraiment savoir ? Raconte ce qui t\'a manqué après le bac et dans tes études pour aider les plus jeunes à mieux choisir. Enquête SYX Africa, 6 à 9 minutes, anonyme :',
     l1: 'Faire le test d\'orientation', l1s: 'Découvre les filières qui te ressemblent.', l2: 'Voir les bourses', l2s: 'Des bourses avec le lien officiel de chaque offre.',
@@ -154,7 +154,7 @@ const T = {
     start: 'Start', resume: 'Continue where I left off', restart: 'Start again', next: 'Next', back: 'Back', send: 'Send my answers', sending: 'Sending…',
     part: (i, n) => `Part ${i} of ${n}`, req: 'Please answer this question to continue.', fmt: 'Check this field: give at least one valid email or WhatsApp number.', choose: 'Choose…', upto: n => `Up to ${n} choices`, many: 'Several answers possible',
     left: (k, n) => `${k} of ${n} selected`, write: 'Write your answer here…', fix: 'Some answers are missing, they are outlined in red.', odd: 'Your age and situation rarely go together. Could you check? If it\'s really your case, no problem, carry on.', oddFix: 'Let me fix it', oddOk: 'Yes, that\'s right',
-    errNet: 'Sending failed. Check your connection and try again: your answers are saved on this phone.', errMany: 'Too many answers sent from this connection today. Please try again tomorrow.',
+    errNet: 'Sending failed. Check your connection and try again: your answers are saved on this phone.', errMany: 'Too many answers sent from this connection today. Please try again tomorrow.', errSrv: c => `The site could not save your answers (code ${c}). It is not your connection. Your answers are saved on this phone: please try again in a few minutes.`, errMiss: n => `${n > 1 ? n + ' required answers are' : 'A required answer is'} missing. We took you back to ${n > 1 ? 'them' : 'it'}: outlined in red.`,
     doneT: 'Thank you so much!', doneP: 'Your answers have arrived. They will help thousands of young people choose better.',
     share: 'Share the survey on WhatsApp', shareMsg: 'Did you choose your field without really knowing? Share what you were missing after high school and during your studies to help younger students choose better. SYX Africa survey, 6 to 9 minutes, anonymous:',
     l1: 'Take the aptitude test', l1s: 'Find the fields that suit you.', l2: 'See scholarships', l2s: 'Scholarships with the official link for each offer.',
@@ -173,7 +173,9 @@ if (params.get('lang') === 'en' || params.get('lang') === 'fr') L = params.get('
 const t = k => T[L][k];
 const allQ = () => Q.sections.flatMap(s => s.questions);
 const num = id => allQ().findIndex(q => q.id === id) + 1;
-const visible = q => !q.si || Object.entries(q.si).some(([k, v]) => Array.isArray(v) ? v.includes(A[k]) : A[k] === v);
+// si : posée si une des réponses correspond ; sauf : jamais posée si une des réponses correspond (par exemple selon l'âge)
+const match = (c, R) => Object.entries(c).some(([k, v]) => Array.isArray(v) ? v.includes(R[k]) : R[k] === v);
+const visible = q => (!q.si || match(q.si, A)) && !(q.sauf && match(q.sauf, A));
 // Parties posées à cette personne : une partie dont toutes les questions dépendent d'une autre réponse est sautée
 const secs = () => Q.sections.filter(s => s.questions.some(visible));
 // Même règle que le serveur (functions/api/enquete.js) : âge et situation qui vont rarement ensemble
@@ -276,8 +278,10 @@ function drawSection() {
       if (q.id === 'q37' || q.id === 'q2') delete A.__ageOk;
       if (answered(q)) document.getElementById('q-' + q.id).classList.remove('err');
       // Questions qui dépendent d'une autre réponse (contact)
-      s.questions.filter(x => x.si).forEach(x => { document.getElementById('q-' + x.id).hidden = !visible(x); });
+      s.questions.filter(x => x.si || x.sauf).forEach(x => { document.getElementById('q-' + x.id).hidden = !visible(x); });
       save();
+      // La situation et l'âge changent les questions et leurs textes : on redessine la page, sans bouger
+      if (q.id === 'q2' || q.id === 'q37') { const y = scrollY; draw(); scrollTo({top: y}); }
     };
     el.addEventListener(el.tagName === 'TEXTAREA' || el.classList.contains('short') ? 'input' : 'change', upd);
   });
@@ -285,6 +289,20 @@ function drawSection() {
 }
 
 function go(i) { S = i; draw(); }
+
+// Réponses obligatoires manquantes dans tout le questionnaire (par exemple une question ajoutée depuis le début du brouillon)
+const missAll = () => allQ().filter(q => visible(q) && q.req && !answered(q)).map(q => q.id);
+// Ramène la personne à la première partie où il manque une réponse, et encadre ce qui manque
+function showMiss(ids) {
+  const i = secs().findIndex(s => s.questions.some(q => ids.includes(q.id)));
+  if (i < 0) return false;
+  go(i);
+  secs()[i].questions.forEach(q => { const el = document.getElementById('q-' + q.id); if (el) el.classList.toggle('err', ids.includes(q.id)); });
+  $('#alert').innerHTML = `<div class="alert">${t('errMiss')(ids.length)}</div>`;
+  const first = secs()[i].questions.find(q => ids.includes(q.id));
+  document.getElementById('q-' + first.id).scrollIntoView({behavior: 'smooth', block: 'center'});
+  return true;
+}
 
 $('#back').onclick = () => go(S - 1);
 $('#next').onclick = async () => {
@@ -308,18 +326,20 @@ $('#next').onclick = async () => {
   }
   if (S < secs().length - 1) return go(S + 1);
   // Envoi
+  const before = missAll(); if (before.length && showMiss(before)) return;
   const b = $('#next'); b.disabled = true; b.textContent = t('sending');
   const rep = {...A}; allQ().forEach(q => { if (!visible(q)) delete rep[q.id]; });
+  let r;
   try {
-    const r = await fetch('../api/enquete', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({langue: L, reponses: rep, site: ($('#site') || {}).value || ''})});
-    if (r.status === 429) throw new Error('trop');
-    if (!r.ok) throw new Error('net');
-    const end = secs().length; done = true; A = {}; save(); go(end);
-  } catch (e) {
-    b.disabled = false; b.textContent = t('send');
-    $('#alert').innerHTML = `<div class="alert">${e.message === 'trop' ? t('errMany') : t('errNet')}</div>`;
-    $('#alert').scrollIntoView({behavior: 'smooth', block: 'center'});
-  }
+    r = await fetch('../api/enquete', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({langue: L, reponses: rep, site: ($('#site') || {}).value || ''})});
+  } catch (e) { r = null; } // pas de réponse du tout : vraie coupure de connexion
+  if (r && r.ok) { const end = secs().length; done = true; A = {}; save(); go(end); return; }
+  b.disabled = false; b.textContent = t('send');
+  let j = {}; if (r) try { j = await r.json(); } catch (e) {}
+  if (r && r.status === 400 && j.erreur === 'champs' && Array.isArray(j.manque) && showMiss(j.manque)) return;
+  const msg = !r ? t('errNet') : r.status === 429 ? t('errMany') : t('errSrv')(r.status + (j.erreur ? ' ' + j.erreur : ''));
+  $('#alert').innerHTML = `<div class="alert">${msg}</div>`;
+  $('#alert').scrollIntoView({behavior: 'smooth', block: 'center'});
 };
 
 function drawDone() {
