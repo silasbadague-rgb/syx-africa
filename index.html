@@ -1693,6 +1693,9 @@ body.lite .rb .rb-lg{display:none}
 @media(prefers-reduced-motion:no-preference){.mur-t{animation:ntk 70s linear infinite}.mur-v:hover .mur-t{animation-play-state:paused}}
 @media(prefers-reduced-motion:reduce){.mur-v{overflow-x:auto}.caf-m [data-k]{transition:none!important}}
 body.lite .mur{display:none}body.lite .caf-m [data-k]{transition:none!important}
+/* carte : bleu océan */
+.caf{background:radial-gradient(circle at 74% 46%,#4f9ad6 0,#2f7bbd 45%,#1f64a3 100%)}.caf-p{color:#eaf4fd}.caf-r li{color:#f1f7fd}.caf-r li b{color:#ffd76f}
+.caf-m .fd{fill:#7db5e0;fill-opacity:.5;stroke:#cfe6f8;stroke-opacity:.5}.caf-m .gr{stroke:#fff;stroke-opacity:.12}.caf-m .co{stroke:#d9eeff}.caf-m [data-k]{fill:#1f5c98;stroke:#174a7d}.caf-m .eh{fill:#5a9bd0;stroke:#dcecf9}.caf-m .l{fill:#f0bb45}.caf-m.pret .l:hover{fill:#ffd87a}.caf-m.ch .l{fill:#c69c4c}.caf-m.ch .l:hover{fill:#dcae55}.caf-m.ch .l.s{fill:#ffe08a;stroke:#fff}.caf-m .me{fill:#e6f3fe;fill-opacity:.95}.caf-m .re{fill:#e6f3fe;fill-opacity:.8}.caf-m.ch .no{fill:#0f2347}.caf-m .no.mer,.caf-m.ch .no.mer{fill:#fff}.caf-m .of{stroke:#fff;stroke-opacity:.75}.caf-r .caf-sh{border-color:#fff}
 @media(max-width:820px){.caf{grid-template-columns:minmax(0,1fr);padding:24px 18px}.caf-m{order:3}.caf{scroll-margin-top:84px}.caf-t{display:contents}.caf-t>:not(.sr){position:relative;z-index:2}.caf h2{order:0;margin-bottom:-4px}.caf-p{order:1;margin:0}.lead .caf select{order:2;max-width:none}.caf-r{order:4;min-height:196px;padding-top:8px}.caf-r a,.caf-r .caf-sh{width:100%;justify-content:center}.mur-t span{width:80px;height:68px}.mur-t img{width:50px;height:50px}}
 /* animations d'origine du site conservées sur les fiches : apparition, survol, point qui clignote */
 .rb .rb-t .hot::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.9;margin-right:7px;animation:ntp 1.2s ease-in-out infinite}
@@ -4875,31 +4878,31 @@ const pcDraw = async (cv, k) => {
   const fT = getComputedStyle($('.hero h1') || document.querySelector('h1')).fontFamily, fB = getComputedStyle(document.body).fontFamily;
   try { await Promise.all([document.fonts.load(`800 90px ${fT}`), document.fonts.load(`700 40px ${fB}`), document.fonts.load(`500 40px ${fB}`)]); } catch (e) {}
   const [logo, dr] = await Promise.all([pcImg('logo-syx-africa-blanc.png'), pcImg('data:image/svg+xml,' + encodeURIComponent(FLAGS[k].replace('<svg ', '<svg width="640" height="480" ')))]);
-  const g = c.createRadialGradient(540, 930, 60, 540, 930, 1150); g.addColorStop(0, '#235aa6'); g.addColorStop(.42, '#163a74'); g.addColorStop(1, '#0a1a3c'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+  const g = c.createRadialGradient(540, 930, 60, 540, 930, 1150); g.addColorStop(0, '#58a3dd'); g.addColorStop(.42, '#2f7bbd'); g.addColorStop(1, '#1c5b96'); c.fillStyle = g; c.fillRect(0, 0, W, H);
   // carte
   const z = 1.58, ox = 540 - 312 * z, oy = 915 - 310 * z, p = d => new Path2D(d);
   c.save(); c.translate(ox, oy); c.scale(z, z); c.lineJoin = 'round';
-  if (cafD.grat) { c.strokeStyle = 'rgba(169,198,242,.12)'; c.lineWidth = .8; c.stroke(p(cafD.grat)); }
-  if (cafD.cote) for (const [w, o] of [[30, .06], [18, .1], [8, .16]]) { c.strokeStyle = `rgba(143,188,245,${o})`; c.lineWidth = w; c.stroke(p(cafD.cote)); }
-  if (cafD.fond) { c.fillStyle = 'rgba(36,73,127,.6)'; c.fill(p(cafD.fond)); }
+  if (cafD.grat) { c.strokeStyle = 'rgba(255,255,255,.14)'; c.lineWidth = .8; c.stroke(p(cafD.grat)); }
+  if (cafD.cote) for (const [w, o] of [[30, .06], [18, .1], [8, .16]]) { c.strokeStyle = `rgba(217,238,255,${o * 1.3})`; c.lineWidth = w; c.stroke(p(cafD.cote)); }
+  if (cafD.fond) { c.fillStyle = 'rgba(125,181,224,.5)'; c.fill(p(cafD.fond)); }
   const dot = (q, f, r) => { c.beginPath(); c.arc(q[0], q[1], r, 0, 7); c.fillStyle = f; c.fill(); };
-  c.strokeStyle = '#0e2450'; c.lineWidth = 1;
-  for (const x in P) { if (x === k) continue; if (P[x].d) { const q = p(P[x].d); c.fillStyle = x === 'EH' ? '#1c3568' : '#a57f35'; c.fill(q, 'evenodd'); c.stroke(q); } else dot(P[x].p, '#a57f35', 4.5); }
-  let m; if (P[k].d) { const q = p(P[k].d), t = document.createElementNS('http://www.w3.org/2000/svg', 'path'), sv = $('#caf-m svg'); c.shadowColor = 'rgba(255,217,118,.95)'; c.shadowBlur = 45; c.fillStyle = '#ffd976'; c.fill(q, 'evenodd'); c.shadowBlur = 0; c.strokeStyle = '#fff'; c.lineWidth = 2.6; c.stroke(q); t.setAttribute('d', P[k].d); sv.appendChild(t); const b = t.getBBox(); t.remove(); m = [b.x + b.width / 2, b.y + b.height / 2, Math.max(b.width, b.height)]; } else { dot(P[k].p, '#ffd976', 7); m = [...P[k].p, 10]; }
-  if (m[2] < 48) { c.strokeStyle = '#fff'; c.lineWidth = 3; c.beginPath(); c.arc(m[0], m[1], Math.max(22, m[2] / 2 + 10), 0, 7); c.stroke(); }
+  c.strokeStyle = '#174a7d'; c.lineWidth = 1;
+  for (const x in P) { if (x === k) continue; if (P[x].d) { const q = p(P[x].d); c.fillStyle = x === 'EH' ? '#5a9bd0' : '#cfa24c'; c.fill(q, 'evenodd'); c.stroke(q); } else dot(P[x].p, '#cfa24c', 4.5); }
+  let m; if (P[k].d) { const q = p(P[k].d), t = document.createElementNS('http://www.w3.org/2000/svg', 'path'), sv = $('#caf-m svg'); c.shadowColor = 'rgba(255,240,180,.95)'; c.shadowBlur = 45; c.fillStyle = '#ffe08a'; c.fill(q, 'evenodd'); c.shadowBlur = 0; c.strokeStyle = '#ffffff'; c.lineWidth = 2.6; c.stroke(q); t.setAttribute('d', P[k].d); sv.appendChild(t); const b = t.getBBox(); t.remove(); m = [b.x + b.width / 2, b.y + b.height / 2, Math.max(b.width, b.height)]; } else { dot(P[k].p, '#ffe08a', 7); m = [...P[k].p, 10]; }
+  if (m[2] < 48) { c.strokeStyle = '#ffffff'; c.lineWidth = 3; c.beginPath(); c.arc(m[0], m[1], Math.max(22, m[2] / 2 + 10), 0, 7); c.stroke(); }
   c.restore();
   const v = (y0, y1, a, b) => { const q = c.createLinearGradient(0, y0, 0, y1); q.addColorStop(0, a); q.addColorStop(1, b); c.fillStyle = q; c.fillRect(0, Math.min(y0, y1), W, Math.abs(y1 - y0)); };
-  v(0, 560, 'rgba(10,26,60,.96)', 'rgba(10,26,60,0)'); v(1920, 1330, 'rgba(10,26,60,.98)', 'rgba(10,26,60,0)');
+  v(0, 560, 'rgba(24,84,140,.96)', 'rgba(24,84,140,0)'); v(1920, 1330, 'rgba(24,84,140,.98)', 'rgba(24,84,140,0)');
   // en-tête
   c.textBaseline = 'alphabetic'; c.textAlign = 'center';
-  { c.font = `800 50px ${fT}`; const w = c.measureText('SYX Africa').width, x = 540 - (w + 92) / 2; if (logo) c.drawImage(logo, x, 118, 74, 74); c.textAlign = 'left'; c.fillStyle = '#fff'; c.fillText('SYX Africa', x + 92, 172); }
+  { c.font = `800 50px ${fT}`; const w = c.measureText('SYX Africa').width, x = 540 - (w + 92) / 2; if (logo) c.drawImage(logo, x, 118, 74, 74); c.textAlign = 'left'; c.fillStyle = '#ffffff'; c.fillText('SYX Africa', x + 92, 172); }
   let f = 118; do { c.font = `800 ${f}px ${fT}`; f -= 4; } while (c.measureText(nom).width > 730 && f > 44);
   const tw = c.measureText(nom).width, fw = 132, x0 = 540 - (tw + fw + 34) / 2; c.save(); c.beginPath(); c.roundRect ? c.roundRect(x0, 262, fw, 99, 10) : c.rect(x0, 262, fw, 99); c.clip(); if (dr) c.drawImage(dr, x0, 262, fw, 99); c.restore();
-  c.textAlign = 'left'; c.fillStyle = '#fff'; c.fillText(nom, x0 + fw + 34, 312 + f * .36);
+  c.textAlign = 'left'; c.fillStyle = '#ffffff'; c.fillText(nom, x0 + fw + 34, 312 + f * .36);
   // chiffres
   const lig = [[n, en ? (n > 1 ? 'scholarships to explore' : 'scholarship to explore') : (n > 1 ? 'bourses à explorer' : 'bourse à explorer')]]; if (ec) lig.push([ec, en ? (ec > 1 ? 'schools and universities' : 'school or university') : (ec > 1 ? 'écoles et universités' : 'école ou université')]);
   let y = ec ? 1492 : 1540; c.font = `800 104px ${fT}`; const cw = Math.max(...lig.map(l => c.measureText(l[0]).width)); c.font = `600 46px ${fB}`; const lw = Math.max(...lig.map(l => c.measureText(l[1]).width)), lx = 540 - (cw + 30 + lw) / 2;
-  for (const [a, b] of lig) { c.font = `800 104px ${fT}`; c.fillStyle = '#f0bd4a'; c.textAlign = 'right'; c.fillText(a, lx + cw, y); c.font = `600 46px ${fB}`; c.fillStyle = '#fff'; c.textAlign = 'left'; c.fillText(b, lx + cw + 30, y - 14); y += 112; }
+  for (const [a, b] of lig) { c.font = `800 104px ${fT}`; c.fillStyle = '#ffd76f'; c.textAlign = 'right'; c.fillText(a, lx + cw, y); c.font = `600 46px ${fB}`; c.fillStyle = '#ffffff'; c.textAlign = 'left'; c.fillText(b, lx + cw + 30, y - 14); y += 112; }
   // invitation
   const q = en ? 'What about your country?' : 'Et ton pays ?'; c.font = `700 46px ${fB}`; const a = c.measureText(q).width; c.font = `800 46px ${fB}`; const b = c.measureText('syxafrica.com').width, pw = a + b + 24 + 90; c.fillStyle = '#DDA52B'; c.beginPath(); c.roundRect ? c.roundRect(540 - pw / 2, 1680, pw, 104, 16) : c.rect(540 - pw / 2, 1680, pw, 104); c.fill();
   c.fillStyle = '#102653'; c.font = `700 46px ${fB}`; c.fillText(q, 540 - pw / 2 + 45, 1748); c.font = `800 46px ${fB}`; c.fillText('syxafrica.com', 540 - pw / 2 + 45 + a + 24, 1748);
