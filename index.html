@@ -3227,6 +3227,7 @@ body.lite .mur{display:none}body.lite .caf-m [data-k]{transition:none!important}
     <label><span><span class="fr">Numéro WhatsApp, avec l'indicatif du pays</span><span class="en">WhatsApp number, with country code</span></span><input name="whatsapp" type="tel" required placeholder="+235 …" autocomplete="tel"></label>
     <label><span><span class="fr">E-mail</span><span class="en">Email</span></span><input name="email" type="email" autocomplete="email"></label>
     <label><span><span class="fr">Pays</span><span class="en">Country</span></span><select name="pays" id="pm-pays"></select></label>
+    <label><span><span class="fr">Votre niveau, pour trier vos alertes</span><span class="en">Your level, to sort your alerts</span></span><select name="niveau" id="pm-niv"><option value="">—</option><option>Lycée</option><option>Licence</option><option>Master</option><option>Doctorat</option></select></label>
     <label><span><span class="fr">Votre Mobile Money</span><span class="en">Your Mobile Money</span></span><select name="operateur" id="pm-op"></select></label>
     <label><span><span class="fr">Votre objectif (bourse visée, niveau, domaine)</span><span class="en">Your goal (target scholarship, level, field)</span></span><textarea name="objectif" rows="3" style="font:inherit;padding:10px 12px;border:1px solid var(--rule);border-radius:6px"></textarea></label>
     <label class="chk"><input type="checkbox" name="solidaire" value="oui" id="pm-sol"><span id="pm-soltxt"></span></label>
@@ -7002,6 +7003,7 @@ try { drawLex(); } catch (e) {}
   };
   const plan = () => (PM.formules || []).find(f => f.id === $('#pm-plan').value) || (PM.formules || [])[0];
   const updBtn = () => { const b = $('#pm-btn'); if (!b) return; const f = plan(), sol = $('#pm-sol').checked, m = mode();
+    const em = $('#pm-form [name=email]'); if (em) em.required = !!(f && f.id !== 'relecture' && !sol);
     const am = $('#pm-amt'); if (am) am.innerHTML = m === 'manuel' && f ? `${esc(L('Montant à envoyer', 'Amount to send'))} : <b>${esc(prix(f))}</b><br>` : '';
     b.textContent = sol ? L('Demander une place solidaire', 'Ask for a sponsored place') : m === 'preinscription' ? L('Me préinscrire', 'Pre-register') : m === 'lien' && f && safeUrl(f.lien_paiement) ? L(`Continuer vers le paiement (${prix(f)})`, `Continue to payment (${prix(f)})`) : L('Envoyer ma demande', 'Send my request'); };
 
@@ -7049,7 +7051,7 @@ try { drawLex(); } catch (e) {}
     const viaMail = () => sendMail(NOM + ', ' + subj, body, out, extra + (wa && m === 'manuel' && !sol ? ` <a href="https://wa.me/${wa}?text=${encodeURIComponent(subj + '\n' + body)}" target="_blank" rel="noopener">${L('Ou envoyer par WhatsApp', 'Or send by WhatsApp')}</a>` : ''));
     /* d'abord l'enregistrement dans l'espace fondateur (/admin > Revenus) ; sinon, envoi par e-mail comme avant */
     if (!isHosted()) return viaMail();
-    const payload = {nom: fd.get('nom'), email: fd.get('email'), telephone: fd.get('whatsapp'), formule: p ? p.id : '', pays: fd.get('pays'), message: [`objectif: ${fd.get('objectif') || ''}`, `operateur: ${fd.get('operateur') || ''}`, `solidaire: ${sol ? 'oui' : 'non'}`, `mode: ${sol ? 'place solidaire' : m}`, fd.get('reference') ? `reference: ${fd.get('reference')}` : ''].filter(Boolean).join('\n')};
+    const payload = {nom: fd.get('nom'), email: fd.get('email'), telephone: fd.get('whatsapp'), formule: p ? p.id : '', pays: fd.get('pays'), message: [`objectif: ${fd.get('objectif') || ''}`, fd.get('niveau') ? `niveau: ${fd.get('niveau')}` : '', `langue: ${lang}`, `operateur: ${fd.get('operateur') || ''}`, `solidaire: ${sol ? 'oui' : 'non'}`, `mode: ${sol ? 'place solidaire' : m}`, fd.get('reference') ? `reference: ${fd.get('reference')}` : ''].filter(Boolean).join('\n')};
     payload.formule_nom = p ? two(p, 'nom') : ''; payload.langue = lang;
     const btn = $('#pm-btn'), lbl = btn.textContent; btn.disabled = true; btn.textContent = L('Envoi en cours…', 'Sending…'); out.innerHTML = '';
     fetch('api/premium/preinscription', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify(payload)})
