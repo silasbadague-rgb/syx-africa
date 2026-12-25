@@ -1725,8 +1725,10 @@ function drawEnq() {
     const rows = opts.map(o => [o.fr, m.get(o.v) || 0]).filter(r => Q.type === 'scale' || Q.type !== 'select' || r[1]);
     if (Q.type !== 'scale') rows.sort((a, b) => b[1] - a[1]);
     const max = Math.max(1, ...rows.map(r => r[1]));
-    return `<div class="card alist ${wide ? 'wide' : ''}"><h3>${ico('i-chart')}${num(id)}. ${esc(Q.fr)}</h3><div class="sub">${Q.type === 'check' ? 'Plusieurs réponses possibles : le total dépasse 100 %.' : 'Une réponse par personne.'}</div>
-      <ol>${rows.map(([l, n]) => `<li><span>${esc(l)}<i class="eb"><i style="width:${(n / max * 100).toFixed(1)}%"></i></i></span><em>${nf(n)} · ${pct(n)} %</em></li>`).join('')}</ol></div>`;
+    // Pourcentages calculés sur les personnes qui ont répondu à cette question (certaines ne sont posées qu'aux étudiants)
+    const base = R.filter(x => x.r[id] !== undefined && !(Array.isArray(x.r[id]) && !x.r[id].length)).length, pq = n => base ? Math.round(n / base * 100) : 0;
+    return `<div class="card alist ${wide ? 'wide' : ''}"><h3>${ico('i-chart')}${num(id)}. ${esc(Q.fr)}</h3><div class="sub">${Q.si ? `Posée aux étudiants et diplômés : ${plural(base, 'réponse', 'réponses')}. ` : ''}${Q.type === 'check' ? 'Plusieurs réponses possibles : le total dépasse 100 %.' : 'Une réponse par personne.'}</div>
+      <ol>${rows.map(([l, n]) => `<li><span>${esc(l)}<i class="eb"><i style="width:${(n / max * 100).toFixed(1)}%"></i></i></span><em>${nf(n)} · ${pq(n)} %</em></li>`).join('')}</ol></div>`;
   };
   const num = id => Qs.findIndex(x => x.id === id) + 1;
   // Profils : chez les étudiants satisfaits (4 ou 5) qui referaient le même choix, ce qui revient le plus dans chaque domaine
@@ -1748,13 +1750,18 @@ function drawEnq() {
       <div class="card"><b>${pct(same)} %</b><span>referaient le même choix</span></div>
     </div>
     <div class="agrid">
+      ${(() => { const dist = id => { const Q = q(id); if (!Q) return ''; const m = count(id), b = R.filter(x => x.r[id] !== undefined).length;
+          return `<li><span><b>${esc({q1: 'Pays', q34: 'Genre', q35: 'Lieu de vie', q2: 'Situation', q36: 'Canal de réception'}[id])}</b><small>${b ? Q.options.map(o => [o.fr, m.get(o.v) || 0]).filter(r => r[1]).sort((x, y) => y[1] - x[1]).map(([l, n]) => `${esc(l)} ${Math.round(n / b * 100)} %`).join(' · ') : 'Pas encore de réponse.'}</small></span><em>${nf(b)}</em></li>`; };
+        return `<div class="card alist wide"><h3>${ico('i-users')}Qui a répondu</h3><div class="sub">Pour repérer les biais : si un groupe domine (un seul pays, surtout des garçons, surtout la capitale, un seul canal), partagez l'enquête là où il manque des réponses avant de tirer des conclusions.</div><ol>${['q1', 'q34', 'q35', 'q2', 'q36'].map(dist).join('')}</ol></div>`; })()}
       <div class="card alist wide"><h3>${ico('i-users')}Profils qui réussissent, par domaine</h3><div class="sub">Parmi les étudiants satisfaits (4 ou 5 sur 5) qui referaient le même choix : leurs matières et activités préférées, et ce qui compte pour eux. C'est la base des futurs profils du test d'orientation. Fiable à partir d'une dizaine de réponses par domaine.</div>
         <ol>${prof.map(p => `<li><span><b>${esc(p.o.fr)}</b><small>${p.g.length ? `Matières : ${esc(top(p.g, 'q5').join(', '))} · Aime : ${esc(top(p.g, 'q6').join(', '))} · Compte : ${esc(top(p.g, 'q7', 2).join(', '))}` : 'Pas encore d\'étudiant satisfait dans ce domaine.'}</small></span><em>${nf(p.g.length)} / ${nf(p.tot.length)} satisfaits</em></li>`).join('')}</ol></div>
-      ${['q13', 'q15', 'q10', 'q17', 'q16', 'q11', 'q12', 'q8', 'q9', 'q6', 'q5', 'q7', 'q2', 'q3', 'q4', 'q1', 'q18', 'q19'].map(id => card(id)).join('')}
+      ${['q13', 'q15', 'q28', 'q29', 'q10', 'q17', 'q16', 'q11', 'q12', 'q31', 'q30', 'q32', 'q8', 'q9', 'q6', 'q5', 'q7', 'q2', 'q3', 'q4', 'q1', 'q18', 'q19'].filter(id => q(id)).map(id => card(id)).join('')}
       ${enqEcoles(R)}
       ${enqPrevenir(R)}
       <div class="card alist wide"><h3>${ico('i-msg')}Ce qu'ils auraient aimé savoir après le bac</h3><div class="sub">Les réponses à la question 14, des plus récentes aux plus anciennes. Ne citez publiquement que celles marquées « citable ».</div>
         ${testis.map(x => `<div class="etm"><p>${esc(x.r.q14)}</p><small>${esc(eVal(q('q1'), x.r.q1))} · ${esc(eVal(q('q2'), x.r.q2))} · ${esc(eVal(q('q4'), x.r.q4))} · ${fmtD(new Date(x.cree_le), {day: 'numeric', month: 'short'})}</small><span class="etag ${x.r.q18 === 'non' ? 'no' : ''}">${permis[x.r.q18] || ''}</span>${x.r.q18 === 'prenom' && x.contact.prenom ? `<small> · ${esc(x.contact.prenom)}</small>` : ''}</div>`).join('')}</div>
+      ${(() => { const T = R.filter(x => x.r.q33).slice(0, 300); return q('q33') ? `<div class="card alist wide"><h3>${ico('i-msg')}Ce qu'ils auraient aimé savoir avant d'entrer dans le supérieur</h3><div class="sub">Les réponses à la question ${num('q33')}, des plus récentes aux plus anciennes. ${plural(T.length, 'réponse', 'réponses')}.</div>
+        ${T.length ? T.map(x => `<div class="etm"><p>${esc(x.r.q33)}</p><small>${esc(ePays(x.r.q1))} · ${esc(eVal(q('q2'), x.r.q2))} · ${esc(eVal(q('q4'), x.r.q4))} · ${fmtD(new Date(x.cree_le), {day: 'numeric', month: 'short'})}</small><span class="etag ${x.r.q18 === 'non' ? 'no' : ''}">${permis[x.r.q18] || ''}</span></div>`).join('') : '<p class="muted sm">Aucune réponse pour l\'instant.</p>'}</div>` : ''; })()}
       ${enqListe(R, q)}
     </div>`;
   enqBind();

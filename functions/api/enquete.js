@@ -22,7 +22,10 @@ export const questions = async (env, request) => {
 /* Garde seulement les réponses qui correspondent aux questions et à leurs options */
 export const cleanAnswers = (Q, raw) => {
   const out = {}, missing = [];
+  // Une question liée à une autre réponse (« si ») n'est posée, et donc obligatoire, que si cette réponse est donnée
+  const shown = q => !q.si || Object.entries(q.si).some(([k, v]) => Array.isArray(v) ? v.includes(raw && raw[k]) : (raw && raw[k]) === v);
   for (const q of Q.sections.flatMap(s => s.questions)) {
+    if (!shown(q)) continue;
     const v = raw ? raw[q.id] : undefined, ok = (q.options || []).map(o => o.v);
     let x;
     if (q.type === 'select' || q.type === 'radio') x = ok.includes(v) ? v : undefined;
