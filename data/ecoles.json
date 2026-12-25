@@ -4954,7 +4954,7 @@
    "lieu_en": "Abidjan, Côte d'Ivoire",
    "texte_fr": "L'ENSEA forme des ingénieurs statisticiens économistes, des ingénieurs des travaux statistiques et des analystes, et accueille des étudiants de toute l'Afrique francophone. Elle propose aussi des masters professionnels en statistique, en finance et en évaluation de projets.",
    "texte_en": "ENSEA trains statistician-economist engineers, statistical engineers and analysts, and welcomes students from across French-speaking Africa. It also offers professional master's degrees in statistics, finance and project evaluation.",
-   "lien": "https://servicepublic.gouv.ci/accueil/detaildemarcheparticulier/1/500/7",
+   "lien": "https://ensea.ed.ci/",
    "acces_fr": "L'accès se fait par le même concours commun ISE et AS que l'ISSEA, ainsi que par le concours ITS. En Côte d'Ivoire, la démarche officielle est décrite sur le portail du service public, et dans les autres pays l'inscription passe par l'institut national de la statistique.",
    "acces_en": "Entry is through the same joint ISE and AS exam as ISSEA, and through the ITS exam. In Côte d'Ivoire, the official procedure is described on the public service portal, and in other countries you register through the national statistics institute.",
    "liens": [
@@ -4980,7 +4980,8 @@
    ],
    "ville": "Abidjan",
    "fiabilite": "",
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "/img/logos/ensea.webp"
   },
   {
    "nom_fr": "ENSAE Sénégal",
@@ -5173,7 +5174,8 @@
    ],
    "ville": "Ouagadougou",
    "fiabilite": "",
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "/img/logos/2ie.webp"
   },
   {
    "nom_fr": "INP-HB, Institut national polytechnique Félix Houphouët-Boigny",
@@ -5210,7 +5212,8 @@
    ],
    "ville": "Yamoussoukro",
    "fiabilite": "",
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "/img/logos/inphb.webp"
   },
   {
    "nom_fr": "ESMT, École supérieure multinationale des télécommunications",
@@ -5243,7 +5246,8 @@
    ],
    "ville": "Dakar",
    "fiabilite": "",
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "/img/logos/esmt.webp"
   },
   {
    "nom_fr": "CESAG",
@@ -5273,7 +5277,8 @@
    ],
    "ville": "Dakar",
    "fiabilite": "",
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "/img/logos/cesag.webp"
   },
   {
    "nom_fr": "EISMV, École inter-États des sciences et médecine vétérinaires",
@@ -5309,7 +5314,8 @@
    ],
    "ville": "Dakar",
    "fiabilite": "",
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "/img/logos/eismv.webp"
   },
   {
    "nom_fr": "IAI, Institut africain d'informatique",
@@ -5675,7 +5681,8 @@
    "date_repere": "2026-09-03",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": "https://campusfaso.bf/"
+   "lien_communique": "https://campusfaso.bf/",
+   "logo": "/img/logos/ujkz.webp"
   },
   {
    "nom_fr": "UTS, Université Thomas Sankara",
@@ -5730,7 +5737,8 @@
    "date_repere": "2026-09-03",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": "https://campusfaso.bf/"
+   "lien_communique": "https://campusfaso.bf/",
+   "logo": "/img/logos/uts-bf.webp"
   },
   {
    "nom_fr": "UNB, Université Nazi Boni",
@@ -5787,7 +5795,8 @@
    "date_repere": "2026-09-03",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": "https://campusfaso.bf/"
+   "lien_communique": "https://campusfaso.bf/",
+   "logo": "/img/logos/unb-bf.webp"
   },
   {
    "nom_fr": "UNZ, Université Norbert Zongo",
@@ -5847,7 +5856,8 @@
    "date_repere": "2026-09-03",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": "https://campusfaso.bf/"
+   "lien_communique": "https://campusfaso.bf/",
+   "logo": "/img/logos/unz.webp"
   },
   {
    "nom_fr": "UDOC, Université Daniel Ouezzin Coulibaly",
@@ -6178,7 +6188,8 @@
    "date_repere": "",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": "https://campusfaso.bf/"
+   "lien_communique": "https://campusfaso.bf/",
+   "logo": "/img/logos/epo.webp"
   },
   {
    "nom_fr": "ENS, École Normale Supérieure",
@@ -6323,7 +6334,8 @@
    "date_repere": "",
    "intitule_a_verifier": false,
    "annee_dates": 0,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "/img/logos/u-auben.webp"
   },
   {
    "nom_fr": "USTA, Université Saint Thomas d'Aquin",
@@ -6373,7 +6385,8 @@
    "date_repere": "",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": "https://campusfaso.bf/"
+   "lien_communique": "https://campusfaso.bf/",
+   "logo": "/img/logos/usta-bf.webp"
   },
   {
    "nom_fr": "UAM, Université Abdou Moumouni",
@@ -7575,7 +7588,8 @@
    "date_repere": "2026-09-13",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": "https://lesoleil.sn/actualites/education/campusen-ouvre-le-17-aout/"
+   "lien_communique": "https://lesoleil.sn/actualites/education/campusen-ouvre-le-17-aout/",
+   "logo": "/img/logos/ucad.webp"
   },
   {
    "nom_fr": "UGB, Université Gaston Berger",
@@ -7631,7 +7645,8 @@
    "date_repere": "2026-09-13",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": "https://lesoleil.sn/actualites/education/campusen-ouvre-le-17-aout/"
+   "lien_communique": "https://lesoleil.sn/actualites/education/campusen-ouvre-le-17-aout/",
+   "logo": "/img/logos/ugb.webp"
   },
   {
    "nom_fr": "UASZ, Université Assane Seck de Ziguinchor",
@@ -7681,7 +7696,8 @@
    "date_repere": "2026-09-13",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": "https://lesoleil.sn/actualites/education/campusen-ouvre-le-17-aout/"
+   "lien_communique": "https://lesoleil.sn/actualites/education/campusen-ouvre-le-17-aout/",
+   "logo": "/img/logos/uasz.webp"
   },
   {
    "nom_fr": "UIDT, Université Iba Der Thiam de Thiès",
@@ -7730,7 +7746,8 @@
    "date_repere": "2026-09-13",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": "https://lesoleil.sn/actualites/education/campusen-ouvre-le-17-aout/"
+   "lien_communique": "https://lesoleil.sn/actualites/education/campusen-ouvre-le-17-aout/",
+   "logo": "/img/logos/uidt.webp"
   },
   {
    "nom_fr": "UADB, Université Alioune Diop de Bambey",
@@ -7779,7 +7796,8 @@
    "date_repere": "2026-09-13",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": "https://lesoleil.sn/actualites/education/campusen-ouvre-le-17-aout/"
+   "lien_communique": "https://lesoleil.sn/actualites/education/campusen-ouvre-le-17-aout/",
+   "logo": "/img/logos/uadb.webp"
   },
   {
    "nom_fr": "UN-CHK, Université numérique Cheikh Hamidou Kane",
@@ -7826,7 +7844,8 @@
    "date_repere": "2026-09-13",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": "https://lesoleil.sn/actualites/education/campusen-ouvre-le-17-aout/"
+   "lien_communique": "https://lesoleil.sn/actualites/education/campusen-ouvre-le-17-aout/",
+   "logo": "/img/logos/un-chk.webp"
   },
   {
    "nom_fr": "USSEIN, Université du Sine Saloum El Hadji Ibrahima Niass",
@@ -7873,7 +7892,8 @@
    "date_repere": "2026-09-13",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": "https://lesoleil.sn/actualites/education/campusen-ouvre-le-17-aout/"
+   "lien_communique": "https://lesoleil.sn/actualites/education/campusen-ouvre-le-17-aout/",
+   "logo": "/img/logos/ussein.webp"
   },
   {
    "nom_fr": "UAM, Université Amadou Mahtar Mbow",
@@ -7970,7 +7990,8 @@
    "date_repere": "2026-09-13",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": "https://lesoleil.sn/actualites/education/campusen-ouvre-le-17-aout/"
+   "lien_communique": "https://lesoleil.sn/actualites/education/campusen-ouvre-le-17-aout/",
+   "logo": "/img/logos/uso-sn.webp"
   },
   {
    "nom_fr": "USNM, Université Souleymane Niang de Matam",
@@ -8118,7 +8139,8 @@
    "date_repere": "2026-06-13",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": "https://www.sencampus.com/concours-ept-thies-2026-conditions-dates-inscription/"
+   "lien_communique": "https://www.sencampus.com/concours-ept-thies-2026-conditions-dates-inscription/",
+   "logo": "/img/logos/ept-thies.webp"
   },
   {
    "nom_fr": "ENSA, École Nationale Supérieure d'Agriculture de Thiès",
@@ -8175,7 +8197,7 @@
    "lieu_en": "Abidjan (Cocody), Côte d'Ivoire",
    "texte_fr": "Plus grande université du pays : médecine, pharmacie, odontologie, sciences, droit, économie, lettres, sciences sociales.",
    "texte_en": "Côte d'Ivoire's largest public university (Abidjan-Cocody).",
-   "lien": "https://orientationsup.net",
+   "lien": "https://univ-fhb.edu.ci/",
    "acces_fr": "Préinscription obligatoire en ligne sur la plateforme d'orientation du ministère (orientationsup.net), après paiement des frais par TrésorPay (*760#). Universités publiques : 3 choix obligatoires et 1 facultatif. Affectation par la Commission nationale d'orientation (CNOA).",
    "acces_en": "Pre-registration is online on the ministry's orientation platform after paying through TrésorPay. In 2026 it ran from 17 July to 16 August; final placements came out on 4 September and classes started on 14 September.",
    "liens": [],
@@ -8224,7 +8246,8 @@
    "date_repere": "2026-08-16",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": "https://www.koaci.com/article/2026/07/31/cote-divoire/societe/cote-divoire-preinscriptions-universitaires-2026-adama-diawara-met-en-garde-les-nouveaux-bacheliers-aucun-delai-ne-sera-prolonge-respectez-les-dates_199111.html"
+   "lien_communique": "https://www.koaci.com/article/2026/07/31/cote-divoire/societe/cote-divoire-preinscriptions-universitaires-2026-adama-diawara-met-en-garde-les-nouveaux-bacheliers-aucun-delai-ne-sera-prolonge-respectez-les-dates_199111.html",
+   "logo": "/img/logos/ufhb.webp"
   },
   {
    "nom_fr": "UNA, Université Nangui Abrogoua",
@@ -8279,7 +8302,8 @@
    "date_repere": "2026-08-16",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": "https://www.koaci.com/article/2026/07/31/cote-divoire/societe/cote-divoire-preinscriptions-universitaires-2026-adama-diawara-met-en-garde-les-nouveaux-bacheliers-aucun-delai-ne-sera-prolonge-respectez-les-dates_199111.html"
+   "lien_communique": "https://www.koaci.com/article/2026/07/31/cote-divoire/societe/cote-divoire-preinscriptions-universitaires-2026-adama-diawara-met-en-garde-les-nouveaux-bacheliers-aucun-delai-ne-sera-prolonge-respectez-les-dates_199111.html",
+   "logo": "/img/logos/una-ci.webp"
   },
   {
    "nom_fr": "UAO, Université Alassane Ouattara",
@@ -8337,7 +8361,8 @@
    "date_repere": "2026-08-16",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": "https://www.koaci.com/article/2026/07/31/cote-divoire/societe/cote-divoire-preinscriptions-universitaires-2026-adama-diawara-met-en-garde-les-nouveaux-bacheliers-aucun-delai-ne-sera-prolonge-respectez-les-dates_199111.html"
+   "lien_communique": "https://www.koaci.com/article/2026/07/31/cote-divoire/societe/cote-divoire-preinscriptions-universitaires-2026-adama-diawara-met-en-garde-les-nouveaux-bacheliers-aucun-delai-ne-sera-prolonge-respectez-les-dates_199111.html",
+   "logo": "/img/logos/uao.webp"
   },
   {
    "nom_fr": "UJLoG, Université Jean Lorougnon Guédé",
@@ -8393,7 +8418,8 @@
    "date_repere": "2026-08-16",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": "https://www.koaci.com/article/2026/07/31/cote-divoire/societe/cote-divoire-preinscriptions-universitaires-2026-adama-diawara-met-en-garde-les-nouveaux-bacheliers-aucun-delai-ne-sera-prolonge-respectez-les-dates_199111.html"
+   "lien_communique": "https://www.koaci.com/article/2026/07/31/cote-divoire/societe/cote-divoire-preinscriptions-universitaires-2026-adama-diawara-met-en-garde-les-nouveaux-bacheliers-aucun-delai-ne-sera-prolonge-respectez-les-dates_199111.html",
+   "logo": "/img/logos/ujlog.webp"
   },
   {
    "nom_fr": "UPGC, Université Peleforo Gon Coulibaly",
@@ -8449,7 +8475,8 @@
    "date_repere": "2026-08-16",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": "https://www.koaci.com/article/2026/07/31/cote-divoire/societe/cote-divoire-preinscriptions-universitaires-2026-adama-diawara-met-en-garde-les-nouveaux-bacheliers-aucun-delai-ne-sera-prolonge-respectez-les-dates_199111.html"
+   "lien_communique": "https://www.koaci.com/article/2026/07/31/cote-divoire/societe/cote-divoire-preinscriptions-universitaires-2026-adama-diawara-met-en-garde-les-nouveaux-bacheliers-aucun-delai-ne-sera-prolonge-respectez-les-dates_199111.html",
+   "logo": "/img/logos/upgc.webp"
   },
   {
    "nom_fr": "USP, Université Polytechnique de San-Pédro",
@@ -8511,7 +8538,8 @@
    "date_repere": "2026-08-16",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": "https://www.koaci.com/article/2026/07/31/cote-divoire/societe/cote-divoire-preinscriptions-universitaires-2026-adama-diawara-met-en-garde-les-nouveaux-bacheliers-aucun-delai-ne-sera-prolonge-respectez-les-dates_199111.html"
+   "lien_communique": "https://www.koaci.com/article/2026/07/31/cote-divoire/societe/cote-divoire-preinscriptions-universitaires-2026-adama-diawara-met-en-garde-les-nouveaux-bacheliers-aucun-delai-ne-sera-prolonge-respectez-les-dates_199111.html",
+   "logo": "/img/logos/usp-ci.webp"
   },
   {
    "nom_fr": "UPMan, Université Polytechnique de Man",
@@ -8635,7 +8663,8 @@
    "date_repere": "2026-08-16",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": "https://www.koaci.com/article/2026/07/31/cote-divoire/societe/cote-divoire-preinscriptions-universitaires-2026-adama-diawara-met-en-garde-les-nouveaux-bacheliers-aucun-delai-ne-sera-prolonge-respectez-les-dates_199111.html"
+   "lien_communique": "https://www.koaci.com/article/2026/07/31/cote-divoire/societe/cote-divoire-preinscriptions-universitaires-2026-adama-diawara-met-en-garde-les-nouveaux-bacheliers-aucun-delai-ne-sera-prolonge-respectez-les-dates_199111.html",
+   "logo": "/img/logos/ubkou.webp"
   },
   {
    "nom_fr": "UVCI, Université Virtuelle de Côte d'Ivoire",
@@ -8690,7 +8719,8 @@
    "date_repere": "2026-08-16",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": "https://www.koaci.com/article/2026/07/31/cote-divoire/societe/cote-divoire-preinscriptions-universitaires-2026-adama-diawara-met-en-garde-les-nouveaux-bacheliers-aucun-delai-ne-sera-prolonge-respectez-les-dates_199111.html"
+   "lien_communique": "https://www.koaci.com/article/2026/07/31/cote-divoire/societe/cote-divoire-preinscriptions-universitaires-2026-adama-diawara-met-en-garde-les-nouveaux-bacheliers-aucun-delai-ne-sera-prolonge-respectez-les-dates_199111.html",
+   "logo": "/img/logos/uvci.webp"
   },
   {
    "nom_fr": "Universités et grandes écoles privées (bacheliers affectés par l'État)",
@@ -9630,7 +9660,8 @@
    "date_repere": "2026-09-30",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": "https://gabonofficiel.com/rentree-2026-2027-luob-lance-les-preinscriptions-en-ligne-une-etape-desormais-incontournable/"
+   "lien_communique": "https://gabonofficiel.com/rentree-2026-2027-luob-lance-les-preinscriptions-en-ligne-une-etape-desormais-incontournable/",
+   "logo": "/img/logos/uob.webp"
   },
   {
    "nom_fr": "USTM, Université des Sciences et Techniques de Masuku",
@@ -9683,7 +9714,8 @@
    "date_repere": "",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "/img/logos/ustm.webp"
   },
   {
    "nom_fr": "USS, Université des Sciences de la Santé",
@@ -10925,7 +10957,8 @@
    "date_repere": "",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "/img/logos/emsp.webp"
   },
   {
    "nom_fr": "UL, Université de Lomé",
