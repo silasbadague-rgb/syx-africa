@@ -11,7 +11,7 @@
 //  supprimer     supprimer définitivement un ou plusieurs comptes (membre, organisation, ambassadeur) et tout ce qui s'y rattache
 
 import {ensureOrg} from '../organisation/_org.js';
-import {json, ensure, adminCheck, readBody, now, clean, randCode, sendMail, rubriques, CORRECTIONS, canPublish, publishChange, applyProposal, logJ, POSTES} from '../_base.js';
+import {json, ensure, adminCheck, readBody, now, clean, randCode, sendMail, rubriques, CORRECTIONS, canPublish, publishChange, applyProposal, logJ, POSTES, siteUrl} from '../_base.js';
 
 const ROLES = ['contributeur', 'gestionnaire'];
 // Accès donné automatiquement à chaque ambassadeur accepté : les fiches de son pays, en mode validation
@@ -52,7 +52,7 @@ export async function onRequestPost({request, env}) {
   const deny = adminCheck(request, env); if (deny) return deny;
   const [b, err] = await readBody(request); if (err) return err;
   await ensure(env.DB);
-  const DB = env.DB, t = now(), site = new URL(request.url).origin;
+  const DB = env.DB, t = now(), site = siteUrl(env);
   const msg = clean(b.message, 1000);
   const compte = id => DB.prepare('SELECT * FROM comptes WHERE id = ?').bind(id).first();
 

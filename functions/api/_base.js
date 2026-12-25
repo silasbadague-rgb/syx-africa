@@ -204,7 +204,7 @@ export const sendMail = async (env, to, subject, text, html) => {
   return r.ok;
 };
 /* Adresse publique du site, pour les images des e-mails (le logo). SITE_URL dans Cloudflare la remplace, par exemple https://syxafrica.com. */
-export const siteUrl = env => String((env && env.SITE_URL) || 'https://syx-africa.pages.dev').replace(/\/+$/, '');
+export const siteUrl = env => String((env && env.SITE_URL) || 'https://syxafrica.com').replace(/\/+$/, '');
 const escHtml = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 export const mailHtml = (text, big) => `<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#f3f5f9;font-family:Arial,sans-serif;color:#141a26">
 <div style="max-width:520px;margin:0 auto;padding:28px 18px"><div style="background:#102653;color:#fff;border-radius:16px 16px 0 0;padding:14px 24px;font-weight:bold;font-size:20px"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="padding-right:12px;vertical-align:middle"><img src="{{SITE}}/logo-syx-africa-blanc.png" width="44" height="44" alt="" style="display:block;width:44px;height:44px;border:0"></td><td style="vertical-align:middle;color:#fff;font-family:Arial,sans-serif;font-weight:bold;font-size:20px;letter-spacing:.02em">SYX Africa</td></tr></table></div>

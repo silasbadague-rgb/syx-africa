@@ -6,7 +6,7 @@
 #
 # Réglage à faire une seule fois sur GitHub (Settings > Secrets and variables > Actions) :
 #   Secret    SYX_ADMIN_KEY  la même valeur que ADMIN_KEY dans Cloudflare
-#   Variable  SITE_URL       facultative, l'adresse du site (par défaut https://syx-africa.pages.dev)
+#   Variable  SITE_URL       facultative, l'adresse du site (par défaut https://syxafrica.com)
 name: Alertes hebdomadaires
 
 on:
@@ -24,7 +24,7 @@ jobs:
       - name: Envoyer les alertes du jour
         env:
           CLE: ${{ secrets.SYX_ADMIN_KEY }}
-          SITE: ${{ vars.SITE_URL || 'https://syx-africa.pages.dev' }}
+          SITE: ${{ vars.SITE_URL || 'https://syxafrica.com' }}
         run: |
           if [ -z "$CLE" ]; then
             echo "::warning::Ajoutez le secret SYX_ADMIN_KEY (la valeur de ADMIN_KEY dans Cloudflare) pour activer les alertes automatiques."
@@ -52,7 +52,7 @@ jobs:
       - name: Alertes prioritaires et rappels Premium
         env:
           CLE: ${{ secrets.SYX_ADMIN_KEY }}
-          SITE: ${{ vars.SITE_URL || 'https://syx-africa.pages.dev' }}
+          SITE: ${{ vars.SITE_URL || 'https://syxafrica.com' }}
         run: |
           if [ -z "$CLE" ]; then exit 0; fi
           # Chaque jour : nouvelles opportunités et rappels 30, 7 et 2 jours avant les dates limites, pour les abonnés Premium actifs.

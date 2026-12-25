@@ -1,7 +1,7 @@
 // Préinscription à SYX Premium, depuis la page Premium du site.
 // Enregistrée dans la base, puis le fondateur la passe en « actif » depuis /admin › Revenus une fois le paiement reçu.
 
-import {json, ensure, readBody, now, clean, cleanLong, validEmail, notify, logJ, canMail, sendMail} from '../_base.js';
+import {json, ensure, readBody, now, clean, cleanLong, validEmail, notify, logJ, canMail, sendMail, siteUrl} from '../_base.js';
 
 const hits = new Map();
 
@@ -21,11 +21,28 @@ export async function onRequestPost({request, env}) {
   /* Confirmation envoyée au jeune, s'il a donné son e-mail */
   let mail = false;
   if (validEmail(email) && canMail(env)) {
-    const en = b.langue === 'en', fnom = clean(b.formule_nom, 80) || formule, solidaire = /solidaire: oui/.test(String(b.message || ''));
-    const txt = en
-      ? `Hello ${nom},\n\nYour ${solidaire ? 'request for a sponsored Premium place' : 'SYX Premium pre-registration'} has been received${fnom ? ' (plan: ' + fnom + ')' : ''}.\n\nYou pay nothing today. We will write to you on WhatsApp${telephone ? ' (' + telephone + ')' : ''} or by email to confirm the next steps.\n\nPayment for Premium is only ever made from the Premium page of the site, never to a person.\n\nThe SYX Africa team`
-      : `Bonjour ${nom},\n\nVotre ${solidaire ? 'demande de place solidaire Premium' : 'préinscription à SYX Premium'} est bien enregistrée${fnom ? ' (formule : ' + fnom + ')' : ''}.\n\nVous ne payez rien aujourd'hui. Nous vous écrirons sur WhatsApp${telephone ? ' (' + telephone + ')' : ''} ou par e-mail pour la suite.\n\nLe paiement de Premium se fait uniquement depuis la page Premium du site, jamais à une personne.\n\nL'équipe SYX Africa`;
-    mail = await sendMail(env, email, en ? 'Your SYX Premium pre-registration is confirmed' : 'Votre préinscription SYX Premium est confirmée', txt).catch(() => false);
+    const en = b.langue === 'en', fnom = clean(b.formule_nom, 80) || formule, msg = String(b.message || ''), solidaire = /solidaire: oui/.test(msg);
+    const ref = (msg.match(/^reference: ?(.*)$/m) || [])[1], paye = !solidaire && /^mode: manuel$/m.test(msg) && ref;
+    let txt, subject;
+    if (paye) {
+      /* Paiement Mobile Money déclaré : la référence est à vérifier par le fondateur avant d'ouvrir l'accès */
+      let pm = {};
+      try { const r = await env.ASSETS.fetch(new Request(siteUrl(env) + '/data/premium.json')); if (r.ok) pm = await r.json(); } catch (e) {}
+      const f = (pm.formules || []).find(x => x.id === formule) || {}, pay = pm.paiement || {}, dev = pm.devise || 'FCFA';
+      const montant = f.prix ? `${Number(f.prix).toLocaleString('fr-FR').replace(/\u202f|\u00a0/g, ' ')} ${dev}` : '';
+      const compte = pay.numero_marchand ? `${pay.operateur_marchand || 'Mobile Money'} ${pay.numero_marchand}${pay.nom_marchand ? ', au nom de ' + pay.nom_marchand : ''}` : '';
+      const compteEn = pay.numero_marchand ? `${pay.operateur_marchand || 'Mobile Money'} ${pay.numero_marchand}${pay.nom_marchand ? ', in the name of ' + pay.nom_marchand : ''}` : '';
+      txt = en
+        ? `Hello ${nom},\n\nWe have received your SYX Premium payment declaration. It is being checked.\n\nPlan: ${fnom}${montant ? '\nAmount: ' + montant : ''}\nPayment reference you gave: ${ref}\n\nAs soon as we have confirmed that the money has arrived, your Premium access opens and you will receive an email. This usually takes less than 24 hours.\n\nThe only official account for SYX Premium payments is the one shown on the Premium page of the site${compteEn ? ': ' + compteEn : ''}. Never send money to anyone else, even someone who says they are from SYX Africa.\n\nThe SYX Africa team`
+        : `Bonjour ${nom},\n\nNous avons bien reçu votre déclaration de paiement SYX Premium. Elle est en cours de vérification.\n\nFormule : ${fnom}${montant ? '\nMontant : ' + montant : ''}\nRéférence de paiement indiquée : ${ref}\n\nDès que nous aurons vérifié que l'argent est bien arrivé, votre accès Premium s'ouvrira et vous recevrez un e-mail. Cela prend en général moins de 24 heures.\n\nLe seul compte officiel pour payer SYX Premium est celui affiché sur la page Premium du site${compte ? ' : ' + compte : ''}. N'envoyez jamais d'argent à quelqu'un d'autre, même s'il dit venir de SYX Africa.\n\nL'équipe SYX Africa`;
+      subject = en ? 'Your SYX Premium payment is being checked' : 'Votre paiement SYX Premium est en cours de vérification';
+    } else {
+      txt = en
+        ? `Hello ${nom},\n\nYour ${solidaire ? 'request for a sponsored Premium place' : 'SYX Premium pre-registration'} has been received${fnom ? ' (plan: ' + fnom + ')' : ''}.\n\nYou pay nothing today. We will write to you on WhatsApp${telephone ? ' (' + telephone + ')' : ''} or by email to confirm the next steps.\n\nPremium is only ever paid by following the instructions on the Premium page of the site. Never send money to someone who contacts you claiming to be from SYX Africa.\n\nThe SYX Africa team`
+        : `Bonjour ${nom},\n\nVotre ${solidaire ? 'demande de place solidaire Premium' : 'préinscription à SYX Premium'} est bien enregistrée${fnom ? ' (formule : ' + fnom + ')' : ''}.\n\nVous ne payez rien aujourd'hui. Nous vous écrirons sur WhatsApp${telephone ? ' (' + telephone + ')' : ''} ou par e-mail pour la suite.\n\nPremium se paie uniquement en suivant les instructions de la page Premium du site. N'envoyez jamais d'argent à quelqu'un qui vous contacte en disant venir de SYX Africa.\n\nL'équipe SYX Africa`;
+      subject = en ? 'Your SYX Premium pre-registration is confirmed' : 'Votre préinscription SYX Premium est confirmée';
+    }
+    mail = await sendMail(env, email, subject, txt).catch(() => false);
   }
   return json({ok: true, mail});
 }

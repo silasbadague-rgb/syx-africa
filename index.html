@@ -3227,6 +3227,7 @@ body.lite .mur{display:none}body.lite .caf-m [data-k]{transition:none!important}
     <label><span><span class="fr">E-mail</span><span class="en">Email</span></span><input name="email" type="email" autocomplete="email"></label>
     <label><span><span class="fr">Pays</span><span class="en">Country</span></span><select name="pays" id="pm-pays"></select></label>
     <label><span><span class="fr">Votre niveau, pour trier vos alertes</span><span class="en">Your level, to sort your alerts</span></span><select name="niveau" id="pm-niv"><option value="">—</option><option>Lycée</option><option>Licence</option><option>Master</option><option>Doctorat</option></select></label>
+    <label><span><span class="fr">Votre domaine d’études</span><span class="en">Your field of study</span></span><select name="domaine" id="pm-dom"><option value="">—</option></select></label>
     <label><span><span class="fr">Votre Mobile Money</span><span class="en">Your Mobile Money</span></span><select name="operateur" id="pm-op"></select></label>
     <label><span><span class="fr">Votre objectif (bourse visée, niveau, domaine)</span><span class="en">Your goal (target scholarship, level, field)</span></span><textarea name="objectif" rows="3" style="font:inherit;padding:10px 12px;border:1px solid var(--rule);border-radius:6px"></textarea></label>
     <label class="chk"><input type="checkbox" name="solidaire" value="oui" id="pm-sol"><span id="pm-soltxt"></span></label>
@@ -7001,6 +7002,7 @@ try { drawLex(); } catch (e) {}
   const drawPremium = () => {
     const box = $('#pm-plans'); if (!box) return;
     const ps = $('#pm-pays'), pc = ps.value; ps.innerHTML = PAYS.map(([c, n]) => `<option value="${c}">${esc(T(n))}</option>`).join(''); ps.value = pc || ((typeof pays === 'string' && pays) || 'TD');
+    const pd = $('#pm-dom'), dc = pd.value; pd.innerHTML = '<option value="">—</option>' + Object.entries(DOMS).filter(([k]) => k !== 'Tous').map(([k, n]) => `<option value="${k}">${esc(T(n))}</option>`).join(''); pd.value = dc;
     const m = mode(), fs = PM.formules || [];
     box.innerHTML = fs.map(f => `<article class="pm-plan${f.conseillee ? ' best' : ''}">${f.conseillee ? `<p class="pm-tag">${L('Notre conseil', 'Our pick')}</p>` : ''}<h3>${esc(two(f, 'nom'))}</h3><p class="pm-price"><b>${esc(prix(f))}</b> <span>${esc(two(f, 'duree'))}</span></p><p class="muted sm">${esc(two(f, 'accroche'))}</p><ul>${(f[en() ? 'avantages_en' : 'avantages_fr'] || f.avantages_fr || []).map(a => `<li>${esc(a)}</li>`).join('')}</ul><a class="btn${f.conseillee ? ' gold' : ' ghost'}" href="#pm-form" data-pm="${esc(f.id)}">${m === 'preinscription' ? L('Me préinscrire', 'Pre-register') : L('Choisir', 'Choose')}</a></article>`).join('');
     const st = $('#pm-status');
@@ -7074,7 +7076,7 @@ try { drawLex(); } catch (e) {}
     const viaMail = () => sendMail(NOM + ', ' + subj, body, out, extra + (wa && m === 'manuel' && !sol ? ` <a href="https://wa.me/${wa}?text=${encodeURIComponent(subj + '\n' + body)}" target="_blank" rel="noopener">${L('Ou envoyer par WhatsApp', 'Or send by WhatsApp')}</a>` : ''));
     /* d'abord l'enregistrement dans l'espace fondateur (/admin > Revenus) ; sinon, envoi par e-mail comme avant */
     if (!isHosted()) return viaMail();
-    const payload = {nom: fd.get('nom'), email: fd.get('email'), telephone: fd.get('whatsapp'), formule: p ? p.id : '', pays: fd.get('pays'), message: [`objectif: ${fd.get('objectif') || ''}`, fd.get('niveau') ? `niveau: ${fd.get('niveau')}` : '', `langue: ${lang}`, `operateur: ${fd.get('operateur') || ''}`, `solidaire: ${sol ? 'oui' : 'non'}`, `mode: ${sol ? 'place solidaire' : m}`, fd.get('reference') ? `reference: ${fd.get('reference')}` : ''].filter(Boolean).join('\n')};
+    const payload = {nom: fd.get('nom'), email: fd.get('email'), telephone: fd.get('whatsapp'), formule: p ? p.id : '', pays: fd.get('pays'), message: [`objectif: ${fd.get('objectif') || ''}`, fd.get('niveau') ? `niveau: ${fd.get('niveau')}` : '', fd.get('domaine') ? `domaine: ${fd.get('domaine')}` : '', `langue: ${lang}`, `operateur: ${fd.get('operateur') || ''}`, `solidaire: ${sol ? 'oui' : 'non'}`, `mode: ${sol ? 'place solidaire' : m}`, fd.get('reference') ? `reference: ${fd.get('reference')}` : ''].filter(Boolean).join('\n')};
     payload.formule_nom = p ? two(p, 'nom') : ''; payload.langue = lang;
     const btn = $('#pm-btn'), lbl = btn.textContent; btn.disabled = true; btn.textContent = L('Envoi en cours…', 'Sending…'); out.innerHTML = '';
     fetch('api/premium/preinscription', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify(payload)})

@@ -3,13 +3,17 @@
 //  - dès l'ouverture de son accès : les opportunités ouvertes qui correspondent à son profil ;
 //  - chaque jour ensuite, s'il y a du nouveau : les opportunités apparues depuis son dernier message (les alertes gratuites partent une fois par semaine) ;
 //  - un rappel 30, 7 puis 2 jours avant chaque date limite qui le concerne.
-// Le profil vient de son inscription aux alertes gratuites (même e-mail) si elle existe, sinon de sa préinscription Premium (pays, niveau).
+// Le profil vient de son inscription aux alertes gratuites (même e-mail) si elle existe, sinon de sa préinscription Premium (pays, niveau, domaine).
+// Ordre : bourses, concours, stages, formations, puis au plus 2 emplois qui visent son pays. Rien qui ferme dans moins de 3 jours.
 import {loadItems, matches, RUB, ensure as ensureAlertes} from '../alertes/_commun.js';
 import {ensure, sendMail, canMail, siteUrl} from '../_base.js';
 
 const SANS_ALERTES = ['relecture'];
 const PALIERS = [30, 7, 2];
-const MAX_NOUVEAUTES = 8, MAX_RAPPELS = 12;
+const MAX_NOUVEAUTES = 8, MAX_RAPPELS = 12, MAX_EMPLOIS = 2;
+const DELAI_MIN = 3; // une opportunité qui ferme dans moins de 3 jours n'est plus proposée comme nouveauté : trop tard pour préparer un dossier
+// Ordre de présentation : d'abord ce qui sert un étudiant (bourses, concours, stages), les emplois en dernier
+const rang = it => it.page === 'bourses' ? 0 : it.page === 'concours' ? 1 : it.page === 'emplois' && it.type !== 'emploi' ? 2 : it.page === 'formations' ? 3 : it.page === 'agriculture' ? 4 : 5;
 const JOUR = 864e5;
 
 const escHtml = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
@@ -41,10 +45,10 @@ export const abonnesActifs = async db => {
 
 const profil = async (db, p) => {
   const a = await db.prepare("SELECT * FROM alertes WHERE canal = 'email' AND contact = ?").bind(String(p.email).toLowerCase()).first().catch(() => null);
-  const niveau = champ(p.message, 'niveau');
+  const niveau = champ(p.message, 'niveau'), domaine = champ(p.message, 'domaine');
   return {
     pays: (a && a.pays) || (/^[A-Z]{2}$/.test(p.pays || '') ? p.pays : ''),
-    niveau: (a && a.niveau) || niveau, interets: (a && a.interets) || '', domaines: (a && a.domaines) || '',
+    niveau: (a && a.niveau) || niveau, interets: (a && a.interets) || '', domaines: (a && a.domaines) || (/^[a-z]+$/.test(domaine) ? domaine : ''),
     langue: (a && a.langue) || champ(p.message, 'langue') || 'fr'
   };
 };
@@ -56,15 +60,20 @@ const preparer = async (db, p, items, today) => {
   const dernier = await db.prepare("SELECT envoye_le FROM premium_envois WHERE premium_id = ? AND cle = '__dernier__'").bind(p.id).first();
   const mine = items.filter(it => matches(s, it));
   const premier = !dernier;
-  const nouv0 = mine.filter(it => !deja.has('n:' + it.id) && (premier || it.vu > dernier.envoye_le))
-    .sort((a, b) => (a.dl || '9999').localeCompare(b.dl || '9999'));
+  const doms = (s.domaines || '').split(',').filter(Boolean);
+  // une bourse de son domaine passe avant une bourse ouverte à tous les domaines
+  const cible = it => it.page === 'bourses' && doms.length && it.dom && !it.dom.includes('*') ? 0 : 1;
+  const nouv0 = mine.filter(it => !deja.has('n:' + it.id) && (premier || it.vu > dernier.envoye_le) && (!it.dl || jours(it.dl, today) >= DELAI_MIN))
+    // un emploi n'est proposé que s'il vise son pays (les emplois ouverts partout sont trop larges pour une alerte prioritaire)
+    .filter(it => !(it.page === 'emplois' && it.type === 'emploi' && !(s.pays && (it.pays || []).includes(s.pays))))
+    .sort((a, b) => rang(a) - rang(b) || cible(a) - cible(b) || (a.dl || '9999').localeCompare(b.dl || '9999'));
   const rappels = [], marques = [];
   for (const it of mine) {
     // rappels : les bourses et concours qui lui correspondent ; les autres offres seulement s'il a choisi cette rubrique
     // dans ses alertes et qu'elles visent son pays
     const choisie = (s.interets || '').split(',').includes(RUB[it.page]);
     if (!it.dl || !(it.page === 'bourses' || it.page === 'concours' || (choisie && s.pays && (it.pays || []).includes(s.pays)))) continue;
-    const j = jours(it.dl, today); if (j < 0 || j > PALIERS[0]) continue;
+    const j = jours(it.dl, today); if (j < 1 || j > PALIERS[0]) continue; // pas de rappel le jour même : trop tard
     const palier = PALIERS.filter(x => j <= x).pop(); // le plus petit palier atteint
     if (deja.has(`r${palier}:${it.id}`)) continue;
     rappels.push({it, j});
@@ -73,9 +82,12 @@ const preparer = async (db, p, items, today) => {
   rappels.sort((a, b) => a.j - b.j);
   const r = rappels.slice(0, MAX_RAPPELS), rIds = new Set(r.map(x => x.it.id));
   // une opportunité déjà dans les rappels n'est pas répétée dans les nouveautés (elle compte comme vue)
-  return {p, s, en, premier, nouv: nouv0.filter(it => !rIds.has(it.id)).slice(0, MAX_NOUVEAUTES), rappels: r,
+  return {p, s, en, premier, nouv: plafonner(nouv0.filter(it => !rIds.has(it.id))), rappels: r,
     marques: [...marques.filter(k => rIds.has(k.slice(k.indexOf(':') + 1))), ...r.map(x => 'n:' + x.it.id)]};
 };
+
+// au plus MAX_EMPLOIS emplois, pour laisser la place aux bourses, concours et stages
+const plafonner = list => { let e = 0; return list.filter(it => !(it.page === 'emplois' && it.type === 'emploi') || ++e <= MAX_EMPLOIS).slice(0, MAX_NOUVEAUTES); };
 
 const composer = (x, origin) => {
   const {p, en, premier, nouv, rappels} = x;
