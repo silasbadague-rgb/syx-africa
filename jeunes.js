@@ -188,19 +188,16 @@ body.lite .syx-tem figcaption img.ph{display:none}
   };
   document.addEventListener('click', e => { if (e.target.closest('[data-syx-tem]')) setTimeout(() => { const t = document.getElementById('tem-list'); if (t && B.TEMOIGNAGES.length) t.scrollIntoView({block: 'start'}); }, 80); });
 
-  /* ---------- formulaire d'alertes : e-mail ou WhatsApp, et domaines ---------- */
+  /* ---------- formulaire d'alertes : e-mail, et domaines ---------- */
   const DOMS_ = B.DOMS ? Object.keys(B.DOMS).filter(k => k !== 'Tous') : [];
   const enhanceForm = () => {
-    const f = document.getElementById('alf'); if (!f || f.querySelector('.syx-canal')) return;
+    const f = document.getElementById('alf'); if (!f || f.querySelector('.syx-hp')) return;
     const mail = document.getElementById('al-mail'), ml = mail && mail.closest('label'); if (!ml) return;
     const p = prof() || {};
-    ml.insertAdjacentHTML('beforebegin', `<fieldset><legend>${both('Recevoir par', 'Receive by')}</legend><div class="syx-canal"><label><input type="radio" name="canal" value="email"${p.canal !== 'whatsapp' ? ' checked' : ''}> ${both('E-mail', 'Email')}</label><label><input type="radio" name="canal" value="whatsapp"${p.canal === 'whatsapp' ? ' checked' : ''}> WhatsApp</label></div></fieldset>`);
-    ml.insertAdjacentHTML('afterend', `<label id="al-tel-l"><span>${both('Numéro WhatsApp, avec l’indicatif du pays', 'WhatsApp number, with the country code')}</span><input name="tel" id="al-tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="+237 6 90 00 00 00"></label><label class="syx-hp" aria-hidden="true">Site <input name="site" tabindex="-1" autocomplete="off"></label>`);
+    ml.insertAdjacentHTML('afterend', `<label class="syx-hp" aria-hidden="true">Site <input name="site" tabindex="-1" autocomplete="off"></label>`);
     const fs = document.getElementById('al-int'); const fsBox = fs && fs.closest('fieldset');
     if (fsBox && DOMS_.length) fsBox.insertAdjacentHTML('afterend', `<fieldset><legend>${both('Mes domaines (bourses)', 'My fields (scholarships)')}</legend><div id="al-dom">${DOMS_.map(k => `<label><input type="checkbox" name="domaines" value="${k}"${(p.domaines || []).includes(k) ? ' checked' : ''}> ${both(esc(B.DOMS[k][0]), esc(B.DOMS[k][1]))}</label>`).join('')}</div><p class="muted" style="margin:4px 0 0;font-size:13px">${both('Ne cochez rien pour tous les domaines.', 'Tick nothing for all fields.')}</p></fieldset>`);
-    const sync = () => { const wa = f.querySelector('input[name=canal]:checked').value === 'whatsapp'; ml.hidden = wa; document.getElementById('al-tel-l').hidden = !wa; };
-    f.addEventListener('change', e => { if (e.target.name === 'canal') sync(); }); sync();
-    if (p.contact) { if (p.canal === 'whatsapp') document.getElementById('al-tel').value = '+' + p.contact; else if (!mail.value) mail.value = p.contact; }
+    if (p.contact && p.canal !== 'whatsapp' && !mail.value) mail.value = p.contact;
     // Chaîne WhatsApp de SYX Africa, quand elle existe
     if (SITE.chaine && !document.getElementById('syx-chaine')) {
       const pr = f.parentNode.querySelector('.prose'); if (pr) pr.insertAdjacentHTML('afterbegin', `<p id="syx-chaine"><a class="btn syx-wa-btn" href="${esc(SITE.chaine)}" target="_blank" rel="noopener">${B.WA_ICON}${both('Suivre la chaîne WhatsApp', 'Follow the WhatsApp channel')}</a></p>`);
@@ -208,7 +205,7 @@ body.lite .syx-tem figcaption img.ph{display:none}
   };
   const alertes = f => {
     const out = document.getElementById('al-out'), v = n => (f.querySelector(`[name=${n}]`) || {}).value || '';
-    const canal = (f.querySelector('input[name=canal]:checked') || {}).value || 'email';
+    const canal = 'email'; // alertes par e-mail seulement ; WhatsApp passe par la chaîne (SITE.chaine)
     const nom = v('nom').trim(), pays = v('pays'), niveau = v('niveau');
     const interets = [...f.querySelectorAll('#al-int input:checked')].map(x => x.value), domaines = [...f.querySelectorAll('#al-dom input:checked')].map(x => x.value);
     const contact = canal === 'email' ? v('email').trim() : v('tel').replace(/[^\d]/g, '').replace(/^00/, '');
