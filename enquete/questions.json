@@ -143,6 +143,54 @@
      ]
     },
     {
+     "id": "q34",
+     "type": "radio",
+     "req": true,
+     "fr": "Tu es :",
+     "en": "You are:",
+     "options": [
+      {
+       "v": "f",
+       "fr": "Une fille / une femme",
+       "en": "A girl / a woman"
+      },
+      {
+       "v": "h",
+       "fr": "Un garçon / un homme",
+       "en": "A boy / a man"
+      },
+      {
+       "v": "nr",
+       "fr": "Je préfère ne pas répondre",
+       "en": "I prefer not to say"
+      }
+     ]
+    },
+    {
+     "id": "q35",
+     "type": "radio",
+     "req": true,
+     "fr": "Où vis-tu ?",
+     "en": "Where do you live?",
+     "options": [
+      {
+       "v": "capitale",
+       "fr": "Dans la capitale",
+       "en": "In the capital city"
+      },
+      {
+       "v": "ville",
+       "fr": "Dans une autre ville",
+       "en": "In another town or city"
+      },
+      {
+       "v": "village",
+       "fr": "Dans un village ou en zone rurale",
+       "en": "In a village or rural area"
+      }
+     ]
+    },
+    {
      "id": "q2",
      "type": "radio",
      "req": true,
@@ -763,6 +811,215 @@
    ]
   },
   {
+   "id": "superieur",
+   "fr": "Tes études supérieures",
+   "en": "Your higher education",
+   "intro_fr": "Pour celles et ceux qui sont à l'université, en école ou déjà diplômés : comment ça se passe vraiment ?",
+   "intro_en": "For those at university, in a school or already graduated: how is it really going?",
+   "questions": [
+    {
+     "id": "q28",
+     "type": "check",
+     "max": 3,
+     "req": true,
+     "si": {
+      "q2": [
+       "licence",
+       "master",
+       "diplome"
+      ]
+     },
+     "fr": "Qu'est-ce qui est le plus difficile dans tes études ?",
+     "en": "What is hardest about your studies?",
+     "options": [
+      {
+       "v": "frais",
+       "fr": "Payer les frais d'inscription et de scolarité",
+       "en": "Paying tuition and fees"
+      },
+      {
+       "v": "logement",
+       "fr": "Le logement, le transport, la vie quotidienne",
+       "en": "Housing, transport, daily life"
+      },
+      {
+       "v": "niveau",
+       "fr": "Le niveau des cours, il me manquait des bases",
+       "en": "Course level, I lacked the basics"
+      },
+      {
+       "v": "encadrement",
+       "fr": "Le manque d'encadrement ou d'enseignants",
+       "en": "Lack of supervision or teachers"
+      },
+      {
+       "v": "greves",
+       "fr": "Les grèves, retards et années perturbées",
+       "en": "Strikes, delays and disrupted years"
+      },
+      {
+       "v": "effectifs",
+       "fr": "Les amphis surchargés",
+       "en": "Overcrowded lecture halls"
+      },
+      {
+       "v": "materiel",
+       "fr": "Le manque de matériel, de livres ou d'internet",
+       "en": "Lack of equipment, books or internet"
+      },
+      {
+       "v": "stage",
+       "fr": "Trouver un stage",
+       "en": "Finding an internship"
+      },
+      {
+       "v": "rien",
+       "fr": "Rien de particulier",
+       "en": "Nothing in particular",
+       "seul": true
+      }
+     ]
+    },
+    {
+     "id": "q29",
+     "type": "scale",
+     "req": true,
+     "si": {
+      "q2": [
+       "licence",
+       "master",
+       "diplome"
+      ]
+     },
+     "fr": "Ta formation te prépare-t-elle bien au monde du travail ?",
+     "en": "Does your programme prepare you well for work?",
+     "min_fr": "Pas du tout",
+     "min_en": "Not at all",
+     "max_fr": "Très bien",
+     "max_en": "Very well"
+    },
+    {
+     "id": "q30",
+     "type": "radio",
+     "req": true,
+     "si": {
+      "q2": [
+       "licence",
+       "master",
+       "diplome"
+      ]
+     },
+     "fr": "As-tu déjà fait un stage ?",
+     "en": "Have you done an internship?",
+     "options": [
+      {
+       "v": "oui",
+       "fr": "Oui",
+       "en": "Yes"
+      },
+      {
+       "v": "cherche",
+       "fr": "Non, j'en cherche un",
+       "en": "No, I'm looking for one"
+      },
+      {
+       "v": "non",
+       "fr": "Non, pas encore",
+       "en": "Not yet"
+      }
+     ]
+    },
+    {
+     "id": "q31",
+     "type": "radio",
+     "req": true,
+     "si": {
+      "q2": [
+       "licence",
+       "master",
+       "diplome"
+      ]
+     },
+     "fr": "As-tu déjà changé, ou pensé à changer, de filière ou d'école ?",
+     "en": "Have you changed, or thought about changing, your field or school?",
+     "options": [
+      {
+       "v": "change",
+       "fr": "Oui, j'ai déjà changé",
+       "en": "Yes, I already changed"
+      },
+      {
+       "v": "pense",
+       "fr": "Oui, j'y pense",
+       "en": "Yes, I'm thinking about it"
+      },
+      {
+       "v": "non",
+       "fr": "Non",
+       "en": "No"
+      }
+     ]
+    },
+    {
+     "id": "q32",
+     "type": "radio",
+     "req": true,
+     "si": {
+      "q2": [
+       "licence",
+       "master",
+       "diplome"
+      ]
+     },
+     "fr": "Après ton diplôme actuel, quel est ton projet ?",
+     "en": "After your current degree, what is your plan?",
+     "options": [
+      {
+       "v": "travail",
+       "fr": "Travailler dans mon pays",
+       "en": "Work in my country"
+      },
+      {
+       "v": "master",
+       "fr": "Continuer en master dans mon pays",
+       "en": "Do a master's in my country"
+      },
+      {
+       "v": "etranger",
+       "fr": "Étudier ou travailler à l'étranger",
+       "en": "Study or work abroad"
+      },
+      {
+       "v": "entreprise",
+       "fr": "Créer mon entreprise",
+       "en": "Start my own business"
+      },
+      {
+       "v": "nsp",
+       "fr": "Je ne sais pas encore",
+       "en": "I don't know yet"
+      }
+     ]
+    },
+    {
+     "id": "q33",
+     "type": "text",
+     "req": false,
+     "si": {
+      "q2": [
+       "licence",
+       "master",
+       "diplome"
+      ]
+     },
+     "fr": "Qu'aurais-tu aimé savoir avant d'entrer dans le supérieur ?",
+     "en": "What do you wish you had known before starting higher education?",
+     "aide_fr": "Facultatif. Ce que personne ne t'a dit sur l'université ou l'école, et que les nouveaux étudiants doivent savoir.",
+     "aide_en": "Optional. What nobody told you about university or school, and that new students should know."
+    }
+   ]
+  },
+  {
    "id": "besoins",
    "fr": "Tes besoins aujourd'hui",
    "en": "Your needs today",
@@ -821,7 +1078,7 @@
     {
      "id": "q16",
      "type": "check",
-     "req": true,
+     "req": false,
      "fr": "Où cherches-tu ces informations ?",
      "en": "Where do you look for this information?",
      "options": [
@@ -865,7 +1122,7 @@
     {
      "id": "q17",
      "type": "check",
-     "req": true,
+     "req": false,
      "fr": "Sous quelle forme préfères-tu recevoir l'information ?",
      "en": "How do you prefer to receive information?",
      "options": [
@@ -910,6 +1167,50 @@
    "intro_fr": "Encore quelques questions.",
    "intro_en": "Just a few more questions.",
    "questions": [
+    {
+     "id": "q36",
+     "type": "radio",
+     "req": true,
+     "fr": "Comment as-tu reçu cette enquête ?",
+     "en": "How did you receive this survey?",
+     "options": [
+      {
+       "v": "whatsapp",
+       "fr": "Par un groupe WhatsApp",
+       "en": "Through a WhatsApp group"
+      },
+      {
+       "v": "ami",
+       "fr": "Par un ami ou un proche",
+       "en": "From a friend or relative"
+      },
+      {
+       "v": "ecole",
+       "fr": "Par mon école ou un enseignant",
+       "en": "From my school or a teacher"
+      },
+      {
+       "v": "ambassadeur",
+       "fr": "Par un ambassadeur SYX Africa",
+       "en": "From a SYX Africa ambassador"
+      },
+      {
+       "v": "reseaux",
+       "fr": "Sur Facebook, TikTok ou un autre réseau",
+       "en": "On Facebook, TikTok or another network"
+      },
+      {
+       "v": "site",
+       "fr": "Sur le site SYX Africa",
+       "en": "On the SYX Africa website"
+      },
+      {
+       "v": "autre",
+       "fr": "Autrement",
+       "en": "Another way"
+      }
+     ]
+    },
     {
      "id": "q18",
      "type": "radio",
