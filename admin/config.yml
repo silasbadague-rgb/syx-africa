@@ -40,6 +40,7 @@ collections:
             label_singular: "élément"
             fields:
               - {name: nom, label: "Nom de la bourse", widget: string}
+              - {name: logo, label: "Logo de l'organisme", widget: string, required: false, hint: "Chemin de l'image, par exemple /img/logos/daad.webp. Laissez vide s'il n'y a pas de logo officiel."}
               - {name: destination_fr, label: "Destination (français)", widget: string}
               - {name: destination_en, label: "Destination (anglais)", widget: string, required: false, hint: "Laissez vide pour reprendre le texte français."}
               - {name: niveaux, label: "Niveaux", widget: select, multiple: true, options: ["Licence", "Master", "Doctorat", "Leadership", "Lycée"]}

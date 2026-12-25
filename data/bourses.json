@@ -2,6 +2,7 @@
  "liste": [
   {
    "nom": "Mastercard Foundation Scholars Program",
+   "logo": "/img/logos/mastercard-foundation.webp",
    "destination_fr": "Afrique et monde",
    "destination_en": "Africa and worldwide",
    "niveaux": [
@@ -28,6 +29,7 @@
   },
   {
    "nom": "Chevening",
+   "logo": "/img/logos/chevening.webp",
    "destination_fr": "Royaume-Uni",
    "destination_en": "United Kingdom",
    "niveaux": [
@@ -53,6 +55,7 @@
   },
   {
    "nom": "Commonwealth Master's & Shared Scholarships",
+   "logo": "/img/logos/commonwealth-scholarships.webp",
    "destination_fr": "Royaume-Uni",
    "destination_en": "United Kingdom",
    "niveaux": [
@@ -95,6 +98,7 @@
   },
   {
    "nom": "DAAD In-Country/In-Region",
+   "logo": "/img/logos/daad.webp",
    "destination_fr": "Afrique subsaharienne",
    "destination_en": "Sub-Saharan Africa",
    "niveaux": [
@@ -121,6 +125,7 @@
   },
   {
    "nom": "France Excellence Eiffel",
+   "logo": "/img/logos/campus-france.webp",
    "destination_fr": "France",
    "destination_en": "France",
    "niveaux": [
@@ -149,6 +154,7 @@
   },
   {
    "nom": "Campus France",
+   "logo": "/img/logos/campus-france.webp",
    "destination_fr": "France",
    "destination_en": "France",
    "niveaux": [
@@ -176,6 +182,7 @@
   },
   {
    "nom": "Swiss Government Excellence Scholarships",
+   "logo": "/img/logos/confederation-suisse.webp",
    "destination_fr": "Suisse",
    "destination_en": "Switzerland",
    "niveaux": [
@@ -201,6 +208,7 @@
   },
   {
    "nom": "Bourses ARES de formations internationales",
+   "logo": "/img/logos/ares.webp",
    "destination_fr": "Belgique",
    "destination_en": "Belgium",
    "niveaux": [
@@ -229,6 +237,7 @@
   },
   {
    "nom": "Université Senghor",
+   "logo": "/img/logos/senghor.webp",
    "destination_fr": "Égypte et campus en Afrique",
    "destination_en": "Egypt and campuses in Africa",
    "niveaux": [
@@ -257,6 +266,7 @@
   },
   {
    "nom": "IsDB Scholarship Programmes",
+   "logo": "/img/logos/isdb.webp",
    "destination_fr": "Monde",
    "destination_en": "Worldwide",
    "niveaux": [
@@ -307,6 +317,7 @@
   },
   {
    "nom": "Joint Japan/World Bank Graduate Scholarship",
+   "logo": "/img/logos/banque-mondiale.webp",
    "destination_fr": "Monde",
    "destination_en": "Worldwide",
    "niveaux": [
@@ -335,6 +346,7 @@
   },
   {
    "nom": "Türkiye Burslari",
+   "logo": "/img/logos/turkiye-burslari.webp",
    "destination_fr": "Turquie",
    "destination_en": "Türkiye",
    "niveaux": [
@@ -362,6 +374,7 @@
   },
   {
    "nom": "Stipendium Hungaricum",
+   "logo": "/img/logos/stipendium-hungaricum.webp",
    "destination_fr": "Hongrie",
    "destination_en": "Hungary",
    "niveaux": [
@@ -404,6 +417,7 @@
   },
   {
    "nom": "Pan African University (PAU)",
+   "logo": "/img/logos/pau.webp",
    "destination_fr": "Afrique",
    "destination_en": "Africa",
    "niveaux": [
@@ -432,6 +446,7 @@
   },
   {
    "nom": "AIMS",
+   "logo": "/img/logos/aims.webp",
    "destination_fr": "Cameroun, Sénégal, Ghana, Rwanda…",
    "destination_en": "Cameroon, Senegal, Ghana, Rwanda…",
    "niveaux": [
@@ -461,6 +476,7 @@
   },
   {
    "nom": "AMCI",
+   "logo": "/img/logos/amci.webp",
    "destination_fr": "Maroc",
    "destination_en": "Morocco",
    "niveaux": [
@@ -487,6 +503,7 @@
   },
   {
    "nom": "Erasmus Mundus",
+   "logo": "/img/logos/union-europeenne.webp",
    "destination_fr": "Europe",
    "destination_en": "Europe",
    "niveaux": [
@@ -512,6 +529,7 @@
   },
   {
    "nom": "Chinese Government Scholarship (CSC)",
+   "logo": "/img/logos/csc.webp",
    "destination_fr": "Chine",
    "destination_en": "China",
    "niveaux": [
@@ -539,6 +557,7 @@
   },
   {
    "nom": "Global Korea Scholarship (GKS)",
+   "logo": "/img/logos/study-in-korea.webp",
    "destination_fr": "Corée du Sud",
    "destination_en": "South Korea",
    "niveaux": [
@@ -565,6 +584,7 @@
   },
   {
    "nom": "Mandela Washington Fellowship (YALI)",
+   "logo": "/img/logos/yali.webp",
    "destination_fr": "États-Unis",
    "destination_en": "United States",
    "niveaux": [
@@ -591,6 +611,7 @@
   },
   {
    "nom": "Ibrahim Leadership Fellowships",
+   "logo": "/img/logos/mo-ibrahim.webp",
    "destination_fr": "Afrique et international",
    "destination_en": "Africa and international",
    "niveaux": [
@@ -617,6 +638,7 @@
   },
   {
    "nom": "Bourses AfOx de la Mastercard Foundation (MBA Oxford)",
+   "logo": "/img/logos/afox.webp",
    "destination_fr": "Royaume-Uni",
    "destination_en": "United Kingdom",
    "niveaux": [
@@ -640,6 +662,7 @@
   },
   {
    "nom": "Yale Young African Scholars (YYAS) 2027",
+   "logo": "/img/logos/yale.webp",
    "destination_fr": "Rwanda et en ligne",
    "destination_en": "Rwanda and online",
    "niveaux": [
@@ -661,6 +684,7 @@
   },
   {
    "nom": "Fulbright Foreign Student Program",
+   "logo": "/img/logos/fulbright.webp",
    "destination_fr": "États-Unis",
    "destination_en": "United States",
    "niveaux": [
@@ -687,6 +711,7 @@
   },
   {
    "nom": "Lester B. Pearson International Scholarship",
+   "logo": "/img/logos/toronto.webp",
    "destination_fr": "Canada",
    "destination_en": "Canada",
    "niveaux": [
@@ -712,6 +737,7 @@
   },
   {
    "nom": "Gates Cambridge Scholarship",
+   "logo": "/img/logos/gates-cambridge.webp",
    "destination_fr": "Royaume-Uni",
    "destination_en": "United Kingdom",
    "niveaux": [
@@ -738,6 +764,7 @@
   },
   {
    "nom": "MEXT (bourse du gouvernement japonais)",
+   "logo": "/img/logos/study-in-japan.webp",
    "destination_fr": "Japon",
    "destination_en": "Japan",
    "niveaux": [
@@ -765,6 +792,7 @@
   },
   {
    "nom": "DAAD EPOS",
+   "logo": "/img/logos/daad.webp",
    "destination_fr": "Allemagne",
    "destination_en": "Germany",
    "niveaux": [
@@ -795,6 +823,7 @@
   },
   {
    "nom": "Aga Khan Foundation International Scholarship",
+   "logo": "/img/logos/aga-khan.webp",
    "destination_fr": "Monde",
    "destination_en": "Worldwide",
    "niveaux": [
@@ -820,6 +849,7 @@
   },
   {
    "nom": "DAAD Leadership for Africa",
+   "logo": "/img/logos/daad.webp",
    "destination_fr": "Allemagne",
    "destination_en": "Germany",
    "niveaux": [
@@ -845,6 +875,7 @@
   },
   {
    "nom": "Bourses d'excellence du Québec (PBEEE)",
+   "logo": "/img/logos/frq.webp",
    "destination_fr": "Canada",
    "destination_en": "Canada",
    "niveaux": [
@@ -871,6 +902,7 @@
   },
   {
    "nom": "Bourses d'études supérieures du Canada Vanier",
+   "logo": "/img/logos/canada.webp",
    "destination_fr": "Canada",
    "destination_en": "Canada",
    "niveaux": [
@@ -896,6 +928,7 @@
   },
   {
    "nom": "Bourses internationales de master de l'Université Paris-Saclay",
+   "logo": "/img/logos/paris-saclay.webp",
    "destination_fr": "France",
    "destination_en": "France",
    "niveaux": [
@@ -921,6 +954,7 @@
   },
   {
    "nom": "Bourses Sophie Germain (Fondation Hadamard)",
+   "logo": "/img/logos/hadamard.webp",
    "destination_fr": "France",
    "destination_en": "France",
    "niveaux": [
@@ -946,6 +980,7 @@
   },
   {
    "nom": "Bourses d'excellence de l'École d'économie de Paris (PSE)",
+   "logo": "/img/logos/pse.webp",
    "destination_fr": "France",
    "destination_en": "France",
    "niveaux": [
@@ -972,6 +1007,7 @@
   },
   {
    "nom": "Contrats doctoraux du CERDI",
+   "logo": "/img/logos/uca-cerdi.webp",
    "destination_fr": "France",
    "destination_en": "France",
    "niveaux": [
@@ -998,6 +1034,7 @@
   },
   {
    "nom": "Master GPE, gestion de la politique économique (FERDI et CERDI)",
+   "logo": "/img/logos/ferdi.webp",
    "destination_fr": "France",
    "destination_en": "France",
    "niveaux": [
@@ -1024,6 +1061,7 @@
   },
   {
    "nom": "Bourse Advanzia Bank, Université du Luxembourg",
+   "logo": "/img/logos/uni-lu.webp",
    "destination_fr": "Luxembourg",
    "destination_en": "Luxembourg",
    "niveaux": [
@@ -1050,6 +1088,7 @@
   },
   {
    "nom": "Bourses du gouvernement roumain",
+   "logo": "/img/logos/gouv-roumanie.webp",
    "destination_fr": "Roumanie",
    "destination_en": "Romania",
    "niveaux": [
@@ -1077,6 +1116,7 @@
   },
   {
    "nom": "Bourses des ambassades de France",
+   "logo": "/img/logos/campus-france.webp",
    "destination_fr": "France",
    "destination_en": "France",
    "niveaux": [
@@ -1103,6 +1143,7 @@
   },
   {
    "nom": "Bourses nationales d'études supérieures (DGCOB)",
+   "logo": "/img/logos/campusfaso.webp",
    "destination_fr": "Burkina Faso",
    "destination_en": "Burkina Faso",
    "niveaux": [
@@ -1127,6 +1168,7 @@
   },
   {
    "nom": "Bourses et aide sociale de l'État nigérien",
+   "logo": "/img/logos/anab-niger.webp",
    "destination_fr": "Niger",
    "destination_en": "Niger",
    "niveaux": [
@@ -1151,6 +1193,7 @@
   },
   {
    "nom": "Bourses de l'État et bourses de coopération relayées par la DGESRS",
+   "logo": "/img/logos/dges-mali.webp",
    "destination_fr": "Mali et étranger",
    "destination_en": "Mali and abroad",
    "niveaux": [
@@ -1175,6 +1218,7 @@
   },
   {
    "nom": "Bourses nationales et bourses étrangères de l'État du Sénégal",
+   "logo": "/img/logos/mesr-senegal.webp",
    "destination_fr": "Sénégal et étranger",
    "destination_en": "Senegal and abroad",
    "niveaux": [
@@ -1199,6 +1243,7 @@
   },
   {
    "nom": "Bourses et secours financiers de l'État ivoirien (DOB)",
+   "logo": "/img/logos/mesr-cote-divoire.webp",
    "destination_fr": "Côte d'Ivoire et étranger",
    "destination_en": "Côte d'Ivoire and abroad",
    "niveaux": [
@@ -1223,6 +1268,7 @@
   },
   {
    "nom": "Bourses et aides universitaires (DBAU) et bourses de coopération",
+   "logo": "/img/logos/gouv-benin.webp",
    "destination_fr": "Bénin, Maroc, Algérie, Russie",
    "destination_en": "Benin, Morocco, Algeria, Russia",
    "niveaux": [
@@ -1247,6 +1293,7 @@
   },
   {
    "nom": "Bourses de l'État guinéen et bourses de coopération",
+   "logo": "/img/logos/parcoursup-guinee.webp",
    "destination_fr": "Guinée et étranger",
    "destination_en": "Guinea and abroad",
    "niveaux": [
@@ -1271,6 +1318,7 @@
   },
   {
    "nom": "Bourses de l'Agence nationale des bourses du Gabon",
+   "logo": "/img/logos/anbg-gabon.webp",
    "destination_fr": "Gabon et universités africaines",
    "destination_en": "Gabon and African universities",
    "niveaux": [
@@ -1319,6 +1367,7 @@
   },
   {
    "nom": "Bourses de coopération espagnole MAEC-AECID (programme Afrique-Méditerranée, master)",
+   "logo": "/img/logos/aecid.webp",
    "destination_fr": "Espagne",
    "destination_en": "Spain",
    "niveaux": [
@@ -1338,6 +1387,7 @@
   },
   {
    "nom": "Bourses d'études de troisième cycle (État congolais)",
+   "logo": "/img/logos/minesu-rdc.webp",
    "destination_fr": "RD Congo",
    "destination_en": "DR Congo",
    "niveaux": [
@@ -1360,6 +1410,7 @@
   },
   {
    "nom": "Bourses d'excellence de l'UEMOA pour la formation et la recherche (édition 2026-2029)",
+   "logo": "/img/logos/uemoa.webp",
    "destination_fr": "Afrique de l'Ouest (UEMOA)",
    "destination_en": "West Africa (WAEMU)",
    "niveaux": [
@@ -1392,6 +1443,7 @@
   },
   {
    "nom": "Bourses du gouvernement russe (quotas)",
+   "logo": "/img/logos/rossotrudnichestvo.webp",
    "destination_fr": "Russie",
    "destination_en": "Russia",
    "niveaux": [
@@ -1433,6 +1485,7 @@
   },
   {
    "nom": "Bourses et aides de l'État togolais et bourses de coopération",
+   "logo": "/img/logos/univ-lome.webp",
    "destination_fr": "Togo et étranger",
    "destination_en": "Togo and abroad",
    "niveaux": [
@@ -1457,6 +1510,7 @@
   },
   {
    "nom": "Bourses de l'État congolais",
+   "logo": "/img/logos/mes-congo.webp",
    "destination_fr": "Congo",
    "destination_en": "Congo",
    "niveaux": [
@@ -1481,6 +1535,7 @@
   },
   {
    "nom": "Bourses nationales et bourses de coopération (Madagascar)",
+   "logo": "/img/logos/mesupres-madagascar.webp",
    "destination_fr": "Madagascar et étranger",
    "destination_en": "Madagascar and abroad",
    "niveaux": [
@@ -1505,6 +1560,7 @@
   },
   {
    "nom": "Prêts et bourses de l'État rwandais (HEC)",
+   "logo": "/img/logos/hec-rwanda.webp",
    "destination_fr": "Rwanda et étranger",
    "destination_en": "Rwanda and abroad",
    "niveaux": [
@@ -1529,6 +1585,7 @@
   },
   {
    "nom": "Bourses de l'État mauritanien",
+   "logo": "/img/logos/mesrs-mauritanie.webp",
    "destination_fr": "Mauritanie et étranger",
    "destination_en": "Mauritania and abroad",
    "niveaux": [
@@ -1552,6 +1609,7 @@
   },
   {
    "nom": "Bourses de l'Agence marocaine de coopération internationale (AMCI)",
+   "logo": "/img/logos/amci.webp",
    "destination_fr": "Maroc",
    "destination_en": "Morocco",
    "niveaux": [
@@ -1573,6 +1631,7 @@
   },
   {
    "nom": "Programme de bourses DAFI (HCR) pour réfugiés",
+   "logo": "/img/logos/hcr.webp",
    "destination_fr": "Pays d'asile",
    "destination_en": "Host country",
    "niveaux": [
@@ -1592,6 +1651,7 @@
   },
   {
    "nom": "Mastercard Foundation Scholars Program, University of Rwanda",
+   "logo": "/img/logos/univ-rwanda.webp",
    "destination_fr": "Rwanda",
    "destination_en": "Rwanda",
    "niveaux": [
@@ -1632,6 +1692,7 @@
   },
   {
    "nom": "Australia Awards Africa",
+   "logo": "/img/logos/australia-awards.webp",
    "destination_fr": "Australie",
    "destination_en": "Australia",
    "niveaux": [
@@ -1651,6 +1712,7 @@
   },
   {
    "nom": "NSFAS (bourses de l'État sud-africain)",
+   "logo": "/img/logos/nsfas.webp",
    "destination_fr": "Afrique du Sud",
    "destination_en": "South Africa",
    "niveaux": [
@@ -1675,6 +1737,7 @@
   },
   {
    "nom": "HELB, prêts et bourses de l'État kényan",
+   "logo": "/img/logos/helb.webp",
    "destination_fr": "Kenya",
    "destination_en": "Kenya",
    "niveaux": [
@@ -1701,6 +1764,7 @@
   },
   {
    "nom": "Ghana Scholarships Authority",
+   "logo": "/img/logos/gsa-ghana.webp",
    "destination_fr": "Ghana et étranger",
    "destination_en": "Ghana and abroad",
    "niveaux": [
@@ -1728,6 +1792,7 @@
   },
   {
    "nom": "PTDF Overseas Postgraduate Scholarship (Nigeria)",
+   "logo": "/img/logos/ptdf.webp",
    "destination_fr": "Royaume-Uni, Allemagne, France, Malaisie",
    "destination_en": "United Kingdom, Germany, France, Malaysia",
    "niveaux": [
@@ -1754,6 +1819,7 @@
   },
   {
    "nom": "Bourse de licence de Nigeria LNG (UGSS)",
+   "logo": "/img/logos/nlng.webp",
    "destination_fr": "Nigeria",
    "destination_en": "Nigeria",
    "niveaux": [
@@ -1799,6 +1865,7 @@
   },
   {
    "nom": "HESLB, prêts et bourses de l'État tanzanien",
+   "logo": "/img/logos/heslb.webp",
    "destination_fr": "Tanzanie",
    "destination_en": "Tanzania",
    "niveaux": [
@@ -1825,6 +1892,7 @@
   },
   {
    "nom": "HELSB, prêts et bourses de l'État zambien",
+   "logo": "/img/logos/helsb.webp",
    "destination_fr": "Zambie",
    "destination_en": "Zambia",
    "niveaux": [
@@ -1850,6 +1918,7 @@
   },
   {
    "nom": "NSFAF, aide financière de l'État namibien",
+   "logo": "/img/logos/nsfaf.webp",
    "destination_fr": "Namibie",
    "destination_en": "Namibia",
    "niveaux": [
@@ -1872,6 +1941,7 @@
   },
   {
    "nom": "HESLGB, prêts et bourses de l'État malawite",
+   "logo": "/img/logos/heslgb.webp",
    "destination_fr": "Malawi",
    "destination_en": "Malawi",
    "niveaux": [
@@ -1897,6 +1967,7 @@
   },
   {
    "nom": "INAGBE, bourses de l'État angolais",
+   "logo": "/img/logos/inagbe.webp",
    "destination_fr": "Angola et étranger",
    "destination_en": "Angola and abroad",
    "niveaux": [
@@ -1923,6 +1994,7 @@
   },
   {
    "nom": "PEC-G, licence gratuite au Brésil",
+   "logo": "/img/logos/gouv-bresil.webp",
    "destination_fr": "Brésil",
    "destination_en": "Brazil",
    "niveaux": [
@@ -1942,6 +2014,7 @@
   },
   {
    "nom": "CAPES Move África (Brésil)",
+   "logo": "/img/logos/gouv-bresil.webp",
    "destination_fr": "Brésil",
    "destination_en": "Brazil",
    "niveaux": [
@@ -1962,6 +2035,7 @@
   },
   {
    "nom": "Bourses Gulbenkian PALOP (master au Portugal)",
+   "logo": "/img/logos/gulbenkian.webp",
    "destination_fr": "Portugal",
    "destination_en": "Portugal",
    "niveaux": [
@@ -1990,6 +2064,7 @@
   },
   {
    "nom": "Mandela Rhodes Scholarship",
+   "logo": "/img/logos/mandela-rhodes.webp",
    "destination_fr": "Afrique du Sud",
    "destination_en": "South Africa",
    "niveaux": [
@@ -2012,6 +2087,7 @@
   },
   {
    "nom": "Rhodes Scholarships (Oxford)",
+   "logo": "/img/logos/rhodes.webp",
    "destination_fr": "Royaume-Uni",
    "destination_en": "United Kingdom",
    "niveaux": [
