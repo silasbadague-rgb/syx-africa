@@ -13,6 +13,16 @@ const SCHEMA = [
     id INTEGER PRIMARY KEY AUTOINCREMENT, ts INTEGER NOT NULL, jour TEXT NOT NULL, type TEXT NOT NULL,
     page TEXT, texte TEXT, nb INTEGER, langue TEXT, pays TEXT, visiteur TEXT)`,
   'CREATE INDEX IF NOT EXISTS ev_type_jour ON evenements (type, jour)',
+  // Une ligne par visiteur et par jour : geste humain constaté, robot reconnu, réseau de serveurs
+  `CREATE TABLE IF NOT EXISTS visiteurs (
+    jour TEXT NOT NULL, visiteur TEXT NOT NULL, pays TEXT, humain INTEGER NOT NULL DEFAULT 0,
+    robot TEXT, serveur TEXT, vues INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (jour, visiteur))`,
+  // Ce que comptent l'audience, la croissance et le rapport : les visites confirmées par un geste, et celles
+  // d'avant ce filtre (ancien = 1), dont on ne peut plus savoir si elles étaient humaines
+  `CREATE VIEW IF NOT EXISTS visites_comptees AS
+    SELECT e.id, e.ts, e.jour, e.type, e.page, e.texte, e.nb, e.langue, e.pays, e.visiteur, v.visiteur IS NULL AS ancien
+    FROM evenements e LEFT JOIN visiteurs v ON v.jour = e.jour AND v.visiteur = e.visiteur
+    WHERE v.visiteur IS NULL OR (v.humain = 1 AND v.robot IS NULL)`,
   // Comptes : une ligne par personne, créée seulement quand l'adresse e-mail est confirmée par le code
   `CREATE TABLE IF NOT EXISTS comptes (
     id INTEGER PRIMARY KEY AUTOINCREMENT, email TEXT NOT NULL UNIQUE, prenom TEXT, nom TEXT, pays TEXT, ville TEXT,

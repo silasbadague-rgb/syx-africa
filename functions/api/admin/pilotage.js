@@ -18,19 +18,20 @@ export async function onRequestGet({request, env}) {
   const since = new Date(t - 12 * 7 * 864e5).toISOString().slice(0, 10);
   const since90 = new Date(t - 90 * 864e5).toISOString().slice(0, 10);
   // Semaines commençant le lundi : on recule de 6 jours, puis on avance au lundi suivant (ou au jour même).
-  const [rev, prem, part, jour, visW, comW, ambW, pays, revM] = await DB.batch([
+  const [rev, prem, part, jour, visW, comW, ambW, pays, revM, filtre] = await DB.batch([
     DB.prepare('SELECT * FROM revenus ORDER BY jour DESC, id DESC LIMIT 300'),
     DB.prepare('SELECT * FROM premium ORDER BY (statut = \'preinscrit\') DESC, cree_le DESC LIMIT 500'),
     DB.prepare('SELECT * FROM partenaires ORDER BY maj DESC'),
     DB.prepare('SELECT * FROM journal ORDER BY ts DESC LIMIT 300'),
-    DB.prepare(`SELECT date(jour, '-6 days', 'weekday 1') AS semaine, COUNT(DISTINCT visiteur || jour) AS n FROM evenements WHERE type = 'vue' AND jour >= ? GROUP BY 1 ORDER BY 1`).bind(since),
+    DB.prepare(`SELECT date(jour, '-6 days', 'weekday 1') AS semaine, COUNT(DISTINCT visiteur || jour) AS n FROM visites_comptees WHERE type = 'vue' AND jour >= ? GROUP BY 1 ORDER BY 1`).bind(since),
     DB.prepare(`SELECT date(jour_inscription, '-6 days', 'weekday 1') AS semaine, COUNT(*) AS n FROM comptes WHERE jour_inscription >= ? GROUP BY 1 ORDER BY 1`).bind(since),
     DB.prepare(`SELECT date(accepte_le / 1000, 'unixepoch', '-6 days', 'weekday 1') AS semaine, COUNT(*) AS n FROM ambassadeurs WHERE accepte_le IS NOT NULL AND accepte_le >= ? GROUP BY 1 ORDER BY 1`).bind(t - 12 * 7 * 864e5),
-    DB.prepare(`SELECT pays, COUNT(DISTINCT visiteur || jour) AS n FROM evenements WHERE type = 'vue' AND jour >= ? AND pays IS NOT NULL GROUP BY pays ORDER BY n DESC`).bind(since90),
-    DB.prepare(`SELECT substr(jour, 1, 7) AS mois, source, SUM(montant) AS montant FROM revenus WHERE jour >= ? GROUP BY 1, 2 ORDER BY 1`).bind(new Date(t - 400 * 864e5).toISOString().slice(0, 10))
+    DB.prepare(`SELECT COALESCE(pays, 'XX') AS pays, COUNT(DISTINCT visiteur || jour) AS n FROM visites_comptees WHERE type = 'vue' AND jour >= ? GROUP BY 1 ORDER BY n DESC`).bind(since90),
+    DB.prepare(`SELECT substr(jour, 1, 7) AS mois, source, SUM(montant) AS montant FROM revenus WHERE jour >= ? GROUP BY 1, 2 ORDER BY 1`).bind(new Date(t - 400 * 864e5).toISOString().slice(0, 10)),
+    DB.prepare('SELECT MIN(jour) AS jour FROM visiteurs')
   ]);
   return json({etat: 'ok', revenus: rev.results, revenusParMois: revM.results, premium: prem.results, partenaires: part.results, journal: jour.results,
-    evolution: {visites: visW.results, comptes: comW.results, ambassadeurs: ambW.results}, paysVisiteurs: pays.results,
+    evolution: {visites: visW.results, comptes: comW.results, ambassadeurs: ambW.results}, paysVisiteurs: pays.results, filtreDepuis: filtre.results[0].jour,
     reglages: await getReglages(env), whatsapp: !!(env.CALLMEBOT_PHONE && env.CALLMEBOT_KEY), email: !!(env.ADMIN_EMAIL && env.BREVO_API_KEY)});
 }
 

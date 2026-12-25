@@ -183,6 +183,12 @@ Dans Cloudflare, projet Pages du site :
  vous pouvez modifier chaque texte d'un clic, puis « Télécharger en PDF ».
 3. Deployments > relancer le dernier déploiement. Les tables se créent toutes seules.
 4. Ouvrez /admin, tapez votre ADMIN_KEY dans la section Audience : les statistiques et les membres s'affichent.
+Des visites fiables, et la protection du site
+  - Une visite est comptée quand la personne touche l'écran, bouge la souris ou tape au clavier. Une page ouverte sans aucun geste n'est pas comptée ; elle est indiquée à part.
+  - Les robots reconnus sont écartés et listés dans l'Audience (functions/api/_robots.js). Une personne ne compte qu'une fois par jour sur le même appareil.
+  - Dès que vous ouvrez l'Audience avec votre clé, vos propres visites ne comptent plus sur cet appareil. Un bouton en bas de l'Audience permet de changer.
+  - Les visites d'avant ce filtre restent affichées, mais personne ne peut plus savoir si elles étaient humaines.
+  - functions/api/_middleware.js met en pause une connexion qui envoie plus de 300 demandes par minute au serveur du site ou qui essaie 20 mauvaises clés, et refuse les formulaires envoyés par un programme. Aucun pays n'est bloqué.
 Pour donner un accès à quelqu'un : la personne crée son compte sur /espace, puis dans /admin > Membres et équipe > Équipe et accès, vous tapez son e-mail et cochez ses rubriques.
 
 L'espace équipe : un tableau de bord par poste

@@ -2443,8 +2443,8 @@ body.lite .mur{display:none}body.lite .caf-m [data-k]{transition:none!important}
   <p class="fr">Le compte est facultatif. Si vous en créez un, nous gardons seulement votre adresse e-mail, votre prénom, votre nom, votre pays, votre ville, votre catégorie (élève, étudiant, jeune diplômé…), l'ambassadeur qui vous a invité, et les jours où vous êtes venu. Il n'y a pas de mot de passe : un code à usage unique vous est envoyé par e-mail. Un ambassadeur ne voit de vous que votre prénom, l'initiale de votre nom, votre catégorie et votre pays. Vous pouvez supprimer votre compte et toutes ces données à tout moment depuis « Mon espace ».</p>
   <p class="en">An account is optional. If you create one, we only keep your e-mail address, first name, last name, country, city, category (pupil, student, recent graduate…), the ambassador who invited you, and the days you visited. There is no password: a one-time code is sent to you by e-mail. An ambassador only sees your first name, last initial, category and country. You can delete your account and all this data at any time from "My space".</p>
   <h2><span class="fr">Statistiques de fréquentation</span><span class="en">Visit statistics</span></h2>
-  <p class="fr">Pour savoir quelles pages sont utiles et quelles informations manquent, le site compte de façon anonyme les pages ouvertes, les mots tapés dans la recherche avec leur nombre de résultats, et les questions posées à l'assistant. Il n'enregistre ni votre nom, ni votre e-mail, ni votre adresse IP, et n'utilise aucun cookie : chaque visiteur reçoit seulement un code qui change chaque jour, et seul le pays est déduit de la connexion. Ces chiffres ne sont jamais vendus ni partagés, et sont effacés au bout de 13 mois. Si votre navigateur demande de ne pas être suivi, rien n'est compté.</p>
-  <p class="en">To know which pages are useful and what information is missing, the site anonymously counts the pages opened, the words typed in the search with their number of results, and the questions asked to the assistant. It records neither your name, nor your e-mail, nor your IP address, and uses no cookies: each visitor only gets a code that changes every day, and only the country is inferred from the connection. These figures are never sold or shared, and are deleted after 13 months. If your browser asks not to be tracked, nothing is counted.</p>
+  <p class="fr">Pour savoir quelles pages sont utiles et quelles informations manquent, le site compte de façon anonyme les pages ouvertes, les mots tapés dans la recherche avec leur nombre de résultats, et les questions posées à l'assistant. Il n'enregistre ni votre nom, ni votre e-mail, ni votre adresse IP, et n'utilise aucun cookie : votre appareil garde seulement un code tiré au hasard, remplacé chaque jour, pour ne compter chaque visiteur qu'une fois. Seuls le pays et, pour écarter les robots, le type de réseau (hébergeur de serveurs ou non) sont déduits de la connexion, et le site note qu'un geste a eu lieu à l'écran, sans enregistrer lequel. Ces chiffres ne sont jamais vendus ni partagés, et sont effacés au bout de 13 mois. Si votre navigateur demande de ne pas être suivi, rien n'est compté.</p>
+  <p class="en">To know which pages are useful and what information is missing, the site anonymously counts the pages opened, the words typed in the search with their number of results, and the questions asked to the assistant. It records neither your name, nor your e-mail, nor your IP address, and uses no cookies: your device only keeps a random code, replaced every day, so that each visitor is counted once. Only the country and, to filter out bots, the type of network (server host or not) are inferred from the connection, and the site notes that a gesture took place on the screen, without recording which one. These figures are never sold or shared, and are deleted after 13 months. If your browser asks not to be tracked, nothing is counted.</p>
   <h2><span class="fr">Formulaires et messages</span><span class="en">Forms and messages</span></h2>
   <p class="fr">Les formulaires de contact, d'alertes et de participation ouvrent simplement votre messagerie avec un message prérempli. Rien ne part sans que vous appuyiez vous-même sur « envoyer », et votre message n'est utilisé que pour vous répondre ou vous envoyer les alertes demandées.</p>
   <p class="en">The contact, alerts and participation forms simply open your email app with a pre-filled message. Nothing is sent until you press "send" yourself, and your message is used only to reply to you or send the alerts you asked for.</p>
@@ -5045,14 +5045,38 @@ const ids = [...PAGES.map(p => p[0]), 'recherche', ...HIDDEN.map(p => p[0])];
    a activé « Ne pas me suivre », si le site est ouvert sans hébergement, ou sur l'appareil du fondateur
    quand il a choisi de ne pas compter ses propres visites. */
 let syxLast = ''; const syxSeen = new Set();
+let syxVu = false, syxGeste = false;
+const syxOff = () => (location.protocol !== 'https:' && location.hostname !== 'localhost') || navigator.doNotTrack === '1' || localStorage.getItem('syx-no-stats') === '1';
+/* Code du jour, tiré au hasard sur l'appareil et remplacé le lendemain : une personne qui passe du Wi-Fi
+   aux données mobiles ne compte qu'une fois. */
+function syxCode() {
+  try {
+    const j = new Date().toISOString().slice(0, 10), c = (localStorage.getItem('syx-code-jour') || '').split(' ');
+    if (c[0] === j && c[1]) return c[1];
+    const v = [...crypto.getRandomValues(new Uint8Array(16))].map(x => x.toString(16).padStart(2, '0')).join('');
+    localStorage.setItem('syx-code-jour', j + ' ' + v); return v;
+  } catch (e) {}
+}
+function syxSend(o) {
+  const body = JSON.stringify({...o, l: lang, v: syxCode(), h: syxGeste ? 1 : 0, w: navigator.webdriver ? 1 : 0});
+  fetch('api/stats', {method: 'POST', headers: {'content-type': 'application/json'}, body, keepalive: true}).catch(() => {});
+}
+/* Premier vrai geste (toucher, souris, clavier) : il confirme qu'une personne est devant l'écran */
+const SYX_GESTES = ['pointerdown', 'pointermove', 'touchstart', 'wheel', 'keydown', 'click'];
+function syxHumain(e) {
+  if (!e.isTrusted) return;
+  SYX_GESTES.forEach(t => removeEventListener(t, syxHumain, true));
+  syxGeste = true;
+  try { if (syxVu && !syxOff()) syxSend({t: 'humain'}); } catch (x) {}
+}
+SYX_GESTES.forEach(t => addEventListener(t, syxHumain, {capture: true, passive: true}));
 function syxLog(t, q, n) {
   try {
-    if (location.protocol !== 'https:' && location.hostname !== 'localhost') return;
-    if (navigator.doNotTrack === '1' || localStorage.getItem('syx-no-stats')) return;
+    if (syxOff()) return;
     const k = t + '|' + String(q).toLowerCase().trim();
     if (t === 'vue') { if (k === syxLast) return; syxLast = k; } else { if (syxSeen.has(k)) return; syxSeen.add(k); }
-    const body = JSON.stringify(t === 'vue' ? {t, p: q, l: lang} : {t, q, n, p: (location.hash || '').slice(1), l: lang});
-    fetch('api/stats', {method: 'POST', headers: {'content-type': 'application/json'}, body, keepalive: true}).catch(() => {});
+    syxVu = true;
+    syxSend(t === 'vue' ? {t, p: q} : {t, q, n, p: (location.hash || '').slice(1)});
   } catch (e) {}
 }
 function route(top) {
