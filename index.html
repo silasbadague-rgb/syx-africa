@@ -4723,13 +4723,13 @@ document.querySelectorAll('.sn').forEach(e => e.textContent = NOM);
 
 let bFerm = false, niveau = 'Tous', reg = 'Tous', ftag = 'Tous', gquery = '', pays = '', bdom = 'Tous', flang = 'Tous', nsec = 'Tous', nq = '', nmon = '', nlim = 12;
 try { pays = localStorage.getItem('pays') || ''; } catch (e) {}
-/* accueil : les dernières fiches ajoutées et encore ouvertes, 4 bourses et 2 offres (stages et jeunes diplômés d'abord) ; les plus récentes sont à la fin de data/bourses.json */
+/* accueil : les dernières fiches ajoutées et encore ouvertes, 4 bourses et 2 offres (stages et jeunes diplômés d'abord), puis les autres bourses derrière « Voir plus » ; les plus récentes sont à la fin de data/bourses.json */
 const drawLatest = () => {
   const ul = $('#latest'), urg = new Set(BOURSES.filter(b => b.dl && daysLeft(b.dl) >= 0).sort((a, b) => a.dl.localeCompare(b.dl)).slice(0, 5).map(b => b.n));
-  const bs = BOURSES.filter(b => bOuv(b) && !urg.has(b.n)).slice(-4).reverse().map(bRow);
+  const bs = BOURSES.filter(b => bOuv(b) && !urg.has(b.n)).reverse().map(bRow);
   let os = []; try { os = OFFRES.filter(o => o.dl && daysTo(o.dl) >= 3).sort((a, b) => ((a.ty === 'emploi') - (b.ty === 'emploi')) || (b.add || '').localeCompare(a.add || '') || b.dl.localeCompare(a.dl)).slice(0, 2).map(oCard); } catch (e) {}
-  const l = [...bs.slice(0, 2), ...os.slice(0, 1), ...bs.slice(2), ...os.slice(1)];
-  ul.innerHTML = l.join('') || `<li class="row"><p class="muted">${lang === 'en' ? 'New calls will appear here.' : 'Les nouveaux appels apparaîtront ici.'}</p></li>`;
+  const l = [...bs.slice(0, 2), ...os.slice(0, 1), ...bs.slice(2, 4), ...os.slice(1), ...bs.slice(4)];
+  ul.innerHTML = l.join('') || `<li class="row"><p class="muted">${lang === 'en' ? 'New calls will appear here.' : 'Les nouveaux appels apparaîtront ici.'}</p></li>`; plie(ul, 6, 'l');
 };
 /* longues listes : les premières fiches, puis « Voir plus » ; rien n'est retiré de la page */
 const plie = (ul, pas, sig) => {
