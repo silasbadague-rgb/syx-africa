@@ -1712,7 +1712,7 @@ body.lite .mur{display:none}body.lite .caf-m [data-k]{transition:none!important}
 .cf-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:12px 0}.cf-p{padding:16px 18px}.cf-p b{font-size:50px;margin-bottom:7px}.cf-p strong{font-size:18px}.cf-p span{margin-top:4px;font-size:15px}
 .cf-v{margin:0 0 16px;color:#2c3d5c;font-size:15.5px;line-height:1.45}.caf-b{margin-top:4px}
 .caf-d:empty{display:none}.caf-d{grid-column:1/-1;position:relative;z-index:2}.caf-d h3{margin:4px 0 12px;color:#102653;font-size:22px}.caf-d ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}.caf-d a{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:14px;align-items:center;height:100%;padding:14px 16px;border-radius:12px;background:#fff;color:#102653;text-decoration:none;box-shadow:0 8px 22px rgba(16,38,83,.08)}.caf-d a:hover strong{text-decoration:underline}.caf-d .rb-lg{width:56px;height:56px;box-sizing:border-box;padding:4px;border:1px solid #e3e8f0;border-radius:8px;background:#fff}.caf-d .rb-lg img{display:block;width:100%;height:100%;object-fit:contain}.caf-d .rb-ic{display:grid;place-items:center;background:#f2f5fa}.caf-d .rb-ic svg{width:26px;height:26px;fill:#7f93b5}.caf-d strong{display:block;font-size:17px;line-height:1.25}.caf-d small{display:block;margin-top:3px;color:#4b5a75;font-size:15px}.caf-d i{font-style:normal;font-weight:800;font-size:17px;color:#8a5a00;white-space:nowrap}
-#bferm{margin:18px 0 0}
+#bferm{margin:18px 0 0}#hbadge .pulse{flex:none}
 @media(max-width:820px){.caf-d{order:5}.caf-d ul{grid-template-columns:minmax(0,1fr)}.caf-r .n{margin-top:4px}.cf-g{padding:16px}.cf-g strong{font-size:21px}.cf-2{grid-template-columns:repeat(2,minmax(0,1fr))}.cf-2>:only-child{grid-column:1/-1}.cf-p{padding:14px}.cf-p strong{font-size:17px}}
 /* animations d'origine du site conservées sur les fiches : apparition, survol, point qui clignote */
 .rb .rb-t .hot::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.9;margin-right:7px;animation:ntp 1.2s ease-in-out infinite}
@@ -1753,7 +1753,7 @@ body.lite .mur{display:none}body.lite .caf-m [data-k]{transition:none!important}
  <div class="lead hero">
   <div class="w">
    <div class="hl">
-    <p class="badge" id="hbadge" style="visibility:hidden"><span class="pulse" aria-hidden="true"></span><span class="fr"><b id="h-open">0</b> bourses ouvertes en ce moment</span><span class="en"><b id="h-open-en">0</b> scholarships open right now</span></p>
+    <p class="badge" id="hbadge" style="visibility:hidden"><span class="pulse" aria-hidden="true"></span><span id="h-open"></span></p>
     <h1 class="fr">Votre prochaine <mark>opportunité</mark> commence ici</h1>
     <h1 class="en">Your next <mark>opportunity</mark> starts here</h1>
     <p class="dek fr">Bourses, emplois, stages et formations gratuites pour la jeunesse africaine, chacun relié à la page de l'organisme ou à sa source, afin que vous postuliez directement, sans intermédiaire et sans rien payer.</p>
@@ -4030,7 +4030,7 @@ const countdown = b => { if (b.dl) { const n = daysLeft(b.dl); return n < 0 ? (l
 
 /* où en est une bourse : 'ouv' (date limite publiée, période en cours), 'prep' (prochain appel à venir), 'verif' (conditions de pays à confirmer), '' (fermée ou autre pays) */
 const bMois = b => { const u = USUAL[b.n]; if (!u) return true; const m = today().getMonth(); return u[0] <= u[1] ? m >= u[0] && m <= u[1] : m >= u[0] || m <= u[1]; };
-const bOuv = b => !b.closed && !!b.dl && daysLeft(b.dl) >= 0 && bMois(b);
+const bOuv = b => !b.closed && !!b.dl && daysLeft(b.dl) >= 0 && (b.do ? daysLeft(b.do) <= 0 : bMois(b));
 const bCas = (b, k) => b.closed || (k && ((b.pays && !b.pays.includes(k)) || (b.px && b.px.includes(k)))) ? '' : b.av ? 'verif' : bOuv(b) ? 'ouv' : 'prep';
 const bTri = (a, b) => (bOuv(b) - bOuv(a)) || (a.dl || '9').localeCompare(b.dl || '9');
 
@@ -5795,7 +5795,7 @@ const drawQuote = () => { const q = QUOTES[qi], k = lang === 'en' ? 1 : 0; $('#h
 const drawHero = () => {
   const en = lang === 'en';
   const open = BOURSES.filter(bOuv).length;
-  $('#h-open').textContent = open; $('#h-open-en').textContent = open; $('#hbadge').style.visibility = '';
+  const suiv = BOURSES.filter(b => !b.closed).length; $('#h-open').innerHTML = en ? `<b>${suiv}</b> scholarships tracked${open ? `, <b>${open}</b> open right now` : ''}` : `<b>${suiv}</b> bourses suivies${open ? `, dont <b>${open}</b> ouverte${open > 1 ? 's' : ''} en ce moment` : ''}`; $('#hbadge').style.visibility = '';
   const next = BOURSES.filter(b => b.dl && daysLeft(b.dl) >= 0).sort((a, b) => a.dl.localeCompare(b.dl)).slice(0, 4);
   $('#h-dl').innerHTML = next.map(b => { const n = daysLeft(b.dl); return `<li><a href="${esc(b.dlu || b.u)}" target="_blank" rel="noopener"><span>${esc(b.n)}<small>${esc(fmtDate(b.dl))}</small></span><i>${n === 0 ? (en ? 'today' : "aujourd'hui") : (en ? n + ' days' : n + ' jours')}</i></a></li>`; }).join('');
   $('#hq').placeholder = en ? 'Scholarship, internship, course, keyword…' : 'Bourse, stage, formation, mot-clé…';
@@ -6267,7 +6267,7 @@ const applyData = d => {
         dom: (x.domaines && x.domaines.length ? x.domaines : ['*']), fin: x.financement || 'c'};
       if (x.pays_eligibles && x.pays_eligibles.length) b.pays = x.pays_eligibles;
       if (x.date_limite) { b.dl = String(x.date_limite).slice(0, 10); b.dlu = x.lien_date_limite || x.lien; }
-      if (x.pays_a_verifier) b.av = 1; if (x.pays_exclus) b.px = x.pays_exclus; if (x.pays_verifie_le) b.pv = [String(x.pays_verifie_le).slice(0, 10), x.pays_source || ''];
+      if (x.date_ouverture) b.do = String(x.date_ouverture).slice(0, 10); if (x.pays_a_verifier) b.av = 1; if (x.pays_exclus) b.px = x.pays_exclus; if (x.pays_verifie_le) b.pv = [String(x.pays_verifie_le).slice(0, 10), x.pays_source || ''];
       if (x.cloturee || (b.dl && daysLeft(b.dl) < 0)) b.closed = true;
       if (x.lien2) b.u2 = [two(x, 'lien2_texte'), x.lien2];
       if (x.mois_ouverture && x.mois_cloture) USUAL[x.nom] = [x.mois_ouverture - 1, x.mois_cloture - 1];

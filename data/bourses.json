@@ -508,7 +508,8 @@
    "lien_date_limite": "https://www.turkiyeburslari.gov.tr/calendar",
    "cloturee": false,
    "mois_ouverture": 1,
-   "mois_cloture": 2
+   "mois_cloture": 2,
+   "date_ouverture": "2027-01-10"
   },
   {
    "nom": "Stipendium Hungaricum",
@@ -2381,7 +2382,8 @@
    "financement": "c",
    "date_limite": "2027-04-14",
    "mois_ouverture": 3,
-   "mois_cloture": 4
+   "mois_cloture": 4,
+   "date_ouverture": "2027-03-09"
   },
   {
    "nom": "Rhodes Scholarships (Oxford)",
