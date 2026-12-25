@@ -110,7 +110,7 @@ body.lite .syx-tem figcaption img.ph{display:none}
     const v = document.querySelector('.view.on'); if (!v) return;
     const names = it.n.map(slug);
     const h = [...v.querySelectorAll('li.row h3, .ocard h3')].find(x => names.includes(slug(x.textContent)));
-    if (h) { const box = h.closest('li,.ocard'); box.classList.add('syx-hl'); box.scrollIntoView({block: 'center'}); setTimeout(() => box.classList.remove('syx-hl'), 6000); }
+    if (h) { const box = h.closest('li,.ocard'); box.classList.remove('pli'); box.classList.add('syx-hl'); box.scrollIntoView({block: 'center'}); setTimeout(() => box.classList.remove('syx-hl'), 6000); }
   };
   // Appelé au début de route() dans la page : rend true quand il a lui-même affiché un lien direct.
   let refreshT = 0;
