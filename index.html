@@ -1490,7 +1490,7 @@ footer #share:hover{background:#DDA52B!important;color:#102653!important;border-
 .pm-price{margin:2px 0}.pm-price b{font-family:var(--disp);font-size:28px}.pm-price span{color:var(--soft);font-size:14px}
 .pm-plan ul{margin:6px 0 12px;padding-left:20px;font-size:15px;display:grid;gap:4px;flex:1}
 .pm-plan .btn{align-self:stretch;text-align:center;justify-content:center}
-.pm-num{margin:0;font-size:15px}
+.pm-num{margin:4px 0;font-size:15px;padding:12px 14px;border-radius:12px;border:2px solid #f07c00;background:light-dark(#fff5ea,#2b1d0d);line-height:1.5}
 .pm-faq{border-bottom:1px solid var(--rule);padding:10px 0}.pm-faq summary{cursor:pointer;font-weight:650}.pm-faq p{margin:8px 0 0;color:var(--soft)}
 .sp-grp{margin:8px 0 22px}.sp-grp h2{font-size:20px;margin:0 0 10px}
 .sp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
@@ -6964,18 +6964,25 @@ try { drawLex(); } catch (e) {}
   const prix = p => `${fmt(p.prix)} ${PM.devise || 'FCFA'}`;
   const safeUrl = u => /^https:\/\//i.test(u || '') ? u : '';
   const today = () => new Date().toISOString().slice(0, 10);
-  const mode = () => (PM.paiement && PM.paiement.mode) || 'preinscription';
+  const mode0 = () => (PM.paiement && PM.paiement.mode) || 'preinscription';
+  /* pays où le paiement est ouvert (vide = tous) ; ailleurs, la page reste en préinscription */
+  const payPays = () => ((PM.paiement && PM.paiement.pays) || []).map(c => String(c).toUpperCase()).filter(Boolean);
+  const paysChoisi = () => { const e = $('#pm-pays'); return (e && e.value) || ''; };
+  const mode = () => { const m = mode0(), l = payPays(); return m !== 'preinscription' && l.length && !l.includes(paysChoisi().toUpperCase()) ? 'preinscription' : m; };
+  const nomPays = c => { const x = PAYS.find(p => p[0] === c); return x ? T(x[1]) : c; };
   const actifs = () => (SP.liste || []).filter(s => s && s.nom && s.actif !== false && (!s.debut || s.debut <= today()) && (!s.fin || s.fin >= today()));
   const NIV = {principal: ['Sponsor principal', 'Lead sponsor'], partenaire: ['Partenaires', 'Partners'], soutien: ['Soutiens', 'Supporters']};
   const logo = (s, cls) => { const u = safeUrl(s.lien), img = s.logo ? `<img src="${esc(s.logo)}" alt="${esc(s.nom)}" loading="lazy">` : `<b>${esc(s.nom)}</b>`; return u ? `<a class="${cls}" href="${esc(u)}" target="_blank" rel="sponsored noopener" title="${esc(s.nom)}">${img}</a>` : `<span class="${cls}" title="${esc(s.nom)}">${img}</span>`; };
 
   const drawPremium = () => {
     const box = $('#pm-plans'); if (!box) return;
+    const ps = $('#pm-pays'), pc = ps.value; ps.innerHTML = PAYS.map(([c, n]) => `<option value="${c}">${esc(T(n))}</option>`).join(''); ps.value = pc || ((typeof pays === 'string' && pays) || 'TD');
     const m = mode(), fs = PM.formules || [];
     box.innerHTML = fs.map(f => `<article class="pm-plan${f.conseillee ? ' best' : ''}">${f.conseillee ? `<p class="pm-tag">${L('Notre conseil', 'Our pick')}</p>` : ''}<h3>${esc(two(f, 'nom'))}</h3><p class="pm-price"><b>${esc(prix(f))}</b> <span>${esc(two(f, 'duree'))}</span></p><p class="muted sm">${esc(two(f, 'accroche'))}</p><ul>${(f[en() ? 'avantages_en' : 'avantages_fr'] || f.avantages_fr || []).map(a => `<li>${esc(a)}</li>`).join('')}</ul><a class="btn${f.conseillee ? ' gold' : ' ghost'}" href="#pm-form" data-pm="${esc(f.id)}">${m === 'preinscription' ? L('Me préinscrire', 'Pre-register') : L('Choisir', 'Choose')}</a></article>`).join('');
     const st = $('#pm-status');
     st.className = 'pm-status ' + m;
-    st.innerHTML = m === 'preinscription' ? `<b>${L('Ouverture prochaine', 'Opening soon')}</b> ${L('Le paiement n’est pas encore ouvert. Préinscrivez-vous : vous ne payez rien aujourd’hui et vous serez prévenu en premier, par WhatsApp, dès l’ouverture.', 'Payment is not open yet. Pre-register: you pay nothing today and you will be the first to know, by WhatsApp, when it opens.')}` : `<b>${L('Paiement par Mobile Money', 'Payment by Mobile Money')}</b> ${esc((PM.operateurs || []).join(', '))}`;
+    const lp = payPays(), ouvert = mode0() !== 'preinscription' && lp.length ? lp.map(nomPays).join(', ') : '';
+    st.innerHTML = m === 'preinscription' ? `<b>${L('Ouverture prochaine', 'Opening soon')}</b> ${ouvert ? L(`Le paiement est ouvert pour l’instant seulement depuis ce pays : ${ouvert}. Depuis votre pays, préinscrivez-vous : vous ne payez rien aujourd’hui et vous serez prévenu en premier, par WhatsApp, dès l’ouverture.`, `Payment is open for now only from: ${ouvert}. From your country, pre-register: you pay nothing today and you will be the first to know, by WhatsApp, when it opens.`) : L('Le paiement n’est pas encore ouvert. Préinscrivez-vous : vous ne payez rien aujourd’hui et vous serez prévenu en premier, par WhatsApp, dès l’ouverture.', 'Payment is not open yet. Pre-register: you pay nothing today and you will be the first to know, by WhatsApp, when it opens.')}` : m === 'manuel' && PM.paiement.operateur_marchand ? `<b>${L('Paiement ouvert', 'Payment open')}</b> ${esc(L(`Payez par ${PM.paiement.operateur_marchand}${ouvert ? ', depuis : ' + ouvert : ''}. Le numéro officiel est affiché dans le formulaire, juste au-dessus du bouton.`, `Pay by ${PM.paiement.operateur_marchand}${ouvert ? ', from: ' + ouvert : ''}. The official number is shown in the form, just above the button.`))}${lp.length ? ' ' + esc(L('Depuis un autre pays, choisissez-le dans le formulaire pour vous préinscrire sans payer.', 'From another country, pick it in the form to pre-register without paying.')) : ''}` : `<b>${L('Paiement par Mobile Money', 'Payment by Mobile Money')}</b> ${esc((PM.operateurs || []).join(', '))}`;
     const steps = m === 'manuel' ? [L('Choisissez votre formule et remplissez le formulaire.', 'Choose your plan and fill in the form.'), L(`Envoyez le montant par Mobile Money au numéro marchand officiel affiché sous le formulaire${PM.paiement.nom_marchand ? ', au nom de ' + PM.paiement.nom_marchand : ''}.`, `Send the amount by Mobile Money to the official merchant number shown below the form${PM.paiement.nom_marchand ? ', in the name of ' + PM.paiement.nom_marchand : ''}.`), L('Recopiez la référence de la transaction reçue par SMS et envoyez le formulaire.', 'Copy the transaction reference received by SMS and send the form.'), L('Votre abonnement est activé sous 24 heures et nous vous écrivons sur WhatsApp.', 'Your subscription is activated within 24 hours and we write to you on WhatsApp.')]
       : m === 'lien' ? [L('Choisissez votre formule et remplissez le formulaire.', 'Choose your plan and fill in the form.'), L('Payez sur la page de paiement sécurisée, avec votre Mobile Money.', 'Pay on the secure payment page, with your Mobile Money.'), L('Votre abonnement est activé sous 24 heures et nous vous écrivons sur WhatsApp.', 'Your subscription is activated within 24 hours and we write to you on WhatsApp.')]
       : [L('Choisissez votre formule et remplissez le formulaire de préinscription.', 'Choose your plan and fill in the pre-registration form.'), L('Vous ne payez rien maintenant.', 'You pay nothing now.'), L('À l’ouverture, nous vous écrivons sur WhatsApp pour activer votre abonnement par Mobile Money.', 'When it opens, we write to you on WhatsApp to activate your subscription by Mobile Money.')];
@@ -6983,19 +6990,19 @@ try { drawLex(); } catch (e) {}
     const sel = $('#pm-plan'), cur = sel.value;
     sel.innerHTML = fs.map(f => `<option value="${esc(f.id)}">${esc(two(f, 'nom'))}, ${esc(prix(f))} ${esc(two(f, 'duree'))}</option>`).join('');
     if (cur) sel.value = cur;
-    const ps = $('#pm-pays'), pc = ps.value; ps.innerHTML = PAYS.map(([c, n]) => `<option value="${c}">${esc(T(n))}</option>`).join(''); ps.value = pc || ((typeof pays === 'string' && pays) || 'TD');
-    const op = $('#pm-op'), oc = op.value; op.innerHTML = [...(PM.operateurs || []), L('Autre', 'Other')].map(o => `<option>${esc(o)}</option>`).join(''); if (oc) op.value = oc;
+    const op = $('#pm-op'), oc = op.value; op.innerHTML = [...(PM.operateurs || []), L('Autre', 'Other')].map(o => `<option>${esc(o)}</option>`).join(''); if (oc) op.value = oc; else if (m === 'manuel' && PM.paiement.operateur_marchand) op.value = PM.paiement.operateur_marchand;
     $('#pm-ftitle').textContent = m === 'preinscription' ? L('Me préinscrire à Premium', 'Pre-register for Premium') : L('M’abonner à Premium', 'Subscribe to Premium');
     $('#pm-fintro').textContent = m === 'preinscription' ? L('Aucun paiement ne vous sera demandé maintenant.', 'No payment will be asked of you now.') : '';
     const places = +PM.places_solidaires || 0;
     $('#pm-soltxt').textContent = L(`Je ne peux pas payer et je demande une place solidaire${places ? ' (' + places + ' places ce mois-ci)' : ''}. J’explique ma situation dans « Votre objectif ».`, `I cannot pay and I ask for a sponsored place${places ? ' (' + places + ' places this month)' : ''}. I explain my situation in “Your goal”.`);
     let ref = $('#pm-ref');
-    if (m === 'manuel' && !ref) { $('#pm-sol').closest('label').insertAdjacentHTML('beforebegin', `<label id="pm-refl"><span id="pm-reft"></span><input name="reference" id="pm-ref"></label><p class="pm-num" id="pm-num"></p>`); ref = $('#pm-ref'); }
-    if (ref) { $('#pm-refl').hidden = m !== 'manuel'; $('#pm-reft').textContent = L('Référence de la transaction Mobile Money (reçue par SMS)', 'Mobile Money transaction reference (received by SMS)'); $('#pm-num').innerHTML = PM.paiement.numero_marchand ? `${L('Numéro marchand officiel', 'Official merchant number')} : <b>${esc(PM.paiement.numero_marchand)}</b>${PM.paiement.operateur_marchand ? ' (' + esc(PM.paiement.operateur_marchand) + ')' : ''}${PM.paiement.nom_marchand ? ', ' + esc(PM.paiement.nom_marchand) : ''}` : ''; }
+    if (m === 'manuel' && !ref) { $('#pm-sol').closest('label').insertAdjacentHTML('beforebegin', `<p class="pm-num" id="pm-num"></p><label id="pm-refl"><span id="pm-reft"></span><input name="reference" id="pm-ref"></label>`); ref = $('#pm-ref'); }
+    if (ref) { $('#pm-refl').style.display = $('#pm-num').style.display = m === 'manuel' ? '' : 'none'; $('#pm-reft').textContent = L('Référence de la transaction Mobile Money (reçue par SMS)', 'Mobile Money transaction reference (received by SMS)'); $('#pm-num').innerHTML = PM.paiement.numero_marchand ? `<span id="pm-amt"></span>${L('Numéro marchand officiel', 'Official merchant number')} : <b>${esc(PM.paiement.numero_marchand)}</b>${PM.paiement.operateur_marchand ? ' (' + esc(PM.paiement.operateur_marchand) + ')' : ''}${PM.paiement.nom_marchand ? ', ' + esc(PM.paiement.nom_marchand) : ''}${two(PM.paiement, 'note_marchand') ? `<br><small class="muted">${esc(two(PM.paiement, 'note_marchand'))}</small>` : ''}` : ''; }
     updBtn();
   };
   const plan = () => (PM.formules || []).find(f => f.id === $('#pm-plan').value) || (PM.formules || [])[0];
   const updBtn = () => { const b = $('#pm-btn'); if (!b) return; const f = plan(), sol = $('#pm-sol').checked, m = mode();
+    const am = $('#pm-amt'); if (am) am.innerHTML = m === 'manuel' && f ? `${esc(L('Montant à envoyer', 'Amount to send'))} : <b>${esc(prix(f))}</b><br>` : '';
     b.textContent = sol ? L('Demander une place solidaire', 'Ask for a sponsored place') : m === 'preinscription' ? L('Me préinscrire', 'Pre-register') : m === 'lien' && f && safeUrl(f.lien_paiement) ? L(`Continuer vers le paiement (${prix(f)})`, `Continue to payment (${prix(f)})`) : L('Envoyer ma demande', 'Send my request'); };
 
   const drawSponsors = () => {
@@ -7026,6 +7033,7 @@ try { drawLex(); } catch (e) {}
     const a = e.target.closest('[data-pm]'); if (a) { e.preventDefault(); $('#pm-plan').value = a.dataset.pm; updBtn(); $('#pm-form').scrollIntoView({behavior: 'smooth', block: 'start'}); setTimeout(() => $('#pm-form [name=nom]').focus({preventScroll: true}), 400); return; }
     const s = e.target.closest('[data-spo]'); if (s) { e.preventDefault(); const o = (SP.offres || []).find(x => x.id === s.dataset.spo); if (o) $('#sp-sel').value = two(o, 'nom'); const f = document.querySelector('form[data-k="spo"]'); f.scrollIntoView({behavior: 'smooth', block: 'start'}); }
   });
+  $('#pm-pays').addEventListener('change', () => { $('#pm-out').innerHTML = ''; drawPremium(); if (mode() === 'manuel' && PM.paiement.operateur_marchand) $('#pm-op').value = PM.paiement.operateur_marchand; });
   $('#pm-plan').addEventListener('change', updBtn); $('#pm-sol').addEventListener('change', updBtn);
   $('#pm-form').addEventListener('submit', e => {
     e.preventDefault();
@@ -7036,7 +7044,7 @@ try { drawLex(); } catch (e) {}
     const subj = sol ? 'Demande de place solidaire Premium' : m === 'preinscription' ? 'Préinscription Premium' : 'Abonnement Premium';
     const link = m === 'lien' && !sol && p && safeUrl(p.lien_paiement);
     const extra = link ? ` ${L('Puis payez sur la page sécurisée :', 'Then pay on the secure page:')} <a class="btn gold" href="${esc(link)}" target="_blank" rel="noopener">${esc(L('Payer ', 'Pay ') + prix(p))}</a>`
-      : m === 'preinscription' || sol ? ` ${L('Vous ne payez rien aujourd’hui. Nous vous répondons sur WhatsApp.', 'You pay nothing today. We will reply on WhatsApp.')}` : ` ${L('Nous activons votre abonnement sous 24 heures après vérification du paiement.', 'We activate your subscription within 24 hours after checking the payment.')}`;
+      : m === 'preinscription' || sol ? ` ${L('Vous ne payez rien aujourd’hui. Nous vous répondons sur WhatsApp.', 'You pay nothing today. We will reply on WhatsApp.')}` : ` ${L('Nous ouvrons votre accès sous 24 heures, après avoir vérifié que le paiement est bien arrivé.', 'We open your access within 24 hours, after checking that the payment has arrived.')}`;
     const wa = (PM.paiement.whatsapp_confirmation || '').replace(/[^\d]/g, '');
     const viaMail = () => sendMail(NOM + ', ' + subj, body, out, extra + (wa && m === 'manuel' && !sol ? ` <a href="https://wa.me/${wa}?text=${encodeURIComponent(subj + '\n' + body)}" target="_blank" rel="noopener">${L('Ou envoyer par WhatsApp', 'Or send by WhatsApp')}</a>` : ''));
     /* d'abord l'enregistrement dans l'espace fondateur (/admin > Revenus) ; sinon, envoi par e-mail comme avant */

@@ -575,6 +575,9 @@ collections:
               - {name: nom_marchand, label: "Nom du compte marchand", widget: string, required: false}
               - {name: operateur_marchand, label: "Opérateur du numéro marchand", widget: string, required: false}
               - {name: whatsapp_confirmation, label: "WhatsApp pour confirmer un paiement (avec indicatif)", widget: string, required: false}
+              - {name: note_marchand_fr, label: "Précision sous le numéro (français)", widget: string, required: false}
+              - {name: note_marchand_en, label: "Précision sous le numéro (anglais)", widget: string, required: false}
+              - {name: pays, label: "Pays où le paiement est ouvert (codes à deux lettres, par exemple CM). Vide = tous les pays. Ailleurs, les jeunes restent en préinscription.", widget: list, required: false, field: {name: p, label: "Code pays", widget: string}}
           - {name: places_solidaires, label: "Places solidaires gratuites ce mois-ci", widget: number, value_type: int, default: 10}
           - {name: operateurs, label: "Mobile Money proposés", widget: list, field: {name: o, label: "Opérateur", widget: string}}
           - name: formules
