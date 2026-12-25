@@ -2,6 +2,7 @@
 // GET lit tout ; POST enregistre une modification ({quoi: ...}).
 
 import {json, ensure, adminCheck, readBody, now, clean, cleanLong, logJ, getReglages, NOTIF_DEFAUT} from '../_base.js';
+import {suiviPremium} from '../premium/_suivi.js';
 
 const SOURCES = ['premium', 'sponsor', 'don', 'service', 'subvention', 'autre'];
 const PSTAT = ['preinscrit', 'actif', 'expire', 'annule'];
@@ -54,10 +55,13 @@ export async function onRequestPost({request, env}) {
     case 'premium': {
       const nom = clean(b.nom, 120); if (!nom) return json({erreur: 'champs'}, 400);
       const v = [nom, clean(b.email, 254).toLowerCase() || null, clean(b.telephone, 40) || null, clean(b.pays, 60) || null, clean(b.formule, 40) || null, PSTAT.includes(b.statut) ? b.statut : 'preinscrit', day(b.debut), day(b.fin), clean(b.note, 300) || null];
+      let pid = id;
       if (id) await DB.prepare('UPDATE premium SET nom = ?, email = ?, telephone = ?, pays = ?, formule = ?, statut = ?, debut = ?, fin = ?, note = ? WHERE id = ?').bind(...v, id).run();
-      else await DB.prepare('INSERT INTO premium (nom, email, telephone, pays, formule, statut, debut, fin, note, cree_le) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)').bind(...v, t).run();
+      else pid = (await DB.prepare('INSERT INTO premium (nom, email, telephone, pays, formule, statut, debut, fin, note, cree_le) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)').bind(...v, t).run()).meta.last_row_id;
       await J(id ? 'Abonné Premium modifié' : 'Abonné Premium ajouté', `${nom} · ${PSL[v[5]]}`);
-      return json({ok: true});
+      /* Accès ouvert : ses alertes Premium partent tout de suite (premier message), puis chaque matin */
+      const suivi = v[5] === 'actif' && pid ? await suiviPremium(env, {seul: pid}).catch(() => null) : null;
+      return json({ok: true, alertes_premium: suivi ? suivi.envoyes : 0});
     }
     case 'premium-suppr': await DB.prepare('DELETE FROM premium WHERE id = ?').bind(id).run(); await J('Abonné Premium supprimé', `n° ${id}`); return json({ok: true});
     case 'partenaire': {

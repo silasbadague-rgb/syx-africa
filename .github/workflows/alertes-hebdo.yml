@@ -49,3 +49,18 @@ jobs:
           done
           echo "E-mails envoyés ce matin : $total"
           echo "### $total e-mail(s) d'alerte envoyé(s)" >> "$GITHUB_STEP_SUMMARY"
+      - name: Alertes prioritaires et rappels Premium
+        env:
+          CLE: ${{ secrets.SYX_ADMIN_KEY }}
+          SITE: ${{ vars.SITE_URL || 'https://syx-africa.pages.dev' }}
+        run: |
+          if [ -z "$CLE" ]; then exit 0; fi
+          # Chaque jour : nouvelles opportunités et rappels 30, 7 et 2 jours avant les dates limites, pour les abonnés Premium actifs.
+          for tour in 1 2 3; do
+            code=$(curl -sS -o premium.json -w '%{http_code}' --max-time 120 -X POST "${SITE%/}/api/premium/envoi" \
+              -H "x-cle-admin: $CLE" -H 'content-type: application/json' -d '{"max":30}')
+            cat premium.json; echo
+            [ "$code" = 200 ] || { echo "::warning::Envoi Premium : réponse $code du site."; exit 0; }
+            [ "$(jq -r '.restants // 0' premium.json)" = 0 ] && break
+          done
+          echo "### Premium : $(jq -r '.envoyes // 0' premium.json) e-mail(s) envoyé(s)" >> "$GITHUB_STEP_SUMMARY"
