@@ -1175,7 +1175,8 @@
    "date_repere": "2025-06-20",
    "intitule_a_verifier": false,
    "annee_dates": 2025,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "img/logos/ena-tchad.webp"
   },
   {
    "nom_fr": "ENFJ, École Nationale de Formation Judiciaire",
@@ -1323,7 +1324,8 @@
    ],
    "date_repere": "",
    "intitule_a_verifier": false,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "img/logos/emi-koussi.webp"
   },
   {
    "nom_fr": "UY1, Université de Yaoundé I",
@@ -5919,7 +5921,8 @@
    "date_repere": "2026-09-03",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": "https://campusfaso.bf/"
+   "lien_communique": "https://campusfaso.bf/",
+   "logo": "img/logos/udoc-bf.webp"
   },
   {
    "nom_fr": "ULBO, Université Lédéa Bernard Ouédraogo",
@@ -6141,7 +6144,8 @@
    "date_repere": "2026-09-03",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": "https://campusfaso.bf/"
+   "lien_communique": "https://campusfaso.bf/",
+   "logo": "img/logos/campusfaso.webp"
   },
   {
    "nom_fr": "EPO, École Polytechnique de Ouagadougou",
@@ -6763,7 +6767,8 @@
    "date_repere": "",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "img/logos/univ-diffa.webp"
   },
   {
    "nom_fr": "UBB, Université Boubakar Ba de Tillabéri",
@@ -7185,7 +7190,8 @@
    "date_repere": "2026-11-08",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": "https://dg-enseignementsup.ml/10070-2/"
+   "lien_communique": "https://dg-enseignementsup.ml/10070-2/",
+   "logo": "img/logos/ussgb.webp"
   },
   {
    "nom_fr": "USJPB, Université des Sciences Juridiques et Politiques de Bamako",
@@ -7547,7 +7553,8 @@
    "date_repere": "2026-11-08",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": "https://dg-enseignementsup.ml/10070-2/"
+   "lien_communique": "https://dg-enseignementsup.ml/10070-2/",
+   "logo": "img/logos/dges-mali.webp"
   },
   {
    "nom_fr": "UCAD, Université Cheikh Anta Diop de Dakar",
@@ -8844,7 +8851,8 @@
    "date_repere": "2026-08-24",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": "https://lanouvelletribune.info/2026/08/benin-les-dates-des-choix-de-filieres-apres-le-bac-devoilees/"
+   "lien_communique": "https://lanouvelletribune.info/2026/08/benin-les-dates-des-choix-de-filieres-apres-le-bac-devoilees/",
+   "logo": "img/logos/uac-bj.webp"
   },
   {
    "nom_fr": "UP, Université de Parakou",
@@ -9016,7 +9024,8 @@
    "date_repere": "2026-08-24",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": "https://lanouvelletribune.info/2026/08/benin-les-dates-des-choix-de-filieres-apres-le-bac-devoilees/"
+   "lien_communique": "https://lanouvelletribune.info/2026/08/benin-les-dates-des-choix-de-filieres-apres-le-bac-devoilees/",
+   "logo": "img/logos/una-bj.webp"
   },
   {
    "nom_fr": "Écoles et instituts des universités publiques (entrée sur concours)",
@@ -9067,7 +9076,8 @@
    "date_repere": "2026-09-10",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": "https://www.gouv.bj/article/3619/concours-entree-dans-ecoles-instituts-universites-publiques-benin-inscriptions-ouvertes/"
+   "lien_communique": "https://www.gouv.bj/article/3619/concours-entree-dans-ecoles-instituts-universites-publiques-benin-inscriptions-ouvertes/",
+   "logo": "img/logos/gouv-benin.webp"
   },
   {
    "nom_fr": "Établissements privés d'enseignement supérieur",
@@ -9112,7 +9122,8 @@
    "date_repere": "",
    "intitule_a_verifier": false,
    "annee_dates": 0,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "img/logos/gouv-benin.webp"
   },
   {
    "nom_fr": "UGANC, Université Gamal Abdel Nasser de Conakry",
@@ -9232,7 +9243,8 @@
    "date_repere": "2026-09-24",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": "https://www.guineesouverain.com/article/guinee-orientations-nouveaux-bacheliers-2026-annonce-ministeres-educations/"
+   "lien_communique": "https://www.guineesouverain.com/article/guinee-orientations-nouveaux-bacheliers-2026-annonce-ministeres-educations/",
+   "logo": "img/logos/uglc.webp"
   },
   {
    "nom_fr": "UJNK, Université Julius Nyerere de Kankan",
@@ -9453,7 +9465,8 @@
    "date_repere": "2026-09-24",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": "https://www.guineesouverain.com/article/guinee-orientations-nouveaux-bacheliers-2026-annonce-ministeres-educations/"
+   "lien_communique": "https://www.guineesouverain.com/article/guinee-orientations-nouveaux-bacheliers-2026-annonce-ministeres-educations/",
+   "logo": "img/logos/uz-gn.webp"
   },
   {
    "nom_fr": "UNG, Université Numérique de Guinée",
@@ -9571,7 +9584,8 @@
    "date_repere": "2026-09-24",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": "https://www.guineesouverain.com/article/guinee-orientations-nouveaux-bacheliers-2026-annonce-ministeres-educations/"
+   "lien_communique": "https://www.guineesouverain.com/article/guinee-orientations-nouveaux-bacheliers-2026-annonce-ministeres-educations/",
+   "logo": "img/logos/parcoursup-guinee.webp"
   },
   {
    "nom_fr": "Universités privées (exemples : Université Kofi Annan de Guinée, Université Nongo Conakry, Université Mercure International, Université Barack Obama…)",
@@ -9620,7 +9634,8 @@
    "date_repere": "2026-09-24",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": "https://www.guineesouverain.com/article/guinee-orientations-nouveaux-bacheliers-2026-annonce-ministeres-educations/"
+   "lien_communique": "https://www.guineesouverain.com/article/guinee-orientations-nouveaux-bacheliers-2026-annonce-ministeres-educations/",
+   "logo": "img/logos/parcoursup-guinee.webp"
   },
   {
    "nom_fr": "UOB, Université Omar Bongo",
@@ -10637,7 +10652,8 @@
    "date_repere": "",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "img/logos/unilu.webp"
   },
   {
    "nom_fr": "UNIKIS, Université de Kisangani",
@@ -11385,7 +11401,8 @@
    "date_repere": "",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "img/logos/univ-antananarivo.webp"
   },
   {
    "nom_fr": "UTM, Université de Toamasina",
@@ -11664,7 +11681,8 @@
    "date_repere": "",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "img/logos/univ-antsiranana.webp"
   },
   {
    "nom_fr": "UI, Université d'Itasy",
@@ -11934,7 +11952,8 @@
    "date_repere": "",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "img/logos/enem-mg.webp"
   },
   {
    "nom_fr": "UB, Université du Burundi",
@@ -12101,7 +12120,8 @@
    "date_repere": "",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "img/logos/univ-djibouti.webp"
   },
   {
    "nom_fr": "UDC, Université des Comores",
@@ -12529,7 +12549,8 @@
    "date_repere": "",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "img/logos/amci.webp"
   },
   {
    "nom_fr": "UM6P, Université Mohammed VI Polytechnique",
@@ -12751,7 +12772,8 @@
    "date_repere": "2027-01-17",
    "intitule_a_verifier": false,
    "annee_dates": 2027,
-   "lien_communique": "https://www.legit.ng/education/1744286-2027-utme-full-list-important-dates-fees-students-parents-note/"
+   "lien_communique": "https://www.legit.ng/education/1744286-2027-utme-full-list-important-dates-fees-students-parents-note/",
+   "logo": "img/logos/jamb.webp"
   },
   {
    "nom_fr": "UG, University of Ghana",
@@ -12860,7 +12882,8 @@
    "date_repere": "",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "img/logos/knust.webp"
   },
   {
    "nom_fr": "UCT, University of Cape Town",
@@ -12910,7 +12933,8 @@
    "date_repere": "",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "img/logos/uct.webp"
   },
   {
    "nom_fr": "Wits, University of the Witwatersrand",
@@ -12960,7 +12984,8 @@
    "date_repere": "",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "img/logos/wits.webp"
   },
   {
    "nom_fr": "Universités kényanes : placement national KUCCPS",
@@ -13357,7 +13382,8 @@
    "date_repere": "",
    "intitule_a_verifier": false,
    "annee_dates": 0,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "img/logos/uom-mu.webp"
   },
   {
    "nom_fr": "UNAM, University of Namibia",
@@ -13496,7 +13522,8 @@
    "date_repere": "",
    "intitule_a_verifier": false,
    "annee_dates": 0,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "img/logos/uz-zw.webp"
   },
   {
    "nom_fr": "UoN, University of Nairobi",
@@ -13541,7 +13568,8 @@
    "date_repere": "",
    "intitule_a_verifier": false,
    "annee_dates": 0,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "img/logos/uonbi.webp"
   },
   {
    "nom_fr": "UNZA, University of Zambia",
@@ -15703,7 +15731,8 @@
    "date_repere": "",
    "intitule_a_verifier": false,
    "annee_dates": 0,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "img/logos/haramaya.webp"
   },
   {
    "nom_fr": "AASTU, Addis Ababa Science and Technology University",
@@ -15908,7 +15937,8 @@
    "date_repere": "",
    "intitule_a_verifier": false,
    "annee_dates": 0,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "img/logos/stellenbosch.webp"
   },
   {
    "nom_fr": "UP, University of Pretoria",
@@ -15960,7 +15990,8 @@
    "date_repere": "",
    "intitule_a_verifier": false,
    "annee_dates": 0,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "img/logos/up-za.webp"
   },
   {
    "nom_fr": "UJ, University of Johannesburg",
@@ -16011,7 +16042,8 @@
    "date_repere": "",
    "intitule_a_verifier": false,
    "annee_dates": 0,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "img/logos/uj.webp"
   },
   {
    "nom_fr": "UKZN, University of KwaZulu-Natal",
@@ -16424,7 +16456,8 @@
    "date_repere": "",
    "intitule_a_verifier": false,
    "annee_dates": 0,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "img/logos/nust-na.webp"
   },
   {
    "nom_fr": "UTM, Université de Technologie, Maurice",
@@ -16577,7 +16610,8 @@
    "date_repere": "",
    "intitule_a_verifier": false,
    "annee_dates": 0,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "img/logos/unima.webp"
   },
   {
    "nom_fr": "MUBAS, Malawi University of Business and Applied Sciences",
@@ -16676,7 +16710,8 @@
    "date_repere": "",
    "intitule_a_verifier": false,
    "annee_dates": 0,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "img/logos/kuhes.webp"
   },
   {
    "nom_fr": "LUANAR, Lilongwe University of Agriculture and Natural Resources",
@@ -16824,7 +16859,8 @@
    "date_repere": "",
    "intitule_a_verifier": false,
    "annee_dates": 0,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "img/logos/unilurio.webp"
   },
   {
    "nom_fr": "UCM, Universidade Católica de Moçambique",
@@ -16980,7 +17016,8 @@
    "date_repere": "",
    "intitule_a_verifier": false,
    "annee_dates": 0,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "img/logos/uh2c.webp"
   },
   {
    "nom_fr": "USMBA, Université Sidi Mohamed Ben Abdellah",
@@ -17236,7 +17273,8 @@
    "date_repere": "",
    "intitule_a_verifier": false,
    "annee_dates": 0,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "img/logos/usthb.webp"
   },
   {
    "nom_fr": "Université d'Alger 1 Benyoucef Benkhedda",
@@ -17286,7 +17324,8 @@
    "date_repere": "",
    "intitule_a_verifier": false,
    "annee_dates": 0,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "img/logos/univ-alger1.webp"
   },
   {
    "nom_fr": "ENP, École Nationale Polytechnique",
@@ -17334,7 +17373,8 @@
    "date_repere": "",
    "intitule_a_verifier": false,
    "annee_dates": 0,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "img/logos/enp-dz.webp"
   },
   {
    "nom_fr": "ESI, École nationale Supérieure d'Informatique",
@@ -17433,7 +17473,8 @@
    "date_repere": "",
    "intitule_a_verifier": false,
    "annee_dates": 0,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "img/logos/univ-oran1.webp"
   },
   {
    "nom_fr": "UFMC1, Université Frères Mentouri Constantine 1",
@@ -17739,7 +17780,8 @@
    "date_repere": "",
    "intitule_a_verifier": false,
    "annee_dates": 0,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "img/logos/esprit.webp"
   },
   {
    "nom_fr": "CU, Cairo University",
@@ -17896,7 +17938,8 @@
    "date_repere": "",
    "intitule_a_verifier": false,
    "annee_dates": 0,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "img/logos/alexu.webp"
   },
   {
    "nom_fr": "MU, Mansoura University",
@@ -18405,7 +18448,8 @@
    "date_repere": "",
    "intitule_a_verifier": false,
    "annee_dates": 0,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "img/logos/biust.webp"
   },
   {
    "nom_fr": "IUM, International University of Management",
@@ -19646,7 +19690,8 @@
    "date_repere": "",
    "intitule_a_verifier": false,
    "annee_dates": 0,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "img/logos/limkokwing.webp"
   },
   {
    "nom_fr": "MIE, Mauritius Institute of Education",
@@ -19795,7 +19840,8 @@
    "date_repere": "",
    "intitule_a_verifier": false,
    "annee_dates": 0,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "img/logos/botho.webp"
   },
   {
    "nom_fr": "MUST, Malawi University of Science and Technology",
@@ -20055,7 +20101,8 @@
    "date_repere": "",
    "intitule_a_verifier": false,
    "annee_dates": 0,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "img/logos/univ-monastir.webp"
   },
   {
    "nom_fr": "KIU, Kampala International University",
@@ -20212,7 +20259,8 @@
    "date_repere": "",
    "intitule_a_verifier": false,
    "annee_dates": 0,
-   "lien_communique": ""
+   "lien_communique": "",
+   "logo": "img/logos/out-tz.webp"
   },
   {
    "nom_fr": "NM-AIST, Nelson Mandela African Institution of Science and Technology",
