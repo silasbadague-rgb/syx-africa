@@ -4,7 +4,7 @@
    Chaque e-mail garde une version texte complète, et reste compréhensible si les images sont bloquées. */
 import {siteUrl} from './_base.js';
 
-const NUIT = '#102653', OR = '#DDA52B', ENCRE = '#141a26', GRIS = '#5b6477', LIEN = '#0b4a8f', FOND = '#f3f5f9';
+const NUIT = '#006b49', OR = '#f0b432', ENCRE = '#17332b', GRIS = '#55685f', LIEN = '#00694a', FOND = '#f4f8f6';
 export const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 const liens = t => esc(t).replace(/https?:\/\/[^\s<]+[^\s<.,;:!?)»]/g, u => `<a href="${u}" style="color:${LIEN};word-break:break-all">${u}</a>`);
 
@@ -15,9 +15,9 @@ export const intertitre = t => `<p style="margin:26px 0 12px;font-size:13px;font
 export const recap = (rows, titre) => `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:4px 0 20px;background:#fbf6ea;border:1px solid #f0e2bf;border-left:4px solid ${OR};border-radius:12px"><tr><td style="padding:16px 18px">
 ${titre ? `<p style="margin:0 0 10px;font-size:13px;font-weight:bold;letter-spacing:.06em;text-transform:uppercase;color:#8a5a00">${esc(titre)}</p>` : ''}
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${rows.filter(r => r && r[1]).map(([k, v]) => `<tr><td style="padding:5px 12px 5px 0;font-size:14px;color:${GRIS};vertical-align:top;white-space:nowrap">${esc(k)}</td><td style="padding:5px 0;font-size:15px;font-weight:bold;color:${ENCRE};vertical-align:top;word-break:break-word">${esc(v)}</td></tr>`).join('')}</table></td></tr></table>`;
-export const bouton = (label, url, ton = 'or') => `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:8px 0 22px"><tr><td style="border-radius:999px;background:${ton === 'or' ? OR : NUIT}"><a href="${esc(url)}" style="display:inline-block;padding:14px 26px;font-size:16px;font-weight:bold;color:${ton === 'or' ? NUIT : '#ffffff'};text-decoration:none;border-radius:999px">${esc(label)}</a></td></tr></table>`;
-export const code = c => `<div style="margin:4px 0 22px;padding:18px;border:1px dashed #b9c3d6;border-radius:12px;text-align:center;font-size:34px;letter-spacing:10px;font-weight:bold;color:${NUIT};font-family:'Courier New',monospace">${esc(c)}</div>`;
-export const avis = (t, ton = 'info') => { const c = {info: ['#eef4ff', '#c9d8f5', NUIT], ok: ['#eaf7ef', '#bfe3cc', '#14532d'], alerte: ['#fdf0ee', '#f3c7c0', '#8a1f11']}[ton];
+export const bouton = (label, url, ton = 'or') => `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:8px 0 22px"><tr><td style="border-radius:999px;background:${ton === 'or' ? OR : NUIT}"><a href="${esc(url)}" style="display:inline-block;padding:14px 26px;font-size:16px;font-weight:bold;color:${ton === 'or' ? '#12332a' : '#ffffff'};text-decoration:none;border-radius:999px">${esc(label)}</a></td></tr></table>`;
+export const code = c => `<div style="margin:4px 0 22px;padding:18px;border:1px dashed #a9cdbb;border-radius:12px;text-align:center;font-size:34px;letter-spacing:10px;font-weight:bold;color:${NUIT};font-family:'Courier New',monospace">${esc(c)}</div>`;
+export const avis = (t, ton = 'info') => { const c = {info: ['#eef8f1', '#cbe5d8', NUIT], ok: ['#eaf7ef', '#bfe3cc', '#14532d'], alerte: ['#fdf0ee', '#f3c7c0', '#8a1f11']}[ton];
   return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 20px;background:${c[0]};border:1px solid ${c[1]};border-radius:12px"><tr><td style="padding:14px 16px;font-size:14px;line-height:1.55;color:${c[2]}">${liens(t).replace(/\n/g, '<br>')}</td></tr></table>`; };
 
 /* Carte d'une opportunité : type, titre (lien), lieu, date limite avec une pastille quand elle approche */
@@ -49,7 +49,7 @@ ${titre ? `<p style="margin:18px 0 4px;font-size:24px;line-height:1.3;font-weigh
 </td></tr>
 <tr><td style="height:4px;background:${OR};font-size:0;line-height:0">&nbsp;</td></tr>
 <tr><td style="background:#ffffff;border-radius:0 0 18px 18px;padding:26px 24px 22px">${corps}</td></tr>
-${banniere ? `<tr><td style="padding:18px 0 0"><a href="{{SITE}}/" style="display:block;text-decoration:none;background:${NUIT};border-radius:16px;color:#ffffff"><img src="{{SITE}}/img/email/banniere-motif-${en ? 'en' : 'fr'}.jpg" width="560" alt="${esc(en ? 'SYX Africa: scholarships, internships, jobs and courses, every opportunity for young Africans, free of charge. syxafrica.com' : 'SYX Africa : bourses, stages, emplois, formations, toutes les opportunités pour les jeunes Africains, gratuitement. syxafrica.com')}" style="display:block;width:100%;max-width:560px;height:auto;border:0;border-radius:16px;color:#ffffff;font-size:15px;font-weight:bold;line-height:1.5"></a></td></tr>` : ''}
+${banniere ? `<tr><td style="padding:18px 0 0"><a href="{{SITE}}/" style="display:block;text-decoration:none;background:${NUIT};border-radius:16px;color:#ffffff"><img src="{{SITE}}/img/email/banniere-dore-${en ? 'en' : 'fr'}.jpg" width="560" alt="${esc(en ? 'SYX Africa: scholarships, internships, jobs and courses, every opportunity for young Africans, free of charge. syxafrica.com' : 'SYX Africa : bourses, stages, emplois, formations, toutes les opportunités pour les jeunes Africains, gratuitement. syxafrica.com')}" style="display:block;width:100%;max-width:560px;height:auto;border:0;border-radius:16px;color:#ffffff;font-size:15px;font-weight:bold;line-height:1.5"></a></td></tr>` : ''}
 <tr><td style="padding:18px 12px 0;text-align:center;font-size:12px;line-height:1.6;color:${GRIS}">${pied ? pied + '<br>' : ''}${en ? 'SYX Africa will never ask you for money outside the Premium page of the site, nor for your password by message or phone.' : 'SYX Africa ne vous demandera jamais d’argent en dehors de la page Premium du site, ni votre mot de passe par message ou par téléphone.'}<br><a href="{{SITE}}/" style="color:${GRIS}">syxafrica.com</a></td></tr>
 </table></td></tr></table></body></html>`;
 

@@ -294,7 +294,7 @@ const SLOTS = [
   ['filieres', 'Filières et orientation', 'Sur la page Filières, à côté du test d\'orientation.', 'img/eleve-orientation-1200.webp', 1200, 750, 'filieres', 'page'],
   ['organisations', 'Organisations et entreprises', 'En haut de la page pour les écoles, entreprises et institutions.', 'img/forum-emploi-1200.webp', 1200, 675, 'organisations', 'page'],
   ['apropos', 'À propos', 'En haut de la page À propos.', 'img/campus-1200.webp', 1200, 675, 'apropos', 'page'],
-  ['partage', 'Lien du site', 'Ce que WhatsApp, Facebook et LinkedIn montrent quand on partage un lien vers une page.', 'img/partage.jpg', 1200, 630, '', 'partage'],
+  ['partage', 'Lien du site', 'Ce que WhatsApp, Facebook et LinkedIn montrent quand on partage un lien vers une page.', 'img/partage-dore.jpg', 1200, 630, '', 'partage'],
   ['partage-bourse', 'Lien d\'une bourse', 'L\'aperçu montré quand un jeune partage une bourse.', 'img/partage-bourse.jpg', 1200, 630, '', 'partage'],
   ['partage-emploi', 'Lien d\'un emploi', 'L\'aperçu montré quand un jeune partage un stage ou un emploi.', 'img/partage-emploi.jpg', 1200, 630, '', 'partage'],
   ['partage-formation', 'Lien d\'une formation', 'L\'aperçu montré quand un jeune partage une formation.', 'img/partage-formation.jpg', 1200, 630, '', 'partage']
@@ -315,7 +315,7 @@ function imgsUI() {
   };
   el.innerHTML = `<div class="im-grid">${SLOTS.filter(s => s[7] === 'page').map(card).join('')}</div>
     <p class="im-h">Aperçus de partage sur WhatsApp et les réseaux</p><div class="im-grid">${SLOTS.filter(s => s[7] === 'partage').map(card).join('')}</div>
-    <p class="muted sm" style="margin-top:14px">Les logos des sponsors et des employeurs se changent dans leur fiche : <a href="contenus.html#/collections/sponsors/entries/sponsors">Sponsors</a> · <a href="contenus.html#/collections/employeurs/entries/employeurs">Employeurs</a>. L'aperçu « Lien du site » sert aux liens d'offres partagés depuis le site ; celui de la simple adresse du site reste img/partage.jpg.</p>`;
+    <p class="muted sm" style="margin-top:14px">Les logos des sponsors et des employeurs se changent dans leur fiche : <a href="contenus.html#/collections/sponsors/entries/sponsors">Sponsors</a> · <a href="contenus.html#/collections/employeurs/entries/employeurs">Employeurs</a>. L'aperçu « Lien du site » sert aux liens d'offres partagés depuis le site ; celui de la simple adresse du site reste img/partage-dore.jpg.</p>`;
   el.querySelectorAll('[data-chg]').forEach(i => i.onchange = () => { const f = i.files[0]; i.value = ''; if (f) openEditor(i.dataset.chg, f); });
   el.querySelectorAll('[data-orig]').forEach(b => b.onclick = () => revert(b.dataset.orig));
 }

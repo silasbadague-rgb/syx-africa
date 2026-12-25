@@ -22,13 +22,13 @@
 .syx-pop>div{background:#fff;color:#141210;width:100%;max-width:640px;max-height:88vh;overflow:auto;border-radius:18px 18px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.25)}
 @media(min-width:700px){.syx-pop{align-items:center}.syx-pop>div{border-radius:18px;padding:28px}}
 .syx-pop .k{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#5e564c;margin:0 0 6px}
-.syx-pop h2{font-size:26px;margin:0 0 10px}.syx-pop .dl{display:inline-block;background:#102653;color:#fff;border-radius:6px;padding:3px 10px;font-weight:700;font-size:14px;margin:0 0 12px}
+.syx-pop h2{font-size:26px;margin:0 0 10px}.syx-pop .dl{display:inline-block;background:#006b49;color:#fff;border-radius:6px;padding:3px 10px;font-weight:700;font-size:14px;margin:0 0 12px}
 .syx-pop .acts{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 4px}.syx-pop .x{float:right;background:none;border:0;font-size:28px;line-height:1;cursor:pointer;color:#5e564c;padding:0 4px}
-.syx-hl{outline:3px solid #f2b705;outline-offset:4px;border-radius:6px;transition:outline-color 2s}
+.syx-hl{outline:3px solid #f0b432;outline-offset:4px;border-radius:6px;transition:outline-color 2s}
 .syx-for,.syx-tem{margin-top:34px}
 .syx-for ul{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:10px}
 .syx-for li a{display:flex;gap:12px;justify-content:space-between;align-items:center;background:#fff;border:1px solid var(--rule,#e6ded0);border-radius:12px;padding:12px 14px;text-decoration:none;color:inherit}
-.syx-for li a:hover{border-color:#102653}.syx-for small{color:var(--soft,#5e564c);flex:0 0 auto;max-width:42%;text-align:right;font-size:13px}
+.syx-for li a:hover{border-color:#006b49}.syx-for small{color:var(--soft,#5e564c);flex:0 0 auto;max-width:42%;text-align:right;font-size:13px}
 .syx-new{display:inline-block;background:#1f8f4e;color:#fff;font-size:11px;font-weight:700;border-radius:4px;padding:1px 6px;margin-right:6px;vertical-align:2px;text-transform:uppercase;letter-spacing:.03em}
 .syx-for .hd{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
 .syx-tem .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:12px}
@@ -37,16 +37,16 @@
 .syx-tem figcaption img.ph{width:44px;height:44px;border-radius:50%;object-fit:cover}.syx-tem figcaption b{color:var(--ink,#141210);display:block}
 .syx-tem .cta{background:#f4f6f9;border-radius:14px;padding:18px 20px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .syx-tem .cta p{margin:0}
-.syx-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + var(--syx-bb,0px));z-index:300;width:min(560px,calc(100% - 24px));background:#102653;color:#fff;border-radius:14px;padding:12px 14px;display:flex;gap:12px;align-items:center;box-shadow:0 8px 30px rgba(0,0,0,.25);font-size:15px;line-height:1.4}
-.syx-bar p{margin:0;flex:1}.syx-bar button,.syx-bar a{font:inherit;font-weight:700;border:0;border-radius:999px;padding:8px 14px;cursor:pointer;background:#f2b705;color:#102653;text-decoration:none;white-space:nowrap}
+.syx-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + var(--syx-bb,0px));z-index:300;width:min(560px,calc(100% - 24px));background:#006b49;color:#fff;border-radius:14px;padding:12px 14px;display:flex;gap:12px;align-items:center;box-shadow:0 8px 30px rgba(0,0,0,.25);font-size:15px;line-height:1.4}
+.syx-bar p{margin:0;flex:1}.syx-bar button,.syx-bar a{font:inherit;font-weight:700;border:0;border-radius:999px;padding:8px 14px;cursor:pointer;background:#f0b432;color:#12332a;text-decoration:none;white-space:nowrap}
 .syx-bar .no{background:none;color:#fff;opacity:.8;padding:8px 6px}
 .syx-bar.off{background:#5b4a00}.syx-bar img{width:36px;height:36px;border-radius:8px}
 .alf .syx-canal{display:flex;gap:10px;flex-wrap:wrap}.alf .syx-canal label{display:flex;gap:6px;align-items:center;border:1px solid var(--rule,#e6ded0);border-radius:999px;padding:6px 14px;cursor:pointer}
-.alf .syx-canal label:has(input:checked){border-color:#102653;background:#eef3fa;font-weight:700}
+.alf .syx-canal label:has(input:checked){border-color:#006b49;background:#eef8f1;font-weight:700}
 .alf .syx-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .alf .syx-ok{background:#e9f6ee;border-left:4px solid #1f8f4e;padding:12px 14px;border-radius:8px;color:#14532d}
 .syx-wa-btn{display:inline-flex;gap:8px;align-items:center;background:#1f8f4e!important;color:#fff!important;border-color:#1f8f4e!important}
-.ft-app{margin-top:14px}.ft-app button{font:inherit;font-weight:700;background:#fff;color:#102653;border:0;border-radius:999px;padding:9px 16px;cursor:pointer}
+.ft-app{margin-top:14px}.ft-app button{font:inherit;font-weight:700;background:#fff;color:#12332a;border:0;border-radius:999px;padding:9px 16px;cursor:pointer}
 body.lite .syx-tem figcaption img.ph{display:none}
 .syx-sig-b{background:none;border:0;padding:0;font:inherit;color:#9a2b1d;text-decoration:underline;cursor:pointer}
 .syx-sig{display:grid;gap:10px;margin-top:10px;background:#fbf6f4;border-radius:12px;padding:14px}.syx-sig.hide{display:none}

@@ -10,7 +10,7 @@ const hits = new Map(); // limite simple par adresse IP, gardée en mémoire par
 
 const page = (titre, texte) => new Response(`<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${titre}</title></head>
 <body style="margin:0;background:#f3f5f9;font-family:system-ui,sans-serif;color:#141a26"><div style="max-width:520px;margin:40px auto;padding:24px;background:#fff;border-radius:16px">
-<h1 style="font-size:22px;color:#102653">${titre}</h1><p style="line-height:1.55">${texte}</p><p><a href="/" style="color:#0b4a8f">SYX Africa</a></p></div></body></html>`, {headers: {'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store'}});
+<h1 style="font-size:22px;color:#12332a">${titre}</h1><p style="line-height:1.55">${texte}</p><p><a href="/" style="color:#00694a">SYX Africa</a></p></div></body></html>`, {headers: {'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store'}});
 
 export const onRequestGet = async ({request, env}) => {
   const stop = new URL(request.url).searchParams.get('stop');

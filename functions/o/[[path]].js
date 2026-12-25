@@ -40,7 +40,7 @@ export async function onRequestGet({request, env, params}) {
   const url = new URL(request.url), origin = url.origin, en = url.searchParams.get('l') === 'en';
   const parts = [].concat(params.path || []).map(p => slugOf(decodeURIComponent(p)));
   const page = PAGES[parts[0]] ? parts[0] : 'accueil', slug = parts[1] || '';
-  let title = (en ? PAGES[page][1] : PAGES[page][0]) + ' · SYX Africa', desc = en ? 'Free, no sign-up, with the source of every listing.' : 'Gratuit, sans inscription, avec la source de chaque information.', img = 'partage.jpg';
+  let title = (en ? PAGES[page][1] : PAGES[page][0]) + ' · SYX Africa', desc = en ? 'Free, no sign-up, with the source of every listing.' : 'Gratuit, sans inscription, avec la source de chaque information.', img = 'partage-dore.jpg';
   let target = origin + '/' + (en ? '?lang=en' : '') + (page === 'accueil' ? '' : '#' + page + (slug ? '/' + slug : ''));
   if (slug && env.ASSETS) {
     const f = await find(env, origin, page, slug);

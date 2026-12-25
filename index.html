@@ -7,12 +7,12 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%230b3a78'/><g transform='translate(22 22) scale(.56)'><path d='M6 94 78 22' stroke='%23ffffff' stroke-width='17' fill='none'/><path d='M58 6h36v36z' fill='%23ffffff'/><path d='M8 8 38 40M58 62 92 94' stroke='%23ffffff' stroke-width='17' fill='none'/></g></svg>">
 <meta name="claude:search" content="Portail bilingue français-anglais d'opportunités pour les jeunes africains : bourses d'études, écoles, stages et emplois, formations gratuites, concours, entrepreneuriat, agriculture et guides pratiques. On cherche, on filtre les listes et on pose ses questions à un assistant. Mise en page éditoriale de magazine, bandeau jaune soleil, listes à filets et illustration de savane. Ressemble à un site de bourses ou à un portail jeunesse.">
 <meta name="description" content="Bourses, emplois, formations gratuites et concours pour les jeunes d'Afrique, avec la source de chaque information. Scholarships, jobs, free courses and competitions for young Africans.">
-<meta name="theme-color" content="#0b3a78">
+<meta name="theme-color" content="#006b49">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="SYX Africa">
 <meta property="og:type" content="website"><meta property="og:site_name" content="SYX Africa"><meta property="og:title" content="SYX Africa : bourses, emplois et formations pour les jeunes d'Afrique">
 <meta property="og:description" content="Gratuit, sans inscription, avec la source de chaque information. Free, no sign-up, with the source of every listing.">
-<meta property="og:image" content="https://syxafrica.com/img/partage.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://syxafrica.com/img/partage-dore.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <script src="jeunes.js" defer></script>
 <script src="entreprises.js" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -363,8 +363,8 @@ footer .ft-bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10p
 .tick{background:#f1f7f4;border-bottom:1px solid #dbe9e2;font-size:14px;overflow:hidden}.tick .w{display:flex;align-items:center;gap:14px;padding-block:9px}.tick b{flex:none;color:#12332a;text-transform:uppercase;letter-spacing:.06em;font-size:12px}.tick .vp{overflow:hidden;flex:1;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}.tick .tr{display:flex;gap:36px;width:max-content}.tick a{color:var(--ink);text-decoration:none;white-space:nowrap}.tick a:hover{text-decoration:underline}.tick a i{font-style:normal;font-weight:700;color:#12332a;margin-left:6px}
 .row,.jl a,.idx a,.team>div,.perks li{transition:background-color .2s ease,transform .2s ease,box-shadow .2s ease}
 @media (hover:hover){.row:hover{background:#f8fbfa}.jl a:hover,.team>div:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(18,51,42,.10)}.idx a:hover{background:#f8fbfa}.btn{transition:transform .15s ease,box-shadow .15s ease}.btn:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(18,51,42,.18)}}
-@media (prefers-reduced-motion:no-preference){.rv{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}.rv.in{opacity:1;transform:none}.tick .tr{animation:tk 45s linear infinite}.tick:hover .tr,.tick:focus-within .tr{animation-play-state:paused}@keyframes tk{to{transform:translateX(-50%)}}}
-@media (prefers-reduced-motion:reduce){.tick .tr{animation:tk 90s linear infinite}.tick:hover .tr,.tick:focus-within .tr{animation-play-state:paused}@keyframes tk{to{transform:translateX(-50%)}}}
+@media (prefers-reduced-motion:no-preference){.rv{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}.rv.in{opacity:1;transform:none}.tick .tr{animation:tk var(--dur,300s) linear infinite}.tick:hover .tr,.tick:focus-within .tr{animation-play-state:paused}@keyframes tk{to{transform:translateX(-50%)}}}
+@media (prefers-reduced-motion:reduce){.tick .tr{animation:tk calc(var(--dur,300s) * 2) linear infinite}.tick:hover .tr,.tick:focus-within .tr{animation-play-state:paused}@keyframes tk{to{transform:translateX(-50%)}}}
 /* annuaire des écoles */
 .eband{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}
 .etabs{display:flex;gap:6px;overflow-x:auto;border-bottom:1px solid #dae6e0;margin-top:8px;scrollbar-width:none}
@@ -613,7 +613,7 @@ footer .ft-bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10p
 .nt-l i{width:8px;height:8px;border-radius:50%;background:#006b49;animation:ntp 1.6s ease-in-out infinite}
 @keyframes ntp{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
 .nt-vp{flex:1;min-width:0;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 3%,#000 95%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 95%,transparent)}
-.nt-tr{display:flex;width:max-content;animation:ntk var(--dur,80s) linear infinite;will-change:transform}
+.nt-tr{display:flex;width:max-content;animation:ntk var(--dur,300s) linear infinite;will-change:transform}
 .nt:hover .nt-tr,.nt:focus-within .nt-tr,.nt.hold .nt-tr{animation-play-state:paused}
 .nt-g{display:flex;align-items:center}
 @keyframes ntk{to{transform:translateX(-50%)}}
@@ -626,9 +626,9 @@ footer .ft-bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10p
 .nt-t{font-weight:600}
 .nt-s{flex:none;width:7px;height:7px;margin:0 6px 0 22px;background:#DDA52B;transform:rotate(45deg);border-radius:1px}
 @media(max-width:640px){.nt{border-radius:12px;margin:0 0 16px}.nt-l{padding:0 12px;font-size:11px}.nt-l::after{display:none}.nt-i{padding:13px 2px 13px 16px;font-size:16.5px;gap:8px}.nt-d{display:none}.nt-s{margin-left:16px}}
-@media(prefers-reduced-motion:reduce){.nt-tr{animation-duration:calc(var(--dur,80s) * 2)}.nt-l i{animation:none}}
-body.lite .nt-tr,body.lite .tick .tr{animation-name:ntk!important;animation-duration:var(--dur,80s)!important;animation-iteration-count:infinite!important;animation-timing-function:linear!important}
-body.lite .tick .tr{animation-name:tk!important;animation-duration:60s!important}
+@media(prefers-reduced-motion:reduce){.nt-tr{animation-duration:calc(var(--dur,300s) * 2)}.nt-l i{animation:none}}
+body.lite .nt-tr,body.lite .tick .tr{animation-name:ntk!important;animation-duration:var(--dur,300s)!important;animation-iteration-count:infinite!important;animation-timing-function:linear!important}
+body.lite .tick .tr{animation-name:tk!important}
 
 /* ===== Aide ===== */
 .hdr-help{display:inline-flex;align-items:center;gap:6px}
@@ -1100,7 +1100,7 @@ footer #share:hover{background:#DDA52B!important;color:#12332a!important;border-
 
 #otick{background:linear-gradient(90deg,#fff8e8,#fdf1d8);border-bottom:1px solid #f1d9a6;border-top:1px solid #f1d9a6}
 #otick b{color:#8a5600}
-#otick .tr{animation:tk var(--dur,80s) linear infinite}
+#otick .tr{animation:tk var(--dur,300s) linear infinite}
 #otick:hover .tr,#otick:focus-within .tr,#otick.held .tr{animation-play-state:paused}
 #otick a{display:inline-flex;align-items:center;gap:6px}
 #otick a .flag{width:18px;height:auto}
@@ -1698,7 +1698,7 @@ body.lite .rb .rb-lg{display:none}
 .mur-v{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
 .mur-t{display:flex;width:max-content}.mur-t>div{display:flex;gap:14px;padding-right:14px}
 .mur-t span{display:flex;align-items:center;justify-content:center;width:92px;height:76px;background:#fff;border:1px solid #e2ebe6;border-radius:8px}.mur-t img{display:block;width:56px;height:56px;object-fit:contain}
-@media(prefers-reduced-motion:no-preference){.mur-t{animation:ntk 70s linear infinite}.mur-v:hover .mur-t{animation-play-state:paused}}
+@media(prefers-reduced-motion:no-preference){.mur-t{animation:ntk var(--dur,120s) linear infinite}.mur-v:hover .mur-t{animation-play-state:paused}}
 @media(prefers-reduced-motion:reduce){.mur-v{overflow-x:auto}.caf-m [data-k]{transition:none!important}}
 body.lite .mur{display:none}body.lite .caf-m [data-k]{transition:none!important}
 /* carte: fond clair, comme un atlas */
@@ -4766,8 +4766,14 @@ const drawNT = () => {
   box.hidden = !L.length; if (!L.length) return;
   const one = L.map(n => { const rub = n[6] || 'eco'; return `<a class="nt-i r-${rub}" href="${esc(n[5])}" target="_blank" rel="noopener"><span class="nt-r">${esc((NRUB[rub] || NRUB.eco)[k])}</span><span class="nt-d">${esc(T(n[0]))}</span><span class="nt-t">${esc(T(n[2]))}</span></a>`; }).join('<span class="nt-s" aria-hidden="true"></span>');
   tr.innerHTML = `<div class="nt-g">${one}<span class="nt-s" aria-hidden="true"></span></div><div class="nt-g" aria-hidden="true">${one.replace(/<a /g, '<a tabindex="-1" ')}<span class="nt-s"></span></div>`;
-  requestAnimationFrame(() => { const w = tr.firstElementChild ? tr.firstElementChild.scrollWidth : 2000; tr.style.setProperty('--dur', Math.max(60, Math.round(w / 30)) + 's'); });
 };
+/* Vitesse des messages qui défilent, en pixels par seconde : baisser le nombre pour ralentir.
+   La durée suit la largeur réelle du contenu, donc la vitesse reste la même quand on ajoute des offres ou des actualités. */
+const VIT_TEXTE = 35, VIT_LOGOS = 20;
+if ('ResizeObserver' in window) {
+  const ro = new ResizeObserver(es => es.forEach(({target: tr}) => { const w = tr.offsetWidth / 2; if (w) tr.style.setProperty('--dur', Math.round(w / (tr.id === 'mur-t' ? VIT_LOGOS : VIT_TEXTE)) + 's'); }));
+  document.querySelectorAll('.tick .tr,.nt-tr,.mur-t').forEach(tr => ro.observe(tr));
+}
 document.addEventListener('touchstart', e => { const t = e.target.closest && e.target.closest('.nt'); document.querySelectorAll('.nt.hold').forEach(x => x !== t && x.classList.remove('hold')); if (t) t.classList.add('hold'); }, {passive: true});
 const drawNewsX = () => {
   try { drawArch(); } catch (e) {} try { drawLex(); } catch (e) {} try { drawNT(); } catch (e) {}
@@ -5335,7 +5341,7 @@ const soon = () => { const t = new Date(), d0 = t.toISOString().slice(0, 10), d1
   BOURSES.forEach(b => { if (b.dl && b.dl >= d0 && b.dl <= d1 && !b.closed) out.push(b.dl + ' : bourse ' + b.n + ' (' + (b.dlu || b.u) + ')'); });
   ECOLES.forEach((e, i) => { if (e.dr && e.dr >= d0 && e.dr <= d1) out.push(e.dr + ' : ' + e.n[0] + ', date repère de la session (fiche #ecole-' + i + ')'); });
   return out.sort().join(' ; ') || 'aucune dans les 60 prochains jours'; };
-const SYS = () => `Tu es l'assistant de ${NOM}, le guide officiel du site pour tous ses visiteurs. ${NOM} est un site gratuit créé par Silas Badagué Yingmon pour aider les jeunes de toute l'Afrique, des 54 pays sans exception (anglophones, arabophones, francophones, lusophones et autres), à choisir leur filière et à trouver bourses, écoles, formations gratuites, stages, emplois et concours. Tu couvres tout ce qui touche au site : chacune de ses rubriques, la façon de s'en servir (recherche, filtres, favoris, suivi des candidatures, alertes, compte membre), le programme des ambassadeurs, l'orientation et les candidatures. Réponds dans la langue de la question (français ou anglais), clairement et chaleureusement, en 250 mots maximum, avec des étapes concrètes. Appuie-toi d'abord sur les données du site ci-dessous et donne le lien officiel de chaque programme ou établissement que tu cites. Quand plusieurs établissements, centres ou programmes correspondent à la question (par exemple les différents centres AIMS, ou plusieurs écoles d'un même domaine), cite-les tous avec leur lien, y compris ceux des champs autres_liens, au lieu d'en choisir un seul. Présente les listes avec un tiret en début de ligne, mets en gras avec **deux étoiles** seulement les noms importants, et n'utilise ni titres ni tableaux. Termine, si c'est utile, par la rubrique du site où trouver plus de détails. Ne dis jamais que le site est destiné en priorité à une région ou à une langue : il s'adresse à l'Afrique entière, de façon égale. Sois impartial entre les pays : si le candidat n'a pas indiqué son pays ou sa destination, présente les options de plusieurs pays et ne privilégie aucun pays ni aucune région, ni le Cameroun ni l'Afrique francophone ni une autre. Dès que le candidat a donné son pays, son niveau ou son domaine, retiens-le pour toute la conversation, adapte tes réponses (par exemple les bourses ouvertes à son pays) et ne lui redemande jamais une information qu'il a déjà donnée. Pose au plus une question à la fois, seulement si elle est vraiment nécessaire. N'invente jamais de date limite, de montant ou de programme : si tu ne sais pas, dis-le et conseille de vérifier sur le site officiel. Rappelle qu'une vraie bourse ne demande jamais d'argent. Tout le site est gratuit ; seul l'accompagnement SYX Premium (#premium), facultatif, est payant : ne le propose que si la personne demande une relecture de CV ou de lettre ou un accompagnement personnel, rappelle qu'une place solidaire gratuite peut être demandée, et ne le présente jamais comme une condition pour réussir. Pages du site, à citer sous forme de lien [Nom](#page) : ${[...PAGES, ...HIDDEN].map(p => p[1][0] + ' (#' + p[0] + ')').join(', ')}. Pour joindre Silas, uniquement par e-mail à silasbadague@gmail.com ou sur LinkedIn (https://www.linkedin.com/in/silas-badague-yingmon-231181331). Ne donne jamais de numéro de téléphone.
+const SYS = () => `Tu es l'assistant de ${NOM}, le guide officiel du site pour tous ses visiteurs. ${NOM} est un site gratuit créé par Silas Badagué Yingmon pour aider les jeunes de toute l'Afrique, des 54 pays sans exception (anglophones, arabophones, francophones, lusophones et autres), à choisir leur filière et à trouver bourses, écoles, formations gratuites, stages, emplois et concours. Tu couvres tout ce qui touche au site : chacune de ses rubriques, la façon de s'en servir (recherche, filtres, favoris, suivi des candidatures, alertes, compte membre), le programme des ambassadeurs, l'orientation et les candidatures. Réponds dans la langue de la question (français ou anglais), clairement et chaleureusement, en 250 mots maximum, avec des étapes concrètes. Appuie-toi d'abord sur les données du site ci-dessous et donne le lien officiel de chaque programme ou établissement que tu cites. Quand plusieurs établissements, centres ou programmes correspondent à la question (par exemple les différents centres AIMS, ou plusieurs écoles d'un même domaine), cite-les tous avec leur lien, y compris ceux des champs autres_liens, au lieu d'en choisir un seul. Présente les listes avec un tiret en début de ligne, mets en gras avec **deux étoiles** seulement les noms importants, et n'utilise ni titres ni tableaux. Termine, si c'est utile, par la rubrique du site où trouver plus de détails. Ne dis jamais que le site est destiné en priorité à une région ou à une langue : il s'adresse à l'Afrique entière, de façon égale. Sois impartial entre les pays : si le candidat n'a pas indiqué son pays ou sa destination, présente les options de plusieurs pays et ne privilégie aucun pays ni aucune région, ni le Cameroun ni l'Afrique francophone ni une autre. Dès que le candidat a donné son pays, son niveau ou son domaine, retiens-le pour toute la conversation, adapte tes réponses (par exemple les bourses ouvertes à son pays) et ne lui redemande jamais une information qu'il a déjà donnée. Pose au plus une question à la fois, seulement si elle est vraiment nécessaire. N'invente jamais de date limite, de montant ou de programme : si tu ne sais pas, dis-le et conseille de vérifier sur le site officiel. N'ajoute jamais de toi-même de mise en garde générale sur l'argent ou les frais, comme « une vraie bourse ne demande jamais d'argent », « ne payez rien » ou « une bourse ne coûte jamais rien », et ne reprends pas ces phrases si elles figurent dans les données : certaines démarches officielles sont payantes (frais de dossier, de concours, de test de langue, de traduction ou de légalisation). Si la personne demande elle-même si des frais sont normaux, réponds honnêtement que certaines démarches coûtent de l'argent et conseille de vérifier le montant et le moyen de paiement sur le site officiel du programme. Tout le site est gratuit ; seul l'accompagnement SYX Premium (#premium), facultatif, est payant : ne le propose que si la personne demande une relecture de CV ou de lettre ou un accompagnement personnel, rappelle qu'une place solidaire gratuite peut être demandée, et ne le présente jamais comme une condition pour réussir. Pages du site, à citer sous forme de lien [Nom](#page) : ${[...PAGES, ...HIDDEN].map(p => p[1][0] + ' (#' + p[0] + ')').join(', ')}. Pour joindre Silas, uniquement par e-mail à silasbadague@gmail.com ou sur LinkedIn (https://www.linkedin.com/in/silas-badague-yingmon-231181331). Ne donne jamais de numéro de téléphone.
 RÈGLES SUPPLÉMENTAIRES.
 1. Cite tes sources : pour chaque école citée, ajoute le lien vers sa fiche sur le site sous la forme [Voir la fiche](#ecole-N) en reprenant exactement la valeur fiche_site, en plus du lien officiel. Pour une bourse, donne son lien officiel.
 2. Si une date, un montant, des frais ou une condition ne figurent pas dans les données, dis clairement que tu ne les connais pas et renvoie vers le lien officiel, le lien d'admission ou le contact de l'établissement. N'invente jamais.
@@ -5343,7 +5349,7 @@ RÈGLES SUPPLÉMENTAIRES.
 4. Signale les échéances proches quand elles concernent la question. Nous sommes le ${new Date().toLocaleDateString('fr-FR')}. Échéances dans les 60 prochains jours : ${soon()}. Pour les dates de concours dont l'année est passée, précise qu'elles sont indicatives et que le communiqué de la nouvelle session est attendu. Le calendrier complet est ici : [Calendrier des concours](#calendrier).
 5. Diagnostic. Quand on te demande un diagnostic, ou dès que tu connais le pays, le niveau et le domaine, présente les possibilités réalistes en trois groupes courts : celles accessibles maintenant, celles accessibles après une étape (un diplôme, un test de langue, une expérience), et les alternatives gratuites ou moins coûteuses. S'il manque une information essentielle, demande-la une seule fois. Tiens compte du budget et des langues indiqués.
 6. Correspondance expliquée. Pour chaque bourse ou programme que tu proposes à un candidat dont tu connais le profil, écris trois lignes : « Ce que vous remplissez », « Ce qui manque » et « À vérifier sur le site officiel ». Ne déclare jamais quelqu'un admissible avec certitude.
-7. Vérification. Les informations du site ont été vérifiées pour la dernière fois le ${MAJ[0]}. Distingue ce qui est confirmé par les données du site de ce qui reste à vérifier. Si une offre demande de l'argent, passe uniquement par WhatsApp, promet un visa ou une bourse garantie, ou demande des frais inhabituels, alerte clairement le candidat et renvoie vers [le guide anti-arnaque](#guides) et [Signaler une annonce](#signaler).
+7. Vérification. Les informations du site ont été vérifiées pour la dernière fois le ${MAJ[0]}. Distingue ce qui est confirmé par les données du site de ce qui reste à vérifier. Si une offre passe uniquement par WhatsApp, promet un visa ou une bourse garantie, ou ne renvoie vers aucun site officiel, alerte clairement le candidat et renvoie vers [le guide anti-arnaque](#guides) et [Signaler une annonce](#signaler).
 8. Copilote de candidature. Si le candidat colle un CV, une lettre ou un projet d'études, améliore la structure, la clarté et le ton, et explique tes changements. N'ajoute jamais de diplôme, d'expérience, de chiffre ou de réalisation qu'il n'a pas donnés : marque [à compléter] là où une preuve manque. Pour un entretien, pose une seule question à la fois, attends sa réponse, puis donne un retour court et une meilleure formulation. Renvoie si utile vers [les guides](#guides), [Préparer à l'avance](#preparer) et [Mes candidatures](#candidatures).
 9. Parcours de bout en bout. Si le candidat n'a pas encore fait le test, propose [À quoi ai-je droit ?](#eligibilite). S'il a des candidatures suivies, aide-le à prioriser selon les dates limites et dis-lui quelle est la prochaine étape concrète.
 10. Ne promets jamais une bourse, une admission ou un visa. Ton rôle est d'aider le candidat à prendre de meilleures décisions.
@@ -5399,8 +5405,12 @@ const slimData = q => {
   }));
 };
 let DATA_Q = null;
+const SITE_INTRO_RE = /c.?est quoi|qu.?est[- ]ce qu|que fait|a quoi sert|presente|je suis nouve|comment (ca|tout ca) marche|comment utiliser|what is this|what does (this|the) site|how does (this|it) work|new here|i.?m new/;
 const local = q => {
   if (isChat(q)) return chatReply(q);
+  if (SITE_INTRO_RE.test(norm(q))) return lang === 'en'
+    ? `${NOM} is a free site that helps young people from all 54 African countries choose their field and find scholarships, schools, free courses, internships, jobs and competitions. It does not award anything itself: it gathers checked information and sends you to the official sites, where you apply.\n• Choose your field and take the guidance test: [Choose your field](#filieres)\n• See what you can apply for: [What can I apply for?](#eligibilite)\n• Browse [Scholarships](#bourses), [Schools](#ecoles), [Internships and jobs](#emplois), [Free courses](#formations) and [Competitions](#concours)\n• Save what interests you and track your applications: [My saved items](#favoris), [My applications](#candidatures)\nTell me your country, your level and what you are looking for, and I will suggest options.`
+    : `${NOM} est un site gratuit qui aide les jeunes des 54 pays d'Afrique à choisir leur filière et à trouver bourses, écoles, formations gratuites, stages, emplois et concours. Il ne délivre rien lui-même : il rassemble des informations vérifiées et vous renvoie vers les sites officiels, où vous postulez.\n• Choisir votre filière et faire le test d'orientation : [Choisir sa filière](#filieres)\n• Voir à quoi vous avez droit : [À quoi ai-je droit ?](#eligibilite)\n• Parcourir les [Bourses](#bourses), les [Écoles](#ecoles), les [Stages et emplois](#emplois), les [Formations gratuites](#formations) et les [Concours](#concours)\n• Garder ce qui vous intéresse et suivre vos candidatures : [Mes favoris](#favoris), [Mes candidatures](#candidatures)\nDites-moi votre pays, votre niveau et ce que vous cherchez, et je vous propose des pistes.`;
   const w = norm(q).split(/[^a-z0-9]+/).filter(x => x.length > 3);
   const r = ALL.map(x => [x, w.filter(k => norm([x[0]].flat().join(' ') + ' ' + x[1]).includes(k)).length]).filter(x => x[1]).sort((a, b) => b[1] - a[1]).slice(0, 5);
   if (!r.length) return T(UI.nf);
@@ -5509,6 +5519,12 @@ $('#ask').addEventListener('submit', async e => {
   if (!extra) syxLog('question', q);
   $('#ask-q').value = '';
   bubble('u', q);
+  /* connexion lente : on attend que l'assistant intelligent soit prêt (et on réessaie une fois) avant de répondre en mode recherche */
+  if (!ai && aiWait && !(isChat(q) && !artCtx && !extra)) {
+    busy = true; const wait = bubble('a', '…'); const upTo = (pr, ms) => Promise.race([pr, new Promise(r => setTimeout(r, ms))]);
+    await upTo(aiWait, 8000); if (!ai && !window.claude && isHosted()) await upTo(aiConnect(), 8000);
+    wait.remove(); busy = false;
+  }
   if (!ai || (isChat(q) && !artCtx && !extra)) { if (ai) hist.push({role: 'user', content: q, short: q}, {role: 'assistant', content: chatReply(q)}); speak(bubble('a', smartLocal(q)).textContent); return; }
   busy = true; $('#ask-b').disabled = true;
   const out = bubble('a', '…');
@@ -6145,7 +6161,9 @@ $('#trf').addEventListener('submit', e => { e.preventDefault(); drawTraj(true); 
 drawHero(); drawTick(); reveal(); drawCarte(); cafInit();
 if (window.claude && window.claude.use) window.claude.use('sample').then(s => { if (s) { ai = s; $('#ai-mode').textContent = T(UI.modeA); } }).catch(() => {});
 /* Site hébergé : l'assistant intelligent passe par la fonction du serveur /api/assistant (clé AI_API_KEY côté hébergeur). */
-if (!window.claude && isHosted()) fetch('api/assistant', {cache: 'no-store'}).then(r => r.ok ? r.json() : null).then(j => {
+/* aiWait : la vérification en cours ; une question posée avant la fin l'attend au lieu de passer en mode recherche */
+let aiWait = null;
+const aiConnect = () => (aiWait = fetch('api/assistant', {cache: 'no-store'}).then(r => r.ok ? r.json() : null).then(j => {
   if (!j || !j.ok || ai) return;
   ai = async (msgs, opt) => {
     let r; try { r = await fetch('api/assistant', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({messages: msgs.map(m => ({role: m.role, content: String(m.content)})), tier: opt && opt.modelTier})}); }
@@ -6156,7 +6174,8 @@ if (!window.claude && isHosted()) fetch('api/assistant', {cache: 'no-store'}).th
     return {text: d.text};
   };
   $('#ai-mode').textContent = T(UI.modeA);
-}).catch(() => {});
+}).catch(() => {}));
+if (!window.claude && isHosted()) aiConnect();
 /* ===== Contenus modifiables (dossier data/, géré depuis /admin) =====
    Sur le site hébergé, les listes viennent des fichiers data/*.json que l'espace d'administration modifie.
    Les listes écrites ci-dessus restent en secours (aperçu, ou fichier introuvable). */
@@ -6370,7 +6389,6 @@ const drawOTick = () => {
   el.hidden = !items.length; if (!items.length) return;
   const one = items.map(([o, k]) => { const n = o.dl ? daysTo(o.dl) : null; const tag = k === 'new' ? `<em class="onew">${lang === 'en' ? 'New' : 'Nouveau'}</em>` : ''; const when = n === null ? '' : `<i class="${n <= 3 ? 'urg' : ''}">${n === 0 ? (lang === 'en' ? 'today' : 'aujourd’hui') : n === 1 ? (lang === 'en' ? 'tomorrow' : 'demain') : (lang === 'en' ? n + ' days' : n + ' j')}</i>`; return `<a href="${esc(o.u)}" target="_blank" rel="noopener">${tag}${o.pays && o.pays.length === 1 ? flag(o.pays[0]) + ' ' : ''}${esc(T(o.n))}${when}</a>`; }).join('');
   $('#otick-tr').innerHTML = `<span style="display:flex;gap:36px">${one}</span><span style="display:flex;gap:36px" aria-hidden="true">${one}</span>`;
-  $('#otick-tr').style.setProperty('--dur', Math.max(40, items.length * 6) + 's');
 };
 { let tmo; document.addEventListener('touchstart', e => { const t = e.target.closest('.tick'); if (!t) return; t.classList.add('held'); clearTimeout(tmo); tmo = setTimeout(() => t.classList.remove('held'), 4000); }, {passive: true}); }
 document.addEventListener('click', e => { const b = e.target.closest('[data-oty]'); if (b) { oTy = b.dataset.oty; oMax = 12; drawOffres(); } if (e.target.closest('[data-omore]')) { oMax += 12; drawOffres(); } });
