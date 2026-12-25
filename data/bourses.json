@@ -2484,7 +2484,7 @@
     "ZW"
    ],
    "date_limite": "2027-01-10",
-   "lien_date_limite": "https://ejust.edu.eg/international-scholarships",
+   "lien_date_limite": "https://ejust.edu.eg/international-deadlines",
    "cloturee": false,
    "mois_ouverture": 0,
    "mois_cloture": 0,
@@ -2566,7 +2566,7 @@
     "ZW"
    ],
    "date_limite": "2027-01-17",
-   "lien_date_limite": "https://aucegypt.edu/admissions/fellowships/listings/african-graduate",
+   "lien_date_limite": "https://www.aucegypt.edu/admissions/fellowships/deadlines",
    "cloturee": false,
    "mois_ouverture": 0,
    "mois_cloture": 0,
@@ -2586,8 +2586,8 @@
    "texte_fr": "Le campus de Kigali propose des masters en informatique, en génie électrique et informatique et en intelligence artificielle. Il faut d'abord demander l'admission pour être étudié pour la bourse.",
    "texte_en": "The Kigali campus offers master's degrees in information technology, electrical and computer engineering, and artificial intelligence. You must apply for admission first to be considered for the scholarship.",
    "lien": "https://www.africa.engineering.cmu.edu",
-   "periode_fr": "Clôture finale le 15 janvier 2027",
-   "periode_en": "Final deadline 15 January 2027",
+   "periode_fr": "Clôture annoncée le 15 janvier 2027, à confirmer sur le site",
+   "periode_en": "Closing announced for 15 January 2027, to be confirmed on the website",
    "domaines": [
     "sci"
    ],
@@ -2597,7 +2597,8 @@
    "lien_date_limite": "https://www.africa.engineering.cmu.edu",
    "cloturee": false,
    "mois_ouverture": 0,
-   "mois_cloture": 0
+   "mois_cloture": 0,
+   "date_a_confirmer": true
   },
   {
    "nom": "AI for Science, master AIMS et Google DeepMind",
@@ -2895,7 +2896,8 @@
    "cloturee": false,
    "mois_ouverture": 0,
    "mois_cloture": 0,
-   "pays_a_verifier": true
+   "pays_a_verifier": true,
+   "date_a_confirmer": true
   },
   {
    "nom": "VLIR-UOS ICP Connect, masters en Belgique",
@@ -2923,7 +2925,8 @@
    "cloturee": false,
    "mois_ouverture": 0,
    "mois_cloture": 0,
-   "pays_a_verifier": true
+   "pays_a_verifier": true,
+   "date_a_confirmer": true
   },
   {
    "nom": "Ashinaga Africa Initiative",
@@ -2952,6 +2955,63 @@
    "mois_ouverture": 0,
    "mois_cloture": 0,
    "pays_a_verifier": true
+  },
+  {
+   "nom": "Bourses MasterMind, Université de Hasselt",
+   "logo": "",
+   "destination_fr": "Belgique",
+   "destination_en": "Belgium",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Étudiants internationaux en statistique et data science, en management ou en architecture d'intérieur",
+   "public_en": "International students in statistics and data science, management or interior architecture",
+   "texte_fr": "L'Université de Hasselt propose cette bourse flamande pour trois masters, dont celui de statistique et data science. L'appel 2027-2028 est annoncé pour janvier 2027 : préparez votre dossier d'admission dès maintenant.",
+   "texte_en": "Hasselt University offers this Flemish scholarship for three master's degrees, including statistics and data science. The 2027-28 call is expected in January 2027, so prepare your admission file now.",
+   "lien": "https://www.uhasselt.be/Scholarships",
+   "periode_fr": "Ouverture annoncée en janvier 2027",
+   "periode_en": "Opening announced for January 2027",
+   "domaines": [
+    "sci",
+    "eco"
+   ],
+   "financement": "p",
+   "pays_eligibles": [],
+   "date_limite": "",
+   "lien_date_limite": "",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 0,
+   "pays_a_verifier": true
+  },
+  {
+   "nom": "Mastercard Foundation Scholars Program, Université américaine du Caire",
+   "logo": "/img/logos/aucegypt-edu.webp",
+   "destination_fr": "Égypte",
+   "destination_en": "Egypt",
+   "niveaux": [
+    "Master",
+    "Doctorat"
+   ],
+   "public_fr": "Citoyens d'un pays africain, résidant en Afrique et admis dans un master ou un doctorat de l'université",
+   "public_en": "Citizens of an African country, living in Africa and admitted to a graduate programme at the university",
+   "texte_fr": "Ce programme finance les études de jeunes Africains qui manquent de moyens à l'Université américaine du Caire, avec une allocation, un ordinateur, l'assurance santé et le logement. La demande d'admission doit être envoyée au moins deux semaines avant la date limite de la bourse.",
+   "texte_en": "This programme funds young Africans who lack the means at the American University in Cairo, with a stipend, a laptop, health insurance and housing. The admission application must be submitted at least two weeks before the fellowship deadline.",
+   "lien": "https://www.aucegypt.edu/admissions/fellowships/mastercard-foundation-scholars-program",
+   "periode_fr": "Premier appel du 22 décembre 2026 au 17 janvier 2027, second appel du 6 avril au 6 mai 2027",
+   "periode_en": "First round 22 December 2026 to 17 January 2027, second round 6 April to 6 May 2027",
+   "domaines": [
+    "*"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "2027-01-17",
+   "lien_date_limite": "https://www.aucegypt.edu/admissions/fellowships/deadlines",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 0,
+   "pays_verifie_le": "2026-12-25",
+   "pays_source": "https://www.aucegypt.edu/ar/node/175"
   }
  ]
 }
