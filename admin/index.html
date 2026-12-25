@@ -1732,7 +1732,7 @@ function drawEnq() {
     const max = Math.max(1, ...rows.map(r => r[1]));
     // Pourcentages calculés sur les personnes qui ont répondu à cette question (certaines ne sont posées qu'aux étudiants)
     const base = R.filter(x => x.r[id] !== undefined && !(Array.isArray(x.r[id]) && !x.r[id].length)).length, pq = n => base ? Math.round(n / base * 100) : 0;
-    return `<div class="card alist ${wide ? 'wide' : ''}"><h3>${ico('i-chart')}${num(id)}. ${esc(Q.fr)}</h3><div class="sub">${Q.si ? `Posée à une partie des répondants (${esc(eSi(Q))}) : ${plural(base, 'réponse', 'réponses')}. ` : ''}${Q.type === 'check' ? 'Plusieurs réponses possibles : le total dépasse 100 %.' : 'Une réponse par personne.'}</div>
+    return `<div class="card alist ${wide ? 'wide' : ''}"><h3>${ico('i-chart')}${num(id)}. ${esc(Q.fr)}</h3><div class="sub">${Q.si || Q.sauf ? `Posée à une partie des répondants (${esc(eSi(Q))}) : ${plural(base, 'réponse', 'réponses')}. ` : ''}${Q.type === 'check' ? 'Plusieurs réponses possibles : le total dépasse 100 %.' : 'Une réponse par personne.'}</div>
       <ol>${rows.map(([l, n]) => `<li><span>${esc(l)}<i class="eb"><i style="width:${(n / max * 100).toFixed(1)}%"></i></i></span><em>${nf(n)} · ${pq(n)} %</em></li>`).join('')}</ol></div>`;
   };
   const num = id => Qs.findIndex(x => x.id === id) + 1;
@@ -1782,7 +1782,7 @@ function drawEnq() {
   $('#e-xls2').onclick = () => enqExport(false);
 }
 const CONTACT_Q = ['q20', 'q21', 'q22'];
-const eSi = Q => { const v = Q.si && Q.si.q2; if (!v) return 'selon une autre réponse'; const S = eQs().find(z => z.id === 'q2'); return (Array.isArray(v) ? v : [v]).map(x => eLab(S, x)).join(', '); };
+const eSi = Q => { const v = Q.si && Q.si.q2; if (!v) return Q.sauf && Q.sauf.q37 ? 'pas aux ' + Q.sauf.q37.map(x => eLab(eQs().find(z => z.id === 'q37'), x).toLowerCase()).join(', ') : 'selon une autre réponse'; const S = eQs().find(z => z.id === 'q2'); return (Array.isArray(v) ? v : [v]).map(x => eLab(S, x)).join(', '); };
 const ePays = v => v ? eLab(eQs().find(z => z.id === 'q1'), v) : '';
 const ENQ_MSG = 'Bonjour ! Merci d\'avoir répondu à l\'enquête SYX Africa. Comme promis, voici le lien du site : bourses, écoles, emplois et test d\'orientation pour les jeunes d\'Afrique. ' + location.origin + '/';
 const waNum = n => String(n || '').replace(/[^\d]/g, '');
