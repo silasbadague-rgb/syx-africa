@@ -724,10 +724,12 @@ function paneAlertes() {
 let EDIT = false;
 function paneProfil() {
   const c = ME.compte;
-  const rows = [[t('Prénom', 'First name'), c.prenom], [t('Nom', 'Last name'), c.nom], [t('E-mail', 'E-mail'), c.email], ...(c.telephone ? [[t('Téléphone', 'Phone'), c.telephone]] : []), [t('Pays', 'Country'), country(c.pays)], [t('Ville', 'City'), c.ville], [t('Vous êtes', 'You are'), cat(c.categorie)], [t('Membre depuis le', 'Member since'), fmtD(c.cree_le)]];
+  const CIVS = [['', t('Je préfère ne pas répondre', 'I prefer not to say')], ['homme', t('Masculin', 'Male')], ['femme', t('Féminin', 'Female')]];
+  const rows = [...(c.civilite ? [[t('Sexe', 'Sex'), (CIVS.find(x => x[0] === ({madame: 'femme', monsieur: 'homme'}[c.civilite] || c.civilite)) || ['', ''])[1]]] : []), [t('Prénom', 'First name'), c.prenom], [t('Nom', 'Last name'), c.nom], [t('E-mail', 'E-mail'), c.email], ...(c.telephone ? [[t('Téléphone', 'Phone'), c.telephone]] : []), [t('Pays', 'Country'), country(c.pays)], [t('Ville', 'City'), c.ville], [t('Vous êtes', 'You are'), cat(c.categorie)], [t('Membre depuis le', 'Member since'), fmtD(c.cree_le)]];
   if (c.ref) rows.push([t('Invité par l’ambassadeur', 'Invited by ambassador'), c.ref]);
   $('#pane').innerHTML = head(t('Mon profil', 'My profile'), t('Ces informations servent à vous proposer les bonnes opportunités. Rien n’est vendu ni partagé.', 'This information is used to suggest the right opportunities. Nothing is sold or shared.'), EDIT ? '' : `<button class="btn gold" id="pe">${ico('edit', 16)} ${t('Modifier', 'Edit')}</button>`) +
     `<div class="dgrid"><div class="col">${EDIT ? `<form class="card pad" id="pf"><h2 class="s">${t('Modifier mon profil', 'Edit my profile')}</h2>
+      <label class="f">${t('Sexe (facultatif)', 'Sex (optional)')}<select class="i" name="civilite">${CIVS.map(([k, x]) => `<option value="${k}" ${k === ({madame: 'femme', monsieur: 'homme'}[c.civilite] || c.civilite || '') ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></label>
       <div class="grid2"><label class="f">${t('Prénom', 'First name')}<input class="i" name="prenom" value="${esc(c.prenom)}" maxlength="60" required></label>
       <label class="f">${t('Nom', 'Last name')}<input class="i" name="nom" value="${esc(c.nom || '')}" maxlength="60"></label>
       <label class="f">${t('Pays', 'Country')}<select class="i" name="pays"><option value=""></option>${paysTries().map(p => `<option value="${p}" ${p === c.pays ? 'selected' : ''}>${esc(country(p))}</option>`).join('')}</select></label>

@@ -41,7 +41,7 @@ export const slugOf = s => String(s || '').normalize('NFD').replace(/[\u0300-\u0
 const two = (o, k) => [o[k + '_fr'] || o[k] || '', o[k + '_en'] || o[k + '_fr'] || o[k] || ''];
 const SRC = [
   ['bourses', 'bourses', x => ({n: [x.nom, x.nom], niv: x.niveaux || [], dom: x.domaines && x.domaines.length ? x.domaines : ['*'], pays: x.pays_eligibles || [], dl: x.cloturee ? '' : x.date_limite || '', u: x.lien, closed: !!x.cloturee})],
-  ['offres', 'emplois', x => ({n: two(x, 'nom'), pays: x.pays || [], dl: x.date_limite || '', u: x.lien})],
+  ['offres', 'emplois', x => ({n: two(x, 'nom'), pays: x.pays || [], dl: x.date_limite || '', u: x.lien, type: x.type || ''})],
   ['formations', 'formations', x => ({n: [x.nom, x.nom], u: x.lien})],
   ['concours', 'concours', x => ({n: [x.nom, x.nom], u: x.lien})],
   ['agriculture', 'agriculture', x => ({n: two(x, 'nom'), pays: x.pays || [], dl: x.date_limite || '', u: x.lien})]
