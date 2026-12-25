@@ -2,7 +2,7 @@
 // (filleuls par état et par catégorie, points, niveaux, contributions et attestations).
 // GET pour lire, POST pour modifier son profil.
 
-import {json, ensure, readBody, readSession, now, today, clean, CATEGORIES, ambRules, FILLEULS_SQL, PENDING_SQL, summarize, POSTES} from '../_base.js';
+import {json, ensure, readBody, readSession, now, today, clean, CATEGORIES, ambRules, FILLEULS_SQL, PENDING_SQL, summarize, POSTES, civilite} from '../_base.js';
 
 export async function onRequestGet({request, env}) {
   if (!env.DB) return json({erreur: 'sans-base'}, 503);
@@ -15,7 +15,7 @@ export async function onRequestGet({request, env}) {
     env.DB.prepare('INSERT OR IGNORE INTO visites (compte_id, jour) VALUES (?, ?)').bind(me.id, today(t)),
     env.DB.prepare('UPDATE comptes SET derniere_visite = ? WHERE id = ?').bind(t, me.id)
   ]);
-  const out = {connecte: true, compte: {prenom: me.prenom, nom: me.nom, email: me.email, pays: me.pays, ville: me.ville, categorie: me.categorie, cree_le: me.cree_le, ref: me.ref}};
+  const out = {connecte: true, compte: {civilite: me.civilite || null, prenom: me.prenom, nom: me.nom, email: me.email, pays: me.pays, ville: me.ville, categorie: me.categorie, cree_le: me.cree_le, ref: me.ref}};
   const acces = await env.DB.prepare('SELECT telephone, mdp IS NOT NULL AS a_mdp FROM identifiants WHERE compte_id = ?').bind(me.id).first();
   out.compte.telephone = (acces && acces.telephone) || null; out.compte.mot_de_passe = !!(acces && acces.a_mdp);
   const amb = await env.DB.prepare('SELECT * FROM ambassadeurs WHERE compte_id = ?').bind(me.id).first();
@@ -57,7 +57,7 @@ export async function onRequestPost({request, env}) {
   const me = await readSession(request, env);
   if (!me) return json({connecte: false}, 401);
   const prenom = clean(b.prenom, 60) || me.prenom;
-  await env.DB.prepare('UPDATE comptes SET prenom = ?, nom = ?, pays = ?, ville = ?, categorie = ? WHERE id = ?')
-    .bind(prenom, clean(b.nom, 60) || null, clean(b.pays, 2).toUpperCase() || null, clean(b.ville, 60) || null, CATEGORIES[b.categorie] ? b.categorie : me.categorie, me.id).run();
+  await env.DB.prepare('UPDATE comptes SET prenom = ?, nom = ?, pays = ?, ville = ?, categorie = ?, civilite = ? WHERE id = ?')
+    .bind(prenom, clean(b.nom, 60) || null, clean(b.pays, 2).toUpperCase() || null, clean(b.ville, 60) || null, CATEGORIES[b.categorie] ? b.categorie : me.categorie, 'civilite' in b ? civilite(b.civilite) : (me.civilite || null), me.id).run();
   return json({ok: true});
 }

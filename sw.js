@@ -3,7 +3,7 @@
    - La page s'affiche depuis le téléphone si le réseau ne répond pas vite (4 secondes), puis se met à jour.
    - Les contenus (data/) sont relus sur Internet en priorité ; la copie gardée sert si la connexion manque ou traîne.
    - Photos, logo, icônes : gardés sur le téléphone, donc plus jamais retéléchargés. */
-const CACHE = 'syx-africa-v47';
+const CACHE = 'syx-africa-v48';
 const CORE = ['./', 'index.html', 'jeunes.js', 'entreprises.js', 'manifest.webmanifest', 'logo-syx-africa.png', 'logo-syx-africa.svg', 'icons/icon-192.png', 'img/hero-afrique-720.webp'];
 const WAIT_PAGE = 4000, WAIT_DATA = 5000;
 

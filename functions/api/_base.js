@@ -124,7 +124,7 @@ export const ensure = async db => {
   if (ready) return;
   await db.batch(SCHEMA.map(s => db.prepare(s)));
   // Colonnes ajoutées après la création des premières bases : l'erreur « colonne déjà présente » est normale
-  for (const sql of ['ALTER TABLE equipe ADD COLUMN poste TEXT', 'ALTER TABLE equipe ADD COLUMN pays TEXT', 'ALTER TABLE cartes_equipe ADD COLUMN nationalite TEXT']) { try { await db.prepare(sql).run(); } catch (e) {} }
+  for (const sql of ['ALTER TABLE equipe ADD COLUMN poste TEXT', 'ALTER TABLE equipe ADD COLUMN pays TEXT', 'ALTER TABLE cartes_equipe ADD COLUMN nationalite TEXT', 'ALTER TABLE comptes ADD COLUMN civilite TEXT']) { try { await db.prepare(sql).run(); } catch (e) {} }
   ready = true;
 };
 
@@ -199,17 +199,32 @@ export const sendMail = async (env, to, subject, text, html) => {
   const r = await fetch('https://api.brevo.com/v3/smtp/email', {
     method: 'POST',
     headers: {'api-key': env.BREVO_API_KEY, 'content-type': 'application/json', accept: 'application/json'},
-    body: JSON.stringify({sender: {email: env.MAIL_FROM, name: 'SYX Africa'}, to: [{email: to}], subject, textContent: text, htmlContent: (html || mailHtml(text)).replace(/\{\{SITE\}\}/g, siteUrl(env))})
+    body: JSON.stringify({sender: {email: env.MAIL_FROM, name: 'SYX Africa'}, to: [{email: to}], subject, textContent: text, htmlContent: (html || mailHtml(text, null, /^Hello\b/.test(String(text)))).replace(/\{\{SITE\}\}/g, siteUrl(env))})
   });
   return r.ok;
 };
 /* Adresse publique du site, pour les images des e-mails (le logo). SITE_URL dans Cloudflare la remplace, par exemple https://syxafrica.com. */
 export const siteUrl = env => String((env && env.SITE_URL) || 'https://syxafrica.com').replace(/\/+$/, '');
 const escHtml = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
-export const mailHtml = (text, big) => `<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#f3f5f9;font-family:Arial,sans-serif;color:#141a26">
+/* Formules communes des e-mails : la personne est appelée par son nom complet, tel qu'elle l'a écrit */
+export const nomComplet = c => [c && c.prenom, c && c.nom].map(x => String(x || '').trim()).filter(Boolean).join(' ');
+// Sexe indiqué par la personne elle-même, facultatif (jamais deviné à partir du prénom) : il donne « Madame » ou « Monsieur »
+// dans les messages : « Bonjour Madame Awa Mahamat, ». Sans réponse, le nom complet seul. En anglais : « Dear Awa Mahamat, »
+const SEXES = {femme: 'femme', homme: 'homme', madame: 'femme', monsieur: 'homme'};
+export const CIVILITES = {femme: 'Madame', homme: 'Monsieur'};
+export const civilite = v => SEXES[String(v || '').toLowerCase()] || null;
+export const salut = (nom, en, civ) => {
+  const n = String(nom || '').trim(), c = CIVILITES[civilite(civ)];
+  if (en) return n ? `Dear ${n},` : 'Hello,';
+  return n ? `Bonjour ${c ? c + ' ' : ''}${n},` : (c ? `Bonjour ${c},` : 'Bonjour,');
+};
+export const aide = (env, en) => en ? `If you have any question, write to us from the Contact page: ${siteUrl(env)}/#contact` : `Pour toute question, écrivez-nous depuis la page Contact : ${siteUrl(env)}/#contact`;
+export const signature = (env, en) => `${aide(env, en)}\n\n${en ? 'Kind regards,\nThe SYX Africa team' : 'Bien cordialement,\nL’équipe SYX Africa'}`;
+const lienHtml = t => escHtml(t).replace(/https?:\/\/[^\s<]+[^\s<.,;:!?)»]/g, u => `<a href="${u}" style="color:#0b4a8f;word-break:break-all">${u}</a>`);
+export const mailHtml = (text, big, en) => `<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#f3f5f9;font-family:Arial,sans-serif;color:#141a26">
 <div style="max-width:520px;margin:0 auto;padding:28px 18px"><div style="background:#102653;color:#fff;border-radius:16px 16px 0 0;padding:14px 24px;font-weight:bold;font-size:20px"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="padding-right:12px;vertical-align:middle"><img src="{{SITE}}/logo-syx-africa-blanc.png" width="44" height="44" alt="" style="display:block;width:44px;height:44px;border:0"></td><td style="vertical-align:middle;color:#fff;font-family:Arial,sans-serif;font-weight:bold;font-size:20px;letter-spacing:.02em">SYX Africa</td></tr></table></div>
-<div style="background:#fff;border-radius:0 0 16px 16px;padding:24px;line-height:1.55;font-size:15px">${big ? `<div style="font-size:34px;letter-spacing:8px;font-weight:bold;text-align:center;margin:8px 0 20px;color:#102653">${escHtml(big)}</div>` : ''}${escHtml(text).replace(/\n/g, '<br>')}</div>
-<p style="font-size:12px;color:#5b6477;text-align:center">SYX Africa ne vous demandera jamais d'argent en dehors de la page Premium du site, ni votre mot de passe par message ou par téléphone.</p></div></body></html>`;
+<div style="background:#fff;border-radius:0 0 16px 16px;padding:24px;line-height:1.55;font-size:15px">${big ? `<div style="font-size:34px;letter-spacing:8px;font-weight:bold;text-align:center;margin:8px 0 20px;color:#102653">${escHtml(big)}</div>` : ''}${String(text).split(/\n{2,}/).map(p => `<p style="margin:0 0 14px">${lienHtml(p).replace(/\n/g, '<br>')}</p>`).join('')}</div>
+<p style="font-size:12px;color:#5b6477;text-align:center;line-height:1.5">${en ? 'SYX Africa will never ask you for money outside the Premium page of the site, nor for your password by message or phone.' : 'SYX Africa ne vous demandera jamais d’argent en dehors de la page Premium du site, ni votre mot de passe par message ou par téléphone.'}</p></div></body></html>`;
 
 /* Règles du programme Ambassadeurs, lues dans data/ambassadeurs.json (modifiable dans l'éditeur) */
 export const ambRules = async (env, request) => {

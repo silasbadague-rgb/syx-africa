@@ -87,6 +87,7 @@ window.SYXConnexion = (() => {
       if (S.etape === 3) return tete + `<p class="sm">${t('Adresse confirmée. Choisissez maintenant votre mot de passe : il vous servira à chaque connexion, avec votre e-mail ou votre numéro.', 'Address confirmed. Now choose your password: you will use it each time you sign in, with your e-mail or your number.')}</p>` + ecranNouveau(t('Créer mon compte', 'Create my account'));
       return tete + `<div class="cx-deux"><label class="f">${t('Prénom', 'First name')}<input class="i" id="cx-prenom" maxlength="60" autocomplete="given-name" required value="${esc(S.prenom)}"></label>
         <label class="f">${t('Nom', 'Last name')}<input class="i" id="cx-nom" maxlength="60" autocomplete="family-name" value="${esc(S.nom)}"></label></div>
+        ${O.org ? '' : `<label class="f">${t('Sexe (facultatif)', 'Sex (optional)')}<small>${t('Pour vous écrire « Madame » ou « Monsieur » dans nos messages.', 'Used only to address you properly in our French messages.')}</small><select class="i" id="cx-civ">${[['', t('Je préfère ne pas répondre', 'I prefer not to say')], ['homme', t('Masculin', 'Male')], ['femme', t('Féminin', 'Female')]].map(([k, x]) => `<option value="${k}" ${k === (S.civ || '') ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></label>`}
         ${O.org ? '' : `<div class="cx-deux"><label class="f">${t('Pays', 'Country')}<select class="i" id="cx-pays"><option value=""></option>${O.pays().map(p => `<option value="${p}" ${p === S.pays ? 'selected' : ''}>${esc(O.country(p))}</option>`).join('')}</select></label>
         <label class="f">${t('Vous êtes', 'You are')}<select class="i" id="cx-cat">${O.cats().map(([k, x]) => `<option value="${k}" ${k === S.cat ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></label></div>`}
         <label class="f">${O.org ? t('Adresse e-mail professionnelle', 'Professional e-mail address') + `<small>${t('De préférence au nom de votre organisation : la vérification est plus rapide.', 'Preferably on your organisation\'s domain: checking is faster.')}</small>` : t('Adresse e-mail', 'E-mail address')}<input class="i" id="cx-email" type="email" inputmode="email" autocomplete="email" required value="${esc(S.email)}"></label>
@@ -108,7 +109,7 @@ window.SYXConnexion = (() => {
   const $ = s => EL.querySelector(s);
   const dire = (cls, x) => { const m = $('#cx-m'); if (m) { m.className = 'msg on ' + cls; m.textContent = x; } };
   // Garde ce qui est tapé (sauf les mots de passe), pour ne rien perdre d'une étape ou d'une langue à l'autre
-  const retenir = () => { [['email', '#cx-email'], ['num', '#cx-num'], ['iso', '#cx-num-ind'], ['prenom', '#cx-prenom'], ['nom', '#cx-nom'], ['pays', '#cx-pays'], ['cat', '#cx-cat']].forEach(([k, s]) => { const e = $(s); if (e) S[k] = e.value.trim(); }); };
+  const retenir = () => { [['email', '#cx-email'], ['num', '#cx-num'], ['iso', '#cx-num-ind'], ['prenom', '#cx-prenom'], ['nom', '#cx-nom'], ['civ', '#cx-civ'], ['pays', '#cx-pays'], ['cat', '#cx-cat']].forEach(([k, s]) => { const e = $(s); if (e) S[k] = e.value.trim(); }); };
   const aller = (ecran, etape = 1) => { if (S.ecran !== ecran) { S.premier = false; S.sansNumero = false; } S.ecran = ecran; S.etape = etape; if (etape === 1) S.code = ''; dessiner(true); };
   const qui = () => { if (S.par !== 'tel') return {email: S.email}; const n = lire(S.iso, S.num); return n || null; };
   const fini = () => {
@@ -123,7 +124,7 @@ window.SYXConnexion = (() => {
     if (r.s !== 200) return dire('bad', texte(r.j.erreur));
     S.premier = true; S.ecran = 'oubli'; S.etape = 2; dessiner(true);
   };
-  const inscrit = () => ({email: S.email, prenom: S.prenom, nom: S.nom, pays: S.pays, categorie: O.org ? 'autre' : S.cat, ref: O.ref(), langue: O.langue(), ...(S.sansNumero ? {sans_numero: true} : lire(S.iso, S.num) || {})});
+  const inscrit = () => ({email: S.email, prenom: S.prenom, nom: S.nom, civilite: O.org ? '' : (S.civ || ''), pays: S.pays, categorie: O.org ? 'autre' : S.cat, ref: O.ref(), langue: O.langue(), ...(S.sansNumero ? {sans_numero: true} : lire(S.iso, S.num) || {})});
   const envoyer = async () => {
     const q = S.ecran === 'inscription' ? {email: S.email, ref: O.ref()} : qui();
     if (!q) return dire('bad', texte('numero'));
