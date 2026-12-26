@@ -60,6 +60,6 @@ Contact : ${me.prenom || ''} ${me.nom || ''} · ${me.email}${org.telephone ? ' �
     .bind(org.nom, TYPE_PART[org.type] || 'autre', `${me.prenom || ''} ${me.nom || ''}`.trim() || null, me.email, org.telephone, org.pays, action, ligne, t, t).run();
 
   await logJ(env, `${org.nom} (${me.email})`, 'Demande « À la une »', `${F.nom_fr} · ${titre}`);
-  await notify(env, 'propositions', `Demande « À la une » : ${org.nom}`, `${org.nom} demande « ${F.nom_fr} » (${F.prix_fr}) pour « ${titre} ».\nContact : ${me.email}${org.telephone ? ' · ' + org.telephone : ''}\n\nUne fois le paiement reçu, validez-la dans Propositions à valider : ${new URL(request.url).origin}/admin/#membres`);
+  await notify(env, 'propositions', `Demande « À la une » : ${org.nom}`, `${org.nom} demande « ${F.nom_fr} » (${F.prix_fr}) pour « ${titre} ».\nContact : ${me.email}${org.telephone ? ' · ' + org.telephone : ''}\n\nUne fois le paiement reçu, validez-la dans Propositions à valider : ${new URL(request.url).origin}/admin/#membres/propositions`);
   return json({ok: true, id: u.id});
 }

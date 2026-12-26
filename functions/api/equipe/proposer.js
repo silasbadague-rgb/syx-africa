@@ -24,7 +24,7 @@ export async function onRequestPost({request, env}) {
     if (texte.length < 10) return json({erreur: 'texte'}, 400);
     await env.DB.prepare("INSERT INTO propositions (compte_id, rubrique, action, texte, cree_le) VALUES (?, ?, 'correction', ?, ?)").bind(me.id, rub, texte, t).run();
     await logJ(env, `${me.prenom} (${me.email})`, 'Correction proposée', `${CORRECTIONS[rub] || rub} : ${texte.slice(0, 200)}`);
-    await notify(env, 'propositions', `Correction proposée : ${CORRECTIONS[rub] || rub}`, `${me.prenom} (${me.email}) propose une correction.\n\n${texte}\n\n${new URL(request.url).origin}/admin/#membres`);
+    await notify(env, 'propositions', `Correction proposée : ${CORRECTIONS[rub] || rub}`, `${me.prenom} (${me.email}) propose une correction.\n\n${texte}\n\n${new URL(request.url).origin}/admin/#membres/propositions`);
     return json({ok: true, statut: 'en_attente'});
   }
 
@@ -58,6 +58,6 @@ export async function onRequestPost({request, env}) {
     }
   }
   await logJ(env, `${me.prenom} (${me.email})`, 'Proposition envoyée', `${R.label} : ${action}`);
-  await notify(env, 'propositions', `Proposition à valider : ${R.label}`, `${me.prenom || me.email} propose une modification dans « ${R.label} ». Ouvrez votre espace pour la publier ou la refuser : ${new URL(request.url).origin}/admin/#membres`);
+  await notify(env, 'propositions', `Proposition à valider : ${R.label}`, `${me.prenom || me.email} propose une modification dans « ${R.label} ». Ouvrez votre espace pour la publier ou la refuser : ${new URL(request.url).origin}/admin/#membres/propositions`);
   return json({ok: true, statut: 'en_attente'});
 }

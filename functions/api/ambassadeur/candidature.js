@@ -23,7 +23,7 @@ export async function onRequestPost({request, env}) {
   {
     const site = new URL(request.url).origin;
     await notify(env, 'candidatures', `Nouvelle candidature ambassadeur : ${clean(form.nom, 60)}`,
-      `${form.nom} (${me.email}) a envoyé sa candidature au programme Ambassadeurs.\n\nPays et ville : ${form.pays || '—'}\nCommunauté : ${form.communaute || '—'}\n\nMotivation :\n${form.motivation}\n\nPour accepter ou refuser : ${site}/admin/#membres`);
+      `${form.nom} (${me.email}) a envoyé sa candidature au programme Ambassadeurs.\n\nPays et ville : ${form.pays || '—'}\nCommunauté : ${form.communaute || '—'}\n\nMotivation :\n${form.motivation}\n\nPour accepter ou refuser : ${site}/admin/#membres/candidatures`);
   }
   return json({ok: true});
 }
