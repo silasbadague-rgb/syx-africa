@@ -168,7 +168,7 @@ const letter = v => { const en = v.lang === 'en', f = v.genre === 'f', nom = [v.
     ${seal(yr, en)}
     <div class="lt-sig"><div class="lt-sigbox">${sig ? `<img src="${esc(sig)}" alt="">` : (v.spec ? '<span class="ph">Signature</span>' : '')}</div><b>Silas Badagué Yingmon</b><span>${en ? 'Founder, SYX Africa' : 'Fondateur, SYX Africa'}</span></div>
    </div></div>
-   <div class="lt-bottom"><span>SYX Africa · syxafrica.com</span><span>${en ? 'Free platform, never asks for money' : "Plateforme gratuite, ne demande jamais d'argent"}</span></div>
+   <div class="lt-bottom"><span>SYX Africa · syxafrica.com</span><span>${en ? 'Free platform for young Africans' : "Plateforme gratuite pour les jeunes d'Afrique"}</span></div>
    ${v.spec ? `<div class="lt-wm">${en ? 'SPECIMEN' : 'SPÉCIMEN'}</div>` : ''}</div>`; };
 const fit = () => { const l = $('#box .lt'); if (l) l.style.setProperty('--k', $('#box').clientWidth / 793.7); };
 const draw = () => { const v = V(); v.spec = F.spec.checked; $('#box').innerHTML = letter(v); fit(); const b = $('#box .lt-body'); if (manual != null) { b.contentEditable = 'true'; b.oninput = () => { manual = b.innerHTML; }; } $('#sigx').hidden = !sigData();

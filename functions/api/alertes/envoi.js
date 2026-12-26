@@ -51,17 +51,16 @@ const compose = (s, list, origin) => {
     : (en ? 'New opportunities that match your profile:' : 'Nouvelles opportunités qui correspondent à votre profil :');
   const line = it => `• ${name(it)}${it.dl ? ` (${en ? 'deadline' : 'date limite'} ${fmt(it.dl, en)})` : ''}`;
   const stop = `${origin}/api/alertes?stop=${s.jeton}`;
-  const safe = en ? 'SYX Africa will never ask you for money.' : 'SYX Africa ne vous demandera jamais d’argent.';
-  const wa = `${hello}\n${intro}\n\n${list.map(it => `${line(it)}\n${link(it)}`).join('\n\n')}\n\n${safe}\n${en ? 'To stop these alerts, reply STOP.' : 'Pour ne plus recevoir ces alertes, répondez STOP.'}`;
+  const wa = `${hello}\n${intro}\n\n${list.map(it => `${line(it)}\n${link(it)}`).join('\n\n')}\n\n${en ? 'To stop these alerts, reply STOP.' : 'Pour ne plus recevoir ces alertes, répondez STOP.'}`;
   const subject = first ? (en ? 'Your SYX Africa alerts' : 'Vos alertes SYX Africa') : (en ? `${list.length} new opportunities for you` : `${list.length} nouvelles opportunités pour vous`);
   const rhythm = en ? 'You get at most one alert a week, only when there is something new. Change your choices in My space:' : 'Vous recevez au plus une alerte par semaine, seulement quand il y a du nouveau. Modifiez vos choix dans Mon espace :';
   const space = `${origin}/espace/#alertes`;
-  const text = `${hello}\n\n${merci}${intro}\n\n${list.map(it => `${line(it)}\n${link(it)}`).join('\n\n')}\n\n${en ? 'Know someone who would be interested? Share on WhatsApp' : 'Un ami pourrait être intéressé ? Partagez sur WhatsApp'} : ${invite}\n\n${safe}\n${rhythm} ${space}\n${en ? 'Unsubscribe' : 'Se désinscrire'} : ${stop}\n\n${sign}`;
+  const text = `${hello}\n\n${merci}${intro}\n\n${list.map(it => `${line(it)}\n${link(it)}`).join('\n\n')}\n\n${en ? 'Know someone who would be interested? Share on WhatsApp' : 'Un ami pourrait être intéressé ? Partagez sur WhatsApp'} : ${invite}\n\n${rhythm} ${space}\n${en ? 'Unsubscribe' : 'Se désinscrire'} : ${stop}\n\n${sign}`;
   const today = new Date().toISOString().slice(0, 10);
   const jr = it => it.dl ? Math.round((Date.parse(String(it.dl).slice(0, 10) + 'T00:00:00Z') - Date.parse(today + 'T00:00:00Z')) / 864e5) : null;
   const corps = [para(hello), para(merci + intro), list.map(it => carteOpp({it, nom: name(it), url: link(it), en, date: it.dl ? fmt(it.dl, en) : '', jours: jr(it), partager: shareIt(it)})).join(''),
     avis(en ? 'Know someone who would be interested? Invite them to receive the alerts too.' : 'Un ami pourrait être intéressé ? Invitez-le à recevoir les alertes, lui aussi.', 'ok'),
-    bouton(en ? 'Invite on WhatsApp' : 'Inviter sur WhatsApp', invite, 'nuit'), petit(safe), signer({SITE_URL: origin}, en).html].join('\n');
+    bouton(en ? 'Invite on WhatsApp' : 'Inviter sur WhatsApp', invite, 'nuit'), signer({SITE_URL: origin}, en).html].join('\n');
   const html = gabarit({en, titre: first ? (en ? 'Your first SYX Africa alerts' : 'Vos premières alertes SYX Africa') : (en ? 'New opportunities for you' : 'De nouvelles opportunités pour vous'),
     apercu: list[0] ? name(list[0]) : '', corps, pied: `${esc(rhythm)} <a href="${esc(space)}" style="color:#5b6477">${en ? 'My space' : 'Mon espace'}</a> · <a href="${esc(stop)}" style="color:#5b6477">${en ? 'Unsubscribe' : 'Se désinscrire'}</a>`});
   return {subject, text, html, wa};
