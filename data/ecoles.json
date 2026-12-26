@@ -20525,6 +20525,57 @@
    "annee_dates": 2026,
    "lien_communique": "",
    "logo": "img/logos/uoj-edu-ss.webp"
+  },
+  {
+   "nom_fr": "Concours EG@, écoles d'ingénieurs françaises",
+   "nom_en": "EG@ exam, French engineering schools",
+   "lieu_fr": "13 centres d'examen dans 9 pays africains",
+   "lieu_en": "13 exam centres in 9 African countries",
+   "texte_fr": "Un seul concours pour entrer dans 12 écoles d'ingénieurs françaises : CESI, EBI, EFREI Paris, EIVP, ENSIM, ESA, ESB, ESGT, Géodata Paris, ISMANS CESI, ISTOM et ITECH Lyon. L'écrit se passe en Afrique et l'oral à distance. 180 places sont annoncées en 2027.",
+   "texte_en": "A single exam to enter 12 French engineering schools: CESI, EBI, EFREI Paris, EIVP, ENSIM, ESA, ESB, ESGT, Géodata Paris, ISMANS CESI, ISTOM and ITECH Lyon. The written exam is held in Africa and the interview is remote. 180 places are announced for 2027.",
+   "lien": "https://www.euro-graduation-access.org/concours-eg/",
+   "acces_fr": "Il faut vivre et étudier en Afrique, avoir 25 ans au plus au 31 décembre de l'année du concours, et deux ans de classes préparatoires scientifiques ou trois ans d'université.",
+   "acces_en": "You must live and study in Africa, be 25 or under on 31 December of the exam year, and have two years of science preparatory classes or three years of university.",
+   "liens": [],
+   "pays": "XX",
+   "type": "intl",
+   "domaines": [
+    "inge",
+    "num"
+   ],
+   "admission": [
+    "concours"
+   ],
+   "ville": "",
+   "fiabilite": "v",
+   "statut": "",
+   "tutelle": "",
+   "conditions": "Études en mathématiques, physique, chimie, mécanique, génie civil, électronique, informatique ou biologie.",
+   "conditions_en": "Studies in mathematics, physics, chemistry, mechanics, civil engineering, electronics, computing or biology.",
+   "calendrier": "Préinscription avant le 10 avril 2027, dossier en ligne jusqu'au 17 avril, écrit le 24 avril, entretiens du 3 mai au 4 juin, résultats le 15 juin 2027.",
+   "calendrier_en": "Pre-registration before 10 April 2027, online file until 17 April, written exam on 24 April, interviews from 3 May to 4 June, results on 15 June 2027.",
+   "pieces": "",
+   "pieces_en": "",
+   "frais": "Non publiés sur les pages lues. Demandez aussi les frais d'études de chaque école : ces écoles sont payantes ou non selon leur statut.",
+   "frais_en": "Not published on the pages we read. Also ask for each school's tuition fees, which depend on its status.",
+   "places": "180 en 2027",
+   "places_en": "180 in 2027",
+   "contact": "contact@euro-graduation-access.org",
+   "contact_en": "contact@euro-graduation-access.org",
+   "a_savoir": "Centres : Yamoussoukro, Abidjan, Yaoundé, Douala, Bandjoun, Dschang, Ouagadougou, Tunis, Casablanca, Dakar, Lomé, Conakry et Libreville.",
+   "lien_admission": "https://www.euro-graduation-access.org/dossier-de-candidature/",
+   "sources": [
+    {
+     "texte_fr": "Calendrier de la session 2027, EG@",
+     "texte_en": "2027 session calendar, EG@",
+     "lien": "https://www.euro-graduation-access.org/concours/session-2027/"
+    }
+   ],
+   "date_repere": "2027-04-24",
+   "intitule_a_verifier": false,
+   "annee_dates": 2027,
+   "lien_communique": "",
+   "logo": ""
   }
  ]
 }
