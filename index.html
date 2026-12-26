@@ -1724,6 +1724,7 @@ body.lite .mur{display:none}body.lite .caf-m [data-k]{transition:none!important}
 @media(prefers-reduced-motion:reduce){.rb .rb-t .hot::before{animation:none}}
 
 /* confort sur téléphone : listes repliées, bouton vers les résultats, invitation discrète */
+mark.sx-m{background:#fbe3a8;color:inherit;border-radius:3px;padding:0 .14em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .sx-f{display:flex;gap:10px;max-width:760px;margin:0 0 18px}.sx-f .si{flex:1;min-width:0;margin:0}.sx-f .btn{flex:none}#sx-info p{margin:0 0 14px;padding:10px 14px;border-left:3px solid #d99a2b;background:#fdf6e7;max-width:760px}#sx-tabs{margin:0 0 8px}#sx-tabs small,.sx-s h2 small,.sx-h small{font-weight:500;opacity:.7;font-size:.8em}.sx-p{display:flex;flex-wrap:wrap;gap:10px}.sx-p a{display:block;padding:12px 18px;margin:0 0 16px;border:1px solid #c9d6e8;border-radius:12px;background:#f3f7fc;text-decoration:none;color:var(--ink)}.sx-p a:hover{border-color:var(--navy)}.sx-p b{display:block;color:var(--navy);font-size:17px}.sx-p span{font-size:14px}.sx-s{margin:26px 0 34px}.sx-s h2{margin:0 0 10px;font-size:clamp(22px,2.6vw,28px)}.sx-h{margin:26px 0 4px;font-size:18px}.sx-n{margin:0 0 8px;font-size:15px}@media(max-width:560px){#sx-tabs{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:0 16px 6px;scrollbar-width:none}#sx-tabs .fb{flex:none}}
 .pli{display:none!important}.plus{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 20px;padding:18px 0 6px}.plus:empty{display:none}.plus p{flex:0 0 100%;max-width:none;margin:0;text-align:center;font-size:14.5px;color:#56637a}.plus .lnk{min-height:44px}
 .fgo,.ti-x{display:none}
@@ -4623,6 +4624,7 @@ const drawEcoles = () => {
   const L = inT.filter(e => (eType === 'Tous' || e.type === eType) && (eDom === 'Tous' || e.doms.includes(eDom)) && (eAdm === 'Tous' || e.adm.includes(eAdm)) && (!eVille || e.ville.startsWith(eVille)) && (!sx || sx.has(e))); if (sx) L.sort((a, b) => sx.get(a) - sx.get(b));
   if (eOnly) { L.length = 0; L.push(eOnly); }
   $('#enb').textContent = L.length + (en ? (L.length > 1 ? ' schools' : ' school') : (L.length > 1 ? ' établissements' : ' établissement'));
+  if (sx) setTimeout(() => { if (sx.size < 393) sxMarque(box, sxLire(eQ, 'ecole')); });
   box.innerHTML = L.length ? L.map(sRow).join('') : `<li class="row"><div></div><div><p>${en ? 'No school matches these filters.' : 'Aucun établissement ne correspond à ces filtres.'}</p></div></li>`;
 };
 $('#etabs').addEventListener('click', e => { const b = e.target.closest('[data-et]'); if (!b) return; eOnly = null; eTab = b.dataset.et; eType = 'Tous'; eVille = ''; drawEcoles(); });
@@ -4800,6 +4802,7 @@ const drawBourses = () => {
   let bf = $('#bferm'); if (!bf) { bf = document.createElement('p'); bf.id = 'bferm'; $('#list-bourses').after(bf); bf.addEventListener('click', e => { if (e.target.closest('button')) { bFerm = !bFerm; drawBourses(); } }); }
   bf.innerHTML = nf ? `<button type="button" class="fb" aria-pressed="${bFerm}">${bFerm ? (lang === 'en' ? 'Hide closed calls' : 'Cacher les appels terminés') : (lang === 'en' ? `Show ${nf} closed call${nf > 1 ? 's' : ''}` : `Voir ${nf} appel${nf > 1 ? 's' : ''} terminé${nf > 1 ? 's' : ''}`)}</button>` : '';
   $('#list-bourses').innerHTML = l.map(bRow).join('') || `<li class="row"><p>${T(UI2.rnone)}</p></li>`;
+  if (sx) sxMarque($('#list-bourses'), sxLire(q, 'bourse'));
   plie($('#list-bourses'), 10, [niveau, reg, pays, bdom, q, bFerm].join('|'));
   $('#nb').textContent = dataOk ? l.length + T(UI2.n) : (lang === 'en' ? 'Loading…' : 'Chargement…');
 };
@@ -4810,6 +4813,7 @@ const drawF = () => {
   const q = $('#qf').value.trim().toLowerCase(), sx = sxFiltre(q, 'formation');
   const l = FORMATIONS.filter(f => (ftag === 'Tous' || f.tag[0] === ftag) && (flang === 'Tous' || (f.lg || '').includes(flang)) && (!sx || sx.has(f))); if (sx) l.sort((a, b) => sx.get(a) - sx.get(b));
   $('#list-formations').innerHTML = l.map(fRow).join('') || `<li class="row"><p>${T(UI2.rnone)}</p></li>`;
+  if (sx) sxMarque($('#list-formations'), sxLire(q, 'formation'));
   $('#nbf').textContent = l.length + T(UI2.n);
 };
 const norm = t => String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
@@ -4945,6 +4949,7 @@ const sxIndex = () => {
   return SXC = {cle, D, voc};
 };
 const SX_AL = {ia: 'ia|ai|intelligence artificielle|artificial intelligence|machine learning', banque: 'banques?|bancaires?|bank[a-z]*', pharmacie: 'pharma[a-z]*', infirmier: 'infirmi[a-z]*|nurs[a-z]*', infirmiere: 'infirmi[a-z]*|nurs[a-z]*', programmation: 'programm(?:ation|ing|eurs?)|developpeurs?|developers?|developpement web|python|cod(?:e|ing)', developpeur: 'developpeurs?|developers?|programm(?:ation|ing)|developpement web', medecin: 'medecin[a-z]*|medic[a-z]*', medecine: 'medecin[a-z]*|medic(?:al|ine|aux|ale)[a-z]*', design: 'design[a-z]*|graphi(?:c|sme|ste|que)', rh: 'ressources humaines|human resources|rh', petrole: 'petrol[a-z]*|oil', assurance: 'assurances?|assureurs?|insur[a-z]*|actuari[a-z]*', marketing: 'marketing'};
+['finance', 'finances', 'financier', 'financiere', 'financiers', 'financieres', 'financial'].forEach(w => { SX_AL[w] = 'finances?|financi(?:er|ere|ers|eres)|financial'; });
 SX_AL.ai = SX_AL['intelligence artificielle'] = SX_AL['artificial intelligence'] = SX_AL.ia; SX_AL.banques = SX_AL.bank = SX_AL.banking = SX_AL.bancaire = SX_AL.banque;
 /* racine d'un mot de domaine : comptable et comptabilité, mécanique et mécanicien */
 const sxRac = w => new RegExp(' (?:' + (SX_AL[w] || (/ /.test(w) ? w : w.length < 6 ? sxStem(w) + '[a-z]{0,3}' : w.slice(0, Math.max(6, w.length - 4)) + '[a-z]*')) + ') ');
@@ -5006,6 +5011,23 @@ const sxFiltre = (q, type) => {
   if (!un.length) { const m = sxN(q).trimEnd(); return new Map(sxIndex().D.filter(d => d.k === type && d.br.includes(m)).map((d, i) => [d.o, i])); }
   return new Map(un.map((x, i) => [x[0].o, i]));
 };
+/* mots demandés surlignés dans les fiches ; « le programme finance des études » (le verbe) ne l'est pas */
+const sxPlat = t => [...t].map(c => { const n = c.normalize('NFD')[0].toLowerCase(); return c.length === 1 && /[a-z0-9]/.test(n) ? n : ' '.repeat(c.length); }).join('');
+const SX_VERBE = /^ +(?:a|au|aux|entierement|integralement|chaque|jusqu|le|la|les|l|un|une|des|du|tous|toutes|tout|ses|son|leur|leurs|environ|plusieurs|douze|\d+) /;
+const sxMarque = (box, Q) => {
+  if (!box || !Q || Q.vide) return;
+  const rx = l => l.length ? new RegExp('(?<![a-z0-9])(?:' + l.join('|') + ')(?![a-z0-9])', 'g') : null, src = re => re.source.trim();
+  const pays = [...Q.cc.flatMap(c => paysName(c)), ...Q.xc.flatMap(x => [...x[1], ...x[2]])].map(n => sxN(n).trim()).filter(n => n.length > 3), niv = Q.niv.map(n => ({Licence: 'licences?|bachelors?', Master: 'masters?', Doctorat: 'doctorats?|doctoral(?:e|es)?|doctoraux|doctorants?|phd', Leadership: 'leadership'}[n] || 'lycee[a-z]*'));
+  const surs = [...Q.mots.map(w => src(sxMot(w))), ...Q.loc.flat(), ...pays, ...niv], mots = Q.th.flatMap(t => t.w.map(w => src(sxRac(w)))), dom = Q.th.map(t => '(?:' + src(t.x.rd) + ')');
+  const A = rx([...surs, ...mots]), B = rx([...surs, ...dom]);
+  box.querySelectorAll('li.row').forEach(li => {
+    const N = []; li.querySelectorAll('h3, .rb-l, .rb-t, .side, p').forEach(z => { if (z.closest('.rb-x, .rb-a, details, .rel') || z.parentElement.closest('.side')) return; const w = document.createTreeWalker(z, 4); while (w.nextNode()) if (!N.includes(w.currentNode)) N.push(w.currentNode); });
+    const pose = (re, essai) => { let n = 0; if (!re) return 0; N.forEach(t => { const v = t.nodeValue, u = sxPlat(v), ok = []; if (u.length !== v.length) return; for (const m of u.matchAll(re)) { if (!m[0].trim()) continue; const ap = u.slice(m.index + m[0].length), av = u.slice(0, m.index); if (/^financ/.test(m[0]) && ((m[0] === 'finance' && SX_VERBE.test(ap) && !/(?:^|\s)(?:en|la|de|d) +$/.test(av)) || /(?:aides?|secours|soutiens?|appuis?|appui|moyens) +$/.test(av) || /^financial/.test(m[0]) && /^ +(?:aid|support|assistance|help|need)/.test(ap))) continue; ok.push(m); }
+      n += ok.length; if (essai || !ok.length) return; const f = document.createDocumentFragment(); let i = 0; ok.forEach(m => { f.append(v.slice(i, m.index)); const k = document.createElement('mark'); k.className = 'sx-m'; k.textContent = v.slice(m.index, m.index + m[0].length); f.append(k); i = m.index + m[0].length; }); f.append(v.slice(i)); t.replaceWith(f); }); return n; };
+    /* le mot exact d'abord ; s'il n'est pas dans la fiche, les mots du même domaine */
+    const exact = rx(mots); pose(mots.length && !pose(exact, 1) ? B : A);
+  });
+};
 const SX_SEC = {bourse: ['Bourses', 'Scholarships'], ecole: ['Écoles et universités', 'Schools and universities'], offre: ['Offres de stage et d’emploi', 'Internship and job offers'], emploi: ['Employeurs et sites d’emploi', 'Employers and job sites'], formation: ['Formations gratuites', 'Free courses'], concours: ['Concours et prix', 'Competitions and prizes'], fellow: ['Programmes de leadership', 'Leadership programmes'], agri: ['Opportunités agricoles', 'Agricultural opportunities'], entre: ['Entreprendre', 'Business'], filiere: ['Choisir sa filière', 'Choose your field'], guide: ['Guides et conseils', 'Guides and advice'], etranger: ['Partir à l’étranger', 'Going abroad'], news: ['Actualités', 'News'], event: ['Journées et événements', 'Days and events']};
 let sxTab = 'tout', sxPour = '';
 const drawSearch = () => {
@@ -5041,7 +5063,7 @@ const drawSearch = () => {
   const box = $('#results'), vus = sxTab === 'tout' ? ord : [sxTab], deb = sxTab === 'tout' ? 5 : 12;
   box.innerHTML = vus.map(k => `<section class="sx-s"><h2>${esc(T(SX_SEC[k]))} <small>${nb(k) || ''}</small></h2>${S[k].map((l, g) => !l.length ? '' : (g === 3 ? `<h3 class="sx-h">${en ? 'Closed for now' : 'Appels terminés pour le moment'} <small>${l.length}</small></h3><p class="muted sx-n">${en ? 'Many calls open again every year. Save them to follow the next one.' : 'Beaucoup d’appels rouvrent chaque année. Gardez la fiche pour suivre le prochain.'}</p>` : g === 1 ? (S[k][0].length ? `<h3 class="sx-h">${esc(pres(k))} <small>${l.length}</small></h3>` : '') : g ? `<h3 class="sx-h">${esc(suite(k))} <small>${l.length}</small></h3>${noteS(k)}` : '') + `<ul class="list" data-k="${k}" data-g2="${g}"></ul>`).join('')}</section>`).join('')
     || (ecState === 1 ? `<p class="muted">${en ? 'Searching…' : 'Recherche en cours…'}</p>` : pg.length ? '' : `<div class="note"><p>${T(UI2.rnone)} <a href="#assistant">${pname('assistant')} →</a></p></div>`);
-  box.querySelectorAll('ul.list').forEach(ul => { const k = ul.dataset.k, l = S[k][+ul.dataset.g2], pas = +ul.dataset.g2 && sxTab === 'tout' && (S[k][0].length || +ul.dataset.g2 === 3) ? 3 : deb; ul.innerHTML = l.map(([d]) => { try { return d.h(); } catch (e) { return ''; } }).join(''); plie(ul, pas, 'r'); });
+  box.querySelectorAll('ul.list').forEach(ul => { const k = ul.dataset.k, l = S[k][+ul.dataset.g2], pas = +ul.dataset.g2 && sxTab === 'tout' && (S[k][0].length || +ul.dataset.g2 === 3) ? 3 : deb; ul.innerHTML = l.map(([d]) => { try { return d.h(); } catch (e) { return ''; } }).join(''); sxMarque(ul, Q); plie(ul, pas, 'r'); });
 };
 document.addEventListener('click', e => { const b = e.target.closest('[data-sx]'); if (!b) return; sxTab = b.dataset.sx; drawSearch(); const t = $('#sx-tabs'); if (t.getBoundingClientRect().top < 0) t.scrollIntoView({block: 'start'}); });
 
