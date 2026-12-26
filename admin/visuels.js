@@ -41,6 +41,17 @@ css.textContent = `
 .qx-f button.on i{color:var(--navy)}
 html.dark .qx-f button.on{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold);background:#18243d}
 .qx-th{display:flex;gap:10px;flex-wrap:wrap}
+.qx-fo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.qx-fo button{display:grid;grid-template-columns:auto 1fr;gap:1px 10px;align-items:center;text-align:left;padding:8px 10px;border-radius:12px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer;font:inherit}
+.qx-fo button b{font-size:13.5px}.qx-fo button small{font-size:11.5px;color:var(--soft)}
+.qx-fo button.on{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy);background:var(--blue-soft)}
+html.dark .qx-fo button.on{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold);background:#18243d}
+.qx-fo i{grid-row:span 2;width:26px;height:26px;border-radius:5px;border:1.5px solid var(--soft);position:relative;background:var(--tint)}
+.qx-fo i::before,.qx-fo i::after{content:"";position:absolute;background:var(--soft);border-radius:2px;height:3px}
+.fo-classique::before{left:4px;top:8px;width:14px}.fo-classique::after{left:4px;top:14px;width:10px}
+.fo-centre::before{left:5px;right:5px;top:8px}.fo-centre::after{left:8px;right:8px;top:14px}
+.fo-carte::before{left:4px;right:4px;top:5px;bottom:5px;height:auto;background:#fff;border:1px solid var(--soft);border-radius:3px}.fo-carte::after{left:8px;top:11px;width:10px}
+.fo-magazine::before{left:4px;top:4px;width:7px;height:7px;border-radius:50%;background:var(--gold)}.fo-magazine::after{left:4px;top:16px;width:16px}
 .qx-th button{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:999px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer;font:600 13px system-ui,sans-serif}
 .qx-th button span{width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
 .qx-th button.on{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
@@ -86,7 +97,7 @@ html.dark .qx-acts .btn.navy{background:var(--gold);color:var(--navy2)}
 #im-msg{margin:0 0 14px;padding:12px 16px;font-size:14px}#im-msg.okm{background:var(--okbg);color:var(--ok);border-color:transparent}#im-msg.err{margin-top:0}
 .imx .x{border:0;background:none;font-size:26px;line-height:1;cursor:pointer;color:var(--soft)}
 @media (max-width:980px){.qx{grid-template-columns:1fr}.qx-prev{position:static}}
-@media (max-width:560px){.imx .two{grid-template-columns:1fr}.qx-f{grid-template-columns:1fr}}
+@media (max-width:560px){.imx .two{grid-template-columns:1fr}.qx-f,.qx-fo{grid-template-columns:1fr}}
 `;
 document.head.appendChild(css);
 
@@ -97,14 +108,111 @@ const FMTS = {
   story: [1080, 1920, 'Statut WhatsApp', 'Story Instagram'],
   paysage: [1200, 630, 'Paysage', 'LinkedIn, X, Facebook']
 };
+/* ---- Motifs : dessinés directement, aux couleurs du site (bleu nuit, or) et de la terre africaine ---- */
+const rng = seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const veil = (c, W, H, col) => { const g = c.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, Math.max(W, H) * .62); g.addColorStop(0, col); g.addColorStop(.6, col); g.addColorStop(1, col.replace(/[\d.]+\)$/, '0)')); c.fillStyle = g; c.fillRect(0, 0, W, H); };
+/* Bande de kente : blocs de couleur, fines rayures et losanges, liserés d'or */
+function kenteBand(c, x, y, w, h, u, pal) {
+  const sw = 64 * u;
+  for (let px = x, i = 0; px < x + w; px += sw, i++) {
+    c.fillStyle = pal[i % pal.length]; c.fillRect(px, y, sw + 1, h);
+    c.fillStyle = pal[(i + 2) % pal.length]; for (let k = 1; k < 6; k += 2) c.fillRect(px, y + h * k / 6, sw + 1, h / 14);
+    const cx = px + sw / 2, cy = y + h / 2, r = Math.min(sw, h) * .3;
+    c.fillStyle = pal[(i + 1) % pal.length]; c.beginPath(); c.moveTo(cx, cy - r); c.lineTo(cx + r, cy); c.lineTo(cx, cy + r); c.lineTo(cx - r, cy); c.closePath(); c.fill();
+  }
+  c.fillStyle = '#DDA52B'; c.fillRect(x, y - 4 * u, w, 4 * u); c.fillRect(x, y + h, w, 4 * u);
+}
+/* Bogolan : petits signes tracés à la main (points, croix, zigzags, carrés, cercles) */
+function bogolan(c, W, H, u, col) {
+  const s = 96 * u, r = rng(11); c.save(); c.strokeStyle = col; c.fillStyle = col; c.lineWidth = 4 * u; c.lineCap = 'round'; c.lineJoin = 'round';
+  for (let y = 0; y < H + s; y += s) for (let x = 0; x < W + s; x += s) {
+    const k = Math.floor(r() * 5), cx = x + s / 2, cy = y + s / 2; c.beginPath();
+    if (k === 0) { for (let d = -1; d <= 1; d++) { c.moveTo(cx + d * 22 * u + 5 * u, cy); c.arc(cx + d * 22 * u, cy, 5 * u, 0, 7); } c.fill(); }
+    else if (k === 1) { c.moveTo(cx - 18 * u, cy - 18 * u); c.lineTo(cx + 18 * u, cy + 18 * u); c.moveTo(cx + 18 * u, cy - 18 * u); c.lineTo(cx - 18 * u, cy + 18 * u); c.stroke(); }
+    else if (k === 2) { c.moveTo(cx - 30 * u, cy); for (let j = 0; j < 6; j++) c.lineTo(cx - 30 * u + (j + 1) * 10 * u, cy + (j % 2 ? 10 : -10) * u); c.stroke(); }
+    else if (k === 3) { c.rect(cx - 18 * u, cy - 18 * u, 36 * u, 36 * u); c.rect(cx - 7 * u, cy - 7 * u, 14 * u, 14 * u); c.stroke(); }
+    else { c.arc(cx, cy, 16 * u, 0, 7); c.stroke(); }
+  }
+  c.restore();
+}
+/* Wax : cercles concentriques en quinconce */
+function wax(c, W, H, u, cols) {
+  const s = 150 * u; c.save(); c.lineWidth = 6 * u;
+  for (let y = -s / 2, row = 0; y < H + s; y += s * .87, row++) for (let x = (row % 2 ? s / 2 : 0) - s / 2; x < W + s; x += s) {
+    [.43, .31, .19].forEach((f, i) => { c.strokeStyle = cols[i]; c.beginPath(); c.arc(x, y, s * f, 0, 7); c.stroke(); });
+    c.fillStyle = cols[0]; c.beginPath(); c.arc(x, y, s * .07, 0, 7); c.fill();
+  }
+  c.restore();
+}
+/* Savane : soleil couchant, colline et acacia */
+function savane(c, W, H, u) {
+  /* L'horizon passe sous le pied de l'image : logo et adresse restent sur la colline sombre */
+  const land = W / H > 1.4, gy = Math.min(H * .86, H - (land ? 64 : 84) * u - 66 * u - 40 * u), dark = '#24102b';
+  const sx = W * .82, sy = gy, sr = Math.min(W, H) * (land ? .17 : .14);
+  const g = c.createRadialGradient(sx, sy, 0, sx, sy, sr * 3.2); g.addColorStop(0, 'rgba(255,214,120,.9)'); g.addColorStop(.4, 'rgba(255,160,70,.35)'); g.addColorStop(1, 'rgba(255,160,70,0)');
+  c.fillStyle = g; c.fillRect(0, 0, W, H);
+  c.fillStyle = 'rgba(255,224,150,.95)'; c.beginPath(); c.arc(sx, sy, sr, 0, 7); c.fill();
+  c.fillStyle = dark; c.beginPath(); c.moveTo(0, gy);
+  for (let x = 0; x <= W + 1; x += W / 24) c.lineTo(x, gy - Math.sin(x / W * Math.PI * 1.6 + .4) * 14 * u);
+  c.lineTo(W, H); c.lineTo(0, H); c.closePath(); c.fill();
+  const k = land ? .75 : .8, tx = W * .88, ty = gy - 6 * u, th = 200 * u * k;
+  c.strokeStyle = dark; c.lineCap = 'round'; c.lineWidth = 10 * u * k;
+  c.beginPath(); c.moveTo(tx, ty); c.lineTo(tx - 5 * u * k, ty - th * .55); c.lineTo(tx - 60 * u * k, ty - th * .95); c.moveTo(tx - 5 * u * k, ty - th * .55); c.lineTo(tx + 48 * u * k, ty - th); c.stroke();
+  c.fillStyle = dark; c.beginPath(); c.ellipse(tx - 18 * u * k, ty - th, 125 * u * k, 21 * u * k, 0, 0, 7); c.fill();
+  c.beginPath(); c.ellipse(tx + 42 * u * k, ty - th - 12 * u * k, 72 * u * k, 15 * u * k, 0, 0, 7); c.fill();
+}
+/* Bordure en dents de scie (motif des tissus et des murs peints) */
+function sawBorder(c, W, H, u, col, a) {
+  const t = 16 * u; c.fillStyle = col;
+  const edge = (x0, y0, x1, y1, nx, ny) => { const len = Math.hypot(x1 - x0, y1 - y0), k = Math.max(1, Math.round(len / (2 * t))), dx = (x1 - x0) / k, dy = (y1 - y0) / k;
+    c.beginPath(); for (let i = 0; i < k; i++) { const ax = x0 + dx * i, ay = y0 + dy * i; c.moveTo(ax, ay); c.lineTo(ax + dx / 2 + nx * t, ay + dy / 2 + ny * t); c.lineTo(ax + dx, ay + dy); } c.fill(); };
+  edge(a, a, W - a, a, 0, 1); edge(W - a, H - a, a, H - a, 0, -1); edge(a, H - a, a, a, 1, 0); edge(W - a, a, W - a, H - a, -1, 0);
+  c.strokeStyle = col; c.lineWidth = 2.5 * u; c.strokeRect(a, a, W - 2 * a, H - 2 * a);
+}
+/* Losanges en treillis */
+function lattice(c, W, H, u, col) {
+  const s = 70 * u; c.save(); c.strokeStyle = col; c.lineWidth = 2 * u; c.beginPath();
+  for (let x = -H; x < W + H; x += s) { c.moveTo(x, 0); c.lineTo(x + H, H); c.moveTo(x, H); c.lineTo(x + H, 0); }
+  c.stroke(); c.restore();
+}
+/* Décor des trois styles d'origine : anneau et barre latérale */
+const classicDecor = (c, W, H, u, th) => { c.strokeStyle = th.ring; c.lineWidth = 70 * u; c.beginPath(); c.arc(W - 40 * u, H + 30 * u, 300 * u, 0, Math.PI * 2); c.stroke(); c.fillStyle = th.bar; c.fillRect(0, 0, 16 * u, H); };
+const kenteH = (W, H, u) => Math.max(46 * u, H * .052);
+
 const THEMES = {
   ivoire: {nom: 'Ivoire', swatch: 'linear-gradient(135deg,#fdf8ec,#f3e3bd)', bg: ['#fdf9ef', '#f2e1b8'], glow: 'rgba(255,255,255,.85)', ink: '#102653', soft: '#6b5a32', author: '#102653',
-    rule: '#DDA52B', mark: 'rgba(221,165,43,.24)', frame: 'rgba(184,134,30,.42)', ring: 'rgba(221,165,43,.16)', bar: '#DDA52B', pillBg: '#102653', pillInk: '#f3d48a', logoBg: '#102653', logoFg: '#ffffff', url: '#8a6410'},
+    rule: '#DDA52B', mark: 'rgba(221,165,43,.24)', frame: 'rgba(184,134,30,.42)', ring: 'rgba(221,165,43,.16)', bar: '#DDA52B', pillBg: '#102653', pillInk: '#f3d48a', logoBg: '#102653', logoFg: '#ffffff', url: '#8a6410', decor: classicDecor},
   nuit: {nom: 'Bleu nuit', swatch: 'linear-gradient(135deg,#1d3f86,#0a1a3d)', bg: ['#17336f', '#0a1a3d'], glow: 'rgba(59,123,234,.28)', ink: '#ffffff', soft: '#c7d2e6', author: '#f3d48a',
-    rule: '#DDA52B', mark: 'rgba(221,165,43,.2)', frame: 'rgba(221,165,43,.42)', ring: 'rgba(221,165,43,.13)', bar: '#DDA52B', pillBg: '#DDA52B', pillInk: '#102653', logoBg: '#ffffff', logoFg: '#102653', url: '#DDA52B'},
+    rule: '#DDA52B', mark: 'rgba(221,165,43,.2)', frame: 'rgba(221,165,43,.42)', ring: 'rgba(221,165,43,.13)', bar: '#DDA52B', pillBg: '#DDA52B', pillInk: '#102653', logoBg: '#ffffff', logoFg: '#102653', url: '#DDA52B', decor: classicDecor},
   or: {nom: 'Or', swatch: 'linear-gradient(135deg,#f0c55e,#c8921d)', bg: ['#f0c55e', '#c8921d'], glow: 'rgba(255,248,225,.55)', ink: '#102653', soft: '#4a3812', author: '#102653',
-    rule: '#102653', mark: 'rgba(255,255,255,.34)', frame: 'rgba(16,38,83,.32)', ring: 'rgba(255,255,255,.2)', bar: '#102653', pillBg: '#102653', pillInk: '#f3d48a', logoBg: '#102653', logoFg: '#ffffff', url: '#102653'}
+    rule: '#102653', mark: 'rgba(255,255,255,.34)', frame: 'rgba(16,38,83,.32)', ring: 'rgba(255,255,255,.2)', bar: '#102653', pillBg: '#102653', pillInk: '#f3d48a', logoBg: '#102653', logoFg: '#ffffff', url: '#102653', decor: classicDecor},
+  kente: {nom: 'Kente', swatch: 'repeating-linear-gradient(90deg,#DDA52B 0 6px,#1f8a4c 6px 12px,#c0532b 12px 18px,#102653 18px 24px)', bg: ['#14306a', '#0a1a3d'], glow: 'rgba(59,123,234,.22)', ink: '#ffffff', soft: '#c7d2e6', author: '#f3d48a',
+    rule: '#DDA52B', mark: 'rgba(221,165,43,.2)', frame: 'rgba(221,165,43,.4)', pillBg: '#DDA52B', pillInk: '#102653', logoBg: '#ffffff', logoFg: '#102653', url: '#DDA52B',
+    decor: (c, W, H, u) => { const h = kenteH(W, H, u), pal = ['#DDA52B', '#1f8a4c', '#c0532b', '#0a1a3d']; kenteBand(c, 0, 4 * u, W, h, u, pal); kenteBand(c, 0, H - h - 4 * u, W, h, u, pal); }, marge: (W, H, u) => kenteH(W, H, u) + 4 * u},
+  bogolan: {nom: 'Bogolan', swatch: 'radial-gradient(circle,#5b3a1e 1.6px,transparent 2.4px) 0 0/7px 7px,#efe3cc', bg: ['#f5ebd8', '#e4cfa6'], glow: 'rgba(255,255,255,.55)', ink: '#3b2412', soft: '#6e4a2a', author: '#3b2412',
+    rule: '#a0522d', mark: 'rgba(91,58,30,.16)', frame: 'rgba(91,58,30,.35)', pillBg: '#3b2412', pillInk: '#f3d48a', logoBg: '#102653', logoFg: '#ffffff', url: '#8a4b1f',
+    decor: (c, W, H, u) => { bogolan(c, W, H, u, 'rgba(91,58,30,.15)'); veil(c, W, H, 'rgba(245,235,216,.82)'); }},
+  wax: {nom: 'Wax', swatch: 'radial-gradient(circle,transparent 2.5px,#f6c35b 3px,transparent 4.5px) 0 0/10px 10px,#0f4c5c', bg: ['#115566', '#0a2f3a'], glow: 'rgba(120,200,210,.15)', ink: '#ffffff', soft: '#cde3e6', author: '#f6c35b',
+    rule: '#f39c34', mark: 'rgba(246,195,91,.22)', frame: 'rgba(246,195,91,.4)', pillBg: '#f39c34', pillInk: '#0a2f3a', logoBg: '#ffffff', logoFg: '#0f4c5c', url: '#f6c35b',
+    decor: (c, W, H, u) => { wax(c, W, H, u, ['rgba(246,195,91,.17)', 'rgba(243,120,52,.15)', 'rgba(255,255,255,.08)']); veil(c, W, H, 'rgba(10,47,58,.72)'); }},
+  savane: {nom: 'Savane', swatch: 'linear-gradient(180deg,#2b1640,#7a2e4a 55%,#e0783a)', bg: ['#2b1640', '#6d2a4a', '#d9733a'], vertical: true, glow: 'rgba(0,0,0,0)', ink: '#ffffff', soft: '#f3d9c6', author: '#ffd27a',
+    rule: '#ffb347', mark: 'rgba(255,210,122,.2)', frame: 'rgba(255,210,122,.35)', pillBg: '#ffb347', pillInk: '#2b1640', logoBg: '#ffffff', logoFg: '#2b1640', url: '#ffd27a',
+    decor: savane},
+  emeraude: {nom: 'Émeraude', swatch: 'linear-gradient(135deg,#14704a,#0a2e1f)', bg: ['#14704a', '#0a2e1f'], glow: 'rgba(120,220,160,.18)', ink: '#ffffff', soft: '#cfe8da', author: '#f3d48a',
+    rule: '#DDA52B', mark: 'rgba(221,165,43,.2)', frame: 'rgba(221,165,43,.45)', pillBg: '#DDA52B', pillInk: '#0a2e1f', logoBg: '#ffffff', logoFg: '#0a2e1f', url: '#DDA52B',
+    decor: (c, W, H, u) => sawBorder(c, W, H, u, 'rgba(221,165,43,.9)', 22 * u), marge: (W, H, u) => 22 * u},
+  terre: {nom: 'Terre', swatch: 'linear-gradient(135deg,#c65a30,#7d3216)', bg: ['#c65a30', '#7d3216'], glow: 'rgba(255,220,180,.22)', ink: '#fff8ee', soft: '#f6dcc4', author: '#fff1c9',
+    rule: '#f3d48a', mark: 'rgba(255,241,201,.18)', frame: 'rgba(255,241,201,.4)', pillBg: '#fff1c9', pillInk: '#7d3216', logoBg: '#fff8ee', logoFg: '#7d3216', url: '#fff1c9',
+    decor: (c, W, H, u) => { lattice(c, W, H, u, 'rgba(255,241,201,.09)'); sawBorder(c, W, H, u, 'rgba(255,241,201,.8)', 22 * u); }, marge: (W, H, u) => 22 * u}
 };
+/* Formes : la même citation, quatre mises en page */
+const FORMES = {
+  classique: ['Classique', 'Texte à gauche, cadre fin'],
+  centre: ['Centrée', 'Tout au centre, ornement'],
+  carte: ['Carte', 'Citation sur une carte claire'],
+  magazine: ['Magazine', 'Grand guillemet, auteur en capitales']
+};
+const CARD = {ink: '#102653', soft: '#6b5a32', author: '#102653', rule: '#DDA52B', mark: 'rgba(221,165,43,.24)', frame: 'rgba(184,134,30,.35)', pillBg: '#102653', pillInk: '#f3d48a', logoBg: '#102653', logoFg: '#ffffff', url: '#8a6410'};
 const T = {
   fr: {tag: 'CITATION DU JOUR', sub: 'Bourses · Emplois · Formations'},
   en: {tag: 'QUOTE OF THE DAY', sub: 'Scholarships · Jobs · Courses'}
@@ -146,47 +254,73 @@ const balanced = (c, text, maxW) => {
 };
 
 function drawQuote(c, W, H, q, o) {
-  const th = THEMES[o.theme] || THEMES.ivoire, L = o.lang === 'en' ? 'en' : 'fr', tr = T[L];
-  const u = Math.sqrt(W * H) / 1080, land = W / H > 1.4, tall = H / W > 1.5;
-  const P = (land ? 64 : 84) * u;
+  const th = THEMES[o.theme] || THEMES.ivoire, F = FORMES[o.forme] ? o.forme : 'classique', L = o.lang === 'en' ? 'en' : 'fr';
+  const u = Math.sqrt(W * H) / 1080, land = W / H > 1.4;
+  const P = (land ? 64 : 84) * u, M = th.marge ? th.marge(W, H, u) : 0;
   c.save();
   c.textBaseline = 'alphabetic';
-  /* Fond, lueur, anneau (rappel de l'en-tête de l'espace) et barre latérale (rappel du bloc de l'accueil) */
-  const g = c.createLinearGradient(0, 0, W, H); g.addColorStop(0, th.bg[0]); g.addColorStop(1, th.bg[1]);
+  /* Fond, lueur, puis le motif du style */
+  const g = th.vertical ? c.createLinearGradient(0, 0, 0, H) : c.createLinearGradient(0, 0, W, H);
+  th.bg.forEach((col, i) => g.addColorStop(i / (th.bg.length - 1), col));
   c.fillStyle = g; c.fillRect(0, 0, W, H);
   const r = c.createRadialGradient(W * .88, H * .06, 0, W * .88, H * .06, Math.max(W, H) * .75);
   r.addColorStop(0, th.glow); r.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = r; c.fillRect(0, 0, W, H);
-  c.strokeStyle = th.ring; c.lineWidth = 70 * u; c.beginPath(); c.arc(W - 40 * u, H + 30 * u, 300 * u, 0, Math.PI * 2); c.stroke();
-  c.fillStyle = th.bar; c.fillRect(0, 0, 16 * u, H);
-  const fi = 34 * u; c.strokeStyle = th.frame; c.lineWidth = 2 * u;
-  c.beginPath(); c.roundRect ? c.roundRect(fi + 10 * u, fi, W - 2 * fi - 10 * u, H - 2 * fi, 22 * u) : c.rect(fi + 10 * u, fi, W - 2 * fi - 10 * u, H - 2 * fi); c.stroke();
-  /* Grand guillemet décoratif */
-  c.fillStyle = th.mark; c.font = `italic 600 ${(land ? 220 : 280) * u}px ${SERIF}`; c.textAlign = 'right';
-  c.fillText(L === 'fr' ? '»' : '”', W - P + 4 * u, P + (L === 'fr' ? (land ? 118 : 150) : (land ? 200 : 255)) * u); c.textAlign = 'left';
+  if (th.decor) th.decor(c, W, H, u, th);
+  let pal = th, box = {l: P + 14 * u, r: W - P, t: P + 6 * u + M, b: H - P - M}, al = 'left';
+  if (F === 'classique') {
+    const fi = 34 * u; c.strokeStyle = th.frame; c.lineWidth = 2 * u;
+    if (!M) { c.beginPath(); c.roundRect ? c.roundRect(fi + 10 * u, fi, W - 2 * fi - 10 * u, H - 2 * fi, 22 * u) : c.rect(fi + 10 * u, fi, W - 2 * fi - 10 * u, H - 2 * fi); c.stroke(); }
+    c.fillStyle = th.mark; c.font = `italic 600 ${(land ? 220 : 280) * u}px ${SERIF}`; c.textAlign = 'right';
+    c.fillText(L === 'fr' ? '»' : '”', W - P + 4 * u, P + M + (L === 'fr' ? (land ? 118 : 150) : (land ? 200 : 255)) * u); c.textAlign = 'left';
+  } else if (F === 'centre') {
+    al = 'center'; box = {l: P + 10 * u, r: W - P - 10 * u, t: P + 6 * u + M, b: H - P - M, orn: true};
+  } else if (F === 'carte') {
+    const ci = (land ? 44 : 64) * u + M, cw = W - 2 * ci, ch = H - 2 * ci, rad = 30 * u;
+    c.save(); c.shadowColor = 'rgba(0,0,0,.28)'; c.shadowBlur = 40 * u; c.shadowOffsetY = 14 * u; c.fillStyle = '#fffdf8';
+    c.beginPath(); c.roundRect ? c.roundRect(ci, ci, cw, ch, rad) : c.rect(ci, ci, cw, ch); c.fill(); c.restore();
+    c.fillStyle = th.rule === '#102653' ? '#DDA52B' : th.rule; c.fillRect(ci, ci + rad, 9 * u, ch - 2 * rad);
+    pal = CARD; const pi = (land ? 40 : 56) * u; box = {l: ci + pi + 6 * u, r: ci + cw - pi, t: ci + pi - 10 * u, b: ci + ch - pi + 10 * u};
+    c.fillStyle = CARD.mark; c.font = `italic 600 ${(land ? 170 : 230) * u}px ${SERIF}`; c.textAlign = 'right';
+    c.fillText(L === 'fr' ? '»' : '”', box.r + 6 * u, box.t + (L === 'fr' ? (land ? 90 : 120) : (land ? 150 : 200)) * u); c.textAlign = 'left';
+  } else if (F === 'magazine') {
+    box.mag = true;
+  }
+  quoteContent(c, W, H, u, q, o, pal, box, al, land);
+  c.restore();
+}
 
-  const left = P + 14 * u, right = W - P;
-  /* En-tête : « Citation du jour » */
-  let top = P + 6 * u;
+/* Le texte : étiquette, citation à la plus grande taille qui tient, auteur, contexte, puis le pied (logo, nom, adresse) */
+function quoteContent(c, W, H, u, q, o, th, box, al, land) {
+  const L = o.lang === 'en' ? 'en' : 'fr', tr = T[L], tall = H / W > 1.5, mid = (box.l + box.r) / 2, ctr = al === 'center';
+  const left = box.l, right = box.r, X = ctr ? mid : left;
+  let top = box.t;
   if (o.tag) {
-    c.font = `800 ${21 * u}px ${SANS}`; const sp = 3.2 * u, tw = spacedW(c, tr.tag, sp), ph = 46 * u, pw = tw + 44 * u;
-    c.fillStyle = th.pillBg; c.beginPath(); c.roundRect ? c.roundRect(left, top, pw, ph, ph / 2) : c.rect(left, top, pw, ph); c.fill();
-    c.fillStyle = th.pillInk; spaced(c, tr.tag, left + 22 * u, top + ph / 2 + 7.5 * u, sp);
+    c.font = `800 ${21 * u}px ${SANS}`; const sp = 3.2 * u, tw = spacedW(c, tr.tag, sp), ph = 46 * u, pw = tw + 44 * u, px = ctr ? mid - pw / 2 : left;
+    c.fillStyle = th.pillBg; c.beginPath(); c.roundRect ? c.roundRect(px, top, pw, ph, ph / 2) : c.rect(px, top, pw, ph); c.fill();
+    c.fillStyle = th.pillInk; spaced(c, tr.tag, px + 22 * u, top + ph / 2 + 7.5 * u, sp);
     top += ph;
   }
-  /* Pied : logo, nom, adresse */
-  const fh = 66 * u, fy = H - P - fh;
-  c.strokeStyle = th.frame; c.lineWidth = 1.5 * u; c.beginPath(); c.moveTo(left, fy - 26 * u); c.lineTo(right, fy - 26 * u); c.stroke();
-  drawLogo(c, left, fy, fh, th.logoBg, th.logoFg);
-  c.fillStyle = th.ink; c.font = `800 ${31 * u}px ${SANS}`; c.fillText('SYX Africa', left + fh + 18 * u, fy + 30 * u);
-  c.fillStyle = th.soft; c.font = `500 ${19 * u}px ${SANS}`; c.fillText(tr.sub, left + fh + 18 * u, fy + 58 * u);
-  if (o.url) { c.font = `700 ${21 * u}px ${SANS}`; c.fillStyle = th.url; c.textAlign = 'right'; c.fillText(o.url, right, fy + 44 * u); c.textAlign = 'left'; }
+  const fh = 66 * u, fy = box.b - fh;
+  c.strokeStyle = th.frame; c.lineWidth = 1.5 * u; c.beginPath();
+  if (ctr) { c.moveTo(mid - 120 * u, fy - 26 * u); c.lineTo(mid + 120 * u, fy - 26 * u); } else { c.moveTo(left, fy - 26 * u); c.lineTo(right, fy - 26 * u); }
+  c.stroke();
+  const sub = ctr && o.url ? tr.sub + '  ·  ' + o.url : tr.sub;
+  c.font = `800 ${31 * u}px ${SANS}`; const nw = c.measureText('SYX Africa').width; c.font = `500 ${19 * u}px ${SANS}`; const sw = c.measureText(sub).width;
+  const gx = ctr ? mid - (fh + 18 * u + Math.max(nw, sw)) / 2 : left;
+  drawLogo(c, gx, fy, fh, th.logoBg, th.logoFg);
+  c.fillStyle = th.ink; c.font = `800 ${31 * u}px ${SANS}`; c.fillText('SYX Africa', gx + fh + 18 * u, fy + 30 * u);
+  c.fillStyle = th.soft; c.font = `500 ${19 * u}px ${SANS}`; c.fillText(sub, gx + fh + 18 * u, fy + 58 * u);
+  if (o.url && !ctr) { c.font = `700 ${21 * u}px ${SANS}`; c.fillStyle = th.url; c.textAlign = 'right'; c.fillText(o.url, right, fy + 44 * u); c.textAlign = 'left'; }
 
-  /* La citation, à la plus grande taille qui tient */
   const text = prep(L === 'en' ? q.texte_en || q.texte_fr : q.texte_fr, L);
-  const auteur = (L === 'en' ? q.auteur_en || q.auteur_fr : q.auteur_fr) || '', ctx = ((L === 'en' ? q.contexte_en || q.contexte_fr : q.contexte_fr) || '').replace(/'/g, '’');
-  const zoneT = top + (o.tag ? 44 : land ? 24 : 70) * u, zoneB = fy - 26 * u - (land ? 34 : 50) * u, maxW = right - left - (land ? 0 : 6 * u);
-  const aS = (tall ? 38 : land ? 27 : 34) * u, cS = (tall ? 26 : land ? 19 : 23) * u;
-  c.font = `700 ${aS}px ${SANS}`; const aLines = wrap(c, auteur, maxW);
+  let auteur = (L === 'en' ? q.auteur_en || q.auteur_fr : q.auteur_fr) || '';
+  const ctx = ((L === 'en' ? q.contexte_en || q.contexte_fr : q.contexte_fr) || '').replace(/'/g, '’');
+  const magH = box.mag ? (land ? 120 : 190) * u : 0;
+  if (box.mag) auteur = auteur.toUpperCase();
+  const ornH = box.orn ? (land ? 30 : 46) * u : 0;
+  const zoneT = top + (o.tag ? 44 : land ? 24 : 70) * u + magH + ornH, zoneB = fy - 26 * u - (land ? 34 : 50) * u, maxW = right - left - (land ? 0 : 6 * u);
+  const aS = (tall ? 38 : land ? 27 : 34) * u * (box.mag ? .82 : 1), cS = (tall ? 26 : land ? 19 : 23) * u, aSp = box.mag ? 3 * u : 0;
+  c.font = `${box.mag ? 800 : 700} ${aS}px ${SANS}`; const aLines = wrap(c, auteur, maxW);
   c.font = `italic 500 ${cS}px ${SERIF}`; const cLines = ctx ? wrap(c, ctx, maxW) : [];
   const tail = (land ? 26 : 38) * u + 5 * u + (land ? 20 : 28) * u + aLines.length * aS * 1.2 + (cLines.length ? 8 * u + cLines.length * cS * 1.35 : 0);
   let size = (tall ? 84 : land ? 58 : 74) * u, lines, lh;
@@ -195,22 +329,33 @@ function drawQuote(c, W, H, q, o) {
     if (lines.length * lh + tail <= zoneB - zoneT) break;
   }
   const block = lines.length * lh + tail;
-  let y = zoneT + Math.max(0, (zoneB - zoneT - block) * .46) + size * .95;
+  const blockT = zoneT + Math.max(0, (zoneB - zoneT - block) * (box.mag ? .3 : .46));
+  let y = blockT + size * .95;
+  /* Magazine : grand guillemet plein juste au-dessus du texte. Centrée : petit ornement d'or. */
+  if (box.mag) { c.fillStyle = th.rule; c.font = `italic 700 ${(land ? 230 : 340) * u}px ${SERIF}`; c.fillText(L === 'fr' ? '«' : '“', left - 10 * u, blockT + (L === 'fr' ? 4 : 120 * (land ? .68 : 1)) * u); }
+  if (box.orn) { const oy = blockT - ornH * .45, d = 8 * u; c.fillStyle = th.rule; c.fillRect(mid - 90 * u, oy - 1 * u, 66 * u, 2 * u); c.fillRect(mid + 24 * u, oy - 1 * u, 66 * u, 2 * u);
+    c.beginPath(); c.moveTo(mid, oy - d); c.lineTo(mid + d, oy); c.lineTo(mid, oy + d); c.lineTo(mid - d, oy); c.closePath(); c.fill();
+    c.globalAlpha = .55; [-1, 1].forEach(k => { c.beginPath(); c.arc(mid + k * 16 * u, oy, 2.6 * u, 0, 7); c.fill(); }); c.globalAlpha = 1; }
+  c.textAlign = ctr ? 'center' : 'left';
   c.fillStyle = th.ink; c.font = `italic 500 ${size}px ${SERIF}`;
-  lines.forEach(l => { c.fillText(l, left, y); y += lh; });
+  lines.forEach(l => { c.fillText(l, X, y); y += lh; });
   y += (land ? 26 : 38) * u - lh + size * .3;
-  c.fillStyle = th.rule; c.fillRect(left, y, 76 * u, 5 * u); y += 5 * u + (land ? 20 : 28) * u;
-  c.fillStyle = th.author; c.font = `700 ${aS}px ${SANS}`;
-  aLines.forEach(l => { y += aS; c.fillText(l, left, y); y += aS * .2; });
-  if (cLines.length) { y += 8 * u; c.fillStyle = th.soft; c.font = `italic 500 ${cS}px ${SERIF}`; cLines.forEach(l => { y += cS; c.fillText(l, left, y); y += cS * .35; }); }
-  c.restore();
+  c.fillStyle = th.rule;
+  if (ctr) { const d = 7 * u; c.fillRect(mid - 64 * u, y + 1.5 * u, 46 * u, 2 * u); c.fillRect(mid + 18 * u, y + 1.5 * u, 46 * u, 2 * u); c.beginPath(); c.moveTo(mid, y + 2.5 * u - d); c.lineTo(mid + d, y + 2.5 * u); c.lineTo(mid, y + 2.5 * u + d); c.lineTo(mid - d, y + 2.5 * u); c.closePath(); c.fill(); }
+  else c.fillRect(left, y, 76 * u, 5 * u);
+  y += 5 * u + (land ? 20 : 28) * u;
+  c.fillStyle = th.author; c.font = `${box.mag ? 800 : 700} ${aS}px ${SANS}`;
+  aLines.forEach(l => { y += aS; if (aSp) { c.textAlign = 'left'; spaced(c, l, ctr ? mid - spacedW(c, l, aSp) / 2 : left, y, aSp); c.textAlign = ctr ? 'center' : 'left'; } else c.fillText(l, X, y); y += aS * .2; });
+  if (cLines.length) { y += 8 * u; c.fillStyle = th.soft; c.font = `italic 500 ${cS}px ${SERIF}`; cLines.forEach(l => { y += cS; c.fillText(l, X, y); y += cS * .35; }); }
+  c.textAlign = 'left';
 }
 
 const slug = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const dayNo = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5);
 const defUrl = () => { const h = location.hostname.replace(/^www\./, ''); return !h || h === 'localhost' || /^[\d.]+$/.test(h) ? 'syxafrica.com' : h; };
-let Q = [], S = Object.assign({i: null, fmt: 'carre', theme: 'ivoire', lang: 'fr', tag: true, url: defUrl()}, store('syx-qx') || {});
-const save = () => store('syx-qx', {fmt: S.fmt, theme: S.theme, lang: S.lang, tag: S.tag, url: S.url});
+let Q = [], S = Object.assign({i: null, fmt: 'carre', theme: 'ivoire', forme: 'classique', lang: 'fr', tag: true, url: defUrl()}, store('syx-qx') || {});
+if (!THEMES[S.theme]) S.theme = 'ivoire'; if (!FORMES[S.forme]) S.forme = 'classique';
+const save = () => store('syx-qx', {fmt: S.fmt, theme: S.theme, forme: S.forme, lang: S.lang, tag: S.tag, url: S.url});
 
 function quoteUI() {
   const box = $('#qx-box'); if (!box) return;
@@ -223,18 +368,20 @@ function quoteUI() {
     <div><label class="lb" for="qx-q">Citation</label><select id="qx-q">${Q.map((q, i) => `<option value="${i}">${esc(q.auteur_fr)} · ${esc(q.texte_fr.slice(0, 60))}${q.texte_fr.length > 60 ? '…' : ''}${i === today ? '  (aujourd’hui sur le site)' : ''}</option>`).join('')}</select>
      <div class="qx-nav"><button class="btn line" type="button" data-qn="-1">‹ Précédente</button><button class="btn line" type="button" data-qn="0">Citation du jour</button><button class="btn line" type="button" data-qn="1">Suivante ›</button></div></div>
     <div><span class="lb">Format</span><div class="qx-f" id="qx-f">${Object.entries(FMTS).map(([k, [w, h, n, use]]) => { const s = 22 / Math.max(w, h); return `<button type="button" data-f="${k}"><i style="width:${Math.round(w * s)}px;height:${Math.round(h * s)}px"></i><b>${n}</b><small>${w} × ${h} · ${use}</small></button>`; }).join('')}</div></div>
-    <div><span class="lb">Style</span><div class="qx-th" id="qx-th">${Object.entries(THEMES).map(([k, t]) => `<button type="button" data-th="${k}"><span style="background:${t.swatch}"></span>${t.nom}</button>`).join('')}</div></div>
+    <div><span class="lb">Forme</span><div class="qx-fo" id="qx-fo">${Object.entries(FORMES).map(([k, [n, d]]) => `<button type="button" data-fo="${k}"><i class="fo-${k}"></i><b>${n}</b><small>${d}</small></button>`).join('')}</div></div>
+    <div><span class="lb">Fond</span><div class="qx-th" id="qx-th">${Object.entries(THEMES).map(([k, t]) => `<button type="button" data-th="${k}"><span style="background:${t.swatch}"></span>${t.nom}</button>`).join('')}</div></div>
     <div class="qx-row"><div><span class="lb">Langue</span><div class="seg" id="qx-l"><button type="button" data-l="fr">Français</button><button type="button" data-l="en">English</button></div></div>
      <label class="qx-ck" style="margin-top:18px"><input type="checkbox" id="qx-tag"> Afficher « Citation du jour »</label></div>
     <div><label class="lb" for="qx-url">Adresse écrite en bas de l'image</label><input type="text" id="qx-url" maxlength="40" placeholder="Laisser vide pour ne rien écrire"></div>
     <div class="qx-acts"><button class="btn gold" type="button" id="qx-dl">${ico('i-files')}Télécharger l'image</button><button class="btn navy" type="button" id="qx-sh">${ico('i-msg')}Partager</button><button class="btn line" type="button" id="qx-cp">Copier</button></div>
     <p class="muted sm qx-msg" id="qx-msg">L'image est fabriquée ici, sur votre appareil. Rien n'est publié.</p>
    </div></div>
-   <details class="card qx-all" id="qx-all"><summary><span>Toutes les citations, dans ce format et ce style <span class="pill">${Q.length}</span></span>${ico('i-chev')}</summary><div class="qx-grid" id="qx-grid"></div></details>`;
+   <details class="card qx-all" id="qx-all"><summary><span>Toutes les citations, dans ce format, cette forme et ce fond <span class="pill">${Q.length}</span></span>${ico('i-chev')}</summary><div class="qx-grid" id="qx-grid"></div></details>`;
   $('#qx-q').onchange = e => { S.i = +e.target.value; redraw(); };
   box.querySelectorAll('[data-qn]').forEach(b => b.onclick = () => { const n = +b.dataset.qn; S.i = n ? (S.i + n + Q.length) % Q.length : dayNo() % Q.length; redraw(); });
   box.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { S.fmt = b.dataset.f; save(); redraw(true); });
   box.querySelectorAll('[data-th]').forEach(b => b.onclick = () => { S.theme = b.dataset.th; save(); redraw(true); });
+  box.querySelectorAll('[data-fo]').forEach(b => b.onclick = () => { S.forme = b.dataset.fo; save(); redraw(true); });
   box.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { S.lang = b.dataset.l; save(); redraw(true); });
   $('#qx-tag').onchange = e => { S.tag = e.target.checked; save(); redraw(true); };
   $('#qx-url').oninput = e => { S.url = e.target.value.trim(); save(); redraw(); clearTimeout(gT); gT = setTimeout(grid, 500); };
@@ -244,7 +391,7 @@ function quoteUI() {
   redraw(true);
 }
 let gT;
-const opts = () => ({theme: S.theme, lang: S.lang, tag: S.tag, url: S.url});
+const opts = () => ({theme: S.theme, forme: S.forme, lang: S.lang, tag: S.tag, url: S.url});
 const render = (i, scale = 1) => { const [w, h] = FMTS[S.fmt]; const cv = document.createElement('canvas'); cv.width = Math.round(w * scale); cv.height = Math.round(h * scale); const c = cv.getContext('2d'); c.scale(scale, scale); drawQuote(c, w, h, Q[i], opts()); return cv; };
 function redraw(all) {
   fontsReady.then(() => {
@@ -253,6 +400,7 @@ function redraw(all) {
     $('#qx-q').value = S.i;
     document.querySelectorAll('#qx-f [data-f]').forEach(b => b.classList.toggle('on', b.dataset.f === S.fmt));
     document.querySelectorAll('#qx-th [data-th]').forEach(b => b.classList.toggle('on', b.dataset.th === S.theme));
+    document.querySelectorAll('#qx-fo [data-fo]').forEach(b => b.classList.toggle('on', b.dataset.fo === S.forme));
     document.querySelectorAll('#qx-l [data-l]').forEach(b => b.classList.toggle('on', b.dataset.l === S.lang));
     $('#qx-tag').checked = S.tag; if (document.activeElement !== $('#qx-url')) $('#qx-url').value = S.url;
     if (all) grid(); else document.querySelectorAll('#qx-grid button').forEach(b => b.classList.toggle('on', +b.dataset.i === S.i));
