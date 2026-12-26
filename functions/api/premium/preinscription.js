@@ -50,12 +50,12 @@ export async function onRequestPost({request, env}) {
       m = lettre(env, en ? {en, badge: 'PREMIUM', titre: 'Your payment is being checked', apercu: `We have received your payment declaration for ${fnom}.`, salut: hello, blocs: [
         'Thank you for choosing SYX Premium. We have received your payment declaration, and it is now being checked.',
         {recap: [['Plan', fnom], ['Amount', montant], ['Reference', ref]], titre: 'Your payment'},
-        'Once we have confirmed that the payment has arrived, your Premium access will open and you will receive a confirmation email. This usually takes less than 24 hours.',
+        'Once we have confirmed that the payment has arrived, your Premium access will open and you will receive a confirmation email.',
         {avis: `The only official account for SYX Premium payments is the one shown on the Premium page of the site${compte ? ': ' + compte : ''}.`}
       ]} : {en, badge: 'PREMIUM', titre: 'Votre paiement est en cours de vérification', apercu: `Nous avons bien reçu votre déclaration de paiement pour ${fnom}.`, salut: hello, blocs: [
         'Merci d’avoir choisi SYX Premium. Nous avons bien reçu votre déclaration de paiement, qui est en cours de vérification.',
         {recap: [['Formule', fnom], ['Montant', montant], ['Référence', ref]], titre: 'Votre paiement'},
-        'Dès que nous aurons confirmé la réception du paiement, votre accès Premium s’ouvrira et vous recevrez un e-mail de confirmation. Cela prend en général moins de 24 heures.',
+        'Dès que nous aurons confirmé la réception du paiement, votre accès Premium s’ouvrira et vous recevrez un e-mail de confirmation.',
         {avis: `Le seul compte officiel pour payer SYX Premium est celui affiché sur la page Premium du site${compte ? ' : ' + compte : ''}.`}
       ]});
       subject = en ? 'Your SYX Premium payment is being checked' : 'Votre paiement SYX Premium est en cours de vérification';
