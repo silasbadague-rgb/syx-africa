@@ -1751,6 +1751,7 @@ body.lite .mur{display:none}body.lite .caf-m [data-k]{transition:none!important}
 #v-apropos .ab-et a{display:flex;flex-direction:column;gap:6px;border-radius:16px;padding:18px 18px 16px;color:#12332a;text-decoration:none;font-size:15.5px;line-height:1.5}.ab-et b{font-family:var(--disp);font-size:20px;line-height:1.2}
 .ab-et em{margin-top:auto;padding-top:8px;font-style:normal;font-weight:700;text-decoration:underline;text-underline-offset:3px}#v-apropos .ab-et a:hover em{text-decoration-thickness:2px}.ab-et a:focus-visible{outline:3px solid #12332a;outline-offset:2px}
 .ab-f{background:#fbe3dc}.ab-b{background:#fdeec6}.ab-e{background:#d9eff9}.ab-c{background:#d8ebe1}
+#h-open b{display:inline-block;text-align:right;font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -5895,10 +5896,19 @@ const QUOTES = [
 const dayNo = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5);
 let qi = dayNo() % QUOTES.length;
 const drawQuote = () => { const q = QUOTES[qi], k = lang === 'en' ? 1 : 0; $('#hq-t').textContent = k ? '“' + q[1] + '”' : '« ' + q[0] + ' »'; $('#hq-a').textContent = q[2][k] + ', ' + q[3][k]; const su = encodeURIComponent(SITE_URL), fb = $('#hq-fb'), li = $('#hq-li'); if (fb) fb.href = 'https://www.facebook.com/sharer/sharer.php?u=' + su + '&quote=' + encodeURIComponent($('#hq-t').textContent + ' (' + q[2][k] + ')'); if (li) li.href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + su; const w = $('#hq-wa'); if (w) w.href = 'https://wa.me/?text=' + encodeURIComponent($('#hq-t').textContent + ' (' + q[2][k] + ')' + (k ? ' via SYX Africa' : ' via SYX Africa')); };
+/* étiquette de l'accueil : les deux nombres comptent une seule fois, à la première ouverture ; le second part quand la liste à jour est arrivée */
+const bgT = []; let bgRaf = 0;
+const badgeAnim = () => {
+  if (RM || document.body.classList.contains('lite') || bgRaf) return;
+  const tour = now => { bgRaf = 0; const z = $('#h-open'); if (!z || !z.offsetParent) return; let suite = false;
+    z.querySelectorAll('b').forEach((b, i) => { if (!b.dataset.n) { b.dataset.n = b.textContent; b.style.minWidth = b.textContent.length + 'ch'; } if (!bgT[i]) bgT[i] = now; const k = Math.max(0, Math.min(1, (now - bgT[i]) / 1200)); b.textContent = k < 1 ? Math.round(+b.dataset.n * (1 - Math.pow(1 - k, 3))) : b.dataset.n; if (k < 1) suite = true; });
+    if (suite) bgRaf = requestAnimationFrame(tour); };
+  tour(performance.now()); };
+addEventListener('hashchange', () => setTimeout(() => badgeAnim(), 60));
 const drawHero = () => {
   const en = lang === 'en';
   const open = dataOk ? BOURSES.filter(bOuv).length : 0;
-  const suiv = nbSuivies(); $('#h-open').innerHTML = en ? `<b>${suiv}</b> scholarships tracked${open ? `, <b>${open}</b> open right now` : ''}` : `<b>${suiv}</b> bourses suivies${open ? `, dont <b>${open}</b> ouverte${open > 1 ? 's' : ''} en ce moment` : ''}`; $('#hbadge').style.visibility = '';
+  const suiv = nbSuivies(); $('#h-open').innerHTML = en ? `<b>${suiv}</b> scholarships tracked${open ? `, <b>${open}</b> open right now` : ''}` : `<b>${suiv}</b> bourses suivies${open ? `, dont <b>${open}</b> ouverte${open > 1 ? 's' : ''} en ce moment` : ''}`; $('#hbadge').style.visibility = ''; badgeAnim();
   const next = BOURSES.filter(b => b.dl && daysLeft(b.dl) >= 0).sort((a, b) => a.dl.localeCompare(b.dl)).slice(0, 4);
   $('#h-dl').innerHTML = next.map(b => { const n = daysLeft(b.dl); return `<li><a href="${esc(b.dlu || b.u)}" target="_blank" rel="noopener"><span>${esc(b.n)}<small>${esc(fmtDate(b.dl))}</small></span><i>${n === 0 ? (en ? 'today' : "aujourd'hui") : (en ? n + ' days' : n + ' jours')}</i></a></li>`; }).join('');
   $('#hq').placeholder = en ? 'Scholarship, internship, course, keyword…' : 'Bourse, stage, formation, mot-clé…';
