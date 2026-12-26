@@ -4112,6 +4112,143 @@
    "cloturee": true,
    "mois_ouverture": 9,
    "mois_cloture": 12
+  },
+  {
+   "nom": "Mastercard Foundation Scholars Program, UGHE, master en santé mondiale",
+   "logo": "/img/logos/mastercard-foundation.webp",
+   "destination_fr": "Rwanda",
+   "destination_en": "Rwanda",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Citoyens, résidents ou réfugiés d'un pays africain, 35 ans au plus, titulaires d'une licence",
+   "public_en": "Citizens, residents or refugees of an African country, aged 35 or under, with a bachelor's degree",
+   "texte_fr": "Un master de dix-huit mois en anglais, d'abord en ligne, puis au Rwanda. La bourse paie les études, le logement, les repas, l'assurance santé, une allocation et le billet d'avion. Toutes les licences sont acceptées, mais pas un candidat qui a déjà un master.",
+   "texte_en": "An eighteen-month master's in English, first online, then in Rwanda. The scholarship pays for tuition, housing, meals, health insurance, an allowance and flights. Any bachelor's degree is accepted, but not applicants who already hold a master's.",
+   "lien": "https://ughe.org/admission-for-the-mghd-program-mastercard-foundation-scholars/",
+   "periode_fr": "Du 14 décembre 2026 au 31 janvier 2027",
+   "periode_en": "From 14 December 2026 to 31 January 2027",
+   "domaines": [
+    "sante"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "2027-01-31",
+   "lien_date_limite": "https://help.unhcr.org/rwanda/2026/12/19/applications-open-mastercard-foundation-scholars-program-at-the-university-of-global-health-equity-ughe/",
+   "cloturee": false,
+   "mois_ouverture": 12,
+   "mois_cloture": 1
+  },
+  {
+   "nom": "Bourses de doctorat ANSO, CAS et TWAS-UNESCO en Chine",
+   "logo": "",
+   "destination_fr": "Chine",
+   "destination_en": "China",
+   "niveaux": [
+    "Doctorat"
+   ],
+   "public_fr": "Titulaires d'un master, nés à partir du 1er janvier 1992, issus d'un pays en développement",
+   "public_en": "Holders of a master's, born on or after 1 January 1992, from a developing country",
+   "texte_fr": "Un doctorat de quatre ans au plus dans une université de l'Académie chinoise des sciences. Les frais d'études sont payés, avec 6 000 ou 7 000 yuans par mois et une assurance santé. Les pays les moins avancés et les femmes sont prioritaires. L'anglais ou le chinois est demandé.",
+   "texte_en": "A PhD of up to four years at a university of the Chinese Academy of Sciences. Tuition is paid, with 6,000 or 7,000 yuan a month and health insurance. Least developed countries and women get priority. English or Chinese is required.",
+   "lien": "https://twas.org/opportunity/anso-cas-twasunesco-phd-scholarship",
+   "periode_fr": "Du 17 novembre 2026 au 28 février 2027",
+   "periode_en": "From 17 November 2026 to 28 February 2027",
+   "domaines": [
+    "sci"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "2027-02-28",
+   "lien_date_limite": "https://twas.org/opportunity/anso-cas-twasunesco-phd-scholarship",
+   "cloturee": false,
+   "mois_ouverture": 11,
+   "mois_cloture": 2
+  },
+  {
+   "nom": "Mastercard Foundation Scholars Program, Université américaine de Beyrouth",
+   "logo": "/img/logos/mastercard-foundation.webp",
+   "destination_fr": "Liban ou en ligne",
+   "destination_en": "Lebanon or online",
+   "niveaux": [
+    "Master",
+    "Doctorat"
+   ],
+   "public_fr": "Citoyens d'un pays africain, 35 ans au plus, sans autre master pour le master",
+   "public_en": "Citizens of an African country, aged 35 or under; master's applicants must not already hold one",
+   "texte_fr": "Des bourses complètes pour un master sur place, un master en ligne ou un doctorat. Il faut prouver son niveau d'anglais. Regardez les conseils aux voyageurs de votre pays avant de choisir une formation sur place : le master en ligne évite le déplacement.",
+   "texte_en": "Full scholarships for an on-campus master's, an online master's or a PhD. You must prove your level of English. Check your country's travel advice before choosing an on-campus programme: the online master's needs no travel.",
+   "lien": "https://www.aub.edu.lb/mcf/Pages/Announcements.aspx",
+   "periode_fr": "Annoncée jusqu'au 15 mars 2027 sur place, et au 17 mai 2027 en ligne",
+   "periode_en": "Announced until 15 March 2027 on campus and 17 May 2027 online",
+   "domaines": [
+    "*"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "",
+   "lien_date_limite": "",
+   "cloturee": false,
+   "mois_ouverture": 12,
+   "mois_cloture": 3,
+   "date_a_confirmer": true
+  },
+  {
+   "nom": "Bourse Developing Solutions, Université de Nottingham",
+   "logo": "",
+   "destination_fr": "Royaume-Uni",
+   "destination_en": "United Kingdom",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Personnes domiciliées en Afrique, déjà admises dans un master de Nottingham et qui n'étudient pas au Royaume-Uni",
+   "public_en": "People living in Africa who already hold a Nottingham master's offer and are not studying in the UK",
+   "texte_fr": "Elle paie la moitié ou la totalité des frais d'études, en ingénierie, santé, sciences ou sciences sociales. Le logement, la vie sur place et le voyage restent à votre charge : prévoyez ce budget avant de vous engager.",
+   "texte_en": "It pays half or all of the tuition fees in engineering, health, science or social sciences. Housing, living costs and travel remain yours to pay: plan that budget before you commit.",
+   "lien": "https://www.nottingham.ac.uk/studywithus/international-applicants/scholarships-fees-and-finance/scholarships/masters-scholarships/dev-sol-masters.aspx",
+   "periode_fr": "Annoncée jusqu'au 14 avril 2027",
+   "periode_en": "Announced until 14 April 2027",
+   "domaines": [
+    "sci",
+    "sante",
+    "dev",
+    "eco"
+   ],
+   "financement": "p",
+   "pays_eligibles": [],
+   "date_limite": "",
+   "lien_date_limite": "",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 4,
+   "date_a_confirmer": true
+  },
+  {
+   "nom": "GrEnFIn, master Erasmus Mundus en finance et énergie durable",
+   "logo": "",
+   "destination_fr": "Italie, Allemagne, France, Royaume-Uni",
+   "destination_en": "Italy, Germany, France, United Kingdom",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Licence en mathématiques, physique, économie, statistique, informatique ou ingénierie, avec un niveau B2 en anglais",
+   "public_en": "Bachelor's in mathematics, physics, economics, statistics, computing or engineering, with B2 English",
+   "texte_fr": "Un master de deux ans piloté par l'Université de Bologne, sur la finance des marchés de l'énergie. Les boursiers reçoivent 1 400 euros brut par mois et ne paient pas les frais d'études. La date limite est très proche.",
+   "texte_en": "A two-year master's led by the University of Bologna on energy market finance. Scholarship holders receive €1,400 gross a month and pay no tuition. The deadline is very close.",
+   "lien": "https://corsi.unibo.it/2cycle/GreeningEnergyMarketFinance/how-to-enrol",
+   "periode_fr": "Jusqu'au 7 janvier 2027 à 11 h",
+   "periode_en": "Until 7 January 2027 at 11 am",
+   "domaines": [
+    "eco",
+    "sci"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "2027-01-07",
+   "lien_date_limite": "https://corsi.unibo.it/2cycle/GreeningEnergyMarketFinance/how-to-enrol",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 1
   }
  ]
 }

@@ -143,6 +143,24 @@
    "texte_fr": "Ce réseau étudiant mondial, présent dans plusieurs pays africains, organise des stages et des missions de volontariat à l'étranger pour les 18 à 30 ans.",
    "texte_en": "This global student network, present in several African countries, arranges internships and volunteer projects abroad for 18 to 30-year-olds.",
    "lien": "https://aiesec.org/"
+  },
+  {
+   "nom_fr": "Agence nationale du volontariat au Togo (ANVT)",
+   "nom_en": "National Volunteering Agency of Togo (ANVT)",
+   "categorie_fr": "Volontariat",
+   "categorie_en": "Volunteering",
+   "texte_fr": "L'agence publique du Togo propose quatre formes de volontariat : de compétences pour les diplômés, d'engagement citoyen, pour les seniors, et à l'étranger. L'inscription et le suivi du dossier se font aussi sur son application mobile.",
+   "texte_en": "Togo's public agency offers four kinds of volunteering: skills-based for graduates, civic engagement, for seniors, and abroad. You can also register and follow your application on its mobile app.",
+   "lien": "https://togoanvt.org/"
+  },
+  {
+   "nom_fr": "Programme national de volontariat du Burkina Faso (PNVB)",
+   "nom_en": "National Volunteer Programme of Burkina Faso (PNVB)",
+   "categorie_fr": "Volontariat",
+   "categorie_en": "Volunteering",
+   "texte_fr": "Depuis le 25 septembre 2026, le programme inscrit des volontaires réservistes, appelés en renfort pour la santé, les secours, l'environnement ou les services publics. L'objectif est d'environ 200 000 personnes par an pendant cinq ans.",
+   "texte_en": "Since 25 September 2026, the programme has been registering reserve volunteers, called on to support health, emergency relief, the environment or public services. The target is about 200,000 people a year for five years.",
+   "lien": "https://www.sidwaya.info/programme-national-de-volontariat-1-million-de-reservistes-a-recruter/"
   }
  ]
 }
