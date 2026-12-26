@@ -48,10 +48,16 @@ html.dark .qx-f button.on{border-color:var(--gold);box-shadow:inset 0 0 0 1px va
 html.dark .qx-fo button.on{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold);background:#18243d}
 .qx-fo i{grid-row:span 2;width:26px;height:26px;border-radius:5px;border:1.5px solid var(--soft);position:relative;background:var(--tint)}
 .qx-fo i::before,.qx-fo i::after{content:"";position:absolute;background:var(--soft);border-radius:2px;height:3px}
-.fo-classique::before{left:4px;top:8px;width:14px}.fo-classique::after{left:4px;top:14px;width:10px}
-.fo-centre::before{left:5px;right:5px;top:8px}.fo-centre::after{left:8px;right:8px;top:14px}
-.fo-carte::before{left:4px;right:4px;top:5px;bottom:5px;height:auto;background:#fff;border:1px solid var(--soft);border-radius:3px}.fo-carte::after{left:8px;top:11px;width:10px}
-.fo-magazine::before{left:4px;top:4px;width:7px;height:7px;border-radius:50%;background:var(--gold)}.fo-magazine::after{left:4px;top:16px;width:16px}
+.qx-fo .fo-classique::before{left:4px;top:8px;width:14px}.qx-fo .fo-classique::after{left:4px;top:14px;width:10px}
+.qx-fo .fo-centre::before{left:5px;right:5px;top:8px}.qx-fo .fo-centre::after{left:8px;right:8px;top:14px}
+.qx-fo .fo-carte::before{left:4px;right:4px;top:5px;bottom:5px;height:auto;background:#fff;border:1px solid var(--soft);border-radius:3px}.qx-fo .fo-carte::after{left:8px;top:11px;width:10px}
+.qx-fo .fo-magazine::before{left:4px;top:4px;width:7px;height:7px;border-radius:50%;background:var(--gold)}.qx-fo .fo-magazine::after{left:4px;top:16px;width:16px}
+.qx-fo .fo-arche::before{left:5px;right:5px;top:4px;bottom:3px;height:auto;background:#fff;border:1px solid var(--soft);border-radius:9px 9px 2px 2px}.qx-fo .fo-arche::after{left:9px;right:9px;top:13px}
+.qx-fo .fo-feuille::before{left:4px;right:4px;top:4px;bottom:4px;height:auto;background:#fff;border:1px solid var(--soft);border-radius:9px 1px 9px 1px}.qx-fo .fo-feuille::after{left:8px;top:11px;width:9px}
+.qx-fo .fo-billet::before{left:4px;right:4px;top:4px;bottom:4px;height:auto;background:#fff;border:1px solid var(--soft);border-radius:3px}.qx-fo .fo-billet::after{left:5px;right:5px;top:15px;height:0;background:none;border-top:2px dashed var(--soft);border-radius:0}
+.qx-fo .fo-voile::before{left:4px;right:4px;top:4px;bottom:4px;height:auto;background:#1b2744;border-radius:4px}.qx-fo .fo-voile::after{left:8px;top:11px;width:9px;background:#fff}
+.qx-fo .fo-bandeau::before{left:0;top:0;bottom:0;width:7px;height:auto;background:var(--gold);border-radius:3px 0 0 3px}.qx-fo .fo-bandeau::after{left:11px;top:10px;width:10px}
+.qx-fo .fo-cadre::before{left:2px;right:2px;top:2px;bottom:2px;height:auto;background:none;border:1.5px solid var(--gold);border-radius:1px}.qx-fo .fo-cadre::after{left:8px;right:8px;top:10px}
 .qx-th button{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:999px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer;font:600 13px system-ui,sans-serif}
 .qx-th button span{width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
 .qx-th button.on{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
@@ -175,6 +181,69 @@ function lattice(c, W, H, u, col) {
   for (let x = -H; x < W + H; x += s) { c.moveTo(x, 0); c.lineTo(x + H, H); c.moveTo(x, H); c.lineTo(x + H, 0); }
   c.stroke(); c.restore();
 }
+/* Aube sur les dunes : ciel rosé, soleil bas, crêtes de sable */
+function dunes(c, W, H, u) {
+  const r = Math.min(W, H) * .1, sx = W * .76, sy = H * .6;
+  const g = c.createRadialGradient(sx, sy, 0, sx, sy, r * 5); g.addColorStop(0, 'rgba(255,250,232,.95)'); g.addColorStop(.25, 'rgba(255,236,196,.55)'); g.addColorStop(1, 'rgba(255,236,196,0)');
+  c.fillStyle = g; c.fillRect(0, 0, W, H); c.fillStyle = '#fffaf0'; c.beginPath(); c.arc(sx, sy, r, 0, 7); c.fill();
+  [[.68, .05, 0, '#f2cda2', '#eab985'], [.75, .06, 1.7, '#e9b57f', '#db9a5e'], [.83, .05, 3.6, '#dd9d63', '#c98045']].forEach(([y, a, p, c1, c2]) => {
+    const l = c.createLinearGradient(0, H * (y - a), 0, H); l.addColorStop(0, c1); l.addColorStop(1, c2); c.fillStyle = l;
+    c.beginPath(); c.moveTo(0, H); for (let i = 0; i <= 60; i++) { const x = i / 60; c.lineTo(x * W, H * (y - a * Math.sin(x * 4.4 + p) - a * .35 * Math.sin(x * 9 + p * 2))); } c.lineTo(W, H); c.closePath(); c.fill(); });
+}
+/* Nuit étoilée : voie lactée, étoiles et silhouette d'un baobab */
+function etoiles(c, W, H, u) {
+  const r = rng(29); c.save();
+  for (let i = 0; i < 26; i++) { const t = i / 25, x = W * (1.05 - t * .95), y = H * (-.05 + t * .72), R = (120 + r() * 120) * u, g = c.createRadialGradient(x, y, 0, x, y, R); g.addColorStop(0, i % 3 ? 'rgba(120,140,235,.10)' : 'rgba(214,160,230,.10)'); g.addColorStop(1, 'rgba(120,140,235,0)'); c.fillStyle = g; c.fillRect(x - R, y - R, 2 * R, 2 * R); }
+  const n = Math.round(W * H / (4200 * u * u)); for (let i = 0; i < n; i++) { const x = r() * W, y = r() * H * .92, b = r(); c.fillStyle = `rgba(255,255,255,${.12 + b * b * .55})`; c.beginPath(); c.arc(x, y, (.6 + b * b * 1.7) * u, 0, 7); c.fill(); }
+  [[.9, .1], [.07, .3], [.94, .42]].forEach(([x, y]) => { const X = x * W, Y = y * H, k = 13 * u; c.fillStyle = 'rgba(255,240,200,.9)'; c.beginPath(); for (let j = 0; j < 8; j++) { const a = j * Math.PI / 4, q = j % 2 ? k * .16 : k; c.lineTo(X + Math.cos(a) * q, Y + Math.sin(a) * q); } c.fill(); });
+  /* baobab et sol */
+  const land = W / H > 1.4, gy = Math.min(H * .87, H - (land ? 64 : 84) * u - 110 * u), k = (land ? .62 : .85) * u, X = W * .86; c.fillStyle = '#060a1c'; c.strokeStyle = '#060a1c'; c.lineCap = 'round';
+  c.beginPath(); c.moveTo(0, gy + 14 * u); c.quadraticCurveTo(W * .5, gy - 16 * u, W, gy + 6 * u); c.lineTo(W, H); c.lineTo(0, H); c.fill();
+  c.beginPath(); c.moveTo(X - 44 * k, gy + 10 * u); c.quadraticCurveTo(X - 24 * k, gy - 60 * k, X - 32 * k, gy - 170 * k); c.lineTo(X + 32 * k, gy - 170 * k); c.quadraticCurveTo(X + 24 * k, gy - 60 * k, X + 46 * k, gy + 10 * u); c.fill();
+  [[-28, -110, -70], [-14, -60, -110], [2, 6, -122], [16, 62, -104], [28, 112, -66]].forEach(([a, b, d]) => { c.lineWidth = 15 * k; c.beginPath(); c.moveTo(X + a * k, gy - 160 * k); c.quadraticCurveTo(X + a * 1.2 * k, gy - 200 * k, X + b * k, gy + (d - 160) * k); c.stroke();
+    [-1, 0, 1].forEach(m => { const ex = X + (b + m * 32) * k, ey = gy + (d - 192 + Math.abs(m) * 12) * k; c.lineWidth = 6 * k; c.beginPath(); c.moveTo(X + b * k, gy + (d - 160) * k); c.lineTo(ex, ey); c.stroke(); c.beginPath(); c.ellipse(ex, ey, 30 * k, 11 * k, 0, 0, 7); c.fill(); }); });
+  c.restore();
+}
+/* Feuillage : grandes feuilles dans deux angles */
+function feuille(c, x, y, l, a, col, vein) {
+  c.save(); c.translate(x, y); c.rotate(a); c.fillStyle = col; c.beginPath(); c.moveTo(0, 0); c.bezierCurveTo(l * .25, -l * .3, l * .75, -l * .26, l, 0); c.bezierCurveTo(l * .75, l * .26, l * .25, l * .3, 0, 0); c.fill();
+  c.strokeStyle = vein; c.lineWidth = l * .008; c.beginPath(); c.moveTo(0, 0); c.lineTo(l * .96, 0); for (let i = 1; i < 8; i++) { const p = l * i / 8.5, d = l * .17 * Math.sin(Math.PI * i / 8.6); c.moveTo(p, 0); c.lineTo(p + d * .7, -d); c.moveTo(p, 0); c.lineTo(p + d * .7, d); } c.stroke(); c.restore();
+}
+function feuillage(c, W, H, u) {
+  const L = 430 * u, v = 'rgba(214,240,200,.2)';
+  [[1.02, -.02, 2.9, .95, '#155239'], [1.03, .02, 2.35, 1.05, '#1c6b49'], [.93, -.05, 1.95, .8, '#258158'], [1.04, .1, 2.65, .72, '#2f9366'], [-.03, 1.02, -.3, .8, '#155239'], [-.03, .97, -.85, .72, '#1c6b49'], [.05, 1.04, -.62, .6, '#258158']].forEach(([x, y, a, k, col]) => feuille(c, x * W, y * H, L * k, a, col, v));
+  c.save(); c.globalAlpha = .9; feuille(c, W * 1.02, H * .03, L * .55, 2.5, '#c9952a', 'rgba(255,240,200,.45)'); c.restore();
+}
+/* Marbre blanc veiné d'or */
+function marbre(c, W, H, u) {
+  const r = rng(83); c.save(); c.lineCap = 'round';
+  const vein = (x, y, a, n, w, col) => { for (let i = 0; i < n; i++) { const st = (26 + r() * 34) * u, nx = x + Math.cos(a) * st, ny = y + Math.sin(a) * st; c.strokeStyle = col; c.lineWidth = Math.max(.6 * u, w * (1 - i / n) * (.6 + r() * .8)); c.beginPath(); c.moveTo(x, y); c.lineTo(nx, ny); c.stroke(); x = nx; y = ny; a += (r() - .5) * .7; if (w > 1.6 * u && r() < .13) vein(x, y, a + (r() < .5 ? -1 : 1) * (.5 + r() * .5), Math.round(n * .4), w * .45, col); } };
+  c.filter = `blur(${14 * u}px)`; for (let i = 0; i < 7; i++) vein(r() * W, -20 * u, 1 + r() * 1.1, 46, 46 * u, 'rgba(120,130,150,.10)');
+  c.filter = 'none'; [[.62, 0, 1.05], [1, .22, 2.35], [0, .7, .5]].forEach(([x, y, a]) => vein(x * W, y * H, a, 44, 6 * u, 'rgba(196,146,40,.75)'));
+  c.restore(); veil(c, W, H, 'rgba(252,251,248,.62)');
+}
+/* Vagues : l'Atlantique au large */
+function vagues(c, W, H, u) {
+  const cols = ['rgba(255,255,255,.05)', 'rgba(90,200,215,.14)', 'rgba(60,170,200,.2)', 'rgba(20,110,150,.45)', 'rgba(8,62,98,.75)'];
+  cols.forEach((col, k) => { const y0 = H * (.6 + k * .075), a = (30 - k * 2) * u, L = W / (1.3 + k * .25); c.fillStyle = col; c.beginPath(); c.moveTo(0, H); for (let x = 0; x <= W; x += 8 * u) c.lineTo(x, y0 + Math.sin(x / L * 6.283 + k * 1.3) * a + Math.sin(x / L * 14 + k) * a * .25); c.lineTo(W, H); c.fill();
+    c.strokeStyle = 'rgba(255,255,255,.16)'; c.lineWidth = 2 * u; c.beginPath(); for (let x = 0; x <= W; x += 8 * u) c[x ? 'lineTo' : 'moveTo'](x, y0 + Math.sin(x / L * 6.283 + k * 1.3) * a + Math.sin(x / L * 14 + k) * a * .25); c.stroke(); });
+}
+/* Zellige : étoiles à huit branches, comme les carreaux du Maghreb */
+function zellige(c, W, H, u) {
+  const s = 118 * u, star = (x, y, R, q, col) => { c.fillStyle = col; c.beginPath(); for (let i = 0; i < 16; i++) { const a = i * Math.PI / 8, d = i % 2 ? R * q : R; c.lineTo(x + Math.cos(a) * d, y + Math.sin(a) * d); } c.closePath(); c.fill(); };
+  for (let y = 0, j = 0; y < H + s; y += s, j++) for (let x = 0, i = 0; x < W + s; x += s, i++) { const col = ['#1c5fa8', '#0f7c78', '#c8921d'][(i + 2 * j) % 3];
+    star(x, y, s * .5, .765, col); star(x, y, s * .36, .765, '#fbf6ea'); star(x, y, s * .25, .765, col); star(x, y, s * .1, .765, '#fbf6ea');
+    c.fillStyle = '#12305f'; c.save(); c.translate(x + s / 2, y + s / 2); c.rotate(Math.PI / 4); c.fillRect(-s * .12, -s * .12, s * .24, s * .24); c.restore(); }
+}
+/* Éclats d'or : halos de lumière flous */
+function eclats(c, W, H, u) {
+  const r = rng(47); for (let i = 0; i < 60; i++) { const x = r() * W, e = r(), y = e < .5 ? r() * H * .34 : H * (.66 + r() * .34), R = (10 + r() * r() * 74) * u, al = .06 + r() * .2, g = c.createRadialGradient(x, y, 0, x, y, R); g.addColorStop(0, `rgba(255,214,130,${al * .7})`); g.addColorStop(.82, `rgba(246,190,84,${al})`); g.addColorStop(1, 'rgba(246,190,84,0)'); c.fillStyle = g; c.beginPath(); c.arc(x, y, R, 0, 7); c.fill(); }
+}
+/* Raphia : tressage serré */
+function raphia(c, W, H, u) {
+  const s = 45 * u; for (let y = 0, j = 0; y < H; y += s, j++) for (let x = 0, i = 0; x < W; x += s, i++) { const h = (i + j) % 2; for (let k = 0; k < 4; k++) { c.fillStyle = ['rgba(150,98,40,.20)', 'rgba(150,98,40,.11)', 'rgba(150,98,40,.16)', 'rgba(150,98,40,.08)'][k]; if (h) c.fillRect(x + 1.5 * u, y + k * s / 4 + 1 * u, s - 3 * u, s / 4 - 2 * u); else c.fillRect(x + k * s / 4 + 1 * u, y + 1.5 * u, s / 4 - 2 * u, s - 3 * u); } }
+  veil(c, W, H, 'rgba(247,236,212,.7)');
+}
 /* Décor des trois styles d'origine : anneau et barre latérale */
 const classicDecor = (c, W, H, u, th) => { c.strokeStyle = th.ring; c.lineWidth = 70 * u; c.beginPath(); c.arc(W - 40 * u, H + 30 * u, 300 * u, 0, Math.PI * 2); c.stroke(); c.fillStyle = th.bar; c.fillRect(0, 0, 16 * u, H); };
 const kenteH = (W, H, u) => Math.max(46 * u, H * .052);
@@ -203,16 +272,43 @@ const THEMES = {
     decor: (c, W, H, u) => sawBorder(c, W, H, u, 'rgba(221,165,43,.9)', 22 * u), marge: (W, H, u) => 22 * u},
   terre: {nom: 'Terre', swatch: 'linear-gradient(135deg,#c65a30,#7d3216)', bg: ['#c65a30', '#7d3216'], glow: 'rgba(255,220,180,.22)', ink: '#fff8ee', soft: '#f6dcc4', author: '#fff1c9',
     rule: '#f3d48a', mark: 'rgba(255,241,201,.18)', frame: 'rgba(255,241,201,.4)', pillBg: '#fff1c9', pillInk: '#7d3216', logoBg: '#fff8ee', logoFg: '#7d3216', url: '#fff1c9',
-    decor: (c, W, H, u) => { lattice(c, W, H, u, 'rgba(255,241,201,.09)'); sawBorder(c, W, H, u, 'rgba(255,241,201,.8)', 22 * u); }, marge: (W, H, u) => 22 * u}
+    decor: (c, W, H, u) => { lattice(c, W, H, u, 'rgba(255,241,201,.09)'); sawBorder(c, W, H, u, 'rgba(255,241,201,.8)', 22 * u); }, marge: (W, H, u) => 22 * u},
+  aube: {nom: 'Aube', photo: 1, swatch: 'linear-gradient(180deg,#f7d9d0,#fbe9cf 55%,#dd9d63 56%,#c98045)', bg: ['#f3cfcb', '#fae3cd', '#fdefd6'], vertical: true, glow: 'rgba(255,255,255,.35)', ink: '#4a2424', soft: '#6b3a22', author: '#4a2424',
+    rule: '#c0532b', mark: 'rgba(192,83,43,.16)', frame: 'rgba(74,36,36,.3)', pillBg: '#4a2424', pillInk: '#fbe3c4', logoBg: '#102653', logoFg: '#ffffff', url: '#4a2424', decor: dunes},
+  etoiles: {nom: 'Nuit étoilée', photo: 1, swatch: 'radial-gradient(circle at 30% 30%,#fff 1px,transparent 1.6px),radial-gradient(circle at 70% 55%,#fff 1px,transparent 1.8px),linear-gradient(180deg,#0b1236,#3b2a68)', bg: ['#080d28', '#1a1c52', '#4a2f6e'], vertical: true, glow: 'rgba(0,0,0,0)', ink: '#ffffff', soft: '#d5d3ee', author: '#ffd98a',
+    rule: '#f3c55f', mark: 'rgba(243,197,95,.18)', frame: 'rgba(255,255,255,.28)', pillBg: '#f3c55f', pillInk: '#0b1236', logoBg: '#ffffff', logoFg: '#0b1236', url: '#ffd98a', decor: etoiles},
+  feuillage: {nom: 'Feuillage', photo: 1, swatch: 'linear-gradient(135deg,#0c3a28 45%,#2f9366 46% 78%,#c9952a 79%)', bg: ['#0f4530', '#072418'], glow: 'rgba(120,220,160,.10)', ink: '#ffffff', soft: '#cfe8da', author: '#f3d48a',
+    rule: '#DDA52B', mark: 'rgba(255,255,255,0)', frame: 'rgba(221,165,43,.4)', pillBg: '#DDA52B', pillInk: '#072418', logoBg: '#ffffff', logoFg: '#0a2e1f', url: '#f3d48a',
+    decor: (c, W, H, u) => { feuillage(c, W, H, u); veil(c, W, H, 'rgba(7,36,24,.55)'); }},
+  marbre: {nom: 'Marbre', swatch: 'linear-gradient(120deg,#fdfdfb 40%,#c49228 41% 44%,#eceef2 45%)', bg: ['#fdfdfb', '#eceef2'], glow: 'rgba(255,255,255,.8)', ink: '#1a2233', soft: '#5b6272', author: '#1a2233',
+    rule: '#c49228', mark: 'rgba(196,146,40,.2)', frame: 'rgba(196,146,40,.55)', pillBg: '#1a2233', pillInk: '#f3d48a', logoBg: '#102653', logoFg: '#ffffff', url: '#86620f', decor: marbre},
+  ocean: {nom: 'Océan', photo: 1, swatch: 'linear-gradient(180deg,#0e5a86 45%,#2ba0b8 46% 70%,#083e62 71%)', bg: ['#0a3d66', '#12719a', '#0a4a74'], vertical: true, glow: 'rgba(190,240,250,.22)', ink: '#ffffff', soft: '#d6edf4', author: '#ffe2a0',
+    rule: '#ffd27a', mark: 'rgba(255,255,255,.14)', frame: 'rgba(255,255,255,.35)', pillBg: '#ffffff', pillInk: '#0a3d66', logoBg: '#ffffff', logoFg: '#0a3d66', url: '#ffe2a0', decor: vagues},
+  zellige: {nom: 'Zellige', swatch: 'conic-gradient(#1c5fa8 0 25%,#fbf6ea 0 50%,#0f7c78 0 75%,#c8921d 0)', bg: ['#fbf6ea', '#f4ead2'], glow: 'rgba(255,255,255,0)', ink: '#12305f', soft: '#4c5b78', author: '#12305f',
+    rule: '#c8921d', mark: 'rgba(200,146,29,.2)', frame: 'rgba(18,48,95,.35)', pillBg: '#12305f', pillInk: '#f6dc9c', logoBg: '#102653', logoFg: '#ffffff', url: '#86620f',
+    decor: (c, W, H, u, th, F) => { zellige(c, W, H, u); if (PLEINES.includes(F)) return; const m = 58 * u; c.fillStyle = '#fbf6ea'; c.fillRect(m, m, W - 2 * m, H - 2 * m); c.strokeStyle = '#c8921d'; c.lineWidth = 4 * u; c.strokeRect(m, m, W - 2 * m, H - 2 * m); }, marge: (W, H, u, F) => PLEINES.includes(F) ? 0 : 40 * u},
+  eclats: {nom: "Éclats d'or", swatch: 'radial-gradient(circle at 35% 35%,#f6be54 4px,transparent 5px),radial-gradient(circle at 70% 65%,#b98420 5px,transparent 6px),#1b1408', bg: ['#2a1d0a', '#0e0a05'], glow: 'rgba(246,190,84,.22)', ink: '#fff8e8', soft: '#e2d1ab', author: '#f6cf7d',
+    rule: '#f0b94a', mark: 'rgba(240,185,74,.18)', frame: 'rgba(240,185,74,.42)', pillBg: '#f0b94a', pillInk: '#1b1408', logoBg: '#fff8e8', logoFg: '#1b1408', url: '#f6cf7d', decor: eclats},
+  raphia: {nom: 'Raphia', swatch: 'repeating-conic-gradient(#ecd9b0 0 25%,#d9bd85 0 50%) 0 0/9px 9px', bg: ['#f7ecd4', '#ecd6a8'], glow: 'rgba(255,255,255,.5)', ink: '#40260e', soft: '#6f4c24', author: '#40260e',
+    rule: '#b3541e', mark: 'rgba(179,84,30,.16)', frame: 'rgba(64,38,14,.32)', pillBg: '#40260e', pillInk: '#f7dca6', logoBg: '#102653', logoFg: '#ffffff', url: '#7a4312', decor: raphia}
 };
-/* Formes : la même citation, quatre mises en page */
+/* Formes : la même citation, dix mises en page */
 const FORMES = {
   classique: ['Classique', 'Texte à gauche, cadre fin'],
   centre: ['Centrée', 'Tout au centre, ornement'],
   carte: ['Carte', 'Citation sur une carte claire'],
-  magazine: ['Magazine', 'Grand guillemet, auteur en capitales']
+  magazine: ['Magazine', 'Grand guillemet, auteur en capitales'],
+  arche: ['Arche', 'Texte dans une arche claire'],
+  feuille: ['Feuille', 'Carte aux deux angles ronds'],
+  billet: ['Billet', 'Comme un ticket à détacher'],
+  voile: ['Voile', 'Panneau sombre et transparent'],
+  bandeau: ['Bandeau', 'Bande de couleur à gauche'],
+  cadre: ['Double cadre', 'Deux filets, coins décorés']
 };
+/* Formes à panneau clair ou sombre : le fond se voit tout autour */
+const PLEINES = ['carte', 'arche', 'feuille', 'billet', 'voile'];
 const CARD = {ink: '#102653', soft: '#6b5a32', author: '#102653', rule: '#DDA52B', mark: 'rgba(221,165,43,.24)', frame: 'rgba(184,134,30,.35)', pillBg: '#102653', pillInk: '#f3d48a', logoBg: '#102653', logoFg: '#ffffff', url: '#8a6410'};
+const SOMBRE = {ink: '#ffffff', soft: '#d9dfec', author: '#f6cf7d', rule: '#f0b94a', mark: 'rgba(240,185,74,.18)', frame: 'rgba(255,255,255,.3)', pillBg: '#f0b94a', pillInk: '#0b1530', logoBg: '#ffffff', logoFg: '#0b1530', url: '#f6cf7d'};
 const T = {
   fr: {tag: 'CITATION DU JOUR', sub: 'Bourses · Emplois · Formations'},
   en: {tag: 'QUOTE OF THE DAY', sub: 'Scholarships · Jobs · Courses'}
@@ -253,10 +349,13 @@ const balanced = (c, text, maxW) => {
   return best;
 };
 
+const rrect = (c, x, y, w, h, r) => { c.beginPath(); c.roundRect ? c.roundRect(x, y, w, h, r) : c.rect(x, y, w, h); };
+const ombre = (c, u, f) => { c.save(); c.shadowColor = 'rgba(0,0,0,.28)'; c.shadowBlur = 40 * u; c.shadowOffsetY = 14 * u; f(); c.restore(); };
+const clair = h => { const n = parseInt(h.slice(1), 16); return (n >> 16) * .3 + (n >> 8 & 255) * .59 + (n & 255) * .11 > 140; };
 function drawQuote(c, W, H, q, o) {
   const th = THEMES[o.theme] || THEMES.ivoire, F = FORMES[o.forme] ? o.forme : 'classique', L = o.lang === 'en' ? 'en' : 'fr';
   const u = Math.sqrt(W * H) / 1080, land = W / H > 1.4;
-  const P = (land ? 64 : 84) * u, M = th.marge ? th.marge(W, H, u) : 0;
+  const P = (land ? 64 : 84) * u, M = th.marge ? th.marge(W, H, u, F) : 0;
   c.save();
   c.textBaseline = 'alphabetic';
   /* Fond, lueur, puis le motif du style */
@@ -265,7 +364,7 @@ function drawQuote(c, W, H, q, o) {
   c.fillStyle = g; c.fillRect(0, 0, W, H);
   const r = c.createRadialGradient(W * .88, H * .06, 0, W * .88, H * .06, Math.max(W, H) * .75);
   r.addColorStop(0, th.glow); r.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = r; c.fillRect(0, 0, W, H);
-  if (th.decor) th.decor(c, W, H, u, th);
+  if (th.decor) th.decor(c, W, H, u, th, F);
   let pal = th, box = {l: P + 14 * u, r: W - P, t: P + 6 * u + M, b: H - P - M}, al = 'left';
   if (F === 'classique') {
     const fi = 34 * u; c.strokeStyle = th.frame; c.lineWidth = 2 * u;
@@ -284,6 +383,34 @@ function drawQuote(c, W, H, q, o) {
     c.fillText(L === 'fr' ? '»' : '”', box.r + 6 * u, box.t + (L === 'fr' ? (land ? 90 : 120) : (land ? 150 : 200)) * u); c.textAlign = 'left';
   } else if (F === 'magazine') {
     box.mag = true;
+  } else if (F === 'arche') {
+    /* En paysage, l'arche se couche : grands arrondis à gauche et à droite */
+    const ci = (land ? 34 : 58) * u + M, x = ci, y = ci, w = W - 2 * ci, h = H - 2 * ci, R = land ? h * .3 : Math.min(w / 2, h * .36);
+    const path = (d) => { c.beginPath(); if (land) { rrect(c, x + d, y + d, w - 2 * d, h - 2 * d, R - d); return; } c.moveTo(x + d, y + h - d); c.lineTo(x + d, y + R); c.ellipse(x + w / 2, y + R, w / 2 - d, R - d, 0, Math.PI, 0); c.lineTo(x + w - d, y + h - d); c.closePath(); };
+    ombre(c, u, () => { c.fillStyle = '#fffdf8'; path(0); c.fill(); }); c.strokeStyle = '#DDA52B'; c.lineWidth = 2.5 * u; path(15 * u); c.stroke();
+    pal = CARD; al = 'center'; box = {l: x + (land ? 90 : 74) * u, r: x + w - (land ? 90 : 74) * u, t: y + (land ? 40 : R * .42) * (land ? u : 1), b: y + h - (land ? 40 : 52) * u, orn: true};
+  } else if (F === 'feuille') {
+    const ci = (land ? 40 : 58) * u + M, w = W - 2 * ci, h = H - 2 * ci, R = Math.min(w, h) * .2, p = (land ? 52 : 66) * u;
+    ombre(c, u, () => { c.fillStyle = '#fffdf8'; rrect(c, ci, ci, w, h, [R, 14 * u, R, 14 * u]); c.fill(); }); c.strokeStyle = 'rgba(221,165,43,.8)'; c.lineWidth = 2.5 * u; rrect(c, ci + 14 * u, ci + 14 * u, w - 28 * u, h - 28 * u, [R - 14 * u, 6 * u, R - 14 * u, 6 * u]); c.stroke();
+    pal = CARD; box = {l: ci + p, r: ci + w - p, t: ci + p, b: ci + h - p + 6 * u};
+  } else if (F === 'billet') {
+    const ci = (land ? 40 : 60) * u + M, w = W - 2 * ci, h = H - 2 * ci, p = (land ? 44 : 58) * u, n = 24 * u, b = ci + h - p + 10 * u, ny = b - 92 * u;
+    ombre(c, u, () => { c.fillStyle = '#fffdf8'; c.beginPath(); const q = 22 * u; c.moveTo(ci + q, ci); c.lineTo(ci + w - q, ci); c.arcTo(ci + w, ci, ci + w, ci + q, q); c.lineTo(ci + w, ny - n); c.arc(ci + w, ny, n, -Math.PI / 2, Math.PI / 2, true); c.lineTo(ci + w, ci + h - q); c.arcTo(ci + w, ci + h, ci + w - q, ci + h, q); c.lineTo(ci + q, ci + h); c.arcTo(ci, ci + h, ci, ci + h - q, q); c.lineTo(ci, ny + n); c.arc(ci, ny, n, Math.PI / 2, -Math.PI / 2, true); c.lineTo(ci, ci + q); c.arcTo(ci, ci, ci + q, ci, q); c.closePath(); c.fill(); });
+    c.save(); c.setLineDash([10 * u, 10 * u]); c.strokeStyle = '#b9a57a'; c.lineWidth = 3 * u; c.beginPath(); c.moveTo(ci + n + 14 * u, ny); c.lineTo(ci + w - n - 14 * u, ny); c.stroke(); c.restore();
+    pal = CARD; box = {l: ci + p, r: ci + w - p, t: ci + p - 6 * u, b, sansTrait: true};
+  } else if (F === 'voile') {
+    const ci = (land ? 36 : 54) * u + M, w = W - 2 * ci, h = H - 2 * ci, p = (land ? 44 : 58) * u;
+    c.fillStyle = 'rgba(8,16,40,.8)'; rrect(c, ci, ci, w, h, 34 * u); c.fill(); c.strokeStyle = 'rgba(255,255,255,.35)'; c.lineWidth = 2 * u; rrect(c, ci, ci, w, h, 34 * u); c.stroke();
+    pal = SOMBRE; box = {l: ci + p, r: ci + w - p, t: ci + p - 4 * u, b: ci + h - p + 6 * u};
+  } else if (F === 'bandeau') {
+    const bw = (land ? 132 : 150) * u; c.fillStyle = th.rule; c.fillRect(0, 0, bw, H); c.fillStyle = 'rgba(255,255,255,.35)'; c.fillRect(bw, 0, 5 * u, H);
+    c.fillStyle = clair(th.rule) ? '#102653' : '#ffffff'; c.font = `italic 600 ${190 * u}px ${SERIF}`; c.textAlign = 'center'; c.fillText(L === 'fr' ? '«' : '“', bw / 2 - 2 * u, P + M + (L === 'fr' ? 110 : 160) * u);
+    [0, 1, 2].forEach(i => { const y = H - P - M - 14 * u - i * 34 * u; c.beginPath(); c.moveTo(bw / 2, y - 11 * u); c.lineTo(bw / 2 + 11 * u, y); c.lineTo(bw / 2, y + 11 * u); c.lineTo(bw / 2 - 11 * u, y); c.closePath(); c.fill(); }); c.textAlign = 'left';
+    box.l = bw + (land ? 52 : 58) * u;
+  } else if (F === 'cadre') {
+    const a = 26 * u + M, b = 44 * u + M; c.strokeStyle = th.rule; c.lineWidth = 4 * u; c.strokeRect(a, a, W - 2 * a, H - 2 * a); c.lineWidth = 1.6 * u; c.strokeRect(b, b, W - 2 * b, H - 2 * b);
+    [[a, a], [W - a, a], [a, H - a], [W - a, H - a]].forEach(([x, y]) => { if (!th.photo) { c.fillStyle = th.bg[y > H / 2 ? th.bg.length - 1 : 0]; c.fillRect(x - 24 * u, y - 24 * u, 48 * u, 48 * u); } [[20, th.rule], [10, th.bg[0]], [5, th.rule]].forEach(([d, col]) => { d *= u; c.fillStyle = col; c.beginPath(); c.moveTo(x, y - d); c.lineTo(x + d, y); c.lineTo(x, y + d); c.lineTo(x - d, y); c.closePath(); c.fill(); }); });
+    al = 'center'; box = {l: b + 44 * u, r: W - b - 44 * u, t: b + (land ? 30 : 48) * u, b: H - b - (land ? 26 : 42) * u, orn: true};
   }
   quoteContent(c, W, H, u, q, o, pal, box, al, land);
   c.restore();
@@ -303,7 +430,7 @@ function quoteContent(c, W, H, u, q, o, th, box, al, land) {
   const fh = 66 * u, fy = box.b - fh;
   c.strokeStyle = th.frame; c.lineWidth = 1.5 * u; c.beginPath();
   if (ctr) { c.moveTo(mid - 120 * u, fy - 26 * u); c.lineTo(mid + 120 * u, fy - 26 * u); } else { c.moveTo(left, fy - 26 * u); c.lineTo(right, fy - 26 * u); }
-  c.stroke();
+  if (!box.sansTrait) c.stroke();
   const sub = ctr && o.url ? tr.sub + '  ·  ' + o.url : tr.sub;
   c.font = `800 ${31 * u}px ${SANS}`; const nw = c.measureText('SYX Africa').width; c.font = `500 ${19 * u}px ${SANS}`; const sw = c.measureText(sub).width;
   const gx = ctr ? mid - (fh + 18 * u + Math.max(nw, sw)) / 2 : left;
