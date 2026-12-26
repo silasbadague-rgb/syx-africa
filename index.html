@@ -1724,6 +1724,7 @@ body.lite .mur{display:none}body.lite .caf-m [data-k]{transition:none!important}
 @media(prefers-reduced-motion:reduce){.rb .rb-t .hot::before{animation:none}}
 
 /* confort sur téléphone : listes repliées, bouton vers les résultats, invitation discrète */
+.sx-f{display:flex;gap:10px;max-width:760px;margin:0 0 18px}.sx-f .si{flex:1;min-width:0;margin:0}.sx-f .btn{flex:none}#sx-info p{margin:0 0 14px;padding:10px 14px;border-left:3px solid #d99a2b;background:#fdf6e7;max-width:760px}#sx-tabs{margin:0 0 8px}#sx-tabs small,.sx-s h2 small,.sx-h small{font-weight:500;opacity:.7;font-size:.8em}.sx-p{display:flex;flex-wrap:wrap;gap:10px}.sx-p a{display:block;padding:12px 18px;margin:0 0 16px;border:1px solid #c9d6e8;border-radius:12px;background:#f3f7fc;text-decoration:none;color:var(--ink)}.sx-p a:hover{border-color:var(--navy)}.sx-p b{display:block;color:var(--navy);font-size:17px}.sx-p span{font-size:14px}.sx-s{margin:26px 0 34px}.sx-s h2{margin:0 0 10px;font-size:clamp(22px,2.6vw,28px)}.sx-h{margin:26px 0 4px;font-size:18px}.sx-n{margin:0 0 8px;font-size:15px}@media(max-width:560px){#sx-tabs{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:0 16px 6px;scrollbar-width:none}#sx-tabs .fb{flex:none}}
 .pli{display:none!important}.plus{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 20px;padding:18px 0 6px}.plus:empty{display:none}.plus p{flex:0 0 100%;max-width:none;margin:0;text-align:center;font-size:14.5px;color:#56637a}.plus .lnk{min-height:44px}
 .fgo,.ti-x{display:none}
 @media(max-width:820px){
@@ -3152,7 +3153,7 @@ body.lite .mur{display:none}body.lite .caf-m [data-k]{transition:none!important}
 <!-- ================= RECHERCHE ================= -->
 <section class="view" id="v-recherche">
  <div class="w pagehead"><h1><span class="fr">Résultats</span><span class="en">Results</span></h1><p class="dek" id="rq"></p></div>
- <div class="w sec"><ul class="list" id="results"></ul></div>
+ <div class="w sec"><form class="sx-f" id="sxf" role="search"><input class="si" id="sxq" type="search" aria-label="Rechercher / Search" autocomplete="off"><button class="btn" type="submit"><span class="fr">Rechercher</span><span class="en">Search</span></button></form><div id="sx-info" aria-live="polite"></div><div class="sx-p" id="sx-pages"></div><div class="fl" id="sx-tabs"></div><div id="results"></div></div>
 </section>
 
 <!-- ================= A PROPOS ================= -->
@@ -4548,7 +4549,9 @@ const T = v => Array.isArray(v) ? v[lang === 'en' ? 1 : 0] : v;
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pname = id => T((PAGES.find(p => p[0] === id) || HIDDEN.find(p => p[0] === id))[1]);
-const region = b => /Africa|Cameroon|Morocco|Egypt/.test(b.d[1]) ? 'Afrique' : /China|Korea/.test(b.d[1]) ? 'Asie' : /United States/.test(b.d[1]) ? 'Ameriques' : /Worldwide/.test(b.d[1]) ? 'Monde' : 'Europe';
+const REGP = {Europe: /Europe|France|United Kingdom|Belgium|Germany|Italy|Sweden|Switzerland|Luxembourg|Romania|Hungary|Spain|Portugal|Austria|Russia|Netherlands|Norway|Finland|Denmark|Ireland|Poland|Greece|Czech/, Asie: /China|Korea|Japan|T[uü]rk|Malaysia|Saudi|Hong Kong|Singapore|India|Qatar|Emirates|Taiwan|Indonesia|Thailand/, Ameriques: /Canada|United States|Brazil|Mexico|Argentina|Chile/, Monde: /worldwide|international|Host country|abroad|other countries|Australia|New Zealand|online/i};
+/* une bourse peut concerner plusieurs régions (Royaume-Uni et Malaisie, par exemple) */
+const enReg = (b, r) => { const d = b.d[1] || ''; return r === 'Afrique' ? /Africa/.test(d) || PAYS.some(p => p[0] !== 'XX' && p[1][1].length > 3 && d.includes(p[1][1].replace('Ivory Coast', "Côte d'Ivoire"))) : !!REGP[r] && REGP[r].test(d); };
 const extLink = (u, label) => u ? `<a class="go" href="${esc(u)}" target="_blank" rel="noopener">${esc(label)} →</a>` : '';
 const ICONS = {cap:'<path d="M12 4 2 9l10 5 10-5-10-5Zm-6 7.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5l-6 3-6-3Z"/>', school:'<path d="M12 3 2 8h20L12 3ZM4 10v8h3v-8H4Zm6.5 0v8h3v-8h-3ZM17 10v8h3v-8h-3ZM2 20h20v2H2v-2Z"/>', bag:'<path d="M9 4h6a2 2 0 0 1 2 2v1h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h3V6a2 2 0 0 1 2-2Zm0 3h6V6H9v1Z"/>', book:'<path d="M4 4h6a3 3 0 0 1 2 1 3 3 0 0 1 2-1h6v15h-6a2 2 0 0 0-2 2 2 2 0 0 0-2-2H4V4Z"/>', star:'<path d="m12 2 3 6.5 7 .8-5.2 4.8 1.5 6.9L12 17.5 5.7 21l1.5-6.9L2 9.3l7-.8L12 2Z"/>', chart:'<path d="M3 20h18v2H3v-2Zm2-3 5-6 4 3 5-7 1.6 1.2-6.2 8.6-4-3L6.6 18.3 5 17Z"/>', leaf:'<path d="M20 3c-9 0-15 4-15 11 0 2 .6 3.6 1.5 5L4 21.5 5.5 23 8 20.5c1.4.9 3 1.5 5 1.5 7 0 9-8 7-19Zm-9 13-2-2c3-4 6-6 9-7-3 2-5 5-7 9Z"/>', globe:'<path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 9h-3a15 15 0 0 0-1.3-5.6A8 8 0 0 1 18.9 11ZM12 4.1c.9 1.2 1.8 3.5 2 6.9h-4c.2-3.4 1.1-5.7 2-6.9ZM9.4 5.4A15 15 0 0 0 8.1 11h-3a8 8 0 0 1 4.3-5.6ZM5.1 13h3a15 15 0 0 0 1.3 5.6A8 8 0 0 1 5.1 13Zm6.9 6.9c-.9-1.2-1.8-3.5-2-6.9h4c-.2 3.4-1.1 5.7-2 6.9Zm2.6-1.3a15 15 0 0 0 1.3-5.6h3a8 8 0 0 1-4.3 5.6Z"/>', news:'<path d="M3 4h15v14a2 2 0 0 0 2 2H5a2 2 0 0 1-2-2V4Zm3 3v4h9V7H6Zm0 6v2h9v-2H6Zm14-5h2v10a2 2 0 0 1-4 0V8h2Z"/>'};
 const PALETTE = ['#102653', '#13508f', '#1d6aa5', '#0e5c6b', '#2b4c7e', '#174a5a', '#3a5a98', '#0f6e8c'];
@@ -4616,8 +4619,8 @@ const drawEcoles = () => {
   $('#eville').innerHTML = `<option value="">${en ? 'All cities' : 'Toutes les villes'}</option>` + villes.map(v => `<option${v === eVille ? ' selected' : ''}>${esc(v)}</option>`).join('');
   $('#edom').innerHTML = [['Tous', ['Tous', 'All']], ...Object.entries(EDOMS)].map(([c, l]) => `<button type="button" class="fb" aria-pressed="${eDom === c}" data-ed="${c}">${esc(l[k])} <small>${c === 'Tous' ? inT.length : inT.filter(e => e.doms.includes(c)).length}</small></button>`).join('');
   $('#eadm').innerHTML = [['Tous', ['Tous', 'All']], ...Object.entries(EADM)].map(([c, l]) => `<button type="button" class="fb" aria-pressed="${eAdm === c}" data-ea="${c}">${esc(l[k])}</button>`).join('');
-  const q = norm(eQ);
-  const L = inT.filter(e => (eType === 'Tous' || e.type === eType) && (eDom === 'Tous' || e.doms.includes(eDom)) && (eAdm === 'Tous' || e.adm.includes(eAdm)) && (!eVille || e.ville.startsWith(eVille)) && (!q || norm([T(e.n), T(e.l), T(e.t), e.ville, (e.f && e.f.tutelle) || ''].join(' ')).includes(q)));
+  const sx = eOnly ? null : sxFiltre(eQ, 'ecole');
+  const L = inT.filter(e => (eType === 'Tous' || e.type === eType) && (eDom === 'Tous' || e.doms.includes(eDom)) && (eAdm === 'Tous' || e.adm.includes(eAdm)) && (!eVille || e.ville.startsWith(eVille)) && (!sx || sx.has(e))); if (sx) L.sort((a, b) => sx.get(a) - sx.get(b));
   if (eOnly) { L.length = 0; L.push(eOnly); }
   $('#enb').textContent = L.length + (en ? (L.length > 1 ? ' schools' : ' school') : (L.length > 1 ? ' établissements' : ' établissement'));
   box.innerHTML = L.length ? L.map(sRow).join('') : `<li class="row"><div></div><div><p>${en ? 'No school matches these filters.' : 'Aucun établissement ne correspond à ces filtres.'}</p></div></li>`;
@@ -4792,8 +4795,8 @@ const drawBourses = () => {
   $('#fniv').innerHTML = Object.keys(NIVEAUX).map(n => `<button type="button" class="fb" aria-pressed="${n === niveau}" data-n="${n}">${esc(T(NIVEAUX[n]))}</button>`).join('');
   $('#fdom').innerHTML = Object.keys(DOMS).map(n => `<button type="button" class="fb" aria-pressed="${n === bdom}" data-d="${n}">${esc(T(DOMS[n]))}</button>`).join('');
   $('#freg').innerHTML = Object.keys(UI2.regs).map(n => `<button type="button" class="fb" aria-pressed="${n === reg}" data-r="${n}">${esc(T(UI2.regs[n]))}</button>`).join('');
-  const q = $('#q').value.trim().toLowerCase();
-  const l0 = BOURSES.filter(b => (niveau === 'Tous' || b.niv.includes(niveau)) && (reg === 'Tous' || region(b) === reg) && (!pays || !b.pays || b.pays.includes(pays)) && (bdom === 'Tous' || b.dom.includes('*') || b.dom.includes(bdom)) && (!q || [b.n, b.d, b.p, b.t].flat().join(' ').toLowerCase().includes(q))).filter(b => !pays || !b.px || !b.px.includes(pays)), nf = l0.filter(b => b.closed).length, l = (bFerm ? l0 : l0.filter(b => !b.closed)).sort((a, b) => (!!a.closed - !!b.closed) || (bdom === 'Tous' ? 0 : a.dom.includes('*') - b.dom.includes('*')) || bTri(a, b));
+  const q = $('#q').value.trim().toLowerCase(), sx = sxFiltre(q, 'bourse');
+  const l0 = BOURSES.filter(b => (niveau === 'Tous' || b.niv.includes(niveau)) && (reg === 'Tous' || enReg(b, reg)) && (!pays || !b.pays || b.pays.includes(pays)) && (bdom === 'Tous' || b.dom.includes('*') || b.dom.includes(bdom)) && (!sx || sx.has(b))).filter(b => !pays || !b.px || !b.px.includes(pays)), nf = l0.filter(b => b.closed).length, l = (bFerm ? l0 : l0.filter(b => !b.closed)).sort((a, b) => (!!a.closed - !!b.closed) || (sx && !a.closed && !b.closed ? sx.get(a) - sx.get(b) : 0) || (bdom === 'Tous' ? 0 : a.dom.includes('*') - b.dom.includes('*')) || bTri(a, b));
   let bf = $('#bferm'); if (!bf) { bf = document.createElement('p'); bf.id = 'bferm'; $('#list-bourses').after(bf); bf.addEventListener('click', e => { if (e.target.closest('button')) { bFerm = !bFerm; drawBourses(); } }); }
   bf.innerHTML = nf ? `<button type="button" class="fb" aria-pressed="${bFerm}">${bFerm ? (lang === 'en' ? 'Hide closed calls' : 'Cacher les appels terminés') : (lang === 'en' ? `Show ${nf} closed call${nf > 1 ? 's' : ''}` : `Voir ${nf} appel${nf > 1 ? 's' : ''} terminé${nf > 1 ? 's' : ''}`)}</button>` : '';
   $('#list-bourses').innerHTML = l.map(bRow).join('') || `<li class="row"><p>${T(UI2.rnone)}</p></li>`;
@@ -4804,20 +4807,243 @@ const drawF = () => {
   const tags = ['Tous', ...new Set(FORMATIONS.map(f => f.tag[0]))];
   $('#ftag').innerHTML = tags.map(n => `<button type="button" class="fb" aria-pressed="${n === ftag}" data-f="${esc(n)}">${esc(n === 'Tous' ? T(NIVEAUX.Tous) : T(FORMATIONS.find(f => f.tag[0] === n).tag))}</button>`).join('');
   $('#flang').innerHTML = [['Tous', ['Toutes', 'All']], ['FR', ['Français', 'French']], ['EN', ['Anglais', 'English']]].map(([k, n]) => `<button type="button" class="fb" aria-pressed="${k === flang}" data-l="${k}">${esc(T(n))}</button>`).join('');
-  const q = $('#qf').value.trim().toLowerCase();
-  const l = FORMATIONS.filter(f => (ftag === 'Tous' || f.tag[0] === ftag) && (flang === 'Tous' || (f.lg || '').includes(flang)) && (!q || [f.n, f.t, f.tag].flat().join(' ').toLowerCase().includes(q)));
+  const q = $('#qf').value.trim().toLowerCase(), sx = sxFiltre(q, 'formation');
+  const l = FORMATIONS.filter(f => (ftag === 'Tous' || f.tag[0] === ftag) && (flang === 'Tous' || (f.lg || '').includes(flang)) && (!sx || sx.has(f))); if (sx) l.sort((a, b) => sx.get(a) - sx.get(b));
   $('#list-formations').innerHTML = l.map(fRow).join('') || `<li class="row"><p>${T(UI2.rnone)}</p></li>`;
   $('#nbf').textContent = l.length + T(UI2.n);
 };
 const norm = t => String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
-const ALLR = () => [...BOURSES.filter(b => !b.closed).map(b => [bRow(b), [b.n, b.d, b.p, b.t, b.niv].flat().join(' ') + ' bourse scholarship']), ...FORMATIONS.map(f => [fRow(f), [f.n, f.t, f.tag].flat().join(' ') + ' formation cours course']), ...EMPLOIS.map(e => [eRow(e), [e.n, e.t, e.tag].flat().join(' ') + ' emploi stage job internship']), ...EMPLOYEURS.map(e => [empRow(e), [e.n, e.t, ESECT[e.s] || '', (e.pays || []).map(c => paysName(c)).flat()].flat().join(' ') + ' employeur recrutement emploi stage employer job internship']), ...CONCOURS.map(c => [cRow(c), [c.n, c.t].flat().join(' ') + ' concours prix competition']), ...ECOLES.map(e => [sRow(e), [e.n, e.t, e.l].flat().join(' ') + ' ecole universite school university']), ...[...Object.values(MORE).flat(), ...RESEAUX].flatMap(g => (g.items || []).map(([n, l, t, u]) => [row({cat: T(l), title: T(n), fr: Array.isArray(n) ? n[0] : n, url: u && u[0] !== '#' ? u : '', desc: T(t)}), [n, l, t].flat().join(' ')]))];
-const drawSearch = () => {
-  const w = norm(gquery).split(/[^a-z0-9]+/).filter(x => x.length > 2);
-  const r = ALLR().map(x => [x[0], w.filter(k => norm(x[1]).includes(k)).length]).filter(x => x[1]).sort((a, b) => b[1] - a[1]);
-  $('#rq').textContent = T(UI2.rq) + gquery + ' · ' + r.length + T(UI2.n);
-  syxLog('recherche', gquery, r.length);
-  $('#results').innerHTML = r.map(x => x[0]).join('') || `<li class="row"><p>${T(UI2.rnone)} <a href="#assistant">${pname('assistant')} →</a></p></li>`;
+/* ===== Recherche du site =====
+   1. on lit la demande : type (bourse, stage, école…), niveau, pays, domaine, puis les mots restants ; les petits mots (je, une, liée…) sont ignorés
+   2. chaque fiche doit répondre à TOUT ce qui est demandé ; g vaut 1 si elle y répond directement, 2 si elle reste possible (bourse ouverte à tous les domaines, offre ouverte à toute l'Afrique…)
+   3. les résultats sont rangés par rubrique, les plus proches d'abord */
+const sxN = t => ' ' + norm(t).replace(/œ/g, 'oe').replace(/[^a-z0-9]+/g, ' ').trim() + ' ';
+/* « le programme finance des études » ou « aide financière » ne parlent pas de la finance comme domaine */
+const sxNet = t => t.replace(/ (?:l |aides?|secours|soutiens?|appuis?|appui|apports?|moyens|besoins?|difficultes) financier(?:e?s?)(?= )/g, ' ').replace(/ financial (?:aid|support|assistance|help|need|needs|means|board)(?= )/g, ' ')
+  .replace(/ (?!en |la |de |d |of |in |the )([a-z0-9]+) finance (?=(?:a|au|aux|entierement|integralement|chaque|jusqu|le|la|les|l|un|une|des|du|tous|toutes|tout|ses|son|leur|leurs|environ|plusieurs|douze|\d+) )/g, ' $1 ')
+  .replace(/ (?:african|islamic|asian) development bank(?= )| world bank(?= )| banques? (?:mondiale|africaine|islamique|ouest africaine|centrale)(?= )| (?:compte|carte|releve|frais|virement)s? bancaires?(?= )/g, ' ');
+const SX_STOP = new Set(('je j tu il elle on nous vous ils me m te t se s mon ma mes ton ta tes son sa ses notre nos votre vos leur leurs le la les l un une des du de d au aux a et ou o en y dans par pour sur sous avec sans chez vers entre comme que qu qui quoi quel quelle quels quelles dont ce c cet cette ces ca cela est es suis sont etre etait ai as avez ont avoir fait faire faut peut peux peuvent veux voudrais voudrait aimerais souhaite souhaiterais besoin cherche cherches cherchons chercher recherche recherches rechercher trouve trouver trouvez montre montrer montrez donne donner donnez moi toi lui affiche voir veuillez svp stp merci bonjour bonsoir salut liee lie lies liees lien liens rapport concernant concerne concernent relatif relative sujet propos domaine domaines secteur secteurs filiere filieres specialite option niveau mot cle tres bien plus moins tout tous toute toutes meilleur meilleure meilleurs meilleures bon bonne liste comment ou quand combien aussi encore actuellement ouvert ouverte ouverts ouvertes disponible disponibles possible opportunite opportunites offre offres programme programmes appel appels candidature candidatures postuler gratuit gratuite gratuits gratuites complete completes complet financee finance_ etudiant etudiants etudiante jeune jeunes africain africaine africains africaines afrique africa etude etudes etudier faculte ' +
+  'i am is are was be been my your our their the an of in on at to for with without from by and or not this that these those it its as do does did can could would should want wanted need looking look find search searching show give me please hello hi related about regarding field fields sector best good list any all some more what which who how where when open available opportunity opportunities offer offers program programs programme call calls apply application free full fully funded student students young african study studies studying').split(' '));
+const SX_TYPES = [
+  ['bourse', /^(bourses?|boursiers?|scholarships?|financements?|fundings?|grants?|bursary|bursaries)$/], ['stage', /^(stages?|stagiaires?|internships?|interns?|trainees?)$/],
+  ['emploi', /^(emplois?|travail|travailler|jobs?|recrutements?|recrute|recrutent|postes?|embauche|vacancy|vacancies|employeurs?|employers?|hiring)$/], ['formation', /^(formations?|cours|courses?|certificats?|certifications?|certificates?|mooc|moocs|tutoriels?)$/],
+  ['concours', /^(concours|competitions?|prix|prizes?|challenges?|awards?)$/], ['ecole', /^(ecoles?|universites?|instituts?|facultes?|schools?|university|universities|colleges?|campus)$/], ['guide', /^(guides?|modeles?|conseils?|templates?|tips)$/], ['news', /^(actualites?|actus?|nouvelles|articles?|news)$/]];
+const SX_VERS = {bourse: ['bourse', 'fellow'], stage: ['offre', 'emploi'], emploi: ['offre', 'emploi'], formation: ['formation', 'ecole'], concours: ['concours', 'ecole', 'entre', 'agri'], ecole: ['ecole'], guide: ['guide'], news: ['news']};
+const SX_NIV = [['Licence', /^(licences?|bachelors?|undergraduate|l1|l2|l3|bts|dut)$/], ['Master', /^(masters?|msc|m1|m2|mastere|postgraduate|mba)$/], ['Doctorat', /^(doctorats?|doctorants?|doctorante|doctoral|doctorales?|doctoraux|phd|theses?|doctorate)$/], ['Lycée', /^(lycees?|lyceens?|lyceenne|bacheliers?|secondary)$/], ['Leadership', /^(leadership|fellowships?)$/]];
+/* Domaines : q = mots tapés, d = mots qui le prouvent dans une fiche, b = domaine des bourses (B : le domaine entier s'y rapporte), e = domaine des écoles, E de même */
+const SX_TH = [
+  {k: 'finance', n: ['finance', 'finance'], q: 'financ(e|es|ier|iere|iers|ieres|ial)|banques?|bancaires?|banking|bank|banks|actuari[a-z]*|assurances?|assureurs?|insurance|comptab[a-z]*|comptes|accounting|accountants?|audit|auditeurs?|fiscal(ite)?|trading|traders?|microfinance|fintech|investissements?|tresorerie', d: 'finances?|financier|financiere|financiers|financial|bancaires?|banques?|banking|banks?|actuari[a-z]*|comptab[a-z]*|accounting|accountancy|microfinance|fintech|fiscalite|audit|assurances|insurers?', b: 'eco', B: 1, e: 'eco'},
+  {k: 'economie', n: ['économie', 'economics'], q: 'economi(e|es|que|ques|cs|c|st|sts|ste|stes)|econom(y|etrie|etrics)|macroeconomie|microeconomie', d: 'economie|economiste?s?|economics|economists?|econometri[a-z]*|macroeconomi[a-z]*|sciences economiques', b: 'eco', B: 1, e: 'eco'},
+  {k: 'gestion', n: ['gestion et commerce', 'business and management'], q: 'gestion|gestionnaires?|management|managers?|business|commerce|commercial(e|es)?|commerciaux|marketing|rh|ventes?|sales|entreprises?|administration des affaires', d: 'gestion|management|commerce|commercial(?:e|es)?|commerciaux|marketing|mba|business|ressources humaines|human resources', b: 'eco', B: 1, e: 'eco', E: 1},
+  {k: 'stat', n: ['statistique et données', 'statistics and data'], q: 'statisti[a-z]*|stats?|data|donnees|demograph[a-z]*|datascience|big', d: 'statisti[a-z]*|data|demograph[a-z]*', b: 'sci', e: 'eco'},
+  {k: 'maths', n: ['mathématiques', 'mathematics'], q: 'math[a-z]*', d: 'math[a-z]*', b: 'sci'},
+  {k: 'info', n: ['informatique et numérique', 'computing and digital'], q: 'informatiques?|informaticiens?|numeriques?|digital|digitale|programm(ation|eur|eurs|ing|er)|developpeurs?|developer|coding|code|codage|logiciels?|software|computers?|computing|cyber[a-z]*|ia|ai|intelligence|artificielle|artificial|robotique|robotics|web|reseaux|cloud|tech|it', d: 'informatiques?|informaticiens?|numeriques?|digital|programmation|programming|developpeurs?|developpement web|developers?|logiciels?|software|computers?|computing|cyber[a-z]*|ia|ai|intelligence artificielle|artificial intelligence|machine learning|robotique|robotics|data science|cloud|telecoms?|telecommunications?|python', b: 'sci', e: 'num', E: 1},
+  {k: 'inge', n: ['ingénierie', 'engineering'], q: 'ingenier(ie|ies)|ingenieurs?|engineering|engineers?|genie|btp|mecanique|mechanical|electricite|electrique|electronique|electrical|electronics|electrotechnique|construction|batiment|aeronautique|aerospatiale?|aviation|polytechnique|industriel(le)?|topographie|hydraulique', d: 'ingenier[a-z]*|ingenieurs?|engineer[a-z]*|genie|btp|mecanique|mechanical|electricite|electrique|electronique|electrical|electronics|batiment|aeronautique|aerospace|polytechni[a-z]*|travaux publics|civil', b: 'sci', B: 1, e: 'inge', E: 1},
+  {k: 'energie', n: ['énergie et mines', 'energy and mining'], q: 'energ[a-z]*|petrol[a-z]*|oil|gaz|gas|solaires?|solar|mines|miniere?s?|mining|geolog[a-z]*|renouvelables?|renewable', d: 'energ(?:ie|ies|etique|etiques|y)|petrol[a-z]*|oil|gaz|gas|solaires?|solar|mines|minier|miniere|miniers|minieres|mining|geolog[a-z]*|geoscien[a-z]*|renouvelables?', b: 'sci', e: 'inge'},
+  {k: 'sciences', n: ['sciences', 'science'], q: 'sciences?|scientifiques?|scientific|physique|physics|chimie|chemistry|biologie|biology|biotechnolog[a-z]*|astronomie|espace|space|stem', d: 'sciences|science|scientifiques?|physique|physics|chimie|chemistry|biologie|biology|biotechnolog[a-z]*|spatiale?|space', b: 'sci', B: 1},
+  {k: 'sante', n: ['santé', 'health'], q: 'sante|medecin[a-z]*|medica[a-z]*|health|healthcare|pharmac[a-z]*|infirmi[a-z]*|nurs[a-z]*|sage|femmes?_|dentaires?|dentist[a-z]*|veterinaires?|epidemiolog[a-z]*|hopital|hopitaux|chirurgi[a-z]*|kinesitherap[a-z]*|nutrition|medicine|doctors?', d: 'sante|medecine|medical[a-z]*|medicine|health|pharmac[a-z]*|infirmi[a-z]*|nursing|sages? femmes?|dentaire|epidemiolog[a-z]*|hopita[a-z]*|biomedical[a-z]*', b: 'sante', B: 1, e: 'sante', E: 1},
+  {k: 'agri', n: ['agriculture', 'agriculture'], q: 'agri[a-z]*|agro[a-z]*|elevages?|eleveurs?|peche|halieutique|livestock|farm[a-z]*|foret|foresterie|cultures?|maraich[a-z]*|avicultur[a-z]*|pisciculture|rural[a-z]*|semences?', d: 'agri(?!pour)[a-z]*|agro[a-z]*|elevages?|livestock|farm[a-z]*|peche|halieutique|foresterie|forestry|aviculture|pisciculture|rural(?:e|es)?', b: 'agri', B: 1, e: 'agri', E: 1},
+  {k: 'env', n: ['environnement et climat', 'environment and climate'], q: 'environnement[a-z]*|environment[a-z]*|ecolog[a-z]*|climat[a-z]*|climate|nature|biodiversite|biodiversity|durables?|sustainab[a-z]*|eau|eaux|water|dechets', d: 'environnement(?:ale?s?|aux)?|environment(?:al)?|ecologi[a-z]*|ecology|climat(?:iques?)?|climate|biodiversit[a-z]*|developpement durable|sustainab[a-z]*|eau|water', b: 'agri', e: 'agri'},
+  {k: 'droit', n: ['droit', 'law'], q: 'droits?|juridiques?|juristes?|avocats?|magistrat[a-z]*|law|lawyers?|legal|notaires?|justice', d: 'droit|juridiques?|juristes?|avocats?|magistrat[a-z]*|law|legal|sciences juridiques', b: 'dev', e: 'droit', E: 1},
+  {k: 'pol', n: ['politique, développement et relations internationales', 'policy, development and international relations'], q: 'politiques?|politics|policy|policies|diplomat[a-z]*|diploma(cy)|relations|internationales?|international|humanitaires?|humanitarian|ong|ngo|ngos|gouvernance|governance|geopolitique|developpement|development|publique', d: 'politiques?|political|policy|diplomat[a-z]*|relations internationales|international relations|humanitaires?|humanitarian|ong|ngos?|gouvernance|governance|etudes du developpement|development studies|developpement (?:economique|international|humain|social|local)|(?:economic|international|human|social) development', b: 'dev', B: 1, e: 'droit'},
+  {k: 'ens', n: ['enseignement', 'teaching'], q: 'enseign[a-z]*|professeurs?|prof|profs|education|pedagogi[a-z]*|teach[a-z]*|instituteurs?', d: 'enseignants?|enseignement|professeurs?|pedagogi[a-z]*|teach(?:er|ers|ing)|sciences de l education|ecole normale', b: '-', e: 'ens', E: 1},
+  {k: 'com', n: ['communication et journalisme', 'communication and journalism'], q: 'communications?|journalis[a-z]*|medias?|audiovisuel|presse|redaction|cinema|film|publicite', d: 'communication|journalis[a-z]*|medias?|audiovisuel|cinema|radio|publicite', b: '-', e: 'lettres'},
+  {k: 'arts', n: ['arts et design', 'arts and design'], q: 'arts?|artistes?|artists?|design|designers?|graphisme|graphiste|mode|musique|music|architecture|architectes?|beaux|photographie|danse|theatre|couture|stylisme', d: 'arts|artisti[a-z]*|artistes?|design|graphi(?:sme|ste|stes|c)|musique|music|architecture|photographie|danse|theatre|couture|stylisme|beaux arts', b: '-', e: 'lettres'},
+  {k: 'langues', n: ['langues et lettres', 'languages and humanities'], q: 'langues?|languages?|lettres|litterature|literature|histoire|history|philosophie|philosophy|traduction|traducteurs?|interprete|sociologi[a-z]*|psychologi[a-z]*|psychology|geographie|linguisti[a-z]*', d: 'langues|languages?|litterature|literature|histoire|history|philosoph[a-z]*|traduct[a-z]*|sociologi[a-z]*|psycholog[a-z]*|geographie|linguisti[a-z]*|sciences humaines|humanities', b: '-', e: 'lettres', E: 1},
+  {k: 'tour', n: ['tourisme et hôtellerie', 'tourism and hospitality'], q: 'touris[a-z]*|hotel[a-z]*|restauration|cuisine|cuisiniers?|hospitality|patisserie', d: 'touris[a-z]*|hotel[a-z]*|restauration|cuisine|hospitality|patisserie', b: '-'},
+  {k: 'log', n: ['transport et logistique', 'transport and logistics'], q: 'logisti[a-z]*|transports?|supply|maritimes?|portuaires?|transit|douanes?', d: 'logisti[a-z]*|transports?|supply chain|maritimes?|portuaires?|douanes?', b: '-'},
+  {k: 'entre', n: ['entrepreneuriat', 'entrepreneurship'], q: 'entrepreneur[a-z]*|entreprendre|startups?|start|incubat[a-z]*|porteurs?', d: 'entrepreneur[a-z]*|entreprendre|startups?|start ups?|incubat[a-z]*|jeunes entreprises|business plan', b: '-'},
+  {k: 'fem', N: 1, n: ['femmes et filles', 'women and girls'], q: 'femmes?|filles?|women|woman|girls?|feminin[a-z]*', d: 'femmes?|filles|women|girls|feminin[a-z]*|chercheuses', b: '-'}
+].map(t => { t.gen = new RegExp('^(?:' + ({finance: 'financ.*|banqu.*|bank.*|bancaires?', economie: 'econom.*|economi.*', gestion: 'gestion.*|manag.*|business|entreprises?', stat: 'stat.*|data|donnees|big', maths: 'math.*', info: 'informati.*|numerique.*|digital.*|tech|it|comput.*', inge: 'ingeni.*|engineer.*|genie', energie: 'energ.*', sciences: 'scien.*|stem', sante: 'sante|health.*', agri: 'agri.*|cultures?|farm.*|rural.*', droit: 'droits?|juridi.*|law|legal|juristes?', pol: 'politi.*|polic.*|relations|internationa.*|publique|developpement|development', ens: 'enseign.*|education|teach.*', com: 'communication.*|medias?', langues: 'langues?|languages?|lettres', arts: 'arts?|beaux'}[t.k] || '.*') + ')$'); t.rq = new RegExp('^(?:' + t.q + ')$'); t.rd = new RegExp(' (?:' + t.d + ') '); return t; });
+/* mots composés : ils comptent pour un seul mot */
+const SX_LOC = [['banque mondiale', 'world bank'], ['banque africaine', 'african development bank'], ['banque centrale', 'central bank'], ['nations unies', 'united nations'], ['union africaine', 'african union'], ['union europeenne', 'european union'], ['lettre de motivation', 'motivation letter', 'cover letter'], ['mot de passe', 'password'], ['date limite', 'deadline'], ['test de langue', 'language test'], ['carte de visite']];
+const SX_LTH = [[/ intelligence artificielle | artificial intelligence /g, 'info'], [/ (?:data science|science des donnees|big data) /g, 'stat'], [/ (?:relations internationales|international relations|sciences? politiques?|sciences? po|politiques? publiques?) /g, 'pol'], [/ ressources humaines | human resources /g, 'gestion'], [/ (?:genie civil|civil engineering|travaux publics|genie [a-z]+) /g, 'inge'], [/ developpement (?:web|mobile|informatique|logiciel) /g, 'info'], [/ developpement durable /g, 'env'], [/ (?:sages? femmes?|sante publique|public health) /g, 'sante'], [/ beaux arts /g, 'arts'], [/ (?:mathematiques? financieres?|economie et finance) /g, 'finance'], [/ sciences? economiques? /g, 'economie']];
+const SX_ADJ = [['CA', /^canadien/], ['FR', /^francais/], ['DE', /^allemand/], ['BE', /^belge/], ['CH', /^suisse/], ['CN', /^chinois/], ['JP', /^japonais/], ['RU', /^russe/], ['TR', /^tur(c|que|cs|ques)$/], ['HU', /^hongrois/], ['KR', /^coreen/], ['US', /^americain/], ['GB', /^britannique/], ['IT', /^italien/], ['ES', /^espagnol/], ['SE', /^suedois/]];
+const SX_VILLE = [['GB', / (?:londres|london|oxford|cambridge|ecosse|scotland|grande bretagne|uk) /], ['US', / (?:etats unis d amerique|harvard|yale) /]];
+const SX_REG = [['Europe', / europe(?:enne|en|an)?s? /], ['Asie', / asi(?:e|a|atique|an) /], ['Ameriques', / ameriques?(?: du nord| latine| du sud)? | americas? /]];
+/* rubriques du site proposées en raccourci */
+const SX_PG = {bourses: 'bourses scholarships', ecoles: 'ecoles universites schools', emplois: 'emplois stages volontariat jobs internships', formations: 'formations cours certificats courses', concours: 'concours prix competitions', entreprendre: 'entreprendre entrepreneuriat business startup creer entreprise financement projet', agriculture: 'agriculture elevage agricole ferme subvention', guides: 'guides cv curriculum lettre motivation entretien modele recommandation interview cover letter', ressources: 'faq questions lexique linkedin reseaux definition', assistant: 'assistant ia chatbot question', premium: 'premium abonnement payant accompagnement relecture subscription', apropos: 'a propos fondateur equipe silas syx about', contact: 'contact contacter whatsapp email ecrire', aide: 'aide help visite guidee', bachelier: 'bachelier bac apres baccalaureat', calendrier: 'calendrier concours dates exam', agenda: 'agenda journees portes ouvertes salon forum evenements events', compte: 'compte connexion connecter mot passe inscription login account password profil', favoris: 'favoris enregistres saved', candidatures: 'candidatures suivi suivre tracker applications', gagnants: 'gagnants lettres cv exemples winning', ambassadeurs: 'ambassadeurs ambassadeur ambassador parrainage', alertes: 'alertes alerte notifications alerts rappel', filieres: 'filieres orientation metier metiers test choisir conseiller career quiz', etranger: 'etranger visa partir voyage logement abroad passeport', eligibilite: 'eligibilite eligible conditions diagnostic droit_', sponsors: 'sponsors partenaires partners', 'devenir-sponsor': 'sponsor partenaire devenir', actualites: 'actualites news actus', confidentialite: 'confidentialite donnees privacy cookies', signaler: 'signaler probleme erreur arnaque report scam', verification: 'verification fiabilite verifions', pays: 'pays carte country'};
+const sxPG = () => Object.keys(SX_PG).filter(id => PAGES.concat(HIDDEN).some(p => p[0] === id) && document.getElementById('v-' + id));
+const sxStem = w => w.length > 4 ? w.replace(/aux$/, 'al').replace(/[sx]$/, '') : w;
+let SXC = null, SXEV = null, SXFE = null, sxLast = null;
+const sxPays = () => PAYS.filter(p => p[0] !== 'XX' && p[0] !== 'AUTRE').flatMap(([c, n]) => n.map(x => [c, sxN(x)])).concat([['CI', ' cote d ivoire '], ['CD', ' rdc '], ['CG', ' congo brazzaville '], ['CD', ' congo kinshasa '], ['CF', ' rca '], ['CF', ' centrafrique ']]).filter(x => x[1].length > 4).sort((a, b) => b[1].length - a[1].length);
+const sxDist = (a, b, m) => { if (Math.abs(a.length - b.length) > m) return 9; let p = [...Array(b.length + 1).keys()], pp = null; for (let i = 1; i <= a.length; i++) { const c = [i]; for (let j = 1; j <= b.length; j++) { c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] !== b[j - 1])); if (pp && i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) c[j] = Math.min(c[j], pp[j - 2] + 1); } pp = p; p = c; } return p[b.length]; };
+const SX_SUR = 'finance banque comptabilite assurance actuariat economie gestion commerce marketing management statistique mathematiques informatique numerique programmation developpeur cybersecurite intelligence artificielle ingenierie ingenieur mecanique electricite construction petrole energie physique chimie biologie sciences sante medecine medical pharmacie infirmier agriculture agronomie elevage environnement climat ecologie droit juridique avocat politique diplomatie humanitaire developpement enseignement professeur education communication journalisme design architecture musique langues litterature histoire philosophie psychologie sociologie traduction tourisme hotellerie restauration logistique transport entrepreneuriat femmes bourse bourses stage stages emploi emplois formation formations concours ecole universite licence master doctorat premium assistant contact ambassadeur orientation motivation entretien engineering medicine business accounting computer education teaching scholarship internship university'.split(' ');
+/* lecture de la demande */
+const sxLire = (q, seul) => {
+  const Q = {types: [], niv: [], cc: [], xc: [], reg: '', th: [], mots: [], loc: [], sauf: [], corr: []};
+  let t = sxN(q);
+  const prend = re => { const m = t.match(re); if (m) t = t.replace(re, '  ').replace(/ +/g, ' '); return m; };
+  const th = (k, w) => { const x = SX_TH.find(z => z.k === k); let y = Q.th.find(z => z.x === x); if (!y) Q.th.push(y = {x, w: []}); if (w) y.w.push(w); };
+  for (const L of SX_LOC) for (const l of L) if (prend(new RegExp(' ' + l + ' '))) { Q.loc.push(L); break; }
+  for (const [c, n] of sxPays()) if (t.includes(n)) { t = t.replace(n, ' '); if (!Q.cc.includes(c)) Q.cc.push(c); }
+  for (const x of XPAYS) if (x[1].some(w => { const n = sxN(w); if (t.includes(n)) { t = t.replace(n, ' '); return true; } return false; })) Q.xc.push(x);
+  for (const [c, re] of SX_VILLE) { const m = t.match(re); if (m) { const x = XPAYS.find(z => z[0] === c); if (x && /uk|bretagne|unis/.test(m[0])) { prend(re); Q.xc.push(x); } } }
+  for (const [r, re] of SX_REG) if (!Q.reg && prend(re)) Q.reg = r;
+  for (const [re, k] of SX_LTH) t = t.replace(re, m => { th(k, m.trim()); return ' '; });
+  t = t.replace(/ temps (plein|partiel) | en ligne | a distance | online /g, ' ');
+  const mots = t.trim().split(' ').filter(Boolean), aBourse = seul === 'bourse' || mots.some(w => SX_TYPES[0][1].test(w));
+  const lis = w => {
+    if ((SX_STOP.has(w) && !(w === 'ai' && lang === 'en')) || /^20\d\d$/.test(w) || (w.length < 2)) return true;
+    const ty = SX_TYPES.find(x => x[1].test(w)); if (ty) { if (!Q.types.includes(ty[0])) Q.types.push(ty[0]); return true; }
+    const nv = SX_NIV.find(x => x[1].test(w)); if (nv) { if (w === 'mba') th('gestion', 'mba'); if (!Q.niv.includes(nv[0])) Q.niv.push(nv[0]); return true; }
+    for (const [a, c] of Object.entries(PADJ)) if (w.startsWith(a) && w.length <= a.length + 3) { if (!Q.cc.includes(c)) Q.cc.push(c); return true; }
+    if (aBourse) { const a = SX_ADJ.find(x => x[1].test(w)), x = a && XPAYS.find(z => z[0] === a[0]); if (x) { Q.xc.push(x); return true; } }
+    const k = SX_TH.find(x => x.rq.test(w)); if (k) { th(k.k, w); return true; }
+    return false;
+  };
+  mots.forEach(w => { if (!lis(w)) Q.mots.push(w); });
+  /* faute de frappe : le mot n'existe dans aucune fiche, on prend le mot le plus proche */
+  const V = sxIndex().voc, PG = new Set(Object.values(SX_PG).join(' ').split(' ').map(sxStem));
+  Q.mots = Q.mots.filter(w => {
+    if (w.length < 5 || V.has(sxStem(w)) || PG.has(sxStem(w)) || [...V].some(v => v.startsWith(w))) return true;
+    const m = w.length > 7 ? 2 : 1; let best = null, bd = m + 1;
+    for (const v of [...SX_SUR, ...sxPays().map(p => p[1].trim()), ...XPAYS.flatMap(x => x[1])]) { const d = v[0] === w[0] || w.length > 7 ? sxDist(w, v, m) : 9; if (d < bd) { bd = d; best = v; } }
+    if (!best) for (const v of V) { if (v.length < 5 || v[0] !== w[0]) continue; const d = sxDist(sxStem(w), v, 1); if (d < 2) { best = v; break; } }
+    if (!best) return true;
+    Q.corr.push([w, best]);
+    const pc = sxPays().find(p => p[1].trim() === best), px = XPAYS.find(x => x[1].includes(best));
+    if (pc) Q.cc.push(pc[0]); else if (px) Q.xc.push(px); else if (!lis(best)) { Q.mots.push(best); }
+    return false;
+  });
+  /* « bourse » l'emporte sur « université » ou « programme » écrits à côté ; « école de commerce » reste une école */
+  if (Q.types.includes('bourse')) { if (Q.types.includes('ecole')) Q.types = Q.types.filter(x => x !== 'ecole'); if (Q.types.includes('formation')) Q.types = Q.types.filter(x => x !== 'formation'); }
+  if (Q.types.includes('guide') && Q.types.length > 1) Q.types = Q.types.filter(x => x !== 'guide');
+  if (Q.th.length > 1 && Q.th.some(x => x.x.k === 'sciences') ) Q.th = Q.th.filter(x => x.x.k !== 'sciences');
+  Q.vide = !(Q.types.length || Q.niv.length || Q.cc.length || Q.xc.length || Q.reg || Q.th.length || Q.mots.length || Q.loc.length);
+  return Q;
 };
+/* toutes les fiches du site, préparées une fois */
+const sxIndex = () => {
+  const cle = [lang, BOURSES.length, ecState, ECOLES.length, OFFRES.length, FORMATIONS.length, NEWS.length, EMPLOYEURS.length, AGRIOPP.length, CONCOURS.length, dataOk, ORFIL ? 1 : 0, SXEV ? 1 : 0, SXFE ? 1 : 0].join('|');
+  if (SXC && SXC.cle === cle) return SXC;
+  const en = lang === 'en', D = [], two = v => [v].flat().join(' ');
+  const sans = t => en ? t : t.replace(/ ai(?= )/g, ''), add = (k, o, h, ti, tx, x) => { const T0 = sans(sxNet(sxN(two(ti)))), X0 = sans(sxNet(sxN(two(tx)))); D.push(Object.assign({k, o, h, T: T0, X: X0, br: sxN(two(ti) + ' ' + two(tx))}, x)); };
+  const lien = (t, c, d, href, ic, at) => `<li class="row rb ec">${lgBox('', ic)}<div><h3><a href="${esc(href)}"${at || ''}>${esc(t)}</a></h3><div class="rb-l"><span>${esc(c)}</span></div><p>${esc(d)}</p></div></li>`;
+  const court = t => { t = String(t || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(); return t.length > 190 ? t.slice(0, 190).replace(/\s\S*$/, '') + '…' : t; };
+  BOURSES.forEach(b => { add('bourse', b, () => bRow(b), b.n, [b.d, b.p, T(b.t)].flat(), {dom: b.dom || ['*'], niv: b.niv, pays: b.pays || null, px: b.px, de: sxN(two(b.d)), cl: !!b.closed}); });
+  ECOLES.forEach(e => add('ecole', e, () => sRow(e), e.n, [e.l, T(e.t), e.ville, (e.f && e.f.tutelle) || ''].flat(), {ec: e.doms || [], li: sxN(two(e.l) + ' ' + e.ville), pays: [e.pays], conc: (e.adm || []).includes('concours')}));
+  OFFRES.forEach(o => { if (!o.dl || daysTo(o.dl) >= 0) add('offre', o, () => oCard(o), o.n, [o.org, T(o.c)], {pays: (o.pays || []).length ? o.pays : null, st: o.ty === 'stage'}); });
+  EMPLOYEURS.forEach(e => add('emploi', e, () => empRow(e), [e.n, two(ESECT[e.s] || '')], T(e.t), {pays: (e.pays || []).length ? e.pays : null}));
+  EMPLOIS.forEach(e => add('emploi', e, () => eRow(e), e.n, [T(e.t), two(e.tag)], {pays: null}));
+  FORMATIONS.forEach(f => add('formation', f, () => fRow(f), [f.n, two(f.tag), f.tag[0] === 'Langues' ? (two(f.t).match(/anglais|english|français|allemand|german|espagnol/gi) || []).join(' ') : ''], T(f.t), {pays: null}));
+  CONCOURS.forEach(c => add('concours', c, () => cRow(c), c.n, T(c.t), {pays: null}));
+  AGRIOPP.forEach(a => { if (!a.dl || daysTo(a.dl) >= 0) add('agri', a, () => aCard(a), a.n, [a.org, T(a.c), 'agriculture'], {pays: (a.pays || []).length ? a.pays : null}); });
+  const M = {emplois: 'emploi', ecoles: 'ecole', formations: 'formation', concours: 'concours', entreprendre: 'entre', agriculture: 'agri'};
+  const grp2 = (k, gs, ic) => gs.forEach(g => (g.items || []).forEach(([n, l, t, u]) => add(k, n, () => u && u[0] === '#' ? lien(T(n), T(l), T(t), u, ic) : row({cat: T(l), title: T(n), fr: Array.isArray(n) ? n[0] : n, url: u || '', desc: T(t), ic}), n, [T(l), T(t), T(g.h)], {pays: null})));
+  Object.keys(MORE).forEach(k => grp2(M[k] || 'entre', MORE[k], {emplois: 'bag', ecoles: 'school', formations: 'book', concours: 'star', entreprendre: 'chart', agriculture: 'leaf'}[k]));
+  ENTRE.forEach(([n, t, u]) => add('entre', n, () => row({title: T(n), fr: Array.isArray(n) ? n[0] : n, url: u, desc: T(t), ic: 'chart'}), n, T(t), {pays: null}));
+  AGRI.forEach(([n, t, u]) => add('agri', n, () => row({title: T(n), fr: Array.isArray(n) ? n[0] : n, url: u, desc: T(t), ic: 'leaf'}), n, [T(t), 'agriculture'], {pays: null}));
+  grp2('fellow', FELLOWS, 'star'); grp2('etranger', ETRANGER, 'globe'); grp2('guide', RESEAUX, 'globe');
+  (ORFIL || []).forEach(f => { const e = en && SXFE && SXFE[f.id], s = (e && e.sous) || f.sous || []; add('filiere', f, () => lien((e && e.nom) || f.nom, en ? 'Field of study' : 'Filière', (e && e.acc) || f.acc, '#filiere-' + f.id, 'book'), [f.nom, (e && e.nom) || '', ...s.map(x => x.n)], s.map(x => x.met || ''), {pays: null}); });
+  GUIDES.forEach((g, i) => add('guide', g, () => lien(T(g.t), en ? 'Practical guide' : 'Guide pratique', court(T(g.b)), '#guides', 'book', ` data-g="${i}"`), g.t, '', {pays: null}));
+  FAQ.forEach(([q, r]) => add('guide', q, () => lien(T(q), en ? 'Frequently asked question' : 'Question fréquente', T(r), '#ressources', 'book'), q, '', {pays: null}));
+  NEWS.forEach(n => add('news', n, () => row({ic: 'globe', cat: T(n[0]) + ', ' + n[4], title: T(n[2]), fr: n[2][0], url: n[5], desc: T(n[3])}), [n[2], n[1]].flat(), T(n[3]), {pays: (n[7] || []).length ? n[7] : null, dt: n[8] || ''}));
+  const auj = new Date().toISOString().slice(0, 10);
+  (SXEV || []).forEach(v => { if (v.date && (v.date_fin || v.date) < auj) return; const l = [v.nom_fr, v.nom_en || v.nom_fr]; add('event', v, () => row({ic: 'star', cat: [v.date ? fmtDate(v.date) : v.jour ? (en ? 'Every year on ' + (+v.jour.slice(3)) + ' ' + MOISL[+v.jour.slice(0, 2) - 1][1] : 'Chaque année, le ' + (+v.jour.slice(3)) + ' ' + MOISL[+v.jour.slice(0, 2) - 1][0].toLowerCase()) : ''].join(''), title: T(l), fr: l[0], url: v.lien || '', desc: (en && v.texte_en) || v.texte_fr || ''}), l, (en && v.texte_en) || v.texte_fr || '', {pays: v.pays ? [v.pays].flat() : null}); });
+  const voc = new Set(); D.forEach(d => (d.br).split(' ').forEach(w => { if (w.length > 3) voc.add(sxStem(w)); }));
+  return SXC = {cle, D, voc};
+};
+const SX_AL = {ia: 'ia|ai|intelligence artificielle|artificial intelligence|machine learning', banque: 'banques?|bancaires?|bank[a-z]*', pharmacie: 'pharma[a-z]*', infirmier: 'infirmi[a-z]*|nurs[a-z]*', infirmiere: 'infirmi[a-z]*|nurs[a-z]*', programmation: 'programm(?:ation|ing|eurs?)|developpeurs?|developers?|developpement web|python|cod(?:e|ing)', developpeur: 'developpeurs?|developers?|programm(?:ation|ing)|developpement web', medecin: 'medecin[a-z]*|medic[a-z]*', medecine: 'medecin[a-z]*|medic(?:al|ine|aux|ale)[a-z]*', design: 'design[a-z]*|graphi(?:c|sme|ste|que)', rh: 'ressources humaines|human resources|rh', petrole: 'petrol[a-z]*|oil', assurance: 'assurances?|assureurs?|insur[a-z]*|actuari[a-z]*', marketing: 'marketing'};
+SX_AL.ai = SX_AL['intelligence artificielle'] = SX_AL['artificial intelligence'] = SX_AL.ia; SX_AL.banques = SX_AL.bank = SX_AL.banking = SX_AL.bancaire = SX_AL.banque;
+/* racine d'un mot de domaine : comptable et comptabilité, mécanique et mécanicien */
+const sxRac = w => new RegExp(' (?:' + (SX_AL[w] || (/ /.test(w) ? w : w.length < 6 ? sxStem(w) + '[a-z]{0,3}' : w.slice(0, Math.max(6, w.length - 4)) + '[a-z]*')) + ') ');
+const sxMot = w => { const s = sxStem(w).replace(/[^a-z0-9]/g, ''); return w.length < 4 ? new RegExp(' ' + s + ' ') : new RegExp(' ' + s + '[a-z]{0,3} '); };
+/* note d'une fiche : null si elle ne répond pas à la demande */
+const sxNote = (d, Q, o) => {
+  let s = 0, g = 1, dur = 0, fort = 1;
+  if (Q.types.length && !o.types) { if (!Q.types.some(t => SX_VERS[t].includes(d.k))) return null; if (Q.types.includes('concours') && d.k === 'ecole' && !d.conc) return null; if (Q.types.includes('formation') && !Q.types.includes('ecole') && d.k === 'ecole' && !(Q.cc.length)) return null; if (Q.types.includes('stage') && !Q.types.includes('emploi')) { if (d.k === 'offre' && !d.st && !/ (?:stages?|stagiaires?|internships?) /.test(d.T)) return null; if (d.st || / (?:stages?|stagiaires?|internships?) /.test(d.T + d.X)) s += 5; else if (d.k === 'emploi') g = 2; } }
+  if (Q.niv.length) {
+    if (d.k === 'bourse') { if (!Q.niv.some(n => d.niv.includes(n))) return null; dur++; s += 3 - Math.min(2, d.niv.length - 1); if (Q.niv.some(n => ({Licence: / licences?| bachelor/, Master: / masters? /, Doctorat: / doctora| phd| these/}[n] || / leadership | fellow/).test(d.T))) s += 6; }
+    else if (d.k === 'fellow' ? Q.niv.includes('Leadership') : Q.niv.some(n => ({Licence: / licences? | bachelors? /, Master: / masters? | msc /, Doctorat: / doctora[a-z]* | phd /, Leadership: / leadership /}[n] || / lycee[a-z]* | bachelier[a-z]* /).test(d.T + d.X))) s += 3;
+    else if (!Q.types.length || d.k !== 'ecole') return null;
+  }
+  if (Q.xc.length) { const ok = Q.xc.some(x => x[1].concat(x[2]).some(w => { const n = sxN(w); return (d.de || d.br).includes(n) || (d.k === 'bourse' && d.T.includes(n)); })); if (!ok) return null; dur++; s += 6; }
+  if (Q.cc.length) {
+    const noms = Q.cc.flatMap(c => paysName(c).map(sxN)), ici = d.k === 'bourse' ? noms.some(n => (d.de + d.T).includes(n)) || (d.pays && d.pays.length <= 9 && Q.cc.some(c => d.pays.includes(c))) : d.pays ? Q.cc.some(c => d.pays.includes(c)) : noms.some(n => (d.T + d.X).includes(n));
+    const veut = d.k === 'bourse' && Q.th.length;
+    if (ici) { dur++; s += 8 + (d.pays && d.pays.length === 1 ? 3 : 0); } else if ((d.k === 'bourse' && (!d.pays || Q.cc.some(c => d.pays.includes(c))) && !(d.px && Q.cc.some(c => d.px.includes(c)))) || (['offre', 'agri', 'formation', 'fellow'].includes(d.k) && !d.pays && (Q.types.length || Q.th.length))) { if (!veut) g = 3; } else return null;
+  }
+  if (Q.reg) { if (d.k === 'bourse') { if (!enReg(d.o, Q.reg)) return null; dur++; } else if (!SX_REG.find(r => r[0] === Q.reg)[1].test(d.T + d.X)) return null; else dur++; }
+  for (const {x, w} of Q.th) {
+    const dT = x.rd.test(d.T), dX = x.rd.test(d.X), all = d.k === 'bourse' && d.dom.includes('*'), spec = d.k === 'bourse' && !all && d.dom.includes(x.b);
+    if (d.k === 'bourse') {
+      if (dT || (dX && !all && (x.b === '-' || spec)) || (x.B && spec && d.dom.length <= 2 && d.dom[0] === x.b)) s += dT ? 12 : dX ? 7 : 3; else if ((all || spec) && !x.N) { g = 3; s += dX ? 3 : 0; } else return null;
+    } else if (d.k === 'ecole') {
+      if (dT || dX || (x.E && d.ec && d.ec.includes(x.e))) s += dT ? 12 : dX ? 7 : 3; else if (d.ec && d.ec.includes(x.e)) g = Math.max(g, 2); else return null;
+    } else if (dT) s += 12; else if (x.k === 'agri' && d.k === 'agri') s += 3; else if (dX && !['guide', 'event'].includes(d.k)) { s += 5; if (d.k !== 'formation') g = Math.max(g, 2); } else return null;
+    w.forEach(m => { const p = sxRac(m), pT = p.test(d.T), pX = !pT && p.test(d.X); if (pT) s += 8; else if (pX) s += 4; else if (!x.gen.test(m)) { fort = 0; g = Math.max(g, 2); } }); dur++;
+  }
+  let rate = 0;
+  for (const L of Q.loc) { if (L.some(l => d.br.includes(' ' + l + ' '))) { s += L.some(l => sxN(two0(d)).includes(' ' + l + ' ')) ? 14 : 8; dur++; } else rate++; }
+  for (const w of Q.mots) { const r = sxMot(w); if (r.test(d.T)) { s += 12 + (d.T.trim().split(' ')[0] === w ? 3 : 0); dur++; } else if (d.li && r.test(d.li)) { s += 9; dur++; } else if (r.test(d.br)) { s += 4; dur++; fort = 0; } else rate++; }
+  if (rate > (o.rate || 0) || (o.rate && rate === Q.mots.length + Q.loc.length && !Q.th.length && !Q.cc.length && !Q.xc.length)) return null;
+  s -= rate * 5;
+  /* une demande qui ne contient qu'un niveau (« master ») ne doit pas ramener tout le site */
+  if (!dur && !Q.types.length) return Q.niv.length && s >= 3 && ({Licence: / licence/, Master: / master/, Doctorat: / doctorat| phd/, Leadership: / leadership/, 'Lycée': / lycee| bachelier/})[Q.niv[0]].test(d.T) ? {s, g, fort} : null;
+  if (d.cl) return g === 1 ? {s, g: 4, fort} : null;
+  return {s, g, fort};
+};
+const two0 = d => [d.o && d.o.n !== undefined ? d.o.n : Array.isArray(d.o) ? d.o[2] || d.o : d.o].flat().filter(x => typeof x === 'string').join(' ');
+const sxCherche = Q => {
+  const {D} = sxIndex(), tour = o => { const l = D.map((d, i) => [d, sxNote(d, Q, o), i]).filter(x => x[1]); if (l.some(x => x[1].fort && x[1].g !== 3)) l.forEach(x => { if (!x[1].fort) { if (x[1].g === 1) x[1].g = 2; else if (x[1].g === 4) x[1].g = 0; } }); return l.filter(x => x[1].g); };
+  let r = Q.vide ? [] : tour({}), proche = '';
+  if (Q.types.length && r.length && !r.some(x => x[1].g < 4) && !Q.mots.length && !Q.loc.length && (Q.th.length || Q.cc.length || Q.xc.length)) { const v = new Set(r.map(x => x[0])); r = r.concat(tour({types: 1}).filter(x => !v.has(x[0]))); }
+  if (!r.length && !Q.vide && Q.mots.length + Q.loc.length > 1) for (let k = 1; k < Q.mots.length + Q.loc.length && !r.length; k++) { r = tour({rate: k}); if (r.length) proche = 'mots'; }
+  if (!r.length && !Q.vide && Q.mots.length + Q.loc.length && (Q.th.length || Q.cc.length || Q.xc.length)) { r = tour({rate: 99}); if (r.length) proche = 'mots'; }
+  if (!r.length && !Q.vide && Q.types.length && (Q.th.length || Q.mots.length || Q.loc.length || Q.cc.length || Q.xc.length)) { r = tour({types: 1}); if (r.length) proche = 'type'; }
+  const seul = d => d.k === 'bourse' && d.pays && d.pays.length < 4 ? 1 : 0, bon = b => b.k === 'bourse' ? (bOuv(b.o) ? 1 : 0) : 0;
+  r.sort((a, b) => a[1].g - b[1].g || (a[1].g === 3 && !Q.cc.length ? seul(a[0]) - seul(b[0]) : 0) || b[1].s - a[1].s || bon(b[0]) - bon(a[0]) || (a[0].k === 'news' && b[0].k === 'news' ? b[0].dt.localeCompare(a[0].dt) : 0) || (a[0].k === 'bourse' && b[0].k === 'bourse' ? bTri(a[0].o, b[0].o) : a[2] - b[2]));
+  /* un même site présenté pays par pays n'apparaît qu'une fois */
+  const vu = new Set(); r = r.filter(([d]) => { if (['bourse', 'ecole', 'offre', 'filiere'].includes(d.k)) return true; const c = d.k + sxN(T(d.o && d.o.n !== undefined ? d.o.n : d.o && d.o.nom_fr ? d.o.nom_fr : d.k === 'news' ? d.o[2] : d.o)); return !vu.has(c) && vu.add(c); });
+  return {r, proche};
+};
+/* listes des pages Bourses, Formations et Écoles : même lecture de la demande */
+const sxFiltre = (q, type) => {
+  if (!q || norm(q).trim().length < 2) return null;
+  const Q = sxLire(q, type); Q.types = [type]; if (Q.vide) return null; const {r} = sxCherche(Q), l = r.filter(x => x[0].k === type), haut = Math.min(...l.map(x => x[1].g)), un = l.filter(x => x[1].g === haut || x[1].g === 4);
+  /* mot en cours de frappe : on accepte le début d'un mot */
+  if (!un.length) { const m = sxN(q).trimEnd(); return new Map(sxIndex().D.filter(d => d.k === type && d.br.includes(m)).map((d, i) => [d.o, i])); }
+  return new Map(un.map((x, i) => [x[0].o, i]));
+};
+const SX_SEC = {bourse: ['Bourses', 'Scholarships'], ecole: ['Écoles et universités', 'Schools and universities'], offre: ['Offres de stage et d’emploi', 'Internship and job offers'], emploi: ['Employeurs et sites d’emploi', 'Employers and job sites'], formation: ['Formations gratuites', 'Free courses'], concours: ['Concours et prix', 'Competitions and prizes'], fellow: ['Programmes de leadership', 'Leadership programmes'], agri: ['Opportunités agricoles', 'Agricultural opportunities'], entre: ['Entreprendre', 'Business'], filiere: ['Choisir sa filière', 'Choose your field'], guide: ['Guides et conseils', 'Guides and advice'], etranger: ['Partir à l’étranger', 'Going abroad'], news: ['Actualités', 'News'], event: ['Journées et événements', 'Days and events']};
+let sxTab = 'tout', sxPour = '';
+const drawSearch = () => {
+  if (ecState === 0) needEcoles();
+  if (!ORFIL) loadOrFil().then(() => { if (ORFIL && gquery) drawSearch(); });
+  if (lang === 'en' && !SXFE && isHosted()) { SXFE = {}; fetch('data/filieres-en.json').then(r => r.json()).then(j => { SXFE = j.filieres || {}; SXC = null; if (gquery) drawSearch(); }).catch(() => {}); }
+  if (!SXEV) { SXEV = []; if (isHosted()) fetch('data/evenements.json', {cache: 'no-cache'}).then(r => r.json()).then(j => { SXEV = j.liste || []; SXC = null; if (gquery) drawSearch(); }).catch(() => {}); }
+  if (sxPour !== gquery) { sxPour = gquery; sxTab = 'tout'; }
+  const en = lang === 'en', Q = sxLire(gquery), {r, proche} = sxCherche(Q), S = {};
+  r.forEach(([d, n]) => { (S[d.k] = S[d.k] || [[], [], [], []])[n.g - 1].push([d, n]); });
+  /* rubriques du site : « premium », « lettre de motivation », « mot de passe »… */
+  const libre = sxN(gquery).trim().split(' ').filter(w => w.length > 1 && !SX_STOP.has(w));
+  const pg = libre.length && libre.length < 5 ? sxPG().map(id => { const k = SX_PG[id].split(' '), n = libre.filter(w => k.some(x => sxStem(x) === sxStem(w))).length; return [id, n]; }).filter(x => x[1] && x[1] >= libre.length - (libre.length > 2 ? 1 : 0)).sort((a, b) => b[1] - a[1]).slice(0, 3).map(x => x[0]) : [];
+  const forts = Q.types.flatMap(t => SX_VERS[t]);
+  const haut = k => { const l = S[k].find(x => x.length); return (S[k][0].length ? 100 : 0) + l[0][1].s + (forts[0] === k ? 1000 : forts.includes(k) ? 500 : 0) + (k === 'guide' && pg.includes('guides') ? 200 : 0) - (k === 'news' ? 60 : k === 'event' ? 70 : k === 'guide' ? 5 : 0); };
+  const ord = Object.keys(S).sort((a, b) => haut(b) - haut(a) || Object.keys(SX_SEC).indexOf(a) - Object.keys(SX_SEC).indexOf(b)), nb = k => S[k][0].length || S[k][1].length || S[k][2].length, N = r.filter(x => x[1].g < 4).length, N1 = r.filter(x => x[1].g === 1).length;
+  if (sxTab !== 'tout' && !S[sxTab]) sxTab = 'tout';
+  const cpt = (n, a, b) => n + ' ' + (n > 1 ? b : a);
+  $('#rq').textContent = T(UI2.rq) + gquery + ' · ' + (N1 && N > N1 ? (en ? `${cpt(N1, 'direct result', 'direct results')} and ${N - N1} related` : `${cpt(N1, 'résultat direct', 'résultats directs')} et ${cpt(N - N1, 'autre piste', 'autres pistes')}`) : N ? cpt(N, en ? 'result' : 'résultat', en ? 'results' : 'résultats') : pg.length ? cpt(pg.length, en ? 'section of the site' : 'rubrique du site', en ? 'sections of the site' : 'rubriques du site') : r.length ? (en ? 'no open call' : 'aucun appel ouvert') : en ? 'no result' : 'aucun résultat');
+  if (ecState === 2 || ecState === 3) syxLog('recherche', gquery, N + pg.length);
+  const inp = $('#sxq'); if (inp && document.activeElement !== inp) inp.value = gquery;
+  const nomTh = Q.th.map(x => T(x.x.n)).join(', '), nomP = [...Q.cc.map(c => T(paysName(c))), ...Q.xc.map(x => T(x[2]))].join(', ');
+  const pres = k => k === 'bourse' ? (Q.th.length ? (en ? 'Scholarships in a related field' : 'Bourses dans un domaine proche') : (en ? 'Other scholarships that mention it' : 'Autres bourses qui en parlent')) : k === 'ecole' ? (Q.th.length ? (en ? 'Other schools in a related field' : 'Autres écoles d’un domaine proche') : (en ? 'Other schools that mention it' : 'Autres écoles qui en parlent')) : k === 'emploi' && Q.types.length ? (en ? 'Other employers to contact' : 'Autres employeurs à contacter') : (en ? 'Also related' : 'Autres résultats qui en parlent');
+  const suite = k => k === 'bourse' ? (Q.th.length ? (en ? 'Scholarships open to several or all fields' : 'Bourses ouvertes à plusieurs domaines ou à tous') : (en ? `Other scholarships that also accept candidates from: ${nomP}` : `Autres bourses qui acceptent aussi les candidats de ce pays : ${nomP}`)) : (en ? 'Open across Africa' : 'Ouvert dans toute l’Afrique');
+  const noteS = k => k === 'bourse' && Q.th.length ? `<p class="muted sx-n">${en ? `They are not specialised in ${nomTh}. Check on the official page that your field is accepted.` : `Elles ne sont pas spécialisées en ${nomTh}. Vérifiez sur la page officielle que votre domaine est accepté.`}</p>` : '';
+  const mot = [];
+  if (Q.corr.length) mot.push(Q.corr.map(([a, b]) => en ? `“${esc(a)}” was not found, so we searched for “${esc(b)}”.` : `« ${esc(a)} » est introuvable, nous avons cherché « ${esc(b)} ».`).join(' '));
+  if (proche === 'mots') mot.push(en ? 'Nothing matches all your words. Here are the closest results.' : 'Aucune fiche ne réunit tous vos mots. Voici les plus proches.');
+  if (proche === 'type') mot.push(en ? 'Nothing of that exact type. Here is what the site has on this subject.' : 'Rien de ce type exact pour le moment. Voici ce que le site propose sur ce sujet.');
+  $('#sx-info').innerHTML = mot.map(m => `<p>${m}</p>`).join('');
+  $('#sx-tabs').innerHTML = ord.length > 1 ? [['tout', en ? 'All' : 'Tout', ''], ...ord.map(k => [k, T(SX_SEC[k]), nb(k)])].map(([k, l, n]) => `<button type="button" class="fb" aria-pressed="${sxTab === k}" data-sx="${k}">${esc(l)} <small>${n}</small></button>`).join('') : '';
+  $('#sx-pages').innerHTML = pg.length && sxTab === 'tout' ? pg.map(id => `<a href="#${id}"><b>${esc(pname(id))}</b><span>${en ? 'Open this section' : 'Ouvrir cette rubrique'} →</span></a>`).join('') : '';
+  const box = $('#results'), vus = sxTab === 'tout' ? ord : [sxTab], deb = sxTab === 'tout' ? 5 : 12;
+  box.innerHTML = vus.map(k => `<section class="sx-s"><h2>${esc(T(SX_SEC[k]))} <small>${nb(k) || ''}</small></h2>${S[k].map((l, g) => !l.length ? '' : (g === 3 ? `<h3 class="sx-h">${en ? 'Closed for now' : 'Appels terminés pour le moment'} <small>${l.length}</small></h3><p class="muted sx-n">${en ? 'Many calls open again every year. Save them to follow the next one.' : 'Beaucoup d’appels rouvrent chaque année. Gardez la fiche pour suivre le prochain.'}</p>` : g === 1 ? (S[k][0].length ? `<h3 class="sx-h">${esc(pres(k))} <small>${l.length}</small></h3>` : '') : g ? `<h3 class="sx-h">${esc(suite(k))} <small>${l.length}</small></h3>${noteS(k)}` : '') + `<ul class="list" data-k="${k}" data-g2="${g}"></ul>`).join('')}</section>`).join('')
+    || (ecState === 1 ? `<p class="muted">${en ? 'Searching…' : 'Recherche en cours…'}</p>` : pg.length ? '' : `<div class="note"><p>${T(UI2.rnone)} <a href="#assistant">${pname('assistant')} →</a></p></div>`);
+  box.querySelectorAll('ul.list').forEach(ul => { const k = ul.dataset.k, l = S[k][+ul.dataset.g2], pas = +ul.dataset.g2 && sxTab === 'tout' && (S[k][0].length || +ul.dataset.g2 === 3) ? 3 : deb; ul.innerHTML = l.map(([d]) => { try { return d.h(); } catch (e) { return ''; } }).join(''); plie(ul, pas, 'r'); });
+};
+document.addEventListener('click', e => { const b = e.target.closest('[data-sx]'); if (!b) return; sxTab = b.dataset.sx; drawSearch(); const t = $('#sx-tabs'); if (t.getBoundingClientRect().top < 0) t.scrollIntoView({block: 'start'}); });
 
 /* ===== Questionnaire, pages pays, fellowships, pied de page ===== */
 const ELNIV = [["lycee",["Lycée ou baccalauréat","Secondary school"],["Licence"]],["lic1",["Licence en cours","Bachelor's in progress"],["Licence"]],["lic",["Licence obtenue","Bachelor's completed"],["Master","Leadership"]],["mas",["Master obtenu","Master's completed"],["Doctorat","Master","Leadership"]],["doc",["Doctorat","PhD"],["Doctorat","Leadership"]]];
@@ -5212,6 +5438,7 @@ $('#guides').addEventListener('click', async e => {
   catch (err) { $('#c' + i).textContent = T(UI.nocopy); }
 });
 $('#gs').addEventListener('submit', e => { e.preventDefault(); gquery = $('#gq').value.trim(); if (!gquery) return; drawSearch(); if (location.hash === '#recherche') route(); else location.hash = 'recherche'; });
+$('#sxf').addEventListener('submit', e => { e.preventDefault(); const v = $('#sxq').value.trim(); if (!v) return; gquery = v; $('#gq').value = v; $('#sxq').blur(); drawSearch(); route(false); });
 $('#f').addEventListener('submit', e => {
   e.preventDefault();
   const via = (e.submitter && e.submitter.dataset.via) || 'wa', msg = $('#f-msg').value.trim();
@@ -5920,7 +6147,7 @@ const drawHero = () => {
 $('#hs').addEventListener('submit', e => {
   e.preventDefault();
   const q = $('#hq').value.trim(), c = $('#hp').value;
-  if (q) { $('#gq').value = q; gquery = q; drawSearch(); if (location.hash === '#recherche') route(); else location.hash = 'recherche'; }
+  if (q) { const qp = c && !sxLire(q).cc.length ? q + ' ' + T(paysName(c)) : q; $('#gq').value = qp; gquery = qp; drawSearch(); if (location.hash === '#recherche') route(); else location.hash = 'recherche'; }
   else if (c) { $('#cp-pays').value = c; drawPays(); if (location.hash === '#pays') route(); else location.hash = 'pays'; }
   else location.hash = 'bourses';
 });
