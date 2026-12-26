@@ -3196,22 +3196,78 @@
    ],
    "public_fr": "Étudiants africains candidats à un master de la KU Leuven",
    "public_en": "African students applying to a KU Leuven master's",
-   "texte_fr": "Cette bourse est réservée à des étudiants africains. Il faut envoyer un dossier complet de master avec l'annexe de bourse, puis enregistrer sa candidature en ligne.",
-   "texte_en": "This scholarship is reserved for African students. Submit a complete master's application with the scholarship annexe, then register your candidacy online.",
-   "lien": "https://www.kuleuven.be/scholarships/year/2027-2028/registration",
-   "periode_fr": "Clôture annoncée le 15 janvier 2027, à confirmer sur le site",
-   "periode_en": "Closing announced for 15 January 2027, to be confirmed on the website",
+   "texte_fr": "Une seule bourse : frais de scolarité supprimés et 4 000 euros pour tout le master. Il faut vivre en Afrique au moment du dossier et avoir passé le test d'anglais avant le 15 janvier. La même candidature vous inscrit aussi aux bourses Master Mind et Inspiring the Outstanding.",
+   "texte_en": "One award: tuition waived and €4,000 for the whole master's. You must live in Africa when you apply and have taken the English test before 15 January. The same application also enters you for the Master Mind and Inspiring the Outstanding scholarships.",
+   "lien": "https://www.kuleuven.be/scholarships/year/2027-2028/ku-leuven-scholarship-for-africa",
+   "periode_fr": "Jusqu'au 15 janvier 2027, 23 h 59",
+   "periode_en": "Until 15 January 2027, 11:59 pm",
    "domaines": [
     "*"
    ],
-   "financement": "v",
-   "pays_eligibles": [],
+   "financement": "p",
+   "pays_eligibles": [
+    "AO",
+    "BF",
+    "BI",
+    "BJ",
+    "BW",
+    "CD",
+    "CF",
+    "CG",
+    "CI",
+    "CM",
+    "CV",
+    "DJ",
+    "DZ",
+    "EG",
+    "ER",
+    "ET",
+    "GA",
+    "GH",
+    "GM",
+    "GN",
+    "GQ",
+    "GW",
+    "KE",
+    "KM",
+    "LR",
+    "LS",
+    "LY",
+    "MA",
+    "MG",
+    "ML",
+    "MR",
+    "MU",
+    "MW",
+    "MZ",
+    "NA",
+    "NE",
+    "NG",
+    "RW",
+    "SC",
+    "SD",
+    "SL",
+    "SN",
+    "SO",
+    "SS",
+    "ST",
+    "SZ",
+    "TD",
+    "TG",
+    "TN",
+    "TZ",
+    "UG",
+    "ZA",
+    "ZM",
+    "ZW"
+   ],
    "date_limite": "2027-01-15",
-   "lien_date_limite": "https://www.kuleuven.be/scholarships/year/2027-2028/registration",
+   "lien_date_limite": "https://www.kuleuven.be/scholarships/year/2027-2028/ku-leuven-scholarship-for-africa",
    "cloturee": false,
-   "mois_ouverture": 0,
-   "mois_cloture": 0,
-   "date_a_confirmer": true
+   "mois_ouverture": 10,
+   "mois_cloture": 1,
+   "pays_verifie_le": "2026-12-26",
+   "pays_source": "https://www.kuleuven.be/scholarships/year/2027-2028/ku-leuven-scholarship-for-africa"
   },
   {
    "nom": "Bourses Master Mind, Université d'Anvers",
@@ -3819,6 +3875,243 @@
    "cloturee": true,
    "mois_ouverture": 0,
    "mois_cloture": 11
+  },
+  {
+   "nom": "Doctorat à HEC Montréal, finance et économie appliquée",
+   "logo": "",
+   "destination_fr": "Canada",
+   "destination_en": "Canada",
+   "niveaux": [
+    "Doctorat"
+   ],
+   "public_fr": "Titulaires d'un master ou étudiants qui le finissent avant la fin août",
+   "public_en": "Holders of a master's, or students finishing one before the end of August",
+   "texte_fr": "Tous les admis sont financés : au moins 30 000 dollars canadiens par an pendant quatre ans, sans droits de scolarité. Restent à payer environ 1 900 dollars de frais par an et l'assurance santé. On peut entrer avec le français ou l'anglais. Le GRE, le GMAT ou le TAGE MAGE est conseillé, pas obligatoire.",
+   "texte_en": "Every admitted student is funded: at least CA$30,000 a year for four years, with tuition waived. You still pay about $1,900 a year in fees plus health insurance. French or English is accepted. The GRE, GMAT or TAGE MAGE is recommended, not required.",
+   "lien": "https://www.hec.ca/en/programs/phd/phd-finance",
+   "periode_fr": "Au plus tard le 5 janvier pour la rentrée d'automne",
+   "periode_en": "By 5 January for the autumn term",
+   "domaines": [
+    "eco"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "2027-01-05",
+   "lien_date_limite": "https://www.hec.ca/en/programs/phd/phd-finance",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 1
+  },
+  {
+   "nom": "Doctorat en économie, Université de Montréal",
+   "logo": "",
+   "destination_fr": "Canada",
+   "destination_en": "Canada",
+   "niveaux": [
+    "Doctorat"
+   ],
+   "public_fr": "Titulaires d'un master en économie ou équivalent, en français",
+   "public_en": "Holders of a master's in economics or equivalent, in French",
+   "texte_fr": "Un doctorat en français, avec beaucoup de mathématiques et de statistique. L'aide peut atteindre 20 000 dollars, selon le dossier. Attention : les droits pour étrangers dépassent 10 000 dollars par trimestre. Demandez la bourse d'exemption avant de vous engager.",
+   "texte_en": "A PhD taught in French, strong in mathematics and statistics. Support can reach $20,000, depending on your record. Take care: international tuition is over $10,000 a term. Ask about the exemption bursary before you commit.",
+   "lien": "https://admission.umontreal.ca/programmes/doctorat-en-sciences-economiques/",
+   "periode_fr": "Jusqu'au 1er février 2027",
+   "periode_en": "Until 1 February 2027",
+   "domaines": [
+    "eco",
+    "dev"
+   ],
+   "financement": "p",
+   "pays_eligibles": [],
+   "date_limite": "2027-02-01",
+   "lien_date_limite": "https://admission.umontreal.ca/programmes/doctorat-en-sciences-economiques/",
+   "cloturee": false,
+   "mois_ouverture": 8,
+   "mois_cloture": 2
+  },
+  {
+   "nom": "Doctorat à HEC Paris, finance, économie et gestion",
+   "logo": "",
+   "destination_fr": "France",
+   "destination_en": "France",
+   "niveaux": [
+    "Doctorat"
+   ],
+   "public_fr": "Candidats de toutes nationalités",
+   "public_en": "Applicants of any nationality",
+   "texte_fr": "Cinq ans financés : environ 26 000 euros par an et aucun frais de scolarité. Huit spécialités, dont la finance et l'économie. Tout est en anglais. Le GMAT ou le GRE est demandé, ainsi que 60 euros de frais de dossier.",
+   "texte_en": "Five funded years: about €26,000 a year and no tuition fees. Eight fields, including finance and economics. Everything is in English. A GMAT or GRE score is required, plus a €60 application fee.",
+   "lien": "https://www.hec.edu/en/phd-program/admissions",
+   "periode_fr": "Premier tour jusqu'au 4 janvier 2027, second tour du 8 janvier au 20 avril",
+   "periode_en": "First round until 4 January 2027, second round 8 January to 20 April",
+   "domaines": [
+    "eco"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "2027-04-20",
+   "lien_date_limite": "https://www.hec.edu/en/phd-program/admissions",
+   "cloturee": false,
+   "mois_ouverture": 7,
+   "mois_cloture": 4
+  },
+  {
+   "nom": "Doctorat en finance à l'INSEAD",
+   "logo": "",
+   "destination_fr": "France ou Singapour",
+   "destination_en": "France or Singapore",
+   "niveaux": [
+    "Doctorat"
+   ],
+   "public_fr": "Bons profils en économie, mathématiques, statistique ou finance",
+   "public_en": "Strong profiles in economics, mathematics, statistics or finance",
+   "texte_fr": "Un doctorat de cinq ans, à Fontainebleau ou à Singapour. L'école finance tous ses doctorants jusqu'au diplôme. Une expérience de recherche aide, mais elle n'est pas obligatoire.",
+   "texte_en": "A five-year PhD in Fontainebleau or Singapore. The school funds all its PhD students until they graduate. Research experience helps but is not required.",
+   "lien": "https://www.insead.edu/phd/academics-and-research/finance",
+   "periode_fr": "Jusqu'au 4 janvier 2027",
+   "periode_en": "Until 4 January 2027",
+   "domaines": [
+    "eco"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "2027-01-04",
+   "lien_date_limite": "https://www.insead.edu/phd/academics-and-research/finance",
+   "cloturee": false,
+   "mois_ouverture": 9,
+   "mois_cloture": 1
+  },
+  {
+   "nom": "Contrats doctoraux de l'Institut des Amériques",
+   "logo": "",
+   "destination_fr": "France",
+   "destination_en": "France",
+   "niveaux": [
+    "Doctorat"
+   ],
+   "public_fr": "Étudiants qui auront soutenu leur master 2 en juillet 2027 au plus tard, pas encore inscrits en thèse",
+   "public_en": "Students defending their master's by July 2027 at the latest, not yet enrolled in a PhD",
+   "texte_fr": "Quatre contrats salariés de trois ans pour une thèse sur les Amériques, dans une université française membre de l'institut. Le doctorant passe environ huit mois par an sur place, dans les Amériques.",
+   "texte_en": "Four salaried three-year contracts for a thesis on the Americas, at a French member university. The student spends about eight months a year on site in the Americas.",
+   "lien": "https://www.institutdesameriques.fr/agenda/appel-contrats-doctoraux-fleches-ida-2027-2030",
+   "periode_fr": "Jusqu'au 28 février 2027, 23 h, heure de Paris",
+   "periode_en": "Until 28 February 2027, 11 pm Paris time",
+   "domaines": [
+    "dev"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "2027-02-28",
+   "lien_date_limite": "https://www.institutdesameriques.fr/agenda/appel-contrats-doctoraux-fleches-ida-2027-2030",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 2
+  },
+  {
+   "nom": "Doctorat en économie, Université de Mannheim",
+   "logo": "",
+   "destination_fr": "Allemagne",
+   "destination_en": "Germany",
+   "niveaux": [
+    "Doctorat"
+   ],
+   "public_fr": "Étudiants à l'aise avec les méthodes quantitatives, toutes nationalités",
+   "public_en": "Students comfortable with quantitative methods, any nationality",
+   "texte_fr": "Une quinzaine de places par an, avec un financement garanti pendant tout le programme et aucun frais de scolarité. Les dossiers déposés avant le 15 janvier sont étudiés en premier, puis revus avec les autres après le 31 mars.",
+   "texte_en": "About fifteen places a year, with funding guaranteed for the whole programme and no tuition fees. Files sent before 15 January are reviewed first, then considered again with the others after 31 March.",
+   "lien": "https://www.uni-mannheim.de/gess/apply",
+   "periode_fr": "Premier examen le 15 janvier 2027, date finale le 31 mars 2027",
+   "periode_en": "Early review 15 January 2027, final deadline 31 March 2027",
+   "domaines": [
+    "eco",
+    "dev"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "2027-03-31",
+   "lien_date_limite": "https://www.uni-mannheim.de/gess/apply",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 3
+  },
+  {
+   "nom": "Doctorat en finance, École d'économie de Stockholm",
+   "logo": "",
+   "destination_fr": "Suède",
+   "destination_en": "Sweden",
+   "niveaux": [
+    "Doctorat"
+   ],
+   "public_fr": "Au moins une année de master en finance, économie ou autre domaine quantitatif",
+   "public_en": "At least one year of master's study in finance, economics or another quantitative field",
+   "texte_fr": "Les doctorants admis sont financés pendant tout le programme, environ 26 000 couronnes par mois, sans frais de scolarité. Le dossier est gratuit. Le GRE est obligatoire et le résultat doit être prêt à la date limite.",
+   "texte_en": "Admitted students are funded throughout, about SEK 26,000 a month, with no tuition fees. Applying is free. The GRE is required and your score must be ready by the deadline.",
+   "lien": "https://www.hhs.se/education/phd/finance/finance-application/",
+   "periode_fr": "Jusqu'au 15 janvier 2027, 23 h 59",
+   "periode_en": "Until 15 January 2027, 11:59 pm",
+   "domaines": [
+    "eco"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "2027-01-15",
+   "lien_date_limite": "https://www.hhs.se/education/phd/finance/finance-application/",
+   "cloturee": false,
+   "mois_ouverture": 12,
+   "mois_cloture": 1
+  },
+  {
+   "nom": "Doctorat en économie, Université de Stockholm",
+   "logo": "",
+   "destination_fr": "Suède",
+   "destination_en": "Sweden",
+   "niveaux": [
+    "Doctorat"
+   ],
+   "public_fr": "Diplômés en économie, toutes nationalités",
+   "public_en": "Economics graduates of any nationality",
+   "texte_fr": "La rentrée 2027 est ouverte. La page officielle donne les conditions de financement, les diplômes demandés et les tests acceptés. Lisez-la avant de préparer votre dossier.",
+   "texte_en": "Applications for 2027 are open. The official page sets out funding, required degrees and accepted tests. Read it before preparing your file.",
+   "lien": "https://www.su.se/english/divisions/department-of-economics/education/courses-and-programmes/applying-to-the-phd-programme-in-economics",
+   "periode_fr": "Jusqu'au 31 janvier 2027",
+   "periode_en": "Until 31 January 2027",
+   "domaines": [
+    "eco",
+    "dev"
+   ],
+   "financement": "v",
+   "pays_eligibles": [],
+   "date_limite": "2027-01-31",
+   "lien_date_limite": "https://www.su.se/english/divisions/department-of-economics/education/courses-and-programmes/applying-to-the-phd-programme-in-economics",
+   "cloturee": false,
+   "mois_ouverture": 12,
+   "mois_cloture": 1
+  },
+  {
+   "nom": "Bourses de doctorat de Hong Kong (HKPFS)",
+   "logo": "",
+   "destination_fr": "Hong Kong",
+   "destination_en": "Hong Kong",
+   "niveaux": [
+    "Doctorat"
+   ],
+   "public_fr": "Candidats de toutes nationalités qui commencent un doctorat",
+   "public_en": "Applicants of any nationality starting a PhD",
+   "texte_fr": "Quatre cents bourses par an, dans tous les domaines. Elles versaient 344 400 dollars de Hong Kong par an en 2026-2027, plus une aide aux voyages, jusqu'à trois ans.",
+   "texte_en": "Four hundred fellowships a year in every field. In 2026-27 they paid HK$344,400 a year plus a travel allowance, for up to three years.",
+   "lien": "https://www.ugc.edu.hk/eng/rgc/funding_opport/hkpfs/",
+   "periode_fr": "Appel clos le 1er décembre 2026, il ouvre le 1er septembre",
+   "periode_en": "Closed on 1 December 2026, it opens on 1 September",
+   "domaines": [
+    "*"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "",
+   "lien_date_limite": "",
+   "cloturee": true,
+   "mois_ouverture": 9,
+   "mois_cloture": 12
   }
  ]
 }
