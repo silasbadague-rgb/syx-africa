@@ -4,7 +4,7 @@
 // Rien ne permet de retrouver une personne : ni adresse IP, ni cookie, ni e-mail. L'appareil tire
 // un code au hasard, remplacé chaque jour, pour qu'une personne ne compte qu'une fois par jour.
 // Une visite n'est comptée que si un geste l'a confirmée et que rien n'indique un robot
-// (voir _robots.js, et la vue visites_comptees dans _base.js).
+// (voir _robots.js, et la vue visites_confirmees dans _base.js).
 // Sans base liée (variable DB), l'appel ne fait rien et le site fonctionne normalement.
 
 import {json, ensure, sha} from './_base.js';
@@ -55,10 +55,10 @@ export async function onRequestPost({request, env}) {
   const visiteur = (await sha(code + '|' + jour + '|' + (env.STATS_SEL || 'syx'))).slice(0, 16);
 
   await ensure(env.DB);
-  const ecrire = [env.DB.prepare(`INSERT INTO visiteurs (jour, visiteur, pays, humain, robot, serveur, vues) VALUES (?, ?, ?, ?, ?, ?, ?)
-    ON CONFLICT (jour, visiteur) DO UPDATE SET humain = MAX(humain, excluded.humain), vues = vues + excluded.vues,
+  const ecrire = [env.DB.prepare(`INSERT INTO visiteurs (jour, visiteur, pays, humain, robot, serveur, vues, derniere_vue) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+    ON CONFLICT (jour, visiteur) DO UPDATE SET humain = MAX(humain, excluded.humain), vues = vues + excluded.vues, derniere_vue = COALESCE(excluded.derniere_vue, derniere_vue),
       robot = COALESCE(robot, excluded.robot, CASE WHEN vues + excluded.vues > ${PAGES_MAX} THEN 'Rythme anormal' END)`)
-    .bind(jour, visiteur, pays, humain, robot, serveur, type === 'vue' ? 1 : 0)];
+    .bind(jour, visiteur, pays, humain, robot, serveur, type === 'vue' ? 1 : 0, type === 'vue' ? now : null)];
   if (type !== 'humain' && !robot) ecrire.push(env.DB.prepare('INSERT INTO evenements (ts, jour, type, page, texte, nb, langue, pays, visiteur) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)')
     .bind(now, jour, type, page, texte, nb, langue, pays, visiteur));
   // Ménage de temps en temps : on ne garde que 13 mois.

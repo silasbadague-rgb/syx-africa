@@ -1,7 +1,7 @@
 // Espace fondateur : revenus, abonnés Premium, partenaires, journal, évolution et réglages des notifications.
 // GET lit tout ; POST enregistre une modification ({quoi: ...}).
 
-import {json, ensure, adminCheck, readBody, now, clean, cleanLong, logJ, getReglages, NOTIF_DEFAUT} from '../_base.js';
+import {json, ensure, adminCheck, readBody, now, clean, cleanLong, logJ, getReglages, NOTIF_DEFAUT, debutCompteur} from '../_base.js';
 import {suiviPremium} from '../premium/_suivi.js';
 
 const SOURCES = ['premium', 'sponsor', 'don', 'service', 'subvention', 'autre'];
@@ -19,20 +19,19 @@ export async function onRequestGet({request, env}) {
   const since = new Date(t - 12 * 7 * 864e5).toISOString().slice(0, 10);
   const since90 = new Date(t - 90 * 864e5).toISOString().slice(0, 10);
   // Semaines commençant le lundi : on recule de 6 jours, puis on avance au lundi suivant (ou au jour même).
-  const [rev, prem, part, jour, visW, comW, ambW, pays, revM, filtre] = await DB.batch([
+  const [rev, prem, part, jour, visW, comW, ambW, pays, revM] = await DB.batch([
     DB.prepare('SELECT * FROM revenus ORDER BY jour DESC, id DESC LIMIT 300'),
     DB.prepare('SELECT * FROM premium ORDER BY (statut = \'preinscrit\') DESC, cree_le DESC LIMIT 500'),
     DB.prepare('SELECT * FROM partenaires ORDER BY maj DESC'),
     DB.prepare('SELECT * FROM journal ORDER BY ts DESC LIMIT 300'),
-    DB.prepare(`SELECT date(jour, '-6 days', 'weekday 1') AS semaine, COUNT(DISTINCT visiteur || jour) AS n FROM visites_comptees WHERE type = 'vue' AND jour >= ? GROUP BY 1 ORDER BY 1`).bind(since),
+    DB.prepare(`SELECT date(jour, '-6 days', 'weekday 1') AS semaine, COUNT(DISTINCT visiteur || jour) AS n FROM visites_confirmees WHERE type = 'vue' AND jour >= ? GROUP BY 1 ORDER BY 1`).bind(since),
     DB.prepare(`SELECT date(jour_inscription, '-6 days', 'weekday 1') AS semaine, COUNT(*) AS n FROM comptes WHERE jour_inscription >= ? GROUP BY 1 ORDER BY 1`).bind(since),
     DB.prepare(`SELECT date(accepte_le / 1000, 'unixepoch', '-6 days', 'weekday 1') AS semaine, COUNT(*) AS n FROM ambassadeurs WHERE accepte_le IS NOT NULL AND accepte_le >= ? GROUP BY 1 ORDER BY 1`).bind(t - 12 * 7 * 864e5),
-    DB.prepare(`SELECT COALESCE(pays, 'XX') AS pays, COUNT(DISTINCT visiteur || jour) AS n FROM visites_comptees WHERE type = 'vue' AND jour >= ? GROUP BY 1 ORDER BY n DESC`).bind(since90),
-    DB.prepare(`SELECT substr(jour, 1, 7) AS mois, source, SUM(montant) AS montant FROM revenus WHERE jour >= ? GROUP BY 1, 2 ORDER BY 1`).bind(new Date(t - 400 * 864e5).toISOString().slice(0, 10)),
-    DB.prepare('SELECT MIN(jour) AS jour FROM visiteurs')
+    DB.prepare(`SELECT COALESCE(pays, 'XX') AS pays, COUNT(DISTINCT visiteur || jour) AS n FROM visites_confirmees WHERE type = 'vue' AND jour >= ? GROUP BY 1 ORDER BY n DESC`).bind(since90),
+    DB.prepare(`SELECT substr(jour, 1, 7) AS mois, source, SUM(montant) AS montant FROM revenus WHERE jour >= ? GROUP BY 1, 2 ORDER BY 1`).bind(new Date(t - 400 * 864e5).toISOString().slice(0, 10))
   ]);
   return json({etat: 'ok', revenus: rev.results, revenusParMois: revM.results, premium: prem.results, partenaires: part.results, journal: jour.results,
-    evolution: {visites: visW.results, comptes: comW.results, ambassadeurs: ambW.results}, paysVisiteurs: pays.results, filtreDepuis: filtre.results[0].jour,
+    evolution: {visites: visW.results, comptes: comW.results, ambassadeurs: ambW.results}, paysVisiteurs: pays.results, filtreDepuis: (await debutCompteur(DB)).depuis,
     reglages: await getReglages(env), whatsapp: !!(env.CALLMEBOT_PHONE && env.CALLMEBOT_KEY), email: !!(env.ADMIN_EMAIL && env.BREVO_API_KEY)});
 }
 
@@ -75,6 +74,13 @@ export async function onRequestPost({request, env}) {
       return json({ok: true});
     }
     case 'partenaire-suppr': await DB.prepare('DELETE FROM partenaires WHERE id = ?').bind(id).run(); await J('Partenaire supprimé', `n° ${id}`); return json({ok: true});
+    // Compteur de visites : les visites d'avant cette heure sont masquées, jamais effacées
+    case 'compteur-zero':
+      await DB.prepare("INSERT INTO reglages (cle, valeur) VALUES ('compteur_zero', ?) ON CONFLICT(cle) DO UPDATE SET valeur = excluded.valeur").bind(String(t)).run();
+      await J('Compteur de visites remis à zéro'); return json({ok: true});
+    case 'compteur-retour':
+      await DB.prepare("DELETE FROM reglages WHERE cle = 'compteur_zero'").run();
+      await J('Visites d\'avant la remise à zéro affichées de nouveau'); return json({ok: true});
     case 'reglages': {
       const stmts = Object.keys(NOTIF_DEFAUT).filter(k => k in (b.valeurs || {})).map(k => DB.prepare('INSERT INTO reglages (cle, valeur) VALUES (?, ?) ON CONFLICT(cle) DO UPDATE SET valeur = excluded.valeur').bind(k, b.valeurs[k] ? '1' : '0'));
       if (stmts.length) await DB.batch(stmts);
