@@ -185,11 +185,11 @@
    ],
    "public_fr": "Étudiants étrangers présentés par un établissement français",
    "public_en": "International students nominated by a French institution",
-   "texte_fr": "On ne postule pas seul à la bourse Eiffel, car c'est l'établissement français qui vous admet qui présente votre dossier. Il faut donc prendre contact avec lui dès l'automne.",
-   "texte_en": "You cannot apply alone for the Eiffel scholarship, because the French institution that admits you submits your file. Contact it from the autumn.",
+   "texte_fr": "On ne postule pas seul : c'est l'école ou l'université française qui vous choisit et envoie votre dossier. Chaque établissement fixe sa propre date, souvent entre octobre et début décembre. La date du 6 janvier 2027 concerne seulement l'envoi des dossiers par les établissements. Pour la prochaine édition, écrivez à l'école visée dès septembre.",
+   "texte_en": "You cannot apply alone: the French school or university selects you and sends your file. Each institution sets its own date, often between October and early December. The 6 January 2027 date only covers files sent by institutions. For the next edition, write to your target school from September.",
    "lien": "https://www.campusfrance.org/fr/le-programme-de-bourses-d-excellence-eiffel",
-   "periode_fr": "Dossiers déposés par les établissements, en général entre octobre et janvier",
-   "periode_en": "Files submitted by institutions, usually between October and January",
+   "periode_fr": "Pour vous : d'octobre à début décembre, selon l'école",
+   "periode_en": "For you: October to early December, depending on the school",
    "domaines": [
     "sci",
     "eco",
@@ -197,11 +197,12 @@
    ],
    "financement": "p",
    "pays_eligibles": [],
-   "date_limite": "2027-01-06",
+   "date_limite": "",
    "lien_date_limite": "https://www.campusfrance.org/fr/le-programme-de-bourses-d-excellence-eiffel",
-   "cloturee": false,
+   "cloturee": true,
    "mois_ouverture": 10,
-   "mois_cloture": 1
+   "mois_cloture": 1,
+   "date_etablissements": "2027-01-06"
   },
   {
    "nom": "Campus France",

@@ -4880,11 +4880,11 @@
    "nom_en": "ISSEA, Sub-regional Institute of Statistics and Applied Economics",
    "lieu_fr": "Yaoundé, Cameroun",
    "lieu_en": "Yaoundé, Cameroon",
-   "texte_fr": "Ingénieurs statisticiens économistes (ISE cycle long 5 ans après le bac, ou 3 ans après une licence), analystes statisticiens (AS, 3 ans) ; licences et masters professionnels (formation continue).",
-   "texte_en": "CEMAC school training statistician-economist engineers and statistical analysts for all member countries, including Chad and Cameroon.",
+   "texte_fr": "Formation initiale en trois filières : techniciens supérieurs de la statistique (TSS, 2 ans), analystes statisticiens (AS, 3 ans) et ingénieurs statisticiens économistes (ISE, 3 ans après une licence ou 5 ans après le bac). Licences et masters professionnels en formation continue.",
+   "texte_en": "Three initial programmes: senior statistics technicians (TSS, 2 years), statistical analysts (AS, 3 years) and statistician-economist engineers (ISE, 3 years after a bachelor's or 5 years after the baccalaureate). Professional bachelor's and master's degrees in continuing education.",
    "lien": "https://issea-cemac.org",
-   "acces_fr": "Concours commun CAPESA (ISE et AS), même épreuve pour les Tchadiens et les Camerounais ; licences et masters pro sur dossier.",
-   "acces_en": "Joint CAPESA exam. For the 2027 session, register by 29 January 2027 at your country's exam centre; written exams on 5-8 April 2027. Post-bac track: science bac, born after 31 December 2004.",
+   "acces_fr": "Uniquement sur concours pour les trois filières. ISE et AS : concours commun du CAPESA, dossier avant le 29 janvier 2027, épreuves du 5 au 8 avril 2027. Au Cameroun, le dossier se dépose à l'ISSEA. TSS : concours séparé, dates à suivre sur le site de l'ISSEA. Licences et masters professionnels sur dossier.",
+   "acces_en": "By competitive exam only for the three programmes. ISE and AS: joint CAPESA exam, file by 29 January 2027, exams 5 to 8 April 2027. In Cameroon, files are submitted to ISSEA. TSS: separate exam, dates on the ISSEA website. Professional bachelor's and master's degrees by application file.",
    "liens": [
     {
      "texte_fr": "Brochure officielle du concours ISE et AS",
@@ -4918,8 +4918,8 @@
    "tutelle": "CEMAC",
    "conditions": "ISE cycle long / AS : bac scientifique (C, D, E) ou terminale scientifique, né après le 31 décembre 2004 (session 2027). ISE après licence : né après le 31 décembre 2000.",
    "conditions_en": "ISE long cycle / AS: science bac (C, D, E) or science final year, born after 31 December 2004 (2027 session). ISE after a bachelor's: born after 31 December 2000.",
-   "calendrier": "Session 2027 : inscription jusqu'au 29 janvier 2027 au centre d'examen du pays (INS du Tchad ou du Cameroun) ; écrits ISE cycle long / AS les 5 et 6 avril 2027, ISE les 7 et 8 avril 2027.",
-   "calendrier_en": "2027 session: registration until 29 January 2027 at the national exam centre (INS of Chad or Cameroon); ISE long cycle / AS written exams on 5 and 6 April 2027, ISE on 7 and 8 April 2027.",
+   "calendrier": "Session 2027 : dossier jusqu'au 29 janvier 2027 au centre d'examen de votre pays de résidence (l'ISSEA pour le Cameroun) ; écrits ISE cycle long et AS les 5 et 6 avril 2027, ISE cycle court les 7 et 8 avril 2027.",
+   "calendrier_en": "2027 session: file by 29 January 2027 at the exam centre of your country of residence (ISSEA for Cameroon); ISE long track and AS written exams on 5 and 6 April 2027, ISE short track on 7 and 8 April 2027.",
    "pieces": "Dossier d'inscription CAPESA (formulaires PDF), à déposer au centre d'examen national, pas à CAPESA.",
    "pieces_en": "CAPESA registration file (PDF forms), to be submitted to the national exam centre, not to CAPESA.",
    "frais": "À vérifier auprès du centre national.",
@@ -4928,10 +4928,18 @@
    "places_en": "Not published.",
    "contact": "contact@issea-cemac.org ; (237) 678 27 92 49 ; BP 294 Yaoundé",
    "contact_en": "contact@issea-cemac.org ; (237) 678 27 92 49 ; BP 294 Yaoundé",
-   "a_savoir": "Déjà présent dans la rubrique Écoles du site : mettre à jour avec la session 2027.",
-   "a_savoir_en": "Already in the site's Schools section: update with the 2027 session.",
+   "a_savoir": "Le concours ISE existe en deux options après la licence : économie et mathématiques.",
+   "a_savoir_en": "After a bachelor's, the ISE exam has two tracks: economics and mathematics.",
    "lien_admission": "https://capesa.ensai.fr/inscriptions/",
    "sources": [
+    {
+     "texte_fr": "Concours, session d'avril 2027, ISSEA",
+     "lien": "https://issea-cemac.org/issea/fr/blog/post/concours-dentree-aux-ecoles-de-statistique-africaines-session-davril-2027"
+    },
+    {
+     "texte_fr": "Formation initiale, ISSEA",
+     "lien": "https://www.issea-cemac.org/issea/fr/formations/formation-initiale"
+    },
     {
      "texte_fr": "Inscriptions session 2027, CAPESA",
      "lien": "https://capesa.ensai.fr/inscriptions/"
@@ -4943,8 +4951,8 @@
    ],
    "date_repere": "2027-01-29",
    "intitule_a_verifier": false,
-   "presentation_fr": "École de la CEMAC, l'ISSEA forme les ingénieurs statisticiens économistes (ISE) en trois ans après une licence, ou en cinq ans après le baccalauréat scientifique, ainsi que les analystes statisticiens (AS). Ses diplômés travaillent dans les instituts de statistique, les banques centrales, les banques, les assurances et les organisations internationales.",
-   "presentation_en": "A CEMAC school, ISSEA trains statistician-economist engineers (ISE) in three years after a bachelor's, or five years after a science baccalaureate, as well as statistical analysts (AS). Graduates work in statistics institutes, central banks, banks, insurers and international organisations.",
+   "presentation_fr": "École de la CEMAC, l'ISSEA forme les ingénieurs statisticiens économistes (ISE) en trois ans après une licence, ou en cinq ans après le baccalauréat scientifique, les analystes statisticiens (AS) en trois ans et les techniciens supérieurs de la statistique (TSS) en deux ans. Ses diplômés travaillent dans les instituts de statistique, les banques centrales, les banques, les assurances et les organisations internationales.",
+   "presentation_en": "A CEMAC school, ISSEA trains statistician-economist engineers (ISE) in three years after a bachelor's, or five years after a science baccalaureate, statistical analysts (AS) in three years and senior statistics technicians (TSS) in two years. Graduates work in statistics institutes, central banks, banks, insurers and international organisations.",
    "annee_dates": 2027,
    "lien_communique": "",
    "logo": "/img/logos/issea.webp"
@@ -8853,6 +8861,47 @@
    "annee_dates": 2026,
    "lien_communique": "https://lanouvelletribune.info/2026/08/benin-les-dates-des-choix-de-filieres-apres-le-bac-devoilees/",
    "logo": "img/logos/uac-bj.webp"
+  },
+  {
+   "nom_fr": "ENEAM, École nationale d'économie appliquée et de management",
+   "nom_en": "ENEAM, National School of Applied Economics and Management",
+   "lieu_fr": "Cotonou, Bénin",
+   "lieu_en": "Cotonou, Benin",
+   "texte_fr": "École publique de l'Université d'Abomey-Calavi, créée en 1980. Elle forme en économie appliquée, gestion, statistique et planification, et prépare au diplôme d'ingénieur statisticien économiste (ISE) en trois ans après une licence.",
+   "texte_en": "Public school of the University of Abomey-Calavi, founded in 1980. It teaches applied economics, management, statistics and planning, and offers the three-year statistician-economist engineer (ISE) degree after a bachelor's.",
+   "lien": "https://eneam.uac.bj/",
+   "acces_fr": "ISE : concours commun du CAPESA, dossier avant le 29 janvier 2027, épreuves les 7 et 8 avril 2027. Autres filières : préinscription puis étude de dossier, conditions à confirmer auprès de l'école.",
+   "acces_en": "ISE: joint CAPESA exam, file by 29 January 2027, exams on 7 and 8 April 2027. Other programmes: pre-registration then file review, conditions to be confirmed with the school.",
+   "liens": [
+    {
+     "texte_fr": "Inscriptions au concours ISE, CAPESA",
+     "texte_en": "ISE exam registration, CAPESA",
+     "lien": "https://capesa.ensai.fr/inscriptions/"
+    },
+    {
+     "texte_fr": "Présentation de l'ENEAM par l'ENSAI",
+     "texte_en": "ENEAM profile by ENSAI",
+     "lien": "https://ensai.fr/en/partenaire/eneam-cotonou/"
+    }
+   ],
+   "pays": "BJ",
+   "type": "pub",
+   "domaines": [
+    "eco"
+   ],
+   "admission": [
+    "concours",
+    "dossier"
+   ],
+   "ville": "Cotonou",
+   "fiabilite": "v",
+   "contact": "contact@eneam.uac.bj ; +229 21 30 41 68 ; 03 BP 1079 Cotonou",
+   "contact_en": "contact@eneam.uac.bj ; +229 21 30 41 68 ; 03 BP 1079 Cotonou",
+   "lien_admission": "https://capesa.ensai.fr/inscriptions/",
+   "date_repere": "2027-01-29",
+   "annee_dates": 2027,
+   "intitule_a_verifier": false,
+   "lien_communique": ""
   },
   {
    "nom_fr": "UP, Université de Parakou",
