@@ -9,7 +9,7 @@ import {loadItems, matches, RUB, ensure as ensureAlertes} from '../alertes/_comm
 import {ensure, sendMail, canMail, siteUrl, salut} from '../_base.js';
 import {gabarit, carteOpp, para, petit, intertitre, signer} from '../_mail.js';
 
-const SANS_ALERTES = ['relecture'];
+const SANS_ALERTES = ['relecture', 'entretien', 'avenir'];
 const PALIERS = [30, 7, 2];
 const MAX_NOUVEAUTES = 8, MAX_RAPPELS = 12, MAX_EMPLOIS = 2;
 const DELAI_MIN = 3; // une opportunité qui ferme dans moins de 3 jours n'est plus proposée comme nouveauté : trop tard pour préparer un dossier

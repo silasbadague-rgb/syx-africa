@@ -41,8 +41,8 @@ const compose = (s, list, origin) => {
   // Liens de partage WhatsApp : une opportunité à transférer à un ami, ou l'invitation à recevoir les alertes
   const waShare = txt => `https://wa.me/?text=${encodeURIComponent(txt)}`;
   const shareIt = it => waShare(`${name(it)}${it.dl ? ` (${en ? 'deadline' : 'date limite'} ${fmt(it.dl, en)})` : ''}\n${link(it)}`);
-  const invite = waShare(en ? `I get the new scholarships, internships and jobs for young Africans every week, free, with SYX Africa. Sign up too: ${origin}/#alertes`
-    : `Je reçois chaque semaine les nouvelles bourses, stages et emplois pour les jeunes Africains, gratuitement, avec SYX Africa. Inscris-toi aussi : ${origin}/#alertes`);
+  const invite = waShare(en ? `I get the new scholarships, internships and jobs for young Africans every week with SYX Africa. Sign up too: ${origin}/#alertes`
+    : `Je reçois chaque semaine les nouvelles bourses, stages et emplois pour les jeunes Africains, avec SYX Africa. Inscris-toi aussi : ${origin}/#alertes`);
   const first = !s.dernier_envoi;
   const hello = s.nom ? (en ? `Hello ${s.nom},` : `Bonjour ${s.nom},`) : (en ? 'Hello,' : 'Bonjour,');
   const merci = first ? (en ? 'Thank you for signing up for SYX Africa alerts. ' : 'Merci de votre inscription aux alertes SYX Africa. ') : '';
