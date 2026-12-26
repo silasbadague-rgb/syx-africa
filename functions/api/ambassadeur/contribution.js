@@ -19,6 +19,6 @@ export async function onRequestPost({request, env}) {
   if ((n && n.n) >= 30) return json({erreur: 'trop'}, 429);
   await env.DB.prepare('INSERT INTO contributions (compte_id, type, description, lien, cree_le) VALUES (?, ?, ?, ?, ?)').bind(me.id, type, description, lien || null, now()).run();
   await logJ(env, `${me.prenom} (${me.email})`, 'Action déclarée', `${type} : ${description}`);
-  await notify(env, 'contributions', `Action à valider : ${me.prenom}`, `${me.prenom} (${me.email}) déclare : ${type}.\n\n${description}${lien ? '\n' + lien : ''}\n\nPour valider : ${new URL(request.url).origin}/admin/#membres`);
+  await notify(env, 'contributions', `Action à valider : ${me.prenom}`, `${me.prenom} (${me.email}) déclare : ${type}.\n\n${description}${lien ? '\n' + lien : ''}\n\nPour valider : ${new URL(request.url).origin}/admin/#membres/contributions`);
   return json({ok: true});
 }

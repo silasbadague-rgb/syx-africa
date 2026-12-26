@@ -67,6 +67,6 @@ export async function onRequestPost({request, env}) {
     .bind(me.id, rub, action, idx, avant, JSON.stringify(apres), note, t).first();
   const titre = apres.nom_fr || apres.nom || org.nom;
   await logJ(env, `${org.nom} (${me.email})`, 'Publication d\'une organisation', `${R.label} : ${titre}`);
-  await notify(env, 'propositions', `À valider : ${R.label} de ${org.nom}`, `${org.nom} propose « ${titre} » dans ${R.label}.\n\nPubliez-la ou refusez-la dans Propositions à valider : ${new URL(request.url).origin}/admin/#membres`);
+  await notify(env, 'propositions', `À valider : ${R.label} de ${org.nom}`, `${org.nom} propose « ${titre} » dans ${R.label}.\n\nPubliez-la ou refusez-la dans Propositions à valider : ${new URL(request.url).origin}/admin/#membres/propositions`);
   return json({ok: true, id: r.id, statut: 'en_attente'});
 }

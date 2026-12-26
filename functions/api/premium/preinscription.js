@@ -32,8 +32,8 @@ export async function onRequestPost({request, env}) {
   const paysNom = (() => { try { return new Intl.DisplayNames(['fr'], {type: 'region'}).of(clean(b.pays, 60)); } catch (e) { return clean(b.pays, 60); } })();
   const coord = `${email ? 'E-mail : ' + email + '\n' : ''}${telephone ? 'Téléphone : ' + telephone + '\n' : ''}${b.pays ? 'Pays : ' + paysNom + '\n' : ''}`;
   if (paye0) await notify(env, 'premium', `Paiement Premium à vérifier : ${nom}${montant0 ? ' (' + montant0 + ')' : ''}`,
-    `${nom} déclare avoir payé SYX Premium. Vérifiez la réception dans ${pay0.operateur_marchand || 'Orange Money'}${pay0.numero_marchand ? ' (' + pay0.numero_marchand + ')' : ''} avant d'ouvrir l'accès.\n\nFormule : ${fnom0}\n${montant0 ? 'Montant attendu : ' + montant0 + '\n' : ''}Référence indiquée : ${ref0}\n${dejaRef ? `ATTENTION : cette référence a déjà été donnée par ${dejaRef.nom} le ${new Date(dejaRef.cree_le).toLocaleDateString('fr-FR')}. Vérifiez bien avant d'ouvrir l'accès.\n` : ''}${coord}\nSuivi : ${siteUrl(env)}/admin/#revenus`);
-  else await notify(env, 'premium', `Préinscription Premium : ${nom}`, `${nom} se préinscrit à SYX Premium${fnom0 ? ' (' + fnom0 + ')' : ''}.\n${coord}\nSuivi : ${siteUrl(env)}/admin/#revenus`);
+    `${nom} déclare avoir payé SYX Premium. Vérifiez la réception dans ${pay0.operateur_marchand || 'Orange Money'}${pay0.numero_marchand ? ' (' + pay0.numero_marchand + ')' : ''} avant d'ouvrir l'accès.\n\nFormule : ${fnom0}\n${montant0 ? 'Montant attendu : ' + montant0 + '\n' : ''}Référence indiquée : ${ref0}\n${dejaRef ? `ATTENTION : cette référence a déjà été donnée par ${dejaRef.nom} le ${new Date(dejaRef.cree_le).toLocaleDateString('fr-FR')}. Vérifiez bien avant d'ouvrir l'accès.\n` : ''}${coord}\nSuivi : ${siteUrl(env)}/admin/#revenus/premium`);
+  else await notify(env, 'premium', `Préinscription Premium : ${nom}`, `${nom} se préinscrit à SYX Premium${fnom0 ? ' (' + fnom0 + ')' : ''}.\n${coord}\nSuivi : ${siteUrl(env)}/admin/#revenus/premium`);
   /* Confirmation envoyée au jeune, s'il a donné son e-mail */
   let mail = false;
   if (validEmail(email) && canMail(env)) {
