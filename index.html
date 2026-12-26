@@ -4821,7 +4821,7 @@ const norm = t => String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '
    1. on lit la demande : type (bourse, stage, école…), niveau, pays, domaine, puis les mots restants ; les petits mots (je, une, liée…) sont ignorés
    2. chaque fiche doit répondre à TOUT ce qui est demandé ; g vaut 1 si elle y répond directement, 2 si elle reste possible (bourse ouverte à tous les domaines, offre ouverte à toute l'Afrique…)
    3. les résultats sont rangés par rubrique, les plus proches d'abord */
-const sxN = t => ' ' + norm(t).replace(/œ/g, 'oe').replace(/[^a-z0-9]+/g, ' ').trim() + ' ';
+const sxN = t => ' ' + norm(String(t).replace(/financée?s?(?![a-zà-ÿ])/gi, ' ')).replace(/œ/g, 'oe').replace(/[^a-z0-9]+/g, ' ').trim() + ' ';
 /* « le programme finance des études » ou « aide financière » ne parlent pas de la finance comme domaine */
 const sxNet = t => t.replace(/ (?:l |aides?|secours|soutiens?|appuis?|appui|apports?|moyens|besoins?|difficultes) financier(?:e?s?)(?= )/g, ' ').replace(/ financial (?:aid|support|assistance|help|need|needs|means|board)(?= )/g, ' ')
   .replace(/ (?!en |la |de |d |of |in |the )([a-z0-9]+) finance (?=(?:a|au|aux|entierement|integralement|chaque|jusqu|le|la|les|l|un|une|des|du|tous|toutes|tout|ses|son|leur|leurs|environ|plusieurs|douze|\d+) )/g, ' $1 ')
@@ -5022,7 +5022,7 @@ const sxMarque = (box, Q) => {
   const A = rx([...surs, ...mots]), B = rx([...surs, ...dom]);
   box.querySelectorAll('li.row').forEach(li => {
     const N = []; li.querySelectorAll('h3, .rb-l, .rb-t, .side, p').forEach(z => { if (z.closest('.rb-x, .rb-a, details, .rel') || z.parentElement.closest('.side')) return; const w = document.createTreeWalker(z, 4); while (w.nextNode()) if (!N.includes(w.currentNode)) N.push(w.currentNode); });
-    const pose = (re, essai) => { let n = 0; if (!re) return 0; N.forEach(t => { const v = t.nodeValue, u = sxPlat(v), ok = []; if (u.length !== v.length) return; for (const m of u.matchAll(re)) { if (!m[0].trim()) continue; const ap = u.slice(m.index + m[0].length), av = u.slice(0, m.index); if (/^financ/.test(m[0]) && ((m[0] === 'finance' && SX_VERBE.test(ap) && !/(?:^|\s)(?:en|la|de|d) +$/.test(av)) || /(?:aides?|secours|soutiens?|appuis?|appui|moyens) +$/.test(av) || /^financial/.test(m[0]) && /^ +(?:aid|support|assistance|help|need)/.test(ap))) continue; ok.push(m); }
+    const pose = (re, essai) => { let n = 0; if (!re) return 0; N.forEach(t => { const v = t.nodeValue, u = sxPlat(v), ok = []; if (u.length !== v.length) return; for (const m of u.matchAll(re)) { if (!m[0].trim() || /^financé/i.test(v.slice(m.index, m.index + 7))) continue; const ap = u.slice(m.index + m[0].length), av = u.slice(0, m.index); if (/^financ/.test(m[0]) && ((m[0] === 'finance' && SX_VERBE.test(ap) && !/(?:^|\s)(?:en|la|de|d) +$/.test(av)) || /(?:aides?|secours|soutiens?|appuis?|appui|moyens) +$/.test(av) || /^financial/.test(m[0]) && /^ +(?:aid|support|assistance|help|need)/.test(ap))) continue; ok.push(m); }
       n += ok.length; if (essai || !ok.length) return; const f = document.createDocumentFragment(); let i = 0; ok.forEach(m => { f.append(v.slice(i, m.index)); const k = document.createElement('mark'); k.className = 'sx-m'; k.textContent = v.slice(m.index, m.index + m[0].length); f.append(k); i = m.index + m[0].length; }); f.append(v.slice(i)); t.replaceWith(f); }); return n; };
     /* le mot exact d'abord ; s'il n'est pas dans la fiche, les mots du même domaine */
     const exact = rx(mots); pose(mots.length && !pose(exact, 1) ? B : A);
