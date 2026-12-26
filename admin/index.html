@@ -242,14 +242,10 @@ html.dark .cc .top .ic{color:var(--gold)}
 .cols{display:flex;align-items:flex-end;gap:3px;height:150px;padding:8px 0 0;border-bottom:1px solid var(--rule)}
 .cols div{flex:1;background:var(--bar);border-radius:4px 4px 0 0;min-height:2px;position:relative}
 .cols div:hover{opacity:.8}
-.cols div.anc,.lg i.anc{background:repeating-linear-gradient(45deg,var(--soft) 0 2px,var(--rule) 2px 6px)}
-.cols .pile{display:flex;flex-direction:column;justify-content:flex-end;background:none;height:100%;min-height:0}
-.cols .pile i{display:block;background:var(--bar)}.cols .pile i.anc{background:repeating-linear-gradient(45deg,var(--soft) 0 2px,var(--rule) 2px 6px)}.cols .pile i:first-child{border-radius:4px 4px 0 0}
-.lg{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--soft);margin-top:8px}.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--bar)}
 .ract{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .btn[disabled]{opacity:.65;cursor:default}.btn.tourne .i{animation:tourne 1s linear infinite}@keyframes tourne{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.btn.tourne .i{animation:none}}
-.fia{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.fia b{display:block;font-family:var(--disp);font-size:22px;font-weight:800}.fia span{font-size:13px;color:var(--soft)}
+.fia{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.fia b{display:block;font-family:var(--disp);font-size:22px;font-weight:800}.fia span{font-size:13px;color:var(--soft)}
 .fia+p{margin:12px 0 0;font-size:13px;color:var(--soft)}
 .alist ol.pays{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));column-gap:24px}
 @media (max-width:700px){.fia{grid-template-columns:repeat(2,1fr)}}
@@ -1075,13 +1071,11 @@ function drawAud(j) {
   const fd = d => fmtD(new Date(d + 'T00:00:00'), {day: 'numeric', month: 'short'});
   const list = (title, ic, sub, rows, fmt, cls = '') => `<div class="card alist ${cls}"><h3>${ico(ic)}${title}</h3><div class="sub">${sub}</div>${rows && rows.length ? `<ol>${rows.map(fmt).join('')}</ol>` : '<p class="muted sm">Rien pour cette période.</p>'}</div>`;
   const langs = Object.fromEntries((j.langues || []).map(x => [x.langue, x.n])); const lt = (langs.fr || 0) + (langs.en || 0);
-  const F = j.fiabilite || {}, ecartes = (F.robots || 0) + (F.serveurs || 0), anc = days.map(d => (byDay.get(d) || {}).anciens || 0);
-  const detail = x => [x.anciennes && `${nf(x.anciennes)} d'avant le filtre, dont ${nf(x.anciennes_actives)} avec plusieurs actions`, x.sans_geste && `${nf(x.sans_geste)} sans geste`, (x.robots + x.serveurs) && `${plural(x.robots + x.serveurs, 'robot écarté', 'robots écartés')}`].filter(Boolean).join(' · ');
-  const barre = (v, i) => { const t = `${fd(days[i])} : ${plural(v, 'visite', 'visites')}${anc[i] ? `, dont ${nf(anc[i])} d'avant le filtre` : ''}`;
-    return `<div class="pile" title="${t}">${v - anc[i] ? `<i style="height:${((v - anc[i]) / max * 100).toFixed(1)}%"></i>` : ''}${anc[i] ? `<i class="anc" style="height:${(anc[i] / max * 100).toFixed(1)}%"></i>` : ''}</div>`; };
+  const F = j.fiabilite || {}, ecartes = (F.robots || 0) + (F.serveurs || 0);
+  const detail = x => [x.sans_geste && `${nf(x.sans_geste)} sans geste`, (x.robots + x.serveurs) && `${plural(x.robots + x.serveurs, 'robot écarté', 'robots écartés')}`].filter(Boolean).join(' · ');
   $('#aud').innerHTML = `
     <div class="akpis">
-      <div class="card hl"><b>${n(t.visiteurs)}</b><span>visites (${per})${F.anciennes ? `, dont ${nf(F.anciennes)} d'avant le filtre` : ''}</span></div>
+      <div class="card hl"><b>${n(t.visiteurs)}</b><span>visites (${per})</span></div>
       <div class="card"><b>${n(t.vues)}</b><span>pages vues</span></div>
       <div class="card"><b>${n(t.recherches)}</b><span>recherches</span></div>
       <div class="card"><b>${n(t.questions)}</b><span>questions à l'assistant</span></div>
@@ -1089,13 +1083,13 @@ function drawAud(j) {
     </div>
     <div class="agrid">
       <div class="card alist wide"><h3>${ico('i-users')}De vraies personnes ?</h3><div class="sub">Une visite est confirmée quand la personne touche l'écran, bouge la souris ou tape au clavier.</div>
-        <div class="fia"><div><b>${n(F.confirmees)}</b><span>visites confirmées par un geste</span></div><div><b>${n(F.sans_geste)}</b><span>pages ouvertes sans aucun geste, non comptées</span></div><div><b>${nf(ecartes)}</b><span>robots et serveurs écartés</span></div><div><b>${n(F.anciennes)}</b><span>visites d'avant le filtre, impossibles à vérifier</span></div></div>
-        <p>${F.depuis ? `Filtre actif depuis le ${fmtD(new Date(F.depuis + 'T00:00:00'))}. ` : 'Le filtre commencera à la prochaine visite. '}Un robot très élaboré peut imiter un geste : ces chiffres sont fiables, pas infaillibles.</p></div>
+        <div class="fia"><div><b>${n(F.confirmees)}</b><span>visites confirmées par un geste</span></div><div><b>${n(F.sans_geste)}</b><span>pages ouvertes sans aucun geste, non comptées</span></div><div><b>${nf(ecartes)}</b><span>robots et serveurs écartés</span></div></div>
+        <p>${F.depuis ? `Compteur remis à zéro le ${fmtD(new Date(F.depuis + 'T00:00:00'))}. ` : 'Le comptage commencera à la prochaine visite. '}Un robot très élaboré peut imiter un geste : ces chiffres sont fiables, pas infaillibles.</p></div>
       <div class="card alist wide"><h3>${ico('i-chart')}Visites par jour</h3><div class="sub">Une visite = un visiteur sur une journée.${lt ? ` ${Math.round((langs.fr || 0) / lt * 100)} % en français, ${Math.round((langs.en || 0) / lt * 100)} % en anglais.` : ''}</div>
-        <div class="cols" role="img" aria-label="Visites par jour">${vals.map(barre).join('')}</div>
-        <div class="cols-x"><span>${fd(days[0])}</span><span>${fd(days[days.length - 1])}</span></div>${anc.some(Boolean) ? '<div class="lg"><span><i></i>Confirmées par un geste</span><span><i class="anc"></i>Avant le filtre, non vérifiables</span></div>' : ''}</div>
+        <div class="cols" role="img" aria-label="Visites par jour">${vals.map((v, i) => `<div style="height:${(v / max * 100).toFixed(1)}%" title="${fd(days[i])} : ${plural(v, 'visite', 'visites')}"></div>`).join('')}</div>
+        <div class="cols-x"><span>${fd(days[0])}</span><span>${fd(days[days.length - 1])}</span></div></div>
       <div class="card alist wide"><h3>${ico('i-globe')}Pays des visiteurs</h3><div class="sub">Tous les pays, d'après la connexion. Un nouveau pays s'ajoute tout seul dès sa première visite. Un VPN peut afficher un autre pays que le vrai.</div>
-        ${j.pays && j.pays.length ? `<ol class="pays">${j.pays.map(x => `<li><span>${esc(paysV(x.pays))}<small>${detail(x)}</small></span><em>${nf(x.n)}</em></li>`).join('')}</ol>` : '<p class="muted sm">Rien pour cette période.</p>'}</div>
+        ${j.pays && j.pays.length ? `<ol class="pays">${j.pays.map(x => `<li><span>${esc(paysV(x.pays))}<small>${detail(x)}</small></span><em>${nf(x.confirmees)}</em></li>`).join('')}</ol>` : '<p class="muted sm">Rien pour cette période.</p>'}</div>
       ${list('Introuvables : à ajouter au site', 'i-alert', 'Recherches qui n\'ont donné aucun résultat. Ce sont les manques à combler en priorité.', j.introuvables, x => `<li><span>${esc(x.texte)}<small>dernière fois le ${fd(x.jour)}</small></span><em>${x.n}×</em></li>`)}
       ${list('Recherches les plus fréquentes', 'i-search', 'Ce que les visiteurs tapent le plus souvent, avec le nombre moyen de résultats.', j.recherches, x => `<li><span>${esc(x.texte)}<small>${x.resultats == null ? '' : plural(x.resultats, 'résultat', 'résultats') + ' en moyenne'}</small></span><em>${x.n}×</em></li>`)}
       ${list('Questions fréquentes à l\'assistant', 'i-msg', 'Les questions posées plusieurs fois. De bonnes idées de pages ou de guides.', j.questionsFrequentes, x => `<li><span>${esc(x.texte)}</span><em>${x.n}×</em></li>`)}
@@ -1104,8 +1098,11 @@ function drawAud(j) {
       ${list('Robots écartés', 'i-alert', 'Reconnus à leur signature ou à leur réseau. Ils ne comptent dans aucun chiffre.', j.robots, x => `<li><span>${esc(x.nom)}</span><em>${nf(x.n)}</em></li>`)}
       ${list('Dernières questions à l\'assistant', 'i-msg', 'Les 40 plus récentes, sans nom ni e-mail.', j.questions, x => `<li><span>${esc(x.texte)}<small>${fd(x.jour)}${x.pays ? ' · ' + esc(paysV(x.pays)) : ''}</small></span><em>${x.langue === 'en' ? 'EN' : 'FR'}</em></li>`, 'wide')}
     </div>
-    <div class="abar"><button class="btn line" type="button" id="nostat">${noStats() ? 'Vos visites ne comptent pas ici. Les compter' : 'Ne pas compter mes visites sur cet appareil'}</button><button class="btn line" type="button" id="kout">${ico('i-lock')}Oublier la clé sur cet appareil</button></div>`;
+    <div class="abar"><button class="btn line" type="button" id="nostat">${noStats() ? 'Vos visites ne comptent pas ici. Les compter' : 'Ne pas compter mes visites sur cet appareil'}</button><button class="btn line" type="button" id="czero">${ico('i-clock')}Remettre le compteur à zéro</button>${F.zero ? '<button class="btn line" type="button" id="cretour">Afficher de nouveau les anciennes visites</button>' : ''}<button class="btn line" type="button" id="kout">${ico('i-lock')}Oublier la clé sur cet appareil</button></div>`;
   $('#nostat').onclick = () => { try { noStats() ? localStorage.setItem('syx-no-stats', '0') : localStorage.setItem('syx-no-stats', '1'); } catch (e) {} drawAud(j); };
+  const compteur = async (quoi, msg) => { const [st, r] = await pfetch({quoi}); if (st === 200) { toast(msg); loadAud(true); loadPil(true); } else alert('Action impossible : ' + (r.erreur || r.etat || st)); };
+  $('#czero').onclick = () => { if (confirm('Remettre le compteur de visites à zéro ?\n\nLes visites, recherches et questions enregistrées jusqu\'à maintenant ne s\'afficheront plus dans l\'Audience, la Croissance et les rapports, même ceux des mois passés.\n\nRien n\'est effacé : un bouton permettra de les afficher de nouveau.')) compteur('compteur-zero', 'Compteur remis à zéro.'); };
+  if (F.zero) $('#cretour').onclick = () => { if (confirm('Afficher de nouveau les visites d\'avant la remise à zéro ?')) compteur('compteur-retour', 'Les anciennes visites s\'affichent de nouveau.'); };
   $('#kout').onclick = () => { try { localStorage.removeItem(KK); } catch (e) {} loadAud(); };
 }
 document.querySelectorAll('#aseg button').forEach(b => b.onclick = () => { aDays = +b.dataset.d; document.querySelectorAll('#aseg button').forEach(x => x.classList.toggle('on', x === b)); loadAud(); });
@@ -1564,7 +1561,7 @@ function mapAfr(rows) {
 }
 function drawEvo() {
   const E = PIL.evolution, top = PIL.paysVisiteurs;
-  const filtre = PIL.filtreDepuis && PIL.filtreDepuis >= weeks(12)[0] ? `<p class="muted sm" style="margin:0 0 12px">Depuis le ${fmtD(new Date(PIL.filtreDepuis + 'T00:00:00'))}, seules les visites confirmées par un geste sont comptées. Une baisse à cette date vient du filtre, pas forcément du public.</p>` : '';
+  const filtre = PIL.filtreDepuis && PIL.filtreDepuis >= weeks(12)[0] ? `<p class="muted sm" style="margin:0 0 12px">Le compteur de visites a été remis à zéro le ${fmtD(new Date(PIL.filtreDepuis + 'T00:00:00'))} : seules les visites confirmées par un geste sont comptées depuis.</p>` : '';
   $('#evo').innerHTML = `${filtre}<div class="g3">${wkChart('Visites', 'i-eye', E.visites, ['visite', 'visites'], 'var(--bar)')}${wkChart('Nouveaux membres', 'i-users', E.comptes, ['membre', 'membres'], DARK() ? '#00a888' : '#00b894')}${wkChart('Nouveaux ambassadeurs', 'i-star', E.ambassadeurs, ['ambassadeur', 'ambassadeurs'], DARK() ? '#d28e05' : '#f2a600')}</div>
     <div class="g2">${mapAfr(PIL.paysVisiteurs)}
       <div class="card alist"><h3>${ico('i-chart')}Tous les pays</h3><div class="sub">Visites des 3 derniers mois. Un nouveau pays s'ajoute tout seul.</div>${top.length ? `<ol style="max-height:440px;overflow:auto" tabindex="0" aria-label="Visites par pays">${top.map(r => `<li><span>${esc(paysV(r.pays))}</span><em>${nf(r.n)}</em></li>`).join('')}</ol>` : '<p class="muted sm">Rien pour l\'instant.</p>'}</div></div>`;
