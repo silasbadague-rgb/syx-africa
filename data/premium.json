@@ -116,6 +116,75 @@
    "conseillee": true
   },
   {
+   "id": "orientation",
+   "nom_fr": "Bilan d'orientation (en préparation)",
+   "nom_en": "Career guidance session (coming soon)",
+   "prix": 0,
+   "duree_fr": "",
+   "duree_en": "",
+   "accroche_fr": "Pour choisir une filière qui vous correspond, avant de vous inscrire.",
+   "accroche_en": "To choose a field that suits you, before you enrol.",
+   "avantages_fr": [
+    "Un échange de 30 à 45 minutes avec une vraie personne",
+    "Vos parents peuvent y participer",
+    "Un bilan écrit : filières conseillées, écoles possibles et solution de secours"
+   ],
+   "avantages_en": [
+    "A 30 to 45 minute talk with a real person",
+    "Your parents can join",
+    "A written summary: suggested fields, possible schools and a back-up plan"
+   ],
+   "lien_paiement": "",
+   "conseillee": false,
+   "bientot": true
+  },
+  {
+   "id": "dossier",
+   "nom_fr": "Vérification du dossier (en préparation)",
+   "nom_en": "Application check (coming soon)",
+   "prix": 0,
+   "duree_fr": "",
+   "duree_en": "",
+   "accroche_fr": "Pour ne pas être éliminé à cause d'une pièce oubliée.",
+   "accroche_en": "So that a missing document does not rule you out.",
+   "avantages_fr": [
+    "Votre dossier comparé à la liste officielle des pièces demandées",
+    "Dates, signatures et traductions contrôlées",
+    "La liste de ce qu'il reste à corriger avant l'envoi"
+   ],
+   "avantages_en": [
+    "Your file compared with the official list of documents",
+    "Dates, signatures and translations checked",
+    "A list of what is left to correct before you send it"
+   ],
+   "lien_paiement": "",
+   "conseillee": false,
+   "bientot": true
+  },
+  {
+   "id": "concours",
+   "nom_fr": "Rappels de concours (en préparation)",
+   "nom_en": "Entrance exam reminders (coming soon)",
+   "prix": 0,
+   "duree_fr": "",
+   "duree_en": "",
+   "accroche_fr": "Pour ne pas perdre une année à cause d'une date manquée.",
+   "accroche_en": "So that you do not lose a year over a missed date.",
+   "avantages_fr": [
+    "Vous choisissez les écoles qui vous intéressent",
+    "Un e-mail quand les inscriptions sont annoncées",
+    "Des rappels avant la fin du dépôt et avant l'examen"
+   ],
+   "avantages_en": [
+    "You choose the schools that interest you",
+    "An email when registration is announced",
+    "Reminders before the deadline and before the exam"
+   ],
+   "lien_paiement": "",
+   "conseillee": false,
+   "bientot": true
+  },
+  {
    "id": "avenir",
    "nom_fr": "Mon avenir avec SYX (en préparation)",
    "nom_en": "My future with SYX (coming soon)",
