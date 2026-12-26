@@ -3926,13 +3926,18 @@ const mapEcole = x => {
 };
 ECOLES.length = 0;
 /* Écoles : chargées à part (data/ecoles.json une fois hébergé, sinon data/ecoles-data.js), pour alléger la page. */
-const ECOLES_N = 264;
+/* Nombres affichés pendant le chargement, avant l'arrivée des listes à jour. Le navigateur garde ensuite les derniers nombres vus. */
+let CPT = {suivies: 96, bourses: 107, ecoles: 392, concours: 13}, dataOk = false;
+try { const c = JSON.parse(localStorage.getItem('syx-compte') || 'null'); if (c && Date.now() - c.le < 2592e5) CPT = Object.assign(CPT, c.n); } catch (e) {}
+let ECOLES_N = CPT.ecoles;
+const nbSuivies = () => dataOk ? BOURSES.filter(b => !b.closed).length : CPT.suivies, nbBourses = () => dataOk ? BOURSES.length : CPT.bourses, nbConcours = () => dataOk ? CONCOURS.length : CPT.concours;
+const gardeCompte = () => { try { if (dataOk) CPT = {suivies: nbSuivies(), bourses: BOURSES.length, ecoles: ECOLES.length || ECOLES_N, concours: CONCOURS.length}; localStorage.setItem('syx-compte', JSON.stringify({le: Date.now(), n: CPT})); } catch (e) {} };
 let ecState = 0, ecTimer = 0;
 const isHosted = () => /^https?:$/.test(location.protocol) && !window.claude && window.top === window && typeof fetch === 'function';
 const afterEcoles = () => { try { mkSECTIONS(); mkDATA(); mkALL(); } catch (e) {} try { render(); } catch (e) {} try { route(false); } catch (e) {} };
 const needEcoles = () => {
   if (ecState === 1 || ecState === 2) return; ecState = 1; clearTimeout(ecTimer);
-  const done = list => { ECOLES.length = 0; ECOLES.push(...list.map(mapEcole)); ecState = 2; afterEcoles(); };
+  const done = list => { ECOLES.length = 0; ECOLES.push(...list.map(mapEcole)); ecState = 2; ECOLES_N = ECOLES.length; gardeCompte(); afterEcoles(); };
   const fail = () => { ecState = 3; try { drawEcoles(); } catch (e) {} };
   const viaScript = () => { if (window.SYX_ECOLES) return void setTimeout(() => done(window.SYX_ECOLES)); const sc = document.createElement('script'); sc.src = 'data/ecoles-data.js'; sc.onload = () => window.SYX_ECOLES ? done(window.SYX_ECOLES) : fail(); sc.onerror = fail; document.head.appendChild(sc); };
   if (isHosted()) fetch('data/ecoles.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : Promise.reject()).then(j => { const l = j && (j.liste || j); if (Array.isArray(l) && l.length) done(l); else viaScript(); }).catch(viaScript);
@@ -4533,7 +4538,7 @@ const UI2 = {
  rq:["Recherche : ","Search: "], rnone:["Aucun résultat. Essayez un mot plus simple, ou posez la question à l'assistant.","No results. Try a simpler word, or ask the assistant."],
  regs:{Tous:["Toutes","All"],Afrique:["Afrique","Africa"],Europe:["Europe","Europe"],Asie:["Asie","Asia"],Ameriques:["Amériques","Americas"],Monde:["Monde entier","Worldwide"]}
 };
-const SECTIONS = {}; const mkSECTIONS = () => Object.assign(SECTIONS, {bourses:BOURSES.length, fellowships:FELLOWS.reduce((n, g) => n + g.items.length, 0), formations:FORMATIONS.length, emplois:EMPLOIS.length, concours:CONCOURS.length, ecoles:(ECOLES.length || ECOLES_N), guides:GUIDES.length, reseaux:RESEAUX.reduce((n, g) => n + (g.items || []).length, 0)}); mkSECTIONS();
+const SECTIONS = {}; const mkSECTIONS = () => Object.assign(SECTIONS, {bourses:nbBourses(), fellowships:FELLOWS.reduce((n, g) => n + g.items.length, 0), formations:FORMATIONS.length, emplois:EMPLOIS.length, concours:nbConcours(), ecoles:(ECOLES.length || ECOLES_N), guides:GUIDES.length, reseaux:RESEAUX.reduce((n, g) => n + (g.items || []).length, 0)}); mkSECTIONS();
 const IDXD = {fellowships:["Leadership, subventions, hackathons","Leadership, grants, hackathons"],bourses:["Licence, master, doctorat, leadership","Bachelor's, master's, PhD, leadership"],formations:["Cours et certificats gratuits","Free courses and certificates"],emplois:["Agences, ONU, ONG, réseaux","Agencies, UN, NGOs, networks"],concours:["Prix, financement, réseau","Prizes, funding, networks"],ecoles:["Universités et écoles reconnues","Recognised universities and schools"],guides:["CV, lettre, visa, entretien","CV, letter, visa, interview"],reseaux:["LinkedIn, Banque mondiale, FMI, ONU, ONG","LinkedIn, World Bank, IMF, UN, NGOs"]};
 
 let lang = 'fr';
@@ -4792,7 +4797,7 @@ const drawBourses = () => {
   bf.innerHTML = nf ? `<button type="button" class="fb" aria-pressed="${bFerm}">${bFerm ? (lang === 'en' ? 'Hide closed calls' : 'Cacher les appels terminés') : (lang === 'en' ? `Show ${nf} closed call${nf > 1 ? 's' : ''}` : `Voir ${nf} appel${nf > 1 ? 's' : ''} terminé${nf > 1 ? 's' : ''}`)}</button>` : '';
   $('#list-bourses').innerHTML = l.map(bRow).join('') || `<li class="row"><p>${T(UI2.rnone)}</p></li>`;
   plie($('#list-bourses'), 10, [niveau, reg, pays, bdom, q, bFerm].join('|'));
-  $('#nb').textContent = l.length + T(UI2.n);
+  $('#nb').textContent = dataOk ? l.length + T(UI2.n) : (lang === 'en' ? 'Loading…' : 'Chargement…');
 };
 const drawF = () => {
   const tags = ['Tous', ...new Set(FORMATIONS.map(f => f.tag[0]))];
@@ -5082,7 +5087,7 @@ const render = () => {
   document.body.classList.toggle('L-en', lang === 'en');
   $('#nav').innerHTML = PAGES.map(([id, t]) => `<a href="#${id}" data-p="${id}">${esc(T(t))}</a>`).join('');
   drawFoot(); try { drawTiers(); } catch (e) {} try { drawAP(); } catch (e) {} if (typeof drawTick === 'function' && $('#tick-tr')) try { drawTick(); } catch (e) {} try { drawHero(); } catch (e) {} try { drawCarte(); } catch (e) {} try { drawFav(); } catch (e) {} try { drawPrep(); drawTraj(false); } catch (e) {} try { drawResults(); } catch (e) {} try { drawApps(); } catch (e) {} try { drawGagnants(); } catch (e) {}
-  { const en = lang === 'en', nf = FORMATIONS.length, ne = (ECOLES.length || ECOLES_N); $('#ab-figs').innerHTML = [[BOURSES.filter(b => !b.closed).length, en ? 'scholarships listed with their source' : 'bourses avec leur source'], [nf, en ? 'free courses' : 'formations gratuites'], [ne, en ? 'schools and universities' : 'écoles et universités'], [PAYS.length - 1, en ? 'African countries covered' : 'pays africains couverts'], ['100 %', en ? 'of the information open to all' : 'des informations ouvertes à tous']].map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join(''); }
+  { const en = lang === 'en', nf = FORMATIONS.length, ne = (ECOLES.length || ECOLES_N); $('#ab-figs').innerHTML = [[nbSuivies(), en ? 'scholarships listed with their source' : 'bourses avec leur source'], [nf, en ? 'free courses' : 'formations gratuites'], [ne, en ? 'schools and universities' : 'écoles et universités'], [PAYS.length - 1, en ? 'African countries covered' : 'pays africains couverts'], ['100 %', en ? 'of the information open to all' : 'des informations ouvertes à tous']].map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join(''); }
   $('#maj').textContent = T(MAJ);
   $('#fpays').innerHTML = `<option value="">${lang === 'en' ? 'All countries' : 'Tous les pays'}</option>` + PAYS.map(([c, n]) => `<option value="${c}"${c === pays ? ' selected' : ''}>${esc(T(n))}</option>`).join('');
   $('#gq').placeholder = T(UI2.gq); $('#q').placeholder = T(UI2.q); $('#qf').placeholder = T(UI2.qf); $('#ask-q').placeholder = T(UI.ph);
@@ -5151,7 +5156,7 @@ document.addEventListener('click', async e => { const b = e.target.closest('.cpy
 const drawResults = () => {
   const en = lang === 'en', box = $('#rs-figs'); if (!box) return;
   const nf = FORMATIONS.length, ne = (ECOLES.length || ECOLES_N);
-  box.innerHTML = [[BOURSES.length, en ? 'scholarships, each with its official page' : 'bourses, chacune avec sa page officielle'], [nf, en ? 'free courses' : 'formations gratuites'], [ne, en ? 'schools and universities' : 'écoles et universités'], [CONCOURS.length, en ? 'competitive exams' : 'concours'], [EMPLOIS.length, en ? 'job and internship sources' : 'sources d’emplois et de stages']].map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('');
+  box.innerHTML = [[nbBourses(), en ? 'scholarships, each with its official page' : 'bourses, chacune avec sa page officielle'], [nf, en ? 'free courses' : 'formations gratuites'], [ne, en ? 'schools and universities' : 'écoles et universités'], [nbConcours(), en ? 'competitive exams' : 'concours'], [EMPLOIS.length, en ? 'job and internship sources' : 'sources d’emplois et de stages']].map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('');
   const NM = en ? 'Not measured yet' : 'Pas encore mesuré';
   $('#rs-kpi').innerHTML = [[NM, en ? 'young people helped' : 'jeunes accompagnés'], [NM, en ? 'applications submitted with our help' : 'candidatures déposées avec notre aide'], [NM, en ? 'applications accepted, confirmed by the person' : 'candidatures acceptées, confirmées par la personne'], ['0', en ? 'reports received and handled' : 'signalements reçus et traités'], ['0', en ? 'corrections published' : 'corrections publiées']].map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('');
   $('#rs-log').innerHTML = `<li>${en ? `No correction has been published yet. Every correction will be listed here with its date. Last update of the site: ${MAJ[1]}.` : `Aucune correction n’a encore été publiée. Chaque correction sera listée ici avec sa date. Dernière mise à jour du site : ${MAJ[0]}.`}</li>`;
@@ -5892,14 +5897,14 @@ let qi = dayNo() % QUOTES.length;
 const drawQuote = () => { const q = QUOTES[qi], k = lang === 'en' ? 1 : 0; $('#hq-t').textContent = k ? '“' + q[1] + '”' : '« ' + q[0] + ' »'; $('#hq-a').textContent = q[2][k] + ', ' + q[3][k]; const su = encodeURIComponent(SITE_URL), fb = $('#hq-fb'), li = $('#hq-li'); if (fb) fb.href = 'https://www.facebook.com/sharer/sharer.php?u=' + su + '&quote=' + encodeURIComponent($('#hq-t').textContent + ' (' + q[2][k] + ')'); if (li) li.href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + su; const w = $('#hq-wa'); if (w) w.href = 'https://wa.me/?text=' + encodeURIComponent($('#hq-t').textContent + ' (' + q[2][k] + ')' + (k ? ' via SYX Africa' : ' via SYX Africa')); };
 const drawHero = () => {
   const en = lang === 'en';
-  const open = BOURSES.filter(bOuv).length;
-  const suiv = BOURSES.filter(b => !b.closed).length; $('#h-open').innerHTML = en ? `<b>${suiv}</b> scholarships tracked${open ? `, <b>${open}</b> open right now` : ''}` : `<b>${suiv}</b> bourses suivies${open ? `, dont <b>${open}</b> ouverte${open > 1 ? 's' : ''} en ce moment` : ''}`; $('#hbadge').style.visibility = '';
+  const open = dataOk ? BOURSES.filter(bOuv).length : 0;
+  const suiv = nbSuivies(); $('#h-open').innerHTML = en ? `<b>${suiv}</b> scholarships tracked${open ? `, <b>${open}</b> open right now` : ''}` : `<b>${suiv}</b> bourses suivies${open ? `, dont <b>${open}</b> ouverte${open > 1 ? 's' : ''} en ce moment` : ''}`; $('#hbadge').style.visibility = '';
   const next = BOURSES.filter(b => b.dl && daysLeft(b.dl) >= 0).sort((a, b) => a.dl.localeCompare(b.dl)).slice(0, 4);
   $('#h-dl').innerHTML = next.map(b => { const n = daysLeft(b.dl); return `<li><a href="${esc(b.dlu || b.u)}" target="_blank" rel="noopener"><span>${esc(b.n)}<small>${esc(fmtDate(b.dl))}</small></span><i>${n === 0 ? (en ? 'today' : "aujourd'hui") : (en ? n + ' days' : n + ' jours')}</i></a></li>`; }).join('');
   $('#hq').placeholder = en ? 'Scholarship, internship, course, keyword…' : 'Bourse, stage, formation, mot-clé…';
   const c = $('#hp').value;
   $('#hp').innerHTML = `<option value="">${en ? 'All countries' : 'Tous les pays'}</option>` + PAYS.filter(p => p[0] !== 'XX').map(([k, n]) => `<option value="${k}"${k === c ? ' selected' : ''}>${esc(T(n))}</option>`).join('');
-  $('#h-figs').innerHTML = [[BOURSES.filter(b => !b.closed).length, en ? 'scholarships listed with their source' : 'bourses avec leur source'], [FORMATIONS.length, en ? 'free courses' : 'formations gratuites'], [(ECOLES.length || ECOLES_N), en ? 'schools and universities' : 'écoles et universités'], [PAYS.length - 1, en ? 'African countries covered' : 'pays africains couverts']].map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('');
+  $('#h-figs').innerHTML = [[nbSuivies(), en ? 'scholarships listed with their source' : 'bourses avec leur source'], [FORMATIONS.length, en ? 'free courses' : 'formations gratuites'], [(ECOLES.length || ECOLES_N), en ? 'schools and universities' : 'écoles et universités'], [PAYS.length - 1, en ? 'African countries covered' : 'pays africains couverts']].map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('');
   drawQuote();
 };
 $('#hs').addEventListener('submit', e => {
@@ -6391,13 +6396,14 @@ const applyData = d => {
   if (d['lexique-actualites']) fill(NLEX, d['lexique-actualites'].filter(x => !x.masquer).map(x => ({t: two(x, 'terme'), v: (x.variantes || []).map(v => typeof v === 'string' ? v : v.mot), d: x.definition_fr ? two(x, 'definition') : null})));
   if (d['lexique-reglages']) { LEX_SET.seuil = +d['lexique-reglages'].seuil || 3; LEX_SET.ignores = (d['lexique-reglages'].ignores || []).map(v => typeof v === 'string' ? v : v.mot); }
   try { dedupNews(); } catch (e) {}
+  dataOk = !!d.bourses; gardeCompte();
   mkSECTIONS(); mkDATA(); mkALL();
   try { render(); } catch (e) {} try { route(false); } catch (e) {} try { drawTem(); } catch (e) {}
 };
 const loadData = () => {
   const names = ['bourses', 'formations', 'concours', 'employeurs', 'emplois', 'offres', 'agriculture', 'actualites', 'citations', 'gagnants', 'temoignages', 'site', 'ambassadeurs', 'lexique-actualites', 'lexique-reglages'];
   return Promise.all(names.map(n => fetch('data/' + n + '.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).catch(() => null)))
-    .then(rs => { const d = {}; rs.forEach((r, i) => { if (r) d[names[i]] = (names[i] === 'site' || names[i] === 'ambassadeurs' || names[i] === 'lexique-reglages') ? r : r.liste; }); if (Object.keys(d).length) applyData(d); });
+    .then(rs => { const d = {}; rs.forEach((r, i) => { if (r) d[names[i]] = (names[i] === 'site' || names[i] === 'ambassadeurs' || names[i] === 'lexique-reglages') ? r : r.liste; }); if (Object.keys(d).length) applyData(d); if (!d.bourses) { dataOk = true; try { drawBourses(); } catch (e) {} } });
 };
 drawTem();
 /* Images du site remplacées depuis l'espace fondateur (data/images.json) : chaque photo marquée data-img="…"
@@ -6431,7 +6437,7 @@ if (isHosted()) {
     applyImgs(L); }).catch(() => {});
 }
 { const sd = navigator.connection && navigator.connection.saveData; const later = () => { if (!sd) ecTimer = setTimeout(needEcoles, 1200); };
-  window.addEventListener('load', () => setTimeout(() => { if (isHosted()) loadData().then(later, later); else later(); }, 300)); }
+  window.addEventListener('load', () => setTimeout(() => { if (isHosted()) loadData().then(later, later); else { dataOk = true; try { render(); } catch (e) {} later(); } }, 300)); }
 document.addEventListener('click', e => { const a = e.target.closest('[data-etab]'); if (a) { eTab = a.dataset.etab; eType = 'Tous'; eVille = ''; drawEcoles(); } });
 { const t = $('#v-accueil').children[2]; if (t) t.insertAdjacentHTML('beforeend', '<p class="note" style="margin-top:18px"><span class="fr"><b>Nouveau bachelier ?</b> Le <a href="#bachelier">guide du bachelier</a> explique comment entrer à l’université ou dans une grande école au Tchad, au Cameroun et dans une quarantaine d’autres pays, et le <a href="#calendrier">calendrier des concours</a> donne les dates à retenir.</span><span class="en"><b>Just passed the bac?</b> The <a href="#bachelier">guide for new graduates</a> explains how to enter a university or grande école in Chad and Cameroon, and the <a href="#calendrier">exam calendar</a> gives the key dates.</span></p>'); }
 /* ===== Téléphone : menu, barre du bas, filtres, accueil allégé ===== */
@@ -7123,7 +7129,7 @@ try { drawLex(); } catch (e) {}
     const off = $('#sp-offers');
     if (off) off.innerHTML = (SP.offres || []).map(o => `<article class="pm-plan${o.id === 'partenaire' ? ' best' : ''}"><h3>${esc(two(o, 'nom'))}</h3><p class="pm-price"><b>${esc(two(o, 'prix'))}</b></p><ul>${(o[en_ ? 'avantages_en' : 'avantages_fr'] || o.avantages_fr || []).map(a => `<li>${esc(a)}</li>`).join('')}</ul><a class="btn ghost" href="#sp-form" data-spo="${esc(o.id)}">${L('Choisir', 'Choose')}</a></article>`).join('');
     const sel = $('#sp-sel'); if (sel) { const c = sel.value; sel.innerHTML = (SP.offres || []).map(o => `<option>${esc(two(o, 'nom'))}</option>`).join('') + `<option>${L('Je ne sais pas encore', 'Not sure yet')}</option>`; if (c) sel.value = c; }
-    const n1 = $('#sp-n1'); if (n1) { n1.textContent = fmt(BOURSES.length + FORMATIONS.length + CONCOURS.length + EMPLOIS.length); $('#sp-n2').textContent = fmt(ECOLES.length || ECOLES_N); }
+    const n1 = $('#sp-n1'); if (n1) { n1.textContent = fmt(nbBourses() + FORMATIONS.length + nbConcours() + EMPLOIS.length); $('#sp-n2').textContent = fmt(ECOLES.length || ECOLES_N); }
     /* bandeau de la page d'accueil */
     const home = $('#v-accueil'); let band = $('#sp-band');
     if (home && !band) { band = document.createElement('div'); band.id = 'sp-band'; band.className = 'w sp-band'; home.appendChild(band); }
