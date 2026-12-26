@@ -9,7 +9,7 @@ index.html
   La page du site, avec sa mise en page et ses outils.
 
 data/
-  Tous les contenus que vous modifiez : bourses, formations, écoles, stages et emplois, concours, actualités, citations, lettres et CV gagnants, témoignages, et la date de dernière mise à jour. Le site lit ces fichiers à chaque visite, et les compteurs se recalculent tout seuls.
+  Tous les contenus que vous modifiez : bourses, formations, écoles, stages et emplois, concours, actualités, citations, lettres et CV gagnants, témoignages. La date de dernière mise à jour se calcule toute seule : c'est la date la plus récente portée par les offres, l'agriculture, les actualités et les bourses vérifiées (une date plus récente peut être saisie dans « Date de mise à jour et WhatsApp »). Le site lit ces fichiers à chaque visite, et les compteurs se recalculent tout seuls.
   Pour que la page s'ouvre vite sur un téléphone, la liste des écoles (ecoles.json) n'est chargée qu'après l'affichage de l'accueil, ou dès qu'on ouvre une page qui en a besoin. Le fichier ecoles-data.js en est une copie de secours, utilisée seulement si ecoles.json ne peut pas être lu (page ouverte sans hébergement, par exemple).
 
 admin/
