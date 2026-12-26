@@ -1121,20 +1121,20 @@
    "mois_cloture": 0
   },
   {
-   "nom": "Bourses d'études supérieures du Canada Vanier",
+   "nom": "Bourses de recherche du Canada au doctorat (ex-Vanier)",
    "logo": "/img/logos/canada.webp",
    "destination_fr": "Canada",
    "destination_en": "Canada",
    "niveaux": [
     "Doctorat"
    ],
-   "public_fr": "Doctorants canadiens et étrangers, proposés par une université canadienne",
-   "public_en": "Canadian and international doctoral students nominated by a Canadian university",
-   "texte_fr": "Les bourses Vanier récompensent des doctorants d'excellence et sont ouvertes aux étrangers. La candidature passe obligatoirement par l'université canadienne qui vous accueille, et chaque université fixe sa date interne, en général à l'automne.",
-   "texte_en": "Vanier scholarships reward outstanding doctoral students and are open to international students. You must be nominated by your Canadian host university, which sets its own internal deadline, usually in the autumn.",
-   "lien": "https://vanier.gc.ca/en/eligibility-admissibilite.html",
-   "periode_fr": "Dates internes fixées par chaque université, souvent en septembre ou octobre",
-   "periode_en": "Internal dates set by each university, often September or October",
+   "public_fr": "Doctorants étrangers déjà inscrits dans une université canadienne",
+   "public_en": "International PhD students already enrolled at a Canadian university",
+   "texte_fr": "Cette bourse remplace les bourses Vanier, qui n'existent plus. Elle verse 40 000 dollars canadiens par an pendant trois ans. Jusqu'à 15 % des bourses vont à des étudiants étrangers. Il faut être déjà inscrit en doctorat au Canada le jour de la date limite.",
+   "texte_en": "This award replaces the Vanier scholarships, which no longer exist. It pays CA$40,000 a year for three years. Up to 15% of awards go to international students. You must already be enrolled in a Canadian PhD on the deadline date.",
+   "lien": "https://nserc-crsng.canada.ca/en/funding-opportunity/canada-graduate-research-scholarship-doctoral-program",
+   "periode_fr": "Le 17 octobre de chaque année, souvent plus tôt selon l'université",
+   "periode_en": "17 October each year, often earlier depending on the university",
    "domaines": [
     "*"
    ],
@@ -1142,9 +1142,9 @@
    "pays_eligibles": [],
    "date_limite": "",
    "lien_date_limite": "",
-   "cloturee": false,
+   "cloturee": true,
    "mois_ouverture": 0,
-   "mois_cloture": 0
+   "mois_cloture": 10
   },
   {
    "nom": "Bourses internationales de master de l'Université Paris-Saclay",
@@ -3346,6 +3346,479 @@
    "cloturee": false,
    "mois_ouverture": 0,
    "mois_cloture": 0
+  },
+  {
+   "nom": "Bourses de doctorat de l'Université Bocconi, économie et finance",
+   "logo": "",
+   "destination_fr": "Italie",
+   "destination_en": "Italy",
+   "niveaux": [
+    "Doctorat"
+   ],
+   "public_fr": "Candidats de toutes nationalités, titulaires d'un master ou en fin de master",
+   "public_en": "Applicants of any nationality who hold or are completing a master's",
+   "texte_fr": "Dix-sept bourses de 27 000 euros brut par an pendant quatre ans, sans frais de scolarité. Trois parcours au choix : économie, finance ou comptabilité. Un niveau B2 en anglais est demandé, le GRE ou le GMAT est conseillé.",
+   "texte_en": "Seventeen fellowships of €27,000 gross a year for four years, with no tuition fees. Three tracks: economics, finance or accounting. B2 English is required, and a GRE or GMAT score is recommended.",
+   "lien": "https://www.unibocconi.it/en/programs/phd/admissions",
+   "periode_fr": "Jusqu'au 18 janvier 2027",
+   "periode_en": "Until 18 January 2027",
+   "domaines": [
+    "eco",
+    "dev"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "2027-01-18",
+   "lien_date_limite": "https://www.jobs.ac.uk/job/DTK396/phd-in-economics-and-finance",
+   "cloturee": false,
+   "mois_ouverture": 11,
+   "mois_cloture": 1
+  },
+  {
+   "nom": "Doctorat en finance du Swiss Finance Institute",
+   "logo": "",
+   "destination_fr": "Suisse",
+   "destination_en": "Switzerland",
+   "niveaux": [
+    "Doctorat"
+   ],
+   "public_fr": "Candidats de toutes nationalités qui visent une thèse en finance",
+   "public_en": "Applicants of any nationality aiming for a PhD in finance",
+   "texte_fr": "Un doctorat commun aux universités de Genève, Lausanne, Zurich et Lugano et à l'EPFL. Les postes entièrement financés sont limités : déposez avant le 15 janvier pour garder toutes vos chances. Des frais de dossier de 100 dollars sont demandés.",
+   "texte_en": "A joint PhD run with the universities of Geneva, Lausanne, Zurich and Lugano and EPFL. Fully funded positions are limited, so apply by 15 January for the best chance. There is a 100 US dollar application fee.",
+   "lien": "https://www.epfl.ch/education/phd/edfi-finance/edfi-how-to-apply",
+   "periode_fr": "Premier tour le 15 janvier 2027, second tour le 31 mars 2027",
+   "periode_en": "First round 15 January 2027, second round 31 March 2027",
+   "domaines": [
+    "eco"
+   ],
+   "financement": "v",
+   "pays_eligibles": [],
+   "date_limite": "2027-03-31",
+   "lien_date_limite": "https://www.epfl.ch/education/phd/edfi-finance/edfi-how-to-apply",
+   "cloturee": false,
+   "mois_ouverture": 10,
+   "mois_cloture": 3
+  },
+  {
+   "nom": "Doctorat en finance et gestion, Université de Pittsburgh (Katz)",
+   "logo": "",
+   "destination_fr": "États-Unis",
+   "destination_en": "United States",
+   "niveaux": [
+    "Doctorat"
+   ],
+   "public_fr": "Candidats internationaux avec un bon dossier en finance, économie ou mathématiques",
+   "public_en": "International applicants with a strong record in finance, economics or mathematics",
+   "texte_fr": "L'école de commerce Katz finance ses doctorants pendant cinq ans : frais de scolarité, allocation annuelle et assurance santé. La finance fait partie des spécialités, avec deux ou trois admis par an.",
+   "texte_en": "The Katz business school funds its PhD students for five years: tuition, a yearly stipend and health insurance. Finance is one of the fields, with two or three students admitted a year.",
+   "lien": "https://www.business.pitt.edu/phd/",
+   "periode_fr": "Candidatures ouvertes pour la rentrée 2027, date limite à vérifier sur le site officiel",
+   "periode_en": "Applications open for autumn 2027, check the deadline on the official site",
+   "domaines": [
+    "eco"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "",
+   "lien_date_limite": "",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 0,
+   "date_a_confirmer": true
+  },
+  {
+   "nom": "Doctorat en économie, Université de Notre Dame",
+   "logo": "",
+   "destination_fr": "États-Unis",
+   "destination_en": "United States",
+   "niveaux": [
+    "Doctorat"
+   ],
+   "public_fr": "Candidats de toutes nationalités, à l'aise en mathématiques et en statistique",
+   "public_en": "Applicants of any nationality, comfortable with mathematics and statistics",
+   "texte_fr": "Le département finance ses doctorants pendant cinq ans : frais de scolarité, assurance santé et allocation d'au moins 39 000 dollars par an. Le GRE est obligatoire, avec un test d'anglais si besoin.",
+   "texte_en": "The department funds its PhD students for five years: tuition, health insurance and a stipend of at least $39,000 a year. The GRE is required, plus an English test if needed.",
+   "lien": "https://economics.nd.edu/graduate/admissions-and-funding/",
+   "periode_fr": "Jusqu'au 15 janvier 2027",
+   "periode_en": "Until 15 January 2027",
+   "domaines": [
+    "eco",
+    "dev"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "2027-01-15",
+   "lien_date_limite": "https://economics.nd.edu/graduate/admissions-and-funding/",
+   "cloturee": false,
+   "mois_ouverture": 9,
+   "mois_cloture": 1
+  },
+  {
+   "nom": "Bourses doctorales spéciales de l'Institut universitaire européen de Florence",
+   "logo": "",
+   "destination_fr": "Italie",
+   "destination_en": "Italy",
+   "niveaux": [
+    "Doctorat"
+   ],
+   "public_fr": "Titulaires d'un master, ressortissants des pays de la liste officielle, dont la plupart des pays d'Afrique",
+   "public_en": "Master's graduates from the countries on the official list, including most African countries",
+   "texte_fr": "Une bourse par département : économie, histoire, droit, sciences politiques et sociales. Elle verse 1 685 euros par mois, avec l'assurance et une aide au voyage. La sélection est très forte, environ 150 dossiers par bourse. Dans le formulaire, choisissez bien l'option « EUI Special Doctoral Fellowship Programme ».",
+   "texte_en": "One fellowship per department: economics, history, law, political and social sciences. It pays €1,685 a month, plus insurance and a travel allowance. Competition is fierce, with around 150 applications per fellowship. In the form, make sure you pick the “EUI Special Doctoral Fellowship Programme” option.",
+   "lien": "https://www.eui.eu/en/services/academic-service/doctoral-programme/funding-information/eui-special-doctoral-fellowships?slug=doctoral-programme-in-economics",
+   "periode_fr": "Jusqu'au 15 janvier 2027, 14 h, heure d'Italie",
+   "periode_en": "Until 15 January 2027, 2 pm Italian time",
+   "domaines": [
+    "eco",
+    "dev"
+   ],
+   "financement": "c",
+   "pays_eligibles": [
+    "AO",
+    "BF",
+    "BI",
+    "BJ",
+    "BW",
+    "CD",
+    "CF",
+    "CG",
+    "CI",
+    "CM",
+    "CV",
+    "DJ",
+    "DZ",
+    "ER",
+    "GA",
+    "GH",
+    "GM",
+    "GN",
+    "GQ",
+    "GW",
+    "KE",
+    "KM",
+    "LR",
+    "LS",
+    "LY",
+    "MA",
+    "MG",
+    "ML",
+    "MR",
+    "MW",
+    "MZ",
+    "NA",
+    "NE",
+    "RW",
+    "SD",
+    "SL",
+    "SN",
+    "SO",
+    "SS",
+    "ST",
+    "SZ",
+    "TD",
+    "TG",
+    "TZ",
+    "UG",
+    "ZA",
+    "ZM",
+    "ZW"
+   ],
+   "date_limite": "2027-01-15",
+   "lien_date_limite": "https://www.eui.eu/en/services/academic-service/doctoral-programme",
+   "cloturee": false,
+   "mois_ouverture": 11,
+   "mois_cloture": 1,
+   "pays_verifie_le": "2026-12-26",
+   "pays_source": "https://www.eui.eu/en/services/academic-service/doctoral-programme/funding-information/eui-special-doctoral-fellowships?slug=doctoral-programme-in-economics"
+  },
+  {
+   "nom": "Bourses CEGA en évaluation d'impact, Université de Berkeley",
+   "logo": "",
+   "destination_fr": "États-Unis ou en ligne",
+   "destination_en": "United States or online",
+   "niveaux": [
+    "Doctorat"
+   ],
+   "public_fr": "Doctorants, chercheurs et agents d'ONG ou de ministères d'Afrique de l'Est et de l'Ouest, avec au moins un master",
+   "public_en": "PhD students, researchers and NGO or ministry staff from East and West Africa with at least a master's",
+   "texte_fr": "Quatre mois de formation à l'évaluation d'impact, sur place à Berkeley ou en ligne. Onze places. Pour le séjour sur place, le voyage, le logement, les repas, le visa et l'assurance sont pris en charge. Il faut un bon anglais et l'accord de votre employeur ou de votre université.",
+   "texte_en": "Four months of training in impact evaluation, on site in Berkeley or online. Eleven places. On-site fellows get travel, housing, meals, visa and insurance covered. You need good English and the agreement of your employer or university.",
+   "lien": "https://cega.berkeley.edu/article/cega-fellowship-program-2027-2028-request-for-applications/",
+   "periode_fr": "Jusqu'au 17 janvier 2027, 17 h GMT",
+   "periode_en": "Until 17 January 2027, 5 pm GMT",
+   "domaines": [
+    "eco",
+    "dev",
+    "sante"
+   ],
+   "financement": "v",
+   "pays_eligibles": [
+    "BF",
+    "BI",
+    "BJ",
+    "CI",
+    "DJ",
+    "ET",
+    "GH",
+    "GM",
+    "GN",
+    "GW",
+    "KE",
+    "LR",
+    "MG",
+    "ML",
+    "MR",
+    "MU",
+    "MW",
+    "MZ",
+    "NE",
+    "NG",
+    "RW",
+    "SC",
+    "SL",
+    "SN",
+    "TG",
+    "TZ",
+    "UG",
+    "ZM",
+    "ZW"
+   ],
+   "date_limite": "2027-01-17",
+   "lien_date_limite": "https://cega.berkeley.edu/article/cega-fellowship-program-2027-2028-request-for-applications/",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 1,
+   "pays_verifie_le": "2026-12-26",
+   "pays_source": "https://cega.berkeley.edu/article/cega-fellowship-program-2027-2028-request-for-applications/"
+  },
+  {
+   "nom": "Bourses ARC en actuariat et statistique agricole",
+   "logo": "",
+   "destination_fr": "Côte d'Ivoire, Sénégal, Ghana ou Afrique du Sud",
+   "destination_en": "Côte d'Ivoire, Senegal, Ghana or South Africa",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Citoyens des pays de l'Union africaine, titulaires d'une licence adaptée",
+   "public_en": "Citizens of African Union countries with a relevant first degree",
+   "texte_fr": "L'African Risk Capacity finance des formations en actuariat à l'ENSEA d'Abidjan, à l'IFAGE de Dakar, à l'Université du Ghana et au Cap. Elle couvre les frais jusqu'à deux ans, avec une allocation, une aide au voyage et un stage. Il faut aussi s'inscrire à l'école choisie et s'engager à travailler deux ans en Afrique.",
+   "texte_en": "African Risk Capacity funds actuarial programmes at ENSEA in Abidjan, IFAGE in Dakar, the University of Ghana and Cape Town. It covers fees for up to two years, with a stipend, travel support and an internship. You must also apply to the school itself and commit to working in Africa for two years.",
+   "lien": "https://arcltd.org/scholarship/",
+   "periode_fr": "Appel clos le 7 octobre 2026, il avait ouvert le 8 septembre",
+   "periode_en": "Closed on 7 October 2026, it had opened on 8 September",
+   "domaines": [
+    "eco",
+    "sci",
+    "agri"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "",
+   "lien_date_limite": "",
+   "cloturee": true,
+   "mois_ouverture": 9,
+   "mois_cloture": 10
+  },
+  {
+   "nom": "Bourses de doctorat de l'Université de Gand pour les pays du Sud",
+   "logo": "",
+   "destination_fr": "Belgique",
+   "destination_en": "Belgium",
+   "niveaux": [
+    "Doctorat"
+   ],
+   "public_fr": "Ressortissants des pays du Sud de la liste officielle, en début de thèse",
+   "public_en": "Nationals of the Global South countries on the official list, at the start of a PhD",
+   "texte_fr": "Quinze bourses, tous domaines, pour une thèse partagée entre Gand et une université de votre région. Gand paie ses 24 mois ; votre université doit payer les 24 autres. Il faut l'accord d'un professeur à Gand et d'un encadreur dans votre pays.",
+   "texte_en": "Fifteen scholarships in any field for a PhD split between Ghent and a university in your region. Ghent pays for its 24 months; your university must fund the other 24. You need the agreement of a professor in Ghent and a supervisor at home.",
+   "lien": "https://www.ugent.be/en/research/funding/bof/dos/docos.htm",
+   "periode_fr": "Jusqu'au 9 février 2027",
+   "periode_en": "Until 9 February 2027",
+   "domaines": [
+    "*"
+   ],
+   "financement": "p",
+   "pays_eligibles": [],
+   "date_limite": "2027-02-09",
+   "lien_date_limite": "https://www.ugent.be/en/research/funding/bof/dos/docos.htm",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 2,
+   "pays_a_verifier": true
+  },
+  {
+   "nom": "Bourses de doctorat de l'Université d'Auckland",
+   "logo": "",
+   "destination_fr": "Nouvelle-Zélande",
+   "destination_en": "New Zealand",
+   "niveaux": [
+    "Doctorat"
+   ],
+   "public_fr": "Candidats de toutes nationalités admis en doctorat à Auckland",
+   "public_en": "Applicants of any nationality admitted to a PhD in Auckland",
+   "texte_fr": "Allocation de 36 887 dollars néo-zélandais par an, frais de scolarité et assurance santé, jusqu'à trois ans et demi. Tous les domaines. Pas de dossier séparé : cochez la bourse dans votre demande d'admission. Quatre tours par an.",
+   "texte_en": "A stipend of NZ$36,887 a year, tuition fees and health insurance for up to three and a half years. All fields. No separate form: tick the scholarship in your admission application. Four rounds a year.",
+   "lien": "https://www.auckland.ac.nz/en/study/scholarships-and-awards/scholarship-types/postgraduate-scholarships/doctoral-scholarships.html",
+   "periode_fr": "Prochain tour le 1er février 2027, puis le 1er mai et le 1er août",
+   "periode_en": "Next round 1 February 2027, then 1 May and 1 August",
+   "domaines": [
+    "*"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "2027-02-01",
+   "lien_date_limite": "https://www.auckland.ac.nz/en/study/scholarships-and-awards/scholarship-types/postgraduate-scholarships/doctoral-scholarships.html",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 0
+  },
+  {
+   "nom": "Bourses Clarendon, Université d'Oxford",
+   "logo": "",
+   "destination_fr": "Royaume-Uni",
+   "destination_en": "United Kingdom",
+   "niveaux": [
+    "Master",
+    "Doctorat"
+   ],
+   "public_fr": "Candidats de toutes nationalités à un master ou un doctorat d'Oxford",
+   "public_en": "Applicants of any nationality to an Oxford master's or doctorate",
+   "texte_fr": "Plus de 200 bourses par an, dans tous les domaines. Elles paient les frais et une allocation pour vivre. Aucun dossier à part : il suffit de déposer votre candidature à Oxford avant la date limite de votre formation.",
+   "texte_en": "More than 200 scholarships a year in every field. They pay course fees and a living grant. No separate form: just apply to Oxford before your course deadline.",
+   "lien": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/funding/clarendon",
+   "periode_fr": "En décembre ou en janvier, selon la formation",
+   "periode_en": "December or January, depending on the course",
+   "domaines": [
+    "*"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "",
+   "lien_date_limite": "",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 1,
+   "date_a_confirmer": true
+  },
+  {
+   "nom": "Bourses de doctorat du Commonwealth",
+   "logo": "",
+   "destination_fr": "Royaume-Uni",
+   "destination_en": "United Kingdom",
+   "niveaux": [
+    "Doctorat"
+   ],
+   "public_fr": "Citoyens des pays du Commonwealth les moins avancés ou fragiles",
+   "public_en": "Citizens of least developed or vulnerable Commonwealth countries",
+   "texte_fr": "Trois ans de doctorat au Royaume-Uni : frais de scolarité, billet d'avion et au moins 1 712 livres par mois. Il faut passer par l'organisme de votre pays et avoir l'accord écrit d'un encadreur au Royaume-Uni.",
+   "texte_en": "Three years of PhD study in the UK: fees, airfare and at least £1,712 a month. You must go through your national agency and have written support from a UK supervisor.",
+   "lien": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-phd-scholarships-for-least-developed-countries-and-vulnerable-states/",
+   "periode_fr": "Appel clos le 20 octobre 2026",
+   "periode_en": "Closed on 20 October 2026",
+   "domaines": [
+    "*"
+   ],
+   "financement": "c",
+   "pays_eligibles": [
+    "GM",
+    "LS",
+    "MW",
+    "MZ",
+    "NG",
+    "RW",
+    "SL",
+    "TG",
+    "TZ",
+    "UG",
+    "ZM"
+   ],
+   "date_limite": "",
+   "lien_date_limite": "",
+   "cloturee": true,
+   "mois_ouverture": 0,
+   "mois_cloture": 10,
+   "pays_verifie_le": "2026-12-26",
+   "pays_source": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-phd-scholarships-for-least-developed-countries-and-vulnerable-states/"
+  },
+  {
+   "nom": "Bourse KAUST, master et doctorat en sciences",
+   "logo": "",
+   "destination_fr": "Arabie saoudite",
+   "destination_en": "Saudi Arabia",
+   "niveaux": [
+    "Master",
+    "Doctorat"
+   ],
+   "public_fr": "Candidats de toutes nationalités en sciences, informatique ou ingénierie",
+   "public_en": "Applicants of any nationality in science, computing or engineering",
+   "texte_fr": "Plus de neuf admis sur dix reçoivent la prise en charge des frais, une allocation mensuelle, un logement, l'assurance santé et une aide à l'installation. Cours en anglais.",
+   "texte_en": "More than nine in ten admitted students get fees covered, a monthly stipend, housing, medical cover and relocation help. Taught in English.",
+   "lien": "https://admissions.kaust.edu.sa/fees-funding",
+   "periode_fr": "Jusqu'au 3 janvier 2027",
+   "periode_en": "Until 3 January 2027",
+   "domaines": [
+    "sci"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "2027-01-03",
+   "lien_date_limite": "https://admissions.kaust.edu.sa/how-to-apply/admission-timelines",
+   "cloturee": false,
+   "mois_ouverture": 9,
+   "mois_cloture": 1
+  },
+  {
+   "nom": "Doctorat de l'ISTA, sciences et mathématiques",
+   "logo": "",
+   "destination_fr": "Autriche",
+   "destination_en": "Austria",
+   "niveaux": [
+    "Doctorat"
+   ],
+   "public_fr": "Titulaires d'une licence ou d'un master, toutes nationalités",
+   "public_en": "Holders of a bachelor's or master's degree, any nationality",
+   "texte_fr": "Cet institut de recherche près de Vienne embauche ses doctorants : contrat de cinq ans, salaire et sécurité sociale. Mathématiques, informatique, physique, chimie, biologie, sciences de la terre. Aucun frais de dossier ni de scolarité.",
+   "texte_en": "This research institute near Vienna employs its PhD students: a five-year contract, a salary and social security. Mathematics, computing, physics, chemistry, biology, earth sciences. No application or tuition fees.",
+   "lien": "https://phd.pages.ista.ac.at/apply/",
+   "periode_fr": "Jusqu'au 8 janvier 2027, 15 h, heure de Vienne",
+   "periode_en": "Until 8 January 2027, 3 pm Vienna time",
+   "domaines": [
+    "sci"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "2027-01-08",
+   "lien_date_limite": "https://phd.pages.ista.ac.at/apply/",
+   "cloturee": false,
+   "mois_ouverture": 10,
+   "mois_cloture": 1
+  },
+  {
+   "nom": "Doctorat de l'OIST, sciences et technologie",
+   "logo": "",
+   "destination_fr": "Japon",
+   "destination_en": "Japan",
+   "niveaux": [
+    "Doctorat"
+   ],
+   "public_fr": "Titulaires d'une licence ou d'un master, toutes nationalités",
+   "public_en": "Holders of a bachelor's or master's degree, any nationality",
+   "texte_fr": "Cet institut d'Okinawa admet une soixantaine de doctorants par an et les finance. Tout se passe en anglais. Les frais de dossier sont de 5 000 yens.",
+   "texte_en": "This Okinawa institute admits about sixty PhD students a year and funds them. Everything is in English. The application fee is 5,000 yen.",
+   "lien": "https://www.oist.jp/admissions/phd-program/apply-phd",
+   "periode_fr": "Appel clos le 15 novembre 2026",
+   "periode_en": "Closed on 15 November 2026",
+   "domaines": [
+    "sci"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "",
+   "lien_date_limite": "",
+   "cloturee": true,
+   "mois_ouverture": 0,
+   "mois_cloture": 11
   }
  ]
 }
