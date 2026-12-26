@@ -41,6 +41,7 @@ css.textContent = `
 .qx-f button.on i{color:var(--navy)}
 html.dark .qx-f button.on{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold);background:#18243d}
 .qx-th{display:flex;gap:10px;flex-wrap:wrap}
+.qx-or{margin:8px 0 0;min-height:1.2em}
 .qx-fo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .qx-fo button{display:grid;grid-template-columns:auto 1fr;gap:1px 10px;align-items:center;text-align:left;padding:8px 10px;border-radius:12px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer;font:inherit}
 .qx-fo button b{font-size:13.5px}.qx-fo button small{font-size:11.5px;color:var(--soft)}
@@ -175,6 +176,80 @@ function lattice(c, W, H, u, col) {
   for (let x = -H; x < W + H; x += s) { c.moveTo(x, 0); c.lineTo(x + H, H); c.moveTo(x, H); c.lineTo(x + H, 0); }
   c.stroke(); c.restore();
 }
+/* Ndebele (Afrique du Sud) : blocs géométriques cernés de noir, couleurs vives */
+function ndebeleBand(c, x, y, w, h, u) {
+  const pal = ['#d62828', '#f4c430', '#1d4fa3', '#2a9d4a', '#ffffff'], cw = 120 * u, lw = 7 * u; c.save(); c.lineJoin = 'miter';
+  c.fillStyle = '#111'; c.fillRect(x, y, w, h);
+  for (let px = x, i = 0; px < x + w; px += cw, i++) {
+    const a = pal[i % 4], b = pal[(i + 2) % 4], ix = px + lw, iy = y + lw, iw = cw - 2 * lw, ih = h - 2 * lw;
+    c.fillStyle = '#ffffff'; c.fillRect(ix, iy, iw, ih);
+    if (i % 2) { /* marches */
+      for (let k = 0; k < 3; k++) { const sw = iw * (1 - k * .3), sh = ih / 3; c.fillStyle = k % 2 ? b : a; c.fillRect(ix + (iw - sw) / 2, iy + ih - (k + 1) * sh, sw, sh); c.strokeStyle = '#111'; c.lineWidth = lw * .7; c.strokeRect(ix + (iw - sw) / 2, iy + ih - (k + 1) * sh, sw, sh); }
+    } else { /* losange cerné */
+      const cx = ix + iw / 2, cy = iy + ih / 2; c.fillStyle = a; c.beginPath(); c.moveTo(cx, iy); c.lineTo(ix + iw, cy); c.lineTo(cx, iy + ih); c.lineTo(ix, cy); c.closePath(); c.fill(); c.strokeStyle = '#111'; c.lineWidth = lw * .7; c.stroke();
+      c.fillStyle = b; c.beginPath(); c.moveTo(cx, cy - ih * .22); c.lineTo(cx + iw * .22, cy); c.lineTo(cx, cy + ih * .22); c.lineTo(cx - iw * .22, cy); c.closePath(); c.fill(); c.stroke();
+    }
+  }
+  c.restore();
+}
+/* Kuba (RD Congo) : losanges emboîtés et lignes brisées, comme les velours de raphia */
+function kuba(c, W, H, u, col) {
+  const s = 110 * u; c.save(); c.strokeStyle = col; c.lineWidth = 5 * u; c.lineJoin = 'miter';
+  for (let y = 0, row = 0; y < H + s; y += s, row++) for (let x = 0, k = 0; x < W + s; x += s, k++) {
+    const cx = x, cy = y; c.beginPath();
+    for (const f of [.48, .32, .16]) { const r = s * f; c.moveTo(cx, cy - r); c.lineTo(cx + r, cy); c.lineTo(cx, cy + r); c.lineTo(cx - r, cy); c.closePath(); }
+    if ((row + k) % 2) { c.moveTo(cx + s * .5, cy - s * .5); c.lineTo(cx + s * .5, cy + s * .5); }
+    c.stroke();
+  }
+  c.restore();
+}
+/* Adire (Nigeria, yoruba) : carrés d'indigo à motifs réservés en clair */
+function adire(c, W, H, u, col) {
+  const s = 150 * u, r = rng(7); c.save(); c.strokeStyle = col; c.fillStyle = col; c.lineWidth = 4 * u; c.lineCap = 'round';
+  for (let y = 0; y < H; y += s) for (let x = 0; x < W; x += s) {
+    c.strokeRect(x + 6 * u, y + 6 * u, s - 12 * u, s - 12 * u);
+    const cx = x + s / 2, cy = y + s / 2, k = Math.floor(r() * 4); c.beginPath();
+    if (k === 0) { for (const f of [.32, .22, .12]) { c.moveTo(cx + s * f, cy); c.arc(cx, cy, s * f, 0, 7); } c.stroke(); }
+    else if (k === 1) { for (let i = -2; i <= 2; i++) for (let j = -2; j <= 2; j++) { c.moveTo(cx + i * 22 * u + 5 * u, cy + j * 22 * u); c.arc(cx + i * 22 * u, cy + j * 22 * u, 5 * u, 0, 7); } c.fill(); }
+    else if (k === 2) { for (let i = -2; i <= 2; i++) { c.moveTo(cx - s * .34, cy + i * 20 * u); for (let t = 0; t <= 8; t++) c.lineTo(cx - s * .34 + t * s * .085, cy + i * 20 * u + (t % 2 ? 7 : -7) * u); } c.stroke(); }
+    else { for (let t = 0; t < 40; t++) { const a = t * .5, rr = t * 1.4 * u; t ? c.lineTo(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr) : c.moveTo(cx, cy); } c.stroke(); }
+  }
+  c.restore();
+}
+/* Tibeb (Éthiopie) : bordure tissée sur coton blanc, croix et triangles */
+function tibebBand(c, x, y, w, h, u) {
+  const pal = ['#1f7a3d', '#e8b923', '#c8312c'], st = h * .14; c.save();
+  pal.forEach((col, i) => { c.fillStyle = col; c.fillRect(x, y + i * st / 3, w, st / 3); c.fillRect(x, y + h - (i + 1) * st / 3, w, st / 3); });
+  const my = y + st, mh = h - 2 * st, cw = mh * 1.1;
+  for (let px = x, i = 0; px < x + w; px += cw, i++) {
+    const cx = px + cw / 2, cy = my + mh / 2, a = mh * .42, b = mh * .14;
+    c.fillStyle = pal[i % 3]; c.fillRect(cx - a, cy - b, 2 * a, 2 * b); c.fillRect(cx - b, cy - a, 2 * b, 2 * a);
+    c.fillStyle = pal[(i + 1) % 3]; c.fillRect(cx - b * .55, cy - b * .55, b * 1.1, b * 1.1);
+    c.fillStyle = pal[(i + 2) % 3]; c.beginPath(); c.moveTo(px, my); c.lineTo(px + cw * .16, cy); c.lineTo(px, my + mh); c.closePath(); c.fill();
+  }
+  c.restore();
+}
+/* Zellige (Maroc) : étoiles à huit branches en mosaïque */
+function zellige(c, W, H, u, cols) {
+  const s = 130 * u; c.save(); c.lineWidth = 3 * u;
+  const star = (cx, cy, r) => { c.beginPath(); for (let i = 0; i < 16; i++) { const a = i * Math.PI / 8 - Math.PI / 2, rr = i % 2 ? r * .62 : r; c.lineTo(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr); } c.closePath(); };
+  for (let y = 0, row = 0; y < H + s; y += s, row++) for (let x = 0, k = 0; x < W + s; x += s, k++) {
+    star(x, y, s * .44); c.fillStyle = cols[(row + k) % 2]; c.fill(); c.strokeStyle = cols[2]; c.stroke();
+    star(x, y, s * .2); c.fillStyle = cols[2]; c.fill();
+    const mx = x + s / 2, my = y + s / 2, d = s * .14; c.beginPath(); c.moveTo(mx, my - d); c.lineTo(mx + d, my); c.lineTo(mx, my + d); c.lineTo(mx - d, my); c.closePath(); c.fillStyle = cols[2]; c.fill();
+  }
+  c.restore();
+}
+/* Shuka (Kenya, Tanzanie) : carreaux rouges des Maasaï, lignes noires et bleues */
+function shuka(c, W, H, u) {
+  c.save();
+  const lines = (vert) => { const n = vert ? W : H, L = vert ? H : W; for (let p = 0; p < n; p += 180 * u) {
+    [[0, 34, 'rgba(0,0,0,.28)'], [44, 8, 'rgba(0,0,0,.35)'], [60, 6, 'rgba(30,80,170,.55)'], [74, 8, 'rgba(0,0,0,.35)']].forEach(([o, t, col]) => { c.fillStyle = col; vert ? c.fillRect(p + o * u, 0, t * u, L) : c.fillRect(0, p + o * u, L, t * u); }); } };
+  lines(true); lines(false); c.restore();
+}
+/* Rangée de perles maasaï */
+function beads(c, W, y, u) { const pal = ['#ffffff', '#1d4fa3', '#f4c430', '#2a9d4a', '#d62828', '#111111'], r = 9 * u; for (let x = r, i = 0; x < W; x += 2.3 * r, i++) { c.fillStyle = pal[i % pal.length]; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); } }
+const bandH = (W, H, u) => W / H > 1.4 ? 44 * u : Math.max(60 * u, H * .062);
 /* Décor des trois styles d'origine : anneau et barre latérale */
 const classicDecor = (c, W, H, u, th) => { c.strokeStyle = th.ring; c.lineWidth = 70 * u; c.beginPath(); c.arc(W - 40 * u, H + 30 * u, 300 * u, 0, Math.PI * 2); c.stroke(); c.fillStyle = th.bar; c.fillRect(0, 0, 16 * u, H); };
 const kenteH = (W, H, u) => Math.max(46 * u, H * .052);
@@ -186,13 +261,13 @@ const THEMES = {
     rule: '#DDA52B', mark: 'rgba(221,165,43,.2)', frame: 'rgba(221,165,43,.42)', ring: 'rgba(221,165,43,.13)', bar: '#DDA52B', pillBg: '#DDA52B', pillInk: '#102653', logoBg: '#ffffff', logoFg: '#102653', url: '#DDA52B', decor: classicDecor},
   or: {nom: 'Or', swatch: 'linear-gradient(135deg,#f0c55e,#c8921d)', bg: ['#f0c55e', '#c8921d'], glow: 'rgba(255,248,225,.55)', ink: '#102653', soft: '#4a3812', author: '#102653',
     rule: '#102653', mark: 'rgba(255,255,255,.34)', frame: 'rgba(16,38,83,.32)', ring: 'rgba(255,255,255,.2)', bar: '#102653', pillBg: '#102653', pillInk: '#f3d48a', logoBg: '#102653', logoFg: '#ffffff', url: '#102653', decor: classicDecor},
-  kente: {nom: 'Kente', swatch: 'repeating-linear-gradient(90deg,#DDA52B 0 6px,#1f8a4c 6px 12px,#c0532b 12px 18px,#102653 18px 24px)', bg: ['#14306a', '#0a1a3d'], glow: 'rgba(59,123,234,.22)', ink: '#ffffff', soft: '#c7d2e6', author: '#f3d48a',
+  kente: {nom: 'Kente', origine: "Tissage asante et ewe · Ghana et Togo", swatch: 'repeating-linear-gradient(90deg,#DDA52B 0 6px,#1f8a4c 6px 12px,#c0532b 12px 18px,#102653 18px 24px)', bg: ['#14306a', '#0a1a3d'], glow: 'rgba(59,123,234,.22)', ink: '#ffffff', soft: '#c7d2e6', author: '#f3d48a',
     rule: '#DDA52B', mark: 'rgba(221,165,43,.2)', frame: 'rgba(221,165,43,.4)', pillBg: '#DDA52B', pillInk: '#102653', logoBg: '#ffffff', logoFg: '#102653', url: '#DDA52B',
     decor: (c, W, H, u) => { const h = kenteH(W, H, u), pal = ['#DDA52B', '#1f8a4c', '#c0532b', '#0a1a3d']; kenteBand(c, 0, 4 * u, W, h, u, pal); kenteBand(c, 0, H - h - 4 * u, W, h, u, pal); }, marge: (W, H, u) => kenteH(W, H, u) + 4 * u},
-  bogolan: {nom: 'Bogolan', swatch: 'radial-gradient(circle,#5b3a1e 1.6px,transparent 2.4px) 0 0/7px 7px,#efe3cc', bg: ['#f5ebd8', '#e4cfa6'], glow: 'rgba(255,255,255,.55)', ink: '#3b2412', soft: '#6e4a2a', author: '#3b2412',
+  bogolan: {nom: 'Bogolan', origine: "Tissu peint à la boue · Mali", swatch: 'radial-gradient(circle,#5b3a1e 1.6px,transparent 2.4px) 0 0/7px 7px,#efe3cc', bg: ['#f5ebd8', '#e4cfa6'], glow: 'rgba(255,255,255,.55)', ink: '#3b2412', soft: '#6e4a2a', author: '#3b2412',
     rule: '#a0522d', mark: 'rgba(91,58,30,.16)', frame: 'rgba(91,58,30,.35)', pillBg: '#3b2412', pillInk: '#f3d48a', logoBg: '#102653', logoFg: '#ffffff', url: '#8a4b1f',
     decor: (c, W, H, u) => { bogolan(c, W, H, u, 'rgba(91,58,30,.15)'); veil(c, W, H, 'rgba(245,235,216,.82)'); }},
-  wax: {nom: 'Wax', swatch: 'radial-gradient(circle,transparent 2.5px,#f6c35b 3px,transparent 4.5px) 0 0/10px 10px,#0f4c5c', bg: ['#115566', '#0a2f3a'], glow: 'rgba(120,200,210,.15)', ink: '#ffffff', soft: '#cde3e6', author: '#f6c35b',
+  wax: {nom: 'Wax', origine: "Pagne imprimé · Afrique de l'Ouest et centrale", swatch: 'radial-gradient(circle,transparent 2.5px,#f6c35b 3px,transparent 4.5px) 0 0/10px 10px,#0f4c5c', bg: ['#115566', '#0a2f3a'], glow: 'rgba(120,200,210,.15)', ink: '#ffffff', soft: '#cde3e6', author: '#f6c35b',
     rule: '#f39c34', mark: 'rgba(246,195,91,.22)', frame: 'rgba(246,195,91,.4)', pillBg: '#f39c34', pillInk: '#0a2f3a', logoBg: '#ffffff', logoFg: '#0f4c5c', url: '#f6c35b',
     decor: (c, W, H, u) => { wax(c, W, H, u, ['rgba(246,195,91,.17)', 'rgba(243,120,52,.15)', 'rgba(255,255,255,.08)']); veil(c, W, H, 'rgba(10,47,58,.72)'); }},
   savane: {nom: 'Savane', swatch: 'linear-gradient(180deg,#2b1640,#7a2e4a 55%,#e0783a)', bg: ['#2b1640', '#6d2a4a', '#d9733a'], vertical: true, glow: 'rgba(0,0,0,0)', ink: '#ffffff', soft: '#f3d9c6', author: '#ffd27a',
@@ -203,7 +278,25 @@ const THEMES = {
     decor: (c, W, H, u) => sawBorder(c, W, H, u, 'rgba(221,165,43,.9)', 22 * u), marge: (W, H, u) => 22 * u},
   terre: {nom: 'Terre', swatch: 'linear-gradient(135deg,#c65a30,#7d3216)', bg: ['#c65a30', '#7d3216'], glow: 'rgba(255,220,180,.22)', ink: '#fff8ee', soft: '#f6dcc4', author: '#fff1c9',
     rule: '#f3d48a', mark: 'rgba(255,241,201,.18)', frame: 'rgba(255,241,201,.4)', pillBg: '#fff1c9', pillInk: '#7d3216', logoBg: '#fff8ee', logoFg: '#7d3216', url: '#fff1c9',
-    decor: (c, W, H, u) => { lattice(c, W, H, u, 'rgba(255,241,201,.09)'); sawBorder(c, W, H, u, 'rgba(255,241,201,.8)', 22 * u); }, marge: (W, H, u) => 22 * u}
+    decor: (c, W, H, u) => { lattice(c, W, H, u, 'rgba(255,241,201,.09)'); sawBorder(c, W, H, u, 'rgba(255,241,201,.8)', 22 * u); }, marge: (W, H, u) => 22 * u},
+  ndebele: {nom: 'Ndebele', origine: 'Peintures murales ndebele · Afrique du Sud', swatch: 'conic-gradient(#d62828 0 25%,#f4c430 0 50%,#1d4fa3 0 75%,#2a9d4a 0) 0 0/12px 12px', bg: ['#ffffff', '#f3f1ec'], glow: 'rgba(255,255,255,.6)', ink: '#141414', soft: '#4a4a4a', author: '#c62020',
+    rule: '#1d4fa3', mark: 'rgba(29,79,163,.14)', frame: 'rgba(20,20,20,.35)', pillBg: '#141414', pillInk: '#f4c430', logoBg: '#102653', logoFg: '#ffffff', url: '#1d4fa3',
+    decor: (c, W, H, u) => { const h = bandH(W, H, u); ndebeleBand(c, 0, 0, W, h, u); ndebeleBand(c, 0, H - h, W, h, u); }, marge: (W, H, u) => bandH(W, H, u)},
+  kuba: {nom: 'Kuba', origine: 'Velours de raphia du royaume kuba · RD Congo', swatch: 'repeating-linear-gradient(45deg,#5a3518 0 2px,#d6b47e 2px 7px)', bg: ['#dcbd8c', '#b38a55'], glow: 'rgba(255,240,210,.4)', ink: '#2a1708', soft: '#5b3a1e', author: '#2a1708',
+    rule: '#6b3a15', mark: 'rgba(42,23,8,.14)', frame: 'rgba(42,23,8,.35)', pillBg: '#2a1708', pillInk: '#f3d48a', logoBg: '#2a1708', logoFg: '#f3d48a', url: '#5b2e10',
+    decor: (c, W, H, u) => { kuba(c, W, H, u, 'rgba(70,38,14,.22)'); veil(c, W, H, 'rgba(220,189,140,.84)'); }},
+  adire: {nom: 'Adire', origine: 'Indigo yoruba · Nigeria', swatch: 'radial-gradient(circle,#c9d6f5 1.5px,transparent 2.3px) 0 0/7px 7px,#1f2f6e', bg: ['#26408a', '#111c48'], glow: 'rgba(140,170,255,.18)', ink: '#ffffff', soft: '#cdd7f2', author: '#bcd0ff',
+    rule: '#9fb6ef', mark: 'rgba(200,215,250,.18)', frame: 'rgba(200,215,250,.38)', pillBg: '#e8eefc', pillInk: '#111c48', logoBg: '#ffffff', logoFg: '#111c48', url: '#bcd0ff',
+    decor: (c, W, H, u) => { adire(c, W, H, u, 'rgba(210,222,252,.16)'); veil(c, W, H, 'rgba(24,38,96,.8)'); }},
+  tibeb: {nom: 'Tibeb', origine: 'Bordure tissée du coton blanc · Éthiopie', swatch: 'linear-gradient(180deg,#1f7a3d 0 18%,#e8b923 18% 32%,#c8312c 32% 46%,#fbf8f1 46%)', bg: ['#fdfbf5', '#efe8d6'], glow: 'rgba(255,255,255,.7)', ink: '#1d1d1d', soft: '#5a5040', author: '#1f7a3d',
+    rule: '#c8312c', mark: 'rgba(31,122,61,.14)', frame: 'rgba(31,122,61,.35)', pillBg: '#1f7a3d', pillInk: '#fdfbf5', logoBg: '#102653', logoFg: '#ffffff', url: '#1f7a3d',
+    decor: (c, W, H, u) => { const h = bandH(W, H, u); tibebBand(c, 0, 18 * u, W, h, u); tibebBand(c, 0, H - h - 18 * u, W, h, u); }, marge: (W, H, u) => bandH(W, H, u) + 18 * u},
+  zellige: {nom: 'Zellige', origine: 'Mosaïque de céramique · Maroc', swatch: 'conic-gradient(#0f6a5f 0 25%,#f3efe3 0 50%,#1f4f8a 0 75%,#f3efe3 0) 0 0/10px 10px', bg: ['#0f6a5f', '#073a33'], glow: 'rgba(160,230,210,.16)', ink: '#ffffff', soft: '#d3ebe4', author: '#f3d48a',
+    rule: '#DDA52B', mark: 'rgba(221,165,43,.2)', frame: 'rgba(243,239,227,.4)', pillBg: '#f3efe3', pillInk: '#073a33', logoBg: '#ffffff', logoFg: '#073a33', url: '#f3d48a',
+    decor: (c, W, H, u) => { zellige(c, W, H, u, ['rgba(31,79,138,.55)', 'rgba(7,58,51,.5)', 'rgba(243,239,227,.16)']); veil(c, W, H, 'rgba(9,72,63,.82)'); }},
+  shuka: {nom: 'Shuka', origine: 'Tissu à carreaux des Maasaï · Kenya et Tanzanie', swatch: 'repeating-linear-gradient(90deg,transparent 0 6px,rgba(0,0,0,.35) 6px 8px),repeating-linear-gradient(0deg,#c0241f 0 6px,#7d1414 6px 8px)', bg: ['#c0241f', '#7d1414'], glow: 'rgba(255,190,160,.15)', ink: '#ffffff', soft: '#f6d6cf', author: '#ffd166',
+    rule: '#ffd166', mark: 'rgba(255,209,102,.2)', frame: 'rgba(255,255,255,.35)', pillBg: '#1d4fa3', pillInk: '#ffffff', logoBg: '#ffffff', logoFg: '#7d1414', url: '#ffd166',
+    decor: (c, W, H, u) => { shuka(c, W, H, u); veil(c, W, H, 'rgba(150,26,22,.82)'); beads(c, W, 14 * u, u); beads(c, W, H - 14 * u, u); }, marge: (W, H, u) => 28 * u}
 };
 /* Formes : la même citation, quatre mises en page */
 const FORMES = {
@@ -369,7 +462,7 @@ function quoteUI() {
      <div class="qx-nav"><button class="btn line" type="button" data-qn="-1">‹ Précédente</button><button class="btn line" type="button" data-qn="0">Citation du jour</button><button class="btn line" type="button" data-qn="1">Suivante ›</button></div></div>
     <div><span class="lb">Format</span><div class="qx-f" id="qx-f">${Object.entries(FMTS).map(([k, [w, h, n, use]]) => { const s = 22 / Math.max(w, h); return `<button type="button" data-f="${k}"><i style="width:${Math.round(w * s)}px;height:${Math.round(h * s)}px"></i><b>${n}</b><small>${w} × ${h} · ${use}</small></button>`; }).join('')}</div></div>
     <div><span class="lb">Forme</span><div class="qx-fo" id="qx-fo">${Object.entries(FORMES).map(([k, [n, d]]) => `<button type="button" data-fo="${k}"><i class="fo-${k}"></i><b>${n}</b><small>${d}</small></button>`).join('')}</div></div>
-    <div><span class="lb">Fond</span><div class="qx-th" id="qx-th">${Object.entries(THEMES).map(([k, t]) => `<button type="button" data-th="${k}"><span style="background:${t.swatch}"></span>${t.nom}</button>`).join('')}</div></div>
+    <div><span class="lb">Fond</span><div class="qx-th" id="qx-th">${Object.entries(THEMES).map(([k, t]) => `<button type="button" data-th="${k}"${t.origine ? ` title="${esc(t.origine)}"` : ''}><span style="background:${t.swatch}"></span>${t.nom}</button>`).join('')}</div><p class="muted sm qx-or" id="qx-or"></p></div>
     <div class="qx-row"><div><span class="lb">Langue</span><div class="seg" id="qx-l"><button type="button" data-l="fr">Français</button><button type="button" data-l="en">English</button></div></div>
      <label class="qx-ck" style="margin-top:18px"><input type="checkbox" id="qx-tag"> Afficher « Citation du jour »</label></div>
     <div><label class="lb" for="qx-url">Adresse écrite en bas de l'image</label><input type="text" id="qx-url" maxlength="40" placeholder="Laisser vide pour ne rien écrire"></div>
@@ -400,6 +493,7 @@ function redraw(all) {
     $('#qx-q').value = S.i;
     document.querySelectorAll('#qx-f [data-f]').forEach(b => b.classList.toggle('on', b.dataset.f === S.fmt));
     document.querySelectorAll('#qx-th [data-th]').forEach(b => b.classList.toggle('on', b.dataset.th === S.theme));
+    $('#qx-or').textContent = THEMES[S.theme].origine ? 'Inspiré de : ' + THEMES[S.theme].origine : '';
     document.querySelectorAll('#qx-fo [data-fo]').forEach(b => b.classList.toggle('on', b.dataset.fo === S.forme));
     document.querySelectorAll('#qx-l [data-l]').forEach(b => b.classList.toggle('on', b.dataset.l === S.lang));
     $('#qx-tag').checked = S.tag; if (document.activeElement !== $('#qx-url')) $('#qx-url').value = S.url;
