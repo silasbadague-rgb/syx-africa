@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<meta name="description" content="Écoles, entreprises, fondations et ONG : publiez gratuitement vos offres, bourses, formations et concours auprès des jeunes d'Afrique sur SYX Africa.">
+<meta name="description" content="Écoles, entreprises, fondations et ONG : publiez vos offres, bourses, formations et concours auprès des jeunes d'Afrique sur SYX Africa.">
 <title>Espace des organisations · SYX Africa</title>
 <link rel="icon" href="../logo-syx-africa.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -284,14 +284,14 @@ $('#out').onclick = async () => { await api('compte/sortir', {}); ME = null; STA
 addEventListener('hashchange', () => { const h = location.hash.slice(1); if (h && h !== TAB) { TAB = h; render(); } });
 
 /* ===== Connexion ===== */
-const PITCH = () => `<ul><li>${t('Publiez gratuitement vos offres d\'emploi et de stage, bourses, formations, concours et rentrées', 'Publish your jobs, internships, scholarships, courses, competitions and admissions for free')}</li>
+const PITCH = () => `<ul><li>${t('Publiez vos offres d\'emploi et de stage, bourses, formations, concours et rentrées', 'Publish your jobs, internships, scholarships, courses, competitions and admissions')}</li>
   <li>${t('Réclamez la fiche de votre école ou de votre entreprise et tenez-la à jour', 'Claim your school or company profile and keep it up to date')}</li>
   <li>${t('Suivez chaque publication : en attente, en ligne ou refusée, avec le message de l\'équipe', 'Follow each post: pending, live or refused, with the team\'s message')}</li>
   <li>${t('Passez « À la une » quand vous voulez plus de visibilité, avec vues et clics', 'Go “Featured” when you want more visibility, with views and clicks')}</li></ul>`;
 function loginView() {
   return `<div class="card login"><div class="art"><div class="kick">${t('Écoles, entreprises, fondations, ONG', 'Schools, companies, foundations, NGOs')}</div><h1>${t('Espace des organisations', 'Organisations\' space')}</h1>
     <p>${t('Touchez des jeunes de toute l\'Afrique qui cherchent une bourse, une école ou un emploi.', 'Reach young people across Africa looking for a scholarship, a school or a job.')}</p>${PITCH()}
-    <p class="sm">${t('Publier est gratuit. Chaque publication est vérifiée par l\'équipe avant d\'être mise en ligne : c\'est ce qui fait la confiance des jeunes.', 'Publishing is free. Every post is checked by the team before going live: that is what makes young people trust it.')}</p>
+    <p class="sm">${t('Chaque publication est vérifiée par l\'équipe avant d\'être mise en ligne : c\'est ce qui fait la confiance des jeunes.', 'Every post is checked by the team before going live: that is what makes young people trust it.')}</p>
     <p class="sm">${t('Vous préférez envoyer une offre sans compte ?', 'Prefer to send an offer without an account?')} <a href="../#organisations">${t('Formulaire simple', 'Simple form')}</a>.</p></div>
     <div class="cx" id="cx"></div></div>`;
 }
@@ -359,7 +359,6 @@ function paneCompte() {
 }
 function sideRules() {
   return `<aside class="card pad side"><h3>${t('Nos règles', 'Our rules')}</h3><ul>
-    <li>${t('Publier est gratuit, pour toujours.', 'Publishing is free, forever.')}</li>
     <li>${t('Chaque publication est vérifiée avant sa mise en ligne, que l\'organisation paie ou non.', 'Every post is checked before going live, whether the organisation pays or not.')}</li>
     <li>${t('Nous refusons toute offre qui demande de l\'argent aux candidats, ou qui ne renvoie pas vers une page officielle.', 'We refuse any offer that asks candidates for money, or that does not link to an official page.')}</li>
     <li>${t('Un contenu payé est toujours marqué « Sponsorisé » ou « Partenaire ». Il ne change jamais l\'ordre des résultats.', 'Paid content is always marked “Sponsored” or “Partner”. It never changes the order of results.')}</li>
@@ -458,7 +457,7 @@ function paneUne() {
   const pubs = (ME.publications || []).filter(p => p.statut === 'publiee' && p.action === 'ajout');
   $('#pane').innerHTML = `<div class="card pad"><h2 class="s">${t('Passer à la une', 'Get featured')}</h2>
     <p class="muted sm">${t('Votre offre ou votre fiche s\'affiche en tête de sa rubrique et sur la page d\'accueil, marquée « Sponsorisé ». Elle ne change jamais l\'ordre des résultats ni le contenu des fiches. Vous voyez les vues et les clics ici.', 'Your offer or profile appears at the top of its section and on the home page, marked “Sponsored”. It never changes the order of results or the content of entries. You see views and clicks here.')}</p>
-    <div class="plans"><div class="plan free"><h3>${t('Publication', 'Posting')}</h3><div class="pr">${t('Gratuit', 'Free')}</div><p>${t('Toutes vos offres, bourses, formations, concours et votre fiche, vérifiées puis publiées.', 'All your offers, scholarships, courses, competitions and your profile, checked then published.')}</p></div>
+    <div class="plans"><div class="plan free"><h3>${t('Publication', 'Posting')}</h3><div class="pr">${t('Ouvert à toutes les organisations', 'Open to every organisation')}</div><p>${t('Toutes vos offres, bourses, formations, concours et votre fiche, vérifiées puis publiées.', 'All your offers, scholarships, courses, competitions and your profile, checked then published.')}</p></div>
     ${O.map(f => `<div class="plan"><h3>${esc(t(f.nom_fr, f.nom_en))}</h3><div class="pr">${esc(t(f.prix_fr, f.prix_en))}</div><p>${esc(t(f.texte_fr, f.texte_en))}</p></div>`).join('')}
     <div class="plan"><h3>${t('Partenaire ou sponsor', 'Partner or sponsor')}</h3><div class="pr">${t('dès 25 000 FCFA / mois', 'from 25,000 FCFA / month')}</div><p>${t('Logo sur le site, messages dans les alertes, rubrique « soutenue par ».', 'Logo on the site, messages in alerts, “supported by” section.')}</p><a class="btn line" href="../#devenir-sponsor">${t('Voir les offres', 'See the packages')}</a></div></div></div>
     <div class="lay" style="margin-top:16px"><div class="card pad">${ok ? `<form id="uf"><h2 class="s">${t('Demander une mise à la une', 'Ask to be featured')}</h2>

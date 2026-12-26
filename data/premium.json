@@ -46,6 +46,28 @@
    "conseillee": false
   },
   {
+   "id": "entretien",
+   "nom_fr": "Simulation d'entretien",
+   "nom_en": "Mock interview",
+   "prix": 0,
+   "duree_fr": "par séance",
+   "duree_en": "per session",
+   "accroche_fr": "Pour vous entraîner avec une vraie personne avant le jour de l'entretien.",
+   "accroche_en": "To practise with a real person before the day of the interview.",
+   "avantages_fr": [
+    "1 entretien blanc de bourse, de stage ou d'emploi, par WhatsApp ou téléphone",
+    "Des questions préparées à partir de votre dossier",
+    "Un retour écrit : vos points forts et ce qu'il faut améliorer"
+   ],
+   "avantages_en": [
+    "1 mock interview for a scholarship, internship or job, by WhatsApp or phone",
+    "Questions prepared from your file",
+    "Written feedback: your strengths and what to improve"
+   ],
+   "lien_paiement": "",
+   "conseillee": false
+  },
+  {
    "id": "mois",
    "nom_fr": "Premium Mois",
    "nom_en": "Premium Monthly",
@@ -92,6 +114,20 @@
    ],
    "lien_paiement": "",
    "conseillee": true
+  },
+  {
+   "id": "avenir",
+   "nom_fr": "Mon avenir avec SYX (en préparation)",
+   "nom_en": "My future with SYX (coming soon)",
+   "prix": 0,
+   "duree_fr": "",
+   "duree_en": "",
+   "accroche_fr": "Un tableau de bord personnel, de votre objectif jusqu'à la réponse.",
+   "accroche_en": "A personal dashboard, from your goal to the answer.",
+   "avantages_fr": [],
+   "avantages_en": [],
+   "lien_paiement": "",
+   "conseillee": false
   }
  ]
 }
