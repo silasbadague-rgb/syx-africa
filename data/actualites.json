@@ -1165,6 +1165,81 @@
    ],
    "date_iso": "2026-12-23",
    "date_limite": ""
+  },
+  {
+   "date_fr": "25 décembre 2026",
+   "date_en": "25 December 2026",
+   "secteur_fr": "Arnaques",
+   "secteur_en": "Scams",
+   "titre_fr": "Mobile Money : l'appel « votre compte va être bloqué » qui réclame un code",
+   "titre_en": "Mobile Money: the 'your account will be blocked' call that asks for a code",
+   "texte_fr": "Un faux agent du service client appelle en citant votre nom, annonce une mise à jour obligatoire et menace de bloquer le compte, puis demande de lire le code reçu par SMS. Ce code donne en réalité accès au compte, que l'escroc peut vider, et des alertes ont été lancées au Bénin, au Burkina Faso et au Togo. Un vrai agent ne demande jamais de code secret, donc il faut raccrocher, rappeler soi-même le numéro officiel de l'opérateur et, si le code a déjà été donné, le changer tout de suite et porter plainte.",
+   "texte_en": "A fake customer service agent calls using your name, announces a mandatory update and threatens to block the account, then asks you to read out the code received by SMS. That code actually gives access to the account, which the scammer can empty, and warnings have been issued in Benin, Burkina Faso and Togo. A real agent never asks for a secret code, so hang up, call the operator's official number yourself and, if the code was already given, change it immediately and report it to the police.",
+   "source": "Financial Afrik",
+   "lien": "https://www.financialafrik.com/2026/12/25/mobile-money-faux-appel-votre-compte-va-etre-bloque/",
+   "rubrique": "arnaques",
+   "pays": [
+    "BJ",
+    "BF",
+    "TG",
+    "SN"
+   ],
+   "date_iso": "2026-12-25",
+   "date_limite": ""
+  },
+  {
+   "date_fr": "23 décembre 2026",
+   "date_en": "23 December 2026",
+   "secteur_fr": "Cameroun",
+   "secteur_en": "Cameroon",
+   "titre_fr": "Cameroun : l'agence GIC Rating attribue une note BB avec perspective négative",
+   "titre_en": "Cameroon: GIC Rating assigns a BB rating with a negative outlook",
+   "texte_fr": "L'agence de notation GIC Rating, agréée par le régulateur financier de l'Afrique centrale, a présenté le 23 décembre à Yaoundé la première note publique qu'elle donne à l'État camerounais. Une note mesure le risque qu'un emprunteur ne rembourse pas ses dettes, et le Cameroun obtient BB+ pour ses emprunts en FCFA et BB pour ceux en devises, avec une perspective négative qui signale un possible abaissement. Les raisons détaillées de la note ne sont pas publiées dans l'article.",
+   "texte_en": "Rating agency GIC Rating, licensed by Central Africa's financial regulator, presented on 23 December in Yaoundé the first public rating it has given the Cameroonian state. A rating measures the risk that a borrower will not repay its debts, and Cameroon gets BB+ for its CFA franc borrowing and BB for foreign-currency borrowing, with a negative outlook signalling a possible downgrade. The detailed reasons for the rating are not published in the article.",
+   "source": "Financial Afrik",
+   "lien": "https://www.financialafrik.com/2026/12/25/cameroun-gic-rating-premiere-notation-souveraine-bb-perspective-negative/",
+   "rubrique": "eco",
+   "pays": [
+    "CM"
+   ],
+   "date_iso": "2026-12-25",
+   "date_limite": ""
+  },
+  {
+   "date_fr": "22 décembre 2026",
+   "date_en": "22 December 2026",
+   "secteur_fr": "Congo",
+   "secteur_en": "Congo",
+   "titre_fr": "Le Congo lance un registre pour faciliter le crédit aux PME",
+   "titre_en": "Congo launches a registry to make credit easier for small businesses",
+   "texte_fr": "La République du Congo a mis en service le 22 décembre à Brazzaville le Répertoire national des sûretés mobilières, un registre en ligne des biens donnés en garantie d'un prêt. Les entreprises pourront ainsi emprunter en mettant en garantie du matériel, des véhicules, des stocks ou des factures à encaisser, sans posséder de terrain ou de maison. Les banques et les institutions de microfinance ont six mois pour y inscrire les garanties existantes.",
+   "texte_en": "The Republic of Congo launched on 22 December in Brazzaville the National Registry of Movable Collateral, an online register of assets pledged to secure a loan. Companies will be able to borrow by pledging equipment, vehicles, stock or receivables, without owning land or a house. Banks and microfinance institutions have six months to register existing guarantees.",
+   "source": "Agence Ecofin",
+   "lien": "https://www.agenceecofin.com/actualites/2412-144686-le-congo-lance-un-nouveau-mecanisme-pour-faciliter-lacces-des-pme-au-credit-bancaire",
+   "rubrique": "eco",
+   "pays": [
+    "CG"
+   ],
+   "date_iso": "2026-12-24",
+   "date_limite": ""
+  },
+  {
+   "date_fr": "18 décembre 2026",
+   "date_en": "18 December 2026",
+   "secteur_fr": "Cameroun",
+   "secteur_en": "Cameroon",
+   "titre_fr": "AFG Bank Cameroun emprunte 65 millions d'euros pour financer les PME",
+   "titre_en": "AFG Bank Cameroon borrows €65 million to finance small businesses",
+   "texte_fr": "AFG Bank Cameroun a signé le 18 décembre un prêt de 65 millions d'euros sur cinq ans, soit environ 42,6 milliards de FCFA, auprès de trois institutions européennes de financement du développement, FMO, Swedfund et BIO. Tout l'argent doit être prêté à des PME camerounaises, et au moins 30 % est réservé aux entreprises détenues ou dirigées en bonne partie par des femmes.",
+   "texte_en": "AFG Bank Cameroon signed on 18 December a five-year loan of €65 million, about 42.6 billion CFA francs, from three European development finance institutions, FMO, Swedfund and BIO. All the money is to be lent to Cameroonian small and medium businesses, and at least 30% is reserved for companies largely owned or led by women.",
+   "source": "Agence Ecofin",
+   "lien": "https://www.agenceecofin.com/actualites-finance/2412-144670-afg-bank-cameroun-emprunte-65-millions-d-euros-sur-cinq-ans-pour-financer-les-pme",
+   "rubrique": "eco",
+   "pays": [
+    "CM"
+   ],
+   "date_iso": "2026-12-24",
+   "date_limite": ""
   }
  ]
 }
