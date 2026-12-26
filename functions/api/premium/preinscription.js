@@ -51,12 +51,12 @@ export async function onRequestPost({request, env}) {
         'Thank you for choosing SYX Premium. We have received your payment declaration, and it is now being checked.',
         {recap: [['Plan', fnom], ['Amount', montant], ['Reference', ref]], titre: 'Your payment'},
         'Once we have confirmed that the payment has arrived, your Premium access will open and you will receive a confirmation email. This usually takes less than 24 hours.',
-        {avis: `For your safety, the only official account for SYX Premium payments is the one shown on the Premium page of the site${compte ? ': ' + compte : ''}. Please never send money to anyone else, even someone who says they are from SYX Africa.`}
+        {avis: `The only official account for SYX Premium payments is the one shown on the Premium page of the site${compte ? ': ' + compte : ''}.`}
       ]} : {en, badge: 'PREMIUM', titre: 'Votre paiement est en cours de vérification', apercu: `Nous avons bien reçu votre déclaration de paiement pour ${fnom}.`, salut: hello, blocs: [
         'Merci d’avoir choisi SYX Premium. Nous avons bien reçu votre déclaration de paiement, qui est en cours de vérification.',
         {recap: [['Formule', fnom], ['Montant', montant], ['Référence', ref]], titre: 'Votre paiement'},
         'Dès que nous aurons confirmé la réception du paiement, votre accès Premium s’ouvrira et vous recevrez un e-mail de confirmation. Cela prend en général moins de 24 heures.',
-        {avis: `Pour votre sécurité, le seul compte officiel pour payer SYX Premium est celui affiché sur la page Premium du site${compte ? ' : ' + compte : ''}. N’envoyez jamais d’argent à quelqu’un d’autre, même s’il dit venir de SYX Africa.`}
+        {avis: `Le seul compte officiel pour payer SYX Premium est celui affiché sur la page Premium du site${compte ? ' : ' + compte : ''}.`}
       ]});
       subject = en ? 'Your SYX Premium payment is being checked' : 'Votre paiement SYX Premium est en cours de vérification';
     } else {
@@ -64,13 +64,13 @@ export async function onRequestPost({request, env}) {
         `Thank you for your interest in SYX Premium. Your ${solidaire ? 'request for a sponsored place' : 'pre-registration'} has been received.`,
         {recap: [['Plan', fnom], ['To pay today', 'Nothing'], ['We will contact you on', telephone ? 'WhatsApp, ' + telephone : 'email']]},
         'We will write to you to tell you the next steps.',
-        {avis: 'For your safety, SYX Premium is only paid by following the instructions on the Premium page of the site. Please never send money to someone who contacts you claiming to be from SYX Africa.'},
+        {avis: 'SYX Premium is paid by following the instructions on the Premium page of the site.'},
         {bouton: ['See the Premium page', page], ton: 'nuit'}
       ]} : {en, badge: 'PREMIUM', titre: solidaire ? 'Votre demande est bien enregistrée' : 'Votre préinscription est confirmée', apercu: 'Vous n’avez rien à payer aujourd’hui.', salut: hello, blocs: [
         `Merci de l’intérêt que vous portez à SYX Premium. Votre ${solidaire ? 'demande de place solidaire' : 'préinscription'} est bien enregistrée.`,
         {recap: [['Formule', fnom], ['À payer aujourd’hui', 'Rien'], ['Nous vous contacterons sur', telephone ? 'WhatsApp, ' + telephone : 'votre e-mail']]},
         'Nous vous écrirons pour vous indiquer la suite.',
-        {avis: 'Pour votre sécurité, SYX Premium se paie uniquement en suivant les instructions de la page Premium du site. N’envoyez jamais d’argent à quelqu’un qui vous contacte en disant venir de SYX Africa.'},
+        {avis: 'SYX Premium se paie en suivant les instructions de la page Premium du site.'},
         {bouton: ['Voir la page Premium', page], ton: 'nuit'}
       ]});
       subject = en ? (solidaire ? 'Your SYX Premium sponsored place request' : 'Your SYX Premium pre-registration is confirmed') : (solidaire ? 'Votre demande de place solidaire SYX Premium' : 'Votre préinscription SYX Premium est confirmée');

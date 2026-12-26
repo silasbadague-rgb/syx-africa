@@ -208,7 +208,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     x.textAlign = 'center'; x.fillStyle = C.soft; x.font = `600 13px ${F}`; x.fillText(en ? 'Scan to verify' : 'Scannez pour vérifier', QX + QS / 2, QY + QS + 36); x.textAlign = 'left';
     /* bandeau du bas or (celui des ambassadeurs est marine) */
     x.fillStyle = C.gold2; x.fillRect(0, H - 66, W, 66); x.fillStyle = C.navy; x.fillRect(0, H - 66, W, 4);
-    x.fillStyle = C.navy; x.font = `700 15px ${F}`; x.fillText(en ? 'SYX Africa team  ·  Never asks for money  ·  Check this card on syxafrica.com' : 'Équipe SYX Africa  ·  Ne demande jamais d’argent  ·  Vérifiez cette carte sur syxafrica.com', M, H - 26);
+    x.fillStyle = C.navy; x.font = `700 15px ${F}`; x.fillText(en ? 'SYX Africa team  ·  Check this card on syxafrica.com' : 'Équipe SYX Africa  ·  Vérifiez cette carte sur syxafrica.com', M, H - 26);
     const wm = o.annulee ? (en ? 'REVOKED · NOT VALID' : 'ANNULÉE · NON VALIDE') : o.apercu ? (en ? 'PREVIEW · NOT VALID' : 'APERÇU · NON VALIDE') : '';
     if (wm) { x.save(); x.translate(W / 2 - 30, H / 2 + 20); x.rotate(-0.28); x.font = `800 50px ${F}`; x.textAlign = 'center'; x.fillStyle = 'rgba(176,42,42,.17)'; x.fillText(wm, 0, 0); x.restore(); }
     x.restore(); x.setTransform(1, 0, 0, 1, 0, 0);
