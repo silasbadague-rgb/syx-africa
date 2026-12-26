@@ -265,12 +265,6 @@ html.dark .cc .top .ic{color:var(--gold)}
 
 
 /* Membres */
-.mtabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
-.mtabs button{border:1px solid var(--rule);background:var(--card);border-radius:999px;padding:8px 14px;font:600 14px system-ui,sans-serif;color:var(--soft);cursor:pointer;display:inline-flex;gap:8px;align-items:center}
-.mtabs button.on{background:var(--navy);border-color:var(--navy);color:#fff}
-html.dark .mtabs button.on{background:var(--gold);border-color:var(--gold);color:var(--navy2)}
-.mtabs .cnt{background:var(--gold);color:var(--navy2);border-radius:999px;padding:0 7px;font-size:12px;font-weight:800}
-.mtabs .cnt:empty{display:none}
 .mc{padding:18px;margin-bottom:12px}
 .mc h3{font-size:18px}
 .mc .meta{font-size:13px;color:var(--soft);margin:2px 0 10px}
@@ -334,7 +328,7 @@ table.mt td.n{text-align:right;font-weight:700;font-variant-numeric:tabular-nums
 .kpis .kpi:nth-child(4n+4) .ic{background:#f3ecff;color:#6d28d9}
 .kpi b{color:var(--navy)}
 .lk .ic{background:var(--blue-soft);color:var(--blue)}
-.seg button.on,.mtabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.seg button.on{background:var(--blue);border-color:var(--blue);color:#fff}
 .sh h2 .dot{background:linear-gradient(135deg,var(--gold),var(--blue))}
 .akpis .hl,.kpis .hl{border-color:#cdddfc;background:linear-gradient(180deg,var(--blue-soft),#fff)}
 .akpis b{color:var(--navy)}
@@ -505,8 +499,6 @@ html.dark .tip{background:#eef1f6;color:#0f1b33}
 html.dark .pdlg h3{color:var(--ink)}
 
 /* ===== Journal et alertes ===== */
-.jg{display:grid;grid-template-columns:1.5fr 1fr;gap:14px}
-.jg>*{min-width:0}
 .jl{list-style:none;margin:0;padding:0;max-height:520px;overflow:auto}
 .jl li{display:grid;grid-template-columns:34px 1fr auto;gap:10px;padding:10px 4px;border-bottom:1px dashed var(--rule);align-items:start}
 .jl li:last-child{border-bottom:0}
@@ -527,22 +519,32 @@ html.dark .pdlg h3{color:var(--ink)}
 .sw input:focus-visible+i{outline:2px solid var(--gold);outline-offset:2px}
 .hint{font-size:12px;color:var(--soft);background:var(--tint);border-radius:10px;padding:10px 12px;margin-top:10px}
 
-@media (max-width:1080px){.jt{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr}.g2,.g2.g2r,.jg{grid-template-columns:1fr}.rk{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:1080px){.jt{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr}.g2,.g2.g2r{grid-template-columns:1fr}.rk{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:520px){.jt a{grid-template-columns:34px 1fr;padding:10px}.jt .ic{width:34px;height:34px}.jt b{font-size:20px}.jt span{font-size:12px}.rk b{font-size:21px}.ff{grid-template-columns:1fr}.stk{gap:4px}.stkx{gap:4px}.stkx span{font-size:10px}.stkx span:not(:nth-child(3n)){visibility:hidden}.kb{grid-template-columns:repeat(6,78%)}}
 
 /* ===== Onglets ===== */
 [data-t][hidden]{display:none!important}
 [data-t].in{animation:tabin .28s ease both}
 @media (max-width:860px){.topm .b a{background:linear-gradient(135deg,#3b7bea,#2457c5)!important;color:#fff!important}}
-.subnav{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 -8px}
-.subnav:empty{display:none}
-.subnav a{font-size:13px;font-weight:650;text-decoration:none;color:var(--soft);background:var(--card);border:1px solid var(--rule);border-radius:999px;padding:6px 12px}
-.subnav a:hover{color:var(--blue);border-color:#bcd2fb}
-.subnav b{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--soft);align-self:center;margin-right:2px}
 @keyframes tabin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){[data-t].in{animation:none}}
-section.blk[data-t]{margin-top:28px}
-.hero[data-t]+#err+section.blk,section.blk[data-t]:first-of-type{margin-top:28px}
+section.blk[data-t]{margin-top:0}
+.sh[hidden],.nav .sous[hidden],#navs [hidden]{display:none}
+.nav .sous{display:flex;flex-direction:column;gap:1px;margin:2px 0 8px 20px;padding-left:10px;border-left:2px solid var(--rule)}
+.nav .sous a{padding:7px 10px;font-size:14px;gap:8px;line-height:1.3}
+.nav .sous a.on{background:var(--blue-soft);color:var(--navy);font-weight:700;box-shadow:none}
+.nav a[data-s].on:has(+.sous:not([hidden])){background:none;box-shadow:none;font-weight:700}
+html.dark .nav .sous a.on{background:#18243d;color:#fff}
+.topm nav{position:relative}
+#navs>div{display:flex;gap:6px}
+#navs:not(:has(>div:not([hidden]))){display:none}
+.topm #navs a{background:none;border:1px solid var(--rule);padding:5px 11px}
+.topm #navs a.on{background:var(--blue-soft);border-color:var(--blue);color:var(--navy)}
+html.dark .topm #navs a.on{background:#18243d;color:#fff}
+.etroit{max-width:680px}
+/* Sans la clé, la page Pays ne la demande qu'une fois */
+#audience:not([hidden])~#croissance #evo>.empty{display:none}
+.hero[data-t]+#err+section.blk{margin-top:28px}
 .topm nav .cnt{margin-left:6px;background:var(--gold);color:var(--navy2);font-size:11px;font-weight:800;border-radius:999px;padding:0 6px}
 .topm nav .cnt:empty{display:none}
 
@@ -568,7 +570,7 @@ section.blk[data-t]{margin-top:28px}
 .agrid>.alist:nth-child(4n+4) h3 svg{color:#c2417a;background:#fde7f0}
 .nav a.on{background:linear-gradient(90deg,var(--blue-soft),#fff);color:var(--navy)}
 .sh h2{color:var(--navy)}
-.seg button.on,.mtabs button.on,.ptabs button.on{background:linear-gradient(135deg,#3b7bea,#2457c5);border-color:#2457c5}
+.seg button.on,.ptabs button.on{background:linear-gradient(135deg,#3b7bea,#2457c5);border-color:#2457c5}
 html.dark .hero h1{background:none;color:var(--ink)}
 html.dark .sh h2{color:var(--ink)}
 html.dark .hero{background:linear-gradient(135deg,#142037,#0f1520)}
@@ -584,7 +586,7 @@ html.dark .nav a.on{background:#18243d}
   <div class="foot">Les chiffres sont relus à chaque ouverture, depuis les fichiers publiés du site.<br><br><a href="contenus.html">Ouvrir l'éditeur des contenus</a><button type="button" class="theme" id="theme">Mode sombre</button></div>
  </aside>
  <div>
-  <header class="topm"><div class="b"><img src="../logo-syx-africa.svg" alt=""><b>Espace fondateur</b><a href="contenus.html">Modifier</a></div><nav id="navm" aria-label="Sections"></nav></header>
+  <header class="topm"><div class="b"><img src="../logo-syx-africa.svg" alt=""><b>Espace fondateur</b><a href="contenus.html">Modifier</a></div><nav id="navm" aria-label="Rubriques"></nav><nav id="navs" aria-label="Sous-rubriques"></nav></header>
   <main class="main"><div class="wrap">
 
    <section class="hero" id="accueil">
@@ -602,7 +604,6 @@ html.dark .nav a.on{background:#18243d}
    </section>
 
    <div id="err"></div>
-   <nav class="subnav" id="subnav" aria-label="Dans cet onglet"></nav>
 
    <section class="blk" id="chiffres">
     <div class="sh"><div><h2><span class="dot"></span>Le site en un coup d'œil</h2><p>Ce que les visiteurs trouvent aujourd'hui sur SYX Africa.</p></div></div>
@@ -611,7 +612,7 @@ html.dark .nav a.on{background:#18243d}
 
    <section class="blk" id="audience">
     <div class="sh"><div><h2><span class="dot"></span>Audience</h2><p>Qui vient, ce que les gens cherchent, ce qu'ils demandent à l'assistant, et ce qu'ils n'ont pas trouvé. Mesure anonyme, sans cookie, robots écartés.</p></div>
-     <div class="ract"><div class="seg" id="aseg"><button data-d="7">7 jours</button><button data-d="30" class="on">30 jours</button><button data-d="90">3 mois</button></div>
+     <div class="ract" data-v="audience pays recherches questions"><div class="seg" id="aseg"><button data-d="7">7 jours</button><button data-d="30" class="on">30 jours</button><button data-d="90">3 mois</button></div>
      <button class="btn line" type="button" id="a-reload"><svg class="i"><use href="#i-clock"/></svg>Actualiser</button></div></div>
     <div id="aud"><div class="card load">Chargement…</div></div>
    </section>
@@ -764,20 +765,61 @@ html.dark .nav a.on{background:#18243d}
    Il relit les fichiers publiés de data/ à chaque ouverture et ne modifie rien.
    Les modifications se font dans l'éditeur (contenus.html). */
 
-/* Onglets : chaque onglet regroupe quelques sections, une seule rubrique s'affiche à la fois */
+/* Rubriques et sous-rubriques : [clé, titre, sections de la page affichées, présentation].
+   La première sous-rubrique s'ouvre quand on clique sur la rubrique ; son adresse est #rubrique, les autres #rubrique/clé.
+   Dans une section, un bloc marqué data-v="clé" ne s'affiche que dans cette sous-rubrique ; un bloc sans marque s'affiche partout. */
 const TABS = [
-  ['accueil', 'Aujourd\'hui', 'i-home', ['accueil', 'chiffres']],
-  ['audience', 'Audience et croissance', 'i-eye', ['audience', 'croissance']],
-  ['membres', 'Membres et équipe', 'i-users', ['membres', 'ambassadeurs']],
-  ['revenus', 'Revenus', 'i-coin', ['revenus']],
-  ['partenaires', 'Partenaires', 'i-brief', ['partenaires']],
-  ['contenus', 'Contenus du site', 'i-files', ['contenus', 'echeances', 'verifier', 'repartition']],
-  ['enquete', 'Enquête étudiants', 'i-chart', ['enquete']],
-  ['journal', 'Journal et alertes', 'i-clock', ['journal']],
-  ['citations-img', 'Citations et images', 'i-quote', ['citations-img', 'images']],
-  ['carnet', 'Carnet et outils', 'i-note', ['carnet', 'outils']]
+  ['accueil', 'Aujourd\'hui', 'i-home', [['accueil', '', 'accueil chiffres']]],
+  ['audience', 'Audience et croissance', 'i-eye', [
+    ['audience', 'Vue d\'ensemble', 'audience', 'Combien de personnes viennent, et ce qu\'elles regardent. Mesure anonyme, sans cookie, robots écartés.'],
+    ['pays', 'Pays', 'audience croissance', 'D\'où viennent vos visiteurs, sur la période choisie puis sur les trois derniers mois.'],
+    ['recherches', 'Recherches', 'audience', 'Ce que les gens cherchent sur le site, et ce qu\'ils n\'ont pas trouvé.'],
+    ['questions', 'Questions à l\'assistant', 'audience', 'Ce que les visiteurs demandent à l\'assistant, sans nom ni e-mail.'],
+    ['croissance', 'Croissance', 'croissance', 'L\'évolution semaine après semaine, sur les douze dernières semaines.'],
+    ['compteur', 'Remise à zéro', 'audience', 'Repartir d\'un compteur vide, et régler la mesure sur cet appareil. Rien n\'est jamais effacé.']]],
+  ['membres', 'Membres et équipe', 'i-users', [
+    ['membres', 'Vue d\'ensemble', 'membres', 'Les comptes du site et ce qui attend votre décision.'],
+    ['candidatures', 'Candidatures', 'membres', 'Les personnes qui veulent devenir ambassadeurs.'],
+    ['propositions', 'Propositions à valider', 'membres', 'Les mises à jour du site préparées par votre équipe et les organisations.'],
+    ['contributions', 'Actions déclarées', 'membres', 'Ce que les ambassadeurs disent avoir fait, à vérifier avant de donner les points.'],
+    ['signalements', 'Offres signalées', 'membres', 'Les offres que des visiteurs jugent fausses, expirées ou douteuses.'],
+    ['classement', 'Classement', 'membres', 'Les ambassadeurs, leurs points et leurs filleuls.'],
+    ['comptes', 'Comptes', 'membres', 'Toutes les personnes et organisations inscrites.'],
+    ['equipe', 'Équipe et accès', 'membres', 'Qui peut faire quoi sur le site.'],
+    ['attequipe', 'Attestations d\'équipe', 'membres', 'Les attestations de fonction de votre équipe.'],
+    ['carteequipe', 'Cartes d\'équipe', 'membres', 'Les cartes de membre de votre équipe.'],
+    ['attestations', 'Attestations ambassadeurs', 'membres', 'Les attestations délivrées aux ambassadeurs.'],
+    ['regles', 'Règles du programme', 'ambassadeurs', 'Le barème et les niveaux du programme Ambassadeurs, tels qu\'ils sont publiés sur le site.']]],
+  ['revenus', 'Revenus', 'i-coin', [
+    ['revenus', 'Vue d\'ensemble', 'revenus', 'L\'argent encaissé, les abonnés Premium et les sponsors, en un coup d\'œil.'],
+    ['encaissements', 'Encaissements', 'revenus', 'Notez chaque encaissement ici : il apparaît dans les graphiques et dans le rapport du mois.'],
+    ['premium', 'Abonnés Premium', 'revenus', 'Les préinscriptions à confirmer et les abonnements en cours.'],
+    ['sponsors', 'Contrats des sponsors', 'revenus', 'Les sponsors publiés et la date de fin de leur contrat.']]],
+  ['partenaires', 'Partenaires', 'i-brief', [['partenaires', '', 'partenaires']]],
+  ['contenus', 'Contenus du site', 'i-files', [
+    ['contenus', 'Mes contenus', 'contenus'], ['echeances', 'Échéances à venir', 'echeances'],
+    ['verifier', 'À vérifier', 'verifier'], ['repartition', 'Répartition', 'repartition']]],
+  ['enquete', 'Enquête étudiants', 'i-chart', [
+    ['enquete', 'Vue d\'ensemble', 'enquete', 'Les réponses au questionnaire « Du bac aux études supérieures », en direct. Partagez le lien dans les groupes WhatsApp.'],
+    ['eprofil', 'Profil des répondants', 'enquete', 'D\'où ils viennent, ce qu\'ils étudient, et les profils qui réussissent.'],
+    ['egouts', 'Goûts et moyens', 'enquete', 'Ce qu\'ils aiment, ce qui compte pour eux, et ce que leur famille peut payer.'],
+    ['echoix', 'Choix après le bac', 'enquete', 'Comment ils choisissent leurs études, et ce qui leur a manqué.'],
+    ['esup', 'Études supérieures', 'enquete', 'Les difficultés, les stages et l\'après-diplôme.'],
+    ['ebesoins', 'Besoins d\'information', 'enquete', 'Ce qu\'ils cherchent aujourd\'hui, où, et sous quelle forme.'],
+    ['etemoins', 'Témoignages', 'enquete', 'Ce qu\'ils ont écrit avec leurs mots.'],
+    ['eecoles', 'Écoles citées', 'enquete', 'Les écoles nommées par les étudiants, comparées à votre annuaire.'],
+    ['eprevenir', 'À prévenir au lancement', 'enquete', 'Les personnes qui ont demandé le lien du site.'],
+    ['ereponses', 'Toutes les réponses', 'enquete', 'Les réponses une par une, pour effacer celles de test.']]],
+  ['journal', 'Journal et alertes', 'i-clock', [
+    ['journal', 'Journal d\'activité', 'journal', 'Qui a fait quoi, et quand, sur le site.'],
+    ['alertes', 'Mes alertes', 'journal', 'Ce qui doit vous être signalé dès que ça arrive, par e-mail ou par WhatsApp.']]],
+  ['citations-img', 'Citations et images', 'i-quote', [['citations-img', 'Citations en image', 'citations-img'], ['images', 'Images du site', 'images']]],
+  ['carnet', 'Carnet et outils', 'i-note', [['carnet', 'Mon carnet', 'carnet'], ['outils', 'Outils et liens utiles', 'outils']]]
 ];
-const TAB_OF = {}; TABS.forEach(t => t[3].forEach(id => TAB_OF[id] = t[0]));
+/* Chaque clé est unique : #croissance ou #images, les adresses d'avant, ouvrent toujours la bonne page */
+const VUES = {}; TABS.forEach(t => t[3].forEach(v => VUES[v[0]] = {tab: t[0], cle: v[0], titre: v[1], sections: v[2].split(' '), texte: v[3]}));
+VUES.ambassadeurs = VUES.regles;
+const adresse = v => '#' + (v.tab === v.cle ? v.tab : v.tab + '/' + v.cle);
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const ico = (id, cls = 'i') => `<svg class="${cls}"><use href="#${id}"/></svg>`;
@@ -815,29 +857,42 @@ const themeBtn = () => { $('#theme').textContent = document.documentElement.clas
 $('#theme').onclick = () => { const d = document.documentElement.classList.toggle('dark'); try { localStorage.setItem('syx-fondateur-theme2', d ? 'sombre' : 'clair'); } catch (e) {} themeBtn(); };
 themeBtn();
 
-/* Navigation par onglets */
-const navHtml = (m) => TABS.map(([id, l, ic]) => `<a href="#${id}" data-s="${id}">${m ? '' : ico(ic)}<span>${l}</span><span class="cnt" data-c="${id}"></span></a>`).join('');
-$('#nav').innerHTML = navHtml(false); $('#navm').innerHTML = navHtml(true);
-Object.keys(TAB_OF).forEach(id => { const el = document.getElementById(id); if (el) el.dataset.t = TAB_OF[id]; });
-let curTab = null;
+/* Navigation : une rubrique ouverte montre ses sous-rubriques, une seule sous-rubrique s'affiche à la fois */
+const badge = c => `<span class="cnt" data-c="${c}"></span>`;
+const sousHtml = t => t[3].map(v => `<a href="${adresse(VUES[v[0]])}" data-k="${v[0]}"><span>${v[1]}</span>${badge('v-' + v[0])}</a>`).join('');
+$('#nav').innerHTML = TABS.map(t => `<a href="#${t[0]}" data-s="${t[0]}">${ico(t[2])}<span>${t[1]}</span>${badge(t[0])}</a>${t[3].length > 1 ? `<div class="sous" data-g="${t[0]}" role="group" aria-label="${t[1]}" hidden>${sousHtml(t)}</div>` : ''}`).join('');
+$('#navm').innerHTML = TABS.map(t => `<a href="#${t[0]}" data-s="${t[0]}"><span>${t[1]}</span>${badge(t[0])}</a>`).join('');
+$('#navs').innerHTML = TABS.filter(t => t[3].length > 1).map(t => `<div data-g="${t[0]}" hidden>${sousHtml(t)}</div>`).join('');
+const SECTIONS = [...new Set(Object.values(VUES).flatMap(v => v.sections))].map(id => document.getElementById(id));
+SECTIONS.forEach(el => el.dataset.t = '');
+const styleVue = document.head.appendChild(document.createElement('style'));
+let vue = null, surVue = () => {};
 function showTab() {
-  const h = decodeURIComponent(location.hash.slice(1)), sec = TAB_OF[h] ? h : 'accueil', tab = TAB_OF[sec];
-  if (tab !== curTab) {
-    document.querySelectorAll('[data-t]').forEach(el => { el.hidden = el.dataset.t !== tab; el.classList.toggle('in', el.dataset.t === tab); });
-    document.querySelectorAll('[data-s]').forEach(a => { a.classList.toggle('on', a.dataset.s === tab); a.toggleAttribute('aria-current', a.dataset.s === tab); });
-    const m = document.querySelector(`#navm [data-s="${tab}"]`); if (m) m.scrollIntoView({inline: 'center', block: 'nearest'});
-    const t = TABS.find(x => x[0] === tab);
-    $('#subnav').innerHTML = tab === 'accueil' || t[3].length < 2 ? '' : '<b>Dans cet onglet</b>' + t[3].map(id => { const h = document.querySelector(`#${id} h2`); return `<a href="#${id}">${esc(h ? h.textContent.trim() : id)}</a>`; }).join('');
-    curTab = tab;
+  const v = VUES[decodeURIComponent(location.hash.slice(1)).split('/').pop()] || VUES.accueil;
+  if (v !== vue) {
+    vue = v;
+    SECTIONS.forEach(el => { const vu = v.sections.includes(el.id); el.hidden = !vu; el.classList.toggle('in', vu); });
+    styleVue.textContent = `[data-v]:not([data-v~="${v.cle}"]){display:none!important}`;
+    /* Le titre de la page est celui de la sous-rubrique ; une deuxième section affichée dessous n'en a pas */
+    v.sections.forEach((id, i) => { const sh = document.querySelector(`#${id} .sh`); if (!sh || v.tab === 'accueil') return;
+      sh.hidden = i > 0;
+      if (v.titre) sh.querySelector('h2').innerHTML = `<span class="dot"></span>${v.titre === 'Vue d\'ensemble' ? TABS.find(t => t[0] === v.tab)[1] : v.titre}`;
+      if (v.texte) sh.querySelector('p').textContent = v.texte; });
+    const marque = (a, on) => { a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); };
+    document.querySelectorAll('[data-g]').forEach(g => g.hidden = g.dataset.g !== v.tab);
+    document.querySelectorAll('[data-s]').forEach(a => marque(a, a.dataset.s === v.tab));
+    document.querySelectorAll('[data-k]').forEach(a => marque(a, a.dataset.k === v.cle));
+    [['#navm', `[data-s="${v.tab}"]`], ['#navs', `[data-k="${v.cle}"]`]].forEach(([n, q]) => { const nav = $(n), a = nav.querySelector(q); if (a) nav.scrollLeft = a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2; });
+    surVue(v);
   }
-  const first = TABS.find(t => t[0] === tab)[3][0];
-  if (sec === first) scrollTo({top: 0}); else document.getElementById(sec).scrollIntoView({block: 'start'});
+  scrollTo({top: 0, behavior: 'instant'});
 }
 addEventListener('hashchange', showTab); showTab();
-/* Compteurs des onglets : somme des sections de l'onglet */
+/* Pastilles : chaque sous-rubrique a la sienne, la rubrique affiche leur somme */
 const CNTS = {};
-const navCntSet = (id, n) => { CNTS[id] = n || 0; const tab = TAB_OF[id] || id; const t = TABS.find(x => x[0] === tab); if (!t) return;
-  const sum = tab === 'accueil' ? (CNTS.accueil || 0) : t[3].reduce((s, k) => s + (CNTS[k] || 0), 0);
+const navCntSet = (cle, n) => { CNTS[cle] = n || 0; const tab = VUES[cle].tab;
+  const sum = TABS.find(t => t[0] === tab)[3].reduce((s, v) => s + (CNTS[v[0]] || 0), 0);
+  document.querySelectorAll(`[data-c="v-${cle}"]`).forEach(el => el.textContent = n || '');
   document.querySelectorAll(`[data-c="${tab}"]`).forEach(el => el.textContent = sum || ''); };
 
 /* En-tête */
@@ -1069,12 +1124,12 @@ function drawAud(j) {
   const byDay = new Map((j.parJour || []).map(d => [d.jour, d]));
   const vals = days.map(d => (byDay.get(d) || {}).visiteurs || 0), max = Math.max(1, ...vals);
   const fd = d => fmtD(new Date(d + 'T00:00:00'), {day: 'numeric', month: 'short'});
-  const list = (title, ic, sub, rows, fmt, cls = '') => `<div class="card alist ${cls}"><h3>${ico(ic)}${title}</h3><div class="sub">${sub}</div>${rows && rows.length ? `<ol>${rows.map(fmt).join('')}</ol>` : '<p class="muted sm">Rien pour cette période.</p>'}</div>`;
+  const list = (title, ic, sub, rows, fmt, v, cls = '') => `<div class="card alist ${cls}" data-v="${v}"><h3>${ico(ic)}${title}</h3><div class="sub">${sub}</div>${rows && rows.length ? `<ol>${rows.map(fmt).join('')}</ol>` : '<p class="muted sm">Rien pour cette période.</p>'}</div>`;
   const langs = Object.fromEntries((j.langues || []).map(x => [x.langue, x.n])); const lt = (langs.fr || 0) + (langs.en || 0);
   const F = j.fiabilite || {}, ecartes = (F.robots || 0) + (F.serveurs || 0);
   const detail = x => [x.sans_geste && `${nf(x.sans_geste)} sans geste`, (x.robots + x.serveurs) && `${plural(x.robots + x.serveurs, 'robot écarté', 'robots écartés')}`].filter(Boolean).join(' · ');
   $('#aud').innerHTML = `
-    <div class="akpis">
+    <div class="akpis" data-v="audience">
       <div class="card hl"><b>${n(t.visiteurs)}</b><span>visites (${per})</span></div>
       <div class="card"><b>${n(t.vues)}</b><span>pages vues</span></div>
       <div class="card"><b>${n(t.recherches)}</b><span>recherches</span></div>
@@ -1082,23 +1137,23 @@ function drawAud(j) {
       <div class="card"><b>${n(t.sans_resultat)}</b><span>recherches sans résultat</span></div>
     </div>
     <div class="agrid">
-      <div class="card alist wide"><h3>${ico('i-users')}De vraies personnes ?</h3><div class="sub">Une visite est confirmée quand la personne touche l'écran, bouge la souris ou tape au clavier.</div>
+      <div class="card alist wide" data-v="audience"><h3>${ico('i-users')}De vraies personnes ?</h3><div class="sub">Une visite est confirmée quand la personne touche l'écran, bouge la souris ou tape au clavier.</div>
         <div class="fia"><div><b>${n(F.confirmees)}</b><span>visites confirmées par un geste</span></div><div><b>${n(F.sans_geste)}</b><span>pages ouvertes sans aucun geste, non comptées</span></div><div><b>${nf(ecartes)}</b><span>robots et serveurs écartés</span></div></div>
         <p>${F.depuis ? `Compteur remis à zéro le ${fmtD(new Date(F.depuis + 'T00:00:00'))}. ` : 'Le comptage commencera à la prochaine visite. '}Un robot très élaboré peut imiter un geste : ces chiffres sont fiables, pas infaillibles.</p></div>
-      <div class="card alist wide"><h3>${ico('i-chart')}Visites par jour</h3><div class="sub">Une visite = un visiteur sur une journée.${lt ? ` ${Math.round((langs.fr || 0) / lt * 100)} % en français, ${Math.round((langs.en || 0) / lt * 100)} % en anglais.` : ''}</div>
+      <div class="card alist wide" data-v="audience"><h3>${ico('i-chart')}Visites par jour</h3><div class="sub">Une visite = un visiteur sur une journée.${lt ? ` ${Math.round((langs.fr || 0) / lt * 100)} % en français, ${Math.round((langs.en || 0) / lt * 100)} % en anglais.` : ''}</div>
         <div class="cols" role="img" aria-label="Visites par jour">${vals.map((v, i) => `<div style="height:${(v / max * 100).toFixed(1)}%" title="${fd(days[i])} : ${plural(v, 'visite', 'visites')}"></div>`).join('')}</div>
         <div class="cols-x"><span>${fd(days[0])}</span><span>${fd(days[days.length - 1])}</span></div></div>
-      <div class="card alist wide"><h3>${ico('i-globe')}Pays des visiteurs</h3><div class="sub">Tous les pays, d'après la connexion. Un nouveau pays s'ajoute tout seul dès sa première visite. Un VPN peut afficher un autre pays que le vrai.</div>
+      <div class="card alist wide" data-v="pays"><h3>${ico('i-globe')}Pays des visiteurs</h3><div class="sub">Tous les pays, d'après la connexion. Un nouveau pays s'ajoute tout seul dès sa première visite. Un VPN peut afficher un autre pays que le vrai.</div>
         ${j.pays && j.pays.length ? `<ol class="pays">${j.pays.map(x => `<li><span>${esc(paysV(x.pays))}<small>${detail(x)}</small></span><em>${nf(x.confirmees)}</em></li>`).join('')}</ol>` : '<p class="muted sm">Rien pour cette période.</p>'}</div>
-      ${list('Introuvables : à ajouter au site', 'i-alert', 'Recherches qui n\'ont donné aucun résultat. Ce sont les manques à combler en priorité.', j.introuvables, x => `<li><span>${esc(x.texte)}<small>dernière fois le ${fd(x.jour)}</small></span><em>${x.n}×</em></li>`)}
-      ${list('Recherches les plus fréquentes', 'i-search', 'Ce que les visiteurs tapent le plus souvent, avec le nombre moyen de résultats.', j.recherches, x => `<li><span>${esc(x.texte)}<small>${x.resultats == null ? '' : plural(x.resultats, 'résultat', 'résultats') + ' en moyenne'}</small></span><em>${x.n}×</em></li>`)}
-      ${list('Questions fréquentes à l\'assistant', 'i-msg', 'Les questions posées plusieurs fois. De bonnes idées de pages ou de guides.', j.questionsFrequentes, x => `<li><span>${esc(x.texte)}</span><em>${x.n}×</em></li>`)}
-      ${list('Recherches rares', 'i-search', 'Tapées une seule fois : des besoins de niche ou des fautes de frappe.', j.rares, x => `<li><span>${esc(x.texte)}<small>${fd(x.jour)}${x.resultats === 0 ? ' · aucun résultat' : ''}</small></span><em>1×</em></li>`)}
-      ${list('Pages les plus vues', 'i-files', 'Les rubriques qui attirent le plus.', j.pages, x => `<li><span>${esc(pageName(x.page))}</span><em>${nf(x.n)}</em></li>`)}
-      ${list('Robots écartés', 'i-alert', 'Reconnus à leur signature ou à leur réseau. Ils ne comptent dans aucun chiffre.', j.robots, x => `<li><span>${esc(x.nom)}</span><em>${nf(x.n)}</em></li>`)}
-      ${list('Dernières questions à l\'assistant', 'i-msg', 'Les 40 plus récentes, sans nom ni e-mail.', j.questions, x => `<li><span>${esc(x.texte)}<small>${fd(x.jour)}${x.pays ? ' · ' + esc(paysV(x.pays)) : ''}</small></span><em>${x.langue === 'en' ? 'EN' : 'FR'}</em></li>`, 'wide')}
+      ${list('Introuvables : à ajouter au site', 'i-alert', 'Recherches qui n\'ont donné aucun résultat. Ce sont les manques à combler en priorité.', j.introuvables, x => `<li><span>${esc(x.texte)}<small>dernière fois le ${fd(x.jour)}</small></span><em>${x.n}×</em></li>`, 'recherches')}
+      ${list('Recherches les plus fréquentes', 'i-search', 'Ce que les visiteurs tapent le plus souvent, avec le nombre moyen de résultats.', j.recherches, x => `<li><span>${esc(x.texte)}<small>${x.resultats == null ? '' : plural(x.resultats, 'résultat', 'résultats') + ' en moyenne'}</small></span><em>${x.n}×</em></li>`, 'recherches')}
+      ${list('Questions fréquentes à l\'assistant', 'i-msg', 'Les questions posées plusieurs fois. De bonnes idées de pages ou de guides.', j.questionsFrequentes, x => `<li><span>${esc(x.texte)}</span><em>${x.n}×</em></li>`, 'questions')}
+      ${list('Recherches rares', 'i-search', 'Tapées une seule fois : des besoins de niche ou des fautes de frappe.', j.rares, x => `<li><span>${esc(x.texte)}<small>${fd(x.jour)}${x.resultats === 0 ? ' · aucun résultat' : ''}</small></span><em>1×</em></li>`, 'recherches')}
+      ${list('Pages les plus vues', 'i-files', 'Les rubriques qui attirent le plus.', j.pages, x => `<li><span>${esc(pageName(x.page))}</span><em>${nf(x.n)}</em></li>`, 'audience')}
+      ${list('Robots écartés', 'i-alert', 'Reconnus à leur signature ou à leur réseau. Ils ne comptent dans aucun chiffre.', j.robots, x => `<li><span>${esc(x.nom)}</span><em>${nf(x.n)}</em></li>`, 'audience')}
+      ${list('Dernières questions à l\'assistant', 'i-msg', 'Les 40 plus récentes, sans nom ni e-mail.', j.questions, x => `<li><span>${esc(x.texte)}<small>${fd(x.jour)}${x.pays ? ' · ' + esc(paysV(x.pays)) : ''}</small></span><em>${x.langue === 'en' ? 'EN' : 'FR'}</em></li>`, 'questions', 'wide')}
     </div>
-    <div class="abar"><button class="btn line" type="button" id="nostat">${noStats() ? 'Vos visites ne comptent pas ici. Les compter' : 'Ne pas compter mes visites sur cet appareil'}</button><button class="btn line" type="button" id="czero">${ico('i-clock')}Remettre le compteur à zéro</button>${F.zero ? '<button class="btn line" type="button" id="cretour">Afficher de nouveau les anciennes visites</button>' : ''}<button class="btn line" type="button" id="kout">${ico('i-lock')}Oublier la clé sur cet appareil</button></div>`;
+    <div class="abar" data-v="compteur"><button class="btn line" type="button" id="nostat">${noStats() ? 'Vos visites ne comptent pas ici. Les compter' : 'Ne pas compter mes visites sur cet appareil'}</button><button class="btn line" type="button" id="czero">${ico('i-clock')}Remettre le compteur à zéro</button>${F.zero ? '<button class="btn line" type="button" id="cretour">Afficher de nouveau les anciennes visites</button>' : ''}<button class="btn line" type="button" id="kout">${ico('i-lock')}Oublier la clé sur cet appareil</button></div>`;
   $('#nostat').onclick = () => { try { noStats() ? localStorage.setItem('syx-no-stats', '0') : localStorage.setItem('syx-no-stats', '1'); } catch (e) {} drawAud(j); };
   const compteur = async (quoi, msg) => { const [st, r] = await pfetch({quoi}); if (st === 200) { toast(msg); loadAud(true); loadPil(true); } else alert('Action impossible : ' + (r.erreur || r.etat || st)); };
   $('#czero').onclick = () => { if (confirm('Remettre le compteur de visites à zéro ?\n\nLes visites, recherches et questions enregistrées jusqu\'à maintenant ne s\'afficheront plus dans l\'Audience, la Croissance et les rapports, même ceux des mois passés.\n\nRien n\'est effacé : un bouton permettra de les afficher de nouveau.')) compteur('compteur-zero', 'Compteur remis à zéro.'); };
@@ -1112,7 +1167,7 @@ setTimeout(loadMem, 0);
 
 
 /* Membres et équipe : lu et décidé avec la même clé que l'audience */
-let MEM = null, MTAB = 'candidatures', RUBS = null;
+let MEM = null, MTAB = 'membres', RUBS = null;
 const CATL = {lyceen: 'Lycéen ou élève', etudiant: 'Étudiant', diplome: 'Jeune diplômé', emploi: 'En recherche d\'emploi', entrepreneur: 'Porteur de projet', autre: 'Autre'};
 const CORRL = {filieres: 'Filières et métiers', rentree: 'Rentrée et inscriptions', pages: 'Autres pages du site'};
 const dd = ms => ms ? fmtD(new Date(ms), {day: 'numeric', month: 'short', year: 'numeric'}) : '—';
@@ -1120,13 +1175,13 @@ const fullName = x => [x.prenom, x.nom].filter(Boolean).join(' ');
 const madmin = (body) => fetch('../api/admin/action', {method: 'POST', headers: {'content-type': 'application/json', 'x-cle-admin': getKey()}, body: JSON.stringify(body)}).then(r => r.json().then(j => [r.status, j]).catch(() => [r.status, {}]));
 function loadMem(garder) {
   const key = getKey();
-  if (!key) { $('#mem').innerHTML = `<div class="card pad empty" style="padding:22px">Entrez d'abord la clé de votre espace dans la section <a href="#audience">Audience</a>, juste au-dessus.</div>`; return; }
+  if (!key) { $('#mem').innerHTML = `<div class="card pad empty" style="padding:22px">Entrez d'abord la clé de votre espace dans la rubrique <a href="#audience">Audience</a>.</div>`; return; }
   return Promise.all([fetch('../api/admin/membres', {headers: {'x-cle-admin': key}, cache: 'no-store'}).then(r => r.json().catch(() => ({etat: 'absent'}))),
     RUBS ? RUBS : fetch('../espace/rubriques.json').then(r => r.json()).catch(() => ({}))])
     .then(([j, rb]) => {
       RUBS = rb;
       if (j.etat === 'trop' || j.etat === 'bloque') { if (garder) toast(TROP); else $('#mem').innerHTML = `<div class="card empty" style="padding:22px">${TROP}</div>`; return false; }
-      if (j.etat !== 'ok') { $('#mem').innerHTML = `<div class="card empty" style="padding:22px">${j.etat === 'refuse' ? 'Clé refusée. Entrez-la de nouveau dans la section Audience.' : 'Les comptes ne répondent pas encore. Ils fonctionnent une fois le site en ligne sur Cloudflare, avec la base de données liée (voir la section Audience).'}</div>`; return; }
+      if (j.etat !== 'ok') { $('#mem').innerHTML = `<div class="card empty" style="padding:22px">${j.etat === 'refuse' ? 'Clé refusée. Entrez-la de nouveau dans la rubrique Audience.' : 'Les comptes ne répondent pas encore. Ils fonctionnent une fois le site en ligne sur Cloudflare, avec la base de données liée (voir la rubrique Audience).'}</div>`; return; }
       MEM = j; drawMem(); drawJour(); return true;
     }).catch(() => { if (garder) return false; $('#mem').innerHTML = '<div class="card empty" style="padding:22px">Les comptes ne répondent pas encore. Ils fonctionnent une fois le site en ligne sur Cloudflare.</div>'; });
 }
@@ -1136,17 +1191,21 @@ function drawMem() {
   const cand = j.ambassadeurs.filter(a => a.statut === 'candidature'), ambs = j.ambassadeurs.filter(a => a.statut === 'accepte' || a.statut === 'suspendu');
   const props = j.propositions.filter(p => p.statut === 'en_attente'), contr = j.contributions.filter(c => c.statut === 'en_attente');
   const sigs = (j.signalements || []).filter(x => x.statut === 'nouveau');
-  const tabs = [['candidatures', 'Candidatures', cand.length], ['ambassadeurs', 'Classement des ambassadeurs', 0], ['propositions', 'Propositions à valider', props.length], ['contributions', 'Actions déclarées', contr.length], ['signalements', 'Offres signalées', sigs.length], ['equipe', 'Équipe et accès', 0], ['comptes', 'Comptes', 0], ['attequipe', 'Attestations d\'équipe', 0], ['carteequipe', 'Cartes d\'équipe', 0], ['attestations', 'Attestations ambassadeurs', 0]];
-  navCntSet('membres', cand.length + props.length + contr.length + sigs.length);
+  const attente = [['candidatures', 'i-star', cand.length, 'candidature à traiter', 'candidatures à traiter'], ['propositions', 'i-edit', props.length, 'proposition à valider', 'propositions à valider'],
+    ['contributions', 'i-check', contr.length, 'action déclarée à vérifier', 'actions déclarées à vérifier'], ['signalements', 'i-alert', sigs.length, 'offre signalée', 'offres signalées']];
+  attente.forEach(([k, , n]) => navCntSet(k, n));
   const warn = [!j.reglages.email && 'Les e-mails ne partent pas encore : ajoutez BREVO_API_KEY et MAIL_FROM dans Cloudflare. Sans eux, personne ne peut recevoir de code de connexion.',
     !j.reglages.publication && 'La publication automatique n\'est pas encore branchée : ajoutez GITHUB_TOKEN dans Cloudflare pour publier les propositions de l\'équipe en un clic.',
     !j.reglages.admin_email && 'Ajoutez ADMIN_EMAIL dans Cloudflare pour recevoir chaque nouvelle candidature par e-mail.'].filter(Boolean);
-  $('#mem').innerHTML = `${warn.map(w => `<div class="warnb">${esc(w)}</div>`).join('')}
+  const accueil = () => { $('#mpane').innerHTML = `${warn.map(w => `<div class="warnb">${esc(w)}</div>`).join('')}
     <div class="akpis"><div class="card hl"><b>${nf(T.comptes || 0)}</b><span>comptes créés</span></div><div class="card"><b>${nf(T.nouveaux_7j || 0)}</b><span>nouveaux cette semaine</span></div><div class="card"><b>${nf(T.actifs_30j || 0)}</b><span>venus ces 30 jours</span></div><div class="card"><b>${nf(T.parraines || 0)}</b><span>inscrits par un ambassadeur</span></div><div class="card"><b>${nf(ambs.filter(a => a.statut === 'accepte').length)}</b><span>ambassadeurs actifs</span></div></div>
-    <div class="mtabs">${tabs.map(([k, l, n]) => `<button type="button" data-m="${k}" class="${k === MTAB ? 'on' : ''}">${l}<span class="cnt">${n || ''}</span></button>`).join('')}</div><div id="mpane"></div>`;
-  document.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { MTAB = b.dataset.m; drawMem(); });
-  ({candidatures: () => mCand(cand), ambassadeurs: () => mAmb(ambs), propositions: () => mProps(j.propositions), contributions: () => mContr(j.contributions), signalements: mSig, equipe: mEquipe, comptes: mComptes, attequipe: mAttEq, carteequipe: mCarteEq, attestations: mAtt})[MTAB]();
+    <div class="jt" style="margin-top:14px">${attente.map(([k, ic, n, one, many]) => `<a href="${adresse(VUES[k])}" class="${n ? 'on' : ''}"><span class="ic">${ico(ic)}</span><b>${nf(n)}</b><span>${n === 1 ? one : many}</span></a>`).join('')}</div>`; };
+  $('#mem').innerHTML = '<div id="mpane"></div>';
+  ({membres: accueil, candidatures: () => mCand(cand), classement: () => mAmb(ambs), propositions: () => mProps(j.propositions), contributions: () => mContr(j.contributions), signalements: mSig, equipe: mEquipe, comptes: mComptes, attequipe: mAttEq, carteequipe: mCarteEq, attestations: mAtt})[MTAB]();
 }
+/* Seule la sous-rubrique choisie est dessinée dans « Membres et équipe » */
+surVue = v => { if (v.sections[0] === 'membres' && v.cle !== MTAB) { MTAB = v.cle; if (MEM) drawMem(); } };
+surVue(vue);
 const act = async (body, ok) => { const [st, j] = await madmin(body); if (st === 200) { if (ok) ok(j); loadMem(); } else alert('Action impossible : ' + (j.detail || j.erreur || st)); };
 /* Avis de l'équipe (préparé par les postes dans /espace) : la décision reste la vôtre */
 const AVISL = {favorable: ['ok', 'Favorable'], reserve: ['warn', 'À revoir'], defavorable: ['bad', 'Défavorable'], arnaque: ['bad', 'Arnaque probable']};
@@ -1260,8 +1319,8 @@ function mEquipe() {
   f.onsubmit = e => { e.preventDefault(); const rubs = [...f.querySelectorAll('.rubs input:checked')].map(x => x.value); if (!rubs.length && !$('#eq-p').value) return alert('Choisissez un poste ou cochez au moins une rubrique.');
     act({quoi: 'equipe', email: $('#eq-e').value, poste: $('#eq-p').value, role: $('#eq-r').value, mode: $('#eq-m').value, rubriques: rubs, message: $('#eq-n').value}, () => alert('Accès enregistré.')); };
   $('#mpane').onclick = e => { const b = e.target.closest('button'); if (!b) return;
-    if (b.dataset.eqa) { AEQ_PICK = +b.dataset.eqa; MTAB = 'attequipe'; drawMem(); return; }
-    if (b.dataset.eqk) { CEQ_PICK = +b.dataset.eqk; MTAB = 'carteequipe'; drawMem(); return; }
+    if (b.dataset.eqa) { AEQ_PICK = +b.dataset.eqa; location.hash = adresse(VUES.attequipe); return; }
+    if (b.dataset.eqk) { CEQ_PICK = +b.dataset.eqk; location.hash = adresse(VUES.carteequipe); return; }
     if (b.dataset.eqx && confirm('Retirer l\'accès de cette personne ?')) act({quoi: 'equipe', decision: 'retirer', id: +b.dataset.eqx});
     if (b.dataset.eqe) { const x = E.find(z => z.compte_id === +b.dataset.eqe); $('#eq-e').value = x.email; $('#eq-p').value = x.poste || ''; desc(); $('#eq-r').value = x.role; $('#eq-m').value = x.mode; f.querySelectorAll('.rubs input').forEach(c => c.checked = x.rubriques.includes(c.value)); f.scrollIntoView({block: 'center'}); } };
 }
@@ -1483,8 +1542,8 @@ document.addEventListener('mousemove', e => { const el = e.target.closest && e.t
 document.addEventListener('click', e => { const el = e.target.closest && e.target.closest('[data-tip]'); if (el && matchMedia('(hover: none)').matches) { const r = el.getBoundingClientRect(); tipAt(el, r.left + r.width / 2, r.top); } });
 addEventListener('scroll', () => TIP.style.display = 'none', {passive: true});
 
-const needKey = () => `<div class="card empty" style="padding:22px">Entrez d'abord la clé de votre espace dans la section <a href="#audience">Audience</a>.</div>`;
-const notReady = () => `<div class="card empty" style="padding:22px">Cette partie fonctionne une fois le site en ligne sur Cloudflare, avec la base de données liée. Les étapes sont dans la section <a href="#audience">Audience</a>.</div>`;
+const needKey = () => `<div class="card empty" style="padding:22px">Entrez d'abord la clé de votre espace dans la rubrique <a href="#audience">Audience</a>.</div>`;
+const notReady = () => `<div class="card empty" style="padding:22px">Cette partie fonctionne une fois le site en ligne sur Cloudflare, avec la base de données liée. Les étapes sont dans la rubrique <a href="#audience">Audience</a>.</div>`;
 function loadPil(garder) {
   const key = getKey();
   if (!key) { ['#evo', '#rev', '#part', '#jrn'].forEach(s => $(s).innerHTML = needKey()); PIL = null; drawJour(); return; }
@@ -1494,7 +1553,7 @@ function loadPil(garder) {
     .then(([[st, j], s, p]) => {
       SPONS = s || {}; PREMF = p || {};
       if (garder && j.etat !== 'ok' && j.etat !== 'refuse') return false; // on garde les derniers chiffres lus
-      if (j.etat !== 'ok') { PIL = null; ['#evo', '#rev', '#part', '#jrn'].forEach(x => $(x).innerHTML = j.etat === 'refuse' ? '<div class="card empty" style="padding:22px">Clé refusée. Entrez-la de nouveau dans la section Audience.</div>' : notReady()); drawJour(); return; }
+      if (j.etat !== 'ok') { PIL = null; ['#evo', '#rev', '#part', '#jrn'].forEach(x => $(x).innerHTML = j.etat === 'refuse' ? '<div class="card empty" style="padding:22px">Clé refusée. Entrez-la de nouveau dans la rubrique Audience.</div>' : notReady()); drawJour(); return; }
       PIL = j; drawEvo(); drawRev(); drawPart(); drawJrn(); drawJour(); return true;
     }).catch(() => { if (!garder) ['#evo', '#rev', '#part', '#jrn'].forEach(x => $(x).innerHTML = '<div class="card empty" style="padding:22px">Pas de réponse du site. Vérifiez votre connexion, puis touchez « Actualiser ».</div>'); return false; });
 }
@@ -1510,19 +1569,19 @@ function drawJour() {
   const rel = P ? P.partenaires.filter(x => x.relance && x.relance <= todayIso && !['signe', 'refuse'].includes(x.statut)).length : null;
   const fins = sponsorsEnding(30).length;
   const tiles = [
-    ['#membres', 'candidatures', 'i-star', cand, 'candidature à traiter', 'candidatures à traiter'],
-    ['#membres', 'propositions', 'i-edit', props, 'proposition à valider', 'propositions à valider'],
-    ['#membres', 'contributions', 'i-check', contr, 'action d\'ambassadeur à vérifier', 'actions d\'ambassadeurs à vérifier'],
-    ['#revenus', '', 'i-coin', pre, 'préinscription Premium à confirmer', 'préinscriptions Premium à confirmer'],
-    ['#partenaires', '', 'i-msg', rel, 'partenaire à relancer', 'partenaires à relancer'],
-    ['#revenus', '', 'i-cal', fins, 'contrat sponsor finit sous 30 jours', 'contrats sponsors finissent sous 30 jours'],
-    ['#echeances', '', 'i-clock', CONT.ready ? CONT.wk : null, 'date limite cette semaine', 'dates limites cette semaine'],
-    ['#verifier', '', 'i-alert', CONT.ready ? CONT.urgent : null, 'point du site à corriger', 'points du site à corriger']
+    ['candidatures', 'i-star', cand, 'candidature à traiter', 'candidatures à traiter'],
+    ['propositions', 'i-edit', props, 'proposition à valider', 'propositions à valider'],
+    ['contributions', 'i-check', contr, 'action d\'ambassadeur à vérifier', 'actions d\'ambassadeurs à vérifier'],
+    ['premium', 'i-coin', pre, 'préinscription Premium à confirmer', 'préinscriptions Premium à confirmer'],
+    ['partenaires', 'i-msg', rel, 'partenaire à relancer', 'partenaires à relancer'],
+    ['sponsors', 'i-cal', fins, 'contrat sponsor finit sous 30 jours', 'contrats sponsors finissent sous 30 jours'],
+    ['echeances', 'i-clock', CONT.ready ? CONT.wk : null, 'date limite cette semaine', 'dates limites cette semaine'],
+    ['verifier', 'i-alert', CONT.ready ? CONT.urgent : null, 'point du site à corriger', 'points du site à corriger']
   ];
-  const todo = tiles.reduce((s, x) => s + (x[3] || 0), 0);
+  const todo = tiles.reduce((s, x) => s + (x[2] || 0), 0);
   $('#jour').innerHTML = `<div class="jh"><h2>Votre journée</h2><p>${nouv == null ? 'Les comptes s\'afficheront ici une fois la clé entrée. ' : `${nouv ? plural(nouv, 'nouveau membre', 'nouveaux membres') : 'Aucun nouveau membre'} ces dernières 24 heures · `}${todo ? `<b style="color:var(--ink)">${plural(todo, 'chose vous attend', 'choses vous attendent')}</b>` : 'Tout est à jour'}</p></div>
-    <div class="jt">${tiles.map(([h, tab, ic, n, one, many]) => `<a href="${h}" ${tab ? `data-tab="${tab}"` : ''} class="${n ? 'on' : ''}"><span class="ic">${ico(ic)}</span><b>${n == null ? '—' : nf(n)}</b><span>${n === 1 ? one : many}</span></a>`).join('')}</div>`;
-  $('#jour').querySelectorAll('[data-tab]').forEach(a => a.onclick = () => { MTAB = a.dataset.tab; if (MEM) drawMem(); });
+    <div class="jt">${tiles.map(([k, ic, n, one, many]) => `<a href="${adresse(VUES[k])}" class="${n ? 'on' : ''}"><span class="ic">${ico(ic)}</span><b>${n == null ? '—' : nf(n)}</b><span>${n === 1 ? one : many}</span></a>`).join('')}</div>`;
+  navCntSet('premium', pre); navCntSet('sponsors', fins); navCntSet('partenaires', rel);
   navCntSet('accueil', todo);
 }
 const sponsorsEnding = (n) => ((SPONS && SPONS.liste) || []).filter(s => s.actif !== false && parse(s.fin) && days(parse(s.fin)) >= 0 && days(parse(s.fin)) <= n);
@@ -1562,13 +1621,12 @@ function mapAfr(rows) {
 function drawEvo() {
   const E = PIL.evolution, top = PIL.paysVisiteurs;
   const filtre = PIL.filtreDepuis && PIL.filtreDepuis >= weeks(12)[0] ? `<p class="muted sm" style="margin:0 0 12px">Le compteur de visites a été remis à zéro le ${fmtD(new Date(PIL.filtreDepuis + 'T00:00:00'))} : seules les visites confirmées par un geste sont comptées depuis.</p>` : '';
-  $('#evo').innerHTML = `${filtre}<div class="g3">${wkChart('Visites', 'i-eye', E.visites, ['visite', 'visites'], 'var(--bar)')}${wkChart('Nouveaux membres', 'i-users', E.comptes, ['membre', 'membres'], DARK() ? '#00a888' : '#00b894')}${wkChart('Nouveaux ambassadeurs', 'i-star', E.ambassadeurs, ['ambassadeur', 'ambassadeurs'], DARK() ? '#d28e05' : '#f2a600')}</div>
-    <div class="g2">${mapAfr(PIL.paysVisiteurs)}
+  $('#evo').innerHTML = `${filtre}<div class="g3" data-v="croissance">${wkChart('Visites', 'i-eye', E.visites, ['visite', 'visites'], 'var(--bar)')}${wkChart('Nouveaux membres', 'i-users', E.comptes, ['membre', 'membres'], DARK() ? '#00a888' : '#00b894')}${wkChart('Nouveaux ambassadeurs', 'i-star', E.ambassadeurs, ['ambassadeur', 'ambassadeurs'], DARK() ? '#d28e05' : '#f2a600')}</div>
+    <div class="g2" data-v="pays">${mapAfr(PIL.paysVisiteurs)}
       <div class="card alist"><h3>${ico('i-chart')}Tous les pays</h3><div class="sub">Visites des 3 derniers mois. Un nouveau pays s'ajoute tout seul.</div>${top.length ? `<ol style="max-height:440px;overflow:auto" tabindex="0" aria-label="Visites par pays">${top.map(r => `<li><span>${esc(paysV(r.pays))}</span><em>${nf(r.n)}</em></li>`).join('')}</ol>` : '<p class="muted sm">Rien pour l\'instant.</p>'}</div></div>`;
 }
 
 /* Revenus */
-let RTAB = 'encaissements';
 function months(n) { const d = new Date(); d.setDate(1); const o = []; for (let i = n - 1; i >= 0; i--) { const x = new Date(d.getFullYear(), d.getMonth() - i, 1); o.push(isoD(x).slice(0, 7)); } return o; }
 const moisL = (m, o = {month: 'short'}) => new Date(m + '-01T00:00:00').toLocaleDateString('fr-FR', o).replace('.', '');
 function drawRev() {
@@ -1585,38 +1643,36 @@ function drawRev() {
     const tip = `<b>${moisL(m, {month: 'long', year: 'numeric'})} : ${money(sumM(m))}</b>${parts.map(([k, v]) => `${SRC[k][0]} : ${money(v)}`).join('<br>')}`;
     return `<div data-tip="${esc(tip)}">${parts.reverse().map(([k, v]) => `<i style="height:${(v / max * 100).toFixed(2)}%;background:${srcC(k)}"></i>`).join('')}</div>`; }).join('');
   const prices = Object.fromEntries(((PREMF && PREMF.formules) || []).map(f => [f.id, f]));
-  $('#rev').innerHTML = `<div class="rk">
+  $('#rev').innerHTML = `<div class="rk" data-v="revenus">
       <div class="card hl"><b>${money(cur)}</b><span>encaissés depuis le 1<sup>er</sup> ${moisL(cm, {month: 'long'})} · ${money(prev)} en ${moisL(pm, {month: 'long'})}</span></div>
       <div class="card"><b>${money(tot12)}</b><span>sur les 12 derniers mois</span></div>
       <div class="card"><b>${nf(actifs.length)}</b><span>abonnés Premium actifs${PIL.premium.some(x => x.statut === 'preinscrit') ? ` · ${PIL.premium.filter(x => x.statut === 'preinscrit').length} en attente` : ''}</span></div>
       <div class="card"><b>${nf(sp.length)}</b><span>sponsors en ligne${ending.length ? ` · <b style="display:inline;font:inherit;color:var(--warn)">${ending.length} à renouveler</b>` : ''}</span></div></div>
-    <div class="g2 g2r">
-      <div class="card gc"><h3>${ico('i-chart')}Encaissements par mois</h3><div class="sub">Les 12 derniers mois, par source de revenu.</div>
+      <div class="card gc" data-v="revenus" style="margin-top:14px"><h3>${ico('i-chart')}Encaissements par mois</h3><div class="sub">Les 12 derniers mois, par source de revenu.</div>
         <div class="stk" role="img" aria-label="Encaissements par mois et par source">${bars}</div>
         <div class="stkx">${Ms.map(m => `<span>${moisL(m)}</span>`).join('')}</div>
         ${used.length > 1 ? `<div class="leg">${used.map(k => `<span><i style="background:${srcC(k)}"></i>${SRC[k][0]}</span>`).join('')}</div>` : used.length ? `<div class="leg"><span><i style="background:${srcC(used[0])}"></i>${SRC[used[0]][0]}</span></div>` : '<p class="muted sm" style="margin-top:10px">Aucun encaissement noté pour l\'instant. Ajoutez le premier avec le formulaire.</p>'}</div>
-      <form class="card sbox" id="r-f"><h3>${ico('i-plus')}Noter un encaissement</h3><div class="sub">Un abonnement payé, un sponsor, un don… Il compte aussitôt dans les chiffres.</div>
+    <div class="g2 g2r" data-v="encaissements" style="margin-top:0"><div class="card sbox"><h3>${ico('i-coin')}Derniers encaissements</h3><div id="r-enc"></div></div>
+      <form class="card sbox" id="r-f" style="align-self:start"><h3>${ico('i-plus')}Noter un encaissement</h3><div class="sub">Un abonnement payé, un sponsor, un don… Il compte aussitôt dans les chiffres.</div>
         <div class="ff"><label>Date<input type="date" name="jour" value="${todayIso}" required></label>
         <label>Source<select name="source">${Object.entries(SRC).map(([k, v]) => `<option value="${k}">${v[0]}</option>`).join('')}</select></label>
         <label class="full">Libellé<input name="libelle" maxlength="160" placeholder="Ex. : Abonnement annuel de Fatimé, sponsor Banque X (janvier)" required></label>
         <label>Montant (FCFA)<input name="montant" type="number" min="1" step="1" inputmode="numeric" required></label>
         <label>Note<input name="note" maxlength="300" placeholder="Moyen de paiement, référence…"></label>
         <button class="btn gold full" type="submit">${ico('i-plus')}Enregistrer</button></div></form></div>
-    <div class="ptabs" style="margin-top:16px">${[['encaissements', 'Derniers encaissements'], ['premium', 'Abonnés Premium'], ['sponsors', 'Contrats des sponsors']].map(([k, l]) => `<button type="button" data-rt="${k}" class="${k === RTAB ? 'on' : ''}">${l}</button>`).join('')}</div>
-    <div class="card sbox" id="r-p"></div>`;
+    <div class="card sbox" id="r-prem" data-v="premium"></div>
+    <div class="card sbox" id="r-spons" data-v="sponsors"></div>`;
   $('#r-f').onsubmit = async e => { e.preventDefault(); const f = new FormData(e.target), b = Object.fromEntries(f); b.quoi = 'revenu'; b.montant = Number(b.montant); if (await psave(b, 'Encaissement enregistré.')) e.target.reset(); };
-  document.querySelectorAll('[data-rt]').forEach(b => b.onclick = () => { RTAB = b.dataset.rt; drawRev(); });
-  const pane = $('#r-p');
-  if (RTAB === 'encaissements') pane.innerHTML = R.length ? `<ul class="lst">${R.slice(0, 40).map(x => `<li><span><span class="leg" style="margin:0;display:inline-flex"><span><i style="background:${srcC(x.source)}"></i></span></span><b>${esc(x.libelle)}</b><small>${fmtD(new Date(x.jour + 'T00:00:00'))} · ${esc((SRC[x.source] || SRC.autre)[0])}${x.note ? ' · ' + esc(x.note) : ''}</small></span><span><span class="amt">${nf(x.montant)} ${esc(x.devise || 'FCFA')}</span><button class="x" data-rx="${x.id}" aria-label="Supprimer">×</button></span></li>`).join('')}</ul>` : '<p class="muted sm">Aucun encaissement pour l\'instant.</p>';
-  if (RTAB === 'premium') pane.innerHTML = PIL.premium.length ? `<ul class="lst">${PIL.premium.map(x => { const st = PSTAT[x.statut] || PSTAT.preinscrit, f = prices[x.formule];
+  $('#r-enc').innerHTML = R.length ? `<ul class="lst">${R.slice(0, 40).map(x => `<li><span><span class="leg" style="margin:0;display:inline-flex"><span><i style="background:${srcC(x.source)}"></i></span></span><b>${esc(x.libelle)}</b><small>${fmtD(new Date(x.jour + 'T00:00:00'))} · ${esc((SRC[x.source] || SRC.autre)[0])}${x.note ? ' · ' + esc(x.note) : ''}</small></span><span><span class="amt">${nf(x.montant)} ${esc(x.devise || 'FCFA')}</span><button class="x" data-rx="${x.id}" aria-label="Supprimer">×</button></span></li>`).join('')}</ul>` : '<p class="muted sm">Aucun encaissement pour l\'instant.</p>';
+  $('#r-prem').innerHTML = PIL.premium.length ? `<ul class="lst">${PIL.premium.map(x => { const st = PSTAT[x.statut] || PSTAT.preinscrit, f = prices[x.formule];
       return `<li><span><b>${esc(x.nom)}</b> <span class="pill ${st[1]}">${st[0]}</span><small>${[FORMULES[x.formule] || x.formule, f && f.prix ? nf(f.prix) + ' ' + esc(PREMF.devise || 'FCFA') : '', x.telephone, x.email, x.pays].filter(Boolean).map(esc).join(' · ')}</small>${x.message ? `<small style="white-space:pre-wrap">${esc(x.message)}</small>` : ''}${x.debut ? `<small>Du ${fmtD(new Date(x.debut + 'T00:00:00'))}${x.fin ? ' au ' + fmtD(new Date(x.fin + 'T00:00:00')) : ''}</small>` : ''}</span>
         <span style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">${x.statut === 'preinscrit' ? `<button class="btn ok" style="padding:6px 10px;font-size:13px" data-pa="${x.id}">Paiement reçu : activer</button>` : ''}${x.statut === 'actif' ? `<button class="btn line" style="padding:6px 10px;font-size:13px" data-pe="${x.id}">Terminer</button>` : ''}<button class="x" data-px="${x.id}" aria-label="Supprimer">×</button></span></li>`; }).join('')}</ul>
       <p class="hint">Les préinscriptions arrivent du formulaire Premium du site. Quand le paiement est reçu, cliquez sur « Activer » : l'abonnement démarre aujourd'hui et l'encaissement est noté automatiquement.</p>` : '<p class="muted sm">Aucune préinscription pour l\'instant. Elles arriveront ici depuis le formulaire Premium du site.</p>';
-  if (RTAB === 'sponsors') { const L2 = ((SPONS && SPONS.liste) || []).slice().sort((a, b) => (a.fin || '9').localeCompare(b.fin || '9'));
+  { const pane = $('#r-spons'), L2 = ((SPONS && SPONS.liste) || []).slice().sort((a, b) => (a.fin || '9').localeCompare(b.fin || '9'));
     pane.innerHTML = L2.length ? `<ul class="lst">${L2.map(s => { const f = parse(s.fin), n = f ? days(f) : null;
       return `<li><span><b>${esc(s.nom)}</b><small>Niveau ${esc(s.niveau || '—')}${s.debut ? ' · depuis le ' + fmtD(new Date(s.debut + 'T00:00:00')) : ''}</small></span><span class="pill ${n == null ? '' : n < 0 ? 'bad' : n <= 30 ? 'warn' : 'ok'}">${n == null ? 'Sans date de fin' : n < 0 ? 'Terminé' : 'Fin ' + left(n)}</span></li>`; }).join('')}</ul>` : `<p class="muted sm">Aucun sponsor publié pour l'instant. Ajoutez-les dans l'éditeur, rubrique Sponsors : ils s'afficheront ici avec la date de fin de leur contrat.</p>`;
     pane.innerHTML += `<p style="margin:10px 0 0"><a class="btn line" href="${edit('sponsors')}">${ico('i-edit')}Gérer les sponsors</a></p>`; }
-  pane.onclick = async e => { const b = e.target.closest('button'); if (!b) return;
+  $('#rev').onclick = async e => { const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.rx && confirm('Supprimer cet encaissement ?')) psave({quoi: 'revenu-suppr', id: +b.dataset.rx}, 'Encaissement supprimé.');
     if (b.dataset.px && confirm('Supprimer cet abonné ?')) psave({quoi: 'premium-suppr', id: +b.dataset.px}, 'Abonné supprimé.');
     if (b.dataset.pe) { const x = PIL.premium.find(z => z.id === +b.dataset.pe); psave({...x, quoi: 'premium', statut: 'expire', fin: todayIso}, 'Abonnement terminé.'); }
@@ -1662,7 +1718,7 @@ function partDlg(x) {
     const b = Object.fromEntries(new FormData(e.target)); b.quoi = 'partenaire'; if (x.id) b.id = x.id; if (b.montant) b.montant = Number(b.montant);
     if (await psave(b, 'Partenaire enregistré.')) d.close(); };
 }
-$('#p-new').onclick = () => { if (!PIL) return alert('Entrez d\'abord la clé de votre espace dans la section Audience.'); partDlg(null); };
+$('#p-new').onclick = () => { if (!PIL) return alert('Entrez d\'abord la clé de votre espace dans la rubrique Audience.'); partDlg(null); };
 
 /* Journal d'activité et alertes */
 let JF = '';
@@ -1673,13 +1729,13 @@ function drawJrn() {
   const rows = J.filter(x => !JF || x.acteur === JF);
   const R = PIL.reglages || {};
   const ini = s => (s || '?').split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
-  $('#jrn').innerHTML = `<div class="jg"><div class="card sbox"><h3>${ico('i-clock')}Journal d'activité</h3><div class="sub">Les 300 dernières actions : décisions, publications, accès donnés, encaissements.</div>
+  $('#jrn').innerHTML = `<div class="card sbox" data-v="journal"><h3>${ico('i-clock')}Journal d'activité</h3><div class="sub">Les 300 dernières actions : décisions, publications, accès donnés, encaissements.</div>
       <div class="ptabs"><button type="button" data-jf="" class="${JF ? '' : 'on'}">Tout le monde</button>${acteurs.map(a => `<button type="button" data-jf="${esc(a)}" class="${JF === a ? 'on' : ''}">${esc(a)}</button>`).join('')}</div>
       ${rows.length ? `<ul class="jl">${rows.map(x => `<li><span class="av ${x.acteur === 'Fondateur' ? 'f' : ''}">${esc(ini(x.acteur))}</span><div><b>${esc(x.action)}</b><p>${esc(x.acteur)}${x.detail ? ' · ' + esc(x.detail) : ''}</p></div><time>${when(x.ts)}</time></li>`).join('')}</ul>` : '<p class="muted sm">Rien pour l\'instant. Chaque action de l\'équipe s\'inscrira ici.</p>'}</div>
-    <div class="card sbox"><h3>${ico('i-msg')}Me prévenir quand…</h3><div class="sub">Un message part dès que l'événement arrive.</div>
+    <div class="card sbox etroit" data-v="alertes"><h3>${ico('i-msg')}Me prévenir quand…</h3><div class="sub">Un message part dès que l'événement arrive.</div>
       ${NOTIFS.map(([k, l, s]) => `<label class="tg2"><span>${l}${s ? `<small>${s}</small>` : ''}</span><span class="sw"><input type="checkbox" data-n="${k}" ${R[k] === '1' ? 'checked' : ''}><i></i></span></label>`).join('')}
       <label class="tg2"><span>Aussi par WhatsApp<small>${PIL.whatsapp ? 'Votre numéro est relié.' : 'Pas encore relié : voir ci-dessous.'}</small></span><span class="sw"><input type="checkbox" data-n="notif_whatsapp" ${R.notif_whatsapp === '1' ? 'checked' : ''} ${PIL.whatsapp ? '' : 'disabled'}><i></i></span></label>
-      <div class="hint">${PIL.email ? 'Les e-mails partent vers l\'adresse ADMIN_EMAIL réglée dans Cloudflare.' : 'Les e-mails ne partent pas encore : ajoutez ADMIN_EMAIL et BREVO_API_KEY dans Cloudflare.'}${PIL.whatsapp ? '' : ' Pour WhatsApp : suivez les étapes de callmebot.com (rubrique WhatsApp) pour recevoir votre clé gratuite, puis ajoutez dans Cloudflare CALLMEBOT_PHONE (votre numéro, avec l\'indicatif) et CALLMEBOT_KEY (la clé reçue en réponse).'}</div></div></div>`;
+      <div class="hint">${PIL.email ? 'Les e-mails partent vers l\'adresse ADMIN_EMAIL réglée dans Cloudflare.' : 'Les e-mails ne partent pas encore : ajoutez ADMIN_EMAIL et BREVO_API_KEY dans Cloudflare.'}${PIL.whatsapp ? '' : ' Pour WhatsApp : suivez les étapes de callmebot.com (rubrique WhatsApp) pour recevoir votre clé gratuite, puis ajoutez dans Cloudflare CALLMEBOT_PHONE (votre numéro, avec l\'indicatif) et CALLMEBOT_KEY (la clé reçue en réponse).'}</div></div>`;
   document.querySelectorAll('[data-jf]').forEach(b => b.onclick = () => { JF = b.dataset.jf; drawJrn(); });
   document.querySelectorAll('[data-n]').forEach(c => c.onchange = () => psave({quoi: 'reglages', valeurs: {[c.dataset.n]: c.checked}}, 'Réglage enregistré.'));
 }
@@ -1693,11 +1749,11 @@ const ENQ_URL = location.origin + '/enquete/';
 $('#e-copy').onclick = () => { (navigator.clipboard ? navigator.clipboard.writeText(ENQ_URL) : Promise.reject()).then(() => toast('Lien copié : ' + ENQ_URL)).catch(() => prompt('Copiez ce lien :', ENQ_URL)); };
 function loadEnq(garder) {
   const key = getKey();
-  if (!key) { $('#enq').innerHTML = needKey(); navCntSet('enquete', 0); return; }
+  if (!key) { $('#enq').innerHTML = needKey(); navCntSet('ereponses', 0); return; }
   return fetch('../api/admin/enquete', {headers: {'x-cle-admin': key}, cache: 'no-store'}).then(r => r.json().catch(() => ({etat: 'absent'})))
     .then(j => {
       if (garder && j.etat !== 'ok' && j.etat !== 'refuse') return false;
-      if (j.etat !== 'ok') { ENQ = null; $('#enq').innerHTML = j.etat === 'refuse' ? '<div class="card empty" style="padding:22px">Clé refusée. Entrez-la de nouveau dans la section Audience.</div>' : notReady(); return; }
+      if (j.etat !== 'ok') { ENQ = null; $('#enq').innerHTML = j.etat === 'refuse' ? '<div class="card empty" style="padding:22px">Clé refusée. Entrez-la de nouveau dans la rubrique Audience.</div>' : notReady(); return; }
       ENQ = j; drawEnq(); return true;
     })
     .catch(() => { if (garder) return false; $('#enq').innerHTML = notReady(); });
@@ -1710,26 +1766,29 @@ function eRows() { return ENQ.reponses.filter(x => (!EF.pays || x.r.q1 === EF.pa
   && (!EF.age || (EF.age === 'cible' ? !x.r.q37 || ECIBLE.includes(x.r.q37) : EF.age === 'nr' ? !x.r.q37 : x.r.q37 === EF.age))
   && (!EF.q34 || x.r.q34 === EF.q34) && (!EF.q35 || x.r.q35 === EF.q35)
   && (!EF.verif || (EF.verif === 'sans' ? !x.r._verifier : !!x.r._verifier))); }
+/* Les questions de l'enquête, rangées par sous-rubrique */
+const EVUES = [['eprofil', ['q2', 'q3', 'q4', 'q1']], ['egouts', ['q6', 'q5', 'q7', 'q8', 'q9']], ['echoix', ['q13', 'q38', 'q39', 'q41', 'q10', 'q11', 'q12']],
+  ['esup', ['q28', 'q29', 'q42', 'q43', 'q31', 'q30', 'q32']], ['ebesoins', ['q15', 'q17', 'q16', 'q18', 'q19']]];
 function drawEnq() {
   const all = ENQ.reponses, R = eRows(), Qs = eQs(), N = R.length, pct = n => N ? Math.round(n / N * 100) : 0;
   const q = id => Qs.find(x => x.id === id);
   const t7 = Date.now() - 7 * 864e5;
   const sat = R.filter(x => x.r.q11).map(x => x.r.q11), satM = sat.length ? (sat.reduce((a, b) => a + b, 0) / sat.length).toFixed(1).replace('.', ',') : '—';
   const same = R.filter(x => x.r.q12 === 'oui').length, pays = new Set(all.map(x => x.r.q1).filter(Boolean)).size;
-  navCntSet('enquete', all.filter(x => x.cree_le > Date.now() - 864e5).length);
+  navCntSet('ereponses', all.filter(x => x.cree_le > Date.now() - 864e5).length);
   if (!all.length) {
     $('#enq').innerHTML = `<div class="card empty" style="padding:22px"><b>Aucune réponse pour l'instant.</b><br>Partagez le lien <a href="../enquete/" target="_blank" rel="noopener">${esc(ENQ_URL)}</a> dans vos groupes WhatsApp : les réponses apparaîtront ici, avec les graphiques et l'export Excel.</div>`;
     return;
   }
   const count = (id) => { const m = new Map(); R.forEach(x => { const v = x.r[id]; (Array.isArray(v) ? v : v === undefined ? [] : [v]).forEach(k => m.set(k, (m.get(k) || 0) + 1)); }); return m; };
-  const card = (id, wide) => {
+  const card = (id, v) => {
     const Q = q(id), m = count(id), opts = Q.type === 'scale' ? [1, 2, 3, 4, 5].map(v => ({v, fr: v + (v === 1 ? ' · ' + Q.min_fr : v === 5 ? ' · ' + Q.max_fr : '')})) : Q.options;
     const rows = opts.map(o => [o.fr, m.get(o.v) || 0]).filter(r => Q.type === 'scale' || Q.type !== 'select' || r[1]);
     if (Q.type !== 'scale') rows.sort((a, b) => b[1] - a[1]);
     const max = Math.max(1, ...rows.map(r => r[1]));
     // Pourcentages calculés sur les personnes qui ont répondu à cette question (certaines ne sont posées qu'aux étudiants)
     const base = R.filter(x => x.r[id] !== undefined && !(Array.isArray(x.r[id]) && !x.r[id].length)).length, pq = n => base ? Math.round(n / base * 100) : 0;
-    return `<div class="card alist ${wide ? 'wide' : ''}"><h3>${ico('i-chart')}${num(id)}. ${esc(Q.fr)}</h3><div class="sub">${Q.si || Q.sauf ? `Posée à une partie des répondants (${esc(eSi(Q))}) : ${plural(base, 'réponse', 'réponses')}. ` : ''}${Q.type === 'check' ? 'Plusieurs réponses possibles : le total dépasse 100 %.' : 'Une réponse par personne.'}</div>
+    return `<div class="card alist" data-v="${v}"><h3>${ico('i-chart')}${num(id)}. ${esc(Q.fr)}</h3><div class="sub">${Q.si || Q.sauf ? `Posée à une partie des répondants (${esc(eSi(Q))}) : ${plural(base, 'réponse', 'réponses')}. ` : ''}${Q.type === 'check' ? 'Plusieurs réponses possibles : le total dépasse 100 %.' : 'Une réponse par personne.'}</div>
       <ol>${rows.map(([l, n]) => `<li><span>${esc(l)}<i class="eb"><i style="width:${(n / max * 100).toFixed(1)}%"></i></i></span><em>${nf(n)} · ${pq(n)} %</em></li>`).join('')}</ol></div>`;
   };
   const num = id => Qs.findIndex(x => x.id === id) + 1;
@@ -1747,7 +1806,7 @@ function drawEnq() {
       <select id="ef-verif" aria-label="Cohérence"><option value="">Toutes les réponses</option><option value="sans" ${EF.verif === 'sans' ? 'selected' : ''}>Sans les réponses à vérifier</option><option value="seul" ${EF.verif === 'seul' ? 'selected' : ''}>Seulement à vérifier (${nf(all.filter(x => x.r._verifier).length)})</option></select>
       <button class="btn gold" type="button" id="e-xls"><svg class="i"><use href="#i-files"/></svg>Télécharger en Excel</button>
       <button class="btn line" type="button" id="e-xls2">Excel sans les contacts</button></div>
-    <div class="akpis">
+    <div class="akpis" data-v="enquete">
       <div class="card hl"><b>${nf(N)}</b><span>réponses${N !== all.length ? ` (sur ${nf(all.length)})` : ''}</span></div>
       <div class="card"><b>${nf(R.filter(x => x.cree_le > t7).length)}</b><span>ces 7 derniers jours</span></div>
       <div class="card"><b>${nf(pays)}</b><span>pays représentés</span></div>
@@ -1757,17 +1816,17 @@ function drawEnq() {
     <div class="agrid">
       ${(() => { const dist = id => { const Q = q(id); if (!Q) return ''; const m = count(id), b = R.filter(x => x.r[id] !== undefined).length;
           return `<li><span><b>${esc({q1: 'Pays', q37: 'Âge', q34: 'Genre', q35: 'Lieu de vie', q2: 'Situation', q36: 'Canal de réception'}[id])}</b><small>${b ? Q.options.map(o => [o.fr, m.get(o.v) || 0]).filter(r => r[1]).sort((x, y) => id === 'q37' ? 0 : y[1] - x[1]).map(([l, n]) => `${esc(l)} ${Math.round(n / b * 100)} %`).join(' · ') : 'Pas encore de réponse.'}</small></span><em>${nf(b)}</em></li>`; };
-        return `<div class="card alist wide"><h3>${ico('i-users')}Qui a répondu</h3><div class="sub">Pour repérer les biais : si un groupe domine (un seul pays, une seule tranche d'âge, surtout des garçons, surtout la capitale, un seul canal), partagez l'enquête là où il manque des réponses avant de tirer des conclusions.</div><ol>${['q1', 'q37', 'q34', 'q35', 'q2', 'q36'].map(dist).join('')}</ol></div>`; })()}
-      <div class="card alist wide"><h3>${ico('i-users')}Profils qui réussissent, par domaine</h3><div class="sub">Parmi les étudiants satisfaits (4 ou 5 sur 5) qui referaient le même choix : leurs matières et activités préférées, et ce qui compte pour eux. C'est la base des futurs profils du test d'orientation. Fiable à partir d'une dizaine de réponses par domaine.</div>
+        return `<div class="card alist wide" data-v="enquete"><h3>${ico('i-users')}Qui a répondu</h3><div class="sub">Pour repérer les biais : si un groupe domine (un seul pays, une seule tranche d'âge, surtout des garçons, surtout la capitale, un seul canal), partagez l'enquête là où il manque des réponses avant de tirer des conclusions.</div><ol>${['q1', 'q37', 'q34', 'q35', 'q2', 'q36'].map(dist).join('')}</ol></div>`; })()}
+      <div class="card alist wide" data-v="eprofil"><h3>${ico('i-users')}Profils qui réussissent, par domaine</h3><div class="sub">Parmi les étudiants satisfaits (4 ou 5 sur 5) qui referaient le même choix : leurs matières et activités préférées, et ce qui compte pour eux. C'est la base des futurs profils du test d'orientation. Fiable à partir d'une dizaine de réponses par domaine.</div>
         <ol>${prof.map(p => `<li><span><b>${esc(p.o.fr)}</b><small>${p.g.length ? `Matières : ${esc(top(p.g, 'q5').join(', '))} · Aime : ${esc(top(p.g, 'q6').join(', '))} · Compte : ${esc(top(p.g, 'q7', 2).join(', '))}` : 'Pas encore d\'étudiant satisfait dans ce domaine.'}</small></span><em>${nf(p.g.length)} / ${nf(p.tot.length)} satisfaits</em></li>`).join('')}</ol></div>
-      ${['q13', 'q15', 'q38', 'q39', 'q41', 'q28', 'q29', 'q42', 'q43', 'q10', 'q17', 'q16', 'q11', 'q12', 'q31', 'q30', 'q32', 'q8', 'q9', 'q6', 'q5', 'q7', 'q2', 'q3', 'q4', 'q1', 'q18', 'q19'].filter(id => q(id)).map(id => card(id)).join('')}
+      ${EVUES.map(([v, ids]) => ids.filter(id => q(id)).map(id => card(id, v)).join('')).join('')}
       ${enqEcoles(R)}
       ${enqPrevenir(R)}
-      <div class="card alist wide"><h3>${ico('i-msg')}Ce qu'ils auraient aimé savoir après le bac</h3><div class="sub">Les réponses à la question 14, des plus récentes aux plus anciennes. Ne citez publiquement que celles marquées « citable ».</div>
+      <div class="card alist wide" data-v="etemoins"><h3>${ico('i-msg')}Ce qu'ils auraient aimé savoir après le bac</h3><div class="sub">Les réponses à la question 14, des plus récentes aux plus anciennes. Ne citez publiquement que celles marquées « citable ».</div>
         ${testis.map(x => `<div class="etm"><p>${esc(x.r.q14)}</p><small>${esc(eVal(q('q1'), x.r.q1))} · ${esc(eVal(q('q2'), x.r.q2))} · ${esc(eVal(q('q4'), x.r.q4))} · ${fmtD(new Date(x.cree_le), {day: 'numeric', month: 'short'})}</small><span class="etag ${x.r.q18 === 'non' ? 'no' : ''}">${permis[x.r.q18] || ''}</span>${x.r.q18 === 'prenom' && x.contact.prenom ? `<small> · ${esc(x.contact.prenom)}</small>` : ''}</div>`).join('')}</div>
-      ${(() => { const T = R.filter(x => x.r.q40).slice(0, 300); return q('q40') ? `<div class="card alist wide"><h3>${ico('i-msg')}Ce que les élèves aimeraient qu'on leur explique avant de choisir</h3><div class="sub">Les réponses à la question ${num('q40')}, posée en terminale et aux bacheliers pas encore inscrits. ${plural(T.length, 'réponse', 'réponses')}.</div>
+      ${(() => { const T = R.filter(x => x.r.q40).slice(0, 300); return q('q40') ? `<div class="card alist wide" data-v="etemoins"><h3>${ico('i-msg')}Ce que les élèves aimeraient qu'on leur explique avant de choisir</h3><div class="sub">Les réponses à la question ${num('q40')}, posée en terminale et aux bacheliers pas encore inscrits. ${plural(T.length, 'réponse', 'réponses')}.</div>
         ${T.length ? T.map(x => `<div class="etm"><p>${esc(x.r.q40)}</p><small>${esc(ePays(x.r.q1))} · ${esc(eVal(q('q2'), x.r.q2))} · ${esc(eVal(q('q4'), x.r.q4))} · ${fmtD(new Date(x.cree_le), {day: 'numeric', month: 'short'})}</small></div>`).join('') : '<p class="muted sm">Aucune réponse pour l\'instant.</p>'}</div>` : ''; })()}
-      ${(() => { const T = R.filter(x => x.r.q33).slice(0, 300); return q('q33') ? `<div class="card alist wide"><h3>${ico('i-msg')}Ce qu'ils auraient aimé savoir avant d'entrer dans le supérieur</h3><div class="sub">Les réponses à la question ${num('q33')}, des plus récentes aux plus anciennes. ${plural(T.length, 'réponse', 'réponses')}.</div>
+      ${(() => { const T = R.filter(x => x.r.q33).slice(0, 300); return q('q33') ? `<div class="card alist wide" data-v="etemoins"><h3>${ico('i-msg')}Ce qu'ils auraient aimé savoir avant d'entrer dans le supérieur</h3><div class="sub">Les réponses à la question ${num('q33')}, des plus récentes aux plus anciennes. ${plural(T.length, 'réponse', 'réponses')}.</div>
         ${T.length ? T.map(x => `<div class="etm"><p>${esc(x.r.q33)}</p><small>${esc(ePays(x.r.q1))} · ${esc(eVal(q('q2'), x.r.q2))} · ${esc(eVal(q('q4'), x.r.q4))} · ${fmtD(new Date(x.cree_le), {day: 'numeric', month: 'short'})}</small><span class="etag ${x.r.q18 === 'non' ? 'no' : ''}">${permis[x.r.q18] || ''}</span></div>`).join('') : '<p class="muted sm">Aucune réponse pour l\'instant.</p>'}</div>` : ''; })()}
       ${enqListe(R, q)}
     </div>`;
@@ -1808,7 +1867,7 @@ function enqEcoles(R) {
   const L = [...g.values()].map(e => ({...e, connue: enqConnue(e.nom)})).sort((a, b) => (a.connue === true) - (b.connue === true) || b.n - a.n);
   ENQ_ECOLES = L;
   const nouv = L.filter(e => e.connue === false).length, qd = eQs().find(z => z.id === 'q26');
-  return `<div class="card alist wide"><h3>${ico('i-globe')}Écoles citées par les étudiants</h3><div class="sub">${plural(L.length, 'école citée', 'écoles citées')}${ANNU && ANNU.length ? `, dont <b>${plural(nouv, 'absente', 'absentes')} de l'annuaire</b> du site (en premier). Le rapprochement se fait sur le nom : vérifiez avant d'ajouter une fiche.` : '.'}</div>
+  return `<div class="card alist wide" data-v="eecoles"><h3>${ico('i-globe')}Écoles citées par les étudiants</h3><div class="sub">${plural(L.length, 'école citée', 'écoles citées')}${ANNU && ANNU.length ? `, dont <b>${plural(nouv, 'absente', 'absentes')} de l'annuaire</b> du site (en premier). Le rapprochement se fait sur le nom : vérifiez avant d'ajouter une fiche.` : '.'}</div>
     ${L.length ? `<div class="abar" style="margin:4px 0 8px"><button class="btn line" type="button" id="e-ecsv">${ico('i-files')}Télécharger la liste des écoles (Excel)</button><a class="btn line" href="contenus.html#/collections/ecoles/entries/ecoles">${ico('i-edit')}Ajouter une école à l'annuaire</a></div>
     <ol>${L.map(e => `<li><span><b>${esc(e.nom)}</b>${e.connue === false ? '<span class="etag">à ajouter</span>' : e.connue ? '<span class="etag no">déjà dans l\'annuaire</span>' : ''}<small>${esc([[...e.villes].join(', '), [...e.pays].join(', '), [...e.types].join(' / ')].filter(Boolean).join(' · '))}${e.dom.size ? ' · ' + esc([...e.dom].sort((a, b) => b[1] - a[1]).map(([d]) => eLab(qd, d)).join(', ')) : ''}</small>${e.desc.slice(0, 3).map(d => `<small style="color:var(--ink);margin-top:3px">« ${esc(d.slice(0, 280))}${d.length > 280 ? '…' : ''} »</small>`).join('')}</span><em>${plural(e.n, 'étudiant', 'étudiants')}</em></li>`).join('')}</ol>` : '<p class="muted sm">Aucune école indiquée pour l\'instant.</p>'}</div>`;
 }
@@ -1816,13 +1875,13 @@ let ENQ_ECOLES = [];
 /* Personnes qui ont demandé le lien du site, avec leur e-mail ou leur WhatsApp */
 function enqPrevenir(R) {
   const P = R.filter(x => x.r.q19 === 'oui' && (x.contact.email || x.contact.whatsapp || x.contact.texte));
-  return `<div class="card alist wide"><h3>${ico('i-users')}À prévenir au lancement du site</h3><div class="sub">${plural(P.length, 'personne a', 'personnes ont')} demandé qu'on leur envoie le lien du site. Le bouton WhatsApp ouvre la conversation avec le message déjà écrit.</div>
+  return `<div class="card alist wide" data-v="eprevenir"><h3>${ico('i-users')}À prévenir au lancement du site</h3><div class="sub">${plural(P.length, 'personne a', 'personnes ont')} demandé qu'on leur envoie le lien du site. Le bouton WhatsApp ouvre la conversation avec le message déjà écrit.</div>
     ${P.length ? `<div class="abar" style="margin:4px 0 8px"><button class="btn line" type="button" id="e-mails">${ico('i-files')}Copier tous les e-mails</button><button class="btn line" type="button" id="e-pcsv">${ico('i-files')}Télécharger la liste (Excel)</button><button class="btn line" type="button" id="e-msg">Copier le message</button></div>
     <ol>${P.map(x => `<li><span><b>${esc(x.contact.prenom || 'Sans prénom')}</b><small>${esc([x.contact.email, x.contact.whatsapp, x.contact.texte].filter(Boolean).join(' · '))} · ${esc(ePays(x.r.q1))}</small></span><em>${x.contact.whatsapp ? `<a class="btn line" style="padding:5px 10px;font-size:13px" target="_blank" rel="noopener" href="https://wa.me/${waNum(x.contact.whatsapp)}?text=${encodeURIComponent(ENQ_MSG)}">WhatsApp</a>` : ''}${x.contact.email ? ` <a class="btn line" style="padding:5px 10px;font-size:13px" href="mailto:${esc(x.contact.email)}?subject=${encodeURIComponent('Le site SYX Africa est en ligne')}&body=${encodeURIComponent(ENQ_MSG)}">E-mail</a>` : ''}</em></li>`).join('')}</ol>` : '<p class="muted sm">Personne pour l\'instant.</p>'}</div>`;
 }
 /* Toutes les réponses une par une, pour effacer celles de test */
 function enqListe(R, q) {
-  return `<div class="card alist wide" id="e-liste"><h3>${ico('i-files')}Toutes les réponses</h3><div class="sub">Effacez ici les réponses de test ou les doublons. Une réponse effacée ne peut pas être récupérée : téléchargez l'Excel avant si besoin.</div>
+  return `<div class="card alist wide" data-v="ereponses" id="e-liste"><h3>${ico('i-files')}Toutes les réponses</h3><div class="sub">Effacez ici les réponses de test ou les doublons. Une réponse effacée ne peut pas être récupérée : téléchargez l'Excel avant si besoin.</div>
     <div class="abar" style="margin:4px 0 8px"><button class="btn line" type="button" id="e-del-sel" disabled>Effacer la sélection</button><button class="btn line" type="button" id="e-del-all" style="color:#b42318">Effacer toutes les réponses</button></div>
     <div class="tw"><table class="mt"><tr><th><input type="checkbox" id="e-ck-all" aria-label="Tout sélectionner"></th><th>N°</th><th>Date</th><th>Pays</th><th>Situation</th><th>Domaine</th><th>Contact</th><th>Ce qu'il aurait aimé savoir</th><th></th></tr>
     ${R.map(x => `<tr><td><input type="checkbox" data-eck="${x.id}" aria-label="Sélectionner la réponse ${x.id}"></td><td class="sm">${x.id}${x.r._verifier ? ' <span class="etag" title="Âge et situation peu compatibles, confirmés par la personne">à vérifier</span>' : ''}</td><td class="sm">${fmtD(new Date(x.cree_le), {day: 'numeric', month: 'short'})}</td><td class="sm">${esc(ePays(x.r.q1))}</td><td class="sm">${esc(eVal(q('q2'), x.r.q2))}</td><td class="sm">${esc(eVal(q('q4'), x.r.q4))}</td><td class="sm">${esc([x.contact.prenom, x.contact.email, x.contact.whatsapp, x.contact.texte].filter(Boolean).join(' · '))}</td><td class="sm">${esc(String(x.r.q14 || '').slice(0, 90))}${String(x.r.q14 || '').length > 90 ? '…' : ''}</td><td><button class="btn no" style="padding:5px 10px;font-size:13px" type="button" data-edel="${x.id}">Effacer</button></td></tr>`).join('')}</table></div></div>`;

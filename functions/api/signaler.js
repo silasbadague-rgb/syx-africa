@@ -20,6 +20,6 @@ export async function onRequestPost({request, env}) {
   await env.DB.prepare('INSERT INTO signalements (page, titre, lien, motif, detail, contact, visiteur, cree_le) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')
     .bind(page, titre, lien, motif, cleanLong(b.detail, 1500) || null, contact && (validEmail(contact) || /^[+\d][\d\s]{6,}$/.test(contact)) ? contact : null, visiteur, now()).run();
   await logJ(env, 'Visiteur', 'Offre signalée', `${MOTIFS[motif]} · ${titre}`);
-  await notify(env, 'propositions', `Offre signalée : ${titre}`, `Motif : ${MOTIFS[motif]}\n${clean(b.detail, 500)}\n\n${new URL(request.url).origin}/admin/#membres`);
+  await notify(env, 'propositions', `Offre signalée : ${titre}`, `Motif : ${MOTIFS[motif]}\n${clean(b.detail, 500)}\n\n${new URL(request.url).origin}/admin/#membres/signalements`);
   return json({ok: true});
 }

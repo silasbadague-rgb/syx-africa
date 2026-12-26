@@ -74,7 +74,7 @@ Domaine de l'adresse e-mail : ${validEmail(me.email) ? me.email.split('@')[1] : 
     } else {
       const r = await DB.prepare("INSERT INTO propositions (compte_id, rubrique, action, texte, cree_le) VALUES (?, 'pages', 'correction', ?, ?) RETURNING id").bind(me.id, texte, t).first();
       prop_id = r.id;
-      await notify(env, 'propositions', `Organisation à valider : ${f.nom}`, `${f.nom} (${TYPES_ORG[f.type][0]}) a ouvert un compte dans l'espace des organisations.\nSite : ${f.site}\nContact : ${me.email}\n\nValidez-la ou refusez-la dans Propositions à valider : ${site}/admin/#membres`);
+      await notify(env, 'propositions', `Organisation à valider : ${f.nom}`, `${f.nom} (${TYPES_ORG[f.type][0]}) a ouvert un compte dans l'espace des organisations.\nSite : ${f.site}\nContact : ${me.email}\n\nValidez-la ou refusez-la dans Propositions à valider : ${site}/admin/#membres/propositions`);
     }
   }
   if (prev) await DB.prepare('UPDATE organisations SET nom = ?, type = ?, pays = ?, ville = ?, site = ?, description = ?, logo = ?, telephone = ?, fonction = ?, prop_id = ?, maj = ? WHERE compte_id = ?')
