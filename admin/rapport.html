@@ -209,6 +209,7 @@ const now = new Date(), months = [];
 for (let i = 0; i < 12; i++) { const d = new Date(now.getFullYear(), now.getMonth() - i, 1); months.push(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`); }
 const qm = new URLSearchParams(location.search).get('mois');
 let PARTIAL = false;
+const fmtJ = j => new Date(j + 'T00:00:00').toLocaleDateString('fr-FR', {day: 'numeric', month: 'long', year: 'numeric'});
 let M = months.includes(qm) ? qm : (now.getDate() <= 7 ? months[1] : months[0]);
 $('#mois').innerHTML = months.map(m => `<option value="${m}" ${m === M ? 'selected' : ''}>${cap(mFull(m))}</option>`).join('');
 $('#mois').onchange = e => { M = e.target.value; history.replaceState(null, '', '?mois=' + M); load(); };
@@ -273,9 +274,12 @@ function draw(R, D) {
   PARTIAL = M === months[0];
   const asOf = now.toLocaleDateString('fr-FR', {day: 'numeric', month: 'long'});
   const c = R.courant, p = R.precedent, a = c.audience || {}, ap = p.audience || {}, pn = mName(p.mois);
-  /* Le filtre contre les robots a commencé pendant l'un de ces deux mois : comparer les visites serait trompeur */
-  const compteChange = !PARTIAL && ap.anciennes > 0 && a.anciennes < a.visites;
+  /* Seules les visites confirmées sont comptées, et cette mesure a commencé un jour précis : le mois de ce début est
+     incomplet et les précédents sont vides, donc on ne compare pas les visites avec eux. */
+  const F = R.filtreDepuis || '', mF = F.slice(0, 7), debut = F && fmtJ(F);
+  const compteChange = !PARTIAL && (!F || p.mois <= mF);
   if (compteChange) ['visites', 'vues', 'recherches', 'questions'].forEach(k => ap[k] = null);
+  const avantFiltre = !F || M < mF, moisDebut = M === mF && F.slice(8) !== '01';
   const revT = c.revenus.reduce((s, x) => s + x.montant, 0), revP = p.revenus.reduce((s, x) => s + x.montant, 0);
   const cat0 = c.categories[0], comptesN = c.comptes.n || 0;
   const amb = c.ambassadeurs || {}, signes = c.signes || [];
@@ -290,7 +294,8 @@ function draw(R, D) {
 
   /* Synthèse rédigée automatiquement à partir des chiffres */
   const enM = PARTIAL ? `Depuis le 1<sup>er</sup> ${mName(M)}` : `En ${mFull(M)}`;
-  const P1 = (a.visites ? `${enM}, SYX Africa a accueilli <b>${pl(a.visites, 'visite', 'visites')}</b>${trend(a.visites, ap.visites, pn) ? `, ${trend(a.visites, ap.visites, pn)}` : ''}, pour ${pl(a.vues, 'page consultée', 'pages consultées')}. `
+  const P1 = (a.visites ? `${moisDebut ? `Depuis le ${debut}, début de la mesure vérifiée` : enM}, SYX Africa a accueilli <b>${pl(a.visites, 'visite', 'visites')}</b>${trend(a.visites, ap.visites, pn) ? `, ${trend(a.visites, ap.visites, pn)}` : ''}, pour ${pl(a.vues, 'page consultée', 'pages consultées')}. `
+      : avantFiltre && F ? `La mesure vérifiée des visites a commencé le ${debut} : ce mois n'a pas de chiffres d'audience. `
       : `${enM}, la mesure d'audience n'a encore enregistré aucune visite. `)
     + (a.recherches ? `Les visiteurs ont lancé ${pl(a.recherches, 'recherche', 'recherches')} sur le site${a.questions ? ` et posé ${pl(a.questions, 'question', 'questions')} à l'assistant` : ''}. ` : '')
     + (c.pays[0] ? `Pays d'où viennent le plus de visites : ${country(c.pays[0].pays)}${c.pays[1] ? `, puis ${country(c.pays[1].pays)}${c.pays[2] ? ` et ${country(c.pays[2].pays)}` : ''}` : ''}.` : '');
@@ -311,7 +316,8 @@ function draw(R, D) {
   const P5 = (signes.length ? `${signes.length > 1 ? `${nf(signes.length)} partenariats ont été signés` : 'Un partenariat a été signé'} : ${signes.map(s => esc(s.nom)).join(', ')}. ` : '')
     + ((partS.discussion || 0) + (partS.repondu || 0) ? `${pl((partS.discussion || 0) + (partS.repondu || 0), 'discussion est en cours', 'discussions sont en cours')} avec de futurs partenaires. ` : '')
     + `Côté contenus, le site propose ${pl(bOpen, 'bourse ouverte', 'bourses ouvertes')}, ${pl(oOpen, 'offre en cours', 'offres en cours')} et ${pl(D.ecoles.length, 'école', 'écoles')} dans ${pl(pays, 'pays', 'pays')}${newsM ? ` ; ${pl(newsM, 'actualité a été publiée', 'actualités ont été publiées')} ce mois-ci` : ''}.`;
-  const lede = S.lede || (PARTIAL && (a.visites || comptesN) ? `${enM}, ${pl(a.visites, 'visite', 'visites')}, ${pl(comptesN, 'nouveau membre', 'nouveaux membres')} et ${pl(amb.actifs, 'ambassadeur actif', 'ambassadeurs actifs')} au service de la jeunesse africaine.` : a.visites || comptesN ? `Un mois ${pct(a.visites || 0, ap.visites || 0) > 0 || (!ap.visites && a.visites) ? 'de progression' : 'de consolidation'} pour SYX Africa : ${pl(a.visites, 'visite', 'visites')}, ${pl(comptesN, 'nouveau membre', 'nouveaux membres')} et ${pl(amb.actifs, 'ambassadeur actif', 'ambassadeurs actifs')} au service de la jeunesse africaine.`
+  const visL = pl(a.visites, 'visite', 'visites') + (moisDebut ? ` (mesurées depuis le ${debut})` : '');
+  const lede = S.lede || (PARTIAL && (a.visites || comptesN) ? `${enM}, ${visL}, ${pl(comptesN, 'nouveau membre', 'nouveaux membres')} et ${pl(amb.actifs, 'ambassadeur actif', 'ambassadeurs actifs')} au service de la jeunesse africaine.` : a.visites || comptesN ? `${compteChange ? 'Le mois en bref' : `Un mois ${pct(a.visites || 0, ap.visites || 0) > 0 || (!ap.visites && a.visites) ? 'de progression' : 'de consolidation'}`} pour SYX Africa : ${visL}, ${pl(comptesN, 'nouveau membre', 'nouveaux membres')} et ${pl(amb.actifs, 'ambassadeur actif', 'ambassadeurs actifs')} au service de la jeunesse africaine.`
     : `Ce rapport présente l'activité de SYX Africa en ${mFull(M)} : audience, communauté, ambassadeurs, partenariats et revenus.`);
 
   /* Priorités proposées, à ajuster */
@@ -323,6 +329,7 @@ function draw(R, D) {
   ];
 
   const ed = (k, html, tag = 'p', cls = '', ph = '') => `<${tag} class="ed ${cls}" contenteditable="true" spellcheck="true" data-k="${k}" data-ph="${esc(ph)}">${S[k] != null ? S[k] : html}</${tag}>`;
+  const vu = n => avantFiltre ? '—' : nf(n);
   const kpi = (v, l, cur, prev) => `<div><b>${v}</b><span>${l}</span>${chip(cur, prev, pn)}</div>`;
   const revRows = c.revenus.map(x => [SRC[x.source] ? SRC[x.source][0] : 'Autres', x.montant, (SRC[x.source] || SRC.autre)[1], x.n]);
   const edition = new Date().toLocaleDateString('fr-FR', {day: 'numeric', month: 'long', year: 'numeric'});
@@ -338,7 +345,7 @@ function draw(R, D) {
       <h1>${cap(mName(M))}<br><em>${M.slice(0, 4)}</em></h1>
       <p class="lead">La plateforme des bourses, des formations et des opportunités pour la jeunesse africaine.</p></div>
     <div class="hl">
-      <div><b>${nf(a.visites)}</b><span>visites</span></div>
+      <div><b>${avantFiltre ? '—' : nf(a.visites)}</b><span>visites${moisDebut ? ` depuis le ${debut}` : ''}</span></div>
       <div><b>${nf(comptesN)}</b><span>nouveaux membres</span></div>
       <div><b>${nf(amb.actifs)}</b><span>ambassadeurs actifs</span></div>
       <div><b>${nf(revT)}</b><span>FCFA encaissés</span></div></div>
@@ -353,8 +360,8 @@ function draw(R, D) {
     </div>
 
     <div class="sec"><div class="sh"><span class="n">02</span><h2>Audience</h2><span class="r">Mesure anonyme, sans cookie</span></div>
-      <div class="kp">${kpi(nf(a.visites), 'visites', a.visites, ap.visites)}${kpi(nf(a.vues), 'pages consultées', a.vues, ap.vues)}${kpi(nf(a.recherches), 'recherches sur le site', a.recherches, ap.recherches)}${kpi(nf(a.questions), 'questions à l\'assistant', a.questions, ap.questions)}</div>
-      <div class="box" style="margin-top:14px"><h3>Visites par jour</h3><div class="s">Une visite correspond à un visiteur sur une journée. ${!a.visites ? '' : !a.anciennes ? 'Seules les visites confirmées par un geste sont comptées, robots écartés.' : a.anciennes < a.visites ? `${nf(a.anciennes)} visites datent d'avant le filtre contre les robots et n'ont pas pu être vérifiées.` : 'Ce mois date d\'avant le filtre contre les robots.'}</div>${lineChart(c.parJour)}</div>
+      <div class="kp">${kpi(vu(a.visites), 'visites', a.visites, ap.visites)}${kpi(vu(a.vues), 'pages consultées', a.vues, ap.vues)}${kpi(vu(a.recherches), 'recherches sur le site', a.recherches, ap.recherches)}${kpi(vu(a.questions), 'questions à l\'assistant', a.questions, ap.questions)}</div>
+      <div class="box" style="margin-top:14px"><h3>Visites par jour</h3><div class="s">Une visite correspond à un visiteur sur une journée. ${avantFiltre ? (F ? `La mesure vérifiée a commencé le ${debut}.` : '') : `Seules les visites confirmées par un geste sont comptées, robots écartés${moisDebut ? `, depuis le ${debut}` : ''}.`}</div>${lineChart(c.parJour)}</div>
       <div class="two">
         <div class="box"><h3>Rubriques les plus consultées</h3><div class="s">Pages vues sur le mois.</div>${rank(c.pages, x => `<li><span>${esc(pageName(x.page))}</span><span></span><em>${nf(x.n)}</em></li>`)}</div>
         <div class="box"><h3>D'où viennent les visiteurs</h3><div class="s">Visites par pays.</div>${c.pays.length ? hbars(c.pays.slice(0, 6).map(x => [country(x.pays), x.n])) : '<p class="empty">Rien sur ce mois.</p>'}</div>

@@ -4887,14 +4887,19 @@
    "acces_en": "By competitive exam only for the three programmes. ISE and AS: joint CAPESA exam, file by 29 January 2027, exams 5 to 8 April 2027. In Cameroon, files are submitted to ISSEA. TSS: separate exam, dates on the ISSEA website. Professional bachelor's and master's degrees by application file.",
    "liens": [
     {
-     "texte_fr": "Brochure officielle du concours ISE et AS",
-     "texte_en": "Official ISE and AS exam brochure",
-     "lien": "https://capesa.ensai.fr/app/uploads/2025/11/brochure-ISE-cycle-long-AS.pdf"
+     "texte_fr": "Brochure 2027, ISE option mathématiques",
+     "texte_en": "2027 brochure, ISE mathematics track",
+     "lien": "https://issea-cemac.org/storage/app/media/docs/concours/capesa/2026-2027/2027-brochure-ISE-MATHS.pdf"
     },
     {
-     "texte_fr": "Brochure ISE option économie (après une licence)",
-     "texte_en": "ISE economics track brochure (after a bachelor's)",
-     "lien": "https://capesa.ensai.fr/app/uploads/2025/11/brochure-ISEeco.pdf"
+     "texte_fr": "Brochure 2027, ISE option économie",
+     "texte_en": "2027 brochure, ISE economics track",
+     "lien": "https://issea-cemac.org/storage/app/media/docs/concours/capesa/2026-2027/2027-brochure-ISE-ECO.pdf"
+    },
+    {
+     "texte_fr": "Brochure 2027, ISE en cinq ans et AS",
+     "texte_en": "2027 brochure, five-year ISE and AS",
+     "lien": "https://issea-cemac.org/storage/app/media/docs/concours/capesa/2026-2027/2027-brochure-ISE-CLAS.pdf"
     },
     {
      "texte_fr": "Présentation de l'ISSEA par l'ENSAI",
@@ -4928,8 +4933,8 @@
    "places_en": "Not published.",
    "contact": "contact@issea-cemac.org ; (237) 678 27 92 49 ; BP 294 Yaoundé",
    "contact_en": "contact@issea-cemac.org ; (237) 678 27 92 49 ; BP 294 Yaoundé",
-   "a_savoir": "Le concours ISE existe en deux options après la licence : économie et mathématiques.",
-   "a_savoir_en": "After a bachelor's, the ISE exam has two tracks: economics and mathematics.",
+   "a_savoir": "Épreuves 2027. ISE après une licence, option mathématiques : deux compositions de mathématiques, une dissertation d'ordre général, une contraction de texte et un test d'anglais. Option économie : deux compositions de mathématiques, une épreuve d'économie, une dissertation d'ordre général et un test d'anglais. Il faut au moins 5 sur 20 à la première composition de mathématiques pour que les autres copies soient corrigées. ISE en cinq ans et AS, après le bac : deux compositions de mathématiques, une dissertation d'ordre général et une contraction de texte, sans anglais.",
+   "a_savoir_en": "2027 papers. ISE after a bachelor's, mathematics track: two mathematics papers, a general essay, a text summary and an English test. Economics track: two mathematics papers, an economics paper, a general essay and an English test. You need at least 5 out of 20 in the first mathematics paper for the other papers to be marked. Five-year ISE and AS, after the baccalaureate: two mathematics papers, a general essay and a text summary, with no English.",
    "lien_admission": "https://capesa.ensai.fr/inscriptions/",
    "sources": [
     {
@@ -8901,7 +8906,9 @@
    "date_repere": "2027-01-29",
    "annee_dates": 2027,
    "intitule_a_verifier": false,
-   "lien_communique": ""
+   "lien_communique": "",
+   "a_savoir": "Épreuves 2027. ISE après une licence, option mathématiques : deux compositions de mathématiques, une dissertation d'ordre général, une contraction de texte et un test d'anglais. Option économie : deux compositions de mathématiques, une épreuve d'économie, une dissertation d'ordre général et un test d'anglais. Il faut au moins 5 sur 20 à la première composition de mathématiques pour que les autres copies soient corrigées.",
+   "a_savoir_en": "2027 papers. ISE after a bachelor's, mathematics track: two mathematics papers, a general essay, a text summary and an English test. Economics track: two mathematics papers, an economics paper, a general essay and an English test. You need at least 5 out of 20 in the first mathematics paper for the other papers to be marked."
   },
   {
    "nom_fr": "UP, Université de Parakou",

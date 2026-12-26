@@ -7,6 +7,11 @@ export const json = (body, status = 200, headers = {}) => new Response(JSON.stri
   status, headers: {'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...headers}
 });
 
+// Heure de la dernière remise à zéro du compteur de visites (0 si le fondateur n'en a jamais demandé)
+const ZERO_SQL = "COALESCE((SELECT CAST(valeur AS INTEGER) FROM reglages WHERE cle = 'compteur_zero'), 0)";
+/* Condition pour lire la table visiteurs : vus depuis la remise à zéro */
+export const DEPUIS_ZERO = `COALESCE(derniere_vue, CAST(strftime('%s', jour) AS INTEGER) * 1000) >= ${ZERO_SQL}`;
+
 const SCHEMA = [
   // Statistiques anonymes
   `CREATE TABLE IF NOT EXISTS evenements (
@@ -16,13 +21,15 @@ const SCHEMA = [
   // Une ligne par visiteur et par jour : geste humain constaté, robot reconnu, réseau de serveurs
   `CREATE TABLE IF NOT EXISTS visiteurs (
     jour TEXT NOT NULL, visiteur TEXT NOT NULL, pays TEXT, humain INTEGER NOT NULL DEFAULT 0,
-    robot TEXT, serveur TEXT, vues INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (jour, visiteur))`,
-  // Ce que comptent l'audience, la croissance et le rapport : les visites confirmées par un geste, et celles
-  // d'avant ce filtre (ancien = 1), dont on ne peut plus savoir si elles étaient humaines
-  `CREATE VIEW IF NOT EXISTS visites_comptees AS
-    SELECT e.id, e.ts, e.jour, e.type, e.page, e.texte, e.nb, e.langue, e.pays, e.visiteur, v.visiteur IS NULL AS ancien
-    FROM evenements e LEFT JOIN visiteurs v ON v.jour = e.jour AND v.visiteur = e.visiteur
-    WHERE v.visiteur IS NULL OR (v.humain = 1 AND v.robot IS NULL)`,
+    robot TEXT, serveur TEXT, vues INTEGER NOT NULL DEFAULT 0, derniere_vue INTEGER, PRIMARY KEY (jour, visiteur))`,
+  // Ce que comptent l'audience, la croissance et le rapport : seulement les visites confirmées par un geste.
+  // Les visites d'avant ce filtre n'ont pas de ligne dans « visiteurs » : elles restent dans « evenements »,
+  // mais ne s'affichent plus. Le bouton « Remettre à zéro » de l'Audience masque de la même façon ce qui précède
+  // l'heure gardée dans reglages (compteur_zero) : rien n'est effacé.
+  `CREATE VIEW IF NOT EXISTS visites_confirmees AS
+    SELECT e.id, e.ts, e.jour, e.type, e.page, e.texte, e.nb, e.langue, e.pays, e.visiteur
+    FROM evenements e JOIN visiteurs v ON v.jour = e.jour AND v.visiteur = e.visiteur
+    WHERE v.humain = 1 AND v.robot IS NULL AND e.ts >= ${ZERO_SQL}`,
   // Comptes : une ligne par personne, créée seulement quand l'adresse e-mail est confirmée par le code
   `CREATE TABLE IF NOT EXISTS comptes (
     id INTEGER PRIMARY KEY AUTOINCREMENT, email TEXT NOT NULL UNIQUE, prenom TEXT, nom TEXT, pays TEXT, ville TEXT,
@@ -124,8 +131,15 @@ export const ensure = async db => {
   if (ready) return;
   await db.batch(SCHEMA.map(s => db.prepare(s)));
   // Colonnes ajoutées après la création des premières bases : l'erreur « colonne déjà présente » est normale
-  for (const sql of ['ALTER TABLE equipe ADD COLUMN poste TEXT', 'ALTER TABLE equipe ADD COLUMN pays TEXT', 'ALTER TABLE cartes_equipe ADD COLUMN nationalite TEXT', 'ALTER TABLE comptes ADD COLUMN civilite TEXT']) { try { await db.prepare(sql).run(); } catch (e) {} }
+  for (const sql of ['ALTER TABLE equipe ADD COLUMN poste TEXT', 'ALTER TABLE equipe ADD COLUMN pays TEXT', 'ALTER TABLE cartes_equipe ADD COLUMN nationalite TEXT', 'ALTER TABLE visiteurs ADD COLUMN derniere_vue INTEGER', 'ALTER TABLE comptes ADD COLUMN civilite TEXT']) { try { await db.prepare(sql).run(); } catch (e) {} }
   ready = true;
+};
+
+/* Début du compteur de visites : premier jour compté, et heure de la remise à zéro s'il y en a eu une */
+export const debutCompteur = async db => {
+  const r = await db.prepare(`SELECT (SELECT MIN(jour) FROM visiteurs) AS jour, ${ZERO_SQL} AS zero`).first();
+  const z = r.zero ? today(r.zero) : null;
+  return {depuis: z && (!r.jour || z > r.jour) ? z : r.jour, zero: r.zero || null};
 };
 
 /* Postes de l'équipe. Chaque poste a son tableau de bord dans /espace (rubrique « Mon poste »).

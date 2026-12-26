@@ -195,7 +195,7 @@ Des visites fiables, et la protection du site
   - Une visite est comptée quand la personne touche l'écran, bouge la souris ou tape au clavier. Une page ouverte sans aucun geste n'est pas comptée ; elle est indiquée à part.
   - Les robots reconnus sont écartés et listés dans l'Audience (functions/api/_robots.js). Une personne ne compte qu'une fois par jour sur le même appareil.
   - Dès que vous ouvrez l'Audience avec votre clé, vos propres visites ne comptent plus sur cet appareil. Un bouton en bas de l'Audience permet de changer.
-  - Les visites d'avant ce filtre restent affichées, mais personne ne peut plus savoir si elles étaient humaines.
+  - Le compteur a été remis à zéro le 25 décembre 2026. Les visites d'avant ne s'affichent plus, ni dans l'Audience ni dans le rapport, mais elles ne sont pas effacées de la base. En bas de l'Audience, « Remettre le compteur à zéro » fait de même quand vous le voulez, et « Afficher de nouveau les anciennes visites » annule cette remise à zéro.
   - functions/api/_middleware.js met en pause une connexion qui envoie plus de 300 demandes par minute au serveur du site ou qui essaie 20 mauvaises clés, et refuse les formulaires envoyés par un programme. Aucun pays n'est bloqué.
 Pour donner un accès à quelqu'un : la personne crée son compte sur /espace, puis dans /admin > Membres et équipe > Équipe et accès, vous tapez son e-mail et cochez ses rubriques.
 
