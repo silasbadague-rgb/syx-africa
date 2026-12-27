@@ -1055,7 +1055,7 @@ const propsList = (L, scam) => L.length ? L.map(p => propCard(p, scam)).join('')
 /* --- Responsable contenus --- */
 const CHECKS = {
   offres: (x, td) => [!x.en_continu && x.date_limite && x.date_limite < td && ['bad', t('Date limite dépassée', 'Deadline passed')], !x.en_continu && x.date_limite >= td && x.date_limite <= plusDays(14) && ['info', t('Ferme dans moins de 14 jours', 'Closes within 14 days')], x.verifie_le && x.verifie_le < plusDays(-60) && ['warn', t('Vérifiée il y a plus de 60 jours', 'Checked over 60 days ago')]],
-  agriculture: (x, td) => CHECKS.offres(x, td),
+  agriculture: (x, td) => CHECKS.offres(x.recurrent && x.date_limite < td ? {...x, date_limite: ''} : x, td),
   bourses: (x, td) => [!x.cloturee && x.date_limite && x.date_limite < td && ['bad', t('Date dépassée : clôturer ou mettre la nouvelle date', 'Date passed: close it or set the new date')], !x.cloturee && x.date_limite >= td && x.date_limite <= plusDays(14) && ['info', t('Ferme dans moins de 14 jours', 'Closes within 14 days')], !x.lien && ['warn', t('Pas de lien officiel', 'No official link')]],
   evenements: (x, td) => [!x.masquer && x.date && (x.date_fin || x.date) < td && ['warn', t('Événement passé : masquer ou mettre la prochaine date', 'Past event: hide it or set the next date')]],
   concours: (x) => [!x.lien && ['warn', t('Pas de lien officiel', 'No official link')]]

@@ -225,6 +225,7 @@ collections:
               - {name: ouverture, label: "Date d'ouverture (si pas encore ouverte)", widget: datetime, format: YYYY-MM-DD, date_format: YYYY-MM-DD, time_format: false, required: false}
               - {name: date_limite, label: "Date limite (vide si en continu ou inconnue)", widget: datetime, format: YYYY-MM-DD, date_format: YYYY-MM-DD, time_format: false, required: false}
               - {name: en_continu, label: "Candidatures en continu", widget: boolean, default: false}
+              - {name: recurrent, label: "Programme qui revient (reste affiché, signalé « date déjà passée », après la date limite)", widget: boolean, default: false}
               - {name: lien, label: "Lien officiel", widget: string}
               - {name: verifie_le, label: "Vérifiée le", widget: datetime, format: YYYY-MM-DD, date_format: YYYY-MM-DD, time_format: false}
               - {name: ajoute_le, label: "Ajoutée le", widget: datetime, format: YYYY-MM-DD, date_format: YYYY-MM-DD, time_format: false, required: false}
