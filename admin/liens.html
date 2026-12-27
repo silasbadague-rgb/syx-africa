@@ -40,7 +40,7 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const jour = d => new Date(d + 'T12:00:00').toLocaleDateString('fr-FR', {day: 'numeric', month: 'long', year: 'numeric'});
 const fiche = f => esc(f.nom) + (f.date_limite ? `, clôture le ${jour(f.date_limite)}` : '');
-const liste = (l, vide) => l.length ? '<ul>' + l.map(p => `<li>${p.fiches.map(f => `<b>${fiche(f)}</b>`).join('')}<a class="url" href="${/^https?:/.test(p.url) ? esc(p.url) : '#'}" target="_blank" rel="noopener noreferrer">${esc(p.url)}</a><p class="muted">${esc([...new Set(p.fiches.map(f => f.ou))].join(', '))} : ${esc(p.raison)}</p></li>`).join('') + '</ul>' : `<p class="ok">${vide}</p>`;
+const liste = (l, vide) => l.length ? '<ul>' + l.map(p => `<li>${[...new Set(p.fiches.map(fiche))].map(t => `<b>${t}</b>`).join('')}<a class="url" href="${/^https?:/.test(p.url) ? esc(p.url) : '#'}" target="_blank" rel="noopener noreferrer">${esc(p.url)}</a><p class="muted">${esc([...new Set(p.fiches.map(f => f.ou))].join(', '))} : ${esc(p.raison)}</p></li>`).join('') + '</ul>' : `<p class="ok">${vide}</p>`;
 fetch('https://raw.githubusercontent.com/silasbadague-rgb/syx-africa/etat-liens/liens.json?x=' + Date.now()).then(r => { if (!r.ok) throw 0; return r.json(); }).then(j => {
   const ko = j.pannes.filter(p => p.etat !== 'verifier'), ver = j.pannes.filter(p => p.etat === 'verifier'), d = new Date(j.controle_le);
   $('#n-ok').textContent = j.ok; $('#n-ko').textContent = ko.length; $('#n-ver').textContent = ver.length;
