@@ -1755,6 +1755,10 @@ mark.sx-m{background:#fbe3a8;color:inherit;border-radius:3px;padding:0 .14em;box
 .ab-et em{margin-top:auto;padding-top:8px;font-style:normal;font-weight:700;text-decoration:underline;text-underline-offset:3px}#v-apropos .ab-et a:hover em{text-decoration-thickness:2px}.ab-et a:focus-visible{outline:3px solid #12332a;outline-offset:2px}
 .ab-f{background:#fbe3dc}.ab-b{background:#fdeec6}.ab-e{background:#d9eff9}.ab-c{background:#d8ebe1}
 #h-open b{display:inline-block;text-align:right;font-variant-numeric:tabular-nums}
+
+/* tour du 27 décembre : lien « Toutes les bourses » sous le titre sur petit écran, boutons de lexique plus faciles à toucher */
+@media(max-width:480px){.hd{flex-wrap:wrap;gap:2px 16px}}
+.nfi .lnk,.lxa .lnk{min-height:44px}
 </style>
 </head>
 <body>
@@ -6122,7 +6126,8 @@ addEventListener('hashchange', () => setTimeout(reveal, 30));
 
 render();
 route();
-bubble('a', T(UI.hello));
+const helloB = bubble('a', T(UI.hello));
+$('#lang').addEventListener('click', () => setText(helloB, T(UI.hello)));
 /* ---------- hero ---------- */
 const QUOTES = [
  ["L'éducation est l'arme la plus puissante que l'on puisse utiliser pour changer le monde.", "Education is the most powerful weapon which you can use to change the world.", ["Nelson Mandela", "Nelson Mandela"], ["lancement du Mindset Network, Johannesburg, 2003", "launch of the Mindset Network, Johannesburg, 2003"]],
