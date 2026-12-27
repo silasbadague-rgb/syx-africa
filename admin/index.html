@@ -899,7 +899,7 @@ const navCntSet = (cle, n) => { CNTS[cle] = n || 0; const tab = VUES[cle].tab;
 function entete() {
   const n = new Date(), h = n.getHours(), dire = (el, t) => { if (el.textContent !== t) el.textContent = t; };
   dire($('#hello'), (h < 5 ? 'Bonne nuit' : h < 18 ? 'Bonjour' : 'Bonsoir') + ', Silas');
-  dire($('#today'), fmtD(n, {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'}));
+  dire($('#today'), 'Aujourd\'hui : ' + fmtD(n, {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'}));
 }
 entete();
 
@@ -955,7 +955,7 @@ function render(D) {
   const siteD = (() => { const m = /(\d{1,2})(?:er)?\s+(\S+)\s+(\d{4})/.exec((D.site && D.site.mise_a_jour_fr) || ''); if (!m) return null; const mo = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'].indexOf(m[2].toLowerCase()); return mo < 0 ? null : new Date(+m[3], mo, +m[1]); })();
   const siteUp = [siteD, ...[...O, ...A].flatMap(x => [parse(x.ajoute_le), parse(x.verifie_le)]), ...N.map(x => parse(x.date_iso)), ...B.map(x => parse(x.pays_verifie_le))].filter(d => d && d <= TODAY).sort((a, b) => b - a)[0];
   $('#lastup').innerHTML = siteUp
-    ? `Date de mise à jour affichée sur le site : <b style="color:#fff">${esc(fmtD(siteUp))}</b>.${lastNews ? ` Dernière actualité publiée ${ago(-days(lastNews))}.` : ''}`
+    ? `Dernier contenu daté ajouté au site : ${ago(-days(siteUp))}${days(siteUp) >= -1 ? `, le ${esc(fmtD(siteUp))}` : ` (${esc(fmtD(siteUp))})`}.${lastNews ? ` Dernière actualité publiée ${ago(-days(lastNews))}.` : ''}`
     : 'Voici l\'état de votre site aujourd\'hui.';
 
   /* Échéances */
