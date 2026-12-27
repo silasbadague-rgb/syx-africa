@@ -71,7 +71,7 @@ fetch('https://raw.githubusercontent.com/silasbadague-rgb/syx-africa/etat-liens/
   const ko = j.pannes.filter(p => p.etat !== 'verifier'), ver = j.pannes.filter(p => p.etat === 'verifier'), d = new Date(j.controle_le);
   $('#n-ok').textContent = j.ok; $('#n-ko').textContent = ko.length; $('#n-ver').textContent = ver.length;
   $('#quand').textContent = `Dernier passage du robot : ${d.toLocaleDateString('fr-FR', {weekday: 'long', day: 'numeric', month: 'long'})} à ${d.toLocaleTimeString('fr-FR', {hour: '2-digit', minute: '2-digit'})}.` + (Date.now() - d > 2 * 864e5 ? ' Attention : le robot n\'est pas passé depuis plus de deux jours.' : '');
-  $('#dit').textContent = (ko.length ? `J'ai ouvert ${j.total} liens. ${ko.length > 1 ? ko.length + ' sont cassés' : 'Un seul est cassé'}, regardez plus bas.` : `J'ai ouvert ${j.total} liens et aucun n'est cassé.`) + (ver.length ? ` ${ver.length} site${ver.length > 1 ? 's ne m\'ont' : ' ne m\'a'} pas laissé entrer.` : '');
+  $('#dit').textContent = (ko.length ? `J'ai contrôlé ${j.total} liens. ${ko.length > 1 ? ko.length + ' sont cassés' : 'Un seul est cassé'}, regardez plus bas.` : `J'ai contrôlé ${j.total} liens et je n'en ai trouvé aucun de cassé.`) + (ver.length ? ` ${ver.length} site${ver.length > 1 ? 's ne m\'ont' : ' ne m\'a'} pas laissé entrer.` : '');
   if (ko.length) $('#bouche').setAttribute('d', 'M51 57h18');
   $('#ko').innerHTML = liste(ko, 'Rien à réparer.'); $('#ver').innerHTML = liste(ver, 'Aucun lien à vérifier.');
   $('#st').hidden = true; $('#out').hidden = false;
