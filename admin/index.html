@@ -318,6 +318,8 @@ table.mt td.n{text-align:right;font-weight:700;font-variant-numeric:tabular-nums
 .diff del{background:var(--badbg);color:var(--bad);text-decoration:line-through;border-radius:4px;padding:0 3px}
 .diff ins{background:var(--okbg);color:var(--ok);text-decoration:none;border-radius:4px;padding:0 3px}
 .mf{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.eqb .btn{margin:0 2px 5px 0;white-space:nowrap}
+.eqh{margin:16px 0 4px;font-size:15px}.tck{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:8px;margin:8px 0}.tck label{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--rule);border-radius:12px;padding:11px 12px;cursor:pointer}.tck input{margin-top:3px;flex:none}.tck b,.tck small{display:block}.tck small{font-size:12.5px;line-height:1.4;opacity:.8;margin-top:2px}.tck small.perso{color:#a4460f;opacity:1;font-weight:600}
 .rubs{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0;font-size:14px}
 .rubs label{display:flex;gap:6px;align-items:center}
 .avl{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px;font-size:13px}.avl .pill{font-weight:600}
@@ -529,22 +531,6 @@ html.dark .tip{background:#eef1f6;color:#0f1b33}
 .pdlg form{padding:22px}
 .pdlg h3{font-size:20px;color:var(--navy)}
 #dl .t a{color:inherit;text-decoration:none}#dl .t a:hover,#dl .t a:focus-visible{text-decoration:underline;text-underline-offset:3px}
-#edlg{max-width:880px;max-height:94vh}
-#edlg .hd{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding:18px 22px 0}
-#edlg .x{border:0;background:none;font-size:28px;line-height:1;cursor:pointer;color:var(--soft);padding:0 4px}
-#edlg .co{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px;padding:14px 22px 22px}
-#edlg h4{margin:0 0 6px;font-size:15px}#edlg .bl{border-top:1px solid var(--rule);padding-top:14px;margin-top:14px}
-#edlg textarea{width:100%;min-height:196px;font:14px/1.5 system-ui,sans-serif;padding:11px 12px;border:1px solid var(--rule);border-radius:12px;background:var(--card);color:var(--ink);resize:vertical}
-#edlg p{margin:0 0 10px;font-size:13.5px;color:var(--soft)}
-#edlg .bt{display:flex;gap:8px;flex-wrap:wrap}#edlg .bt .btn{font-size:13.5px;padding:9px 13px}
-#edlg canvas{display:block;max-width:100%;max-height:380px;margin:0 auto 12px;border-radius:12px}
-#edlg .mo{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:0 0 14px}
-#edlg .mo button{padding:0;border:0;border-radius:8px;background:var(--tint);cursor:pointer;overflow:hidden;line-height:0;aspect-ratio:1;outline-offset:2px}
-#edlg .mo button.on{outline:3px solid var(--navy)}html.dark #edlg .mo button.on{outline-color:var(--gold)}
-#edlg .mo canvas{width:100%;height:100%;max-height:none;margin:0;border-radius:0}
-#edlg .seg{margin-bottom:12px}#edlg .ms{min-height:21px;margin:12px 0 0;font-weight:650;color:var(--ok)}#edlg .ms.bad{color:var(--bad)}
-@media (max-width:760px){#edlg textarea{min-height:262px}#edlg .co{grid-template-columns:1fr;padding:12px 16px 18px}#edlg .hd{padding:16px 16px 0}#edlg .bt .btn{flex:1 1 100%;justify-content:center}#edlg .ms{position:sticky;bottom:0;background:var(--card);padding:8px 0}}
-.pdlg .acts{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
 html.dark .pdlg h3{color:var(--ink)}
 
 /* ===== Journal et alertes ===== */
@@ -624,6 +610,7 @@ html.dark .hero{background:linear-gradient(135deg,#142037,#0f1520)}
 html.dark .nav a.on{background:#18243d}
 </style>
 <script src="../espace/attestation-equipe.js" defer></script>
+<script src="../espace/partage.js"></script>
 </head>
 <body>
 <div class="app">
@@ -691,6 +678,11 @@ html.dark .nav a.on{background:#18243d}
     <div class="sh"><div><h2><span class="dot"></span>Échéances à venir</h2><p>Les dates limites des bourses, concours, offres, opportunités agricoles et actualités. Cliquez sur un nom pour voir la fiche sur le site. « Partager » prépare le texte, le lien et l'image pour votre chaîne WhatsApp et votre page Facebook.</p></div>
      <div class="seg" role="tablist" id="seg"><button data-d="7">7 jours</button><button data-d="30" class="on">30 jours</button><button data-d="90">3 mois</button></div></div>
     <div class="card dl" id="dl"><div class="load">Chargement…</div></div>
+   </section>
+
+   <section class="blk" id="actus">
+    <div class="sh"><div><h2><span class="dot"></span>Actualités à partager</h2><p>Toutes les actualités publiées, de la plus récente à la plus ancienne. Cliquez sur un titre pour la lire sur le site. « Partager » prépare le texte, le lien et l'image, avec la source citée.</p></div></div>
+    <div id="actus-l"><div class="card load">Chargement…</div></div>
    </section>
 
    <section class="blk" id="verifier">
@@ -853,7 +845,7 @@ const TABS = [
     ['sponsors', 'Contrats des sponsors', 'revenus', 'Les sponsors publiés et la date de fin de leur contrat.']]],
   ['partenaires', 'Partenaires', 'i-brief', [['partenaires', '', 'partenaires']]],
   ['contenus', 'Contenus du site', 'i-files', [
-    ['contenus', 'Mes contenus', 'contenus'], ['echeances', 'Échéances à venir', 'echeances'],
+    ['contenus', 'Mes contenus', 'contenus'], ['echeances', 'Échéances à venir', 'echeances'], ['actus', 'Actualités à partager', 'actus'],
     ['verifier', 'À vérifier', 'verifier'], ['repartition', 'Répartition', 'repartition']]],
   ['enquete', 'Enquête étudiants', 'i-chart', [
     ['enquete', 'Vue d\'ensemble', 'enquete', 'Les réponses au questionnaire « Du bac aux études supérieures », en direct. Partagez le lien dans les groupes WhatsApp.'],
@@ -1007,82 +999,6 @@ const chart = (title, sub, rows, unit) => {
     `<div class="bar" role="row" title="${esc(l)} : ${plural(v, unit[0], unit[1])}"><span class="lb" role="cell">${esc(l)}</span><span class="tr" role="cell"><span class="fl" style="width:${(v / max * 100).toFixed(1)}%;display:block;background:${CAT[i % CAT.length]}"></span></span><span class="v" role="cell">${nf(v)}</span></div>`).join('')}</div></div>`;
 };
 
-/* Partager une échéance. Les liens mènent toujours au site en ligne, même depuis une version d'essai.
-   Bourses et concours ont leur propre page ; les offres passent par /o/, qui ouvre la fiche. Une actualité, ou une offre dont
-   le titre est déjà pris par une autre (« Comptable »), est montrée à sa place dans la page de la rubrique. */
-const SITE_URL = 'https://syxafrica.com';
-const slugOf = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80); // même règle que functions/_pages.js
-function lienFiche(rub, x, liste) {
-  const page = rub === 'offres' ? 'emplois' : rub, g = slugOf(x.nom || x.nom_fr);
-  const premiere = g && liste.find(y => !y.doublon_de && [y.nom, y.nom_fr, y.nom_en].some(n => n && slugOf(n) === g));
-  if (premiere !== x) return `${SITE_URL}/${page}#${slugOf(x.nom_fr || x.titre_fr).slice(0, 50) + '-' + slugOf(String(x.lien || x.date_limite || '').slice(-28))}`; // même règle que ancre() dans functions/_pages.js
-  return `${SITE_URL}/${rub === 'bourses' || rub === 'concours' ? '' : 'o/'}${page}/${g}`;
-}
-const dateLongue = d => fmtD(d).replace(/^1 /, '1er ');
-/* La date plutôt que « plus que 3 jours » : une publication est souvent lue plusieurs jours après */
-function texteEcheance(x) {
-  const ouv = parse(x.ouv), p = x.p || [];
-  return [x.t, x.o, '', `⏰ Date limite : ${dateLongue(x.d)}${x.conf ? ' (à confirmer)' : ''}`,
-    ouv && days(ouv) > 0 ? `Ouverture des candidatures : ${dateLongue(ouv)}` : null,
-    p.length && p.length <= 5 ? `Pays : ${p.map(country).join(', ')}` : null,
-    '', 'Toutes les informations, gratuitement, sur SYX Africa :', x.u].filter(l => l != null).join('\n');
-}
-function partagerEcheance(x, site) {
-  let d = $('#edlg'); if (d) d.remove();
-  const https = u => /^https:\/\//.test(u || '') ? u : '', chaine = https(site.whatsapp_chaine), page = https(site.facebook);
-  d = document.createElement('dialog'); d.id = 'edlg'; d.className = 'pdlg'; d.setAttribute('aria-labelledby', 'edlg-t');
-  d.innerHTML = `<div class="hd"><h3 id="edlg-t">Partager : ${esc(x.t)}</h3><button class="x" type="button" data-a="fermer" aria-label="Fermer">×</button></div>
-    <div class="co"><div><h4><label for="edlg-x">Le texte, que vous pouvez modifier</label></h4><textarea id="edlg-x" spellcheck="true"></textarea>
-      <div class="bt" style="margin-top:8px"><button class="btn line" type="button" data-a="copier">${ico('i-files')}Copier le texte</button></div>
-      <div class="bl"><h4>WhatsApp</h4><p>Pour votre chaîne : le texte est copié et la chaîne s'ouvre. Collez-le dans la zone de message, puis envoyez.</p>
-        <div class="bt">${chaine ? `<a class="btn gold" href="${esc(chaine)}" target="_blank" rel="noopener" data-a="chaine">Copier et ouvrir ma chaîne</a>` : ''}<a class="btn line" href="https://wa.me/" target="_blank" rel="noopener" data-a="wa">Envoyer à un contact ou un groupe</a></div></div>
-      <div class="bl"><h4>Facebook</h4><p>Pour votre page : le texte est copié et la page s'ouvre. Agissez au nom de la page, créez une publication, collez, puis publiez.</p>
-        <div class="bt">${page ? `<a class="btn gold" href="${esc(page)}" target="_blank" rel="noopener" data-a="page">Copier et ouvrir ma page</a>` : ''}<a class="btn line" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(x.u)}" target="_blank" rel="noopener">Partager sur mon profil</a></div></div></div>
-    <div><h4>L'image, si vous en voulez une</h4><div class="seg"><button type="button" data-f="carre" class="on">Carré</button><button type="button" data-f="story">Statut WhatsApp</button></div>
-      <canvas id="edlg-c" role="img" aria-label="Image de l'échéance"></canvas>
-      <p style="margin-bottom:8px">Choisissez un modèle : <b class="mn"></b></p>
-      <div class="mo">${Object.entries((window.SYXVisuels || {}).modeles || {}).map(([k, m]) => `<button type="button" data-mo="${k}" title="${esc(m.nom)}" aria-label="Modèle ${esc(m.nom)}"><canvas></canvas></button>`).join('')}</div>
-      <div class="bt"><button class="btn line" type="button" data-a="image">Télécharger l'image</button><button class="btn line" type="button" data-a="envoyer" hidden>${ico('i-share')}Partager l'image et le texte</button></div>
-      <p class="ms" role="status"></p></div></div>`;
-  document.body.appendChild(d);
-  const q = s => d.querySelector(s), zone = q('#edlg-x'), cv = q('#edlg-c'), V = window.SYXVisuels; let fmt = 'carre', modele = 'kente', tour = 0, pret = Promise.resolve();
-  try { const m = localStorage.getItem('syx-echeance-modele'); if (V && V.modeles[m]) modele = m; } catch (e) {} // le dernier modèle choisi revient
-  zone.value = texteEcheance(x);
-  const dire = (t, bad) => { q('.ms').textContent = t; q('.ms').classList.toggle('bad', !!bad); };
-  const pourWa = () => zone.value.replace(x.t, () => `*${x.t}*`); // le titre en gras, à la façon de WhatsApp
-  /* Copie immédiate : le presse-papiers moderne échoue si l'onglet perd la main, or la chaîne ou la page s'ouvre aussitôt */
-  const copier = t => { const z = document.createElement('textarea'); z.value = t; z.readOnly = true; z.style.cssText = 'position:fixed;left:0;top:0;width:1px;height:1px;min-height:0;opacity:0'; d.appendChild(z); z.focus({preventScroll: true}); z.setSelectionRange(0, t.length);
-    let ok = false; try { ok = document.execCommand('copy'); } catch (e) {} z.remove(); return ok; };
-  const copie = (t, suite) => copier(t) ? dire(suite) : dire('La copie a été refusée. Sélectionnez le texte et copiez-le à la main.', true);
-  const infos = {titre: x.t, sous: x.o || '', type: x.k, date: dateLongue(x.d), jour: String(x.d.getDate()), mois: fmtD(x.d, {month: 'long'}), semaine: fmtD(x.d, {weekday: 'long'}).replace(/^./, m => m.toUpperCase()), note: x.conf ? 'à confirmer' : ''};
-  const dessiner = () => { if (!V) return; const t = ++tour;
-    d.querySelectorAll('[data-mo]').forEach(b => { const on = b.dataset.mo === modele; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
-    q('.mn').textContent = V.modeles[modele].nom;
-    pret = V.echeance(cv, infos, fmt, modele, 1, () => t === tour); };
-  /* Vignettes : une par une, pour que la fenêtre s'ouvre sans attendre */
-  const vignettes = async () => { for (const b of d.querySelectorAll('[data-mo]')) { if (!d.open) return; await V.echeance(b.firstChild, infos, 'carre', b.dataset.mo, .2); await new Promise(z => setTimeout(z)); } };
-  const nom = () => `SYX-echeance-${slugOf(x.t).slice(0, 50)}-${modele}-${fmt}.png`;
-  const fichier = () => pret.then(() => new Promise(r => cv.toBlob(b => r(new File([b], nom(), {type: 'image/png'})), 'image/png')));
-  const essai = window.File && new File(['x'], 'x.png', {type: 'image/png'});
-  if (essai && navigator.canShare && navigator.canShare({files: [essai]})) q('[data-a="envoyer"]').hidden = false;
-  d.onclick = e => {
-    if (e.target === d) return d.close();
-    const f = e.target.closest('[data-f]'); if (f) { fmt = f.dataset.f; d.querySelectorAll('[data-f]').forEach(b => b.classList.toggle('on', b === f)); dessiner(); return; }
-    const mo = e.target.closest('[data-mo]'); if (mo) { modele = mo.dataset.mo; try { localStorage.setItem('syx-echeance-modele', modele); } catch (e) {} dessiner(); return; }
-    const b = e.target.closest('[data-a]'); if (!b) return;
-    const a = b.dataset.a;
-    if (a === 'fermer') d.close();
-    if (a === 'copier') copie(zone.value, 'Texte copié.');
-    if (a === 'chaine') copie(pourWa(), 'Texte copié : collez-le dans votre chaîne.');
-    if (a === 'page') copie(zone.value, 'Texte copié : collez-le dans une nouvelle publication de votre page.');
-    if (a === 'wa') b.href = 'https://wa.me/?text=' + encodeURIComponent(pourWa());
-    if (a === 'image') fichier().then(f => { const l = document.createElement('a'); l.href = URL.createObjectURL(f); l.download = f.name; d.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(l.href), 4000); dire('Image téléchargée.'); });
-    if (a === 'envoyer') fichier().then(f => navigator.share({files: [f], text: pourWa()})).catch(e => { if (e.name !== 'AbortError') dire('Le partage n\'a pas marché. Téléchargez l\'image.', true); });
-  };
-  d.onclose = () => d.remove();
-  d.showModal(); dessiner(); if (V) vignettes();
-}
-
 function render(D) {
   const missing = FILES.filter(f => !D[f]);
   if (missing.length) $('#err').innerHTML = `<div class="err">Certains fichiers n'ont pas pu être lus (${missing.map(esc).join(', ')}). Ouvrez cette page depuis l'adresse du site en ligne, pas depuis un fichier sur l'ordinateur.</div>`;
@@ -1106,13 +1022,7 @@ function render(D) {
   if (Math.abs(DECAL) > 6e5) $('#lastup').innerHTML += `<br><b>L'horloge de cet appareil est ${DECAL > 0 ? 'en retard' : 'en avance'} (${esc(new Date().toLocaleString('fr-FR', {day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit'}))}).</b> La date ci-dessus vient du serveur et reste juste.`;
 
   /* Échéances */
-  const deadlines = [], CC = L(D, 'concours');
-  B.forEach(x => { const d = parse(x.date_limite); if (d && !x.cloturee) deadlines.push({d, t: x.nom, k: 'Bourse', c: 'bourses', l: x.lien_date_limite || x.lien, u: lienFiche('bourses', x, B), ouv: x.date_ouverture, conf: x.date_a_confirmer}); });
-  CC.forEach(x => { const d = parse(x.date_limite); if (d) deadlines.push({d, t: x.nom, k: x.type === 'prix' ? 'Prix' : 'Concours', c: 'concours', l: x.lien, u: lienFiche('concours', x, CC), p: x.pays, ouv: x.ouverture}); });
-  O.forEach(x => { const d = parse(x.date_limite); if (d && !x.en_continu) deadlines.push({d, t: x.nom_fr, k: {stage: 'Stage', emploi: 'Emploi', jeunes: 'Jeunes diplômés'}[x.type] || 'Offre', c: 'offres', l: x.lien, o: x.organisme, u: lienFiche('offres', x, O), p: x.pays}); });
-  A.forEach(x => { const d = parse(x.date_limite); if (d && !x.en_continu) deadlines.push({d, t: x.nom_fr, k: 'Agriculture', c: 'agriculture', l: x.lien, o: x.organisme, u: lienFiche('agriculture', x, A), p: x.pays, ouv: x.ouverture}); });
-  N.forEach(x => { const d = parse(x.date_limite); if (d) deadlines.push({d, t: x.titre_fr, k: 'Actualité', c: 'actualites', l: x.lien, o: x.source, u: lienFiche('actualites', x, N)}); });
-  deadlines.sort((a, b) => a.d - b.d);
+  const deadlines = SYXPartage.echeances(D);
   const upcoming = n => deadlines.filter(x => { const k = days(x.d); return k >= 0 && k <= n; });
 
   let span = 30;
@@ -1128,13 +1038,14 @@ function render(D) {
     $('#dl').innerHTML = groups.map(([g, xs]) => `<div class="grp">${g} · ${xs.length}</div>` + xs.map((x, i) => {
       const k = days(x.d); const cls = k <= 3 ? 'bad' : k <= 10 ? 'warn' : 'info';
       return `<div class="row${i >= 5 ? ' hide' : ''}"><div class="date"><b>${x.d.getDate()}</b><span>${fmtD(x.d, {month: 'short'}).replace('.', '')}</span></div>
-        <div style="min-width:0"><div class="t"><a href="${esc(x.u.slice(SITE_URL.length))}" target="_blank" rel="noopener" title="Voir la fiche sur le site">${esc(x.t)}</a></div><div class="m"><span class="pill">${esc(x.k)}</span><span class="pill ${cls}">${left(k)}</span>${x.o ? `<span>${esc(x.o)}</span>` : ''}</div></div>
+        <div style="min-width:0"><div class="t"><a href="${esc(x.u.slice(SYXPartage.SITE_URL.length))}" target="_blank" rel="noopener" title="Voir la fiche sur le site">${esc(x.t)}</a></div><div class="m"><span class="pill">${esc(x.k)}</span><span class="pill ${cls}">${left(k)}</span>${x.o ? `<span>${esc(x.o)}</span>` : ''}</div></div>
         <div class="ra"><button class="sh-e" type="button" data-pe="${deadlines.indexOf(x)}" aria-label="Partager : ${esc(x.t)}">${ico('i-share')}Partager</button>${x.l ? `<a class="ib" href="${esc(x.l)}" target="_blank" rel="noopener" title="Page officielle">${ico('i-ext')}</a>` : ''}<a class="ib" href="${edit(x.c)}" title="Modifier dans l'éditeur">${ico('i-edit')}</a></div></div>`;
     }).join('') + (xs.length > 5 ? `<button class="more" type="button">Afficher les ${xs.length - 5} autres</button>` : '')).join('');
   };
   document.querySelectorAll('#seg button').forEach(b => b.onclick = () => { span = +b.dataset.d; document.querySelectorAll('#seg button').forEach(x => x.classList.toggle('on', x === b)); drawDl(); });
   drawDl();
-  $('#dl').onclick = e => { const b = e.target.closest('[data-pe]'); if (b) partagerEcheance(deadlines[+b.dataset.pe], D.site || {}); };
+  $('#dl').onclick = e => { const b = e.target.closest('[data-pe]'); if (b) SYXPartage.ouvrir(deadlines[+b.dataset.pe], D.site); };
+  SYXPartage.monter($('#actus-l'), {genre: 'actualites', items: SYXPartage.actualites(N), site: D.site, editer: x => edit(x.c)});
 
   /* Contrôles automatiques */
   const C = [];
@@ -1552,7 +1463,8 @@ function mAvis() {
     if (b.dataset.avg) act({quoi: 'avis_site', id: +b.dataset.avg, decision: 'garder'});
     if (b.dataset.ave && confirm('Effacer cet avis de votre liste ? S\'il est publié, retirez-le aussi dans Contenus du site, rubrique Témoignages.')) act({quoi: 'avis_site', id: +b.dataset.ave, decision: 'effacer'}); };
 }
-const POSTE_D = {contenus: 'Tient à jour bourses, offres, concours, journées : voit les dates dépassées, les fiches à revérifier, et donne son avis sur les propositions reçues.',
+const POSTE_D = {communication: 'Publie sur la chaîne WhatsApp et la page Facebook : échéances et actualités avec texte, lien et image prêts. Ne voit ni les membres, ni leurs coordonnées, ni les signalements, ni les revenus. Laissez les rubriques décochées pour que cette personne ne modifie pas le site.',
+  contenus: 'Tient à jour bourses, offres, concours, journées : voit les dates dépassées, les fiches à revérifier, et donne son avis sur les propositions reçues.',
   community: 'Prépare les textes à partager sur WhatsApp, Facebook et LinkedIn, suit les chiffres de la communauté et les témoignages.',
   partenariats: 'Suit les entreprises, écoles et sponsors (sans voir les montants), prépare les relances, donne son avis sur les organisations et les demandes « À la une ».',
   ambassadeurs: 'Lit les candidatures, suit le classement et donne son avis sur les candidatures et les actions déclarées.',
@@ -1561,28 +1473,40 @@ function rubChecks(sel) {
   const all = Object.keys(RUBS).map(k => [k, RUBS[k].label]).concat(Object.entries(CORRL).map(([k, l]) => [k, l + ' (corrections)']));
   return `<div class="rubs"><label><input type="checkbox" value="*" ${sel.includes('*') ? 'checked' : ''}> <b>Toutes les rubriques</b></label>${all.map(([k, l]) => `<label><input type="checkbox" value="${k}" ${sel.includes(k) ? 'checked' : ''}> ${esc(l)}</label>`).join('')}</div>`;
 }
+// Le nom de chaque tâche à cocher (une tâche ouvre l'écran du poste correspondant)
+const TACHE_N = {contenus: 'Relire les contenus du site', communication: 'Partager les échéances et les actualités', community: 'Animer la communauté', partenariats: 'Suivre les partenariats', ambassadeurs: 'Suivre les ambassadeurs', moderation: 'Vérifier les offres et les signalements'};
 function mEquipe() {
   const E = MEM.equipe;
-  $('#mpane').innerHTML = `<form class="card mc" id="eq-f"><h3>Donner un accès</h3><p class="meta">La personne doit d'abord avoir créé son compte (avec son e-mail) sur la page « Mon espace » du site. Choisissez son poste : elle trouve son tableau de bord dans « Mon poste ». Elle ne voit jamais vos revenus, vos réglages ni le code, et chaque décision finale reste la vôtre.</p>
+  $('#mpane').innerHTML = `<form class="card mc" id="eq-f"><h3>Donner un accès</h3><p class="meta">La personne doit d'abord avoir créé son compte (avec son e-mail) sur la page « Mon espace » du site. Choisissez son poste, puis cochez ou décochez ce qui lui est permis : elle trouve ses écrans dans « Mon poste ». Elle ne voit jamais vos revenus, vos réglages ni le code, et chaque décision finale reste la vôtre.</p>
       <div class="mf"><input type="email" id="eq-e" placeholder="E-mail de la personne" required>
       <select id="eq-p"><option value="">Sans poste : seulement les rubriques cochées</option>${Object.entries(MEM.postes || {}).map(([k, p]) => `<option value="${k}">${esc(p.label)}</option>`).join('')}</select>
       <select id="eq-r"><option value="contributeur">Contributeur : propose des ajouts et des modifications</option><option value="gestionnaire">Gestionnaire : peut aussi proposer de retirer des fiches</option></select>
       <select id="eq-m"><option value="validation">Chaque changement attend mon accord</option><option value="directe">Publication directe, sans mon accord</option></select></div>
       <p class="poste-d" id="eq-pd"></p>
+      <h4 class="eqh">Ce que cette personne peut faire</h4>
+      <div class="tck" id="eq-t">${Object.entries(MEM.postes || {}).map(([k, p]) => `<label><input type="checkbox" value="${k}"><span><b>${esc(TACHE_N[k] || p.label)}</b><small>${esc(POSTE_D[k] || '')}</small>${p.perso ? `<small class="perso">Attention, montre ${esc(p.perso)}.</small>` : ''}</span></label>`).join('')}</div>
+      <p class="meta">Toujours à vous seul : la liste des membres, les revenus, les accès de l'équipe, les réglages et votre clé.</p>
+      <h4 class="eqh">Les rubriques du site qu'elle peut mettre à jour</h4>
       ${rubChecks([])}
       <div class="dec"><input id="eq-n" placeholder="Message de bienvenue (facultatif)"><button class="btn gold">Donner l'accès</button></div></form>
-    ${E.length ? `<div class="card" style="padding:6px 10px"><div class="tw"><table class="mt"><tr><th>Personne</th><th>Poste</th><th>Rôle</th><th>Rubriques</th><th>Publication</th><th></th></tr>${E.map(x => `<tr><td><b>${esc(fullName(x))}</b><br><span class="muted sm">${esc(x.email)} · depuis le ${dd(x.ajoute_le)}</span></td><td>${x.poste && MEM.postes[x.poste] ? `<b>${esc(MEM.postes[x.poste].label)}</b>` : '<span class="muted">—</span>'}</td><td>${x.role === 'gestionnaire' ? 'Gestionnaire' : 'Contributeur'}</td><td class="sm">${x.rubriques.includes('*') ? '<b>Toutes</b>' : x.rubriques.map(rubLabel).map(esc).join(', ') || '<span class="muted">aucune</span>'}${x.pays ? `<br><span class="muted">fiches de ce pays seulement : ${esc(country(x.pays) || x.pays)}</span>` : ''}</td><td>${x.mode === 'directe' ? '<span class="pill warn">directe</span>' : '<span class="pill ok">avec mon accord</span>'}</td>
-      <td style="white-space:nowrap"><button class="btn line" style="padding:6px 10px;font-size:13px" data-eqa="${x.compte_id}">Attestation</button> <button class="btn line" style="padding:6px 10px;font-size:13px" data-eqk="${x.compte_id}">Carte</button> <button class="btn line" style="padding:6px 10px;font-size:13px" data-eqe="${x.compte_id}">Modifier</button> <button class="btn no" style="padding:6px 10px;font-size:13px" data-eqx="${x.compte_id}">Retirer l'accès</button></td></tr>`).join('')}</table></div></div>` : '<div class="card empty" style="padding:22px">Personne n\'a encore d\'accès.</div>'}`;
+    ${E.length ? `<div class="card" style="padding:6px 10px"><div class="tw"><table class="mt"><tr><th>Personne</th><th>Poste et tâches</th><th>Rôle</th><th>Rubriques</th><th>Publication</th><th></th></tr>${E.map(x => `<tr><td><b>${esc(fullName(x))}</b><br><span class="muted sm">${esc(x.email)} · depuis le ${dd(x.ajoute_le)}</span></td><td>${x.poste && MEM.postes[x.poste] ? `<b>${esc(MEM.postes[x.poste].label)}</b>` : '<span class="muted">—</span>'}${(x.taches || []).map(k => `<br><span class="sm">${esc(TACHE_N[k] || k)}</span>`).join('')}</td><td>${x.role === 'gestionnaire' ? 'Gestionnaire' : 'Contributeur'}</td><td class="sm">${x.rubriques.includes('*') ? '<b>Toutes</b>' : x.rubriques.map(rubLabel).map(esc).join(', ') || '<span class="muted">aucune</span>'}${x.pays ? `<br><span class="muted">fiches de ce pays seulement : ${esc(country(x.pays) || x.pays)}</span>` : ''}</td><td>${x.mode === 'directe' ? '<span class="pill warn">directe</span>' : '<span class="pill ok">avec mon accord</span>'}</td>
+      <td class="eqb"><button class="btn line" style="padding:6px 10px;font-size:13px" data-eqa="${x.compte_id}">Attestation</button> <button class="btn line" style="padding:6px 10px;font-size:13px" data-eqk="${x.compte_id}">Carte</button> <button class="btn line" style="padding:6px 10px;font-size:13px" data-eqe="${x.compte_id}">Modifier</button> <button class="btn no" style="padding:6px 10px;font-size:13px" data-eqx="${x.compte_id}">Retirer l'accès</button></td></tr>`).join('')}</table></div></div>` : '<div class="card empty" style="padding:22px">Personne n\'a encore d\'accès.</div>'}`;
   const f = $('#eq-f');
   const desc = () => { const k = $('#eq-p').value; $('#eq-pd').textContent = k ? POSTE_D[k] || '' : ''; };
-  $('#eq-p').onchange = () => { const P = MEM.postes[$('#eq-p').value]; desc(); if (!P) return; $('#eq-r').value = P.role; f.querySelectorAll('.rubs input').forEach(c => c.checked = P.rubriques.includes(c.value)); };
-  f.onsubmit = e => { e.preventDefault(); const rubs = [...f.querySelectorAll('.rubs input:checked')].map(x => x.value); if (!rubs.length && !$('#eq-p').value) return alert('Choisissez un poste ou cochez au moins une rubrique.');
-    act({quoi: 'equipe', email: $('#eq-e').value, poste: $('#eq-p').value, role: $('#eq-r').value, mode: $('#eq-m').value, rubriques: rubs, message: $('#eq-n').value}, () => alert('Accès enregistré.')); };
+  const coche = L => f.querySelectorAll('#eq-t input').forEach(c => c.checked = L.includes(c.value));
+  $('#eq-p').onchange = () => { const k = $('#eq-p').value, P = MEM.postes[k]; desc(); coche(P ? [k] : []); if (!P) return; $('#eq-r').value = P.role; f.querySelectorAll('.rubs input').forEach(c => c.checked = P.rubriques.includes(c.value)); };
+  f.onsubmit = e => { e.preventDefault(); const rubs = [...f.querySelectorAll('.rubs input:checked')].map(x => x.value); const taches = [...f.querySelectorAll('#eq-t input:checked')].map(x => x.value);
+    if (!rubs.length && !taches.length) return alert('Cochez au moins une tâche ou une rubrique.');
+    // Un avertissement pour les tâches personnelles que la personne n'avait pas encore
+    const avant = (E.find(z => z.email.toLowerCase() === $('#eq-e').value.trim().toLowerCase()) || {}).taches || [];
+    const perso = taches.filter(k => MEM.postes[k].perso && !avant.includes(k));
+    if (perso.length && !confirm('Cette personne pourra voir :\n' + perso.map(k => '• ' + MEM.postes[k].perso).join('\n') + '\n\nDonner cet accès ?')) return;
+    act({quoi: 'equipe', email: $('#eq-e').value, poste: $('#eq-p').value, role: $('#eq-r').value, mode: $('#eq-m').value, rubriques: rubs, taches, message: $('#eq-n').value}, () => alert('Accès enregistré.')); };
   $('#mpane').onclick = e => { const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.eqa) { AEQ_PICK = +b.dataset.eqa; location.hash = adresse(VUES.attequipe); return; }
     if (b.dataset.eqk) { CEQ_PICK = +b.dataset.eqk; location.hash = adresse(VUES.carteequipe); return; }
     if (b.dataset.eqx && confirm('Retirer l\'accès de cette personne ?')) act({quoi: 'equipe', decision: 'retirer', id: +b.dataset.eqx});
-    if (b.dataset.eqe) { const x = E.find(z => z.compte_id === +b.dataset.eqe); $('#eq-e').value = x.email; $('#eq-p').value = x.poste || ''; desc(); $('#eq-r').value = x.role; $('#eq-m').value = x.mode; f.querySelectorAll('.rubs input').forEach(c => c.checked = x.rubriques.includes(c.value)); f.scrollIntoView({block: 'center'}); } };
+    if (b.dataset.eqe) { const x = E.find(z => z.compte_id === +b.dataset.eqe); $('#eq-e').value = x.email; $('#eq-p').value = x.poste || ''; desc(); coche(x.taches || []); $('#eq-r').value = x.role; $('#eq-m').value = x.mode; f.querySelectorAll('.rubs input').forEach(c => c.checked = x.rubriques.includes(c.value)); f.scrollIntoView({block: 'center'}); } };
 }
 /* Suppression définitive d'un ou plusieurs comptes, après avoir tapé SUPPRIMER */
 function delComptes(list) {

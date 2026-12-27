@@ -236,6 +236,10 @@ fieldset{border:0;padding:0;margin:16px 0 0}legend{font-weight:600;font-size:14p
 .app{padding:16px;margin:0!important;border-left:5px solid var(--sc)}
 .ah{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
 .ah h3{font-size:17px}.ah a{color:var(--ink);text-decoration:none}.ah a:hover{color:var(--blue)}
+.cgr{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-top:14px}
+.cgc{border:1px solid var(--rule);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;background:var(--card)}
+.cgc canvas{display:block;width:100%;aspect-ratio:1;cursor:pointer;background:var(--tint)}.cgc>div{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;align-items:flex-start;flex:1}.cgc b{line-height:1.35}.cgc .btn{margin-top:auto;width:100%}
+.cgl{margin:0;padding-left:20px;display:grid;gap:9px}
 .pill[class*="st-"]{background:var(--ss);color:var(--sc);border-color:transparent;white-space:nowrap}
 .af{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
 .af label,.an{font-size:13px;font-weight:600;color:var(--soft)}.an{display:block;margin-top:10px}
@@ -282,9 +286,11 @@ fieldset{border:0;padding:0;margin:16px 0 0}legend{font-weight:600;font-size:14p
 .itx{flex:1;min-width:0;line-height:1.5}.itx .pill{margin-right:4px}
 .pc{margin-bottom:12px}.pc h3{font-size:18px;margin:4px 0 2px}.pc textarea.i{min-height:130px;font-size:14px}
 table.kv td:first-child{color:var(--soft);font-size:13px;width:34%;vertical-align:top}table.kv del{color:var(--bad)}
+.tch{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}.tch button{font:inherit;font-weight:600;font-size:14px;padding:9px 15px;border-radius:999px;border:1px solid var(--rule);background:var(--card,#fff);color:inherit;cursor:pointer}.tch button.on{background:#0f4a34;border-color:#0f4a34;color:#fff}
 .posteb{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:0 0 14px;padding:14px 16px}.posteb b{display:block}
 </style>
 <script src="attestation-equipe.js" defer></script>
+<script src="partage.js" defer></script>
 <script src="connexion.js"></script>
 </head>
 <body>
@@ -501,7 +507,7 @@ const NAV = () => {
     ['profil', 'user', t('Mon profil', 'My profile')],
     ['ambassadeur', 'award', t('Ambassadeur', 'Ambassador')]
   ];
-  if (ME.equipe && ME.equipe.poste) L.push(['poste', 'team', t('Mon poste', 'My role')]);
+  if (ME.equipe && ME.equipe.taches.length) L.push(['poste', 'team', ME.equipe.poste ? t('Mon poste', 'My role') : t('Mes tâches', 'My tasks')]);
   if ((ME.attestations_equipe || []).length || (ME.cartes_equipe || []).length) L.push(['attestation', 'cert', t('Mes documents', 'My documents')]);
   if (ME.equipe && ME.equipe.rubriques.length) L.push(['equipe', 'edit', t('Mettre à jour le site', 'Update the site')]);
   L.push(['parametres', 'gear', t('Paramètres', 'Settings')]);
@@ -569,7 +575,7 @@ function paneAccueil() {
       <p>${next ? t(`Prochaine échéance : <b>${esc(next.n)}</b>, ${inDays(daysLeft(next.dl))}.`, `Next deadline: <b>${esc(next.n)}</b>, ${inDays(daysLeft(next.dl))}.`) : t('Aucune échéance proche. C’est le bon moment pour repérer de nouvelles opportunités.', 'No deadline coming up. A good time to spot new opportunities.')}</p>
       <div class="hbtn"><button class="btn gold" data-go="pour-vous">${ico('spark', 18)} ${t('Voir mes opportunités', 'See my opportunities')}</button><button class="btn line" data-go="candidatures">${t('Mes candidatures', 'My applications')}</button></div></div>
       ${done < start.length ? `<div class="ring" style="--p:${done / start.length * 100}"><b>${Math.round(done / start.length * 100)}%</b><span>${t('profil prêt', 'set up')}</span></div>` : ''}</section>
-    ${ME.equipe && ME.equipe.poste ? `<div class="card posteb"><div>${ico('team', 22)}</div><div style="flex:1"><b>${t('Votre poste dans l’équipe', 'Your role in the team')} : ${esc(ME.equipe.poste_label)}</b><span class="sm muted">${esc(t(...(POSTE_TXT[ME.equipe.poste] || ['', ''])))}</span></div><button class="btn gold" data-go="poste">${t('Ouvrir mon poste', 'Open my role')}</button></div>` : ''}
+    ${ME.equipe && ME.equipe.taches.length ? `<div class="card posteb"><div>${ico('team', 22)}</div><div style="flex:1"><b>${ME.equipe.poste ? t('Votre poste dans l’équipe', 'Your role in the team') + ' : ' + esc(ME.equipe.poste_label) : t('Vos tâches dans l’équipe', 'Your tasks in the team')}</b><span class="sm muted">${esc(ME.equipe.taches.length > 1 || !ME.equipe.poste ? ME.equipe.taches.map(x => tacheL(x.cle)).join(' · ') : t(...(POSTE_TXT[ME.equipe.poste] || ['', ''])))}</span></div><button class="btn gold" data-go="poste">${t('Ouvrir mon poste', 'Open my role')}</button></div>` : ''}
     <div class="tiles">
       <button class="tile c-gold" data-go="favoris"><i>${ico('star', 22)}</i><b>${nf(F.length)}</b><span>${t('favoris enregistrés', 'saved opportunities')}</span></button>
       <button class="tile c-blue" data-go="candidatures"><i>${ico('clip', 22)}</i><b>${nf(enCours.length)}</b><span>${t('candidatures en cours', 'applications in progress')}</span></button>
@@ -980,6 +986,7 @@ let PST = null, PTAB = '', PEDIT = null;
 const AV = {favorable: ['ok', 'Favorable', 'In favour'], reserve: ['warn', 'À revoir', 'Needs work'], defavorable: ['bad', 'Défavorable', 'Against'], arnaque: ['bad', 'Arnaque probable', 'Likely scam']};
 const MOTIF = {arnaque: ['Arnaque ou faux recruteur', 'Scam or fake recruiter'], argent: ['On demande de l’argent', 'Money is requested'], lien: ['Lien cassé ou faux', 'Broken or fake link'], expiree: ['Offre expirée', 'Expired offer'], erreur: ['Information fausse', 'Wrong information'], autre: ['Autre', 'Other']};
 const POSTE_TXT = {
+  communication: ['Faites vivre la chaîne WhatsApp et la page Facebook : échéances et actualités, avec le texte, le lien et l’image déjà prêts.', 'Keep the WhatsApp channel and the Facebook page alive: deadlines and news, with the text, link and image ready.'],
   contenus: ['Gardez le site juste et à jour : dates dépassées, fiches à revérifier, propositions reçues à relire.', 'Keep the site accurate: past deadlines, entries to re-check, proposals to review.'],
   community: ['Faites connaître les opportunités : textes prêts à partager, chiffres de la communauté, signalements des visiteurs.', 'Spread the opportunities: ready-to-share posts, community figures, visitor reports.'],
   partenariats: ['Suivez les entreprises, écoles et sponsors, préparez les relances et donnez votre avis sur les organisations.', 'Follow companies, schools and sponsors, prepare follow-ups and give your opinion on organisations.'],
@@ -999,22 +1006,30 @@ const dataFile = f => DATAF[f] || (DATAF[f] = fetch('../data/' + f + '.json', {c
 const canEdit = rub => ME.equipe.rubriques.includes('*') || ME.equipe.rubriques.includes(rub);
 const editBtn = (rub, i, label) => canEdit(rub) ? `<button class="btn line" data-ed="${rub}:${i}">${label || t('Mettre à jour', 'Update')}</button>` : '';
 
+// Les tâches permises par le fondateur : une seule s'affiche telle quelle, plusieurs donnent des boutons pour passer de l'une à l'autre
+const TACHE_L = {contenus: ['Contenus du site', 'Site content'], communication: ['Partage sur les réseaux', 'Social media sharing'], community: ['Communauté', 'Community'], partenariats: ['Partenariats', 'Partnerships'], ambassadeurs: ['Ambassadeurs', 'Ambassadors'], moderation: ['Modération des offres', 'Offer moderation']};
+const tacheL = k => t(...(TACHE_L[k] || [k, k]));
+let TACHE = null;
 async function panePoste() {
-  const E = ME.equipe;
-  $('#pane').innerHTML = head(esc(E.poste_label || ''), esc(t(...(POSTE_TXT[E.poste] || ['', '']))) + ' ' + t('Vous préparez et donnez votre avis ; le fondateur garde la décision finale.', 'You prepare and give your opinion; the founder keeps the final decision.'), `<button class="btn line" id="p-rl">${t('Actualiser', 'Refresh')}</button>`) + attBanner() + `<div id="pp"><div class="card pad empty">${t('Chargement…', 'Loading…')}</div></div>`;
+  const E = ME.equipe, cles = E.taches.map(x => x.cle);
+  if (!cles.includes(TACHE)) { TACHE = cles.includes(E.poste) ? E.poste : cles[0]; PST = null; }
+  const vue = TACHE;
+  $('#pane').innerHTML = head(esc(E.poste_label || t('Mes tâches', 'My tasks')), esc(t(...(POSTE_TXT[vue] || ['', '']))) + ' ' + (vue === 'communication' ? '' : t('Vous préparez et donnez votre avis ; le fondateur garde la décision finale.', 'You prepare and give your opinion; the founder keeps the final decision.')), `<button class="btn line" id="p-rl">${t('Actualiser', 'Refresh')}</button>`) + attBanner() + (cles.length > 1 ? `<div class="tch" role="group" aria-label="${t('Mes tâches', 'My tasks')}">${cles.map(k => `<button type="button" class="${k === vue ? 'on' : ''}" aria-pressed="${k === vue}" data-tache="${k}">${esc(tacheL(k))}</button>`).join('')}</div>` : '') + `<div id="pp"><div class="card pad empty">${t('Chargement…', 'Loading…')}</div></div>`;
   $('#p-rl').onclick = () => { PST = null; Object.keys(DATAF).forEach(k => delete DATAF[k]); panePoste(); };
   await loadRubs();
   if (!PST) {
-    const r = await api('equipe/poste');
+    const r = await api('equipe/poste?tache=' + vue);
+    if (TACHE !== vue || TAB !== 'poste') return; // la personne a changé d'écran entre-temps
     if (r.s !== 200) { $('#pp').innerHTML = `<div class="card pad empty">${errText(r.j)}</div>`; return; }
     PST = r.j;
   }
-  ({contenus: pContenus, community: pCommunity, partenariats: pPart, ambassadeurs: pAmbas, moderation: pModo})[PST.poste]();
+  ({communication: pComm, contenus: pContenus, community: pCommunity, partenariats: pPart, ambassadeurs: pAmbas, moderation: pModo})[PST.poste]();
 }
 const redraw = async () => { PST = null; await panePoste(); };
 // Clics communs : onglets, avis, ouverture d'une fiche à mettre à jour
 document.addEventListener('click', async e => {
   if (TAB !== 'poste') return;
+  const tc = e.target.closest('[data-tache]'); if (tc) { TACHE = tc.dataset.tache; PST = null; PTAB = null; panePoste(); return; }
   const tb = e.target.closest('[data-pt]'); if (tb) { PTAB = tb.dataset.pt; panePoste(); return; }
   const ed = e.target.closest('[data-ed]'); if (ed) { const [rub, i] = ed.dataset.ed.split(':'); CUR = rub; DATA = null; PEDIT = {rub, i: +i}; go('equipe'); return; }
   const av = e.target.closest('[data-av]');
@@ -1102,15 +1117,17 @@ let SHN = 8;
 const slugOf = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80);
 async function pCommunity() {
   const K = PST.chiffres || {}, S = await shareItems(), G = PST.signalements || [];
-  PTAB = ['partage', 'sig'].includes(PTAB) ? PTAB : 'partage';
+  PTAB = ['partage', 'ech', 'actu', 'sig'].includes(PTAB) ? PTAB : 'partage';
   $('#pp').innerHTML = `<div class="kpis">${kpi(K.comptes, t('membres inscrits', 'registered members'), 1)}${kpi(K.nouveaux_7j, t('nouveaux cette semaine', 'new this week'))}${kpi(K.actifs_7j, t('venus cette semaine', 'active this week'))}${kpi(K.alertes, t('abonnés aux alertes', 'alert subscribers'))}</div>
-    ${ptabs([['partage', t('À partager', 'To share'), S.length], ['sig', t('Signalements des visiteurs', 'Visitor reports'), G.length]])}
+    ${ptabs([['partage', t('À partager', 'To share'), S.length], ['ech', t('Échéances en images', 'Deadlines as images')], ['actu', t('Actualités en images', 'News as images')], ['sig', t('Signalements des visiteurs', 'Visitor reports'), G.length]])}
     ${PTAB === 'sig' ? (G.length ? G.map(sigCard).join('') : `<div class="card pad empty">${t('Aucun signalement en attente.', 'No pending report.')}</div>`)
+      : PTAB !== 'partage' ? '<div id="cg-l"></div>'
       : `<p class="sm muted">${t('Les opportunités qui ferment dans 3 semaines ou ajoutées ces 14 derniers jours, avec un texte prêt pour WhatsApp, Facebook et LinkedIn. Le lien montre un bel aperçu et ouvre la fiche sur le site.', 'Opportunities closing within 3 weeks or added in the last 14 days, with a ready post for WhatsApp, Facebook and LinkedIn. The link shows a nice preview and opens the entry on the site.')}</p>
       ${S.length ? S.slice(0, SHN).map((s, i) => `<div class="card pad pc"><div class="sm muted">${s.soon ? `<span class="pill warn">${t('ferme le', 'closes')} ${dShort(s.x.date_limite)}</span> ` : ''}${s.fresh ? `<span class="pill ok">${t('nouveau', 'new')}</span>` : ''}</div><h3>${esc(nameOf(s.x))}</h3>
         <textarea class="i" readonly data-sh="${i}">${esc(shareText(s, 'wa'))}</textarea>
         <div class="avr"><button class="btn gold" data-cp="${i}">${t('Copier le texte', 'Copy the text')}</button><a class="btn line" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(shareText(s, 'wa'))}">WhatsApp</a><a class="btn line" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(location.origin + '/o/' + s.page + '/' + slugOf(nameOf(s.x)))}">Facebook</a><a class="btn line" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(location.origin + '/o/' + s.page + '/' + slugOf(nameOf(s.x)))}">LinkedIn</a><button class="btn line" data-cpl="${i}">${t('Texte LinkedIn', 'LinkedIn text')}</button></div></div>`).join('') + (S.length > SHN ? `<p style="text-align:center"><button class="btn line" id="sh-more">${t('Voir plus', 'See more')} (${S.length - SHN})</button></p>` : '') : `<div class="card pad empty">${t('Rien de nouveau ni d’urgent à partager aujourd’hui.', 'Nothing new or urgent to share today.')}</div>`}
       <div class="card pad"><h2 class="s">${t('Témoignages et citations', 'Testimonials and quotes')}</h2><p class="sm muted">${t('Ajoutez les réussites que les jeunes vous racontent : elles s’affichent sur l’accueil après validation.', 'Add the success stories young people share with you: they appear on the home page once approved.')}</p>${canEdit('temoignages') ? `<button class="btn line" data-go="equipe">${t('Ouvrir « Mettre à jour le site »', 'Open “Update the site”')}</button>` : ''}</div>`}`;
+  if ($('#cg-l')) listePartage($('#cg-l'), await partageData(), PTAB === 'actu' ? 'actualites' : 'echeances');
   $('#pp').onclick = e => {
     if (e.target.closest('#sh-more')) { SHN += 10; pCommunity(); return; }
     const b = e.target.closest('[data-cp],[data-cpl]'); if (!b) return;
@@ -1121,6 +1138,42 @@ async function pCommunity() {
 const sigCard = x => `<div class="card pad pc"><div class="sm muted"><span class="pill bad">${esc(t(...(MOTIF[x.motif] || MOTIF.autre)))}</span> · ${fmtD(x.cree_le)}${x.page ? ' · ' + esc(x.page) : ''}</div><h3>${esc(x.titre)}</h3>
   ${x.detail ? `<p class="sm" style="white-space:pre-wrap">${esc(x.detail)}</p>` : ''}${x.lien ? `<p class="sm"><a href="${esc(x.lien)}" target="_blank" rel="noopener noreferrer">${esc(x.lien)}</a></p>` : ''}
   ${x.statut === 'nouveau' ? avisBox('signalement', x, PST.poste === 'moderation') : `<p class="sm"><span class="pill ${x.statut === 'traite' ? 'ok' : ''}">${x.statut === 'traite' ? t('traité par le fondateur', 'handled by the founder') : t('classé sans suite', 'closed')}</span>${x.message ? ' ' + esc(x.message) : ''}</p>`}</div>`;
+
+/* --- Chargé de communication ---
+   Tout vient des fichiers publics du site ; la fenêtre « Partager » est celle de l'espace fondateur (partage.js). */
+const partageData = async () => {
+  const F = ['bourses', 'concours', 'offres', 'agriculture', 'actualites'], ls = await Promise.all(F.map(dataFile)), D = {};
+  F.forEach((f, i) => D[f] = {liste: ls[i]});
+  if (!DATAF.site) DATAF.site = fetch('../data/site.json', {cache: 'no-cache'}).then(r => r.json()).then(sansPiege).catch(() => ({}));
+  return {ech: SYXPartage.echeances(D), actu: SYXPartage.actualites(ls[4]), site: await DATAF.site};
+};
+const listePartage = (el, S, genre) => SYXPartage.monter(el, {genre, items: genre === 'actualites' ? S.actu : S.ech, site: S.site});
+async function pComm() {
+  const S = await partageData(), td = isoToday(), jour = x => jourIso(x.d), sem = plusDays(7), hier = plusDays(-7);
+  const proches = S.ech.filter(x => jour(x) >= td && jour(x) <= sem), mois = S.ech.filter(x => jour(x) >= td && jour(x) <= plusDays(30)), neuves = S.actu.filter(x => jour(x) >= hier);
+  // Trois jours au moins pour postuler ; un seul par type, pour varier les publications
+  const idees = [], pris = new Set(); S.ech.filter(x => jour(x) >= plusDays(3) && jour(x) <= plusDays(21) && !x.conf && x.c !== 'actualites').forEach(x => { if (!pris.has(x.c) && idees.length < 3) { pris.add(x.c); idees.push(x); } });
+  const jourJ = idees.concat(S.actu.filter(x => !x.fin || jourIso(x.fin) >= td).slice(0, 3));
+  PTAB = ['jour', 'ech', 'actu', 'regles'].includes(PTAB) ? PTAB : 'jour';
+  const lien = (u, l) => /^https:\/\//.test(u || '') ? `<a class="btn line" href="${esc(u)}" target="_blank" rel="noopener">${l}</a>` : '';
+  $('#pp').innerHTML = `<div class="kpis">${kpi(proches.length, t('échéances dans les 7 jours', 'deadlines within 7 days'), 1)}${kpi(mois.length, t('échéances dans les 30 jours', 'deadlines within 30 days'))}${kpi(neuves.length, t('actualités cette semaine', 'news this week'))}${kpi(S.actu.length, t('actualités à partager', 'news to share'))}</div>
+    ${ptabs([['jour', t('À publier aujourd’hui', 'To post today')], ['ech', t('Échéances', 'Deadlines')], ['actu', t('Actualités', 'News')], ['regles', t('Bien publier', 'Posting well')]])}
+    ${PTAB === 'jour' ? `<div class="card pad"><div class="shd"><h2 class="s">${t('Idées du jour', 'Today’s ideas')}</h2><div class="acts">${lien(S.site.whatsapp_chaine, t('Ouvrir la chaîne WhatsApp', 'Open the WhatsApp channel'))} ${lien(S.site.facebook, t('Ouvrir la page Facebook', 'Open the Facebook page'))}</div></div>
+      <p class="sm muted">${t('Des échéances qui laissent encore quelques jours pour postuler, et les dernières actualités. Deux ou trois publications par jour suffisent.', 'Deadlines that still leave a few days to apply, and the latest news. Two or three posts a day are enough.')}</p>
+      <div class="cgr">${jourJ.map((x, i) => `<div class="cgc"><canvas data-cv="${i}" role="img" aria-label="${esc(x.t)}"></canvas><div><span class="pill ${x.actu ? '' : 'warn'}">${esc(x.k)}${x.actu ? '' : ' · ' + dShort(jour(x))}</span><b>${esc(x.t)}</b><button class="btn gold" data-idee="${i}">${t('Partager', 'Share')}</button></div></div>`).join('') || `<p class="muted">${t('Rien à proposer aujourd’hui.', 'Nothing to suggest today.')}</p>`}</div></div>`
+    : PTAB === 'regles' ? `<div class="card pad"><h2 class="s">${t('Avant chaque publication', 'Before each post')}</h2><ul class="cgl">
+      <li>${t('Ouvrez la fiche et vérifiez que la date limite est toujours la bonne.', 'Open the entry and check the deadline is still right.')}</li>
+      <li>${t('Gardez le lien vers le site dans le texte : dans une image, il ne se touche pas.', 'Keep the link to the site in the text: inside an image it cannot be tapped.')}</li>
+      <li>${t('Gardez la source d’une actualité, et n’ajoutez jamais la photo d’un média.', 'Keep the source of a news item, and never add a media outlet’s photo.')}</li>
+      <li>${t('Ne promettez rien et ne demandez jamais d’argent, de code ou de pièce d’identité.', 'Promise nothing, and never ask for money, a code or an ID document.')}</li>
+      <li>${t('Une erreur sur une fiche ? Signalez-la au fondateur avant de publier.', 'A mistake in an entry? Tell the founder before posting.')}</li></ul></div>`
+    : '<div id="cg-l"></div>'}`;
+  if (PTAB === 'ech') listePartage($('#cg-l'), S, 'echeances');
+  if (PTAB === 'actu') listePartage($('#cg-l'), S, 'actualites');
+  $('#pp').onclick = e => { const b = e.target.closest('[data-idee],[data-cv]'); if (b) SYXPartage.ouvrir(jourJ[+(b.dataset.idee ?? b.dataset.cv)], S.site); };
+  const M = ['photo', 'calendrier', 'kente', 'photoclair', 'etoiles', 'zellige'];
+  document.querySelectorAll('[data-cv]').forEach((cv, i) => SYXPartage.apercu(cv, jourJ[i], M[i]));
+}
 
 /* --- Modérateur des offres --- */
 const RISK = [

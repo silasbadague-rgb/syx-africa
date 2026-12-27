@@ -3,7 +3,7 @@
 // contributions et propositions à valider, attestations, équipe.
 
 import {ensureOrg} from '../organisation/_org.js';
-import {json, adminCheck, now, ambRules, FILLEULS_SQL, PENDING_SQL, summarize, canMail, canPublish, POSTES} from '../_base.js';
+import {json, adminCheck, now, ambRules, FILLEULS_SQL, PENDING_SQL, summarize, canMail, canPublish, tachesDe, TACHES_PERSO, POSTES} from '../_base.js';
 
 export async function onRequestGet({request, env}) {
   const deny = adminCheck(request, env); if (deny) return deny;
@@ -49,6 +49,6 @@ export async function onRequestGet({request, env}) {
   return json({etat: 'ok', reglages: {email: canMail(env), publication: canPublish(env), admin_email: !!env.ADMIN_EMAIL},
     total: tot.results[0] || {}, categories: cats.results, pays: pays.results, comptes: recents.results, ambassadeurs,
     contributions: contribs.results, attestations: atts.results, attestations_equipe: atteq.results, cartes_equipe: carteq.results, niveaux: rules.niveaux || [],
-    equipe: equipe.results.map(e => ({...e, rubriques: JSON.parse(e.rubriques || '[]')})), propositions: props.results,
-    avis: avis.results, signalements: sigs.results, avis_site: avisSite.results, participations: parts.results.map(p => ({...p, donnees: JSON.parse(p.donnees || '{}')})), postes: Object.fromEntries(Object.entries(POSTES).map(([k, p]) => [k, {label: p.label, role: p.role, rubriques: p.rubriques}]))});
+    equipe: equipe.results.map(e => ({...e, rubriques: JSON.parse(e.rubriques || '[]'), taches: tachesDe(e)})), propositions: props.results,
+    avis: avis.results, signalements: sigs.results, avis_site: avisSite.results, participations: parts.results.map(p => ({...p, donnees: JSON.parse(p.donnees || '{}')})), postes: Object.fromEntries(Object.entries(POSTES).map(([k, p]) => [k, {label: p.label, role: p.role, rubriques: p.rubriques, perso: TACHES_PERSO[k] || null}]))});
 }

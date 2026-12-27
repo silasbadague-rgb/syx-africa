@@ -238,12 +238,14 @@ export async function onRequestPost({request, env}) {
       const poste = POSTES[b.poste] ? b.poste : null;
       const rubs = (Array.isArray(b.rubriques) ? b.rubriques : []).filter(r => r === '*' || R[r] || CORRECTIONS[r]);
       const role = ROLES.includes(b.role) ? b.role : 'contributeur', mode = b.mode === 'directe' ? 'directe' : 'validation';
-      if (!rubs.length && !poste) return json({erreur: 'rubriques'}, 400);
+      // Tâches cochées une par une. Sans liste envoyée, le poste garde sa tâche d'origine
+      const taches = Array.isArray(b.taches) ? Object.keys(POSTES).filter(k => b.taches.includes(k)) : null;
+      if (!rubs.length && !(taches ? taches.length : poste)) return json({erreur: 'rubriques'}, 400);
       const prev = await DB.prepare('SELECT 1 FROM equipe WHERE compte_id = ?').bind(c.id).first();
-      await DB.prepare(`INSERT INTO equipe (compte_id, role, rubriques, mode, ajoute_le, note, poste) VALUES (?, ?, ?, ?, ?, ?, ?)
-        ON CONFLICT(compte_id) DO UPDATE SET role = excluded.role, rubriques = excluded.rubriques, mode = excluded.mode, note = excluded.note, poste = excluded.poste`)
-        .bind(c.id, role, JSON.stringify(rubs), mode, t, msg || null, poste).run();
-      await J(prev ? 'Accès modifié' : 'Accès donné', `${c.prenom} (${c.email}) · ${poste ? POSTES[poste].label + ' · ' : ''}${role} · ${rubs.join(', ') || 'aucune rubrique'} · ${mode}`);
+      await DB.prepare(`INSERT INTO equipe (compte_id, role, rubriques, mode, ajoute_le, note, poste, taches) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+        ON CONFLICT(compte_id) DO UPDATE SET role = excluded.role, rubriques = excluded.rubriques, mode = excluded.mode, note = excluded.note, poste = excluded.poste, taches = excluded.taches`)
+        .bind(c.id, role, JSON.stringify(rubs), mode, t, msg || null, poste, taches ? JSON.stringify(taches) : null).run();
+      await J(prev ? 'Accès modifié' : 'Accès donné', `${c.prenom} (${c.email}) · ${poste ? POSTES[poste].label + ' · ' : ''}${role} · tâches : ${(taches || (poste ? [poste] : [])).join(', ') || 'aucune'} · ${rubs.join(', ') || 'aucune rubrique'} · ${mode}`);
       if (!prev) await ecrire(c,
         {sujet: 'Bienvenue dans l’équipe SYX Africa', titre: 'Bienvenue dans l’équipe', blocs: [
           'Nous sommes heureux de vous accueillir dans l’équipe SYX Africa, et nous vous remercions de votre engagement.',

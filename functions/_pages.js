@@ -263,6 +263,17 @@ ${proches.length ? `<h2>${B ? (en ? 'Similar scholarships' : 'Bourses proches') 
 <p style="margin-top:24px"><a href="${chemin(en, rub)}">${B ? (en ? 'See all scholarships' : 'Voir toutes les bourses') : (en ? 'See all competitions' : 'Voir tous les concours')}</a></p>`};
 }
 
+/* ---------- page d'une actualité : l'adresse partagée sur les réseaux (absente du plan du site) ---------- */
+const actus = j => { const vus = new Set(); return liste(j).filter(x => x && x.titre_fr).map(x => ({x, slug: slugOf(x.titre_fr)})).filter(o => o.slug && !vus.has(o.slug) && vus.add(o.slug)); };
+function article(o, en) {
+  const x = o.x, titre = champ(x, 'titre', en), txt = champ(x, 'texte', en), src = lien(x.lien), dl = iso(x.date_limite);
+  const partage = 'https://wa.me/?text=' + encodeURIComponent(titre + '\n' + SITE + chemin(en, 'actualites', o.slug));
+  return {titre: titre + ' · SYX Africa', desc: cut(txt, 190), corps: `<h1>${esc(titre)}</h1>${etiquettes([[champ(x, 'date', en)], [champ(x, 'secteur', en)], [dl && limite(x, en), dl && dl < auj() ? 'off' : 'open']])}
+<p class="dek">${esc(txt)}</p>${(x.dossier || []).map(d => `<h2>${esc(champ(d, 'titre', en))}</h2><p>${esc(champ(d, 'texte', en))}</p>`).join('')}
+<div class="ac">${src ? `<a class="bt" href="${esc(src)}" target="_blank" rel="noopener">${en ? 'Read the source' : 'Lire la source'}${x.source ? (en ? ': ' : ' : ') + esc(x.source) : ''} ↗</a>` : ''}<a class="bt g" href="${esc(partage)}" target="_blank" rel="noopener">${en ? 'Share on WhatsApp' : 'Partager sur WhatsApp'}</a></div>
+<p style="margin-top:24px"><a href="${chemin(en, 'actualites')}">${en ? 'See all news' : 'Voir toutes les actualités'}</a></p>`};
+}
+
 /* ---------- réponses ---------- */
 const reponse = (request, html, status) => {
   const h = {'content-type': 'text/html; charset=utf-8', 'cache-control': status === 200 ? 'public, max-age=300' : 'no-store', ...SECURITE};
@@ -289,9 +300,14 @@ async function rendre({request, env}, parts, en) {
     return reponse(request, pg({en, parts, titre: nom + ' · SYX Africa', desc: en ? 'All the sections, scholarships and competitions on SYX Africa.' : 'Toutes les rubriques, les bourses et les concours de SYX Africa.', img: await image(env, origin, 'partage'), fil: [[nom, chemin(en, PLAN)]],
       corps: `<h1>${nom}</h1><h2>${en ? 'Sections' : 'Rubriques'}</h2><ul class="cp">${Object.keys(RUB).map(k => `<li><a href="${chemin(en, k)}">${esc(T(RUB[k].nom))}</a></li>`).join('')}</ul>${col('bourses', bs)}${col('concours', cs)}`}), 200);
   }
-  if (!R || parts.length > 2 || (parts.length === 2 && !R.fiches)) return absente();
+  if (!R || parts.length > 2 || (parts.length === 2 && !R.fiches && rub !== 'actualites')) return absente();
 
   const d = await Promise.all(R.f.map(f => lire(env, origin, f))), img = await image(env, origin, R.img), piste = [T(R.nom), chemin(en, rub)];
+  if (parts.length === 2 && rub === 'actualites') {
+    const o = actus(d[0]).find(p => p.slug === parts[1]); if (!o) return absente();
+    const a = article(o, en);
+    return reponse(request, pg({en, parts, rub, img, titre: a.titre, desc: a.desc, corps: a.corps, fil: [piste, [champ(o.x, 'titre', en), chemin(en, rub, o.slug)]]}), 200);
+  }
   if (parts.length === 2) {
     const toutes = fiches(rub, d[0]), o = toutes.find(p => p.slug === parts[1]);
     if (!o) return absente();

@@ -3,7 +3,7 @@
 // Le membre de l'équipe prépare et donne son avis ; le fondateur garde toujours la décision finale dans /admin.
 // Jamais montrés à l'équipe : revenus, abonnés Premium, montants des partenariats, réglages, journal complet.
 
-import {json, ensure, readBody, readSession, now, clean, cleanLong, POSTES, AVIS, ambRules, FILLEULS_SQL, PENDING_SQL, summarize, logJ} from '../_base.js';
+import {json, ensure, readBody, readSession, now, clean, cleanLong, POSTES, tachesDe, AVIS, ambRules, FILLEULS_SQL, PENDING_SQL, summarize, logJ} from '../_base.js';
 import {ensureOrg} from '../organisation/_org.js';
 
 const ETAPES = ['a_contacter', 'contacte', 'repondu', 'discussion', 'signe', 'refuse'];
@@ -16,8 +16,10 @@ const membre = async (request, env) => {
   const me = await readSession(request, env);
   if (!me) return [null, null, json({connecte: false}, 401)];
   const eq = await env.DB.prepare('SELECT * FROM equipe WHERE compte_id = ?').bind(me.id).first();
-  if (!eq || !POSTES[eq.poste]) return [null, null, json({erreur: 'acces'}, 403)];
-  return [me, eq, null];
+  // Les tâches permises sont relues à chaque demande : une case décochée par le fondateur coupe l'accès tout de suite
+  const taches = tachesDe(eq);
+  if (!taches.length) return [null, null, json({erreur: 'acces'}, 403)];
+  return [me, {...eq, taches}, null];
 };
 
 // Avis de toute l'équipe sur une liste d'éléments, rangés par élément
@@ -40,10 +42,17 @@ const PROPS_SQL = `SELECT p.id, p.compte_id, p.rubrique, p.action, p.avant, p.ap
 
 export async function onRequestGet({request, env}) {
   const [me, eq, deny] = await membre(request, env); if (deny) return deny;
-  const DB = env.DB, t = now(), P = POSTES[eq.poste];
-  const out = {poste: eq.poste, label: P.label, avis_possibles: P.avis, moi: me.id};
+  // L'écran demandé (?tache=…), sinon celui du poste, sinon la première tâche permise
+  const voulu = new URL(request.url).searchParams.get('tache');
+  if (voulu && !eq.taches.includes(voulu)) return json({erreur: 'acces'}, 403);
+  const vue = voulu || (eq.taches.includes(eq.poste) ? eq.poste : eq.taches[0]);
+  const DB = env.DB, t = now(), P = POSTES[vue];
+  const out = {poste: vue, label: P.label, avis_possibles: P.avis, moi: me.id, taches: eq.taches};
 
-  if (eq.poste === 'contenus') {
+  // Chargé de communication : son tableau de bord se remplit avec les fichiers publics du site. Rien d'autre à envoyer.
+  if (vue === 'communication') return json(out);
+
+  if (vue === 'contenus') {
     // Propositions (équipe et organisations) sur les rubriques de contenu du poste, sauf les siennes
     const rubs = JSON.parse(eq.rubriques || '[]');
     const all = rubs.includes('*');
@@ -51,7 +60,7 @@ export async function onRequestGet({request, env}) {
     out.propositions = await avecAvis(DB, 'proposition', r.results.filter(p => p.rubrique !== 'pages' && (all || rubs.includes(p.rubrique))));
   }
 
-  if (eq.poste === 'moderation') {
+  if (vue === 'moderation') {
     // Tout ce qu'envoient les organisations (inscriptions comprises), et les signalements des visiteurs
     const r = await DB.prepare(PROPS_SQL + ' AND o.compte_id IS NOT NULL AND (p.rubrique != \'pages\' OR o.prop_id = p.id) ORDER BY p.cree_le').all();
     out.propositions = await avecAvis(DB, 'proposition', r.results);
@@ -59,7 +68,7 @@ export async function onRequestGet({request, env}) {
     out.signalements = await avecAvis(DB, 'signalement', s.results);
   }
 
-  if (eq.poste === 'community') {
+  if (vue === 'community') {
     const [c, s] = await DB.batch([
       DB.prepare('SELECT COUNT(*) AS comptes, SUM(cree_le > ?) AS nouveaux_7j, SUM(derniere_visite > ?) AS actifs_7j FROM comptes').bind(t - 7 * 864e5, t - 7 * 864e5),
       DB.prepare("SELECT id, page, titre, lien, motif, detail, statut, cree_le FROM signalements WHERE statut = 'nouveau' ORDER BY cree_le DESC LIMIT 50")
@@ -69,7 +78,7 @@ export async function onRequestGet({request, env}) {
     out.signalements = await avecAvis(DB, 'signalement', s.results);
   }
 
-  if (eq.poste === 'partenariats') {
+  if (vue === 'partenariats') {
     // Les montants restent réservés au fondateur
     const [part, orgs] = await DB.batch([
       DB.prepare('SELECT id, nom, type, contact, email, telephone, pays, statut, prochaine_action, relance, notes, maj, cree_le FROM partenaires ORDER BY (relance IS NULL), relance, maj DESC'),
@@ -79,7 +88,7 @@ export async function onRequestGet({request, env}) {
     out.propositions = await avecAvis(DB, 'proposition', orgs.results);
   }
 
-  if (eq.poste === 'ambassadeurs') {
+  if (vue === 'ambassadeurs') {
     const [ambs, contribs] = await DB.batch([
       DB.prepare('SELECT a.*, c.prenom, c.nom, c.email, c.pays, c.ville FROM ambassadeurs a JOIN comptes c ON c.id = a.compte_id WHERE a.statut IN (\'candidature\', \'accepte\', \'suspendu\') ORDER BY a.candidate_le DESC'),
       DB.prepare('SELECT k.id, k.compte_id, k.type, k.description, k.lien, k.statut, k.cree_le, c.prenom, c.nom FROM contributions k JOIN comptes c ON c.id = k.compte_id ORDER BY k.cree_le DESC LIMIT 400')
@@ -104,12 +113,12 @@ export async function onRequestGet({request, env}) {
 export async function onRequestPost({request, env}) {
   const [b, err] = await readBody(request); if (err) return err;
   const [me, eq, deny] = await membre(request, env); if (deny) return deny;
-  const DB = env.DB, t = now(), P = POSTES[eq.poste];
-  const qui = `${me.prenom || ''} (${P.label})`;
+  const DB = env.DB, t = now();
+  const qui = `${me.prenom || ''} (${(POSTES[eq.poste] || POSTES[eq.taches[0]]).label})`;
 
   if (b.quoi === 'avis') {
     const cible = String(b.cible || ''), id = Number(b.id);
-    if (!P.avis.includes(cible) || !Number.isInteger(id)) return json({erreur: 'acces'}, 403);
+    if (!eq.taches.some(k => POSTES[k].avis.includes(cible)) || !Number.isInteger(id)) return json({erreur: 'acces'}, 403);
     const T = {proposition: ["SELECT 1 FROM propositions WHERE id = ? AND statut = 'en_attente' AND compte_id != ?", [id, me.id]],
       candidature: ["SELECT 1 FROM ambassadeurs WHERE compte_id = ? AND statut = 'candidature'", [id]],
       contribution: ["SELECT 1 FROM contributions WHERE id = ? AND statut = 'en_attente'", [id]],
@@ -127,7 +136,7 @@ export async function onRequestPost({request, env}) {
     return json({ok: true});
   }
 
-  if (b.quoi === 'partenaire' && eq.poste === 'partenariats') {
+  if (b.quoi === 'partenaire' && eq.taches.includes('partenariats')) {
     const id = Number.isInteger(b.id) ? b.id : null, nom = clean(b.nom, 120);
     if (!nom) return json({erreur: 'champs'}, 400);
     const prev = id ? await DB.prepare('SELECT statut FROM partenaires WHERE id = ?').bind(id).first() : null;
