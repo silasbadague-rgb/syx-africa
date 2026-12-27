@@ -3379,6 +3379,7 @@ mark.sx-m{background:#fbe3a8;color:inherit;border-radius:3px;padding:0 .14em;box
 {
 const NOM = "SYX Africa";          /* nom du site : changez-le ici seulement */
 const MAJ = ["18 décembre 2026", "18 December 2026"]; /* recalculée par majAuto() d'après les contenus */
+let JOUR_SERVEUR = ''; /* jour donné par le serveur, si l'horloge de l'appareil est en retard */
 let MAJ_MIN = ''; /* date saisie à la main dans data/site.json : sert de minimum */
 
 const PAGES = [
@@ -5359,7 +5360,7 @@ const drawFoot = () => {
    des bourses) ou saisie à la main dans data/site.json. Jamais une date à venir, et rien n'avance si rien n'a été ajouté. */
 const isoFr = s => { const m = /(\d{1,2})(?:er)?\s+(\S+)\s+(\d{4})/.exec(s || ''); if (!m) return ''; const mo = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'].indexOf(m[2].toLowerCase()) + 1; return mo ? `${m[3]}-${String(mo).padStart(2, '0')}-${m[1].padStart(2, '0')}` : ''; };
 const majAuto = () => {
-  const auj = jourIso();
+  const auj = [jourIso(), JOUR_SERVEUR].sort()[1];
   const ds = [MAJ_MIN, ...[...OFFRES, ...AGRIOPP].flatMap(x => [x.add, x.v]), ...NEWS.map(x => x[8]), ...BOURSES.map(b => b.pv && b.pv[0])].filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d || '') && d <= auj).sort();
   if (!ds.length) return;
   const d = new Date(ds[ds.length - 1] + 'T12:00:00'), o = {day: 'numeric', month: 'long', year: 'numeric'};
@@ -6703,7 +6704,7 @@ const applyData = d => {
 };
 const loadData = () => {
   const names = ['bourses', 'formations', 'concours', 'employeurs', 'emplois', 'offres', 'agriculture', 'actualites', 'citations', 'gagnants', 'temoignages', 'site', 'ambassadeurs', 'lexique-actualites', 'lexique-reglages'];
-  return Promise.all(names.map(n => fetch('data/' + n + '.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).catch(() => null)))
+  return Promise.all(names.map(n => fetch('data/' + n + '.json', {cache: 'no-cache'}).then(r => { const t = Date.parse(r.headers.get('date') || ''); if (!isNaN(t) && jourIso(new Date(t)) > JOUR_SERVEUR) JOUR_SERVEUR = jourIso(new Date(t)); return r.ok ? r.json() : null; }).catch(() => null)))
     .then(rs => { const d = {}; rs.forEach((r, i) => { if (r) d[names[i]] = (names[i] === 'site' || names[i] === 'ambassadeurs' || names[i] === 'lexique-reglages') ? r : r.liste; }); if (Object.keys(d).length) applyData(d); if (!d.bourses) { dataOk = true; try { drawBourses(); } catch (e) {} } });
 };
 drawTem();

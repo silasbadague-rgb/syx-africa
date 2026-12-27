@@ -312,8 +312,12 @@ const cat = k => t(...(CATS[k] || CATS.autre));
 const refCode = () => { try { const o = JSON.parse(localStorage.getItem('syx-ref') || 'null'); return o && Date.now() - o.t < 90 * 864e5 ? o.c : ''; } catch (e) { return ''; } };
 { const r = new URLSearchParams(location.search).get('ref'); if (r && /^[A-Za-z0-9-]{3,32}$/.test(r)) try { localStorage.setItem('syx-ref', JSON.stringify({c: r.toUpperCase(), t: Date.now()})); } catch (e) {} }
 
+/* Le jour vient de l'heure du serveur, lue dans chaque réponse, au cas où l'horloge de l'appareil est mal réglée ; le fuseau reste celui de l'appareil */
+let DECAL = 0;
+const maintenant = () => new Date(Date.now() + DECAL);
 const api = async (path, body) => {
   const r = await fetch('../api/' + path, body === undefined ? {credentials: 'same-origin', cache: 'no-store'} : {method: 'POST', credentials: 'same-origin', headers: {'content-type': 'application/json'}, body: JSON.stringify(body)});
+  { const e = Date.parse(r.headers.get('date') || '') - Date.now(); if (!isNaN(e)) DECAL = Math.abs(e) < 12e4 ? 0 : e; }
   let j = {}; try { j = await r.json(); } catch (e) {}
   return {s: r.status, j};
 };
@@ -370,7 +374,7 @@ const bindLogin = () => SYXConnexion.monter($('#cx'), CX);
    et recopiées sur le compte pour les retrouver sur tous ses appareils. */
 const store = {get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }};
 const favs = () => store.get('syx-fav', []), apps = () => store.get('syx-apps', []), steps = () => store.get('syx-steps', {}), alerte = () => store.get('syx-alerte-profil', null);
-const jourIso = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; // jour à l'heure de l'appareil : il change à minuit chez la personne, pas à minuit UTC
+const jourIso = (d = maintenant()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; // jour à l'heure de l'appareil : il change à minuit chez la personne, pas à minuit UTC
 const isoToday = () => jourIso();
 const daysLeft = iso => Math.round((new Date(iso + 'T00:00:00') - new Date(isoToday() + 'T00:00:00')) / 864e5);
 const fmtIso = iso => new Date(iso + 'T12:00:00').toLocaleDateString(lang === 'en' ? 'en-GB' : 'fr-FR', {day: 'numeric', month: 'long', year: 'numeric'});
@@ -559,7 +563,7 @@ function paneAccueil() {
     $('#pane').innerHTML = `
     ${fresh ? `<div class="welcome">${ico('check', 22)}<div><b>${t('Votre compte est créé. Bienvenue dans votre espace !', 'Your account is ready. Welcome to your space!')}</b><br>${t('Tout se passe ici : vos opportunités, vos candidatures et vos alertes. Le menu vous emmène dans chaque partie.', 'Everything happens here: your opportunities, applications and alerts. The menu takes you to each part.')}</div></div>` : ''}
     ${c.mot_de_passe && c.telephone ? '' : `<div class="card posteb"><div style="flex:1"><b>${c.mot_de_passe ? t('Ajoutez votre numéro de téléphone', 'Add your phone number') : t('Choisissez votre mot de passe', 'Choose your password')}</b><span class="sm muted">${c.mot_de_passe ? t('Vous pourrez aussi vous connecter avec lui.', 'You will also be able to sign in with it.') : t('La connexion se fait maintenant avec un mot de passe. Choisissez le vôtre pour pouvoir revenir.', 'Signing in now uses a password. Choose yours so you can come back.')}</span></div><button class="btn gold" data-go="parametres">${c.mot_de_passe ? t('Ajouter', 'Add') : t('Choisir', 'Choose')}</button></div>`}
-    <section class="hero"><div><p class="kick">${new Date().toLocaleDateString(lang === 'en' ? 'en-GB' : 'fr-FR', {weekday: 'long', day: 'numeric', month: 'long'})}</p><h1>${t('Bonjour', 'Hello')} ${esc(c.prenom)}</h1>
+    <section class="hero"><div><p class="kick">${maintenant().toLocaleDateString(lang === 'en' ? 'en-GB' : 'fr-FR', {weekday: 'long', day: 'numeric', month: 'long'})}</p><h1>${t('Bonjour', 'Hello')} ${esc(c.prenom)}</h1>
       <p>${next ? t(`Prochaine échéance : <b>${esc(next.n)}</b>, ${inDays(daysLeft(next.dl))}.`, `Next deadline: <b>${esc(next.n)}</b>, ${inDays(daysLeft(next.dl))}.`) : t('Aucune échéance proche. C’est le bon moment pour repérer de nouvelles opportunités.', 'No deadline coming up. A good time to spot new opportunities.')}</p>
       <div class="hbtn"><button class="btn gold" data-go="pour-vous">${ico('spark', 18)} ${t('Voir mes opportunités', 'See my opportunities')}</button><button class="btn line" data-go="candidatures">${t('Mes candidatures', 'My applications')}</button></div></div>
       ${done < start.length ? `<div class="ring" style="--p:${done / start.length * 100}"><b>${Math.round(done / start.length * 100)}%</b><span>${t('profil prêt', 'set up')}</span></div>` : ''}</section>
@@ -980,7 +984,7 @@ const POSTE_TXT = {
   ambassadeurs: ['Animez le programme Ambassadeurs : candidatures, actions déclarées et classement.', 'Run the Ambassador programme: applications, declared actions and ranking.'],
   moderation: ['Protégez les jeunes : vérifiez les offres des organisations, les signalements et les offres en ligne douteuses.', 'Protect young people: check organisations’ offers, visitor reports and suspicious live offers.']
 };
-const plusDays = n => { const d = new Date(); d.setDate(d.getDate() + n); return jourIso(d); };
+const plusDays = n => { const d = maintenant(); d.setDate(d.getDate() + n); return jourIso(d); };
 const dShort = iso => new Date(String(iso).slice(0, 10) + 'T12:00:00').toLocaleDateString(lang === 'en' ? 'en-GB' : 'fr-FR', {day: 'numeric', month: 'short', year: 'numeric'});
 const nameOf = x => x.nom_fr || x.nom || x.titre_fr || x.prenom || x.texte_fr || '—';
 const kpi = (n, l, hl) => `<div class="${hl ? 'hl' : ''}"><b>${nf(n)}</b><span>${l}</span></div>`;

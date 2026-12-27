@@ -827,7 +827,18 @@ const edit = (col, file) => `contenus.html#/collections/${col}/entries/${file ||
 const nf = n => new Intl.NumberFormat('fr-FR').format(n);
 const plural = (n, one, many) => `${nf(n)} ${n > 1 ? many : one}`;
 
-let TODAY = new Date(); TODAY.setHours(0, 0, 0, 0); // avancé à minuit par jourSuivant()
+/* L'heure de l'espace : celle du serveur, au fuseau de Douala (UTC+1 toute l'année), et non celle de l'appareil, dont l'horloge
+   ou le fuseau peut être mal réglé. DECAL est l'écart mesuré ; sans réponse du serveur, on garde l'heure de l'appareil. */
+let DECAL = 0, HEURE = false;
+const ici = ms => { const d = new Date(ms); return new Date(ms + (60 + d.getTimezoneOffset()) * 6e4); }; // se lit avec getHours(), getDate()…
+const maintenant = () => ici(Date.now() + DECAL);
+// HEAD : le service worker laisse passer ces demandes, la date reçue est donc toujours celle du serveur
+const lireHeure = () => fetch('../data/site.json', {method: 'HEAD', cache: 'no-store', signal: AbortSignal.timeout(4000)}).then(r => {
+  const t = Date.parse(r.headers.get('date') || ''); if (!r.ok || isNaN(t)) return;
+  const e = t - Date.now(), avant = DECAL; DECAL = Math.abs(e) < 12e4 ? 0 : e; // moins de 2 minutes d'écart : l'horloge est bonne
+  if (Math.abs(DECAL - avant) > 6e5 && CONTENUS.site) render(CONTENUS);
+}).catch(() => {}).then(() => { HEURE = true; jourSuivant(); });
+let TODAY = maintenant(); TODAY.setHours(0, 0, 0, 0); // avancé à minuit par jourSuivant()
 const parse = s => { if (!s || !/^\d{4}-\d{2}-\d{2}/.test(s)) return null; const d = new Date(s.slice(0, 10) + 'T00:00:00'); return isNaN(d) ? null : d; };
 const days = d => Math.round((d - TODAY) / 864e5);
 const fmtD = (d, o = {day: 'numeric', month: 'long', year: 'numeric'}) => d.toLocaleDateString('fr-FR', o);
@@ -848,7 +859,7 @@ async function actualiser(b, ...lectures) {
   b.disabled = true; b.classList.add('tourne'); dire('Actualisation…');
   const [ok] = await Promise.all([Promise.all(lectures.map(f => Promise.resolve(f(true)).catch(() => false))).then(a => a.every(Boolean)), new Promise(z => setTimeout(z, 500))]);
   b.disabled = false; b.classList.remove('tourne');
-  dire(ok ? `À jour à ${new Date().toLocaleTimeString('fr-FR', {hour: '2-digit', minute: '2-digit', second: '2-digit'})}` : 'Échec, réessayer');
+  dire(ok ? `À jour à ${maintenant().toLocaleTimeString('fr-FR', {hour: '2-digit', minute: '2-digit', second: '2-digit'})}` : 'Échec, réessayer');
   clearTimeout(b._t); if (ok) b._t = setTimeout(() => dire('Actualiser'), 6000);
 }
 
@@ -897,9 +908,10 @@ const navCntSet = (cle, n) => { CNTS[cle] = n || 0; const tab = VUES[cle].tab;
 
 /* En-tête */
 function entete() {
-  const n = new Date(), h = n.getHours(), dire = (el, t) => { if (el.textContent !== t) el.textContent = t; };
+  if (!HEURE) return; // on attend l'heure du serveur (4 secondes au plus)
+  const n = maintenant(), h = n.getHours(), dire = (el, t) => { if (el.textContent !== t) el.textContent = t; };
   dire($('#hello'), (h < 5 ? 'Bonne nuit' : h < 18 ? 'Bonjour' : 'Bonsoir') + ', Silas');
-  dire($('#today'), fmtD(n, {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'}));
+  dire($('#today'), fmtD(n, {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'}) + ' · ' + n.toLocaleTimeString('fr-FR', {hour: '2-digit', minute: '2-digit'}));
 }
 entete();
 
@@ -911,16 +923,18 @@ const lireContenus = () => Promise.all(FILES.map(f => fetch(`../data/${f}.json`,
   .then(rs => { const D = {}; FILES.forEach((f, i) => D[f] = rs[i] || CONTENUS[f] || null); CONTENUS = D; render(D); });
 lireContenus();
 
-/* Page restée ouverte : à minuit (heure de l'appareil), la date change toute seule et les échéances sont recalculées.
+/* Page restée ouverte : à minuit (heure de Douala), la date change toute seule et les échéances sont recalculées.
    Même chose au retour sur une page mise en veille par le téléphone. */
 function jourSuivant() {
   entete();
-  const j = new Date(); j.setHours(0, 0, 0, 0); if (+j === +TODAY) return;
+  const j = maintenant(); j.setHours(0, 0, 0, 0); if (+j === +TODAY) return;
   TODAY = j; todayIso = isoD(j); lireContenus();
 }
+lireHeure();
 setInterval(jourSuivant, 1000);
-document.addEventListener('visibilitychange', () => { if (!document.hidden) jourSuivant(); });
-window.addEventListener('pageshow', jourSuivant);
+setInterval(lireHeure, 3e5); // l'horloge de l'appareil a pu être corrigée entre-temps
+document.addEventListener('visibilitychange', () => { if (!document.hidden) lireHeure(); });
+window.addEventListener('pageshow', e => { if (e.persisted) lireHeure(); });
 
 document.addEventListener('click', e => {
   const b = e.target.closest('.more'); if (!b) return;
@@ -957,6 +971,7 @@ function render(D) {
   $('#lastup').innerHTML = siteUp
     ? `Dernier contenu daté ajouté au site : ${ago(-days(siteUp))}${days(siteUp) >= -1 ? `, le ${esc(fmtD(siteUp))}` : ` (${esc(fmtD(siteUp))})`}.${lastNews ? ` Dernière actualité publiée ${ago(-days(lastNews))}.` : ''}`
     : 'Voici l\'état de votre site aujourd\'hui.';
+  if (Math.abs(DECAL) > 6e5) $('#lastup').innerHTML += `<br><b>L'horloge de cet appareil est ${DECAL > 0 ? 'en retard' : 'en avance'} (${esc(new Date().toLocaleString('fr-FR', {day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit'}))}).</b> La date ci-dessus vient du serveur et reste juste.`;
 
   /* Échéances */
   const deadlines = [];
@@ -1058,7 +1073,7 @@ function render(D) {
       ['citations', 'Citations du jour', 'i-quote', L(D, 'citations').length, 'Une citation différente chaque jour.'],
       ['temoignages', 'Témoignages', 'i-msg', L(D, 'temoignages').length, 'Témoignages réels, avec accord.'],
       ['gagnants', 'Lettres et CV gagnants', 'i-trophy', L(D, 'gagnants').length, 'Documents anonymisés, avec accord écrit.'],
-      ['sponsors', 'Sponsors et partenaires', 'i-trophy', ((D.sponsors && D.sponsors.liste) || []).filter(x => x.actif !== false && (!x.fin || x.fin >= new Date().toISOString().slice(0, 10))).length, 'Logos, liens, niveaux et dates de fin. Offres de la page « Devenir sponsor ».'],
+      ['sponsors', 'Sponsors et partenaires', 'i-trophy', ((D.sponsors && D.sponsors.liste) || []).filter(x => x.actif !== false && (!x.fin || x.fin >= todayIso)).length, 'Logos, liens, niveaux et dates de fin. Offres de la page « Devenir sponsor ».'],
       ['premium', 'Abonnement Premium', 'i-gear', null, `Formules, prix et paiement. Mode actuel : ${({preinscription: 'préinscription, aucun paiement', lien: 'lien de paiement', manuel: 'numéro marchand'})[(D.premium && D.premium.paiement && D.premium.paiement.mode) || 'preinscription'] || 'préinscription'}.`],
       ['site', 'Réglages du site', 'i-gear', null, 'Date de mise à jour, barème des ambassadeurs.']]]
   ];
@@ -1412,7 +1427,7 @@ function mAttEq() {
   let misTouched = false;
   const form = () => { const c = E.find(x => x.compte_id === +$('#aq-c').value) || {}, k = $('#aq-p').value;
     return {numero: 'SYX-EQ-' + new Date().getFullYear() + '-APERCU', code: 'APERCU', nom: fullName(c) || 'Prénom Nom', poste: k, poste_label: $('#aq-pl').value.trim() || (k ? P[k].label : 'Fonction'),
-      engagement: $('#aq-g').value, debut: $('#aq-d').value || isoDay(new Date()), fin: $('#aq-en').checked ? '' : $('#aq-fi').value, missions: $('#aq-m').value.trim(), lieu: $('#aq-l').value.trim(), date: isoDay(new Date())}; };
+      engagement: $('#aq-g').value, debut: $('#aq-d').value || isoDay(maintenant()), fin: $('#aq-en').checked ? '' : $('#aq-fi').value, missions: $('#aq-m').value.trim(), lieu: $('#aq-l').value.trim(), date: isoDay(maintenant())}; };
   const show = () => { const x = AEQ_VIEW && A.find(z => z.id === AEQ_VIEW);
     $('#aq-vt').textContent = x ? `Attestation ${x.numero} · ${fullName(x)}` : 'Aperçu';
     $('#aq-back').hidden = $('#aq-vp').hidden = !x;
@@ -1464,8 +1479,8 @@ const natOpts = () => NAT.map(cc => [cc, natNom(cc)]).sort((a, b) => a[1].locale
 function mCarteEq() {
   const E = MEM.equipe || [], K = MEM.cartes_equipe || [], P = MEM.postes || {}, CE = window.SYXCarteEquipe;
   if (!CE) { $('#mpane').innerHTML = '<div class="card empty" style="padding:22px">Le modèle de carte n\'a pas pu se charger. Actualisez la page.</div>'; return; }
-  const plusAn = iso => { const d = new Date((iso || isoDay(new Date())) + 'T12:00:00'); d.setFullYear(d.getFullYear() + 1); return isoDay(d); };
-  const today = isoDay(new Date());
+  const plusAn = iso => { const d = new Date((iso || isoDay(maintenant())) + 'T12:00:00'); d.setFullYear(d.getFullYear() + 1); return isoDay(d); };
+  const today = isoDay(maintenant());
   const etat = x => x.annulee ? `<span class="pill bad">annulée</span> <span class="sm muted">${esc(x.motif || '')}</span>` : x.jusqu_au < today ? '<span class="pill warn">expirée</span>' : '<span class="pill ok">valable</span>';
   $('#mpane').innerHTML = `<form class="card mc" id="cq-f"><h3>Délivrer une carte de membre</h3>
       <p class="meta">Même logique que les attestations : choisissez la personne, vérifiez le poste et la validité, regardez l'aperçu, puis délivrez. La fonction écrite sur la carte se remplit depuis son poste, et vous pouvez la modifier juste avant de délivrer. La personne reçoit un e-mail et retrouve sa carte dans son espace privé, rubrique « Mes documents », où elle ajoute sa photo et la télécharge en image. Une nouvelle carte remplace la précédente.</p>
@@ -1540,9 +1555,9 @@ const PSTAT = {preinscrit: ['Préinscrit', 'warn'], actif: ['Actif', 'ok'], expi
 const FORMULES = {relecture: 'Relecture seule', mois: 'Un mois', candidature: 'Une candidature', annee: 'Une année'};
 const money = n => `${nf(Math.round(n || 0))} FCFA`;
 const isoD = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-let todayIso = isoD(new Date()); // avancé à minuit par jourSuivant()
-const hm = ms => new Date(ms).toLocaleTimeString('fr-FR', {hour: '2-digit', minute: '2-digit'});
-const when = ms => { const d = new Date(ms), t = new Date(); t.setHours(0, 0, 0, 0); const n = Math.round((t - new Date(d.getFullYear(), d.getMonth(), d.getDate())) / 864e5);
+let todayIso = isoD(maintenant()); // avancé à minuit par jourSuivant()
+const hm = ms => ici(ms).toLocaleTimeString('fr-FR', {hour: '2-digit', minute: '2-digit'});
+const when = ms => { const d = ici(ms), t = maintenant(); t.setHours(0, 0, 0, 0); const n = Math.round((t - new Date(d.getFullYear(), d.getMonth(), d.getDate())) / 864e5);
   return n === 0 ? `aujourd'hui, ${hm(ms)}` : n === 1 ? `hier, ${hm(ms)}` : fmtD(d, {day: 'numeric', month: 'short'}) + `, ${hm(ms)}`; };
 const pfetch = (body) => fetch('../api/admin/pilotage', body ? {method: 'POST', headers: {'content-type': 'application/json', 'x-cle-admin': getKey()}, body: JSON.stringify(body)} : {headers: {'x-cle-admin': getKey()}, cache: 'no-store'})
   .then(r => r.json().then(j => [r.status, j]).catch(() => [r.status, {etat: r.status === 404 ? 'absent' : 'erreur'}]));
@@ -1603,7 +1618,7 @@ function drawJour() {
 const sponsorsEnding = (n) => ((SPONS && SPONS.liste) || []).filter(s => s.actif !== false && parse(s.fin) && days(parse(s.fin)) >= 0 && days(parse(s.fin)) <= n);
 
 /* Croissance : 12 semaines, 3 mesures dans 3 petits graphiques (une seule échelle chacun) */
-function weeks(n) { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - (d.getDay() + 6) % 7); const out = [];
+function weeks(n) { const d = maintenant(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - (d.getDay() + 6) % 7); const out = [];
   for (let i = n - 1; i >= 0; i--) { const x = new Date(d); x.setDate(d.getDate() - 7 * i); out.push(isoD(x)); } return out; }
 function wkChart(title, ic, rows, unit, color) {
   const W = weeks(12), m = new Map(rows.map(r => [r.semaine, r.n])), v = W.map(w => m.get(w) || 0), max = Math.max(1, ...v);
@@ -1643,7 +1658,7 @@ function drawEvo() {
 }
 
 /* Revenus */
-function months(n) { const d = new Date(); d.setDate(1); const o = []; for (let i = n - 1; i >= 0; i--) { const x = new Date(d.getFullYear(), d.getMonth() - i, 1); o.push(isoD(x).slice(0, 7)); } return o; }
+function months(n) { const d = maintenant(); d.setDate(1); const o = []; for (let i = n - 1; i >= 0; i--) { const x = new Date(d.getFullYear(), d.getMonth() - i, 1); o.push(isoD(x).slice(0, 7)); } return o; }
 const moisL = (m, o = {month: 'short'}) => new Date(m + '-01T00:00:00').toLocaleDateString('fr-FR', o).replace('.', '');
 function drawRev() {
   const R = PIL.revenus, byM = PIL.revenusParMois, Ms = months(12), cm = Ms[11], pm = Ms[10];
@@ -1693,7 +1708,7 @@ function drawRev() {
     if (b.dataset.px && confirm('Supprimer cet abonné ?')) psave({quoi: 'premium-suppr', id: +b.dataset.px}, 'Abonné supprimé.');
     if (b.dataset.pe) { const x = PIL.premium.find(z => z.id === +b.dataset.pe); psave({...x, quoi: 'premium', statut: 'expire', fin: todayIso}, 'Abonnement terminé.'); }
     if (b.dataset.pa) { const x = PIL.premium.find(z => z.id === +b.dataset.pa), f = prices[x.formule] || {};
-      const dur = {mois: 1, annee: 12, candidature: 3}[x.formule] || 1, end = new Date(); end.setMonth(end.getMonth() + dur);
+      const dur = {mois: 1, annee: 12, candidature: 3}[x.formule] || 1, end = maintenant(); end.setMonth(end.getMonth() + dur);
       const m = prompt(`Montant reçu de ${x.nom} (FCFA) :`, f.prix || ''); if (m === null) return;
       if (await psave({...x, quoi: 'premium', statut: 'actif', debut: todayIso, fin: isoD(end)}) && Number(m) > 0)
         psave({quoi: 'revenu', jour: todayIso, source: 'premium', libelle: `Premium${FORMULES[x.formule] ? ' (' + FORMULES[x.formule].toLowerCase() + ')' : ''} : ${x.nom}`, montant: Number(m)}, 'Abonnement activé et encaissement noté.'); }
