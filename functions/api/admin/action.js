@@ -9,6 +9,7 @@
 //  proposition   publier ou refuser une proposition de modification
 //  signalement   clore un signalement d'offre (traité : l'offre a été corrigée ou retirée ; classé : sans suite)
 //  avis_site     publier l'avis d'un visiteur dans les témoignages (seulement avec son accord), le garder sans le publier, ou l'effacer
+//  participation accepter ou refuser un mentor, publier un témoignage, classer une opportunité proposée, ou effacer l'envoi
 //  supprimer     supprimer définitivement un ou plusieurs comptes (membre, organisation, ambassadeur) et tout ce qui s'y rattache
 
 import {ensureOrg} from '../organisation/_org.js';
@@ -324,6 +325,55 @@ export async function onRequestPost({request, env}) {
           await J('Avis publié', `${a.prenom} · n° ${a.id}`);
           return json({ok: true, url});
         } catch (e) { return json({erreur: 'publication', detail: e.message}, 502); }
+      }
+      break;
+    }
+    case 'participation': {
+      const p = await DB.prepare('SELECT * FROM participations WHERE id = ?').bind(b.id).first();
+      if (!p) return json({erreur: 'introuvable'}, 404);
+      const d = JSON.parse(p.donnees), nom = d.nom && p.type === 'mentor' ? d.nom : d.prenom || d.titre;
+      const statut = (st, m = msg) => DB.prepare('UPDATE participations SET statut = ?, message = ?, decide_le = ? WHERE id = ?').bind(st, m || null, t, p.id).run();
+      if (b.decision === 'effacer') {
+        await DB.prepare('DELETE FROM participations WHERE id = ?').bind(p.id).run();
+        await J('Envoi effacé', `${p.type} · n° ${p.id}`);
+        return json({ok: true});
+      }
+      if (p.type === 'mentor' && p.statut === 'accepte' && b.decision === 'retirer') {
+        await statut('retire'); await J('Mentor retiré', nom);
+        return json({ok: true});
+      }
+      if (p.statut !== 'nouveau') return json({erreur: 'introuvable'}, 404);
+      if (p.type === 'mentor' && (b.decision === 'accepter' || b.decision === 'refuser')) {
+        const oui = b.decision === 'accepter';
+        // Des mineurs utilisent le site : pas d'accord sans vérification déclarée de l'identité et du parcours
+        if (oui && b.verifie !== true) return json({erreur: 'a-verifier', detail: 'cochez d\'abord la vérification de l\'identité et du parcours'}, 400);
+        await statut(oui ? 'accepte' : 'refuse');
+        await J(oui ? 'Mentor accepté' : 'Mentor refusé', nom);
+        const c = {email: p.email, langue: p.langue, prenom: d.nom};
+        const envoye = p.email ? await (oui ? ecrire(c,
+          {sujet: 'Votre candidature de mentor est acceptée', titre: 'Bienvenue parmi les mentors', blocs: ['Merci pour votre candidature. Nous avons le plaisir de vous annoncer qu’elle est acceptée.', msg, 'Nous vous écrirons lorsqu’un jeune aura besoin de votre aide. Vos coordonnées restent privées.', {avis: 'Pour rappel, un mentor ne demande jamais d’argent ni de service en échange de son aide.'}]},
+          {sujet: 'Your mentor application has been accepted', titre: 'Welcome to our mentors', blocs: ['Thank you for your application. We are pleased to tell you that it has been accepted.', msg, 'We will write to you when a young person needs your help. Your contact details stay private.', {avis: 'As a reminder, a mentor never asks for money or favours in return for their help.'}]})
+          : ecrire(c,
+          {sujet: 'Votre candidature de mentor', titre: 'Merci pour votre candidature', blocs: ['Merci sincèrement pour votre candidature et pour l’intérêt que vous portez aux jeunes. Après examen, nous ne pouvons pas la retenir pour le moment.', msg]},
+          {sujet: 'Your mentor application', titre: 'Thank you for your application', blocs: ['Thank you sincerely for your application and for your interest in young people. After careful review, we are unable to accept it at this time.', msg]})).catch(() => false) : false;
+        return json({ok: true, envoye: !!envoye});
+      }
+      if (p.type === 'temoignage' && b.decision === 'publier') {
+        if (b.verifie !== true) return json({erreur: 'a-verifier', detail: 'cochez d\'abord la vérification de la réussite'}, 400);
+        if (!canPublish(env)) return json({erreur: 'sans-github'}, 503);
+        const texte = cleanLong(b.texte, 3500), conseil = cleanLong(b.conseil, 800), en = p.langue === 'en';
+        if (!texte) return json({erreur: 'champs'}, 400);
+        const annee = /^20\d{2}$/.test(String(b.annee || '')) ? Number(b.annee) : null;
+        const fiche = {prenom: d.anonyme ? 'Anonyme' : d.prenom, pays: d.pays, programme: d.quoi, ...(annee ? {annee} : {}), texte_fr: texte, ...(en ? {texte_en: texte} : {}), ...(conseil ? {conseil_fr: conseil, ...(en ? {conseil_en: conseil} : {})} : {})};
+        try {
+          const url = await publishChange(env, 'data/temoignages.json', x => { if (!Array.isArray(x.liste)) x.liste = []; x.liste.unshift(fiche); }, 'Témoignages : parcours vérifié et validé par le fondateur');
+          await statut('publie'); await J('Témoignage publié', fiche.prenom);
+          return json({ok: true, url});
+        } catch (e) { return json({erreur: 'publication', detail: e.message}, 502); }
+      }
+      if (p.type !== 'mentor' && (b.decision === 'traiter' || b.decision === 'classer')) {
+        await statut(b.decision === 'traiter' ? 'traite' : 'classe'); await J(b.decision === 'traiter' ? 'Opportunité ajoutée' : 'Envoi classé', nom);
+        return json({ok: true});
       }
       break;
     }

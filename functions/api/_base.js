@@ -92,6 +92,11 @@ const SCHEMA = [
     id INTEGER PRIMARY KEY AUTOINCREMENT, prenom TEXT NOT NULL, pays TEXT NOT NULL, texte TEXT NOT NULL, langue TEXT, accord INTEGER NOT NULL DEFAULT 0,
     visiteur TEXT, statut TEXT NOT NULL DEFAULT 'nouveau', cree_le INTEGER NOT NULL, decide_le INTEGER)`,
   'CREATE INDEX IF NOT EXISTS avis_site_statut ON avis_site (statut, cree_le)',
+  // Page Participer : candidatures de mentors, témoignages et opportunités proposées. donnees : le formulaire nettoyé (JSON)
+  `CREATE TABLE IF NOT EXISTS participations (
+    id INTEGER PRIMARY KEY AUTOINCREMENT, type TEXT NOT NULL, donnees TEXT NOT NULL, email TEXT, telephone TEXT, langue TEXT,
+    visiteur TEXT, statut TEXT NOT NULL DEFAULT 'nouveau', message TEXT, cree_le INTEGER NOT NULL, decide_le INTEGER)`,
+  'CREATE INDEX IF NOT EXISTS participations_type ON participations (type, statut, cree_le)',
   // Pilotage : argent encaissé, abonnés Premium, partenaires, journal d'activité, réglages
   `CREATE TABLE IF NOT EXISTS revenus (
     id INTEGER PRIMARY KEY AUTOINCREMENT, jour TEXT NOT NULL, source TEXT NOT NULL, libelle TEXT NOT NULL,
