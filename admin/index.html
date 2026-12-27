@@ -189,21 +189,49 @@ html.dark .cc .top .ic{color:var(--gold)}
 .soon span{font-size:13px;color:var(--soft)}
 
 /* Carnet */
-.nb{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}
+.nb{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
 .nb>*,.amb>*,.charts>*{min-width:0}
 .todo-f input{min-width:0}
 .nb .card{padding:18px}
 .todo-f{display:flex;gap:8px;margin:12px 0}
-.todo-f input,.notes{flex:1;font:inherit;color:inherit;background:var(--tint);border:1px solid var(--rule);border-radius:12px;padding:10px 12px}
-.todo-f input:focus,.notes:focus{outline:2px solid var(--gold);outline-offset:1px}
-.todos{list-style:none;margin:0;padding:0;display:grid;gap:4px}
-.todos li{display:flex;align-items:center;gap:10px;padding:8px 6px;border-radius:10px}
+.todo-f input,.nbloc input,.nbloc textarea{flex:1;font:inherit;color:inherit;background:var(--tint);border:1px solid var(--rule);border-radius:12px;padding:10px 12px}
+.todo-f input:focus,.nbloc input:focus,.nbloc textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
+.nb-h{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.nb-h h3{font-size:18px}
+.nb .btn{padding:8px 14px}
+.defile{max-height:430px;overflow-y:auto;padding-right:8px}
+.defile::-webkit-scrollbar{width:10px}
+.defile::-webkit-scrollbar-track{background:var(--tint);border-radius:99px}
+.defile::-webkit-scrollbar-thumb{background:var(--soft);border-radius:99px;border:2px solid var(--tint)}
+@supports not selector(::-webkit-scrollbar){.defile{scrollbar-width:thin;scrollbar-color:var(--soft) var(--tint)}}
+.defile:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:10px}
+.todos,.nlist{list-style:none;margin:0;padding-left:0;display:grid;gap:4px}
+.todos li{display:flex;align-items:flex-start;gap:10px;padding:8px 6px;border-radius:10px}
 .todos li:hover{background:var(--tint)}
-.todos input{width:18px;height:18px;accent-color:var(--navy)}
+.todos input{width:18px;height:18px;margin:2px 0 0;flex:none;accent-color:var(--navy)}
+.todos div{min-width:0;flex:1;overflow-wrap:anywhere}
+.todos small,.nlist small{display:block;color:var(--soft);font-size:12px;margin-top:2px}
 .todos li.done span{text-decoration:line-through;color:var(--soft)}
-.todos button{margin-left:auto;border:0;background:none;color:var(--soft);cursor:pointer;opacity:0;font-size:18px}
-.todos li:hover button,.todos button:focus{opacity:1}
-.notes{width:100%;min-height:220px;resize:vertical;margin-top:12px;line-height:1.55}
+.todos button{border:0;background:none;color:var(--soft);cursor:pointer;font-size:20px;line-height:1;padding:4px 8px;border-radius:8px}
+.todos button:hover{color:var(--bad);background:var(--badbg)}
+.nbloc{display:grid;gap:8px;margin:12px 0;padding:12px;border:1px solid var(--rule);border-radius:14px}
+.nbloc input,.nbloc textarea{width:100%;min-width:0}
+.nbloc input{font-weight:650}
+.nbloc textarea{min-height:110px;resize:vertical;line-height:1.55}
+.nbloc>b{font-size:13px;color:var(--soft)}
+.nbloc .go{display:flex;flex-wrap:wrap;gap:8px}
+.nlist{gap:10px}
+.nlist li{border:1px solid var(--rule);border-left:3px solid var(--gold);border-radius:12px;padding:12px 14px;min-width:0}
+.nlist li.vide{border:0;padding:4px 0}
+.nlist b{display:block;overflow-wrap:anywhere;margin-bottom:2px}
+.nlist p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55}
+.nlist .go{display:flex;gap:14px;margin-top:6px}
+.lien{border:0;background:none;font:inherit;font-size:13px;font-weight:650;color:var(--info);cursor:pointer;padding:4px 0}
+.lien:hover{text-decoration:underline}
+.lien.sup{color:var(--bad)}
+.nb-m{font-size:13px;color:var(--soft);margin:10px 0 0}
+.nb-m:empty{display:none}
+.nb-m.err{color:var(--bad)}
 
 /* Liens */
 .links{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
@@ -369,7 +397,7 @@ html.dark .akpis .hl,html.dark .kpis .hl{background:var(--card);border-color:#2b
   .chk ul,.chk .fix{padding-left:16px}
 }
 @media (max-width:520px){.kpis{gap:10px}.kpi{padding:14px}.kpi b{font-size:26px}.soon{grid-template-columns:1fr}.hero{border-radius:18px}}
-@media print{.side,.topm,.hero .acts,.todo-f{display:none}.app{display:block}}
+@media print{.side,.topm,.hero .acts,.todo-f,.nbloc{display:none}.app{display:block}.defile{max-height:none}}
 @media (max-width:860px){
   .hero .acts{display:grid;grid-template-columns:1fr 1fr}
   .hero .acts .btn{justify-content:center;padding:10px 8px;font-size:13px}
@@ -690,14 +718,16 @@ html.dark .nav a.on{background:#18243d}
    <section class="blk" id="carnet">
     <div class="sh"><div><h2><span class="dot"></span>Mon carnet</h2><p>Vos tâches et vos idées. Elles restent dans ce navigateur, sur cet appareil, et ne sont jamais publiées.</p></div></div>
     <div class="nb">
-     <div class="card"><h3 style="font-size:18px">Tâches</h3>
+     <div class="card"><div class="nb-h"><h3>Tâches</h3><span class="muted sm" id="todo-c"></span></div>
       <form class="todo-f" id="todo-f"><input id="todo-i" placeholder="Ex. : relancer le partenariat avec…" maxlength="200" aria-label="Nouvelle tâche"><button class="btn gold" type="submit"><svg class="i"><use href="#i-plus"/></svg>Ajouter</button></form>
-      <ul class="todos" id="todos"></ul>
-      <p class="muted sm" id="todo-c"></p>
+      <ul class="todos defile" id="todos" tabindex="0" aria-label="Liste des tâches"></ul>
+      <p class="nb-m" id="todo-m" role="status"></p>
      </div>
-     <div class="card"><h3 style="font-size:18px">Notes et idées</h3>
-      <textarea class="notes" id="notes" placeholder="Idées d'articles, contacts à appeler, partenaires à démarcher…"></textarea>
-      <p class="muted sm" id="notes-s">Enregistré automatiquement.</p>
+     <div class="card"><div class="nb-h"><h3>Notes et idées</h3><button class="btn line" type="button" id="note-plus"><svg class="i"><use href="#i-plus"/></svg>Ajouter un bloc</button></div>
+      <div id="blocs"></div>
+      <p class="nb-m" id="note-m" role="status" style="margin:0 0 12px"></p>
+      <div class="nb-h" style="margin-bottom:8px"><b class="sm">Notes enregistrées</b><span class="muted sm" id="note-c"></span></div>
+      <ul class="nlist defile" id="nlist" tabindex="0" aria-label="Notes enregistrées"></ul>
      </div>
     </div>
    </section>
@@ -2060,25 +2090,109 @@ function enqExport(withContact) {
 loadEnq();
 
 /* Carnet personnel, gardé dans ce navigateur */
-const KT = 'syx-fondateur-taches', KN = 'syx-fondateur-notes';
+// Tâche : {t: texte, d: faite, c: enregistrée le, f: faite le}. Celles d'avant l'ajout des dates n'ont pas de « c ».
+const KT = 'syx-fondateur-taches', KN = 'syx-fondateur-notes', KN2 = 'syx-fondateur-notes2';
+const quand = t => { const d = new Date(t); return `${fmtD(d, {day: 'numeric', month: 'short', year: 'numeric'})} à ${d.getHours()} h ${String(d.getMinutes()).padStart(2, '0')}`; };
+const garder = (k, v, m) => {
+  try { localStorage.setItem(k, JSON.stringify(v)); return true; }
+  catch (e) { dire(m, 'Enregistrement impossible : la mémoire de ce navigateur est pleine ou bloquée. Copiez votre texte avant de quitter la page.', null, true); return false; }
+};
+// Message sous une liste, avec « Annuler » pendant 10 secondes après une suppression.
+const minuteurs = {};
+function dire(m, texte, annuler, err) {
+  const p = $(m); clearTimeout(minuteurs[m]); p.textContent = texte; p.classList.toggle('err', !!err);
+  if (annuler) { const b = document.createElement('button'); b.type = 'button'; b.className = 'lien'; b.textContent = 'Annuler'; b.onclick = () => { p.textContent = ''; annuler(); }; p.append(' ', b); }
+  if (!err) minuteurs[m] = setTimeout(() => { p.textContent = ''; }, 10000);
+}
+
 const getT = () => { try { return JSON.parse(localStorage.getItem(KT)) || []; } catch (e) { return []; } };
-const setT = t => { try { localStorage.setItem(KT, JSON.stringify(t)); } catch (e) {} drawT(); };
+const setT = t => { const ok = garder(KT, t, '#todo-m'); drawT(); return ok; };
 function drawT() {
   const t = getT();
-  $('#todos').innerHTML = t.length ? t.map((x, i) => `<li class="${x.d ? 'done' : ''}"><input type="checkbox" data-i="${i}" ${x.d ? 'checked' : ''} aria-label="Fait"><span>${esc(x.t)}</span><button data-x="${i}" aria-label="Supprimer">×</button></li>`).join('') : '<li class="muted">Aucune tâche pour le moment.</li>';
+  $('#todos').innerHTML = t.length ? t.map((x, i) => {
+    const dates = [x.c && `Enregistrée le ${quand(x.c)}`, x.d && x.f && `Faite le ${quand(x.f)}`].filter(Boolean).join(' · ');
+    return `<li class="${x.d ? 'done' : ''}"><input type="checkbox" data-i="${i}" ${x.d ? 'checked' : ''} aria-label="Fait : ${esc(x.t)}"><div><span>${esc(x.t)}</span><small>${dates || 'Date d\'enregistrement non connue'}</small></div><button type="button" data-x="${i}" aria-label="Supprimer : ${esc(x.t)}" title="Supprimer">×</button></li>`;
+  }).join('') : '<li class="muted">Aucune tâche pour le moment.</li>';
   const open = t.filter(x => !x.d).length;
-  $('#todo-c').textContent = t.length ? `${open} à faire, ${t.length - open} faite${t.length - open > 1 ? 's' : ''}.` : '';
+  $('#todo-c').textContent = t.length ? `${open} à faire, ${t.length - open} faite${t.length - open > 1 ? 's' : ''}` : '';
   navCntSet('carnet', open);
 }
-$('#todo-f').onsubmit = e => { e.preventDefault(); const v = $('#todo-i').value.trim(); if (!v) return; setT([{t: v, d: false}, ...getT()]); $('#todo-i').value = ''; };
+$('#todo-f').onsubmit = e => { e.preventDefault(); const v = $('#todo-i').value.trim(); if (!v) return; if (setT([{t: v, d: false, c: Date.now()}, ...getT()])) { $('#todo-i').value = ''; $('#todos').scrollTop = 0; } };
 $('#todos').onclick = e => {
-  const t = getT();
-  if (e.target.dataset.i != null) { t[+e.target.dataset.i].d = e.target.checked; t.sort((a, b) => a.d - b.d); setT(t); }
-  if (e.target.dataset.x != null) { t.splice(+e.target.dataset.x, 1); setT(t); }
+  const t = getT(), {i, x} = e.target.dataset;
+  if (i != null) { const k = t[+i]; k.d = e.target.checked; if (k.d) k.f = Date.now(); else delete k.f; t.sort((a, b) => a.d - b.d); setT(t); }
+  if (x != null) { const [k] = t.splice(+x, 1); if (setT(t)) dire('#todo-m', 'Tâche supprimée.', () => { const u = getT(); u.splice(+x, 0, k); setT(u); }); }
 };
 drawT();
-try { $('#notes').value = localStorage.getItem(KN) || ''; } catch (e) {}
-let nt; $('#notes').oninput = () => { clearTimeout(nt); $('#notes-s').textContent = 'Enregistrement…'; nt = setTimeout(() => { try { localStorage.setItem(KN, $('#notes').value); } catch (e) {} $('#notes-s').textContent = 'Enregistré automatiquement.'; }, 500); };
+
+// Notes : {notes: enregistrées, blocs: en cours de rédaction}. Un bloc avec « de » modifie la note qui porte cet identifiant.
+// L'ancienne zone de texte unique (KN) devient la première note ; elle reste en mémoire telle quelle, par sécurité.
+const nid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+function getN() {
+  let s = null, old = '';
+  try { s = JSON.parse(localStorage.getItem(KN2)); } catch (e) {}
+  if (!s) { try { old = (localStorage.getItem(KN) || '').trim(); } catch (e) {} s = {notes: old ? [{id: 'ancienne', x: old}] : [], blocs: []}; }
+  if (!s.blocs.length) s.blocs = [{id: 'b0'}];
+  return s;
+}
+const setN = s => garder(KN2, s, '#note-m');
+function drawBlocs(focus) {
+  const s = getN();
+  $('#blocs').innerHTML = s.blocs.map(b => `<form class="nbloc" data-b="${b.id}">${b.de ? '<b>Modifier la note</b>' : ''}
+    <input name="t" maxlength="120" placeholder="Titre (facultatif)" aria-label="Titre de la note" value="${esc(b.t)}">
+    <textarea name="x" placeholder="Idées d'articles, contacts à appeler, partenaires à démarcher…" aria-label="Texte de la note">
+${esc(b.x)}</textarea>
+    <div class="go"><button class="btn gold" type="submit">${ico('i-check')}Enregistrer</button>${b.de || s.blocs.length > 1 ? `<button class="btn line" type="button" data-fermer>${b.de ? 'Annuler' : 'Retirer ce bloc'}</button>` : ''}</div></form>`).join('');
+  if (focus) { const f = $(`[data-b="${focus}"]`); f.x.focus({preventScroll: true}); f.scrollIntoView({block: 'nearest'}); }
+}
+function drawN() {
+  const {notes} = getN();
+  $('#nlist').innerHTML = notes.length ? notes.map(n => `<li>${n.t ? `<b>${esc(n.t)}</b>` : ''}${n.x ? `<p>${esc(n.x)}</p>` : ''}
+    <small>${n.c ? `Enregistrée le ${quand(n.c)}` : 'Date d\'enregistrement non connue'}${n.m ? ` · Modifiée le ${quand(n.m)}` : ''}</small>
+    <div class="go"><button type="button" class="lien" data-nm="${n.id}">Modifier</button><button type="button" class="lien sup" data-nx="${n.id}">Supprimer</button></div></li>`).join('') : '<li class="vide muted">Aucune note enregistrée pour le moment.</li>';
+  $('#note-c').textContent = notes.length ? plural(notes.length, 'note', 'notes') : '';
+}
+// Le texte en cours est gardé à chaque frappe : fermer la page ne perd rien, même sans « Enregistrer ».
+$('#blocs').oninput = e => {
+  const f = e.target.closest('form'), s = getN(); let b = s.blocs.find(y => y.id === f.dataset.b);
+  if (!b) s.blocs.push(b = {id: f.dataset.b});
+  b.t = f.t.value; b.x = f.x.value; setN(s);
+};
+$('#blocs').onsubmit = e => {
+  e.preventDefault();
+  const f = e.target, s = getN(), t = f.t.value.trim(), x = f.x.value.trim(), b = s.blocs.find(y => y.id === f.dataset.b) || {};
+  if (!t && !x) { dire('#note-m', 'Écrivez votre note avant de l\'enregistrer.'); f.x.focus(); return; }
+  const n = b.de && s.notes.find(y => y.id === b.de);
+  if (n) { if (n.t !== t || n.x !== x) Object.assign(n, {t, x, m: Date.now()}); } else s.notes.unshift({id: nid(), t, x, c: Date.now()});
+  s.blocs = s.blocs.filter(y => y.id !== f.dataset.b);
+  if (!setN(s)) return; // le texte reste dans le bloc
+  drawBlocs(); drawN(); if (!n) $('#nlist').scrollTop = 0;
+  dire('#note-m', n ? 'Note modifiée.' : 'Note enregistrée.');
+};
+$('#blocs').onclick = e => {
+  if (!e.target.closest('[data-fermer]')) return;
+  const s = getN(), i = s.blocs.findIndex(y => y.id === e.target.closest('form').dataset.b), [b] = s.blocs.splice(i, 1);
+  if (!setN(s)) return;
+  drawBlocs();
+  if (b.t || b.x) dire('#note-m', b.de ? 'Modification abandonnée.' : 'Bloc retiré.', () => { const u = getN(); u.blocs.splice(i, 0, b); if (setN(u)) drawBlocs(b.id); });
+};
+$('#note-plus').onclick = () => { const s = getN(), b = {id: nid()}; s.blocs.push(b); if (setN(s)) drawBlocs(b.id); };
+$('#nlist').onclick = e => {
+  const {nm, nx} = e.target.dataset, s = getN();
+  if (nm) {
+    let b = s.blocs.find(y => y.de === nm);
+    if (!b) { const n = s.notes.find(y => y.id === nm); s.blocs = s.blocs.filter(y => y.t || y.x || y.de); s.blocs.unshift(b = {id: nid(), de: nm, t: n.t, x: n.x}); if (!setN(s)) return; }
+    drawBlocs(b.id);
+  }
+  if (nx) {
+    const i = s.notes.findIndex(y => y.id === nx), [n] = s.notes.splice(i, 1);
+    if (!setN(s)) return;
+    drawN(); dire('#note-m', 'Note supprimée.', () => { const u = getN(); u.notes.splice(i, 0, n); if (setN(u)) drawN(); });
+  }
+};
+drawBlocs(); drawN();
+// Carnet ouvert dans un autre onglet : on suit, sans toucher à un bloc en cours de frappe.
+addEventListener('storage', e => { if (e.key === KT) drawT(); if (e.key === KN2) { drawN(); if (!$('#blocs').contains(document.activeElement)) drawBlocs(); } });
 </script>
 <script src="visuels.js"></script>
 </body>
