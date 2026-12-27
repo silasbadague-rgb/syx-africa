@@ -6,7 +6,7 @@ from datetime import datetime, timezone
 
 CHAMPS = {'lien': "Voir l'appel officiel", 'lien_date_limite': 'Preuve de la date limite', 'pays_source': 'Source des pays'}
 ENTETES = {
-    'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36',
+    'User-Agent': 'Mozilla/5.0 (compatible; SYXAfrica-liens/1.0; +https://syxafrica.com)',
     'Accept': 'text/html,application/xhtml+xml,application/pdf;q=0.9,*/*;q=0.8',
     'Accept-Language': 'fr,en;q=0.8',
 }

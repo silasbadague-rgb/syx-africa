@@ -7,8 +7,9 @@ on:
   schedule:
     - cron: '20 5 * * *' # tous les jours à 5 h 20 UTC (6 h 20 à Yaoundé et N'Djamena)
   workflow_dispatch: {}
-  push:
-    branches: [controle-liens]
+  push: # et juste après chaque correction des bourses
+    branches: [main, controle-liens]
+    paths: ['data/bourses.json', 'outils/controle-liens.py', '.github/workflows/controle-liens.yml']
 
 permissions:
   contents: write
