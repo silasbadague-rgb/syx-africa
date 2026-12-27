@@ -11,269 +11,322 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@85..100,500..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400&display=swap">
 <style>
 :root{
-  --navy:#102653;--navy2:#0a1a3d;--gold:#DDA52B;--gold2:#b9851a;--goldsoft:#fbf3df;--blue:#2457c5;--bluesoft:#eaf1ff;
-  --ink:#14203a;--soft:#5d6880;--rule:#e3e7ef;--tint:#f5f7fb;--ok:#1e7a46;--bad:#b42318;
+  --navy:#102653;--gold:#DDA52B;--gold2:#8f6410;--terre:#c2532d;--blue:#2457c5;--ciel:#dfe9fb;--sable:#fbf5e6;
+  --ink:#14203a;--soft:#566079;--rule:#dde2eb;--tint:#f4f6fa;--ok:#1e7a46;--bad:#b42318;
   --disp:"Archivo","Arial Narrow",system-ui,sans-serif;--serif:"Source Serif 4",Georgia,"Times New Roman",serif;
 }
 *{box-sizing:border-box}
-html{background:#e9edf4}
-body{margin:0;color:var(--ink);font:14px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-h1,h2,h3{font-family:var(--disp);font-stretch:90%;margin:0;letter-spacing:-.01em;color:var(--navy)}
+html{background:#e4e8ef}
+body{margin:0;color:var(--ink);font:14px/1.5 var(--disp);-webkit-font-smoothing:antialiased;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--disp);color:var(--navy);text-wrap:balance}
 svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
 /* Barre d'outils (écran seulement) */
-.bar{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--rule);box-shadow:0 6px 18px -14px rgba(16,38,83,.4)}
+.bar{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--rule);box-shadow:0 6px 18px -14px rgba(16,38,83,.4);font-family:system-ui,sans-serif}
 .bar .in{max-width:900px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .bar a.back{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--soft);font-weight:650;font-size:14px}
 .bar a.back:hover{color:var(--navy)}
 .bar .sp{flex:1}
 .bar select{font:600 14px system-ui,sans-serif;color:var(--ink);border:1px solid var(--rule);border-radius:10px;padding:8px 10px;background:#fff}
+.bar label.ck{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;cursor:pointer}
+.bar label.ck input{width:17px;height:17px;accent-color:var(--navy);margin:0}
 .btn{display:inline-flex;align-items:center;gap:8px;border:1px solid transparent;border-radius:10px;padding:9px 14px;font:650 14px system-ui,sans-serif;cursor:pointer;text-decoration:none}
 .btn.pri{background:var(--navy);color:#fff}
 .btn.pri:hover{background:#1b3a7a}
 .btn.line{background:#fff;border-color:var(--rule);color:var(--ink)}
-.note{max-width:900px;margin:14px auto 0;padding:0 16px;font-size:13px;color:var(--soft)}
+.btn[hidden]{display:none}
+.note{max-width:900px;margin:14px auto 0;padding:0 16px;font:13px/1.5 system-ui,sans-serif;color:var(--soft)}
 .note b{color:var(--ink)}
 
-/* Feuilles A4 */
-.doc{max-width:900px;margin:14px auto 60px;padding:0 16px;display:grid;gap:18px}
-.sheet{background:#fff;width:100%;max-width:210mm;margin:0 auto;padding:18mm 17mm 16mm;box-shadow:0 1px 2px rgba(16,38,83,.06),0 20px 50px -24px rgba(16,38,83,.35);border-radius:4px;position:relative;overflow:hidden}
+/* Feuilles A4 : une feuille par chapitre */
+.doc{margin:16px auto 60px;padding:0 16px;display:grid;grid-template-columns:minmax(0,1fr);gap:20px;justify-items:center}
+.sheet{background:#fff;width:210mm;max-width:100%;min-height:297mm;padding:17mm 18mm 13mm;box-shadow:0 1px 2px rgba(16,38,83,.06),0 20px 50px -24px rgba(16,38,83,.35);display:flex;flex-direction:column;position:relative}
+.sheet.msg{min-height:0}
+.pied{margin-top:auto;padding-top:9mm;display:flex;justify-content:space-between;gap:16px;font-size:11.5px;color:var(--soft)}
+.pied b{color:var(--navy);font-weight:700}
 
 /* Couverture */
-.cover{min-height:297mm;display:flex;flex-direction:column;padding:0;color:#fff;background:var(--navy)}
-.cover .top{padding:20mm 18mm 0;display:flex;align-items:center;gap:14px}
-.cover .top img{width:52px;height:52px;background:#fff;border-radius:12px;padding:6px}
-.cover .top b{font-family:var(--disp);font-size:22px;letter-spacing:.02em;display:block}
-.cover .top span{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:800}
-.cover .mid{padding:0 18mm;margin-top:auto}
-.cover .kick{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:800}
-.cover h1{color:#fff;font-size:58px;line-height:.98;font-weight:800;margin:14px 0 10px}
-.cover h1 em{font-style:normal;color:var(--gold)}
-.cover .lead{font-family:var(--serif);font-size:17px;line-height:1.5;color:#d5ddef;max-width:30em;margin:0}
-.cover .hl{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:16mm 18mm 0;border-top:1px solid rgba(255,255,255,.18)}
-.cover .hl div{padding:16px 12px 0 0}
-.cover .hl b{display:block;font-family:var(--disp);font-size:30px;font-weight:800;line-height:1.05}
-.cover .hl span{font-size:12px;color:#b9c5de;line-height:1.35;display:block;margin-top:4px}
-.cover .foot{margin-top:16mm;padding:9mm 18mm;background:#0a1a3d;display:flex;justify-content:space-between;gap:16px;font-size:12px;color:#b9c5de}
-.cover .foot b{color:#fff;font-weight:700}
-.cover .arc{position:absolute;right:-70mm;top:-50mm;width:190mm;height:190mm;border-radius:50%;border:26mm solid rgba(221,165,43,.12)}
-.cover .arc2{position:absolute;right:30mm;top:58mm;width:26mm;height:26mm;border-radius:50%;background:var(--gold)}
+.cover{padding:0;overflow:hidden}
+.cover .haut{background:var(--gold);padding:18mm 18mm 13mm;display:flex;flex-direction:column;flex:1}
+.cover .marque{display:flex;align-items:center;gap:12px;font-size:21px;font-weight:750;color:var(--navy)}
+.cover .marque img{width:46px;height:46px}
+.cover h1{font-size:92px;line-height:.9;font-weight:800;font-stretch:88%;letter-spacing:-.035em;margin-top:auto}
+.cover h1 span{display:block}
+.cover .quoi{font-family:var(--serif);font-size:23px;color:var(--navy);margin-top:20px;line-height:1.35}
+.cover .bas{display:flex;justify-content:space-between;gap:16px;font-size:13px;font-weight:550;color:var(--navy);margin-top:11mm}
+.cover .mosa{display:block;width:100%;height:auto;flex:none}
 
-/* Corps */
-.sec{margin-top:11mm;break-inside:auto}
-.sec:first-child{margin-top:0}
-.sh{display:flex;align-items:baseline;gap:12px;border-bottom:2px solid var(--navy);padding-bottom:7px;margin-bottom:12px;break-after:avoid}
-.sh .n{font-family:var(--disp);font-weight:800;font-size:15px;color:var(--gold2)}
-.sh h2{font-size:22px;font-weight:800}
-.sh .r{margin-left:auto;font-size:12px;color:var(--soft)}
-.prose{font-family:var(--serif);font-size:15.5px;line-height:1.62;color:#1d2840}
-.prose p{margin:0 0 9px}
+/* En-tête de chapitre : la tuile du motif, puis le titre */
+.ch{display:grid;grid-template-columns:15mm 1fr;gap:6mm;align-items:center;margin-bottom:9mm}
+.ch>svg{width:15mm;height:15mm;display:block}
+.ch h2{font-size:34px;line-height:1.05;font-weight:800;font-stretch:90%;letter-spacing:-.022em}
+.ch p{font-size:13.5px;color:var(--soft);margin-top:4px}
+
+.lede{font-family:var(--serif);font-size:23px;line-height:1.38;color:var(--navy);font-weight:500;letter-spacing:-.005em}
+.prose{font-family:var(--serif);font-size:15px;line-height:1.56;color:#1d2840}
 .prose b{font-weight:650;color:var(--navy)}
-.lede{font-family:var(--serif);font-size:19px;line-height:1.5;color:var(--navy);margin:0 0 12px;font-weight:500}
-.ed{border-radius:6px;outline:1px dashed transparent;transition:outline-color .15s,background .15s}
-.ed:hover{outline-color:#c9d3e6}
-.ed:focus{outline:2px solid var(--gold);background:var(--goldsoft)}
-.ed:empty:before{content:attr(data-ph);color:#98a2b6;font-style:italic}
-.quote{display:grid;grid-template-columns:4px 1fr;gap:16px;background:var(--goldsoft);border-radius:12px;padding:16px 18px;margin-top:12px;break-inside:avoid}
-.quote:before{content:"";background:var(--gold);border-radius:4px}
-.quote h3{font-size:14px;text-transform:uppercase;letter-spacing:.12em;color:var(--gold2);margin-bottom:6px}
-.quote .sig{font-family:var(--disp);font-weight:700;color:var(--navy);margin-top:8px;font-size:14px}
+.resume{display:grid;gap:4.6mm;margin-top:9mm}
+.resume>div{display:grid;grid-template-columns:34mm 1fr;gap:6mm;border-top:1px solid var(--rule);padding-top:4mm;break-inside:avoid}
+.resume h3{font-size:14.5px;font-weight:700;line-height:1.3}
 
-.kp{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--rule);border-radius:12px;overflow:hidden;break-inside:avoid}
-.kp div{padding:12px 14px;border-left:1px solid var(--rule)}
-.kp div:first-child{border-left:0}
-.kp b{display:block;font-family:var(--disp);font-size:25px;font-weight:800;color:var(--navy);line-height:1.1}
-.kp span{display:block;font-size:12px;color:var(--soft);line-height:1.35;margin-top:2px}
-.dl{display:inline-block;font-size:11px;font-weight:750;border-radius:999px;padding:1px 7px;margin-top:6px;background:var(--tint);color:var(--soft)}
-.dl.up{background:#e7f4ec;color:var(--ok)}
-.dl.down{background:#fdeceb;color:var(--bad)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
-.two>*{min-width:0}
-.box{border:1px solid var(--rule);border-radius:12px;padding:14px 16px;break-inside:avoid}
-.box h3{font-size:14px;font-weight:750;margin-bottom:2px}
-.box .s{font-size:12px;color:var(--soft);margin-bottom:8px}
-.box.wide{grid-column:1/-1}
-.rk{list-style:none;margin:0;padding:0;counter-reset:r}
-.rk li{display:grid;grid-template-columns:22px 1fr auto auto;gap:8px;align-items:baseline;padding:6px 0;border-bottom:1px dashed var(--rule);font-size:13.5px;counter-increment:r}
-.rk li:last-child{border-bottom:0}
-.rk li:before{content:counter(r);font-family:var(--disp);font-weight:800;color:var(--gold2);font-size:13px}
-.rk em{font-style:normal;font-weight:750;font-variant-numeric:tabular-nums;color:var(--navy)}
-.hb{display:grid;gap:7px}
-.hb div{display:grid;grid-template-columns:120px 1fr 64px;gap:10px;align-items:center;font-size:13px}
-.hb .t{height:10px;background:var(--tint);border-radius:999px;overflow:hidden}
-.hb .t i{display:block;height:100%;border-radius:999px;background:var(--c,var(--blue))}
-.hb .v{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
-.muted{color:var(--soft)}
-.empty{font-size:13px;color:var(--soft);font-style:italic;margin:4px 0}
-table.t{width:100%;border-collapse:collapse;font-size:13.5px}
-table.t th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--soft);font-weight:700;border-bottom:1px solid var(--rule);padding:6px 6px 6px 0}
-table.t td{padding:8px 6px 8px 0;border-bottom:1px dashed var(--rule)}
-table.t tr:last-child td{border-bottom:0}
+.ed{border-radius:4px;outline:1px dashed transparent;outline-offset:3px;transition:outline-color .15s,background .15s}
+.ed:hover{outline-color:#aebbd4}
+.ed:focus{outline:2px solid var(--gold);background:var(--sable)}
+.ed:empty:before{content:attr(data-ph);color:#7c879d;font-style:italic}
+
+/* Chiffres clés */
+.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:0 6mm;break-inside:avoid}
+.kp>div{border-top:3px solid var(--navy);padding-top:3mm}
+.kp b{display:block;font-size:35px;font-weight:800;font-stretch:90%;letter-spacing:-.025em;color:var(--navy);line-height:1;white-space:nowrap}
+.kp b.long{font-size:27px;padding-top:7px}
+.kp span{display:block;font-size:13px;color:var(--ink);line-height:1.3;margin-top:6px}
+.kp small{display:block;font-size:12px;color:var(--soft);margin-top:3px;line-height:1.3}
+.kp small.up{color:var(--ok);font-weight:650}
+.kp small.down{color:var(--bad);font-weight:650}
+
+.bloc{margin-top:10mm;break-inside:avoid;min-width:0}
+.bloc h3{font-size:17px;font-weight:750;letter-spacing:-.008em}
+.bloc .s{font-size:12.5px;color:var(--soft);margin:2px 0 4mm;line-height:1.4}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 11mm}
+.geo{display:grid;grid-template-columns:96mm 1fr;gap:8mm;align-items:start}
+.geo svg{width:100%;height:auto;display:block}
+.geo.petit{grid-template-columns:76mm 1fr}
+.leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--soft);margin-top:3mm}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.hb{display:grid;gap:2.7mm}
+.hb div{display:grid;grid-template-columns:auto auto;justify-content:space-between;gap:1px 10px;font-size:13.5px;line-height:1.25}
+.hb .t{grid-column:1/-1;height:7px;background:var(--tint)}
+.hb .t i{display:block;height:100%;min-width:2px;background:var(--blue);border-radius:0 3px 3px 0}
+.hb .v{font-weight:700;font-variant-numeric:tabular-nums;color:var(--navy)}
+.rk{list-style:none;margin:0;padding:0}
+.rk li{display:flex;justify-content:space-between;gap:12px;padding:1.75mm 0;border-bottom:1px solid var(--rule);font-size:14px;line-height:1.3}
+.rk li:first-child{border-top:1px solid var(--rule)}
+.rk em{font-style:normal;font-weight:700;font-variant-numeric:tabular-nums;color:var(--navy);white-space:nowrap}
+.empty{font-family:var(--serif);font-size:14px;color:var(--soft)}
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t th{text-align:left;font-size:12.5px;color:var(--soft);font-weight:600;border-bottom:1.5px solid var(--navy);padding:0 8px 7px 0}
+table.t td{padding:9px 8px 9px 0;border-bottom:1px solid var(--rule)}
 table.t .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-table.t tfoot td{border-top:2px solid var(--navy);border-bottom:0;font-weight:800;color:var(--navy)}
-.sw{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:7px;vertical-align:baseline}
-.pipe{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:6px}
-.pipe div{background:var(--tint);border-radius:8px;padding:8px 8px 7px;text-align:center;border-top:3px solid var(--c)}
-.pipe b{display:block;font-family:var(--disp);font-size:20px;color:var(--navy)}
-.pipe span{font-size:11px;color:var(--soft);line-height:1.2;display:block}
-.facts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.facts li{display:grid;grid-template-columns:26px 1fr;gap:8px;font-size:14px;align-items:start}
-.facts li i{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--bluesoft);color:var(--blue)}
-.facts li i svg{width:15px;height:15px}
-.prio{margin:0;padding-left:0;list-style:none;counter-reset:p}
-.prio li{counter-increment:p;display:grid;grid-template-columns:30px 1fr;gap:10px;padding:9px 0;border-bottom:1px dashed var(--rule);font-family:var(--serif);font-size:15px}
-.prio li:before{content:counter(p,decimal-leading-zero);font-family:var(--disp);font-weight:800;color:var(--gold2)}
-.prio li:last-child{border-bottom:0}
-.endnote{margin-top:12mm;padding-top:10px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;gap:16px;font-size:11.5px;color:var(--soft)}
-.gate{max-width:520px;margin:40px auto;background:#fff;border:1px solid var(--rule);border-radius:16px;padding:24px}
+table.t th:last-child,table.t td:last-child{padding-right:0}
+table.t tfoot td{border-bottom:0;border-top:1.5px solid var(--navy);font-weight:750;color:var(--navy)}
+.part{display:inline-block;height:7px;background:var(--blue);border-radius:0 3px 3px 0;min-width:2px;vertical-align:1px}
+.pipe{display:grid;grid-template-columns:repeat(5,1fr);gap:2px}
+.pipe div{padding:4mm 3.5mm;background:var(--c);color:var(--t)}
+.pipe b{display:block;font-size:27px;font-weight:800;font-stretch:90%;line-height:1}
+.pipe span{display:block;font-size:12.5px;line-height:1.25;margin-top:5px}
+.signes{font-family:var(--serif);font-size:15px;line-height:1.55;margin-top:5mm}
+.signes b{color:var(--navy)}
+.prio{margin:0;padding:0;list-style:none;counter-reset:p}
+.prio li{counter-increment:p;display:grid;grid-template-columns:11mm 1fr;align-items:baseline;padding:3.4mm 0;border-top:1px solid var(--rule);font-family:var(--serif);font-size:16px;line-height:1.45}
+.prio li:before{content:counter(p);font-family:var(--disp);font-weight:800;font-size:21px;color:var(--gold2)}
+.mot{background:var(--sable);padding:8mm 9mm;margin-top:9mm;break-inside:avoid}
+.mot h3{font-size:19px;font-weight:750;margin-bottom:3mm}
+.mot .prose{font-size:16.5px;line-height:1.55;min-height:1.5em}
+.mot .sig{margin-top:5mm;font-size:14px;line-height:1.35}
+.mot .sig img{display:block;height:17mm;max-width:60mm;object-fit:contain;object-position:left;margin-bottom:2mm}
+.mot .sig b{display:block;color:var(--navy);font-weight:750}
+.fin{display:grid;grid-template-columns:1fr 1fr;gap:11mm;margin-top:9mm;font-size:12.5px;line-height:1.5;color:var(--soft)}
+.fin h3{font-size:14.5px;font-weight:750;margin-bottom:3px}
+.fin a{color:var(--navy);font-weight:650;text-decoration:none}
+.sheet.der{padding-bottom:26mm}
+.frise{position:absolute;left:0;bottom:0;display:block;width:100%;height:auto}
+.gate{width:100%;max-width:520px;margin:40px auto;background:#fff;border:1px solid var(--rule);border-radius:16px;padding:24px;font-family:system-ui,sans-serif}
 .gate input{width:100%;font:inherit;border:1px solid var(--rule);border-radius:10px;padding:10px 12px;margin:12px 0}
-.load{padding:60px;text-align:center;color:var(--soft)}
-svg.ch{width:100%;height:auto;display:block}
+.muted{color:var(--soft)}
+svg.ch1{width:100%;height:auto;display:block}
 
-@media (max-width:760px){
-  .bar .sp{display:none}.bar select{flex:1;min-width:0}.bar .btn{flex:1;justify-content:center}
-  .cover .arc2{display:none}.cover .arc{right:-120px;top:-100px;width:320px;height:320px;border-width:40px}
-  .sheet{padding:22px 18px}
-  .cover{min-height:auto}
-  .cover .top,.cover .mid{padding-left:22px;padding-right:22px}.cover .top{padding-top:26px}.cover .mid{margin-top:60px}
-  .cover h1{font-size:40px}
-  .cover .hl{grid-template-columns:1fr 1fr;margin:30px 22px 0}
-  .cover .foot{padding:18px 22px;margin-top:30px;flex-direction:column}
-  .kp{grid-template-columns:1fr 1fr}.kp div:nth-child(3){border-left:0}.kp div:nth-child(n+3){border-top:1px solid var(--rule)}
-  .two{grid-template-columns:1fr}
-  .pipe{grid-template-columns:repeat(3,1fr)}
-  .hb div{grid-template-columns:96px 1fr 56px}
+@media screen and (max-width:760px){
+  .bar .sp{display:none}.bar select{flex:1 1 40%;min-width:0}.bar a.back{flex:1 1 100%}svg.ch1 text{font-size:17px}.bar #pdf{flex:1 1 100%;justify-content:center}
+  .sheet{min-height:0;padding:26px 20px 20px}
+  .cover{padding:0}.cover .haut{padding:26px 20px 24px}
+  .cover h1{font-size:62px;margin-top:70px}.cover .quoi{font-size:19px}.cover .bas{flex-direction:column;gap:4px;margin-top:34px}
+  .ch{grid-template-columns:44px 1fr;gap:14px;margin-bottom:24px}.ch>svg{width:44px;height:44px}.ch h2{font-size:26px}
+  .lede{font-size:20px}
+  .resume>div{grid-template-columns:1fr;gap:4px}
+  .kp{grid-template-columns:1fr 1fr;gap:20px 18px}
+  .two,.geo,.geo.petit,.fin{grid-template-columns:1fr;gap:0}.fin{gap:18px}.geo .hb{margin-top:22px}
+  .bloc{margin-top:30px}
+  .pipe{grid-template-columns:1fr}.pipe div{display:flex;align-items:baseline;gap:12px;padding:10px 14px}.pipe b{min-width:1.6em}.pipe span{margin:0}
+  .mot{padding:22px 20px}
+  .sheet.der{padding-bottom:calc(8vw + 24px)}
+  .cache-tel{display:none}
 }
 
-@page{size:A4;margin:14mm 15mm 16mm}
-@page:first{margin:0}
+@page{size:A4;margin:0}
 @media print{
   html,body{background:#fff}
   .bar,.note{display:none!important}
-  .doc{display:block;margin:0;padding:0;max-width:none}
-  .sheet{box-shadow:none;border-radius:0;max-width:none;padding:0;overflow:visible}
-  .cover{width:210mm;height:297mm;min-height:0;break-after:page;overflow:hidden}
-  .cover .hl{margin-top:14mm}
+  .doc{display:block;margin:0;padding:0}
+  .sheet{box-shadow:none;width:210mm;max-width:none;min-height:297mm;break-after:page;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+  .sheet:last-child{break-after:auto}
+  .cover{height:297mm}
   .ed{outline:0!important;background:none!important}
   .ed:empty{display:none}
-  .quote:has(.ed:empty){display:none}
-  .sec{margin-top:9mm}
-  .pb{break-before:page}
+  .mot:has(.ed:empty){display:none}
 }
 </style>
-<style id="pagestyle"></style>
 </head>
 <body>
 <div class="bar"><div class="in">
  <a class="back" href="./"><svg class="i" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>Mon espace</a>
  <span class="sp"></span>
  <select id="mois" aria-label="Mois du rapport"></select>
+ <select id="lang" aria-label="Langue du rapport"><option value="fr">Français</option><option value="en">English</option></select>
+ <label class="ck"><input type="checkbox" id="rev"> Revenus</label>
+ <button class="btn line" type="button" id="raz" hidden>Remettre les textes d'origine</button>
  <button class="btn pri" type="button" id="pdf"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Télécharger en PDF</button>
 </div></div>
-<p class="note" id="note">Les textes en pointillés au survol se modifient d'un clic : <b>le mot du fondateur</b>, la synthèse et les priorités. Vos changements restent enregistrés sur cet appareil. Pour le PDF, choisissez « Enregistrer au format PDF » dans la fenêtre d'impression.</p>
-<main class="doc" id="doc"><div class="sheet load">Préparation du rapport…</div></main>
+<p class="note" id="note">Touchez un texte pour le modifier : <b>la synthèse, les priorités et le mot du fondateur</b>. Vos changements restent sur cet appareil. Décochez « Revenus » pour un rapport sans aucun montant. Pour le PDF, choisissez « Enregistrer au format PDF » dans la fenêtre qui s'ouvre.</p>
+<main class="doc" id="doc"><div class="sheet msg">Préparation du rapport…</div></main>
 
+<script src="afrique.js"></script>
 <script>
 'use strict';
 const $ = s => document.querySelector(s);
+const lire = (k, d = '') => { try { return localStorage.getItem(k) || d; } catch (e) { return d; } };
+const ecrire = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+let L = lire('syx-rapport-langue', 'fr') === 'en' ? 'en' : 'fr', REV = lire('syx-rapport-revenus', '1') === '1';
+const t = (fr, en) => L === 'en' ? en : fr;
+const loc = () => t('fr-FR', 'en-GB');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
-const nf = n => new Intl.NumberFormat('fr-FR').format(Math.round(n || 0));
-const pl = (n, one, many) => `${nf(n)} ${(n || 0) > 1 ? many : one}`;
-const money = n => `${nf(n)} FCFA`;
-const ico = d => `<svg class="i" viewBox="0 0 24 24">${d}</svg>`;
-const I = {eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>', users: '<circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6"/>',
-  star: '<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/>', coin: '<circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5"/>',
-  hand: '<path d="M8 13V5a2 2 0 0 1 4 0v6M12 11V4a2 2 0 0 1 4 0v8M16 9a2 2 0 0 1 4 0v5a8 8 0 0 1-14 5l-3-4a2 2 0 0 1 3-2.6L8 14"/>', search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
-  grad: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>', check: '<path d="m5 12 5 5 9-10"/>'};
+const nf = n => new Intl.NumberFormat(loc()).format(Math.round(n || 0)).replace(/\s/g, '\u00a0');
+const pc = n => `${nf(n)}${t('\u00a0%', '%')}`;
+/* Un compte et son nom : pl(3, 'visite', 'visites', 'visit', 'visits') */
+const pl = (n, f1, f2, e1, e2) => `${nf(n)} ${L === 'en' ? (Math.round(n || 0) === 1 ? e1 : e2) : ((n || 0) > 1 ? f2 : f1)}`;
+const money = n => `${nf(n)}\u00a0FCFA`;
 
-const KK = 'syx-fondateur-cle';
-const key = () => { try { return localStorage.getItem(KK) || ''; } catch (e) { return ''; } };
-const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
-const mName = m => MOIS[+m.slice(5) - 1];
+const KK = 'syx-fondateur-cle', key = () => lire(KK);
+const dM = m => new Date(+m.slice(0, 4), +m.slice(5) - 1, 1);
+const mName = m => dM(m).toLocaleDateString(loc(), {month: 'long'});
 const mFull = m => `${mName(m)} ${m.slice(0, 4)}`;
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
-/* « d'avril », « d'août », « d'octobre », sinon « de mai » */
-const deM = m => /^[aeiouéo]/i.test(mName(m)) ? `d'${mName(m)}` : `de ${mName(m)}`;
-const nextM = m => { const [y, mo] = m.split('-').map(Number); const d = new Date(y, mo, 1); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`; };
-let regionNames; try { regionNames = new Intl.DisplayNames(['fr'], {type: 'region'}); } catch (e) {}
-const country = c => c === 'XX' ? 'Pays inconnu' : c === 'T1' ? 'Réseau Tor' : (regionNames && /^[A-Z]{2}$/.test(c) ? regionNames.of(c) : c);
-const CATL = {lyceen: 'Lycéens et élèves', etudiant: 'Étudiants', diplome: 'Jeunes diplômés', emploi: 'En recherche d\'emploi', entrepreneur: 'Porteurs de projet', autre: 'Autres'};
-const PAGES = {accueil: 'Accueil', bourses: 'Bourses', ecoles: 'Écoles', filieres: 'Filières', offres: 'Offres', emplois: 'Emplois', assistant: 'Assistant', recherche: 'Recherche', ambassadeurs: 'Ambassadeurs', compte: 'Compte', formations: 'Formations', actualites: 'Actualités', concours: 'Concours', agriculture: 'Agriculture'};
-const pageName = p => PAGES[p] || (p ? cap(p.replace(/-/g, ' ')) : '—');
-const SRC = {premium: ['Abonnements Premium', '#257de0'], sponsor: ['Sponsors', '#f47230'], don: ['Dons', '#00b894'], service: ['Services', '#f2a600'], subvention: ['Subventions', '#ee7fac'], autre: ['Autres', '#008a17']};
-const SRCART = {premium: 'les abonnements Premium', sponsor: 'les sponsors', don: 'les dons', service: 'les services', subvention: 'les subventions', autre: 'les autres sources'};
-const ETAPES = [['a_contacter', 'À contacter', '#94a3b8'], ['contacte', 'Contactés', '#257de0'], ['repondu', 'Ont répondu', '#6a4ce2'], ['discussion', 'En discussion', '#f2a600'], ['signe', 'Signés', '#1e7a46'], ['refuse', 'Refusés', '#b42318']];
+const nextM = m => { const [y, mo] = m.split('-').map(Number), d = new Date(y, mo, 1); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`; };
+const country = c => { if (c === 'XX') return t('Pays inconnu', 'Unknown country'); if (c === 'T1') return t('Réseau Tor', 'Tor network'); try { return /^[A-Z]{2}$/.test(c) ? new Intl.DisplayNames([L], {type: 'region'}).of(c) : c; } catch (e) { return c; } };
+const CATL = {lyceen: ['Lycéens et élèves', 'Secondary school students'], etudiant: ['Étudiants', 'University students'], diplome: ['Jeunes diplômés', 'Recent graduates'], emploi: ['En recherche d\'emploi', 'Job seekers'], entrepreneur: ['Porteurs de projet', 'Entrepreneurs'], autre: ['Autres profils', 'Other profiles']};
+const catL = k => t(...(CATL[k] || ['Non précisé', 'Not specified']));
+const PAGES = {accueil: ['Accueil', 'Home'], bourses: ['Bourses', 'Scholarships'], ecoles: ['Écoles', 'Schools'], filieres: ['Filières', 'Fields of study'], offres: ['Offres', 'Offers'], emplois: ['Stages et emplois', 'Internships and jobs'], assistant: ['Assistant', 'Assistant'], recherche: ['Recherche', 'Search'], ambassadeurs: ['Ambassadeurs', 'Ambassadors'], compte: ['Compte', 'Account'], formations: ['Formations', 'Courses'], actualites: ['Actualités', 'News'], concours: ['Concours', 'Competitions'], agriculture: ['Agriculture', 'Agriculture'],
+  alertes: ['Alertes', 'Alerts'], premium: ['Premium', 'Premium'], eligibilite: ['Suis-je éligible ?', 'What can I apply for?'], parcours: ['Simulateur de parcours', 'Path simulator'], guides: ['Guides', 'Guides'], pays: ['Opportunités par pays', 'Opportunities by country'], etranger: ['Étudier à l\'étranger', 'Study abroad'], contact: ['Contact', 'Contact'], apropos: ['À propos', 'About']};
+const pageName = p => PAGES[p] ? t(...PAGES[p]) : p ? cap(p.replace(/-/g, ' ')) : t('Autre page', 'Other page');
+const SRC = {premium: ['Abonnements Premium', 'Premium subscriptions', 'les abonnements Premium'], sponsor: ['Sponsors', 'Sponsors', 'les sponsors'], don: ['Dons', 'Donations', 'les dons'], service: ['Services', 'Services', 'les services'], subvention: ['Subventions', 'Grants', 'les subventions'], autre: ['Autres sources', 'Other sources', 'les autres sources']};
+/* Du premier contact à la signature : une seule teinte, de plus en plus foncée */
+const ETAPES = [['a_contacter', 'À contacter', 'To contact', '#dfe9fb', '#102653'], ['contacte', 'Contactés', 'Contacted', '#b7cdf4', '#102653'], ['repondu', 'Ont répondu', 'Replied', '#83a6e8', '#0a1a3d'], ['discussion', 'En discussion', 'In discussion', '#2457c5', '#fff'], ['signe', 'Signés', 'Signed', '#102653', '#fff']];
 
 /* Mois proposés : les 12 derniers */
 const now = new Date(), months = [];
 for (let i = 0; i < 12; i++) { const d = new Date(now.getFullYear(), now.getMonth() - i, 1); months.push(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`); }
 const qm = new URLSearchParams(location.search).get('mois');
-let PARTIAL = false;
-const fmtJ = j => new Date(j + 'T00:00:00').toLocaleDateString('fr-FR', {day: 'numeric', month: 'long', year: 'numeric'});
+let PARTIAL = false, DATA = null;
+const fmtJ = j => new Date(j + 'T00:00:00').toLocaleDateString(loc(), {day: 'numeric', month: 'long', year: 'numeric'});
 let M = months.includes(qm) ? qm : (now.getDate() <= 7 ? months[1] : months[0]);
-$('#mois').innerHTML = months.map(m => `<option value="${m}" ${m === M ? 'selected' : ''}>${cap(mFull(m))}</option>`).join('');
+$('#mois').innerHTML = months.map(m => `<option value="${m}" ${m === M ? 'selected' : ''}>${cap(dM(m).toLocaleDateString('fr-FR', {month: 'long', year: 'numeric'}))}</option>`).join('');
 $('#mois').onchange = e => { M = e.target.value; history.replaceState(null, '', '?mois=' + M); load(); };
-$('#pdf').onclick = () => print();
+$('#lang').value = L; $('#rev').checked = REV;
+$('#lang').onchange = e => { L = e.target.value; ecrire('syx-rapport-langue', L); if (DATA) draw(...DATA); };
+$('#rev').onchange = e => { REV = e.target.checked; ecrire('syx-rapport-revenus', REV ? '1' : '0'); if (DATA) draw(...DATA); };
+$('#pdf').onclick = async () => { try { await document.fonts.ready; } catch (e) {} print(); };
+$('#raz').onclick = () => { if (!confirm('Remettre les textes d\'origine de ce mois ? Vos modifications de la synthèse, des priorités et le mot du fondateur seront effacés, dans la langue affichée.')) return; try { localStorage.removeItem(SK()); } catch (e) {} if (DATA) draw(...DATA); };
 
 /* Évolution par rapport au mois précédent */
 const pct = (a, b) => b ? Math.round((a - b) / b * 100) : null;
-const chip = (a, b, prevName) => { if (PARTIAL || b === null) return ''; const p = pct(a || 0, b || 0); if (p == null) return (a ? '<span class="dl">nouveau</span>' : '');
-  return `<span class="dl ${p > 0 ? 'up' : p < 0 ? 'down' : ''}">${p > 0 ? '▲ +' : p < 0 ? '▼ ' : ''}${p} % vs ${prevName}</span>`; };
-const trend = (a, b, prevName) => { if (PARTIAL || b === null) return ''; a = a || 0; b = b || 0; const p = pct(a, b);
-  if (p == null) return a ? `premier mois où cette mesure est disponible` : '';
-  if (p === 0) return `au même niveau qu'en ${prevName}`;
-  return `${p > 0 ? 'en hausse' : 'en recul'} de ${Math.abs(p)} % par rapport à ${prevName}`; };
+const chip = (a, b, prev) => { if (PARTIAL || b === null) return ''; const p = pct(a || 0, b || 0); if (p == null) return a ? `<small>${t('première mesure', 'first measurement')}</small>` : '';
+  return p === 0 ? `<small>${t(`comme en ${prev}`, `same as ${prev}`)}</small>` : `<small class="${p > 0 ? 'up' : 'down'}">${p > 0 ? '▲ +' : '▼ −'}${pc(Math.abs(p))} ${t('sur un mois', 'in a month')}</small>`; };
+const trend = (a, b, prev) => { if (PARTIAL || b === null) return ''; const p = pct(a || 0, b || 0); if (p == null) return '';
+  return p === 0 ? t(`, comme en ${prev}`, `, the same as in ${prev}`) : t(`, ${p > 0 ? 'en hausse' : 'en recul'} de ${pc(Math.abs(p))} par rapport à ${prev}`, `, ${p > 0 ? 'up' : 'down'} ${pc(Math.abs(p))} on ${prev}`); };
 
-/* Textes modifiables, gardés par mois sur cet appareil */
-const SK = () => 'syx-rapport-' + M;
+/* Textes modifiables, gardés par mois et par langue sur cet appareil */
+const SK = () => 'syx-rapport-' + M + (L === 'en' ? '-en' : '');
 const saved = () => { try { return JSON.parse(localStorage.getItem(SK())) || {}; } catch (e) { return {}; } };
-const save = (k, v) => { const s = saved(); s[k] = v; try { localStorage.setItem(SK(), JSON.stringify(s)); } catch (e) {} };
+const save = (k, v) => { const s = saved(); s[k] = v; ecrire(SK(), JSON.stringify(s)); };
+
+/* ---------- le motif de SYX Africa, en tuiles de 100 × 100 ---------- */
+const FORMES = [
+  c => `<path d="M0 0h100A100 100 0 0 1 0 100Z" fill="${c}"/>`,
+  c => `<path d="M14 14 86 86M86 14 14 86" stroke="${c}" stroke-width="26"/>`,
+  c => `<path d="M0 0h100a50 50 0 0 1-100 0ZM0 50h100a50 50 0 0 1-100 0Z" fill="${c}"/>`,
+  c => `<path d="M14 86 62 38" stroke="${c}" stroke-width="22"/><path d="M36 10h54v54Z" fill="${c}"/>`,
+  c => `<g fill="none" stroke="${c}" stroke-width="13"><path d="M0 22A78 78 0 0 1 78 100M0 50A50 50 0 0 1 50 100M0 78A22 22 0 0 1 22 100"/></g>`,
+  c => `<path fill-rule="evenodd" d="M50 0 100 50 50 100 0 50ZM50 30 30 50 50 70 70 50Z" fill="${c}"/>`];
+const TONS = [['#102653', '#DDA52B'], ['#DDA52B', '#102653'], ['#c2532d', '#fbf5e6'], ['#fbf5e6', '#c2532d'], ['#2457c5', '#dfe9fb'], ['#dfe9fb', '#2457c5'], ['#DDA52B', '#fbf5e6'], ['#fbf5e6', '#102653']];
+let nT = 0;
+const tuile = (f, [fond, c], x = 0, y = 0) => { const id = 'k' + (++nT); return `<g transform="translate(${x} ${y})"><clipPath id="${id}"><path d="M0 0h100v100H0z"/></clipPath><path d="M-.4-.4h100.8v100.8H-.4z" fill="${fond}"/><g clip-path="url(#${id})">${FORMES[f](c)}</g></g>`; };
+const icone = (f, k) => `<svg viewBox="0 0 100 100" aria-hidden="true">${tuile(f, TONS[k])}</svg>`;
+/* Une mosaïque différente chaque mois, toujours la même pour un mois donné. Deux voisines n'ont jamais la même forme ni le même fond. */
+const mosaique = (cols, rows, graine, cls) => {
+  let g = graine * 7919 + 17; const al = n => { g = (g * 1103515245 + 12345) % 2147483648; return Math.floor(g / 65536) % n; };
+  const G = []; let s = '';
+  for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+    const v = [x && G[y * cols + x - 1], y && G[(y - 1) * cols + x]].filter(Boolean); let f, k, n = 0;
+    do { f = al(6); k = al(8); } while (++n < 60 && v.some(q => q[0] === f || TONS[q[1]][0] === TONS[k][0]) || (n < 60 && !y && rows > 1 && TONS[k][0] === TONS[1][0]));
+    G.push([f, k]); s += tuile(f, TONS[k], x * 100, y * 100);
+  }
+  return `<svg class="${cls}" viewBox="0 0 ${cols * 100} ${rows * 100}" aria-hidden="true">${s}</svg>`;
+};
 
 function load() {
   if (!key()) return gate();
-  $('#doc').innerHTML = '<div class="sheet load">Préparation du rapport…</div>';
-  const FILES = ['bourses', 'offres', 'ecoles', 'formations', 'actualites', 'agriculture', 'concours'];
+  $('#doc').innerHTML = '<div class="sheet msg">Préparation du rapport…</div>'; DATA = null;
+  const FILES = ['bourses', 'offres', 'ecoles', 'formations', 'actualites', 'concours'], m = M;
   Promise.all([
     fetch('../api/admin/rapport?mois=' + M, {headers: {'x-cle-admin': key()}, cache: 'no-store'}).then(r => r.json()).catch(() => ({etat: 'absent'})),
     ...FILES.map(f => fetch(`../data/${f}.json`, {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).catch(() => null))
   ]).then(([R, ...fs]) => {
+    if (m !== M) return; // un autre mois a été choisi entre-temps
     if (R.etat === 'refuse') { try { localStorage.removeItem(KK); } catch (e) {} return gate('Cette clé n\'est pas la bonne.'); }
-    if (R.etat !== 'ok') { $('#doc').innerHTML = '<div class="sheet"><h2>Le rapport n\'est pas encore disponible</h2><p class="prose">Il fonctionne une fois le site en ligne sur Cloudflare, avec la base de données liée. Les étapes sont dans votre espace, section Audience.</p></div>'; return; }
+    if (R.etat !== 'ok') { $('#doc').innerHTML = '<div class="sheet msg"><h2>Le rapport n\'est pas disponible ici</h2><p class="prose">Il fonctionne sur syxafrica.com, où la base de données est liée au site. Si vous y êtes déjà, vérifiez votre connexion, puis rechargez la page.</p></div>'; return; }
     const D = {}; FILES.forEach((f, i) => D[f] = fs[i] && Array.isArray(fs[i].liste) ? fs[i].liste : []);
-    draw(R, D);
+    DATA = [R, D]; draw(R, D);
   });
 }
 function gate(msg) {
   $('#doc').innerHTML = `<form class="gate" id="g"><h2>Clé de votre espace</h2><p class="muted">${msg ? esc(msg) + ' ' : ''}Tapez la clé ADMIN_KEY réglée dans Cloudflare. Elle reste sur cet appareil.</p><input type="password" id="gk" autocomplete="current-password" aria-label="Clé"><button class="btn pri" type="submit">Ouvrir le rapport</button></form>`;
-  $('#g').onsubmit = e => { e.preventDefault(); const v = $('#gk').value.trim(); if (v) { try { localStorage.setItem(KK, v); } catch (x) {} load(); } };
+  $('#g').onsubmit = e => { e.preventDefault(); const v = $('#gk').value.trim(); if (v) { ecrire(KK, v); load(); } };
 }
 
-/* Courbe des visites par jour (SVG, imprimable) */
-function lineChart(rows) {
+/* Graduations rondes : 0, 25, 50… */
+const pas = max => { const b = Math.pow(10, Math.floor(Math.log10(Math.max(1, max / 3)))); return Math.max(1, [1, 2, 2.5, 5, 10].map(x => x * b).filter(x => Number.isInteger(x)).find(x => x * 4 >= max * 1.08) || 10 * b); };
+function lineChart(rows, debut) {
   const [y, mo] = M.split('-').map(Number), nd = new Date(y, mo, 0).getDate(), byD = new Map(rows.map(r => [+r.jour.slice(8), r.n]));
-  const last = (M === months[0]) ? now.getDate() : nd, v = []; for (let d = 1; d <= last; d++) v.push(byD.get(d) || 0);
-  if (!v.some(Boolean)) return '<p class="empty">Aucune visite mesurée sur ce mois.</p>';
-  const W = 640, H = 170, L = 34, B = 22, T = 16, max = Math.max(...v), top = Math.max(4, Math.ceil(max * 1.15 / 5) * 5);
-  const x = i => L + (W - L - 8) * (nd === 1 ? 0 : i / (nd - 1)), yy = n => T + (H - T - B) * (1 - n / top);
-  const pts = v.map((n, i) => `${x(i).toFixed(1)},${yy(n).toFixed(1)}`).join(' ');
-  const pk = v.indexOf(max);
-  const grid = [0, .5, 1].map(f => { const n = Math.round(top * f); return `<line x1="${L}" x2="${W - 8}" y1="${yy(n)}" y2="${yy(n)}" stroke="#e3e7ef" ${f ? 'stroke-dasharray="3 4"' : ''}/><text x="${L - 6}" y="${yy(n) + 4}" text-anchor="end" font-size="10" fill="#5d6880">${nf(n)}</text>`; }).join('');
-  const ticks = [1, 8, 15, 22, nd].map(d => `<text x="${x(d - 1)}" y="${H - 5}" text-anchor="${d === 1 ? 'start' : d === nd ? 'end' : 'middle'}" font-size="10" fill="#5d6880">${new Date(y, mo - 1, d).toLocaleDateString('fr-FR', {day: 'numeric', month: 'short'})}</text>`).join('');
-  return `<svg class="ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="Visites par jour en ${mFull(M)}">
-    <defs><linearGradient id="ga" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2457c5" stop-opacity=".22"/><stop offset="1" stop-color="#2457c5" stop-opacity="0"/></linearGradient></defs>
-    ${grid}<polygon points="${x(0)},${yy(0)} ${pts} ${x(v.length - 1)},${yy(0)}" fill="url(#ga)"/>
-    <polyline points="${pts}" fill="none" stroke="#2457c5" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-    <circle cx="${x(pk)}" cy="${yy(max)}" r="4.5" fill="#DDA52B" stroke="#fff" stroke-width="2"/>
-    <text x="${Math.min(W - 70, Math.max(L + 75, x(pk)))}" y="${yy(max) - 9}" text-anchor="middle" font-size="11" font-weight="700" fill="#102653">Pic : ${pl(max, 'visite', 'visites')} le ${pk + 1}</text>${ticks}</svg>`;
+  const last = M === months[0] ? now.getDate() : nd, d0 = debut || 1, v = []; for (let d = d0; d <= last; d++) v.push(byD.get(d) || 0);
+  if (!v.some(Boolean)) return `<p class="empty">${t('Aucune visite mesurée sur ce mois.', 'No visits measured this month.')}</p>`;
+  const W = 660, H = 215, G = 36, D = 14, B = 24, T = 24, max = Math.max(...v), p = pas(max), top = p * Math.ceil(max * 1.08 / p);
+  const x = d => G + (W - G - D) * (d - 1) / (nd - 1), yy = n => T + (H - T - B) * (1 - n / top);
+  const pts = v.map((n, i) => `${x(d0 + i).toFixed(1)},${yy(n).toFixed(1)}`).join(' '), pk = d0 + v.indexOf(max), px = x(pk);
+  let grid = ''; for (let n = 0; n <= top; n += p) grid += `<line x1="${G}" x2="${W - D}" y1="${yy(n)}" y2="${yy(n)}" stroke="${n ? '#e4e8ef' : '#aab3c5'}"/><text x="${G - 7}" y="${yy(n) + 4}" text-anchor="end" font-size="11" fill="#566079">${nf(n)}</text>`;
+  const jour = d => new Date(y, mo - 1, d).toLocaleDateString(loc(), {day: 'numeric', month: 'short'});
+  const ticks = [1, 8, 15, 22, nd].map(d => `<text x="${x(d)}" y="${H - 5}" text-anchor="${d === 1 ? 'start' : d === nd ? 'end' : 'middle'}" font-size="11" fill="#566079">${jour(d)}</text>`).join('');
+  return `<svg class="ch1" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(t(`Visites par jour en ${mFull(M)}, maximum ${nf(max)}`, `Visits per day in ${mFull(M)}, peak ${nf(max)}`))}">${grid}
+    ${v.length > 1 ? `<polygon points="${x(d0)},${yy(0)} ${pts} ${x(last)},${yy(0)}" fill="#2457c5" fill-opacity=".1"/><polyline points="${pts}" fill="none" stroke="#2457c5" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>` : ''}
+    <circle cx="${px}" cy="${yy(max)}" r="5" fill="#2457c5" stroke="#fff" stroke-width="2"/>
+    <text x="${px}" y="${yy(max) - 11}" text-anchor="${px > W - 110 ? 'end' : px < G + 90 ? 'start' : 'middle'}" font-size="12.5" font-weight="700" fill="#102653">${pl(max, 'visite', 'visites', 'visit', 'visits')}, ${jour(pk)}</text>${ticks}</svg>`;
 }
-const hbars = (rows, color) => { const max = Math.max(1, ...rows.map(r => r[1]));
-  return `<div class="hb">${rows.map(([l, n, c]) => `<div><span>${esc(l)}</span><span class="t"><i style="width:${(n / max * 100).toFixed(1)}%;--c:${c || color || 'var(--blue)'}"></i></span><span class="v">${nf(n)}</span></div>`).join('')}</div>`; };
-const rank = (rows, fmt) => rows.length ? `<ol class="rk">${rows.map(fmt).join('')}</ol>` : '<p class="empty">Rien sur ce mois.</p>';
+const barres = (rows, vide) => { if (!rows.length) return `<p class="empty">${vide}</p>`; const max = Math.max(1, ...rows.map(r => r[1]));
+  return `<div class="hb">${rows.map(([l, n]) => `<div><span>${esc(l)}</span><span class="v">${nf(n)}</span><span class="t"><i style="width:${(n / max * 100).toFixed(1)}%"></i></span></div>`).join('')}</div>`; };
+const rang = (rows, vide) => rows.length ? `<ol class="rk">${rows.map(([l, n]) => `<li><span>${esc(l)}</span><em>${n}</em></li>`).join('')}</ol>` : `<p class="empty">${vide}</p>`;
+
+/* Six derniers mois en colonnes : le mois du rapport ressort, les autres servent de repère */
+function colonnes(rows, titre) {
+  const W = 660, H = 175, G = 8, B = 26, T = 24, max = Math.max(1, ...rows.map(r => r[1])), pas = (W - G * 2) / rows.length, l = 24;
+  return `<svg class="ch1" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(titre + ' : ' + rows.map(([m, n]) => `${mName(m)} ${nf(n)}`).join(', '))}"><line x1="${G}" x2="${W - G}" y1="${H - B}" y2="${H - B}" stroke="#aab3c5"/>${rows.map(([m, n], i) => {
+    const x = G + pas * i + pas / 2, h = (H - T - B) * n / max, y = H - B - h, r = Math.min(4, h), k = m === M;
+    return `${h ? `<path d="M${x - l / 2} ${H - B}V${y + r}q0-${r} ${r}-${r}h${l - 2 * r}q${r} 0 ${r} ${r}V${H - B}Z" fill="${k ? '#2457c5' : '#b7cdf4'}"/>` : ''}<text x="${x}" y="${y - 8}" text-anchor="middle" font-size="12.5" font-weight="${k ? 700 : 500}" fill="${k ? '#102653' : '#566079'}">${nf(n)}</text><text x="${x}" y="${H - 7}" text-anchor="middle" font-size="12" font-weight="${k ? 700 : 400}" fill="${k ? '#102653' : '#566079'}">${cap(mName(m))}</text>`; }).join('')}</svg>`;
+}
+
+/* Carte de l'Afrique : une seule teinte, plus foncée quand les visites sont plus nombreuses */
+const RAMPE = ['#cfdffa', '#94b4ee', '#5a87dd', '#2457c5', '#102653'];
+function carte(rows, titre, vide) {
+  const A = window.AFRIQUE || {}, v = rows.filter(x => A[x.pays] && x.n), max = Math.max(0, ...v.map(x => x.n));
+  const br = [...new Set((max < 5 ? [1, 2, 3, 4] : [.05, .15, .35, .65, 1].map(f => Math.ceil(max * f))).filter(n => n < max).concat(max || 1))];
+  const RA = RAMPE.slice(-br.length), ton = n => RA[br.findIndex(b => n <= b)], N = Object.fromEntries(v.map(x => [x.pays, x.n]));
+  const svg = `<svg viewBox="0 0 400 440" role="img" aria-label="${esc(titre)}"><g stroke="#fff" stroke-width=".9" stroke-linejoin="round">${Object.entries(A).map(([k, d]) => `<path d="${d}" fill="${N[k] ? ton(N[k]) : '#e6e9ef'}"><title>${esc(country(k))}${N[k] ? ' : ' + nf(N[k]) : ''}</title></path>`).join('')}</g></svg>`;
+  const leg = (max ? br.map((b, i) => { const a = i ? br[i - 1] + 1 : 1; return `<span><i style="background:${RA[i]}"></i>${a === b ? nf(a) : t(`${nf(a)} à ${nf(b)}`, `${nf(a)} to ${nf(b)}`)}</span>`; }).join('') : '') + `<span><i style="background:#e6e9ef"></i>${vide}</span>`;
+  return `<div>${svg}<div class="leg">${leg}</div></div>`;
+}
 
 function draw(R, D) {
-  PARTIAL = M === months[0];
-  const asOf = now.toLocaleDateString('fr-FR', {day: 'numeric', month: 'long'});
-  const c = R.courant, p = R.precedent, a = c.audience || {}, ap = p.audience || {}, pn = mName(p.mois);
+  nT = 0; PARTIAL = M === months[0];
+  const asOf = now.toLocaleDateString(loc(), {day: 'numeric', month: 'long'});
+  const c = R.courant, p = R.precedent, a = c.audience || {}, ap = {...(p.audience || {})}, pn = mName(p.mois), pre = p.premium || {}, prm = c.premium || {};
   /* Seules les visites confirmées sont comptées, et cette mesure a commencé un jour précis : le mois de ce début est
      incomplet et les précédents sont vides, donc on ne compare pas les visites avec eux. */
   const F = R.filtreDepuis || '', mF = F.slice(0, 7), debut = F && fmtJ(F);
@@ -281,127 +334,166 @@ function draw(R, D) {
   if (compteChange) ['visites', 'vues', 'recherches', 'questions'].forEach(k => ap[k] = null);
   const avantFiltre = !F || M < mF, moisDebut = M === mF && F.slice(8) !== '01';
   const revT = c.revenus.reduce((s, x) => s + x.montant, 0), revP = p.revenus.reduce((s, x) => s + x.montant, 0);
-  const cat0 = c.categories[0], comptesN = c.comptes.n || 0;
+  const cat0 = c.categories[0], comptesN = c.comptes.n || 0, total = c.comptes.total || 0;
   const amb = c.ambassadeurs || {}, signes = c.signes || [];
-  const partS = Object.fromEntries(c.partenaires.map(x => [x.statut, x.n]));
-  const inMonth = d => d && String(d).slice(0, 7) === M;
-  const bOpen = D.bourses.filter(x => !x.cloturee).length;
+  const partS = Object.fromEntries(c.partenaires.map(x => [x.statut, x.n])), disc = (partS.discussion || 0) + (partS.repondu || 0);
   const today = new Date(); today.setHours(0, 0, 0, 0);
-  const oOpen = D.offres.filter(x => x.en_continu || !x.date_limite || new Date(x.date_limite) >= today).length;
+  const ouverte = x => !x.cloturee && (x.en_continu || !x.date_limite || new Date(x.date_limite) >= today);
+  const bOpen = D.bourses.filter(ouverte).length, oOpen = D.offres.filter(ouverte).length;
   const pays = new Set(D.ecoles.map(x => x.pays).filter(x => x && x !== 'XX')).size;
-  const newsM = D.actualites.filter(x => inMonth(x.date_iso)).length;
-  const S = saved();
+  const newsM = D.actualites.filter(x => x.date_iso && String(x.date_iso).slice(0, 7) === M).length;
+  const S = saved(), A = window.AFRIQUE || {};
+  // Le document peut sortir de l'équipe : prénom et initiale seulement, comme sur les pages de vérification
+  const nomA = x => [x.prenom, x.nom ? x.nom[0] + '.' : ''].filter(Boolean).join(' ');
+  $('#raz').hidden = !Object.keys(S).length;
+  const evo = R.evolution || [], ecP = Object.entries(D.ecoles.reduce((o, x) => { if (x.pays && x.pays !== 'XX') o[x.pays] = (o[x.pays] || 0) + 1; return o; }, {})).map(([k, n]) => ({pays: k, n})).sort((x, y) => y.n - x.n);
 
-  /* Synthèse rédigée automatiquement à partir des chiffres */
-  const enM = PARTIAL ? `Depuis le 1<sup>er</sup> ${mName(M)}` : `En ${mFull(M)}`;
-  const P1 = (a.visites ? `${moisDebut ? `Depuis le ${debut}, début de la mesure vérifiée` : enM}, SYX Africa a accueilli <b>${pl(a.visites, 'visite', 'visites')}</b>${trend(a.visites, ap.visites, pn) ? `, ${trend(a.visites, ap.visites, pn)}` : ''}, pour ${pl(a.vues, 'page consultée', 'pages consultées')}. `
-      : avantFiltre && F ? `La mesure vérifiée des visites a commencé le ${debut} : ce mois n'a pas de chiffres d'audience. `
-      : `${enM}, la mesure d'audience n'a encore enregistré aucune visite. `)
-    + (a.recherches ? `Les visiteurs ont lancé ${pl(a.recherches, 'recherche', 'recherches')} sur le site${a.questions ? ` et posé ${pl(a.questions, 'question', 'questions')} à l'assistant` : ''}. ` : '')
-    + (c.pays[0] ? `Pays d'où viennent le plus de visites : ${country(c.pays[0].pays)}${c.pays[1] ? `, puis ${country(c.pays[1].pays)}${c.pays[2] ? ` et ${country(c.pays[2].pays)}` : ''}` : ''}.` : '');
-  const P2 = comptesN ? `La communauté s'est agrandie de <b>${pl(comptesN, 'nouveau membre', 'nouveaux membres')}</b>${c.comptes.total ? `, pour un total de ${pl(c.comptes.total, 'membre inscrit', 'membres inscrits')}` : ''}. `
-      + (c.comptes.parraines ? `${c.comptes.parraines > 1 ? `${nf(c.comptes.parraines)} d'entre eux ont été invités` : 'L\'un d\'eux a été invité'} par un ambassadeur, soit ${Math.round(c.comptes.parraines / comptesN * 100)} % des inscriptions. ` : '')
-      + (cat0 ? `Les ${(CATL[cat0.categorie] || 'autres profils').toLowerCase()} forment le premier groupe des nouveaux inscrits (${Math.round(cat0.n / comptesN * 100)} %).` : '')
-    : `Aucun nouveau compte n'a été créé ce mois-ci${c.comptes.total ? ` ; la communauté compte ${pl(c.comptes.total, 'membre inscrit', 'membres inscrits')}` : ''}.`;
-  const top = c.topAmbassadeurs[0];
-  const P3 = `Le programme Ambassadeurs compte <b>${pl(amb.actifs, 'ambassadeur actif', 'ambassadeurs actifs')}</b>`
-    + (amb.acceptes ? `, dont ${pl(amb.acceptes, 'nouvelle recrue', 'nouvelles recrues')} ce mois-ci` : '')
-    + (amb.candidatures ? ` (${pl(amb.candidatures, 'candidature reçue', 'candidatures reçues')})` : '') + '. '
-    + (top ? `${esc(top.prenom)}${top.nom ? ' ' + esc(top.nom) : ''} a été l'ambassadeur le plus actif, avec ${pl(top.n, 'nouvel inscrit', 'nouveaux inscrits')}. ` : '')
-    + ((c.contributions.valides || 0) ? `${pl(c.contributions.valides, 'action de terrain a été validée', 'actions de terrain ont été validées')}.` : '');
-  const mainSrc = c.revenus[0];
-  const P4 = revT ? `Les encaissements du mois s'élèvent à <b>${money(revT)}</b>${trend(revT, revP, pn) ? `, ${trend(revT, revP, pn)}` : ''}. ${mainSrc ? `${cap(SRCART[mainSrc.source] || SRCART.autre)} en ${c.revenus.length > 1 ? 'représentent' : 'constituent la totalité, soit'} ${Math.round(mainSrc.montant / revT * 100)} %.` : ''}`
-      + ((c.premium.actifs || 0) ? ` Le site compte ${pl(c.premium.actifs, 'abonné Premium actif', 'abonnés Premium actifs')}.` : '')
-    : `Aucun encaissement n'a été enregistré ce mois-ci.${(c.premium.preinscrits || 0) ? ` ${pl(c.premium.preinscrits, 'préinscription Premium est arrivée', 'préinscriptions Premium sont arrivées')} et ${(c.premium.preinscrits || 0) > 1 ? 'attendent' : 'attend'} leur paiement.` : ''}`;
-  const P5 = (signes.length ? `${signes.length > 1 ? `${nf(signes.length)} partenariats ont été signés` : 'Un partenariat a été signé'} : ${signes.map(s => esc(s.nom)).join(', ')}. ` : '')
-    + ((partS.discussion || 0) + (partS.repondu || 0) ? `${pl((partS.discussion || 0) + (partS.repondu || 0), 'discussion est en cours', 'discussions sont en cours')} avec de futurs partenaires. ` : '')
-    + `Côté contenus, le site propose ${pl(bOpen, 'bourse ouverte', 'bourses ouvertes')}, ${pl(oOpen, 'offre en cours', 'offres en cours')} et ${pl(D.ecoles.length, 'école', 'écoles')} dans ${pl(pays, 'pays', 'pays')}${newsM ? ` ; ${pl(newsM, 'actualité a été publiée', 'actualités ont été publiées')} ce mois-ci` : ''}.`;
-  const visL = pl(a.visites, 'visite', 'visites') + (moisDebut ? ` (mesurées depuis le ${debut})` : '');
-  const lede = S.lede || (PARTIAL && (a.visites || comptesN) ? `${enM}, ${visL}, ${pl(comptesN, 'nouveau membre', 'nouveaux membres')} et ${pl(amb.actifs, 'ambassadeur actif', 'ambassadeurs actifs')} au service de la jeunesse africaine.` : a.visites || comptesN ? `${compteChange ? 'Le mois en bref' : `Un mois ${pct(a.visites || 0, ap.visites || 0) > 0 || (!ap.visites && a.visites) ? 'de progression' : 'de consolidation'}`} pour SYX Africa : ${visL}, ${pl(comptesN, 'nouveau membre', 'nouveaux membres')} et ${pl(amb.actifs, 'ambassadeur actif', 'ambassadeurs actifs')} au service de la jeunesse africaine.`
-    : `Ce rapport présente l'activité de SYX Africa en ${mFull(M)} : audience, communauté, ambassadeurs, partenariats et revenus.`);
+  /* Synthèse rédigée à partir des chiffres */
+  const visites = pl(a.visites, 'visite', 'visites', 'visit', 'visits'), membres = pl(comptesN, 'nouveau membre', 'nouveaux membres', 'new member', 'new members');
+  const enM = PARTIAL ? t(`Depuis le 1<sup>er</sup> ${mName(M)}`, `Since 1 ${mName(M)}`) : t(`En ${mFull(M)}`, `In ${mFull(M)}`);
+  const P = c.pays.filter(x => x.pays !== 'XX' && x.pays !== 'T1').slice(0, 3).map(x => esc(country(x.pays)));
+  const P1 = (a.visites ? `${moisDebut ? t(`Depuis le ${debut}, début de la mesure`, `Since ${debut}, when measurement began`) : enM}, ${t('SYX Africa a accueilli', 'SYX Africa received')} <b>${visites}</b>${trend(a.visites, ap.visites, pn)}${t(', pour ', ', with ')}${pl(a.vues, 'page consultée', 'pages consultées', 'page viewed', 'pages viewed')}. `
+      : avantFiltre && F ? t(`La mesure des visites a commencé le ${debut} : ce mois n'a pas de chiffres d'audience. `, `Visit measurement began on ${debut}, so there are no audience figures for this month. `)
+      : t('La mesure d\'audience n\'a encore enregistré aucune visite. ', 'No visits have been recorded yet. '))
+    + (a.recherches ? t(`Les visiteurs ont lancé ${pl(a.recherches, 'recherche', 'recherches')}${a.questions ? ` et posé ${pl(a.questions, 'question', 'questions')} à l'assistant` : ''}. `, `Visitors ran ${pl(a.recherches, '', '', 'search', 'searches')}${a.questions ? ` and asked the assistant ${pl(a.questions, '', '', 'question', 'questions')}` : ''}. `) : '')
+    + (P.length > 1 ? t(`Ils viennent d'abord de ces pays : ${P.join(', ')}.`, `Most of them came from ${P.length > 2 ? `${P[0]}, ${P[1]} and ${P[2]}` : P.join(' and ')}.`) : '');
+  const P2 = comptesN ? t(`La communauté s'agrandit de <b>${membres}</b>${total ? `, pour un total de ${pl(total, 'inscrit', 'inscrits')}` : ''}. `, `The community grew by <b>${membres}</b>${total ? `, bringing the total to ${nf(total)}` : ''}. `)
+      + (c.comptes.parraines ? t(`${pc(c.comptes.parraines / comptesN * 100)} des inscriptions viennent d'une invitation d'ambassadeur. `, `${pc(c.comptes.parraines / comptesN * 100)} of sign-ups came through an ambassador. `) : '')
+      + (cat0 && cat0.n > 1 ? t(`Premier groupe parmi les nouveaux membres : ${catL(cat0.categorie).toLowerCase()} (${pc(cat0.n / comptesN * 100)}).`, `Largest group among new members: ${catL(cat0.categorie).toLowerCase()} (${pc(cat0.n / comptesN * 100)}).`) : '')
+    : t(`Aucun nouveau compte n'a été créé ce mois-ci${total ? `. La communauté compte ${pl(total, 'membre', 'membres')}` : ''}.`, `No new accounts were created this month${total ? `. The community has ${pl(total, '', '', 'member', 'members')}` : ''}.`);
+  const top = c.topAmbassadeurs[0], val = (c.contributions || {}).valides || 0;
+  const P3 = amb.actifs ? t(`Le programme compte <b>${pl(amb.actifs, 'ambassadeur actif', 'ambassadeurs actifs')}</b>${amb.acceptes ? `, dont ${pl(amb.acceptes, 'nouveau', 'nouveaux')} ce mois-ci` : ''}${amb.candidatures ? `, et a reçu ${pl(amb.candidatures, 'candidature', 'candidatures')}` : ''}. `, `The programme has <b>${pl(amb.actifs, '', '', 'active ambassador', 'active ambassadors')}</b>${amb.acceptes ? `, including ${nf(amb.acceptes)} new this month` : ''}${amb.candidatures ? `, and received ${pl(amb.candidatures, '', '', 'application', 'applications')}` : ''}. `)
+      + (top ? t(`Le plus grand nombre d'inscriptions vient du lien de ${esc(nomA(top))} (${nf(top.n)}). `, `${esc(nomA(top))} brought in the most sign-ups (${nf(top.n)}). `) : '')
+      + (val ? t(`${pl(val, 'action de terrain a été validée', 'actions de terrain ont été validées')}.`, `${pl(val, '', '', 'field activity was', 'field activities were')} approved.`) : '')
+    : t(`Le programme se prépare à accueillir ses premiers ambassadeurs${amb.candidatures ? ` : ${pl(amb.candidatures, 'candidature reçue', 'candidatures reçues')} ce mois-ci` : ''}.`, `The programme is preparing to welcome its first ambassadors${amb.candidatures ? `, with ${pl(amb.candidatures, '', '', 'application', 'applications')} received this month` : ''}.`);
+  const s0 = c.revenus[0];
+  const P4 = revT ? t(`Les encaissements s'élèvent à <b>${money(revT)}</b>${trend(revT, revP, pn)}. `, `Income reached <b>${money(revT)}</b>${trend(revT, revP, pn)}. `)
+      + (s0 && c.revenus.length > 1 ? t(`Première source : ${(SRC[s0.source] || SRC.autre)[2]} (${pc(s0.montant / revT * 100)}).`, `Main source: ${(SRC[s0.source] || SRC.autre)[1]} (${pc(s0.montant / revT * 100)}).`) : '')
+    : t('Aucun encaissement n\'a été enregistré ce mois-ci.', 'No income was recorded this month.');
+  const P5 = (signes.length ? t(`${signes.length > 1 ? 'Partenariats signés' : 'Partenariat signé'} ce mois-ci : <b>${signes.map(s => esc(s.nom)).join(', ')}</b>. `, `${signes.length > 1 ? 'Partnerships' : 'Partnership'} signed this month: <b>${signes.map(s => esc(s.nom)).join(', ')}</b>. `) : '')
+    + (disc ? t(`${pl(disc, 'échange est en cours', 'échanges sont en cours')} avec de futurs partenaires. `, `${pl(disc, '', '', 'conversation is', 'conversations are')} under way with future partners. `) : '')
+    + t(`Le site propose ${pl(bOpen, 'bourse ouverte', 'bourses ouvertes')}, ${pl(oOpen, 'offre de stage ou d\'emploi', 'offres de stage ou d\'emploi')} et ${pl(D.ecoles.length, 'école', 'écoles')} dans ${nf(pays)} pays.`, `The site lists ${pl(bOpen, '', '', 'open scholarship', 'open scholarships')}, ${pl(oOpen, '', '', 'internship or job', 'internships and jobs')} and ${pl(D.ecoles.length, '', '', 'school', 'schools')} in ${pl(pays, '', '', 'country', 'countries')}.`);
+  const lede = a.visites && comptesN ? t(`${PARTIAL ? 'À ce jour' : 'Ce mois-ci'}, ${visites} et ${membres} : des jeunes d'Afrique qui cherchent une bourse, une école ou un premier emploi, et trouvent une information vérifiée.`, `${PARTIAL ? 'So far' : 'This month'}, ${visites} and ${membres}: young Africans looking for a scholarship, a school or a first job, and finding information they can trust.`)
+    : t('SYX Africa aide les jeunes d\'Afrique à trouver une bourse, une école ou un premier emploi, avec une information gratuite et reliée à sa source.', 'SYX Africa helps young Africans find a scholarship, a school or a first job, with free information linked to its source.');
 
   /* Priorités proposées, à ajuster */
-  const prios = S.prios || [
-    c.introuvables[0] ? `Ajouter au site ce que les jeunes ont cherché sans le trouver : ${c.introuvables.slice(0, 3).map(x => `« ${esc(x.texte)} »`).join(', ')}.` : 'Enrichir les rubriques les plus consultées avec de nouvelles opportunités vérifiées.',
-    (partS.discussion || partS.repondu) ? `Conclure les ${pl((partS.discussion || 0) + (partS.repondu || 0), 'discussion', 'discussions')} en cours avec nos futurs partenaires.` : 'Contacter de nouvelles écoles, entreprises et sponsors pour élargir nos partenariats.',
-    amb.actifs ? `Accompagner les ${pl(amb.actifs, 'ambassadeur', 'ambassadeurs')} et recruter dans les pays où nous sommes encore peu présents.` : 'Lancer le recrutement des premiers ambassadeurs dans les universités et les lycées.',
-    (c.premium.actifs || 0) ? 'Fidéliser les abonnés Premium et faire connaître les formules auprès des nouveaux membres.' : 'Faire connaître les formules Premium pour financer durablement la plateforme.'
+  const prios = [
+    c.introuvables[0] ? t(`Ajouter au site ce que les jeunes ont cherché sans le trouver : ${c.introuvables.slice(0, 3).map(x => `«\u00a0${esc(x.texte)}\u00a0»`).join(', ')}.`, `Add what young people searched for but could not find: ${c.introuvables.slice(0, 3).map(x => `“${esc(x.texte)}”`).join(', ')}.`) : t('Enrichir les rubriques les plus consultées avec de nouvelles opportunités vérifiées.', 'Add new, verified opportunities to the most visited sections.'),
+    disc ? t(`Faire aboutir ${pl(disc, 'l\'échange engagé', 'échanges engagés').replace(/^1 /, '')} avec de futurs partenaires.`, `Bring the ${pl(disc, '', '', 'ongoing partner conversation', 'ongoing partner conversations').replace(/^1 /, '')} to a conclusion.`) : t('Contacter de nouvelles écoles, entreprises et institutions pour élargir nos partenariats.', 'Reach out to new schools, companies and institutions to widen our partnerships.'),
+    amb.actifs ? t('Accompagner les ambassadeurs et recruter dans les pays où nous sommes encore peu présents.', 'Support our ambassadors and recruit in countries where we are still little known.') : t('Recruter les premiers ambassadeurs dans les universités et les lycées.', 'Recruit our first ambassadors in universities and secondary schools.'),
+    prm.actifs ? t('Fidéliser les abonnés Premium et présenter les formules aux nouveaux membres.', 'Retain Premium subscribers and introduce the plans to new members.') : t('Faire connaître les formules Premium pour financer durablement la plateforme.', 'Promote the Premium plans to fund the platform sustainably.')
   ];
 
-  const ed = (k, html, tag = 'p', cls = '', ph = '') => `<${tag} class="ed ${cls}" contenteditable="true" spellcheck="true" data-k="${k}" data-ph="${esc(ph)}">${S[k] != null ? S[k] : html}</${tag}>`;
-  const vu = n => avantFiltre ? '—' : nf(n);
-  const kpi = (v, l, cur, prev) => `<div><b>${v}</b><span>${l}</span>${chip(cur, prev, pn)}</div>`;
-  const revRows = c.revenus.map(x => [SRC[x.source] ? SRC[x.source][0] : 'Autres', x.montant, (SRC[x.source] || SRC.autre)[1], x.n]);
-  const edition = new Date().toLocaleDateString('fr-FR', {day: 'numeric', month: 'long', year: 'numeric'});
+  const ed = (k, html, tag = 'div', cls = '', ph = '') => `<${tag} class="ed ${cls}" contenteditable="true" spellcheck="true" data-k="${k}" data-ph="${esc(ph)}">${S[k] != null ? S[k] : html}</${tag}>`;
+  const vu = n => avantFiltre ? '·' : nf(n);
+  const kpi = (v, l, cur, prev) => `<div><b${String(v).length > 7 ? ' class="long"' : ''}>${v}</b><span>${l}</span>${cur === undefined ? '' : chip(cur, prev, pn)}</div>`;
+  const chap = (f, k, h, sous) => `<div class="ch">${icone(f, k)}<div><h2>${h}</h2>${sous ? `<p>${sous}</p>` : ''}</div></div>`;
+  const quand = PARTIAL ? t(`Chiffres du 1<sup>er</sup> au ${asOf}, le mois est encore en cours`, `Figures to ${asOf}, month still in progress`) : cap(mFull(M));
+  const pied = () => `<div class="pied"><span><b>SYX Africa</b> &nbsp; ${t('Rapport d\'activité', 'Activity report')}, ${mFull(M)}</span><span data-page></span></div>`;
+  const hors = c.pays.filter(x => !A[x.pays] && x.pays !== 'XX' && x.pays !== 'T1');
+  const rien = t('Rien à signaler sur ce mois.', 'Nothing to report this month.');
+  const sig = lire('syx-signature'), auteur = esc(S.auteur || 'Silas Badagué Yingmon');
 
-  $('#pagestyle').textContent = `@page{@bottom-left{content:"SYX Africa · Rapport d'activité · ${cap(mFull(M))}";font:9pt system-ui,sans-serif;color:#5d6880}@bottom-right{content:counter(page) " / " counter(pages);font:9pt system-ui,sans-serif;color:#5d6880}}@page:first{@bottom-left{content:none}@bottom-right{content:none}}`;
-  document.title = `Rapport d'activité ${mFull(M)} · SYX Africa`;
+  document.documentElement.lang = L;
+  document.title = `SYX-Africa-${t('rapport', 'report')}-${M}`; // sert de nom au fichier PDF
 
   $('#doc').innerHTML = `
   <section class="sheet cover">
-    <span class="arc"></span><span class="arc2"></span>
-    <div class="top"><img src="../logo-syx-africa.svg" alt=""><div><b>SYX Africa</b><span>Rapport d'activité</span></div></div>
-    <div class="mid"><div class="kick">${PARTIAL ? `Mois en cours · chiffres au ${asOf}` : 'Bilan mensuel'}</div>
-      <h1>${cap(mName(M))}<br><em>${M.slice(0, 4)}</em></h1>
-      <p class="lead">La plateforme des bourses, des formations et des opportunités pour la jeunesse africaine.</p></div>
-    <div class="hl">
-      <div><b>${avantFiltre ? '—' : nf(a.visites)}</b><span>visites${moisDebut ? ` depuis le ${debut}` : ''}</span></div>
-      <div><b>${nf(comptesN)}</b><span>nouveaux membres</span></div>
-      <div><b>${nf(amb.actifs)}</b><span>ambassadeurs actifs</span></div>
-      <div><b>${nf(revT)}</b><span>FCFA encaissés</span></div></div>
-    <div class="foot"><span>Préparé par <b>${esc(S.auteur || 'Silas, fondateur de SYX Africa')}</b></span><span>Édité le ${edition}</span></div>
+    <div class="haut">
+      <div class="marque"><img src="../logo-syx-africa.svg" alt="">SYX Africa</div>
+      <h1><span>${cap(mName(M))}</span><span>${M.slice(0, 4)}</span></h1>
+      <p class="quoi">${t('Rapport d\'activité mensuel', 'Monthly activity report')}</p>
+      <div class="bas"><span>${t('Préparé par', 'Prepared by')} ${auteur}, ${t('fondateur', 'founder')}</span><span>${PARTIAL ? t(`Mois en cours, chiffres au ${asOf}`, `Month in progress, figures to ${asOf}`) : t('Édité le ', 'Issued on ') + new Date().toLocaleDateString(loc(), {day: 'numeric', month: 'long', year: 'numeric'})}</span></div>
+    </div>
+    ${mosaique(6, 4, +M.replace('-', ''), 'mosa')}
   </section>
 
   <section class="sheet">
-    <div class="sec"><div class="sh"><span class="n">01</span><h2>Synthèse du mois</h2><span class="r">${PARTIAL ? `Mois en cours, chiffres au ${asOf}` : cap(mFull(M))}</span></div>
-      ${ed('lede', lede, 'p', 'lede', 'La phrase qui résume le mois')}
-      <div class="prose">${ed('p1', P1)}${ed('p2', P2)}${ed('p3', P3)}${ed('p4', P4)}${ed('p5', P5)}</div>
-      <div class="quote"><div><h3>Le mot du fondateur</h3>${ed('mot', '', 'div', 'prose', 'Cliquez ici pour écrire quelques lignes : ce qui vous a marqué ce mois-ci, un remerciement, une ambition pour la suite.')}<div class="sig">${esc(S.auteur || 'Silas')} · Fondateur</div></div></div>
+    ${chap(1, 0, t('Le mois en bref', 'The month in brief'), quand)}
+    ${ed('lede', lede, 'p', 'lede', t('La phrase qui résume le mois', 'The sentence that sums up the month'))}
+    <div class="kp" style="margin-top:9mm">${kpi(vu(a.visites), t('visites', 'visits'), a.visites, ap.visites)}${kpi(nf(comptesN), t('nouveaux membres', 'new members'), comptesN, p.comptes.n)}${kpi(nf(amb.actifs), t('ambassadeurs actifs', 'active ambassadors'), amb.actifs, p.ambassadeurs.actifs)}${kpi(nf(bOpen), t('bourses ouvertes', 'open scholarships'))}</div>
+    <div class="resume">
+      ${[['p1', t('Audience', 'Audience'), P1], ['p2', t('Communauté', 'Community'), P2], ['p3', t('Ambassadeurs', 'Ambassadors'), P3], ['p5', t('Contenus et partenaires', 'Content and partners'), P5], ...(REV ? [['p4', t('Revenus', 'Income'), P4]] : [])].map(([k, h, x]) => `<div><h3>${h}</h3>${ed(k, x, 'div', 'prose')}</div>`).join('')}
     </div>
+    ${pied()}
+  </section>
 
-    <div class="sec"><div class="sh"><span class="n">02</span><h2>Audience</h2><span class="r">Mesure anonyme, sans cookie</span></div>
-      <div class="kp">${kpi(vu(a.visites), 'visites', a.visites, ap.visites)}${kpi(vu(a.vues), 'pages consultées', a.vues, ap.vues)}${kpi(vu(a.recherches), 'recherches sur le site', a.recherches, ap.recherches)}${kpi(vu(a.questions), 'questions à l\'assistant', a.questions, ap.questions)}</div>
-      <div class="box" style="margin-top:14px"><h3>Visites par jour</h3><div class="s">Une visite correspond à un visiteur sur une journée. ${avantFiltre ? (F ? `La mesure vérifiée a commencé le ${debut}.` : '') : `Seules les visites confirmées par un geste sont comptées, robots écartés${moisDebut ? `, depuis le ${debut}` : ''}.`}</div>${lineChart(c.parJour)}</div>
-      <div class="two">
-        <div class="box"><h3>Rubriques les plus consultées</h3><div class="s">Pages vues sur le mois.</div>${rank(c.pages, x => `<li><span>${esc(pageName(x.page))}</span><span></span><em>${nf(x.n)}</em></li>`)}</div>
-        <div class="box"><h3>D'où viennent les visiteurs</h3><div class="s">Visites par pays.</div>${c.pays.length ? hbars(c.pays.slice(0, 6).map(x => [country(x.pays), x.n])) : '<p class="empty">Rien sur ce mois.</p>'}</div>
-        <div class="box"><h3>Ce que les jeunes recherchent</h3><div class="s">Les recherches les plus fréquentes.</div>${rank(c.recherches, x => `<li><span>${esc(x.texte)}</span><span></span><em>${nf(x.n)}×</em></li>`)}</div>
-        <div class="box"><h3>Ce qu'ils n'ont pas trouvé</h3><div class="s">Recherches sans résultat : nos prochains ajouts.</div>${rank(c.introuvables, x => `<li><span>${esc(x.texte)}</span><span></span><em>${nf(x.n)}×</em></li>`)}</div>
-      </div>
+  <section class="sheet">
+    ${chap(4, 4, t('Audience', 'Audience'), t(`Visites confirmées par un geste, robots écartés, sans aucun cookie${moisDebut ? `. Mesure commencée le ${debut}` : ''}`, `Visits confirmed by a user action, robots excluded, no cookies${moisDebut ? `. Measurement began on ${debut}` : ''}`))}
+    <div class="kp">${kpi(vu(a.visites), t('visites', 'visits'), a.visites, ap.visites)}${kpi(vu(a.vues), t('pages consultées', 'pages viewed'), a.vues, ap.vues)}${kpi(vu(a.recherches), t('recherches sur le site', 'searches on the site'), a.recherches, ap.recherches)}${kpi(vu(a.questions), t('questions à l\'assistant', 'questions to the assistant'), a.questions, ap.questions)}</div>
+    <div class="bloc"><h3>${t('Visites par jour', 'Visits per day')}</h3><p class="s">${t('Une visite correspond à un visiteur sur une journée.', 'One visit is one visitor on one day.')}</p>${lineChart(c.parJour, moisDebut ? +F.slice(8) : 0)}</div>
+    <div class="two">
+      <div class="bloc"><h3>${t('Rubriques les plus consultées', 'Most visited sections')}</h3><p class="s">${t('Nombre de pages vues', 'Page views')}</p>${barres(c.pages.map(x => [pageName(x.page), x.n]), rien)}</div>
+      <div class="bloc"><h3>${t('Ce que les jeunes recherchent', 'What young people search for')}</h3><p class="s">${t('Mots tapés dans la recherche, tels quels', 'Words typed in the search box, as written')}</p>${rang(c.recherches.slice(0, 7).map(x => [x.texte, nf(x.n)]), rien)}</div>
     </div>
+    ${pied()}
+  </section>
 
-    <div class="sec"><div class="sh"><span class="n">03</span><h2>Communauté et ambassadeurs</h2></div>
-      <div class="kp">${kpi(nf(comptesN), 'nouveaux membres', comptesN, p.comptes.n)}${kpi(nf(c.comptes.total), 'membres au total', c.comptes.total, p.comptes.total)}${kpi(nf(amb.actifs), 'ambassadeurs actifs', amb.actifs, p.ambassadeurs.actifs)}${kpi(nf(c.comptes.parraines), 'inscrits grâce aux ambassadeurs', c.comptes.parraines, p.comptes.parraines)}</div>
-      <div class="two">
-        <div class="box"><h3>Profil des nouveaux membres</h3><div class="s">Tel que déclaré à l'inscription.</div>${c.categories.length ? hbars(c.categories.map(x => [CATL[x.categorie] || 'Non précisé', x.n]), '#00b894') : '<p class="empty">Aucune inscription sur ce mois.</p>'}</div>
-        <div class="box"><h3>Ambassadeurs les plus actifs</h3><div class="s">Nouveaux inscrits grâce à leur lien.</div>${rank(c.topAmbassadeurs, x => `<li><span>${esc([x.prenom, x.nom].filter(Boolean).join(' '))}</span><span class="muted" style="font-size:11px">${esc(x.code)}</span><em>${nf(x.n)}</em></li>`)}
-          <p class="muted" style="font-size:12px;margin:8px 0 0">${pl(amb.candidatures, 'candidature reçue', 'candidatures reçues')} · ${pl(amb.acceptes, 'ambassadeur accepté', 'ambassadeurs acceptés')} · ${pl(c.contributions.valides, 'action validée', 'actions validées')}</p></div>
-      </div>
+  <section class="sheet">
+    ${chap(0, 3, t('D\'où viennent les visiteurs', 'Where visitors come from'), c.pays.length ? t(`${pl(c.pays.filter(x => A[x.pays]).length, 'pays d\'Afrique', 'pays d\'Afrique')}${hors.length ? ` et ${nf(hors.length)} ${hors.length > 1 ? 'autres' : 'autre'} dans le monde` : ''}`, `${pl(c.pays.filter(x => A[x.pays]).length, '', '', 'African country', 'African countries')}${hors.length ? ` and ${nf(hors.length)} elsewhere in the world` : ''}`) : '')}
+    <div class="geo">${carte(c.pays, t('Carte des visites par pays en Afrique', 'Map of visits by country in Africa'), t('aucune visite', 'no visits'))}
+      <div><div class="bloc" style="margin-top:0"><h3>${t('Visites par pays', 'Visits by country')}</h3><p class="s">${t('Les premiers pays du mois', 'Top countries this month')}</p>${barres(c.pays.slice(0, 9).map(x => [country(x.pays), x.n]), rien)}</div></div></div>
+    <div class="two">
+      <div class="bloc"><h3>${t('Hors d\'Afrique', 'Outside Africa')}</h3><p class="s">${t('La diaspora et les autres visiteurs', 'Diaspora and other visitors')}</p>${rang(hors.slice(0, 5).map(x => [country(x.pays), nf(x.n)]), t('Aucune visite mesurée hors d\'Afrique.', 'No visits measured outside Africa.'))}</div>
+      <div class="bloc"><h3>${t('Ce qu\'ils n\'ont pas trouvé', 'What they could not find')}</h3><p class="s">${t('Recherches sans résultat : nos prochains ajouts', 'Searches with no result: what we will add next')}</p>${rang(c.introuvables.slice(0, 5).map(x => [x.texte, nf(x.n)]), t('Aucune recherche sans résultat.', 'Every search returned a result.'))}</div>
     </div>
+    <p class="muted" style="font-size:11.5px;margin-top:7mm">${t('Les frontières de la carte sont indicatives et ne valent pas prise de position. Tracé : Natural Earth.', 'Map borders are indicative and imply no endorsement. Outline: Natural Earth.')}</p>
+    ${pied()}
+  </section>
 
-    <div class="sec"><div class="sh"><span class="n">04</span><h2>Contenus et partenariats</h2></div>
-      <div class="kp"><div><b>${nf(bOpen)}</b><span>bourses ouvertes</span></div><div><b>${nf(oOpen)}</b><span>offres d'emploi et de stage</span></div><div><b>${nf(D.ecoles.length)}</b><span>écoles dans ${pl(pays, 'pays', 'pays')}</span></div><div><b>${nf(newsM)}</b><span>actualités publiées ce mois</span></div></div>
-      <div class="box" style="margin-top:14px"><h3>Suivi des partenariats</h3><div class="s">Écoles, employeurs, sponsors et institutions, du premier contact à la signature.</div>
-        <div class="pipe">${ETAPES.map(([k, l, col]) => `<div style="--c:${col}"><b>${nf(partS[k])}</b><span>${l}</span></div>`).join('')}</div>
-        ${signes.length ? `<p style="margin:10px 0 0;font-size:13.5px"><b style="color:var(--ok)">Signés ce mois :</b> ${signes.map(s => esc(s.nom) + (s.montant ? ` (${money(s.montant)})` : '')).join(', ')}</p>` : ''}
-        ${(c.propositions.total || 0) ? `<p class="muted" style="margin:8px 0 0;font-size:12px">L'équipe a proposé ${pl(c.propositions.total, 'mise à jour', 'mises à jour')} du site ce mois-ci, dont ${nf(c.propositions.publiees)} publiée${(c.propositions.publiees || 0) > 1 ? 's' : ''}.</p>` : ''}</div>
+  <section class="sheet">
+    ${chap(2, 1, t('Communauté et ambassadeurs', 'Community and ambassadors'), quand)}
+    <div class="kp">${kpi(nf(comptesN), t('nouveaux membres', 'new members'), comptesN, p.comptes.n)}${kpi(nf(total), t('membres au total', 'members in total'), total, p.comptes.total)}${kpi(nf(amb.actifs), t('ambassadeurs actifs', 'active ambassadors'), amb.actifs, p.ambassadeurs.actifs)}${kpi(nf(c.comptes.parraines), t('inscrits grâce à eux', 'sign-ups through them'), c.comptes.parraines, p.comptes.parraines)}</div>
+    <div class="two">
+      <div class="bloc"><h3>${t('Profil des nouveaux membres', 'Who the new members are')}</h3><p class="s">${t('Tel que déclaré à l\'inscription', 'As stated at sign-up')}</p>${barres(c.categories.map(x => [catL(x.categorie), x.n]), t('Aucune inscription sur ce mois.', 'No sign-ups this month.'))}</div>
+      <div class="bloc"><h3>${t('Ambassadeurs les plus actifs', 'Most active ambassadors')}</h3><p class="s">${t('Nouveaux inscrits avec leur lien', 'New sign-ups with their link')}</p>${rang(c.topAmbassadeurs.map(x => [nomA(x), nf(x.n)]), t('Aucune inscription par un lien d\'ambassadeur ce mois-ci.', 'No sign-ups through an ambassador link this month.'))}</div>
     </div>
+    ${evo.some(x => x.comptes) ? `<div class="bloc"><h3>${t('Nouveaux membres sur six mois', 'New members over six months')}</h3><p class="s">${PARTIAL ? t(`${cap(mName(M))} s'arrête au ${asOf}`, `${mName(M)} runs to ${asOf}`) : t('Comptes créés chaque mois', 'Accounts created each month')}</p>${colonnes(evo.map(x => [x.mois, x.comptes]), t('Nouveaux membres par mois', 'New members per month'))}</div>` : ''}
+    <div class="bloc"><h3>${t('Le programme Ambassadeurs ce mois-ci', 'The Ambassadors programme this month')}</h3><p class="s">${t('Des jeunes qui font connaître SYX Africa dans leur lycée, leur campus ou leur quartier', 'Young people who promote SYX Africa in their school, campus or neighbourhood')}</p>${rang([[t('Candidatures reçues', 'Applications received'), nf(amb.candidatures)], [t('Ambassadeurs acceptés', 'Ambassadors accepted'), nf(amb.acceptes)], [t('Actions de terrain validées', 'Field activities approved'), nf(val)]], '')}</div>
+    ${pied()}
+  </section>
 
-    <div class="sec"><div class="sh"><span class="n">05</span><h2>Revenus</h2><span class="r">En francs CFA</span></div>
-      <div class="kp">${kpi(nf(revT), 'FCFA encaissés', revT, revP)}${kpi(nf(c.premium.actifs), 'abonnés Premium actifs', c.premium.actifs, p.premium.actifs)}${kpi(nf(c.premium.preinscrits), 'préinscriptions Premium', c.premium.preinscrits, p.premium.preinscrits)}<div><b>${nf(revP)}</b><span>FCFA encaissés en ${pn}</span></div></div>
-      <div class="box" style="margin-top:14px"><h3>Détail par source</h3><div class="s">Chaque encaissement noté dans l'espace fondateur.</div>
-        ${revRows.length ? `<table class="t"><thead><tr><th>Source</th><th class="num">Opérations</th><th class="num">Montant</th><th class="num">Part</th></tr></thead><tbody>${revRows.map(([l, v, col, n]) => `<tr><td><span class="sw" style="background:${col}"></span>${esc(l)}</td><td class="num">${nf(n)}</td><td class="num">${money(v)}</td><td class="num">${Math.round(v / revT * 100)} %</td></tr>`).join('')}</tbody><tfoot><tr><td>Total</td><td class="num">${nf(revRows.reduce((s, r) => s + r[3], 0))}</td><td class="num">${money(revT)}</td><td class="num">100 %</td></tr></tfoot></table>` : '<p class="empty">Aucun encaissement enregistré ce mois-ci.</p>'}</div>
-    </div>
+  <section class="sheet">
+    ${chap(3, 4, t('Contenus et partenariats', 'Content and partnerships'), t('Chaque fiche renvoie à sa source officielle', 'Every listing links to its official source'))}
+    <div class="kp">${kpi(nf(bOpen), t('bourses ouvertes', 'open scholarships'))}${kpi(nf(oOpen), t('offres de stage et d\'emploi', 'internships and jobs'))}${kpi(nf(D.ecoles.length), t(`écoles dans ${nf(pays)} pays`, `schools in ${pl(pays, '', '', 'country', 'countries')}`))}${kpi(nf(D.formations.length), t('formations gratuites', 'free courses'))}</div>
+    <p class="muted" style="font-size:12.5px;margin-top:5mm">${t(`Fiches en ligne le jour de l'édition. ${pl(newsM, 'actualité publiée', 'actualités publiées')} dans le mois.`, `Listings online on the day of issue. ${pl(newsM, '', '', 'news item', 'news items')} published during the month.`)}</p>
+    <div class="bloc"><h3>${t('Les écoles de l\'annuaire', 'Schools in the directory')}</h3><p class="s">${t('Nombre d\'écoles et d\'universités présentées par pays', 'Schools and universities listed, by country')}</p><div class="geo petit">${carte(ecP, t('Carte des écoles par pays', 'Map of schools by country'), t('aucune école', 'no schools'))}<div>${barres(ecP.slice(0, 8).map(x => [country(x.pays), x.n]), rien)}</div></div></div>
+    <div class="bloc"><h3>${t('Suivi des partenariats', 'Partnership pipeline')}</h3><p class="s">${t('Écoles, employeurs, sponsors et institutions, du premier contact à la signature', 'Schools, employers, sponsors and institutions, from first contact to signature')}</p>
+      ${ETAPES.some(e => partS[e[0]]) ? `<div class="pipe">${ETAPES.map(([k, f, e, col, tx]) => `<div style="--c:${col};--t:${tx}"><b>${nf(partS[k])}</b><span>${t(f, e)}</span></div>`).join('')}</div>` : `<p class="empty">${t('Les premiers contacts seront présentés dans un prochain rapport.', 'First contacts will appear in an upcoming report.')}</p>`}
+      ${signes.length ? `<p class="signes"><b>${t('Signés ce mois-ci :', 'Signed this month:')}</b> ${signes.map(s => esc(s.nom) + (REV && s.montant ? ` (${money(s.montant)})` : '')).join(', ')}</p>` : ''}</div>
+    ${(c.propositions || {}).total ? `<p class="muted" style="font-size:12.5px;margin-top:6mm">${t(`L'équipe et les ambassadeurs ont proposé ${pl(c.propositions.total, 'mise à jour', 'mises à jour')} du site, dont ${nf(c.propositions.publiees)} ${(c.propositions.publiees || 0) > 1 ? 'publiées' : 'publiée'} après relecture.`, `The team and ambassadors proposed ${pl(c.propositions.total, '', '', 'site update', 'site updates')}, ${nf(c.propositions.publiees)} of which ${c.propositions.publiees === 1 ? 'was' : 'were'} published after review.`)}</p>` : ''}
+    ${pied()}
+  </section>
 
-    <div class="sec"><div class="sh"><span class="n">06</span><h2>Priorités pour ${mName(nextM(M))}</h2></div>
-      <ol class="prio ed" contenteditable="true" data-k="prios-html">${S['prios-html'] || prios.map(t => `<li>${t}</li>`).join('')}</ol>
-    </div>
+  ${REV ? `<section class="sheet">
+    ${chap(5, 1, t('Revenus', 'Income'), t('Montants en francs CFA', 'Amounts in CFA francs'))}
+    <div class="kp">${kpi(nf(revT), t('FCFA encaissés', 'FCFA received'), revT, revP)}${kpi(nf(revP), t(`FCFA encaissés en ${pn}`, `FCFA received in ${pn}`))}${kpi(nf(prm.actifs), t('abonnés Premium actifs', 'active Premium subscribers'), prm.actifs, pre.actifs)}${kpi(nf(prm.preinscrits), t('préinscriptions Premium', 'Premium pre-registrations'), prm.preinscrits, pre.preinscrits)}</div>
+    <div class="bloc"><h3>${t('Détail par source', 'Income by source')}</h3><p class="s">${t('Chaque encaissement est noté dans l\'espace fondateur', 'Every payment is recorded in the founder\'s workspace')}</p>
+      ${revT ? `<table class="t"><thead><tr><th>${t('Source', 'Source')}</th><th class="num">${t('Opérations', 'Payments')}</th><th class="num">${t('Montant', 'Amount')}</th><th class="num">${t('Part', 'Share')}</th><th class="cache-tel" style="width:42mm"></th></tr></thead><tbody>${c.revenus.map(x => `<tr><td>${t(...(SRC[x.source] || SRC.autre))}</td><td class="num">${nf(x.n)}</td><td class="num">${money(x.montant)}</td><td class="num">${pc(x.montant / revT * 100)}</td><td class="cache-tel" style="padding-left:5mm"><span class="part" style="width:${(x.montant / Math.max(...c.revenus.map(z => z.montant)) * 100).toFixed(1)}%"></span></td></tr>`).join('')}</tbody><tfoot><tr><td>Total</td><td class="num">${nf(c.revenus.reduce((s, x) => s + x.n, 0))}</td><td class="num">${money(revT)}</td><td class="num">${pc(100)}</td><td class="cache-tel"></td></tr></tfoot></table>` : `<p class="empty">${t('Aucun encaissement enregistré ce mois-ci.', 'No income recorded this month.')}</p>`}</div>
+    ${evo.some(x => x.revenus) ? `<div class="bloc"><h3>${t('Encaissements sur six mois', 'Income over six months')}</h3><p class="s">${t('En francs CFA', 'In CFA francs')}${PARTIAL ? t(`. ${cap(mName(M))} s'arrête au ${asOf}`, `. ${mName(M)} runs to ${asOf}`) : ''}</p>${colonnes(evo.map(x => [x.mois, x.revenus]), t('Encaissements par mois', 'Income per month'))}</div>` : ''}
+    ${pied()}
+  </section>` : ''}
 
-    <div class="endnote"><span>SYX Africa · ${esc(location.host)}</span><span>Les chiffres d'audience sont anonymes : aucun nom, aucune adresse, aucun cookie.</span></div>
+  <section class="sheet der">
+    ${chap(3, 0, t(`Priorités pour ${mName(nextM(M))}`, `Priorities for ${mName(nextM(M))}`), '')}
+    <ol class="prio ed" contenteditable="true" data-k="prios-html">${S['prios-html'] || prios.map(x => `<li><span>${x}</span></li>`).join('')}</ol>
+    <div class="mot"><h3>${t('Le mot du fondateur', 'A word from the founder')}</h3>${ed('mot', '', 'div', 'prose', t('Touchez ici pour écrire quelques lignes : ce qui vous a marqué, un remerciement, une ambition. Sans texte, ce cadre ne sera pas dans le PDF.', 'Tap here to write a few lines: a highlight, a thank you, an ambition. If left empty, this box is not included in the PDF.'))}
+      <div class="sig">${/^data:image\/(png|jpeg|webp);base64,/.test(sig) ? `<img src="${esc(sig)}" alt="">` : ''}<b>${auteur}</b>${t('Fondateur de SYX Africa', 'Founder of SYX Africa')}</div></div>
+    <div class="fin"><div><h3>${t('Comment nous comptons', 'How we count')}</h3>${t('Les chiffres d\'audience sont anonymes : ni nom, ni adresse, ni cookie. Une visite ne compte que si la personne a fait un geste sur la page. Les robots reconnus sont écartés.', 'Audience figures are anonymous: no names, addresses or cookies. A visit only counts if the person interacted with the page. Known robots are excluded.')}</div>
+      <div><h3>${t('Nous écrire', 'Contact us')}</h3><a href="mailto:contact@syxafrica.com">contact@syxafrica.com</a><br><a href="https://syxafrica.com">syxafrica.com</a></div></div>
+    ${pied()}
+    ${mosaique(12, 1, +M.replace('-', '') + 5, 'frise')}
   </section>`;
 
-  document.querySelectorAll('.ed[data-k]').forEach(el => el.oninput = () => save(el.dataset.k, el.innerHTML.trim()));
+  document.querySelectorAll('.ed[data-k]').forEach(el => {
+    el.oninput = () => { save(el.dataset.k, el.textContent.trim() ? el.innerHTML.trim() : ''); $('#raz').hidden = false; numeroter(); };
+    // Un texte copié ailleurs arrive sans sa mise en forme, pour garder l'allure du document
+    el.onpaste = e => { e.preventDefault(); document.execCommand('insertText', false, (e.clipboardData || window.clipboardData).getData('text/plain')); };
+  });
+  numeroter(); try { document.fonts.ready.then(numeroter); } catch (e) {}
 }
+/* Numéros de page. Un texte allongé peut faire passer une feuille sur deux pages : on en tient compte. */
+function numeroter() { let n = 0; document.querySelectorAll('#doc .sheet').forEach(s => { n += innerWidth > 760 ? Math.max(1, Math.ceil(s.offsetHeight / 1122.6 - .02)) : 1; const e = s.querySelector('[data-page]'); if (e) e.textContent = n; }); }
 load();
 </script>
 </body>

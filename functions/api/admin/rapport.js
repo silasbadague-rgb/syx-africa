@@ -17,7 +17,7 @@ async function month(DB, m) {
     q(`SELECT page, COUNT(*) AS n FROM visites_confirmees WHERE type='vue' AND jour >= ? AND jour < ? GROUP BY page ORDER BY n DESC LIMIT 6`, d1, d2),
     q(`SELECT lower(trim(texte)) AS texte, COUNT(*) AS n FROM visites_confirmees WHERE type='recherche' AND jour >= ? AND jour < ? GROUP BY 1 ORDER BY n DESC LIMIT 8`, d1, d2),
     q(`SELECT lower(trim(texte)) AS texte, COUNT(*) AS n FROM visites_confirmees WHERE type='recherche' AND nb=0 AND jour >= ? AND jour < ? GROUP BY 1 ORDER BY n DESC LIMIT 8`, d1, d2),
-    q(`SELECT pays, COUNT(DISTINCT visiteur || jour) AS n FROM visites_confirmees WHERE type='vue' AND pays IS NOT NULL AND jour >= ? AND jour < ? GROUP BY pays ORDER BY n DESC LIMIT 8`, d1, d2),
+    q(`SELECT pays, COUNT(DISTINCT visiteur || jour) AS n FROM visites_confirmees WHERE type='vue' AND pays IS NOT NULL AND jour >= ? AND jour < ? GROUP BY pays ORDER BY n DESC LIMIT 120`, d1, d2),
     q(`SELECT COUNT(*) AS n, SUM(ref IS NOT NULL) AS parraines, (SELECT COUNT(*) FROM comptes WHERE cree_le < ?) AS total FROM comptes WHERE cree_le >= ? AND cree_le < ?`, t2, t1, t2),
     q(`SELECT categorie, COUNT(*) AS n FROM comptes WHERE cree_le >= ? AND cree_le < ? GROUP BY categorie ORDER BY n DESC`, t1, t2),
     q(`SELECT SUM(candidate_le >= ? AND candidate_le < ?) AS candidatures, SUM(accepte_le >= ? AND accepte_le < ?) AS acceptes, SUM(statut = 'accepte' AND accepte_le < ?) AS actifs FROM ambassadeurs`, t1, t2, t1, t2, t2),
@@ -35,6 +35,18 @@ async function month(DB, m) {
     partenaires: part.results, signes: signes.results};
 }
 
+// Six mois jusqu'au mois du rapport : nouveaux membres et encaissements, un mois vide compte pour zéro
+async function evolution(DB, m) {
+  const L = [m]; while (L.length < 6) L.unshift(prevMonth(L[0]));
+  const [d1, , t1] = bounds(L[0]), [, d2, , t2] = bounds(m);
+  const [c, r] = await DB.batch([
+    DB.prepare("SELECT strftime('%Y-%m', cree_le / 1000, 'unixepoch') AS mois, COUNT(*) AS n FROM comptes WHERE cree_le >= ? AND cree_le < ? GROUP BY 1").bind(t1, t2),
+    DB.prepare('SELECT substr(jour, 1, 7) AS mois, SUM(montant) AS n FROM revenus WHERE jour >= ? AND jour < ? GROUP BY 1').bind(d1, d2)
+  ]);
+  const de = (x, k) => (x.results.find(y => y.mois === k) || {}).n || 0;
+  return L.map(k => ({mois: k, comptes: de(c, k), revenus: de(r, k)}));
+}
+
 export async function onRequestGet({request, env}) {
   const deny = adminCheck(request, env); if (deny) return deny;
   await ensure(env.DB);
@@ -42,5 +54,5 @@ export async function onRequestGet({request, env}) {
   if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(m)) m = new Date().toISOString().slice(0, 7);
   const [cur, prev] = [await month(env.DB, m), await month(env.DB, prevMonth(m))];
   const journal = await env.DB.prepare('SELECT COUNT(*) AS n FROM journal WHERE ts >= ? AND ts < ?').bind(...bounds(m).slice(2)).first();
-  return json({etat: 'ok', filtreDepuis: (await debutCompteur(env.DB)).depuis, courant: cur, precedent: prev, actionsEquipe: journal ? journal.n : 0});
+  return json({etat: 'ok', filtreDepuis: (await debutCompteur(env.DB)).depuis, courant: cur, precedent: prev, evolution: await evolution(env.DB, m), actionsEquipe: journal ? journal.n : 0});
 }
