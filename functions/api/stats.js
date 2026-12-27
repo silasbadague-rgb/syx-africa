@@ -5,6 +5,8 @@
 // un code au hasard, remplacé chaque jour, pour qu'une personne ne compte qu'une fois par jour.
 // Une visite n'est comptée que si un geste l'a confirmée et que rien n'indique un robot
 // (voir _robots.js, et la vue visites_confirmees dans _base.js).
+// Sur l'appareil du fondateur (marque m), seules ses questions à l'assistant sont envoyées : gardées sous le type
+// « question_moi », elles s'affichent dans son espace mais n'entrent dans aucun chiffre.
 // Sans base liée (variable DB), l'appel ne fait rien et le site fonctionne normalement.
 
 import {json, ensure, sha} from './_base.js';
@@ -55,6 +57,11 @@ export async function onRequestPost({request, env}) {
   const visiteur = (await sha(code + '|' + jour + '|' + (env.STATS_SEL || 'syx'))).slice(0, 16);
 
   await ensure(env.DB);
+  if (b.m === 1) {
+    if (type === 'question' && !robot) await env.DB.prepare("INSERT INTO evenements (ts, jour, type, page, texte, langue, pays) VALUES (?, ?, 'question_moi', ?, ?, ?, ?)")
+      .bind(now, jour, page, texte, langue, pays).run();
+    return new Response(null, {status: 204});
+  }
   const ecrire = [env.DB.prepare(`INSERT INTO visiteurs (jour, visiteur, pays, humain, robot, serveur, vues, derniere_vue) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
     ON CONFLICT (jour, visiteur) DO UPDATE SET humain = MAX(humain, excluded.humain), vues = vues + excluded.vues, derniere_vue = COALESCE(excluded.derniere_vue, derniere_vue),
       robot = COALESCE(robot, excluded.robot, CASE WHEN vues + excluded.vues > ${PAGES_MAX} THEN 'Rythme anormal' END)`)
