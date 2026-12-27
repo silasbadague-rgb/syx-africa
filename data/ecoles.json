@@ -1640,8 +1640,8 @@
    "lien_admission": "",
    "sources": [
     {
-     "texte_fr": "UBa Student Guide",
-     "lien": "https://uniba.cm/documents/UBa%20Student%20Guide.pdf"
+     "texte_fr": "Site officiel, University of Bamenda",
+     "lien": "https://uniba.cm"
     },
     {
      "texte_fr": "Orientation post-bac Cameroun 2026, Infos Pratiques (source secondaire)",
@@ -4234,7 +4234,7 @@
    "lieu_en": "Yaoundé, Cameroon",
    "texte_fr": "Division administrative, régies financières, magistrature et greffes ; cycle A et cycle B.",
    "texte_en": "Public school training senior civil servants, magistrates and court clerks.",
-   "lien": "https://www.enam.cm",
+   "lien": "https://enam.cm",
    "acces_fr": "Concours d'entrée (décision MINESUP).",
    "acces_en": "For Cameroonians only. Cycle B is usually open to bac holders and cycle A to bachelor's holders. In 2026 the orders were signed in April and exams held from August to September; registration on enam.cm.",
    "liens": [],
@@ -4265,7 +4265,7 @@
    "contact_en": "To be completed.",
    "a_savoir": "Réservé aux Camerounais.",
    "a_savoir_en": "Reserved for Cameroonians.",
-   "lien_admission": "https://www.enam.cm",
+   "lien_admission": "https://concours.enam.cm",
    "sources": [
     {
      "texte_fr": "Concours ENAM 2026-2027, Cameroon Desks",
@@ -5872,8 +5872,8 @@
      "lien": "https://campusfaso.bf/"
     },
     {
-     "texte_fr": "Communiqués sur les inscriptions, UNZ",
-     "lien": "https://unz.bf/index.php/392-des-communiques-sur-les-inscriptions"
+     "texte_fr": "Site officiel, Université Norbert Zongo",
+     "lien": "https://site.unz.bf/"
     }
    ],
    "date_repere": "2026-09-03",
@@ -6369,7 +6369,7 @@
    "lieu_en": "Ouagadougou, Burkina Faso",
    "texte_fr": "Médecine, sciences juridiques et politiques, sciences économiques et de gestion, philosophie, et autres facultés.",
    "texte_en": "Private Catholic university in Ouagadougou (medicine, law, economics, philosophy).",
-   "lien": "https://usta.bf",
+   "lien": "https://usta-bf.org",
    "acces_fr": "Sélection sur dossier (listes de candidats sélectionnés publiées par filière).",
    "acces_en": "Selection on file; selected candidates are published by programme.",
    "liens": [],
@@ -6400,11 +6400,11 @@
    "places_en": "Not published: to be checked.",
    "contact": "",
    "a_savoir": "",
-   "lien_admission": "https://usta.bf",
+   "lien_admission": "https://usta-bf.org/pre-inscription/",
    "sources": [
     {
-     "texte_fr": "Livret de l'étudiant USTA 2025",
-     "lien": "https://usta.bf/wp-content/uploads/2025/10/Livret-de-letudiant-de-lUSTA_V2025.pdf"
+     "texte_fr": "Procédure de préinscription, USTA",
+     "lien": "https://usta-bf.org/pre-inscription/"
     }
    ],
    "date_repere": "",
@@ -6680,8 +6680,8 @@
      "lien": "https://www.stat-niger.org/wp-content/uploads/publication_sectorielle/annuaire/MESRI/Annuaire_2024_2025.pdf"
     },
     {
-     "texte_fr": "Communiqué de dépôt de dossier 2024-2025, Université de Dosso",
-     "lien": "https://univ-dosso.ne/wp-content/uploads/2025/08/depot-dossier-2024-2025-1.pdf"
+     "texte_fr": "Ouverture des préinscriptions 2026-2027, Université de Dosso, 29/07/2026",
+     "lien": "https://univ-dosso.ne/2026/07/29/ouverture-des-preinscriptions-pour-lannee-academique-2026-2027/"
     }
    ],
    "date_repere": "",
@@ -7772,7 +7772,7 @@
    "lieu_en": "Thiès, Senegal",
    "texte_fr": "Sciences, santé, économie, ingénierie (à vérifier).",
    "texte_en": "Public university in Thiès.",
-   "lien": "https://v3.uidt.sn/inscription/",
+   "lien": "https://www.uidt.sn/",
    "acces_fr": "Orientation par la plateforme nationale Campusen : 36 choix au total, dont 18 parmi les 10 universités publiques et 18 dans les ISEP, classés par ordre de préférence. Les écoles à concours gardent leurs propres procédures.",
    "acces_en": "Places are allocated through the national Campusen platform (36 ranked choices). In 2026 it opened on 17 August and closed on 13 September at 23:59.",
    "liens": [],
@@ -13384,11 +13384,11 @@
    "places_en": "Not published: to be checked.",
    "contact": "",
    "a_savoir": "",
-   "lien_admission": "https://aau.edu.et/oerpc/?p=764",
+   "lien_admission": "https://admission.aau.edu.et/",
    "sources": [
     {
-     "texte_fr": "International Students Office, AAU",
-     "lien": "https://aau.edu.et/oerpc/?p=764"
+     "texte_fr": "Admissions, Addis Ababa University",
+     "lien": "https://admission.aau.edu.et/"
     }
    ],
    "date_repere": "",
@@ -20043,7 +20043,7 @@
    "lieu_en": "Thyolo, Malawi",
    "texte_fr": "Université publique de sciences et technologie : ingénierie, santé, sciences, informatique.",
    "texte_en": "Public science and technology university.",
-   "lien": "https://www.must.ac.mw",
+   "lien": "https://must.ac.mw/",
    "acces_fr": "Admission sur dossier (candidature auprès de l'établissement ou de la plateforme nationale).",
    "acces_en": "Admission on application.",
    "liens": [],
@@ -20079,7 +20079,7 @@
    "sources": [
     {
      "texte_fr": "Site officiel (vérifié en décembre 2026)",
-     "lien": "https://www.must.ac.mw"
+     "lien": "https://must.ac.mw/"
     }
    ],
    "date_repere": "",
