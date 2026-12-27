@@ -1,0 +1,302 @@
+/* SYX Africa : les pages lues par Google (/bourses, /bourses/chevening, /concours, /en/bourses…).
+   Chaque page est fabriquée à la demande à partir des fichiers data/ : quand la mise à jour du matin change
+   une bourse ou un concours, la page et le plan du site (/sitemap.xml) suivent tout seuls.
+   Ce fichier n'exporte aucun gestionnaire de requête : il ne crée donc aucune adresse. */
+
+export const SITE = 'https://syxafrica.com';
+
+/* L'ordre est celui du menu. `f` : fichiers de data/ ; `fiches` : une page par élément de la liste. */
+const RUB = {
+  bourses: {f: ['bourses'], fiches: true, img: 'partage-bourse',
+    nom: ['Bourses', 'Scholarships'], h1: ['Bourses d’études pour les jeunes d’Afrique', 'Scholarships for young Africans'],
+    dek: ['Programmes de licence, de master, de doctorat et de leadership ouverts aux jeunes de toute l’Afrique, avec la date limite, les conditions et le lien officiel.', 'Bachelor’s, master’s, PhD and leadership programmes open to young people across Africa, with deadlines, conditions and the official link.']},
+  concours: {f: ['concours'], fiches: true, img: 'partage',
+    nom: ['Concours', 'Competitions'], h1: ['Concours et prix en Afrique', 'Entrance exams and prizes in Africa'],
+    dek: ['Concours des grandes écoles, de la santé, de l’administration et des forces de défense, prix pour entrepreneurs, concours d’écriture et olympiades : dates, conditions et lien officiel.', 'Entrance exams for major schools, health, public administration and the armed forces, prizes for entrepreneurs, writing contests and olympiads: dates, conditions and the official link.']},
+  emplois: {f: ['offres', 'emplois'], img: 'partage-emploi',
+    nom: ['Stages et emplois', 'Internships and jobs'], h1: ['Stages et emplois en Afrique', 'Internships and jobs in Africa'],
+    dek: ['Offres de stage et d’emploi avec leur date limite, leurs conditions et le lien pour postuler.', 'Internship and job offers with their deadline, conditions and the link to apply.']},
+  formations: {f: ['formations'], img: 'partage-formation',
+    nom: ['Formations gratuites', 'Free courses'], h1: ['Formations gratuites en ligne', 'Free online courses'],
+    dek: ['Des cours et des certificats gratuits, à suivre avec un simple téléphone.', 'Free courses and certificates you can follow with just a phone.']},
+  ecoles: {f: ['ecoles'], img: 'partage',
+    nom: ['Écoles et universités', 'Schools and universities'], h1: ['Écoles et universités d’Afrique', 'Schools and universities in Africa'],
+    dek: ['Un annuaire des universités, grandes écoles et instituts de toute l’Afrique, pays par pays, avec le lien officiel.', 'A directory of universities, specialised schools and institutes across Africa, country by country, with the official link.']},
+  filieres: {f: ['filieres', 'filieres-en'], img: 'partage',
+    nom: ['Choisir sa filière', 'Choose your field'], h1: ['Choisir sa filière après le bac', 'Choose your field of study'],
+    dek: ['Avant de vous inscrire, regardez à qui chaque filière convient, quel bac il faut et quels parcours elle ouvre.', 'Before you enrol, see who each field suits, what you need to enter and which paths it opens.']},
+  agriculture: {f: ['agriculture'], img: 'partage',
+    nom: ['Agriculture', 'Agriculture'], h1: ['Agriculture : financements, formations et concours', 'Agriculture: funding, training and prizes'],
+    dek: ['Subventions, prêts, formations, stages et incubateurs pour les jeunes qui se lancent dans l’agriculture en Afrique.', 'Grants, loans, courses, internships and incubators for young people going into farming in Africa.']},
+  agenda: {f: ['evenements'], img: 'partage',
+    nom: ['Agenda', 'Events'], h1: ['Agenda : salons, portes ouvertes et grandes journées', 'Events: fairs, open days and key dates'],
+    dek: ['Salons étudiants, portes ouvertes, journées nationales et internationales à venir.', 'Upcoming student fairs, open days, national and international days.']},
+  actualites: {f: ['actualites'], img: 'partage',
+    nom: ['Actualités', 'News'], h1: ['Actualités pour les jeunes d’Afrique', 'News for young Africans'],
+    dek: ['Concours, bourses, résultats et économie africaine, expliqués simplement, avec la source de chaque article.', 'Exams, scholarships, results and the African economy, explained simply, with the source of every article.']}
+};
+const PLAN = 'plan-du-site';
+
+const PAYS = {ZA: ['Afrique du Sud', 'South Africa'], DZ: ['Algérie', 'Algeria'], AO: ['Angola', 'Angola'], BJ: ['Bénin', 'Benin'], BW: ['Botswana', 'Botswana'], BF: ['Burkina Faso', 'Burkina Faso'], BI: ['Burundi', 'Burundi'], CM: ['Cameroun', 'Cameroon'], CV: ['Cap-Vert', 'Cabo Verde'], CF: ['Centrafrique', 'Central African Republic'], KM: ['Comores', 'Comoros'], CG: ['Congo', 'Congo'], CI: ['Côte d’Ivoire', 'Côte d’Ivoire'], DJ: ['Djibouti', 'Djibouti'], EG: ['Égypte', 'Egypt'], ER: ['Érythrée', 'Eritrea'], SZ: ['Eswatini', 'Eswatini'], ET: ['Éthiopie', 'Ethiopia'], GA: ['Gabon', 'Gabon'], GM: ['Gambie', 'The Gambia'], GH: ['Ghana', 'Ghana'], GN: ['Guinée', 'Guinea'], GQ: ['Guinée équatoriale', 'Equatorial Guinea'], GW: ['Guinée-Bissau', 'Guinea-Bissau'], KE: ['Kenya', 'Kenya'], LS: ['Lesotho', 'Lesotho'], LR: ['Liberia', 'Liberia'], LY: ['Libye', 'Libya'], MG: ['Madagascar', 'Madagascar'], MW: ['Malawi', 'Malawi'], ML: ['Mali', 'Mali'], MA: ['Maroc', 'Morocco'], MU: ['Maurice', 'Mauritius'], MR: ['Mauritanie', 'Mauritania'], MZ: ['Mozambique', 'Mozambique'], NA: ['Namibie', 'Namibia'], NE: ['Niger', 'Niger'], NG: ['Nigeria', 'Nigeria'], UG: ['Ouganda', 'Uganda'], CD: ['RD Congo', 'DR Congo'], RW: ['Rwanda', 'Rwanda'], ST: ['Sao Tomé-et-Principe', 'São Tomé and Príncipe'], SN: ['Sénégal', 'Senegal'], SC: ['Seychelles', 'Seychelles'], SL: ['Sierra Leone', 'Sierra Leone'], SO: ['Somalie', 'Somalia'], SD: ['Soudan', 'Sudan'], SS: ['Soudan du Sud', 'South Sudan'], TZ: ['Tanzanie', 'Tanzania'], TD: ['Tchad', 'Chad'], TG: ['Togo', 'Togo'], TN: ['Tunisie', 'Tunisia'], ZM: ['Zambie', 'Zambia'], ZW: ['Zimbabwe', 'Zimbabwe'], XX: ['Autres pays d’Afrique', 'Other African countries']};
+const NIVEAUX = {Licence: ['Licence', 'Bachelor’s'], Master: ['Master', 'Master’s'], Doctorat: ['Doctorat', 'PhD'], Leadership: ['Leadership', 'Leadership'], 'Lycée': ['Lycée', 'Secondary school']};
+const DOMAINES = {'*': ['Tous les domaines', 'All fields'], sci: ['Sciences et ingénierie', 'Science and engineering'], eco: ['Économie, finance, gestion', 'Economics, finance, business'], sante: ['Santé', 'Health'], agri: ['Agriculture et environnement', 'Agriculture and environment'], dev: ['Développement, droit, politiques', 'Development, law, policy']};
+const FINANCEMENT = {c: ['Entièrement financée', 'Fully funded'], p: ['Financement partiel', 'Partial funding'], v: ['Selon le programme', 'Depends on the programme']};
+const TYPES_CONCOURS = {ecole: ['Grandes écoles et universités', 'Schools and universities'], sante: ['Santé et social', 'Health and social work'], enseignement: ['Enseignement', 'Teaching'], admin: ['Administration et justice', 'Administration and justice'], defense: ['Armée, police, gendarmerie', 'Armed forces and police'], prix: ['Prix et entrepreneuriat', 'Prizes and business'], savoir: ['Écriture, sciences, olympiades', 'Writing, science, olympiads']};
+const TYPES_OFFRES = {stage: ['Stage', 'Internship'], jeunes: ['Jeunes diplômés', 'Young graduates'], emploi: ['Emploi', 'Job']};
+const TYPES_AGRI = {finance: ['Financement', 'Funding'], subvention: ['Subvention', 'Grant'], pret: ['Prêt', 'Loan'], concours: ['Concours et prix', 'Prize'], incubateur: ['Incubateur', 'Incubator'], formation: ['Formation', 'Course'], bourse: ['Bourse', 'Scholarship'], stage: ['Stage', 'Internship']};
+
+/* ---------- petits outils ---------- */
+export const slugOf = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const cut = (s, n) => { s = String(s || '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, '') + '…' : s; };
+/* Sites de presse qui relaient un avis : on ne les présente pas comme une page officielle (même liste que index.html). */
+const PRESSE = /^https?:\/\/([^/]+\.)?(moussonews\.com|beninwebtv\.bj|ami\.mr|acp\.cd|idaraty\.tn)(\/|$)/i;
+const lien = u => /^https?:\/\//i.test(u || '') ? u : '';
+const iso = s => /^\d{4}-\d{2}-\d{2}/.test(s || '') ? s.slice(0, 10) : '';
+const fmt = (d, en) => new Date(d + 'T12:00:00Z').toLocaleDateString(en ? 'en-GB' : 'fr-FR', {day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'}).replace(/^1 (?=\D)/, en ? '1 ' : '1er ');
+/* Le jour change à minuit, heure de Douala et de N'Djamena (UTC+1, sans heure d'été). */
+const auj = () => new Date(Date.now() + 3600e3).toISOString().slice(0, 10);
+const jours = d => Math.round((Date.parse(d) - Date.parse(auj())) / 864e5);
+const champ = (x, k, en) => (en && x[k + '_en']) || x[k + '_fr'] || x[k] || '';
+const pays = (l, en) => (l || []).map(c => PAYS[c] && PAYS[c][+en]).filter(Boolean).sort((a, b) => a.localeCompare(b, en ? 'en' : 'fr'));
+const chemin = (en, ...p) => (en ? '/en' : '') + '/' + p.join('/');
+const app = (en, h) => '/' + (en ? '?lang=en' : '') + '#' + h;
+const parDate = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
+
+async function lire(env, origin, f) {
+  const r = await env.ASSETS.fetch(new Request(origin + '/data/' + f + '.json'));
+  if (!r.ok) throw new Error('data/' + f + '.json : ' + r.status);
+  return r.json();
+}
+const liste = j => Array.isArray(j) ? j : (j.liste || []);
+
+/* Les éléments qui ont leur page : mêmes règles que le site (doublons écartés), une adresse par nom. */
+export function fiches(rub, j) {
+  const vus = new Set();
+  return liste(j).filter(x => x && !x.doublon_de && slugOf(x.nom)).map(x => ({x, slug: slugOf(x.nom)})).filter(o => !vus.has(o.slug) && vus.add(o.slug));
+}
+
+/* ---------- état d'une bourse ou d'un concours, calculé à partir des dates ---------- */
+const reste = (d, en) => { const n = jours(d); return n === 0 ? [en ? 'Last day' : 'Dernier jour', 'hot'] : [en ? `${n} day${n > 1 ? 's' : ''} left` : `Plus que ${n} jour${n > 1 ? 's' : ''}`, n <= 14 ? 'hot' : 'open']; };
+function etat(rub, x, en) {
+  const t = auj(), dl = iso(x.date_limite), ouvre = iso(x.date_ouverture || x.ouverture), ep = iso(x.date_epreuves);
+  if (rub === 'bourses') {
+    if (x.cloturee || (dl && dl < t)) return {k: 'clos', l: en ? 'Call closed, prepare for the next one' : 'Appel clos, prochain appel à préparer', c: 'off'};
+    if (!dl) return {k: 'periode', l: en ? 'Next call to prepare for' : 'Prochain appel à préparer', c: 'off'};
+  } else {
+    if (!dl && !ep) return {k: 'periode', l: '', c: ''};
+    if ((dl || ep) < t) return ep && ep >= t ? {k: 'clos', l: en ? 'Registration closed, exams to come' : 'Inscriptions closes, épreuves à venir', c: 'off'}
+      : {k: 'passe', l: en ? `Date passed (${(dl || ep).slice(0, 4)} session)` : `Date passée (session ${(dl || ep).slice(0, 4)})`, c: 'off'};
+  }
+  if (ouvre && ouvre > t) return {k: 'avenir', l: (en ? 'Opens on ' : 'Ouvre le ') + fmt(ouvre, en), c: 'open'};
+  const [l, c] = reste(dl || ep, en);
+  return {k: 'ouvert', l, c};
+}
+
+/* ---------- mise en page ---------- */
+const CSS = `:root{--n:#102653;--l:#0b4a8f;--s:#5e564c;--r:#e2e6ee;--d:"Archivo","Arial Narrow",system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:#F4F7FB;color:#141210;font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,"Noto Sans",sans-serif;overflow-wrap:break-word}
+a{color:var(--l);text-underline-offset:3px}:focus-visible{outline:3px solid var(--l);outline-offset:2px}
+.w{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}main>*{max-width:900px}
+h1,h2,h3{font-family:var(--d);font-stretch:85%;font-weight:800;line-height:1.12;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(30px,5vw,46px);text-wrap:balance}h2{font-size:26px;margin:38px 0 14px}h3{font-size:20px;line-height:1.25}
+header{background:var(--n);color:#fff}header .w{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:62px}
+.brand{display:flex;align-items:center;gap:9px;color:#fff;text-decoration:none;font:800 24px var(--d);font-stretch:90%}
+.lg{color:#fff;border:2px solid #fff;border-radius:8px;padding:8px 12px;font-weight:700;font-size:15px;text-decoration:none}
+nav.m{background:var(--n);border-top:1px solid rgba(255,255,255,.22)}nav.m .w{display:flex;overflow-x:auto;scrollbar-width:none}
+nav.m a{flex:none;color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:11px 10px 9px;border-bottom:3px solid transparent}nav.m a[aria-current]{border-color:#fff}
+.fil{font-size:14.5px;color:var(--s);padding:20px 0 12px}.dek{font-size:19px;color:var(--s);max-width:60ch;margin:12px 0 0}
+main.w{padding-bottom:56px}ul.li{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.li>li,.box{background:#fff;border:1px solid var(--r);border-radius:12px;padding:18px 20px}.li p{margin:6px 0 0}.mu{color:var(--s);font-size:15px}
+.tg{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}.tg span{font-size:13.5px;font-weight:600;border-radius:999px;padding:3px 11px;background:#eaf0f8;color:var(--n)}
+.tg .hot{background:#fde8e0;color:#8f2b0a}.tg .open{background:#e0f2e6;color:#14562c}.tg .off{background:#edeae5;color:#554d43}
+dl{display:grid;grid-template-columns:minmax(120px,210px) 1fr;gap:0;margin:0}dt,dd{padding:11px 0;margin:0;border-top:1px solid var(--r)}dt{font-weight:700;padding-right:14px}dl>dt:first-child,dl>dt:first-child+dd{border:0}
+.bt{display:inline-block;background:var(--n);color:#fff;border:2px solid var(--n);border-radius:8px;padding:11px 18px;font-weight:700;text-decoration:none}.bt.g{background:#fff;color:var(--n)}
+.ac{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}.note{border-left:4px solid var(--n);background:#eaf0f8;padding:12px 16px;border-radius:0 10px 10px 0;margin:22px 0}.note p{margin:0}
+.cp{columns:2 300px;column-gap:32px;margin:0;padding-left:20px}.cp li{break-inside:avoid;margin:0 0 7px}
+footer{background:var(--n);color:#dfe7f3;padding:30px 0;font-size:15px}footer a{color:#fff}footer p{margin:0 0 10px}
+@media(max-width:560px){dl{grid-template-columns:1fr}dt{padding-bottom:0}dd{border:0;padding-top:2px}.bt{width:100%;text-align:center}}`;
+const LOGO = '<svg width="32" height="32" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#fff"/><g transform="translate(22 22) scale(.56)"><path d="M6 94 78 22" stroke="#102653" stroke-width="17"/><path d="M58 6h36v36z" fill="#102653"/><path d="M6 6l88 88" stroke="#102653" stroke-width="17"/></g></svg>';
+
+async function image(env, origin, cle) {
+  try { // image de partage remplacée depuis l'espace fondateur
+    const hit = liste(await lire(env, origin, 'images')).find(x => x && x.cle === cle);
+    if (hit && /^img\/uploads\/[\w.-]+$/.test(hit.grand)) return SITE + '/' + hit.grand;
+  } catch (e) {}
+  return SITE + '/img/' + cle + '.jpg';
+}
+
+function page({en, parts, rub, titre, desc, fil, corps, img, donnees = [], absente}) {
+  const ici = chemin(en, ...parts), fr = SITE + chemin(false, ...parts), ang = SITE + chemin(true, ...parts), T = a => a[+en];
+  const pistes = [[en ? 'Home' : 'Accueil', '/' + (en ? '?lang=en' : '')], ...fil];
+  const ld = absente ? [] : [{'@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: pistes.map(([n, u], i) => ({'@type': 'ListItem', position: i + 1, name: n, item: SITE + u}))}, ...donnees];
+  return `<!DOCTYPE html>
+<html lang="${en ? 'en' : 'fr'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(titre)}</title><meta name="description" content="${esc(desc)}">${absente ? '' : `
+<link rel="canonical" href="${esc(SITE + ici)}"><link rel="alternate" hreflang="fr" href="${esc(fr)}"><link rel="alternate" hreflang="en" href="${esc(ang)}"><link rel="alternate" hreflang="x-default" href="${esc(fr)}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="SYX Africa"><meta property="og:title" content="${esc(titre)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${esc(SITE + ici)}"><meta property="og:image" content="${esc(img)}"><meta property="og:locale" content="${en ? 'en_GB' : 'fr_FR'}"><meta name="twitter:card" content="summary_large_image">`}
+<meta name="theme-color" content="#102653"><link rel="icon" href="/logo-syx-africa.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@85..90,700..800&display=swap" media="print" onload="this.media='all'">
+<style>${CSS}</style>${ld.map(o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`).join('')}</head><body>
+<header><div class="w"><a class="brand" href="/${en ? '?lang=en' : ''}">${LOGO}<span>SYX Africa</span></a><a class="lg" href="${esc(chemin(!en, ...parts))}" hreflang="${en ? 'fr' : 'en'}" lang="${en ? 'fr' : 'en'}">${en ? 'Français' : 'English'}</a></div></header>
+<nav class="m" aria-label="${en ? 'Sections' : 'Rubriques'}"><div class="w">${Object.keys(RUB).map(k => `<a href="${chemin(en, k)}"${k === rub ? ' aria-current="page"' : ''}>${esc(T(RUB[k].nom))}</a>`).join('')}</div></nav>
+<main class="w"><p class="fil">${pistes.map(([n, u], i) => i === pistes.length - 1 ? esc(n) : `<a href="${esc(u)}">${esc(n)}</a> › `).join('')}</p>
+${corps}</main>
+<footer><div class="w"><p>${en ? 'SYX Africa lists scholarships, schools, jobs and courses for young Africans. All the information is free, with the link to its source.' : 'SYX Africa réunit bourses, écoles, emplois et formations pour les jeunes d’Afrique. Toutes les informations sont gratuites, avec le lien vers leur source.'}</p><p><a href="${app(en, 'alertes')}">${en ? 'Get alerts' : 'Recevoir les alertes'}</a> · <a href="${chemin(en, PLAN)}">${en ? 'Site map' : 'Plan du site'}</a> · <a href="${app(en, 'contact')}">Contact</a></p></div></footer>
+</body></html>`;
+}
+
+/* ---------- briques ---------- */
+const etiquettes = l => { l = l.filter(t => t && t[0]); return l.length ? `<div class="tg">${l.map(([t, c]) => `<span${c ? ` class="${c}"` : ''}>${esc(t)}</span>`).join('')}</div>` : ''; };
+const ligne = ({titre, url, sous, texte, tags = [], ext}) => `<li><h3>${url ? `<a href="${esc(url)}"${ext ? ' target="_blank" rel="noopener"' : ''}>${esc(titre)}</a>` : esc(titre)}</h3>${sous ? `<p class="mu">${esc(sous)}</p>` : ''}${texte ? `<p>${esc(texte)}</p>` : ''}${etiquettes(tags)}</li>`;
+const bloc = (h, l) => l.length ? `<h2>${esc(h)} (${l.length})</h2><ul class="li">${l.join('')}</ul>` : '';
+const faits = l => `<dl>${l.filter(([, v]) => v).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`;
+const nomDe = (x, en) => (en && x.nom_en) || x.nom_fr || x.nom;
+const limite = (x, en) => iso(x.date_limite) ? (en ? 'Deadline: ' : 'Date limite : ') + fmt(iso(x.date_limite), en) : '';
+
+/* ---------- listes des rubriques ---------- */
+const RANG = {ouvert: 0, avenir: 1, clos: 3, periode: 2, passe: 4};
+const trier = (rub, l, en) => l.map(o => ({...o, e: etat(rub, o.x, en)})).sort((a, b) => RANG[a.e.k] - RANG[b.e.k] || (a.e.k === 'ouvert' || a.e.k === 'avenir' ? parDate(iso(a.x.date_limite) || '9', iso(b.x.date_limite) || '9') : 0));
+const resume = (rub, o, en) => ligne({titre: nomDe(o.x, en), url: chemin(en, rub, o.slug),
+  sous: rub === 'bourses' ? champ(o.x, 'destination', en) : [(TYPES_CONCOURS[o.x.type] || TYPES_CONCOURS.prix)[+en], ...pays(o.x.pays, en)].join(' · '),
+  texte: cut(champ(o.x, 'texte', en), 170),
+  tags: [[o.e.l, o.e.c], [o.e.k === 'ouvert' || o.e.k === 'avenir' ? limite(o.x, en) : ''], ...(rub === 'bourses' ? (o.x.niveaux || []).map(n => [(NIVEAUX[n] || [n, n])[+en]]) : [])]});
+
+const LISTES = {
+  bourses(d, en) {
+    const l = trier('bourses', fiches('bourses', d[0]), en), g = (...k) => l.filter(o => k.includes(o.e.k)).map(o => resume('bourses', o, en));
+    return bloc(en ? 'Open or opening soon' : 'Ouvertes ou bientôt ouvertes', g('ouvert', 'avenir')) + bloc(en ? 'Next call to prepare for' : 'Prochain appel à préparer', g('periode')) + bloc(en ? 'Closed for now' : 'Appels clos pour le moment', g('clos'));
+  },
+  concours(d, en) {
+    const l = trier('concours', fiches('concours', d[0]), en), g = (...k) => l.filter(o => k.includes(o.e.k)).map(o => resume('concours', o, en));
+    return bloc(en ? 'Open or opening soon' : 'Ouverts ou bientôt ouverts', g('ouvert', 'avenir')) + bloc(en ? 'No date published yet' : 'Sans date publiée', g('periode'))
+      + bloc(en ? 'Registration closed, exams to come' : 'Inscriptions closes, épreuves à venir', g('clos')) + bloc(en ? 'Date passed: prepare for the next session' : 'Date passée : préparer la prochaine session', g('passe'));
+  },
+  emplois(d, en) {
+    const t = auj(), l = liste(d[0]).filter(x => !iso(x.date_limite) || iso(x.date_limite) >= t).sort((a, b) => parDate(iso(a.date_limite) || '9', iso(b.date_limite) || '9'));
+    return bloc(en ? 'Current offers' : 'Offres en cours', l.map(x => ligne({titre: nomDe(x, en), url: lien(x.lien), ext: 1, sous: [x.organisme, ...pays(x.pays, en)].filter(Boolean).join(' · '), texte: cut(champ(x, 'conditions', en), 260), tags: [[(TYPES_OFFRES[x.type] || TYPES_OFFRES.emploi)[+en]], [limite(x, en) || (x.en_continu ? (en ? 'Open all year' : 'Candidatures en continu') : ''), 'open']]})))
+      + bloc(en ? 'Where to look' : 'Où chercher', liste(d[1]).map(x => ligne({titre: nomDe(x, en), url: lien(x.lien), ext: 1, sous: champ(x, 'categorie', en), texte: champ(x, 'texte', en)})));
+  },
+  formations(d, en) {
+    const g = new Map(); for (const x of liste(d[0])) { const c = champ(x, 'categorie', en); g.set(c, [...(g.get(c) || []), x]); }
+    return [...g].map(([c, l]) => bloc(c, l.map(x => ligne({titre: nomDe(x, en), url: lien(x.lien), ext: 1, texte: champ(x, 'texte', en), tags: [[x.langues], [champ(x, 'niveau', en)]]})))).join('');
+  },
+  ecoles(d, en) {
+    const g = {}; for (const x of liste(d[0])) { const c = PAYS[x.pays] ? x.pays : 'XX'; (g[c] = g[c] || []).push(x); }
+    const cs = Object.keys(g).sort((a, b) => (a === 'XX') - (b === 'XX') || PAYS[a][+en].localeCompare(PAYS[b][+en], en ? 'en' : 'fr'));
+    return `<div class="note" style="margin-top:26px"><p>${cs.map(c => `<a href="#${c}">${esc(PAYS[c][+en])}</a>`).join(' · ')}</p></div>`
+      + cs.map(c => `<h2 id="${c}">${esc(PAYS[c][+en])} (${g[c].length})</h2><ul class="cp">${g[c].map(x => { const n = esc(nomDe(x, en)), u = lien(x.lien); return `<li>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${n}</a>` : n}${x.ville ? ` <span class="mu">${esc(cut(x.ville, 50))}</span>` : ''}</li>`; }).join('')}</ul>`).join('');
+  },
+  filieres(d, en) {
+    const E = d[1].filieres || {};
+    return (d[0].filieres || []).map(f => { const x = {...f, ...(en ? E[f.id] : {})};
+      return `<h2>${esc(x.nom)}</h2><div class="box"><p style="margin-top:0">${esc(x.acc)}</p>${faits([[en ? 'Who it suits' : 'Pour qui', x.pour], [en ? 'What you need' : 'Quel bac', x.bac], [en ? 'Paths' : 'Parcours', (x.sous || []).map(s => s.n).filter(Boolean).join(', ')]])}<p style="margin-bottom:0"><a href="${app(en, 'filiere-' + encodeURIComponent(f.id))}">${en ? 'Jobs, pay and limits of this field' : 'Métiers, salaires et limites de cette filière'}</a></p></div>`; }).join('');
+  },
+  agriculture(d, en) {
+    const t = auj(), fini = x => iso(x.date_limite) && iso(x.date_limite) < t, tri = (a, b) => parDate(iso(a.date_limite) || '9', iso(b.date_limite) || '9');
+    const l = x => ligne({titre: nomDe(x, en), url: lien(x.lien), ext: 1, sous: [x.organisme, ...pays(x.pays, en)].filter(Boolean).join(' · '), texte: champ(x, 'conditions', en), tags: [[(TYPES_AGRI[x.type] || TYPES_AGRI.formation)[+en]], fini(x) ? [en ? 'Date passed' : 'Date déjà passée', 'off'] : [limite(x, en) || (x.en_continu ? (en ? 'Open all year' : 'Candidatures en continu') : ''), 'open']]});
+    const L = liste(d[0]);
+    return bloc(en ? 'Opportunities to seize' : 'Opportunités à saisir', L.filter(x => !fini(x)).sort(tri).map(l)) + bloc(en ? 'Prepare for the next edition' : 'À préparer pour la prochaine édition', L.filter(x => fini(x) && x.recurrent).map(l));
+  },
+  agenda(d, en) {
+    const t = auj(), an = +t.slice(0, 4);
+    const quand = x => { if (iso(x.date)) return iso(x.date); if (!/^\d\d-\d\d$/.test(x.jour || '')) return ''; const c = an + '-' + x.jour; return c >= t ? c : (an + 1) + '-' + x.jour; };
+    const l = liste(d[0]).map(x => ({x, d: quand(x)})).filter(o => o.d && (iso(o.x.date_fin) || o.d) >= t).sort((a, b) => parDate(a.d, b.d));
+    return bloc(en ? 'Coming up' : 'À venir', l.map(({x, d: j}) => ligne({titre: nomDe(x, en), url: lien(x.lien), ext: 1, sous: [x.lieu, PAYS[x.pays] && PAYS[x.pays][+en]].filter(Boolean).join(' · '), texte: champ(x, 'texte', en), tags: [[fmt(j, en) + (iso(x.date_fin) && iso(x.date_fin) !== j ? (en ? ' to ' : ' au ') + fmt(iso(x.date_fin), en) : ''), 'open']]})));
+  },
+  actualites(d, en) {
+    return bloc(en ? 'Latest articles' : 'Derniers articles', liste(d[0]).slice().sort((a, b) => parDate(b.date_iso || '', a.date_iso || '')).slice(0, 50).map(x => ligne({titre: champ(x, 'titre', en), url: lien(x.lien), ext: 1, sous: [champ(x, 'date', en), champ(x, 'secteur', en), x.source].filter(Boolean).join(' · '), texte: champ(x, 'texte', en)})));
+  }
+};
+
+/* ---------- page d'une bourse ou d'un concours ---------- */
+function fiche(rub, o, toutes, en) {
+  const x = o.x, B = rub === 'bourses', e = etat(rub, x, en), nom = nomDe(x, en), dl = iso(x.date_limite), vivant = e.k === 'ouvert' || e.k === 'avenir';
+  const ouvre = iso(x.date_ouverture || x.ouverture), texte = champ(x, 'texte', en), off = lien(x.lien);
+  const elig = pays(x.pays_eligibles, en), exclus = pays(x.pays_exclus, en);
+  const table = B ? [
+    [en ? 'Destination' : 'Destination', champ(x, 'destination', en)],
+    [en ? 'Level' : 'Niveau', (x.niveaux || []).map(n => (NIVEAUX[n] || [n, n])[+en]).join(', ')],
+    [en ? 'Funding' : 'Financement', (FINANCEMENT[x.financement || 'c'] || FINANCEMENT.v)[+en]],
+    [en ? 'For whom' : 'Pour qui', champ(x, 'public', en)],
+    [en ? 'Eligible African countries' : 'Pays d’Afrique éligibles', elig.join(', ')],
+    [en ? 'Countries not eligible' : 'Pays non éligibles', exclus.join(', ')],
+    [en ? 'Fields' : 'Domaines', (x.domaines || []).map(k => DOMAINES[k] && DOMAINES[k][+en]).filter(Boolean).join(', ')]
+  ] : [
+    [en ? 'Field' : 'Domaine', (TYPES_CONCOURS[x.type] || TYPES_CONCOURS.prix)[+en]],
+    [en ? 'Country' : 'Pays', pays(x.pays, en).join(', ')]
+  ];
+  table.push([en ? 'Opens' : 'Ouverture', ouvre && fmt(ouvre, en)], [en ? 'Deadline' : 'Date limite', dl && fmt(dl, en) + (x.date_a_confirmer ? (en ? ' (to confirm)' : ' (à confirmer)') : '')],
+    [en ? 'Exams' : 'Épreuves', iso(x.date_epreuves) && fmt(iso(x.date_epreuves), en)], [B ? (en ? 'Usual period' : 'Période habituelle') : (en ? 'Period' : 'Période'), champ(x, 'periode', en)]);
+  const dates = lien(B ? x.lien_date_limite : x.lien_communique), l2 = lien(x.lien2);
+  const commun = p => B ? (p.x.niveaux || []).filter(n => (x.niveaux || []).includes(n)).length + ((p.x.domaines || []).some(k => k !== '*' && (x.domaines || []).includes(k)) ? 2 : 0)
+    : (p.x.type === x.type ? 2 : 0) + ((p.x.pays || []).some(c => (x.pays || []).includes(c)) ? 3 : 0);
+  const proches = trier(rub, toutes.filter(p => p.slug !== o.slug), en).map(p => ({p, n: commun(p)})).filter(q => q.n).sort((a, b) => b.n - a.n).slice(0, 5).map(q => resume(rub, q.p, en));
+  const avis = !vivant && e.k !== 'periode' ? (en ? 'The dates shown are those of the last session. Wait for the new official notice before preparing your file.' : 'Les dates indiquées sont celles de la dernière session. Attendez le nouvel avis officiel avant de préparer votre dossier.')
+    : (en ? 'Conditions and dates can change. Always read the official call before applying.' : 'Les conditions et les dates peuvent changer. Lisez toujours l’appel officiel avant de postuler.');
+  const partage = 'https://wa.me/?text=' + encodeURIComponent(nom + '\n' + SITE + chemin(en, rub, o.slug));
+  const titre = nom + (vivant && dl && nom.length < 45 ? (en ? ': deadline ' : ' : date limite ') + fmt(dl, en) : nom.length < 45 ? (en ? ': conditions and dates' : ' : conditions et dates') : '') + ' · SYX Africa';
+  return {titre, desc: cut((vivant && dl ? limite(x, en) + '. ' : '') + texte, 158), corps: `<h1>${esc(nom)}</h1>${etiquettes([[e.l, e.c], [B && x.pays_a_verifier ? (en ? 'Country conditions to check' : 'Conditions de pays à vérifier') : '', 'off']])}
+<p class="dek">${esc(texte)}</p>
+<div class="ac">${off ? `<a class="bt" href="${esc(off)}" target="_blank" rel="noopener">${PRESSE.test(off) ? (en ? 'See the source page' : 'Voir la page source') : (en ? 'See the official page' : 'Voir la page officielle')} ↗</a>` : ''}<a class="bt g" href="${app(en, rub + '/' + o.slug)}">${en ? 'Save and track on SYX Africa' : 'Enregistrer et suivre sur SYX Africa'}</a><a class="bt g" href="${esc(partage)}" target="_blank" rel="noopener">${en ? 'Share on WhatsApp' : 'Partager sur WhatsApp'}</a></div>
+<h2>${en ? 'Key facts' : 'L’essentiel'}</h2><div class="box">${faits(table)}</div>
+${dates || l2 ? `<p>${[dates && `<a href="${esc(dates)}" target="_blank" rel="noopener">${en ? 'Source of the dates' : 'Source des dates'}</a>`, l2 && `<a href="${esc(l2)}" target="_blank" rel="noopener">${esc(champ(x, 'lien2_texte', en) || (en ? 'Useful link' : 'Lien utile'))}</a>`].filter(Boolean).join(' · ')}</p>` : ''}
+<div class="note"><p>${avis}</p></div>
+${proches.length ? `<h2>${B ? (en ? 'Similar scholarships' : 'Bourses proches') : (en ? 'Similar competitions' : 'Concours proches')}</h2><ul class="li">${proches.join('')}</ul>` : ''}
+<p style="margin-top:24px"><a href="${chemin(en, rub)}">${B ? (en ? 'See all scholarships' : 'Voir toutes les bourses') : (en ? 'See all competitions' : 'Voir tous les concours')}</a></p>`};
+}
+
+/* ---------- réponses ---------- */
+const reponse = (request, html, status) => {
+  const h = {'content-type': 'text/html; charset=utf-8', 'cache-control': status === 200 ? 'public, max-age=300' : 'no-store', 'x-content-type-options': 'nosniff', 'referrer-policy': 'strict-origin-when-cross-origin', 'x-frame-options': 'SAMEORIGIN'};
+  // Les versions d'essai et l'adresse pages.dev ne doivent pas apparaître dans Google.
+  if (new URL(request.url).origin !== SITE) h['x-robots-tag'] = 'noindex';
+  return new Response(html, {status, headers: h});
+};
+
+/* Répond à une adresse. `parts` : les morceaux après la langue, par exemple ['bourses', 'chevening']. */
+async function rendre({request, env}, parts, en) {
+  const origin = new URL(request.url).origin, rub = parts[0], R = RUB[rub], T = a => a[+en];
+  const absente = async () => reponse(request, page({en, parts: R ? [rub] : [PLAN], rub, absente: true, titre: (en ? 'Page not found' : 'Page introuvable') + ' · SYX Africa', desc: '', fil: [[en ? 'Page not found' : 'Page introuvable', '']],
+    corps: `<h1>${en ? 'This page no longer exists' : 'Cette page n’existe plus'}</h1><p class="dek">${en ? 'The listing may have been removed or renamed.' : 'L’annonce a peut-être été retirée ou renommée.'}</p><div class="ac"><a class="bt" href="${R ? chemin(en, rub) : chemin(en, PLAN)}">${R ? esc(T(R.h1)) : en ? 'See all sections' : 'Voir toutes les rubriques'}</a></div>`}), 404);
+
+  if (rub === PLAN && parts.length === 1) {
+    const bs = fiches('bourses', await lire(env, origin, 'bourses')), cs = fiches('concours', await lire(env, origin, 'concours'));
+    const col = (k, l) => `<h2>${esc(T(RUB[k].nom))} (${l.length})</h2><ul class="cp">${l.map(o => `<li><a href="${chemin(en, k, o.slug)}">${esc(nomDe(o.x, en))}</a></li>`).join('')}</ul>`;
+    const nom = en ? 'Site map' : 'Plan du site';
+    return reponse(request, page({en, parts, titre: nom + ' · SYX Africa', desc: en ? 'All the sections, scholarships and competitions on SYX Africa.' : 'Toutes les rubriques, les bourses et les concours de SYX Africa.', img: await image(env, origin, 'partage'), fil: [[nom, chemin(en, PLAN)]],
+      corps: `<h1>${nom}</h1><h2>${en ? 'Sections' : 'Rubriques'}</h2><ul class="cp">${Object.keys(RUB).map(k => `<li><a href="${chemin(en, k)}">${esc(T(RUB[k].nom))}</a></li>`).join('')}</ul>${col('bourses', bs)}${col('concours', cs)}`}), 200);
+  }
+  if (!R || parts.length > 2 || (parts.length === 2 && !R.fiches)) return absente();
+
+  const d = await Promise.all(R.f.map(f => lire(env, origin, f))), img = await image(env, origin, R.img), piste = [T(R.nom), chemin(en, rub)];
+  if (parts.length === 2) {
+    const toutes = fiches(rub, d[0]), o = toutes.find(p => p.slug === parts[1]);
+    if (!o) return absente();
+    const f = fiche(rub, o, toutes, en);
+    return reponse(request, page({en, parts, rub, img, titre: f.titre, desc: f.desc, corps: f.corps, fil: [piste, [nomDe(o.x, en), chemin(en, rub, o.slug)]]}), 200);
+  }
+  const donnees = R.fiches ? [{'@context': 'https://schema.org', '@type': 'ItemList', itemListElement: trier(rub, fiches(rub, d[0]), en).map((o, i) => ({'@type': 'ListItem', position: i + 1, url: SITE + chemin(en, rub, o.slug)}))}] : [];
+  return reponse(request, page({en, parts, rub, img, donnees, titre: T(R.h1) + ' · SYX Africa', desc: cut(T(R.dek), 158), fil: [piste],
+    corps: `<h1>${esc(T(R.h1))}</h1><p class="dek">${esc(T(R.dek))}</p><div class="ac"><a class="bt" href="${app(en, rub)}">${en ? 'Search and filter on SYX Africa' : 'Chercher et filtrer sur SYX Africa'}</a><a class="bt g" href="${app(en, 'alertes')}">${en ? 'Get alerts' : 'Recevoir les alertes'}</a></div>${LISTES[rub](d, en)}`}), 200);
+}
+
+/* Gestionnaire commun : functions/<rubrique>/[[path]].js et functions/en/[[path]].js l'utilisent. */
+export const servir = (rub) => async ctx => {
+  const url = new URL(ctx.request.url), reste = [].concat(ctx.params.path || []).filter(Boolean);
+  if (url.pathname.length > 1 && url.pathname.endsWith('/')) { url.pathname = url.pathname.replace(/\/+$/, ''); return Response.redirect(url.href, 301); }
+  if (!rub && !reste.length) return Response.redirect(url.origin + '/?lang=en', 302);
+  return rendre(ctx, rub ? [rub, ...reste] : reste, !rub);
+};
+
+/* Le plan du site donné à Google. */
+export async function plan({request, env}) {
+  const origin = new URL(request.url).origin, l = [];
+  const deux = (...p) => { const fr = SITE + chemin(false, ...p), en = SITE + chemin(true, ...p), alt = `<xhtml:link rel="alternate" hreflang="fr" href="${fr}"/><xhtml:link rel="alternate" hreflang="en" href="${en}"/>`; l.push(`<url><loc>${fr}</loc>${alt}</url>`, `<url><loc>${en}</loc>${alt}</url>`); };
+  l.push(`<url><loc>${SITE}/</loc></url>`);
+  for (const k of Object.keys(RUB)) {
+    deux(k);
+    if (RUB[k].fiches) for (const o of fiches(k, await lire(env, origin, k))) deux(k, o.slug);
+  }
+  return new Response(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${l.join('\n')}\n</urlset>\n`, {headers: {'content-type': 'application/xml; charset=utf-8', 'cache-control': 'public, max-age=600'}});
+}
