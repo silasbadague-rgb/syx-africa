@@ -827,7 +827,7 @@ const edit = (col, file) => `contenus.html#/collections/${col}/entries/${file ||
 const nf = n => new Intl.NumberFormat('fr-FR').format(n);
 const plural = (n, one, many) => `${nf(n)} ${n > 1 ? many : one}`;
 
-const TODAY = new Date(); TODAY.setHours(0, 0, 0, 0);
+let TODAY = new Date(); TODAY.setHours(0, 0, 0, 0); // avancé à minuit par jourSuivant()
 const parse = s => { if (!s || !/^\d{4}-\d{2}-\d{2}/.test(s)) return null; const d = new Date(s.slice(0, 10) + 'T00:00:00'); return isNaN(d) ? null : d; };
 const days = d => Math.round((d - TODAY) / 864e5);
 const fmtD = (d, o = {day: 'numeric', month: 'long', year: 'numeric'}) => d.toLocaleDateString('fr-FR', o);
@@ -896,15 +896,37 @@ const navCntSet = (cle, n) => { CNTS[cle] = n || 0; const tab = VUES[cle].tab;
   document.querySelectorAll(`[data-c="${tab}"]`).forEach(el => el.textContent = sum || ''); };
 
 /* En-tête */
-const h = new Date().getHours();
-$('#hello').textContent = (h < 5 ? 'Bonne nuit' : h < 18 ? 'Bonjour' : 'Bonsoir') + ', Silas';
-$('#today').textContent = fmtD(new Date(), {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'});
+function entete() {
+  const n = new Date(), h = n.getHours(), dire = (el, t) => { if (el.textContent !== t) el.textContent = t; };
+  dire($('#hello'), (h < 5 ? 'Bonne nuit' : h < 18 ? 'Bonjour' : 'Bonsoir') + ', Silas');
+  dire($('#today'), fmtD(n, {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'}));
+}
+entete();
 
 /* Chargement des contenus publiés */
 const FILES = ['bourses', 'offres', 'agriculture', 'concours', 'evenements', 'formations', 'ecoles', 'emplois', 'employeurs', 'actualites',
   'actualites-brouillons', 'citations', 'gagnants', 'temoignages', 'lexique-actualites', 'ia-actualites', 'ambassadeurs', 'site', 'filieres', 'sponsors', 'premium'];
-Promise.all(FILES.map(f => fetch(`../data/${f}.json`, {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).catch(() => null)))
-  .then(rs => { const D = {}; FILES.forEach((f, i) => D[f] = rs[i]); render(D); });
+let CONTENUS = {}; // dernière lecture réussie, gardée si une relecture échoue (connexion coupée à minuit, par exemple)
+const lireContenus = () => Promise.all(FILES.map(f => fetch(`../data/${f}.json`, {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).catch(() => null)))
+  .then(rs => { const D = {}; FILES.forEach((f, i) => D[f] = rs[i] || CONTENUS[f] || null); CONTENUS = D; render(D); });
+lireContenus();
+
+/* Page restée ouverte : à minuit (heure de l'appareil), la date change toute seule et les échéances sont recalculées.
+   Même chose au retour sur une page mise en veille par le téléphone. */
+function jourSuivant() {
+  entete();
+  const j = new Date(); j.setHours(0, 0, 0, 0); if (+j === +TODAY) return;
+  TODAY = j; todayIso = isoD(j); lireContenus();
+}
+setInterval(jourSuivant, 1000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) jourSuivant(); });
+window.addEventListener('pageshow', jourSuivant);
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('.more'); if (!b) return;
+  let el = b.previousElementSibling; while (el && el.classList.contains('hide')) { el.classList.remove('hide'); el = el.previousElementSibling; }
+  b.remove();
+});
 
 const L = (D, f) => (D[f] && Array.isArray(D[f].liste)) ? D[f].liste : [];
 
@@ -928,11 +950,12 @@ function render(D) {
   const countries = new Set(E.map(x => x.pays).filter(p => p && p !== 'XX'));
 
   /* Dernière mise à jour */
-  const siteUp = D.site && D.site.mise_a_jour_fr;
-  const lastAdd = [...O, ...A].map(x => parse(x.ajoute_le)).filter(Boolean).sort((a, b) => b - a)[0];
   const lastNews = N.map(x => parse(x.date_iso)).filter(Boolean).sort((a, b) => b - a)[0];
+  // Même règle que majAuto() dans index.html : la date la plus récente des contenus ou de data/site.json, jamais une date à venir
+  const siteD = (() => { const m = /(\d{1,2})(?:er)?\s+(\S+)\s+(\d{4})/.exec((D.site && D.site.mise_a_jour_fr) || ''); if (!m) return null; const mo = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'].indexOf(m[2].toLowerCase()); return mo < 0 ? null : new Date(+m[3], mo, +m[1]); })();
+  const siteUp = [siteD, ...[...O, ...A].flatMap(x => [parse(x.ajoute_le), parse(x.verifie_le)]), ...N.map(x => parse(x.date_iso)), ...B.map(x => parse(x.pays_verifie_le))].filter(d => d && d <= TODAY).sort((a, b) => b - a)[0];
   $('#lastup').innerHTML = siteUp
-    ? `Date de mise à jour affichée sur le site : <b style="color:#fff">${esc(siteUp)}</b>.${lastNews ? ` Dernière actualité publiée ${ago(-days(lastNews))}.` : ''}`
+    ? `Date de mise à jour affichée sur le site : <b style="color:#fff">${esc(fmtD(siteUp))}</b>.${lastNews ? ` Dernière actualité publiée ${ago(-days(lastNews))}.` : ''}`
     : 'Voici l\'état de votre site aujourd\'hui.';
 
   /* Échéances */
@@ -963,11 +986,6 @@ function render(D) {
   };
   document.querySelectorAll('#seg button').forEach(b => b.onclick = () => { span = +b.dataset.d; document.querySelectorAll('#seg button').forEach(x => x.classList.toggle('on', x === b)); drawDl(); });
   drawDl();
-  document.addEventListener('click', e => {
-    const b = e.target.closest('.more'); if (!b) return;
-    let el = b.previousElementSibling; while (el && el.classList.contains('hide')) { el.classList.remove('hide'); el = el.previousElementSibling; }
-    b.remove();
-  });
 
   /* Contrôles automatiques */
   const C = [];
@@ -984,8 +1002,6 @@ function render(D) {
   add('info', 'Offres vérifiées il y a plus de 45 jours', 'Un lien peut avoir changé ou la page avoir disparu.', old.map(([x, c]) => [x.nom_fr, `vérifiée ${ago(-days(parse(x.verifie_le)))}`, edit(c)]), 'Ouvrez la page officielle, puis mettez à jour la date « vérifié le ».');
   const noLink = [...B.map(x => [x.nom, 'bourses', x.lien]), ...O.map(x => [x.nom_fr, 'offres', x.lien]), ...A.map(x => [x.nom_fr, 'agriculture', x.lien]), ...E.map(x => [x.nom_fr, 'ecoles', x.lien]), ...L(D, 'formations').map(x => [x.nom, 'formations', x.lien])].filter(x => !x[2]);
   add('info', 'Fiches sans lien officiel', 'Les visiteurs ne peuvent pas vérifier ni postuler depuis ces fiches.', noLink.map(([t, c]) => [t, c, edit(c)]));
-  const siteD = (() => { const m = /(\d{1,2})\s+(\S+)\s+(\d{4})/.exec((D.site && D.site.mise_a_jour_fr) || ''); if (!m) return null; const mo = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'].indexOf(m[2].toLowerCase()); return mo < 0 ? null : new Date(+m[3], mo, +m[1]); })();
-  if (siteD && lastAdd && lastAdd > siteD) add('info', 'Date de mise à jour du site à avancer', `Le site affiche « ${D.site.mise_a_jour_fr} », alors que des offres ont été ajoutées le ${fmtD(lastAdd)}.`, [['Date de mise à jour', D.site.mise_a_jour_fr, edit('site')]]);
   if (!L(D, 'temoignages').length) add('info', 'Aucun témoignage publié', 'Un ou deux témoignages réels rassurent beaucoup les nouveaux visiteurs.', [['Ajouter un témoignage', 'avec l\'accord de la personne', edit('temoignages')]]);
   if (!L(D, 'gagnants').length) add('info', 'Aucune lettre ou CV gagnant', 'La rubrique est vide pour le moment.', [['Ajouter un document', 'anonymisé, avec accord écrit', edit('gagnants')]]);
   if (D['ia-actualites'] && !D['ia-actualites'].actif) add('info', 'L\'IA des actualités est en pause', `${(D['ia-actualites'].flux || []).length} sources sont prêtes. Activez-la pour recevoir chaque matin des propositions d'actualités à valider.`, [['Réglages de l\'IA des actualités', 'désactivée', edit('ia_actualites', 'ia')]]);
@@ -1524,7 +1540,7 @@ const PSTAT = {preinscrit: ['Préinscrit', 'warn'], actif: ['Actif', 'ok'], expi
 const FORMULES = {relecture: 'Relecture seule', mois: 'Un mois', candidature: 'Une candidature', annee: 'Une année'};
 const money = n => `${nf(Math.round(n || 0))} FCFA`;
 const isoD = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-const todayIso = isoD(new Date());
+let todayIso = isoD(new Date()); // avancé à minuit par jourSuivant()
 const hm = ms => new Date(ms).toLocaleTimeString('fr-FR', {hour: '2-digit', minute: '2-digit'});
 const when = ms => { const d = new Date(ms), t = new Date(); t.setHours(0, 0, 0, 0); const n = Math.round((t - new Date(d.getFullYear(), d.getMonth(), d.getDate())) / 864e5);
   return n === 0 ? `aujourd'hui, ${hm(ms)}` : n === 1 ? `hier, ${hm(ms)}` : fmtD(d, {day: 'numeric', month: 'short'}) + `, ${hm(ms)}`; };
