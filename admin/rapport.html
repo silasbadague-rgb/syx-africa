@@ -118,17 +118,20 @@ table.t tfoot td{border-bottom:0;border-top:1.5px solid var(--navy);font-weight:
 .signes{font-family:var(--serif);font-size:15px;line-height:1.55;margin-top:5mm}
 .signes b{color:var(--navy)}
 .prio{margin:0;padding:0;list-style:none;counter-reset:p}
-.prio li{counter-increment:p;display:grid;grid-template-columns:11mm 1fr;align-items:baseline;padding:3.4mm 0;border-top:1px solid var(--rule);font-family:var(--serif);font-size:16px;line-height:1.45}
+.prio li{counter-increment:p;display:grid;grid-template-columns:11mm 1fr;align-items:baseline;padding:2.7mm 0;border-top:1px solid var(--rule);font-family:var(--serif);font-size:16px;line-height:1.45}
 .prio li:before{content:counter(p);font-family:var(--disp);font-weight:800;font-size:21px;color:var(--gold2)}
-.mot{background:var(--sable);padding:8mm 9mm;margin-top:9mm;break-inside:avoid}
+.aide{margin:3mm 0 0;padding:0;list-style:none;display:grid;gap:2.2mm;font-family:var(--serif);font-size:15px;line-height:1.45}
+.aide li{padding-left:6mm;position:relative}
+.aide li:before{content:"";position:absolute;left:0;top:.42em;width:2.6mm;height:2.6mm;background:var(--terre)}
+.aide b{color:var(--navy);font-weight:650}
+.mot{background:var(--sable);padding:6.5mm 8mm;margin-top:7mm;break-inside:avoid}
 .mot h3{font-size:19px;font-weight:750;margin-bottom:3mm}
-.mot .prose{font-size:16.5px;line-height:1.55;min-height:1.5em}
+.mot .prose{font-size:15.5px;line-height:1.5;min-height:1.5em}
 .mot .sig{margin-top:5mm;font-size:14px;line-height:1.35}
 .mot .sig img{display:block;height:17mm;max-width:60mm;object-fit:contain;object-position:left;margin-bottom:2mm}
 .mot .sig b{display:block;color:var(--navy);font-weight:750}
-.fin{display:grid;grid-template-columns:1fr 1fr;gap:11mm;margin-top:9mm;font-size:12.5px;line-height:1.5;color:var(--soft)}
-.fin h3{font-size:14.5px;font-weight:750;margin-bottom:3px}
-.fin a{color:var(--navy);font-weight:650;text-decoration:none}
+.ecrire{margin-top:5mm;font-size:15px}
+.ecrire a{color:var(--navy);font-weight:750;text-decoration:none;border-bottom:2px solid var(--gold)}
 .sheet.der{padding-bottom:26mm}
 .frise{position:absolute;left:0;bottom:0;display:block;width:100%;height:auto}
 .gate{width:100%;max-width:520px;margin:40px auto;background:#fff;border:1px solid var(--rule);border-radius:16px;padding:24px;font-family:system-ui,sans-serif}
@@ -145,7 +148,7 @@ svg.ch1{width:100%;height:auto;display:block}
   .lede{font-size:20px}
   .resume>div{grid-template-columns:1fr;gap:4px}
   .kp{grid-template-columns:1fr 1fr;gap:20px 18px}
-  .two,.geo,.geo.petit,.fin{grid-template-columns:1fr;gap:0}.fin{gap:18px}.geo .hb{margin-top:22px}
+  .two,.geo,.geo.petit{grid-template-columns:1fr;gap:0}.geo .hb{margin-top:22px}
   .bloc{margin-top:30px}
   .pipe{grid-template-columns:1fr}.pipe div{display:flex;align-items:baseline;gap:12px;padding:10px 14px}.pipe b{min-width:1.6em}.pipe span{margin:0}
   .mot{padding:22px 20px}
@@ -177,7 +180,7 @@ svg.ch1{width:100%;height:auto;display:block}
  <button class="btn line" type="button" id="raz" hidden>Remettre les textes d'origine</button>
  <button class="btn pri" type="button" id="pdf"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Télécharger en PDF</button>
 </div></div>
-<p class="note" id="note">Touchez un texte pour le modifier : <b>la synthèse, les priorités et le mot du fondateur</b>. Vos changements restent sur cet appareil. Décochez « Revenus » pour un rapport sans aucun montant. Pour le PDF, choisissez « Enregistrer au format PDF » dans la fenêtre qui s'ouvre.</p>
+<p class="note" id="note">Touchez un texte pour le modifier : <b>la présentation, la synthèse, les priorités, les demandes et le mot du fondateur</b>. Vos changements restent sur cet appareil. Décochez « Revenus » pour un rapport sans aucun montant. Pour le PDF, choisissez « Enregistrer au format PDF » dans la fenêtre qui s'ouvre.</p>
 <main class="doc" id="doc"><div class="sheet msg">Préparation du rapport…</div></main>
 
 <script src="afrique.js"></script>
@@ -225,7 +228,7 @@ $('#lang').value = L; $('#rev').checked = REV;
 $('#lang').onchange = e => { L = e.target.value; ecrire('syx-rapport-langue', L); if (DATA) draw(...DATA); };
 $('#rev').onchange = e => { REV = e.target.checked; ecrire('syx-rapport-revenus', REV ? '1' : '0'); if (DATA) draw(...DATA); };
 $('#pdf').onclick = async () => { try { await document.fonts.ready; } catch (e) {} print(); };
-$('#raz').onclick = () => { if (!confirm('Remettre les textes d\'origine de ce mois ? Vos modifications de la synthèse, des priorités et le mot du fondateur seront effacés, dans la langue affichée.')) return; try { localStorage.removeItem(SK()); } catch (e) {} if (DATA) draw(...DATA); };
+$('#raz').onclick = () => { if (!confirm('Remettre les textes d\'origine de ce mois ? Tout ce que vous avez modifié dans ce rapport sera effacé, dans la langue affichée.')) return; try { localStorage.removeItem(SK()); } catch (e) {} if (DATA) draw(...DATA); };
 
 /* Évolution par rapport au mois précédent */
 const pct = (a, b) => b ? Math.round((a - b) / b * 100) : null;
@@ -384,6 +387,13 @@ function draw(R, D) {
     prm.actifs ? t('Fidéliser les abonnés Premium et présenter les formules aux nouveaux membres.', 'Retain Premium subscribers and introduce the plans to new members.') : t('Faire connaître les formules Premium pour financer durablement la plateforme.', 'Promote the Premium plans to fund the platform sustainably.')
   ];
 
+  /* Demandes proposées au lecteur, à ajuster chaque mois */
+  const besoins = [
+    [t('Devenir sponsor.', 'Become a sponsor.'), t('Votre soutien garde l\'information gratuite pour tous les jeunes.', 'Your support keeps the information free for every young person.')],
+    [t('Nous confier vos offres.', 'Share your opportunities.'), t('Bourses, stages, emplois ou formations : nous les vérifions et les présentons aux jeunes concernés.', 'Scholarships, internships, jobs or courses: we check them and present them to the right young people.')],
+    [t('Ouvrir votre établissement.', 'Open your institution.'), t('Lycées et universités peuvent accueillir un ambassadeur ou une présentation du site.', 'Schools and universities can host an ambassador or a presentation of the site.')]
+  ];
+
   const ed = (k, html, tag = 'div', cls = '', ph = '') => `<${tag} class="ed ${cls}" contenteditable="true" spellcheck="true" data-k="${k}" data-ph="${esc(ph)}">${S[k] != null ? S[k] : html}</${tag}>`;
   const vu = n => avantFiltre ? '·' : nf(n);
   const kpi = (v, l, cur, prev) => `<div><b${String(v).length > 7 ? ' class="long"' : ''}>${v}</b><span>${l}</span>${cur === undefined ? '' : chip(cur, prev, pn)}</div>`;
@@ -406,6 +416,20 @@ function draw(R, D) {
       <div class="bas"><span>${t('Préparé par', 'Prepared by')} ${auteur}, ${t('fondateur', 'founder')}</span><span>${PARTIAL ? t(`Mois en cours, chiffres au ${asOf}`, `Month in progress, figures to ${asOf}`) : t('Édité le ', 'Issued on ') + new Date().toLocaleDateString(loc(), {day: 'numeric', month: 'long', year: 'numeric'})}</span></div>
     </div>
     ${mosaique(6, 4, +M.replace('-', ''), 'mosa')}
+  </section>
+
+  <section class="sheet">
+    ${chap(0, 4, t('Qui sommes-nous', 'Who we are'), t('Une plateforme indépendante, en français et en anglais', 'An independent platform, in French and English'))}
+    ${ed('qui', t('L\'Afrique ne manque ni de talents ni d\'ambition. Ce qui manque encore trop souvent, c\'est l\'information qui ouvre les portes. SYX Africa la rassemble, la vérifie et l\'explique simplement.', 'Africa lacks neither talent nor ambition. What is still too often missing is the information that opens doors. SYX Africa gathers it, checks it and explains it simply.'), 'p', 'lede', t('Votre présentation en une phrase', 'Your introduction in one sentence'))}
+    <div class="kp" style="margin-top:9mm">${kpi(nf(bOpen), t('bourses ouvertes', 'open scholarships'))}${kpi(nf(oOpen), t('offres de stage et d\'emploi', 'internships and jobs'))}${kpi(nf(D.ecoles.length), t(`écoles dans ${nf(pays)} pays`, `schools in ${pl(pays, '', '', 'country', 'countries')}`))}${kpi(nf(D.formations.length), t('formations gratuites', 'free courses'))}</div>
+    <div class="resume">
+      ${[['q1', t('Pour qui', 'Who it is for'), t('Les lycéens, les étudiants, les jeunes diplômés et les jeunes entrepreneurs d\'Afrique, en particulier ceux qui n\'ont ni réseau ni accompagnement.', 'Secondary school students, university students, recent graduates and young entrepreneurs across Africa, especially those with no network and no guidance.')],
+        ['q2', t('Ce qu\'ils y trouvent', 'What they find'), t('Des bourses, des écoles, des concours, des stages, des emplois, des formations gratuites et des programmes agricoles. Un test d\'orientation et des guides les aident à choisir leurs études et à préparer leur dossier.', 'Scholarships, schools, competitions, internships, jobs, free courses and agricultural programmes. A career test and guides help them choose their studies and prepare their applications.')],
+        ['q3', t('Comment nous vérifions', 'How we check'), t('Chaque fiche renvoie à la page officielle de l\'organisme, et une date limite n\'est publiée que si elle y figure. Ce qui n\'a pas pu être vérifié est signalé.', 'Every listing links to the organisation\'s official page, and a deadline is only published if it appears there. Anything we could not verify is flagged.')],
+        ['q4', t('Notre modèle', 'Our model'), t('Toute l\'information est gratuite pour les jeunes. Des sponsors et des services facultatifs, comme l\'accompagnement Premium, financent la plateforme.', 'All information is free for young people. Sponsors and optional services, such as Premium support, fund the platform.')]
+      ].map(([k, h, x]) => `<div><h3>${h}</h3>${ed(k, x, 'div', 'prose')}</div>`).join('')}
+    </div>
+    ${pied()}
   </section>
 
   <section class="sheet">
@@ -437,7 +461,8 @@ function draw(R, D) {
       <div class="bloc"><h3>${t('Hors d\'Afrique', 'Outside Africa')}</h3><p class="s">${t('La diaspora et les autres visiteurs', 'Diaspora and other visitors')}</p>${rang(hors.slice(0, 5).map(x => [country(x.pays), nf(x.n)]), t('Aucune visite mesurée hors d\'Afrique.', 'No visits measured outside Africa.'))}</div>
       <div class="bloc"><h3>${t('Ce qu\'ils n\'ont pas trouvé', 'What they could not find')}</h3><p class="s">${t('Recherches sans résultat : nos prochains ajouts', 'Searches with no result: what we will add next')}</p>${rang(c.introuvables.slice(0, 5).map(x => [x.texte, nf(x.n)]), t('Aucune recherche sans résultat.', 'Every search returned a result.'))}</div>
     </div>
-    <p class="muted" style="font-size:11.5px;margin-top:7mm">${t('Les frontières de la carte sont indicatives et ne valent pas prise de position. Tracé : Natural Earth.', 'Map borders are indicative and imply no endorsement. Outline: Natural Earth.')}</p>
+    <div class="bloc"><h3>${t('Comment nous comptons', 'How we count')}</h3><p class="muted" style="font-size:13px;margin-top:2mm">${t('Les chiffres d\'audience sont anonymes : ni nom, ni adresse, ni cookie. Une visite ne compte que si la personne a fait un geste sur la page. Les robots reconnus sont écartés.', 'Audience figures are anonymous: no names, addresses or cookies. A visit only counts if the person interacted with the page. Known robots are excluded.')}</p></div>
+    <p class="muted" style="font-size:11.5px;margin-top:4mm">${t('Les frontières de la carte sont indicatives et ne valent pas prise de position. Tracé : Natural Earth.', 'Map borders are indicative and imply no endorsement. Outline: Natural Earth.')}</p>
     ${pied()}
   </section>
 
@@ -455,8 +480,8 @@ function draw(R, D) {
 
   <section class="sheet">
     ${chap(3, 4, t('Contenus et partenariats', 'Content and partnerships'), t('Chaque fiche renvoie à sa source officielle', 'Every listing links to its official source'))}
-    <div class="kp">${kpi(nf(bOpen), t('bourses ouvertes', 'open scholarships'))}${kpi(nf(oOpen), t('offres de stage et d\'emploi', 'internships and jobs'))}${kpi(nf(D.ecoles.length), t(`écoles dans ${nf(pays)} pays`, `schools in ${pl(pays, '', '', 'country', 'countries')}`))}${kpi(nf(D.formations.length), t('formations gratuites', 'free courses'))}</div>
-    <p class="muted" style="font-size:12.5px;margin-top:5mm">${t(`Fiches en ligne le jour de l'édition. ${pl(newsM, 'actualité publiée', 'actualités publiées')} dans le mois.`, `Listings online on the day of issue. ${pl(newsM, '', '', 'news item', 'news items')} published during the month.`)}</p>
+    <div class="kp">${kpi(nf(D.concours.length), t('concours présentés', 'competitions listed'))}${kpi(nf(D.ecoles.length), t('écoles dans l\'annuaire', 'schools in the directory'))}${kpi(nf(newsM), t('actualités publiées ce mois', 'news items this month'))}${kpi(nf(partS.signe), t('partenaires signés', 'signed partners'))}</div>
+    <p class="muted" style="font-size:12.5px;margin-top:5mm">${t(`Contenus en ligne le jour de l'édition.`, `Content online on the day of issue.`)}</p>
     <div class="bloc"><h3>${t('Les écoles de l\'annuaire', 'Schools in the directory')}</h3><p class="s">${t('Nombre d\'écoles et d\'universités présentées par pays', 'Schools and universities listed, by country')}</p><div class="geo petit">${carte(ecP, t('Carte des écoles par pays', 'Map of schools by country'), t('aucune école', 'no schools'))}<div>${barres(ecP.slice(0, 8).map(x => [country(x.pays), x.n]), rien)}</div></div></div>
     <div class="bloc"><h3>${t('Suivi des partenariats', 'Partnership pipeline')}</h3><p class="s">${t('Écoles, employeurs, sponsors et institutions, du premier contact à la signature', 'Schools, employers, sponsors and institutions, from first contact to signature')}</p>
       ${ETAPES.some(e => partS[e[0]]) ? `<div class="pipe">${ETAPES.map(([k, f, e, col, tx]) => `<div style="--c:${col};--t:${tx}"><b>${nf(partS[k])}</b><span>${t(f, e)}</span></div>`).join('')}</div>` : `<p class="empty">${t('Les premiers contacts seront présentés dans un prochain rapport.', 'First contacts will appear in an upcoming report.')}</p>`}
@@ -475,12 +500,14 @@ function draw(R, D) {
   </section>` : ''}
 
   <section class="sheet der">
-    ${chap(3, 0, t(`Priorités pour ${mName(nextM(M))}`, `Priorities for ${mName(nextM(M))}`), '')}
+    ${chap(3, 0, t(`Cap sur ${mName(nextM(M))}`, `Looking ahead to ${mName(nextM(M))}`), '')}
+    <h3 style="font-size:17px;font-weight:750;margin-bottom:3mm">${t('Nos priorités', 'Our priorities')}</h3>
     <ol class="prio ed" contenteditable="true" data-k="prios-html">${S['prios-html'] || prios.map(x => `<li><span>${x}</span></li>`).join('')}</ol>
     <div class="mot"><h3>${t('Le mot du fondateur', 'A word from the founder')}</h3>${ed('mot', '', 'div', 'prose', t('Touchez ici pour écrire quelques lignes : ce qui vous a marqué, un remerciement, une ambition. Sans texte, ce cadre ne sera pas dans le PDF.', 'Tap here to write a few lines: a highlight, a thank you, an ambition. If left empty, this box is not included in the PDF.'))}
       <div class="sig">${/^data:image\/(png|jpeg|webp);base64,/.test(sig) ? `<img src="${esc(sig)}" alt="">` : ''}<b>${auteur}</b>${t('Fondateur de SYX Africa', 'Founder of SYX Africa')}</div></div>
-    <div class="fin"><div><h3>${t('Comment nous comptons', 'How we count')}</h3>${t('Les chiffres d\'audience sont anonymes : ni nom, ni adresse, ni cookie. Une visite ne compte que si la personne a fait un geste sur la page. Les robots reconnus sont écartés.', 'Audience figures are anonymous: no names, addresses or cookies. A visit only counts if the person interacted with the page. Known robots are excluded.')}</div>
-      <div><h3>${t('Nous écrire', 'Contact us')}</h3><a href="mailto:contact@syxafrica.com">contact@syxafrica.com</a><br><a href="https://syxafrica.com">syxafrica.com</a></div></div>
+    <div class="bloc"><h3>${t('Comment nous aider', 'How you can help')}</h3>
+      <ul class="aide ed" contenteditable="true" data-k="besoins-html">${S['besoins-html'] || besoins.map(([h, x]) => `<li><b>${h}</b> ${x}</li>`).join('')}</ul>
+      <p class="ecrire">${t('Écrivez-nous :', 'Write to us:')} <a href="mailto:contact@syxafrica.com">contact@syxafrica.com</a></p></div>
     ${pied()}
     ${mosaique(12, 1, +M.replace('-', '') + 5, 'frise')}
   </section>`;
