@@ -38,7 +38,8 @@ li.done{opacity:.5}
 <script>
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let key = sessionStorage.getItem('syx-admin-key') || '';
+// Clé déjà donnée dans l'espace fondateur sur cet appareil : inutile de la redemander
+let key = sessionStorage.getItem('syx-admin-key') || localStorage.getItem('syx-fondateur-cle') || '';
 if (key) $('#k').value = key;
 const api = (method, body, q = '') => fetch('/api/alertes/envoi' + q, {method, headers: {'x-cle-admin': key, 'content-type': 'application/json'}, body: body ? JSON.stringify(body) : undefined});
 const ERR = {'sans-cle': 'La clé ADMIN_KEY n\'est pas encore réglée dans Cloudflare.', refuse: 'Clé incorrecte.', 'sans-base': 'La base D1 (DB) n\'est pas encore liée au site dans Cloudflare.', 'sans-mail': 'Brevo n\'est pas encore branché (BREVO_API_KEY et MAIL_FROM dans Cloudflare).'};
