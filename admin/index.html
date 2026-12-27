@@ -240,6 +240,13 @@ html.dark .cc .top .ic{color:var(--gold)}
 .lk{display:flex;gap:12px;padding:16px;text-decoration:none;align-items:flex-start}
 .lk:hover{border-color:var(--soft)}
 .lk .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--navy);color:var(--gold);flex:none}
+.sauv{display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding:18px;margin-bottom:14px}
+.sauv .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--blue-soft);color:var(--blue);flex:none;align-self:flex-start}
+.sauv .tx{flex:1 1 220px;min-width:0}
+.sauv b{font-weight:650;font-size:16px}
+.sauv p{margin:4px 0 0;font-size:14px;color:var(--soft);line-height:1.5}
+.sauv .et{font-weight:600;color:inherit}
+.sauv .et:empty{display:none}
 .lk b{display:block;font-weight:650}
 .lk span{font-size:13px;color:var(--soft)}
 
@@ -375,7 +382,7 @@ html.dark .brand b,html.dark .topm b,html.dark .hero h1,html.dark .kpi b,html.da
 html.dark .hero{background:linear-gradient(135deg,#142037,#0f1520)}
 html.dark .brief a,html.dark .btn.glass{background:var(--card);color:var(--ink)}
 html.dark .nav a.on{background:#18243d;color:#fff}
-html.dark .kpi .ic,html.dark .cc .top .ic,html.dark .lk .ic{background:#18243d;color:#8cbcf2}
+html.dark .kpi .ic,html.dark .cc .top .ic,html.dark .lk .ic,html.dark .sauv .ic{background:#18243d;color:#8cbcf2}
 html.dark .akpis .hl,html.dark .kpis .hl{background:var(--card);border-color:#2b3a57}
 
 /* Téléphone et tablette */
@@ -746,6 +753,11 @@ html.dark .nav a.on{background:#18243d}
 
    <section class="blk" id="outils">
     <div class="sh"><div><h2><span class="dot"></span>Outils et liens utiles</h2><p>Tout ce qui fait tourner le site, à portée de main.</p></div></div>
+    <div class="card sauv" id="sauv">
+     <span class="ic"><svg class="i"><use href="#i-lock"/></svg></span>
+     <div class="tx"><b>Copie de sauvegarde</b><p>Vos membres, ambassadeurs, abonnés Premium, partenaires et inscrits aux alertes, dans un seul fichier à garder chez vous. À faire une fois par semaine.</p><p class="et" id="sauv-e" role="status"></p></div>
+     <button class="btn gold" type="button" id="sauv-b">Tout sauvegarder</button>
+    </div>
     <div class="links">
      <a class="card lk" href="contenus.html"><span class="ic"><svg class="i"><use href="#i-edit"/></svg></span><div><b>Éditeur des contenus</b><span>Bourses, offres, écoles, actualités, citations…</span></div></a>
      <a class="card lk" href="lettre.html"><span class="ic"><svg class="i"><use href="#i-files"/></svg></span><div><b>Lettre de recommandation</b><span>Préparée à partir de l'activité d'un ambassadeur, à relire, signer et enregistrer en PDF.</span></div></a>
@@ -1719,6 +1731,43 @@ const pfetch = (body) => fetch('../api/admin/pilotage', body ? {method: 'POST', 
 const psave = async (body, msg) => { const [st, j] = await pfetch(body); if (st === 200) { if (msg) toast(msg); loadPil(); return true; } alert('Enregistrement impossible : ' + (j.erreur || st)); return false; };
 const toast = m => { let t = $('#toast'); if (!t) { t = document.createElement('div'); t.id = 'toast'; t.className = 'tip'; t.style.cssText = 'left:50%;bottom:24px;transform:translateX(-50%);display:block;opacity:0;transition:opacity .2s;font-size:14px;padding:10px 16px'; document.body.appendChild(t); }
   t.textContent = m; t.style.opacity = 1; clearTimeout(t._h); t._h = setTimeout(() => t.style.opacity = 0, 2200); };
+
+/* Copie de sauvegarde : la base est lue table par table, puis enregistrée dans un seul fichier sur l'appareil */
+const sauvEtat = async () => {
+  const e = $('#sauv-e'); if (!getKey()) return e.textContent = 'Entrez votre clé dans « Audience » pour pouvoir sauvegarder.';
+  try { const j = await sauvLire(''); sauvDate(j.derniere); } catch (x) { e.textContent = x.message; }
+};
+const sauvDate = d => { const j = d ? Math.floor((Date.now() - d) / 864e5) : 0; $('#sauv-e').textContent = !d ? 'Aucune sauvegarde pour le moment.' : `Dernière sauvegarde : ${j < 1 ? 'il y a moins d’un jour' : j === 1 ? 'il y a 1 jour' : `il y a ${j} jours`}${j > 7 ? '. Pensez à en refaire une.' : '.'}`; };
+const sauvLire = async q => {
+  const r = await fetch('../api/admin/sauvegarde' + q, {headers: {'x-cle-admin': getKey()}, cache: 'no-store'}).catch(() => null), j = r ? await r.json().catch(() => ({})) : {};
+  if (!r) throw new Error('Pas de connexion. Réessayez.');
+  if (r.status === 401) throw new Error('Votre clé n’est pas la bonne. Entrez-la de nouveau dans « Audience ».');
+  if (r.status === 429) throw new Error('Trop d’essais. Attendez un quart d’heure, puis recommencez.');
+  if (j.etat !== 'ok') throw new Error('La base n’est pas accessible ici. La sauvegarde marche sur syxafrica.com.');
+  return j;
+};
+$('#sauv-b').onclick = async () => {
+  const b = $('#sauv-b'), e = $('#sauv-e'); if (!getKey()) return sauvEtat();
+  b.disabled = true;
+  try {
+    const L = await sauvLire(''), total = L.tables.reduce((n, x) => n + x.lignes, 0), tables = {}; let fait = 0;
+    for (const x of L.tables) {
+      tables[x.nom] = [];
+      for (let apres = 0; apres !== null;) {
+        e.textContent = `Copie en cours : ${total ? Math.min(100, Math.round(fait / total * 100)) : 100} %`;
+        const p = await sauvLire(`?table=${x.nom}&apres=${apres}`); for (const y of p.lignes) tables[x.nom].push(y); fait += p.lignes.length; apres = p.suite;
+      }
+      // Une table qui a perdu des lignes en route donnerait une copie incomplète : on le dit au lieu de l'enregistrer
+      if (tables[x.nom].length < x.lignes) throw new Error('La copie est incomplète. Recommencez.');
+    }
+    const url = URL.createObjectURL(new Blob([JSON.stringify({site: 'SYX Africa', version: 1, faite_le: new Date().toISOString(), tables})], {type: 'application/json'})), a = document.createElement('a');
+    a.href = url; a.download = `SYX-Africa-sauvegarde-${new Date().toLocaleDateString('sv-SE')}.json`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60e3);
+    await fetch('../api/admin/sauvegarde', {method: 'POST', headers: {'content-type': 'application/json', 'x-cle-admin': getKey()}, body: JSON.stringify({lignes: fait})}).catch(() => {});
+    e.textContent = `C’est fait : ${nf(fait)} lignes copiées. Gardez ce fichier dans un endroit privé et ne l’envoyez à personne : il contient les coordonnées de vos membres.`;
+  } catch (x) { e.textContent = x.message; }
+  b.disabled = false;
+};
+sauvEtat();
 
 /* Info-bulle partagée par tous les graphiques (survol à la souris, toucher sur téléphone) */
 const TIP = document.createElement('div'); TIP.className = 'tip'; TIP.setAttribute('role', 'tooltip'); document.body.appendChild(TIP);

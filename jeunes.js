@@ -228,7 +228,14 @@ body.lite .syx-tem figcaption img.ph{display:none}
     if (!hosted) return fallback();
     out.textContent = L('Inscription en cours…', 'Signing you up…');
     fetch('api/alertes', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({canal, contact, nom, pays, niveau, interets, domaines, langue: B.lang, site: v('site')})})
-      .then(r => r.ok ? done() : r.status === 400 ? (out.textContent = L('Vérifiez votre adresse ou votre numéro.', 'Please check your address or number.')) : fallback())
+      .then(async r => {
+        // Adresse à confirmer : l'inscription ne compte qu'après un clic dans l'e-mail envoyé
+        const j = r.ok ? await r.json().catch(() => ({})) : {};
+        if (!j.confirmer) return r;
+        out.innerHTML = `<p class="syx-ok"><b>${L('Dernière étape : confirmez votre adresse.', 'Last step: confirm your address.')}</b> ${j.retard ? L('Un e-mail de confirmation vous sera envoyé d’ici demain matin à', 'A confirmation email will be sent by tomorrow morning to') : L('Nous venons d’envoyer un e-mail à', 'We have just sent an email to')} <b>${esc(contact)}</b>. ${L('Ouvrez-le et touchez « Confirmer mes alertes ». Pensez à regarder dans les courriers indésirables. Le lien est valable 7 jours.', 'Open it and tap “Confirm my alerts”. Please check your spam folder too. The link is valid for 7 days.')}</p>`;
+        return null;
+      })
+      .then(r => !r ? null : r.ok ? done() : r.status === 400 ? (out.textContent = L('Vérifiez votre adresse ou votre numéro.', 'Please check your address or number.')) : fallback())
       .catch(fallback);
   };
   window.SYXJ = {alertes, deep};

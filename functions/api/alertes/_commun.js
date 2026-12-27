@@ -13,9 +13,15 @@ export const ensure = async db => {
     db.prepare(`CREATE TABLE IF NOT EXISTS alertes (
       id INTEGER PRIMARY KEY AUTOINCREMENT, canal TEXT NOT NULL, contact TEXT NOT NULL, nom TEXT, pays TEXT, niveau TEXT,
       interets TEXT, domaines TEXT, langue TEXT, jeton TEXT NOT NULL, cree_le INTEGER NOT NULL, maj_le INTEGER NOT NULL,
-      dernier_envoi INTEGER, nb_envois INTEGER NOT NULL DEFAULT 0, UNIQUE (canal, contact))`),
+      dernier_envoi INTEGER, nb_envois INTEGER NOT NULL DEFAULT 0, confirme INTEGER NOT NULL DEFAULT 1, compte_id INTEGER, demandeur INTEGER,
+      attente TEXT, jeton_ok TEXT, demande_le INTEGER, confirmation_le INTEGER, UNIQUE (canal, contact))`),
     db.prepare('CREATE TABLE IF NOT EXISTS alertes_vues (id TEXT PRIMARY KEY, vu_le INTEGER NOT NULL)')
   ]);
+  // Colonnes de la confirmation par e-mail, ajoutées aux bases créées avant elle. Les inscrits déjà présents restent confirmés (valeur 1).
+  const la = new Set((await db.prepare('PRAGMA table_info(alertes)').all()).results.map(c => c.name));
+  for (const [nom, type] of [['confirme', 'INTEGER NOT NULL DEFAULT 1'], ['compte_id', 'INTEGER'], ['demandeur', 'INTEGER'], ['attente', 'TEXT'], ['jeton_ok', 'TEXT'], ['demande_le', 'INTEGER'], ['confirmation_le', 'INTEGER']]) {
+    if (!la.has(nom)) try { await db.prepare(`ALTER TABLE alertes ADD COLUMN ${nom} ${type}`).run(); } catch (e) {}
+  }
   ready = true;
 };
 

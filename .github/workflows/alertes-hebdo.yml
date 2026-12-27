@@ -32,7 +32,7 @@ jobs:
           fi
           # Par paquets de 40 : une fonction Cloudflare gratuite ne peut faire qu'une cinquantaine d'appels sortants à la fois.
           total=0
-          for tour in 1 2 3 4 5; do
+          for tour in 1 2 3 4 5 6; do
             code=$(curl -sS -o reponse.json -w '%{http_code}' --max-time 120 -X POST "${SITE%/}/api/alertes/envoi" \
               -H "x-cle-admin: $CLE" -H 'content-type: application/json' \
               -d '{"action":"envoyer","hebdo":true,"max":40}')

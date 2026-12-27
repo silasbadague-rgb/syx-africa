@@ -45,7 +45,8 @@ export const abonnesActifs = async db => {
 };
 
 const profil = async (db, p) => {
-  const a = await db.prepare("SELECT * FROM alertes WHERE canal = 'email' AND contact = ?").bind(String(p.email).toLowerCase()).first().catch(() => null);
+  // Des choix pas encore confirmés par la personne ne comptent pas
+  const a = await db.prepare("SELECT * FROM alertes WHERE canal = 'email' AND confirme = 1 AND contact = ?").bind(String(p.email).toLowerCase()).first().catch(() => null);
   const niveau = champ(p.message, 'niveau'), domaine = champ(p.message, 'domaine');
   return {
     pays: (a && a.pays) || (/^[A-Z]{2}$/.test(p.pays || '') ? p.pays : ''),

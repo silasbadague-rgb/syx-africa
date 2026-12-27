@@ -27,7 +27,7 @@ li.done{opacity:.5}
  <p class="muted">Les e-mails partent aussi tout seuls chaque matin, au plus un par semaine et par inscrit, dès que le secret SYX_ADMIN_KEY est réglé sur GitHub (voir LISEZMOI.txt). Le bouton ci-dessous reste utile pour un envoi immédiat. Les messages WhatsApp, eux, se font toujours à la main ici : un e-mail de rappel vous arrive chaque semaine.</p>
  <form class="card" id="f"><label>Clé d'administration (ADMIN_KEY)<br><input id="k" type="password" autocomplete="current-password" required></label> <button type="submit">Ouvrir</button><p class="muted" id="st" role="status"></p></form>
  <div id="out" hidden>
-  <div class="card"><div class="figs"><div><b id="n-mail">0</b>inscrits par e-mail</div><div><b id="n-wa">0</b>inscrits par WhatsApp</div><div><b id="n-op">0</b>opportunités ouvertes</div></div>
+  <div class="card"><div class="figs"><div><b id="n-mail">0</b>inscrits par e-mail</div><div><b id="n-wa">0</b>inscrits par WhatsApp</div><div><b id="n-ac">0</b>adresses à confirmer</div><div><b id="n-op">0</b>opportunités ouvertes</div></div>
    <p style="margin:14px 0 0"><button type="button" class="ghost btn" id="csv">Télécharger la liste des inscrits (CSV)</button></p></div>
   <h2>E-mails prêts</h2>
   <div class="card"><p id="m-txt"></p><button type="button" id="send">Envoyer les e-mails</button><p class="muted" id="m-st" role="status"></p></div>
@@ -48,7 +48,7 @@ const load = async () => {
   const r = await api('GET').catch(() => null); const j = r ? await r.json().catch(() => ({})) : {};
   if (!r || !r.ok) { $('#st').textContent = ERR[j.etat] || 'Impossible de joindre le serveur.'; $('#out').hidden = true; return; }
   sessionStorage.setItem('syx-admin-key', key); $('#st').textContent = ''; $('#out').hidden = false;
-  $('#n-mail').textContent = j.inscrits.email; $('#n-wa').textContent = j.inscrits.whatsapp; $('#n-op').textContent = j.opportunites;
+  $('#n-mail').textContent = j.inscrits.email; $('#n-wa').textContent = j.inscrits.whatsapp; $('#n-ac').textContent = j.inscrits.a_confirmer || 0; $('#n-op').textContent = j.opportunites;
   $('#m-txt').textContent = j.emails.length ? `${j.emails.length} personne${j.emails.length > 1 ? 's' : ''} ont de nouvelles opportunités à recevoir par e-mail.` : 'Personne n\'a de nouvelle opportunité à recevoir par e-mail pour le moment.';
   $('#send').hidden = !j.emails.length;
   if (!j.mail_branche && j.emails.length) $('#m-st').textContent = ERR['sans-mail'];

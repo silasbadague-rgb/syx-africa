@@ -13,7 +13,7 @@
 //  supprimer     supprimer définitivement un ou plusieurs comptes (membre, organisation, ambassadeur) et tout ce qui s'y rattache
 
 import {ensureOrg} from '../organisation/_org.js';
-import {json, ensure, adminCheck, readBody, now, clean, randCode, sendMail, rubriques, CORRECTIONS, canPublish, publishChange, applyProposal, logJ, POSTES, siteUrl, salut, nomComplet, cleanLong, cleanItem, missingFields} from '../_base.js';
+import {json, ensure, adminCheck, readBody, now, clean, randCode, sendMail, rubriques, CORRECTIONS, canPublish, publishChange, applyProposal, logJ, POSTES, siteUrl, salut, nomComplet, cleanLong, cleanItem, missingFields, effacerTraces} from '../_base.js';
 import {lettre} from '../_mail.js';
 
 // Rubriques où le fondateur peut publier une opportunité proposée par un visiteur
@@ -294,9 +294,7 @@ export async function onRequestPost({request, env}) {
         const org = await DB.prepare('SELECT nom FROM organisations WHERE compte_id = ?').bind(id).first();
         const amb = await DB.prepare('SELECT code FROM ambassadeurs WHERE compte_id = ?').bind(id).first();
         await DB.batch(effacer(DB, c));
-        // Tables créées au premier usage : elles peuvent ne pas exister encore
-        try { await DB.prepare('DELETE FROM espace_donnees WHERE compte_id = ?').bind(id).run(); } catch (e) {}
-        try { await DB.prepare("DELETE FROM alertes WHERE canal = 'email' AND contact = ?").bind(c.email).run(); } catch (e) {}
+        await effacerTraces(DB, c);
         faits.push(id);
         await J('Compte supprimé', `${[c.prenom, c.nom].filter(Boolean).join(' ')} (${c.email})${org ? ' · organisation ' + org.nom : ''}${amb && amb.code ? ' · ambassadeur ' + amb.code : ''}`);
       }

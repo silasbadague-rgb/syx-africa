@@ -262,6 +262,23 @@ export const readSession = async (request, env) => {
   return s;
 };
 
+/* Compte supprimé : ce qui reste ailleurs dans la base avec l'adresse e-mail confirmée de la personne (Premium, alertes, formulaires).
+   L'adresse seule sert à retrouver ces lignes : le numéro de téléphone n'est pas vérifié, il pourrait être celui de quelqu'un d'autre.
+   Les encaissements notés par le fondateur restent dans ses comptes. Chaque table peut ne pas exister encore, d'où un essai par table. */
+export const effacerTraces = async (DB, c) => {
+  const email = String(c.email || '').toLowerCase();
+  for (const [sql, ...v] of [
+    ['DELETE FROM espace_donnees WHERE compte_id = ?', c.id],
+    ["DELETE FROM alertes WHERE canal = 'email' AND contact = ?", email],
+    ['DELETE FROM alertes WHERE compte_id = ?1 OR (confirme = 0 AND demandeur = ?1)', c.id],
+    ['DELETE FROM premium_envois WHERE premium_id IN (SELECT id FROM premium WHERE lower(email) = ?)', email],
+    ['DELETE FROM premium WHERE lower(email) = ?', email],
+    ['DELETE FROM participations WHERE lower(email) = ?', email],
+    ['UPDATE signalements SET contact = NULL WHERE lower(contact) = ?', email],
+    ["UPDATE enquete SET contact = NULL WHERE contact IS NOT NULL AND lower(json_extract(contact, '$.email')) = ?", email]
+  ]) { try { await DB.prepare(sql).bind(...v).run(); } catch (e) {} }
+};
+
 /* Accès du fondateur : la clé ADMIN_KEY (réglée dans Cloudflare) dans l'en-tête x-cle-admin */
 export const adminCheck = (request, env) => {
   if (!env.ADMIN_KEY) return json({etat: 'sans-cle'}, 503);

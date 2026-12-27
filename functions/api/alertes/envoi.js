@@ -12,6 +12,7 @@
 import {gabarit, carteOpp, para, petit, avis, bouton, signer, esc} from '../_mail.js';
 import {celluleSure} from '../_base.js';
 import {json, ensure, adminCheck, loadItems, matches} from './_commun.js';
+import {demander, menage} from './_confirmer.js';
 
 const MAX_ITEMS = 8;
 const SEMAINE = 6.5 * 864e5; // un peu moins de 7 jours, pour que l'envoi du matin ne glisse pas d'un jour chaque semaine
@@ -72,7 +73,7 @@ const prepare = async (request, env, hebdo = false) => {
   await ensure(env.DB);
   const items = await loadItems(env, origin);
   await stamp(env.DB, items);
-  const subs = (await env.DB.prepare('SELECT * FROM alertes ORDER BY id').all()).results;
+  const subs = (await env.DB.prepare('SELECT * FROM alertes WHERE confirme = 1 ORDER BY id').all()).results;
   const t = Date.now();
   const due = hebdo ? subs.filter(s => !s.dernier_envoi || t - s.dernier_envoi >= SEMAINE) : subs;
   const ready = due.map(s => { const list = pick(s, items); return list.length ? {s, list, m: compose(s, list, origin)} : null; }).filter(Boolean);
@@ -100,15 +101,15 @@ export const onRequestGet = async ({request, env}) => {
   const no = adminCheck(request, env); if (no) return no;
   if (new URL(request.url).searchParams.get('format') === 'csv') {
     await ensure(env.DB);
-    const rows = (await env.DB.prepare('SELECT canal, contact, nom, pays, niveau, interets, domaines, langue, cree_le, dernier_envoi, nb_envois FROM alertes ORDER BY id').all()).results;
+    const rows = (await env.DB.prepare('SELECT canal, contact, nom, pays, niveau, interets, domaines, langue, cree_le, dernier_envoi, nb_envois, confirme FROM alertes ORDER BY id').all()).results;
     const q = v => `"${celluleSure(v).replace(/"/g, '""')}"`, d = v => v ? new Date(v).toISOString().slice(0, 10) : '';
-    const csv = ['canal;contact;nom;pays;niveau;rubriques;domaines;langue;inscrit_le;derniere_alerte;alertes_recues']
-      .concat(rows.map(r => [r.canal, r.contact, r.nom, r.pays, r.niveau, r.interets, r.domaines, r.langue, d(r.cree_le), d(r.dernier_envoi), r.nb_envois].map(q).join(';'))).join('\n');
+    const csv = ['canal;contact;nom;pays;niveau;rubriques;domaines;langue;inscrit_le;derniere_alerte;alertes_recues;adresse_confirmee']
+      .concat(rows.map(r => [r.canal, r.contact, r.nom, r.pays, r.niveau, r.interets, r.domaines, r.langue, d(r.cree_le), d(r.dernier_envoi), r.nb_envois, r.confirme ? 'oui' : 'non'].map(q).join(';'))).join('\n');
     return new Response('\ufeff' + csv, {headers: {'content-type': 'text/csv; charset=utf-8', 'content-disposition': 'attachment; filename="syx-alertes.csv"', 'cache-control': 'no-store'}});
   }
   const {subs, ready, items} = await prepare(request, env);
   return json({
-    inscrits: {email: subs.filter(s => s.canal === 'email').length, whatsapp: subs.filter(s => s.canal === 'whatsapp').length},
+    inscrits: {email: subs.filter(s => s.canal === 'email').length, whatsapp: subs.filter(s => s.canal === 'whatsapp').length, a_confirmer: ((await env.DB.prepare('SELECT COUNT(*) AS n FROM alertes WHERE confirme = 0').first()) || {}).n || 0},
     opportunites: items.length, mail_branche: !!(env.BREVO_API_KEY && env.MAIL_FROM),
     emails: ready.filter(r => r.s.canal === 'email').map(r => ({contact: r.s.contact, nom: r.s.nom, nb: r.list.length, sujet: r.m.subject})),
     whatsapp: ready.filter(r => r.s.canal === 'whatsapp').map(r => ({id: r.s.id, contact: r.s.contact, nom: r.s.nom, nb: r.list.length, lien: `https://wa.me/${r.s.contact}?text=${encodeURIComponent(r.m.wa)}`}))
@@ -127,7 +128,15 @@ export const onRequestPost = async ({request, env}) => {
   if (!(env.BREVO_API_KEY && env.MAIL_FROM)) return json({erreur: 'sans-mail'}, 503);
   const hebdo = b.hebdo === true;
   const {ready} = await prepare(request, env, hebdo);
-  const max = Math.min(+b.max || Infinity, +env.ALERTES_MAX_PAR_ENVOI || 40);
+  // Le matin : confirmations dont l'e-mail n'a pas pu partir la veille (quota atteint, panne), avant les alertes. Comptées dans le même paquet.
+  let confirmations = 0, place = 0;
+  if (hebdo) {
+    await menage(env);
+    const L = (await env.DB.prepare("SELECT * FROM alertes WHERE canal = 'email' AND jeton_ok IS NOT NULL AND confirmation_le IS NULL ORDER BY demande_le LIMIT 10").all()).results;
+    for (const s of L) if (await demander(env, s, true)) confirmations++;
+    place = L.length + 5; // Cloudflare limite le nombre d'appels par passage
+  }
+  const max = Math.max(1, Math.min(+b.max || Infinity, +env.ALERTES_MAX_PAR_ENVOI || 40) - place);
   const todo = ready.filter(r => r.s.canal === 'email').slice(0, max);
   let ok = 0, ko = 0;
   for (const r of todo) {
@@ -140,5 +149,5 @@ export const onRequestPost = async ({request, env}) => {
   }
   const wa = ready.filter(r => r.s.canal === 'whatsapp').length;
   const recap = hebdo && wa ? await recapWhatsApp(request, env, wa) : false;
-  return json({ok: true, envoyes: ok, echecs: ko, restants: Math.max(0, ready.filter(r => r.s.canal === 'email').length - todo.length), whatsapp_prets: wa, recap_envoye: recap});
+  return json({ok: true, confirmations, envoyes: ok, echecs: ko, restants: Math.max(0, ready.filter(r => r.s.canal === 'email').length - todo.length), whatsapp_prets: wa, recap_envoye: recap});
 };

@@ -1,6 +1,6 @@
 // Déconnexion (POST) et suppression du compte avec toutes ses données (POST {supprimer: true}).
 
-import {json, ensure, readBody, readSession, sha, cookieFor} from '../_base.js';
+import {json, ensure, readBody, readSession, sha, cookieFor, effacerTraces} from '../_base.js';
 
 export async function onRequestPost({request, env}) {
   if (!env.DB) return json({erreur: 'sans-base'}, 503);
@@ -27,9 +27,8 @@ export async function onRequestPost({request, env}) {
     for (const sql of ['DELETE FROM equipe WHERE compte_id = ?', 'DELETE FROM avis WHERE compte_id = ?', 'DELETE FROM une WHERE compte_id = ?', 'DELETE FROM organisations WHERE compte_id = ?', 'DELETE FROM propositions WHERE compte_id = ?']) {
       try { await env.DB.prepare(sql).bind(id).run(); } catch (e) {}
     }
-    // Favoris, candidatures et alertes gardés pour « Mon espace » (table créée au premier usage)
-    try { await env.DB.prepare('DELETE FROM espace_donnees WHERE compte_id = ?').bind(id).run(); } catch (e) {}
-    try { await env.DB.prepare("DELETE FROM alertes WHERE canal = 'email' AND contact = ?").bind(me.email).run(); } catch (e) {}
+    // Favoris, alertes, Premium et formulaires envoyés avec la même adresse
+    await effacerTraces(env.DB, me);
   }
   return json({ok: true}, 200, {'set-cookie': cookieFor('', 0)});
 }

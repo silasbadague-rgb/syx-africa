@@ -1,2 +1,5 @@
 *.docx
 *.zip
+
+# Copies de la base : jamais sur GitHub, le dépôt est public
+SYX-Africa-sauvegarde-*

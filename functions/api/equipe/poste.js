@@ -74,7 +74,7 @@ export async function onRequestGet({request, env}) {
       DB.prepare("SELECT id, page, titre, lien, motif, detail, statut, cree_le FROM signalements WHERE statut = 'nouveau' ORDER BY cree_le DESC LIMIT 50")
     ]);
     out.chiffres = c.results[0] || {};
-    try { out.chiffres.alertes = ((await DB.prepare('SELECT COUNT(*) AS n FROM alertes').first()) || {}).n || 0; } catch (e) { out.chiffres.alertes = 0; }
+    try { out.chiffres.alertes = ((await DB.prepare('SELECT COUNT(*) AS n FROM alertes WHERE confirme = 1').first()) || {}).n || 0; } catch (e) { out.chiffres.alertes = 0; }
     out.signalements = await avecAvis(DB, 'signalement', s.results);
   }
 
