@@ -542,8 +542,6 @@ html.dark .nav .sous a.on{background:#18243d;color:#fff}
 .topm #navs a.on{background:var(--blue-soft);border-color:var(--blue);color:var(--navy)}
 html.dark .topm #navs a.on{background:#18243d;color:#fff}
 .etroit{max-width:680px}
-/* Sans la clé, la page Pays ne la demande qu'une fois */
-#audience:not([hidden])~#croissance #evo>.empty{display:none}
 .hero[data-t]+#err+section.blk{margin-top:28px}
 .topm nav .cnt{margin-left:6px;background:var(--gold);color:var(--navy2);font-size:11px;font-weight:800;border-radius:999px;padding:0 6px}
 .topm nav .cnt:empty{display:none}
@@ -612,13 +610,13 @@ html.dark .nav a.on{background:#18243d}
 
    <section class="blk" id="audience">
     <div class="sh"><div><h2><span class="dot"></span>Audience</h2><p>Qui vient, ce que les gens cherchent, ce qu'ils demandent à l'assistant, et ce qu'ils n'ont pas trouvé. Mesure anonyme, sans cookie, robots écartés.</p></div>
-     <div class="ract" data-v="audience pays recherches questions"><div class="seg" id="aseg"><button data-d="7">7 jours</button><button data-d="30" class="on">30 jours</button><button data-d="90">3 mois</button></div>
+     <div class="ract" data-v="audience pays recherches questions croissance"><div class="seg" id="aseg"><button data-d="7">7 jours</button><button data-d="30" class="on">30 jours</button><button data-d="90">3 mois</button></div>
      <button class="btn line" type="button" id="a-reload"><svg class="i"><use href="#i-clock"/></svg>Actualiser</button></div></div>
     <div id="aud"><div class="card load">Chargement…</div></div>
    </section>
 
    <section class="blk" id="croissance">
-    <div class="sh"><div><h2><span class="dot"></span>Croissance</h2><p>L'évolution semaine après semaine, sur les douze dernières semaines, et les pays d'où viennent vos visiteurs.</p></div></div>
+    <div class="sh"><div><h2><span class="dot"></span>Croissance</h2><p>Visites, nouveaux membres et nouveaux ambassadeurs sur la période choisie, et les pays d'où viennent vos visiteurs.</p></div></div>
     <div id="evo"><div class="card load">Chargement…</div></div>
    </section>
 
@@ -772,10 +770,10 @@ const TABS = [
   ['accueil', 'Aujourd\'hui', 'i-home', [['accueil', '', 'accueil chiffres']]],
   ['audience', 'Audience et croissance', 'i-eye', [
     ['audience', 'Vue d\'ensemble', 'audience', 'Combien de personnes viennent, et ce qu\'elles regardent. Mesure anonyme, sans cookie, robots écartés.'],
-    ['pays', 'Pays', 'audience croissance', 'D\'où viennent vos visiteurs, sur la période choisie puis sur les trois derniers mois.'],
+    ['pays', 'Pays', 'audience croissance', 'D\'où viennent vos visiteurs, sur la période choisie.'],
     ['recherches', 'Recherches', 'audience', 'Ce que les gens cherchent sur le site, et ce qu\'ils n\'ont pas trouvé.'],
     ['questions', 'Questions à l\'assistant', 'audience', 'Ce que les visiteurs demandent à l\'assistant, sans nom ni e-mail.'],
-    ['croissance', 'Croissance', 'croissance', 'L\'évolution semaine après semaine, sur les douze dernières semaines.'],
+    ['croissance', 'Croissance', 'audience croissance', 'Visites, nouveaux membres et nouveaux ambassadeurs, sur la période choisie.'],
     ['compteur', 'Remise à zéro', 'audience', 'Repartir d\'un compteur vide, et régler la mesure sur cet appareil. Rien n\'est jamais effacé.']]],
   ['membres', 'Membres et équipe', 'i-users', [
     ['membres', 'Vue d\'ensemble', 'membres', 'Les comptes du site et ce qui attend votre décision.'],
@@ -1110,12 +1108,14 @@ function render(D) {
 
 /* Audience : statistiques anonymes, lues avec la clé de l'espace (ADMIN_KEY réglée dans Cloudflare) */
 const KK = 'syx-fondateur-cle';
-let aDays = 30;
+let aDays = 30; // période choisie : elle vaut pour toutes les pages d'« Audience et croissance »
+const periode = () => aDays === 90 ? '3 derniers mois' : `${aDays} derniers jours`;
 const PAGES = {accueil: 'Accueil', bourses: 'Bourses', ecoles: 'Écoles', filieres: 'Filières', offres: 'Offres', emplois: 'Emplois', assistant: 'Assistant', recherche: 'Recherche', ambassadeurs: 'Ambassadeurs', compte: 'Compte', formations: 'Formations', actualites: 'Actualités', concours: 'Concours', agriculture: 'Agriculture'};
 const pageName = p => PAGES[p] || (p ? p.charAt(0).toUpperCase() + p.slice(1).replace(/-/g, ' ') : '—');
 const getKey = () => { try { return localStorage.getItem(KK) || ''; } catch (e) { return ''; } };
 const noStats = () => { try { return localStorage.getItem('syx-no-stats') === '1'; } catch (e) { return false; } };
 function gate(kind, msg) {
+  $('#evo').innerHTML = '';
   const steps = `<ol>
     <li>Dans Cloudflare, ouvrez <b>Storage &amp; Databases › D1</b> et créez une base nommée <code>syx-africa</code>.</li>
     <li>Dans votre projet Pages, ouvrez <b>Settings › Bindings</b>, ajoutez une base D1 avec le nom de variable <code>DB</code>, et choisissez <code>syx-africa</code>.</li>
@@ -1133,7 +1133,7 @@ let audN = 0;
 function loadAud(garder) {
   const key = getKey(), tour = ++audN;
   if (!key) return gate('cle', 'Les statistiques de visite sont privées. Tapez la clé que vous avez réglée dans Cloudflare sous le nom ADMIN_KEY.');
-  if (!garder) $('#aud').innerHTML = '<div class="card load">Chargement des statistiques…</div>';
+  if (!garder) { $('#aud').innerHTML = '<div class="card load">Chargement des statistiques…</div>'; $('#evo').innerHTML = ''; }
   return fetch(`../api/admin/stats?jours=${aDays}`, {headers: {'x-cle-admin': key}, cache: 'no-store'})
     .then(r => r.json().catch(() => ({etat: r.status === 404 ? 'absent' : 'erreur'})).then(j => [r.status, j]))
     .then(([st, j]) => {
@@ -1141,7 +1141,7 @@ function loadAud(garder) {
       if (j.etat === 'ok') {
         // Cet appareil est celui du fondateur : ses visites ne comptent pas, sauf s'il en décide autrement plus bas
         try { if (localStorage.getItem('syx-no-stats') === null) localStorage.setItem('syx-no-stats', '1'); } catch (e) {}
-        drawAud(j); return true;
+        drawAud(j); drawEvo(j); return true;
       }
       if (st === 429) { if (garder) toast(TROP); else $('#aud').innerHTML = `<div class="card empty" style="padding:22px">${TROP}</div>`; return false; }
       if (garder && !['refuse', 'sans-base', 'sans-cle'].includes(j.etat)) return false;
@@ -1152,10 +1152,11 @@ function loadAud(garder) {
     })
     .catch(() => garder ? false : gate('base', 'Les statistiques ne répondent pas. Elles ne fonctionnent qu\'une fois le site en ligne sur Cloudflare Pages, avec ces réglages :'));
 }
+/* Les jours de la période, comptés depuis le premier jour donné par le serveur */
+const joursDe = j => Array.from({length: j.jours}, (_, i) => new Date(Date.parse(j.debut) + i * 864e5).toISOString().slice(0, 10));
 function drawAud(j) {
   const t = j.total || {}, n = v => nf(v || 0);
-  const per = aDays === 7 ? '7 derniers jours' : aDays === 30 ? '30 derniers jours' : '3 derniers mois';
-  const days = []; for (let i = aDays - 1; i >= 0; i--) days.push(new Date(Date.now() - i * 864e5).toISOString().slice(0, 10));
+  const per = periode(), days = joursDe(j);
   const byDay = new Map((j.parJour || []).map(d => [d.jour, d]));
   const vals = days.map(d => (byDay.get(d) || {}).visiteurs || 0), max = Math.max(1, ...vals);
   const fd = d => fmtD(new Date(d + 'T00:00:00'), {day: 'numeric', month: 'short'});
@@ -1178,7 +1179,7 @@ function drawAud(j) {
       <div class="card alist wide" data-v="audience"><h3>${ico('i-chart')}Visites par jour</h3><div class="sub">Une visite = un visiteur sur une journée.${lt ? ` ${Math.round((langs.fr || 0) / lt * 100)} % en français, ${Math.round((langs.en || 0) / lt * 100)} % en anglais.` : ''}</div>
         <div class="cols" role="img" aria-label="Visites par jour">${vals.map((v, i) => `<div style="height:${(v / max * 100).toFixed(1)}%" title="${fd(days[i])} : ${plural(v, 'visite', 'visites')}"></div>`).join('')}</div>
         <div class="cols-x"><span>${fd(days[0])}</span><span>${fd(days[days.length - 1])}</span></div></div>
-      <div class="card alist wide" data-v="pays"><h3>${ico('i-globe')}Pays des visiteurs</h3><div class="sub">Tous les pays, d'après la connexion. Un nouveau pays s'ajoute tout seul dès sa première visite. Un VPN peut afficher un autre pays que le vrai.</div>
+      <div class="card alist wide" data-v="pays"><h3>${ico('i-globe')}Pays des visiteurs</h3><div class="sub">Tous les pays des ${per}, d'après la connexion. Un nouveau pays s'ajoute tout seul dès sa première visite. Un VPN peut afficher un autre pays que le vrai.</div>
         ${j.pays && j.pays.length ? `<ol class="pays">${j.pays.map(x => `<li><span>${esc(paysV(x.pays))}<small>${detail(x)}</small></span><em>${nf(x.confirmees)}</em></li>`).join('')}</ol>` : '<p class="muted sm">Rien pour cette période.</p>'}</div>
       ${list('Introuvables : à ajouter au site', 'i-alert', 'Recherches qui n\'ont donné aucun résultat. Ce sont les manques à combler en priorité.', j.introuvables, x => `<li><span>${esc(x.texte)}<small>dernière fois le ${fd(x.jour)}</small></span><em>${x.n}×</em></li>`, 'recherches')}
       ${list('Recherches les plus fréquentes', 'i-search', 'Ce que les visiteurs tapent le plus souvent, avec le nombre moyen de résultats.', j.recherches, x => `<li><span>${esc(x.texte)}<small>${x.resultats == null ? '' : plural(x.resultats, 'résultat', 'résultats') + ' en moyenne'}</small></span><em>${x.n}×</em></li>`, 'recherches')}
@@ -1190,13 +1191,13 @@ function drawAud(j) {
     </div>
     <div class="abar" data-v="compteur"><button class="btn line" type="button" id="nostat">${noStats() ? 'Vos visites ne comptent pas ici. Les compter' : 'Ne pas compter mes visites sur cet appareil'}</button><button class="btn line" type="button" id="czero">${ico('i-clock')}Remettre le compteur à zéro</button>${F.zero ? '<button class="btn line" type="button" id="cretour">Afficher de nouveau les anciennes visites</button>' : ''}<button class="btn line" type="button" id="kout">${ico('i-lock')}Oublier la clé sur cet appareil</button></div>`;
   $('#nostat').onclick = () => { try { noStats() ? localStorage.setItem('syx-no-stats', '0') : localStorage.setItem('syx-no-stats', '1'); } catch (e) {} drawAud(j); };
-  const compteur = async (quoi, msg) => { const [st, r] = await pfetch({quoi}); if (st === 200) { toast(msg); loadAud(true); loadPil(true); } else alert('Action impossible : ' + (r.erreur || r.etat || st)); };
+  const compteur = async (quoi, msg) => { const [st, r] = await pfetch({quoi}); if (st === 200) { toast(msg); loadAud(true); } else alert('Action impossible : ' + (r.erreur || r.etat || st)); };
   $('#czero').onclick = () => { if (confirm('Remettre le compteur de visites à zéro ?\n\nLes visites, recherches et questions enregistrées jusqu\'à maintenant ne s\'afficheront plus dans l\'Audience, la Croissance et les rapports, même ceux des mois passés.\n\nRien n\'est effacé : un bouton permettra de les afficher de nouveau.')) compteur('compteur-zero', 'Compteur remis à zéro.'); };
   if (F.zero) $('#cretour').onclick = () => { if (confirm('Afficher de nouveau les visites d\'avant la remise à zéro ?')) compteur('compteur-retour', 'Les anciennes visites s\'affichent de nouveau.'); };
   $('#kout').onclick = () => { try { localStorage.removeItem(KK); } catch (e) {} loadAud(); };
 }
 document.querySelectorAll('#aseg button').forEach(b => b.onclick = () => { aDays = +b.dataset.d; document.querySelectorAll('#aseg button').forEach(x => x.classList.toggle('on', x === b)); loadAud(); });
-$('#a-reload').onclick = e => actualiser(e.currentTarget, loadAud, loadPil);
+$('#a-reload').onclick = e => actualiser(e.currentTarget, loadAud);
 loadAud();
 setTimeout(loadMem, 0);
 
@@ -1642,16 +1643,16 @@ const needKey = () => `<div class="card empty" style="padding:22px">Entrez d'abo
 const notReady = () => `<div class="card empty" style="padding:22px">Cette partie fonctionne une fois le site en ligne sur Cloudflare, avec la base de données liée. Les étapes sont dans la rubrique <a href="#audience">Audience</a>.</div>`;
 function loadPil(garder) {
   const key = getKey();
-  if (!key) { ['#evo', '#rev', '#part', '#jrn'].forEach(s => $(s).innerHTML = needKey()); PIL = null; drawJour(); return; }
+  if (!key) { ['#rev', '#part', '#jrn'].forEach(s => $(s).innerHTML = needKey()); PIL = null; drawJour(); return; }
   return Promise.all([pfetch(),
     SPONS ? SPONS : fetch('../data/sponsors.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : {}).catch(() => ({})),
     PREMF ? PREMF : fetch('../data/premium.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : {}).catch(() => ({}))])
     .then(([[st, j], s, p]) => {
       SPONS = s || {}; PREMF = p || {};
       if (garder && j.etat !== 'ok' && j.etat !== 'refuse') return false; // on garde les derniers chiffres lus
-      if (j.etat !== 'ok') { PIL = null; ['#evo', '#rev', '#part', '#jrn'].forEach(x => $(x).innerHTML = j.etat === 'refuse' ? '<div class="card empty" style="padding:22px">Clé refusée. Entrez-la de nouveau dans la rubrique Audience.</div>' : notReady()); drawJour(); return; }
-      PIL = j; drawEvo(); drawRev(); drawPart(); drawJrn(); drawJour(); return true;
-    }).catch(() => { if (!garder) ['#evo', '#rev', '#part', '#jrn'].forEach(x => $(x).innerHTML = '<div class="card empty" style="padding:22px">Pas de réponse du site. Vérifiez votre connexion, puis touchez « Actualiser ».</div>'); return false; });
+      if (j.etat !== 'ok') { PIL = null; ['#rev', '#part', '#jrn'].forEach(x => $(x).innerHTML = j.etat === 'refuse' ? '<div class="card empty" style="padding:22px">Clé refusée. Entrez-la de nouveau dans la rubrique Audience.</div>' : notReady()); drawJour(); return; }
+      PIL = j; drawRev(); drawPart(); drawJrn(); drawJour(); return true;
+    }).catch(() => { if (!garder) ['#rev', '#part', '#jrn'].forEach(x => $(x).innerHTML = '<div class="card empty" style="padding:22px">Pas de réponse du site. Vérifiez votre connexion, puis touchez « Actualiser ».</div>'); return false; });
 }
 
 /* Votre journée : tout ce qui vous attend, en un coup d'œil */
@@ -1682,20 +1683,20 @@ function drawJour() {
 }
 const sponsorsEnding = (n) => ((SPONS && SPONS.liste) || []).filter(s => s.actif !== false && parse(s.fin) && days(parse(s.fin)) >= 0 && days(parse(s.fin)) <= n);
 
-/* Croissance : 12 semaines, 3 mesures dans 3 petits graphiques (une seule échelle chacun) */
-function weeks(n) { const d = maintenant(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - (d.getDay() + 6) % 7); const out = [];
-  for (let i = n - 1; i >= 0; i--) { const x = new Date(d); x.setDate(d.getDate() - 7 * i); out.push(isoD(x)); } return out; }
-function wkChart(title, ic, rows, unit, color) {
-  const W = weeks(12), m = new Map(rows.map(r => [r.semaine, r.n])), v = W.map(w => m.get(w) || 0), max = Math.max(1, ...v);
-  /* La semaine en cours n'est pas finie : on compare la semaine dernière à celle d'avant */
-  const cur = v[10], prev = v[9], tot = v.reduce((a, b) => a + b, 0);
-  const d = prev ? Math.round((cur - prev) / prev * 100) : null;
-  const fw = w => fmtD(new Date(w + 'T00:00:00'), {day: 'numeric', month: 'short'});
+/* Croissance : 3 mesures dans 3 petits graphiques (une seule échelle chacun), sur la période choisie.
+   Un bâton par jour, ou un par tranche de 7 jours sur 3 mois ; le dernier s'arrête aujourd'hui. */
+function evoChart(title, ic, j, rows, avant, unit, color) {
+  const m = new Map(rows.map(r => [r.jour, r.n])), D = joursDe(j), pas = j.jours > 31 ? 7 : 1, B = [];
+  for (let fin = D.length; fin > 0; fin -= pas) B.unshift(D.slice(Math.max(0, fin - pas), fin));
+  const v = B.map(b => b.reduce((s, d) => s + (m.get(d) || 0), 0)), max = Math.max(1, ...v), tot = v.reduce((a, b) => a + b, 0), haut = v.indexOf(max);
+  const ecart = avant ? Math.round((tot - avant) / avant * 100) : null;
+  const fj = d => fmtD(new Date(d + 'T00:00:00'), {day: 'numeric', month: 'short'});
+  const quand = b => b.length > 1 ? `du ${fj(b[0])} au ${fj(b[b.length - 1])}` : `le ${fj(b[0])}`;
   return `<div class="card gc"><h3>${ico(ic)}${title}</h3>
-    <div class="big"><b>${nf(cur)}</b>${d == null ? '' : `<span class="delta ${d > 0 ? 'up' : d < 0 ? 'down' : ''}">${d > 0 ? '+' : ''}${d} %</span>`}</div>
-    <div class="sub">la semaine dernière · ${nf(v[11])} cette semaine (en cours) · ${nf(tot)} en 12 semaines</div>
-    <div class="wk" role="img" aria-label="${esc(title)} par semaine">${v.map((x, i) => `<div data-tip="<b>${plural(x, unit[0], unit[1])}</b>semaine du ${fw(W[i])}" style="--h:${(x / max * 100).toFixed(1)}%"><i style="height:${(x / max * 100).toFixed(1)}%;--c:${color}"></i>${i === 10 && x ? `<em>${nf(x)}</em>` : ''}</div>`).join('')}</div>
-    <div class="wkx"><span>${fw(W[0])}</span><span>en cours</span></div></div>`;
+    <div class="big"><b>${nf(tot)}</b>${ecart == null ? '' : `<span class="delta ${ecart > 0 ? 'up' : ecart < 0 ? 'down' : ''}">${ecart > 0 ? '+' : ''}${ecart} %</span>`}</div>
+    <div class="sub">${periode()}${avant == null ? '' : ` · ${nf(avant)} sur la période d'avant`}</div>
+    <div class="wk" role="img" aria-label="${esc(title)}, ${periode()}"${v.length > 20 ? ' style="gap:2px"' : ''}>${v.map((x, i) => `<div data-tip="<b>${plural(x, unit[0], unit[1])}</b>${quand(B[i])}" style="--h:${(x / max * 100).toFixed(1)}%"><i style="height:${(x / max * 100).toFixed(1)}%;--c:${color}"></i>${i === haut ? `<em>${nf(x)}</em>` : ''}</div>`).join('')}</div>
+    <div class="wkx"><span>${fj(D[0])}</span><span>aujourd'hui</span></div></div>`;
 }
 const AFR = 'EH00 MA01 DZ02 TN03 LY04 EG05 CV10 MR11 ML12 NE13 TD14 SD15 ER16 SN20 GM21 BF22 NG23 CF24 SS25 ET26 DJ27 GW30 GN31 CI32 GH33 TG34 BJ35 KE36 SO37 SL40 LR41 ST42 CM43 CD44 UG45 RW46 GQ52 GA53 CG54 BI55 TZ56 SC57 AO63 ZM64 MW65 MZ66 KM67 NA73 ZW74 SZ75 MG77 MU78 BW83 ZA84 LS85'
   .split(' ').map(s => [s.slice(0, 2), +s[2], +s[3]]);
@@ -1708,18 +1709,17 @@ function mapAfr(rows) {
   AFR.forEach(([k, r, c]) => cells[r * 9 + c] = k);
   const outside = rows.filter(r => !af.has(r.pays));
   const totAf = rows.filter(r => af.has(r.pays)).reduce((s, r) => s + r.n, 0), tot = rows.reduce((s, r) => s + r.n, 0);
-  return `<div class="card gc"><h3>${ico('i-globe')}D'où viennent vos visiteurs</h3><div class="sub">${tot ? `${Math.round(totAf / tot * 100)} % des visites des 3 derniers mois viennent d'Afrique.` : 'Les pays s\'afficheront dès les premières visites.'}</div>
+  return `<div class="card gc"><h3>${ico('i-globe')}D'où viennent vos visiteurs</h3><div class="sub">${tot ? `${Math.round(totAf / tot * 100)} % des visites des ${periode()} viennent d'Afrique.` : `Aucune visite sur les ${periode()}.`}</div>
     <div class="afr" role="img" aria-label="Carte des visites par pays d'Afrique">${cells.map(k => { if (!k) return '<i></i>'; const n = m.get(k) || 0, s = step(n);
       return `<span class="${n ? 'v' + (s < 2 ? ' l' : '') : ''}" style="${n ? `background:${SEQ[s]}` : ''}" data-tip="<b>${esc(country(k))}</b>${plural(n, 'visite', 'visites')}">${k}</span>`; }).join('')}</div>
     <div class="scale"><span>moins</span>${SEQ.map(c => `<i style="background:${c}"></i>`).join('')}<span>plus</span></div>
     ${outside.length ? `<div class="world">Hors d'Afrique : ${outside.map(r => `${esc(paysV(r.pays))} (${nf(r.n)})`).join(', ')}</div>` : ''}</div>`;
 }
-function drawEvo() {
-  const E = PIL.evolution, top = PIL.paysVisiteurs;
-  const filtre = PIL.filtreDepuis && PIL.filtreDepuis >= weeks(12)[0] ? `<p class="muted sm" style="margin:0 0 12px">Le compteur de visites a été remis à zéro le ${fmtD(new Date(PIL.filtreDepuis + 'T00:00:00'))} : seules les visites confirmées par un geste sont comptées depuis.</p>` : '';
-  $('#evo').innerHTML = `${filtre}<div class="g3" data-v="croissance">${wkChart('Visites', 'i-eye', E.visites, ['visite', 'visites'], 'var(--bar)')}${wkChart('Nouveaux membres', 'i-users', E.comptes, ['membre', 'membres'], DARK() ? '#00a888' : '#00b894')}${wkChart('Nouveaux ambassadeurs', 'i-star', E.ambassadeurs, ['ambassadeur', 'ambassadeurs'], DARK() ? '#d28e05' : '#f2a600')}</div>
-    <div class="g2" data-v="pays">${mapAfr(PIL.paysVisiteurs)}
-      <div class="card alist"><h3>${ico('i-chart')}Tous les pays</h3><div class="sub">Visites des 3 derniers mois. Un nouveau pays s'ajoute tout seul.</div>${top.length ? `<ol style="max-height:440px;overflow:auto" tabindex="0" aria-label="Visites par pays">${top.map(r => `<li><span>${esc(paysV(r.pays))}</span><em>${nf(r.n)}</em></li>`).join('')}</ol>` : '<p class="muted sm">Rien pour l\'instant.</p>'}</div></div>`;
+function drawEvo(j) {
+  const F = j.fiabilite || {}, P = j.precedent || {}, sombre = DARK();
+  const filtre = F.depuis && F.depuis > j.debut ? `<p class="muted sm" data-v="croissance" style="margin:0 0 12px">Le compteur de visites est parti de zéro le ${fmtD(new Date(F.depuis + 'T00:00:00'))}. Les jours d'avant sont donc vides.</p>` : '';
+  $('#evo').innerHTML = `${filtre}<div class="g3" data-v="croissance">${evoChart('Visites', 'i-eye', j, j.parJour.map(d => ({jour: d.jour, n: d.visiteurs})), P.visites, ['visite', 'visites'], 'var(--bar)')}${evoChart('Nouveaux membres', 'i-users', j, j.comptesParJour, P.comptes, ['membre', 'membres'], sombre ? '#00a888' : '#00b894')}${evoChart('Nouveaux ambassadeurs', 'i-star', j, j.ambassadeursParJour, P.ambassadeurs, ['ambassadeur', 'ambassadeurs'], sombre ? '#d28e05' : '#f2a600')}</div>
+    <div data-v="pays" style="margin-top:14px">${mapAfr(j.pays.map(x => ({pays: x.pays, n: x.confirmees})).filter(x => x.n))}</div>`;
 }
 
 /* Revenus */
