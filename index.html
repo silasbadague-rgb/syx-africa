@@ -1818,7 +1818,7 @@ mark.sx-m{background:#fbe3a8;color:inherit;border-radius:3px;padding:0 .14em;box
   <div class="w hrow"><section class="caf" id="caf" aria-labelledby="caf-h">
    <div class="caf-t">
     <h2 id="caf-h"><span class="fr">Touchez votre pays</span><span class="en">Tap your country</span></h2>
-    <p class="caf-p"><span class="fr">La carte vous montre les bourses ouvertes à vos compatriotes et les écoles recensées chez vous.</span><span class="en">The map shows the scholarships open to people from your country and the schools listed there.</span></p>
+    <p class="caf-p"><span class="fr">Cliquez sur votre pays dans la carte, ou choisissez-le dans la liste. Vous verrez les bourses ouvertes à vos compatriotes et les écoles recensées chez vous.</span><span class="en">Click your country on the map, or choose it from the list. You will see the scholarships open to people from your country and the schools listed there.</span></p>
     <label class="sr" for="caf-s">Votre pays / Your country</label><select id="caf-s"></select>
     <div class="caf-r" id="caf-r" aria-live="polite"></div>
    </div>
@@ -6093,6 +6093,8 @@ document.addEventListener('keydown', e => {
   if (!tourK || /INPUT|TEXTAREA|SELECT/.test((e.target.tagName || ''))) return;
   if (e.key === 'ArrowRight') tourGo(tourK, tourI + 1); else if (e.key === 'ArrowLeft' && tourI > 0) tourGo(tourK, tourI - 1);
 });
+/* changement de langue pendant la visite : l'étape ou le choix ouvert se réécrit */
+$('#lang').addEventListener('click', () => { if (tourK) tourGo(tourK, tourI); else if (document.querySelector('.tour-pick')) tourPick(); });
 /* première visite : une invitation discrète, jamais imposée. « Plus tard » la repropose à la visite suivante (3 fois au plus) */
 setTimeout(() => {
   if (tourK || document.querySelector('.tour-pick')) return;
@@ -6101,10 +6103,11 @@ setTimeout(() => {
   if (seen || tv === 'no' || later >= 3) return;
   const res = pos && TOURS[pos.k] && pos.i > 0 && pos.i < TOURS[pos.k].st.length;
   if (tv === 'done' && !res) return;
-  const en = tourL(), d = document.createElement('div'); d.className = 'tour-inv'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', en ? 'Guided tour' : 'Visite guidée');
-  d.innerHTML = res
+  const d = document.createElement('div'); d.className = 'tour-inv'; d.setAttribute('role', 'dialog');
+  const ecrire = () => { const en = tourL(); d.setAttribute('aria-label', en ? 'Guided tour' : 'Visite guidée'); d.innerHTML = res
     ? `<p><b>${en ? 'Finish your guided tour?' : 'Terminer votre visite guidée ?'}</b> <span class="ti-l">${en ? `You stopped at step ${pos.i + 1} of "${esc(TOURS[pos.k].n[1])}".` : `Vous vous étiez arrêté à l’étape ${pos.i + 1} du parcours « ${esc(TOURS[pos.k].n[0])} ».`}</span></p><div><button type="button" class="btn" data-inv="res">${en ? 'Resume' : 'Reprendre'}</button><button type="button" class="lnk" data-inv="go">${en ? 'Other tour' : 'Autre parcours'}</button><button type="button" class="lnk" data-inv="no">${en ? 'No thanks' : 'Non merci'}</button><button type="button" class="ti-x" data-inv="later" aria-label="${en ? 'Close' : 'Fermer'}">×</button></div>`
-    : `<p><b>${en ? 'First time here?' : 'Première visite ?'}</b> <span class="ti-l">${en ? 'Tell us what you are looking for (a scholarship, a school, a job, or your field of study) and a guided tour shows you, step by step, where to tap.' : 'Dites-nous ce que vous cherchez (une bourse, une école, un emploi ou votre filière) et une visite guidée vous montre, pas à pas, où toucher.'}</span></p><div><button type="button" class="btn" data-inv="go">${en ? 'Start the tour' : 'Commencer la visite'}</button><button type="button" class="lnk" data-inv="later">${en ? 'Later' : 'Plus tard'}</button><button type="button" class="lnk" data-inv="no">${en ? 'No thanks' : 'Non merci'}</button><button type="button" class="ti-x" data-inv="later" aria-label="${en ? 'Close' : 'Fermer'}">×</button></div>`;
+    : `<p><b>${en ? 'First time here?' : 'Première visite ?'}</b> <span class="ti-l">${en ? 'Tell us what you are looking for (a scholarship, a school, a job, or your field of study) and a guided tour shows you, step by step, where to tap.' : 'Dites-nous ce que vous cherchez (une bourse, une école, un emploi ou votre filière) et une visite guidée vous montre, pas à pas, où toucher.'}</span></p><div><button type="button" class="btn" data-inv="go">${en ? 'Start the tour' : 'Commencer la visite'}</button><button type="button" class="lnk" data-inv="later">${en ? 'Later' : 'Plus tard'}</button><button type="button" class="lnk" data-inv="no">${en ? 'No thanks' : 'Non merci'}</button><button type="button" class="ti-x" data-inv="later" aria-label="${en ? 'Close' : 'Fermer'}">×</button></div>`; };
+  ecrire(); $('#lang').addEventListener('click', () => { if (d.isConnected) ecrire(); });
   d.addEventListener('click', e => { const b = e.target.closest('[data-inv]'); if (!b) return; d.remove(); const a = b.dataset.inv;
     if (a === 'go') tourPick(); else if (a === 'res') tourGo(pos.k, pos.i); else if (a === 'later') store.set('syx-tlater', later + 1); else { store.set('syx-tv', 'no'); store.set('syx-tpos', null); } });
   document.body.append(d);

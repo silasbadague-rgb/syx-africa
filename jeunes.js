@@ -244,7 +244,7 @@ body.lite .syx-tem figcaption img.ph{display:none}
   const askInstall = () => {
     if (standalone() || (store.get('syx-app-non', 0) > Date.now())) return;
     if (!bip && !ios) return;
-    const d = bar('inst', `<img src="icons/icon-192.png" alt=""><p>${ios ? L('Installez SYX Africa : touchez <b>Partager</b> puis <b>Sur l’écran d’accueil</b>.', 'Install SYX Africa: tap <b>Share</b>, then <b>Add to Home Screen</b>.') : L('Installez SYX Africa sur votre téléphone : il s’ouvre d’un geste, même sans connexion.', 'Install SYX Africa on your phone: one tap to open, even offline.')}</p>${ios ? '' : `<button type="button" data-inst>${L('Installer', 'Install')}</button>`}<button type="button" class="no" aria-label="${L('Plus tard', 'Later')}">✕</button>`);
+    const d = bar('inst', `<img src="icons/icon-192.png" alt=""><p>${ios ? both('Installez SYX Africa : touchez <b>Partager</b> puis <b>Sur l’écran d’accueil</b>.', 'Install SYX Africa: tap <b>Share</b>, then <b>Add to Home Screen</b>.') : both('Installez SYX Africa sur votre téléphone : il s’ouvre d’un geste, même sans connexion.', 'Install SYX Africa on your phone: one tap to open, even offline.')}</p>${ios ? '' : `<button type="button" data-inst>${both('Installer', 'Install')}</button>`}<button type="button" class="no" aria-label="${L('Plus tard', 'Later')}">✕</button>`);
     d.addEventListener('click', e => { if (e.target.closest('.no')) { store.set('syx-app-non', Date.now() + 14 * 864e5); d.remove(); } if (e.target.closest('[data-inst]')) install(d); });
   };
   const install = d => { if (!bip) return; bip.prompt(); bip.userChoice.finally(() => { bip = null; if (d) d.remove(); drawFootApp(); }); };
@@ -261,15 +261,15 @@ body.lite .syx-tem figcaption img.ph{display:none}
   document.addEventListener('click', e => { if (!e.target.closest('[data-ft-inst]')) return; if (bip) install(); else askInstall(); });
 
   /* ---------- hors connexion ---------- */
-  const offBar = () => bar('off', `<p>${L('Hors connexion : vous voyez la dernière version gardée sur ce téléphone. Les pages officielles s’ouvriront quand le réseau reviendra.', 'Offline: you are viewing the last version saved on this phone. Official pages will open when the network is back.')}</p><button type="button" class="no" aria-label="OK">✕</button>`);
+  const offBar = () => bar('off', `<p>${both('Hors connexion : vous voyez la dernière version gardée sur ce téléphone. Les pages officielles s’ouvriront quand le réseau reviendra.', 'Offline: you are viewing the last version saved on this phone. Official pages will open when the network is back.')}</p><button type="button" class="no" aria-label="OK">✕</button>`);
   addEventListener('offline', offBar);
-  addEventListener('online', () => { document.querySelectorAll('.syx-bar.off').forEach(x => x.remove()); bar('on', `<p>${L('Connexion revenue.', 'Back online.')}</p>`, 3000); });
+  addEventListener('online', () => { document.querySelectorAll('.syx-bar.off').forEach(x => x.remove()); bar('on', `<p>${both('Connexion revenue.', 'Back online.')}</p>`, 3000); });
   document.addEventListener('click', e => { const n = e.target.closest('.syx-bar.off .no, .syx-bar.on .no'); if (n) n.closest('.syx-bar').remove(); });
   if (navigator.onLine === false) setTimeout(offBar, 800);
   if ('serviceWorker' in navigator && hosted) {
     const had = !!navigator.serviceWorker.controller;
     navigator.serviceWorker.addEventListener('controllerchange', () => {
-      if (had) { const d = bar('maj', `<p>${L('Une nouvelle version du site est prête.', 'A new version of the site is ready.')}</p><button type="button" data-reload>${L('Afficher', 'Show')}</button><button type="button" class="no" aria-label="${L('Plus tard', 'Later')}">✕</button>`); d.addEventListener('click', e => { if (e.target.closest('[data-reload]')) location.reload(); if (e.target.closest('.no')) d.remove(); }); }
+      if (had) { const d = bar('maj', `<p>${both('Une nouvelle version du site est prête.', 'A new version of the site is ready.')}</p><button type="button" data-reload>${both('Afficher', 'Show')}</button><button type="button" class="no" aria-label="${L('Plus tard', 'Later')}">✕</button>`); d.addEventListener('click', e => { if (e.target.closest('[data-reload]')) location.reload(); if (e.target.closest('.no')) d.remove(); }); }
     });
   }
   // Connexion très lente : proposer le mode léger une fois
@@ -277,7 +277,7 @@ body.lite .syx-tem figcaption img.ph{display:none}
     const c = navigator.connection;
     if (c && (/(^|-)2g$/.test(c.effectiveType || '') || c.saveData) && !document.body.classList.contains('lite') && !store.get('syx-lite-propose', false)) {
       store.set('syx-lite-propose', true);
-      setTimeout(() => { const d = bar('lite', `<p>${L('Connexion lente : le mode léger retire les photos et les animations pour aller plus vite.', 'Slow connection: light mode removes photos and animations to go faster.')}</p><button type="button" data-lite>${L('Activer', 'Turn on')}</button><button type="button" class="no" aria-label="${L('Non merci', 'No thanks')}">✕</button>`); d.addEventListener('click', e => { if (e.target.closest('[data-lite]')) { const b = document.querySelector('.lite-btn'); if (b) b.click(); d.remove(); } if (e.target.closest('.no')) d.remove(); }); }, 3000);
+      setTimeout(() => { const d = bar('lite', `<p>${both('Connexion lente : le mode léger retire les photos et les animations pour aller plus vite.', 'Slow connection: light mode removes photos and animations to go faster.')}</p><button type="button" data-lite>${both('Activer', 'Turn on')}</button><button type="button" class="no" aria-label="${L('Non merci', 'No thanks')}">✕</button>`); d.addEventListener('click', e => { if (e.target.closest('[data-lite]')) { const b = document.querySelector('.lite-btn'); if (b) b.click(); d.remove(); } if (e.target.closest('.no')) d.remove(); }); }, 3000);
     }
   } catch (e) {}
 
