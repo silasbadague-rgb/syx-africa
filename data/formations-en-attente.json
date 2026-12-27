@@ -1,0 +1,16 @@
+{
+ "liste": [
+  {
+   "nom": "WageningenX (edX)",
+   "categorie_fr": "Agriculture",
+   "categorie_en": "Agriculture",
+   "texte_fr": "L'Université de Wageningen, référence mondiale en agronomie, propose sur edX des cours gratuits en audit sur l'agriculture durable, la nutrition et la gestion de l'eau.",
+   "texte_en": "Wageningen University, a world leader in agronomy, offers free audit courses on edX on sustainable farming, nutrition and water management.",
+   "lien": "https://www.edx.org/school/wageningenx",
+   "langues": "EN",
+   "niveau_fr": "Université",
+   "niveau_en": "University",
+   "certificat": "p"
+  }
+ ]
+}
