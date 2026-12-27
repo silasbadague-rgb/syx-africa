@@ -360,7 +360,7 @@ const reste = n => n === 0 ? 'aujourd\'hui' : n === 1 ? 'demain' : `dans ${n} jo
 let regions; try { regions = new Intl.DisplayNames(['fr'], {type: 'region'}); } catch (e) {}
 const pays = c => c === 'XX' ? 'International' : (regions && /^[A-Z]{2}$/.test(c) ? regions.of(c) : c);
 const L = (D, f) => (D[f] && Array.isArray(D[f].liste)) ? D[f].liste : [];
-const RUBRIQUES = {eco: 'Économie', finance: 'Finance et actuariat', sante: 'Santé', tech: 'Technologie', sciences: 'Sciences', arnaques: 'Alerte arnaque', concours: 'Concours', resultats: 'Résultats', bourses: 'Bourses', emplois: 'Emploi'};
+const RUBRIQUES = {eco: 'Économie', finance: 'Finance et actuariat', sante: 'Santé', tech: 'Technologie', sciences: 'Sciences', educ: 'Éducation', entrep: 'Entrepreneuriat', env: 'Environnement et énergie', agri: 'Agriculture', culture: 'Culture et sport', arnaques: 'Alerte arnaque', concours: 'Concours', resultats: 'Résultats', bourses: 'Bourses', emplois: 'Emploi'};
 
 function echeances(D) {
   const out = [], B = L(D, 'bourses'), C = L(D, 'concours'), O = L(D, 'offres'), A = L(D, 'agriculture'), N = L(D, 'actualites');
