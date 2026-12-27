@@ -19593,12 +19593,12 @@
    "lien_communique": ""
   },
   {
-   "nom_fr": "ULAN, Universidade Lueij A'Nkonde",
-   "nom_en": "ULAN, Universidade Lueij A'Nkonde",
-   "lieu_fr": "Malanje, Angola",
-   "lieu_en": "Malanje, Angola",
-   "texte_fr": "Université publique régionale de Malanje ; examens d'accès.",
-   "texte_en": "Regional public university in Malanje.",
+   "nom_fr": "ULAN, Universidade Lueji A'Nkonde",
+   "nom_en": "ULAN, Universidade Lueji A'Nkonde",
+   "lieu_fr": "Dundo, Angola",
+   "lieu_en": "Dundo, Angola",
+   "texte_fr": "Université publique régionale de Dundo ; examens d'accès.",
+   "texte_en": "Regional public university in Dundo.",
    "lien": "https://ulan.edu.ao",
    "acces_fr": "Admission sur concours ou examen d'entrée.",
    "acces_en": "Entrance exam.",
@@ -19619,7 +19619,7 @@
    "admission": [
     "concours"
    ],
-   "ville": "Malanje",
+   "ville": "Dundo",
    "fiabilite": "a",
    "statut": "Public",
    "tutelle": "",
