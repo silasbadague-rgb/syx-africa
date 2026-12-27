@@ -911,7 +911,7 @@ function entete() {
   if (!HEURE) return; // on attend l'heure du serveur (4 secondes au plus)
   const n = maintenant(), h = n.getHours(), dire = (el, t) => { if (el.textContent !== t) el.textContent = t; };
   dire($('#hello'), (h < 5 ? 'Bonne nuit' : h < 18 ? 'Bonjour' : 'Bonsoir') + ', Silas');
-  dire($('#today'), fmtD(n, {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'}));
+  dire($('#today'), fmtD(n, {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'}) + ' · ' + n.toLocaleTimeString('fr-FR', {hour: '2-digit', minute: '2-digit'}));
 }
 entete();
 
