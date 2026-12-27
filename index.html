@@ -211,6 +211,12 @@ body.lite .hphoto,body.lite .pimg,body.lite .pagehead img{display:none!important
 .note.warn{border-left-color:var(--danger)!important}.ft-warn{border-left-color:#ff8a80!important}.note.warn{background:#fdf1f0}.note.warn::before{content:"⚠ ";color:var(--danger);font-weight:700}
 .ft-warn b{color:#ffb4ab}
 .alf{align-content:start;align-self:start}
+/* Page Participer : quatre formulaires, deux par rangée, de même hauteur, boutons alignés */
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.6vw,32px)}.pgrid .alf{display:flex;flex-direction:column;max-width:none;align-self:stretch}
+.pgrid .alf>label{flex:none}.pgrid .alf>.grand{flex:1 1 auto;grid-template-rows:auto 1fr}.pgrid .alf textarea{min-width:0;font-weight:400!important}.pgrid .alf>button[type=submit]{margin-top:auto;align-self:flex-start}
+.pgrid .duo input,.pgrid .duo select,.pgrid .men-t input,.pgrid .men-t select{height:46px}.pgrid .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:end}.pgrid .alf input:not([type=radio],[type=checkbox]),.pgrid .alf select{width:100%;min-width:0;box-sizing:border-box}
+.pgrid .men-c{margin:0;min-width:0}.pgrid .men-c .men-l,.pgrid .men-t label{display:grid;gap:4px;font-weight:600;align-items:stretch;padding:0;background:none}.pgrid .men-c .men-l{margin-top:12px}.pgrid .men-t{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px!important}.pgrid .hide{display:none!important}
+@media(max-width:820px){.pgrid{grid-template-columns:minmax(0,1fr)}}@media(max-width:420px){.pgrid .duo,.pgrid .men-t{grid-template-columns:minmax(0,1fr)!important}}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}.chip{font:inherit;font-size:14px;padding:6px 12px;border:1px solid #c9d3e2;border-radius:999px;background:#fff;color:#102653;cursor:pointer}.chip.on{background:#102653;color:#fff;border-color:#102653}
 .tiers{display:grid;gap:10px;margin:8px 0 12px}.tier{background:#fff;border:1px solid var(--line,#dde3ec);border-radius:12px;padding:12px 14px}.tier h5{margin:0 0 4px;font-size:15px;color:var(--navy)}.tier h5 small{display:block;font-weight:600;color:#6b7589;font-size:12px;letter-spacing:.04em;text-transform:uppercase}.tier ul{margin:4px 0 0;padding-left:18px;font-size:14px}.tier .plus{margin:6px 0 0;font-size:13.5px}.tprog{display:grid;gap:6px;margin:6px 0}.tprog .row3{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:13px;align-items:center}.tprog .bar{grid-column:1/-1;height:7px;border-radius:9px;background:#e6ebf2;overflow:hidden}.tprog .bar i{display:block;height:100%;background:var(--navy)}.tprog .bar i.ok{background:#1f7a4d}.tst{font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:#e6ebf2;color:#33405a}.tst.ok{background:#e3f3ea;color:#1f7a4d}
 .reftab{width:100%;border-collapse:collapse;font-size:13.5px;margin:4px 0}.reftab th,.reftab td{text-align:left;padding:6px 4px;border-bottom:1px solid #e6ebf2}.reftab th{font-size:12px;color:#6b7589;font-weight:600}.rs{font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px}.rs.act{background:#e3f3ea;color:#1f7a4d}.rs.conf{background:#e8eef8;color:#102653}.rs.wait{background:#f1f2f4;color:#5b6475}.adgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px}.adgrid>div{background:#fff;border:1px solid #e6ebf2;border-radius:10px;padding:10px 12px}.adgrid p{margin:4px 0 0}.adkpi{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}.mock.adm{max-width:none;width:100%}
@@ -2443,7 +2449,17 @@ body.lite .mos svg>*{animation:none!important}
 </section>
 <section class="view" id="v-participer">
  <div class="w pagehead"><p class="kick"><span class="fr">Communauté</span><span class="en">Community</span></p><h1><span class="fr">Participer</span><span class="en">Get involved</span></h1><p class="dek"><span class="fr">SYX Africa grandit grâce à ses visiteurs. Signalez une opportunité, racontez votre réussite pour inspirer les autres, ou proposez de guider un plus jeune.</span><span class="en">SYX Africa grows thanks to its visitors. Share an opportunity, tell your success story to inspire others, or offer to guide someone younger.</span></p></div>
- <div class="w sec cols">
+ <div class="w sec pgrid">
+  <form class="alf" id="avf" data-k="avis"><h2 style="margin:0"><span class="fr">Donner votre avis</span><span class="en">Give your opinion</span></h2>
+   <p class="muted" style="margin:0"><span class="fr">Vous utilisez SYX Africa ? Dites-nous ce que vous pensez du site. Pas besoin d'avoir obtenu une bourse, et aucun document n'est demandé.</span><span class="en">Do you use SYX Africa? Tell us what you think of the site. You do not need to have won a scholarship, and no document is required.</span></p>
+   <div class="duo">
+   <label><span><span class="fr">Prénom</span><span class="en">First name</span></span><input name="prenom" required maxlength="60" autocomplete="given-name"></label>
+   <label><span><span class="fr">Pays</span><span class="en">Country</span></span><select name="pays" id="av-pays" required></select></label>
+   </div>
+   <label class="grand"><span><span class="fr">Votre avis</span><span class="en">Your opinion</span></span><textarea name="avis" rows="5" required minlength="5" maxlength="600" style="font:inherit;font-weight:400;padding:10px 12px;border:1px solid var(--rule);border-radius:6px"></textarea></label>
+   <label class="syx-hp" aria-hidden="true">Site <input name="site" tabindex="-1" autocomplete="off"></label>
+   <label class="chk"><input type="checkbox" name="accord" value="oui"> <span><span class="fr">J'accepte que mon avis, mon prénom et mon pays soient publiés sur le site (facultatif)</span><span class="en">I agree that my opinion, first name and country may be published on the site (optional)</span></span></label>
+   <button type="submit"><span class="fr">Envoyer mon avis</span><span class="en">Send my opinion</span></button><div class="muted" id="av-out" role="status"></div></form>
   <form class="alf pf" data-k="op"><h2 style="margin:0"><span class="fr">Proposer une opportunité</span><span class="en">Suggest an opportunity</span></h2>
    <label><span><span class="fr">Nom de l'opportunité</span><span class="en">Opportunity name</span></span><input name="titre" required></label>
    <label><span><span class="fr">Lien officiel</span><span class="en">Official link</span></span><input name="lien" type="url" required placeholder="https://"></label>
@@ -2452,28 +2468,34 @@ body.lite .mos svg>*{animation:none!important}
    <button type="submit"><span class="fr">Envoyer par e-mail</span><span class="en">Send by email</span></button><div class="muted pf-out" role="status"></div></form>
   <form class="alf pf" data-k="tem"><h2 style="margin:0"><span class="fr">Partager votre témoignage</span><span class="en">Share your story</span></h2>
    <p class="muted" style="margin:0"><span class="fr">Vous avez obtenu une bourse, un stage ou réussi un concours ? Votre parcours peut convaincre un autre jeune d'oser. Les témoignages sont publiés ici, avec votre accord, après vérification.</span><span class="en">Did you win a scholarship, an internship or pass an entrance exam? Your story can convince another young person to try. Stories are published here, with your consent, after verification.</span></p>
+   <div class="duo">
    <label><span><span class="fr">Prénom</span><span class="en">First name</span></span><input name="prenom" required autocomplete="given-name"></label>
    <label><span><span class="fr">Nom (facultatif)</span><span class="en">Last name (optional)</span></span><input name="nom" autocomplete="family-name"></label>
+   </div>
+   <div class="duo">
    <label><span><span class="fr">Pays</span><span class="en">Country</span></span><input name="pays" required autocomplete="country-name"></label>
    <label><span><span class="fr">Ce que vous avez obtenu</span><span class="en">What you achieved</span></span><input name="quoi" required></label>
+   </div>
    <label><span><span class="fr">Les étapes de la sélection (dossier, test, entretien…)</span><span class="en">The selection steps (file, test, interview…)</span></span><textarea name="etapes" rows="3" style="font:inherit;padding:10px 12px;border:1px solid var(--rule);border-radius:6px"></textarea></label>
    <label><span><span class="fr">Les difficultés rencontrées</span><span class="en">The difficulties you met</span></span><textarea name="difficultes" rows="3" style="font:inherit;padding:10px 12px;border:1px solid var(--rule);border-radius:6px"></textarea></label>
    <label><span><span class="fr">Une preuve que nous pouvons vérifier sans la publier (lettre d'admission, attestation…)</span><span class="en">Proof we can check without publishing it (admission letter, certificate…)</span></span><input name="preuve" placeholder="Joindre à l'e-mail / attach to the email"></label>
    <label class="chk"><input type="checkbox" name="anonyme" value="oui"> <span><span class="fr">Publier sans mon nom (anonyme)</span><span class="en">Publish without my name (anonymous)</span></span></label>
    <label><span><span class="fr">Votre conseil aux autres</span><span class="en">Your advice to others</span></span><textarea name="conseil" rows="3" style="font:inherit;padding:10px 12px;border:1px solid var(--rule);border-radius:6px"></textarea></label>
    <button type="submit"><span class="fr">Envoyer par e-mail</span><span class="en">Send by email</span></button><div class="muted pf-out" role="status"></div></form>
-  <form class="alf" id="avf" data-k="avis"><h2 style="margin:0"><span class="fr">Donner votre avis</span><span class="en">Give your opinion</span></h2>
-   <p class="muted" style="margin:0"><span class="fr">Vous utilisez SYX Africa ? Dites-nous ce que vous pensez du site. Pas besoin d'avoir obtenu une bourse, et aucun document n'est demandé.</span><span class="en">Do you use SYX Africa? Tell us what you think of the site. You do not need to have won a scholarship, and no document is required.</span></p>
-   <label><span><span class="fr">Prénom</span><span class="en">First name</span></span><input name="prenom" required maxlength="60" autocomplete="given-name"></label>
-   <label><span><span class="fr">Pays</span><span class="en">Country</span></span><select name="pays" id="av-pays" required></select></label>
-   <label><span><span class="fr">Votre avis</span><span class="en">Your opinion</span></span><textarea name="avis" rows="5" required minlength="5" maxlength="600" style="font:inherit;font-weight:400;padding:10px 12px;border:1px solid var(--rule);border-radius:6px"></textarea></label>
-   <label class="syx-hp" aria-hidden="true">Site <input name="site" tabindex="-1" autocomplete="off"></label>
-   <label class="chk"><input type="checkbox" name="accord" value="oui"> <span><span class="fr">J'accepte que mon avis, mon prénom et mon pays soient publiés sur le site (facultatif)</span><span class="en">I agree that my opinion, first name and country may be published on the site (optional)</span></span></label>
-   <button type="submit"><span class="fr">Envoyer mon avis</span><span class="en">Send my opinion</span></button><div class="muted" id="av-out" role="status"></div></form>
   <form class="alf pf" data-k="men"><h2 style="margin:0"><span class="fr">Devenir mentor</span><span class="en">Become a mentor</span></h2>
-   <p class="muted" style="margin:0"><span class="fr">Ancien boursier, professionnel ou étudiant avancé, vous pouvez relire un dossier ou répondre aux questions d'un plus jeune quelques heures par mois.</span><span class="en">Former scholar, professional or advanced student, you can review an application or answer a younger person's questions for a few hours a month.</span></p>
-   <label><span><span class="fr">Nom et domaine</span><span class="en">Name and field</span></span><input name="nom" required></label>
-   <label><span><span class="fr">Lien LinkedIn</span><span class="en">LinkedIn link</span></span><input name="linkedin" type="url" placeholder="https://"></label>
+   <p class="muted" style="margin:0"><span class="fr">Ancien boursier, professionnel ou étudiant avancé, vous pouvez relire un dossier ou répondre aux questions d'un plus jeune quelques heures par mois. Chaque candidature est examinée avant d'être acceptée.</span><span class="en">Former scholar, professional or advanced student, you can review an application or answer a younger person's questions for a few hours a month. Every application is reviewed before it is accepted.</span></p>
+   <div class="duo">
+   <label><span><span class="fr">Nom complet</span><span class="en">Full name</span></span><input name="nom" required autocomplete="name"></label>
+   <label><span><span class="fr">Métier ou domaine</span><span class="en">Job or field</span></span><input name="domaine" required></label>
+   </div>
+   <fieldset class="men-c"><legend><span class="fr">Comment vous joindre ?</span><span class="en">How can we reach you?</span></legend>
+    <div class="syx-canal"><label><input type="radio" name="contact" value="email" checked> <span class="fr">E-mail</span><span class="en">Email</span></label><label><input type="radio" name="contact" value="telephone"> <span class="fr">Téléphone</span><span class="en">Phone</span></label></div>
+    <label class="men-l" data-c="email"><span><span class="fr">Adresse e-mail</span><span class="en">Email address</span></span><input name="email" type="email" required autocomplete="email"></label>
+    <div class="men-l men-t hide" data-c="telephone"><label><span><span class="fr">Indicatif du pays</span><span class="en">Country code</span></span><select name="indicatif" id="men-ind" required disabled></select></label><label><span><span class="fr">Numéro</span><span class="en">Number</span></span><input name="numero" type="tel" inputmode="tel" required disabled autocomplete="tel-national" pattern="[0-9 .\-]{6,18}"></label></div>
+   </fieldset>
+   <label class="grand"><span><span class="fr">Votre expérience</span><span class="en">Your experience</span></span><textarea name="experience" rows="3" required maxlength="800" style="font:inherit;padding:10px 12px"></textarea></label>
+   <label class="grand"><span><span class="fr">Pourquoi voulez-vous devenir mentor ?</span><span class="en">Why do you want to become a mentor?</span></span><textarea name="motivation" rows="3" required maxlength="800" style="font:inherit;padding:10px 12px"></textarea></label>
+   <label><span><span class="fr">Lien LinkedIn (facultatif)</span><span class="en">LinkedIn link (optional)</span></span><input name="linkedin" type="url" placeholder="https://"></label>
    <button type="submit"><span class="fr">Envoyer par e-mail</span><span class="en">Send by email</span></button><div class="muted pf-out" role="status"></div></form>
  </div>
  <div class="w" style="padding-bottom:56px"><h2><span class="fr">Témoignages</span><span class="en">Stories</span></h2><div id="tem-list"></div><p class="muted" id="tem-empty"><span class="fr">Les premiers témoignages vérifiés seront publiés ici. Soyez le premier à partager le vôtre.</span><span class="en">The first verified stories will be published here. Be the first to share yours.</span></p><p class="qa-soon"><span class="fr">Questions-réponses sous chaque témoignage, bientôt disponible</span><span class="en">Questions and answers under each story, coming soon</span></p></div>
@@ -5486,6 +5508,7 @@ const render = () => {
   $('#soon').innerHTML = soon.map(bRow).join('') || `<li class="row"><p class="muted">${lang === 'en' ? 'No verified deadline in the coming weeks.' : 'Aucune date limite vérifiée dans les semaines à venir.'}</p></li>`; plie($('#soon'), 5, 's');
   $('#news-src').innerHTML = NEWS_SRC.map(g => grp(g, 'news')).join('');
   const keepA = {p: $('#al-pays').value, n: $('#al-niv').value, c: [...document.querySelectorAll('#al-int input:checked')].map(x => x.value)};
+  drawInd();
   { const s = $('#av-pays'), g = s.value || pays || ''; s.innerHTML = `<option value="">${lang === 'en' ? 'Choose…' : 'Choisir…'}</option>` + PAYS.map(([c, n]) => `<option value="${c}"${c === g ? ' selected' : ''}>${esc(T(n))}</option>`).join(''); }
   try { drawTem(); } catch (e) {}
   $('#al-pays').innerHTML = PAYS.map(([c, n]) => `<option value="${c}"${c === (keepA.p || pays || 'CM') ? ' selected' : ''}>${esc(T(n))}</option>`).join('');
@@ -5538,6 +5561,17 @@ const drawResults = () => {
   $('#rs-kpi').innerHTML = [[NM, en ? 'young people helped' : 'jeunes accompagnés'], [NM, en ? 'applications submitted with our help' : 'candidatures déposées avec notre aide'], [NM, en ? 'applications accepted, confirmed by the person' : 'candidatures acceptées, confirmées par la personne'], ['0', en ? 'reports received and handled' : 'signalements reçus et traités'], ['0', en ? 'corrections published' : 'corrections publiées']].map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('');
   $('#rs-log').innerHTML = `<li>${en ? `No correction has been published yet. Every correction will be listed here with its date. Last update of the site: ${MAJ[1]}.` : `Aucune correction n’a encore été publiée. Chaque correction sera listée ici avec sa date. Dernière mise à jour du site : ${MAJ[0]}.`}</li>`;
 };
+/* « Devenir mentor » : e-mail ou téléphone au choix. Mêmes indicatifs que l'inscription (espace/connexion.js), plus quelques pays de la diaspora. */
+const INDICATIFS = {DZ: 213, AO: 244, BJ: 229, BW: 267, BF: 226, BI: 257, CV: 238, CM: 237, CF: 236, KM: 269, CG: 242, CD: 243, CI: 225, DJ: 253, EG: 20, ER: 291, SZ: 268, ET: 251, GA: 241, GM: 220, GH: 233, GN: 224, GW: 245, GQ: 240, KE: 254, LS: 266, LR: 231, LY: 218, MG: 261, MW: 265, ML: 223, MA: 212, MU: 230, MR: 222, MZ: 258, NA: 264, NE: 227, NG: 234, UG: 256, RW: 250, ST: 239, SN: 221, SC: 248, SL: 232, SO: 252, SD: 249, SS: 211, TZ: 255, TD: 235, TG: 228, TN: 216, ZA: 27, ZM: 260, ZW: 263};
+const IND_AILLEURS = [['Allemagne', 'Germany', 49], ['Belgique', 'Belgium', 32], ['Canada et États-Unis', 'Canada and United States', 1], ['France', 'France', 33], ['Italie', 'Italy', 39], ['Royaume-Uni', 'United Kingdom', 44], ['Suisse', 'Switzerland', 41]];
+const drawInd = () => {
+  const s = $('#men-ind'); if (!s) return; const en = lang === 'en', g = s.value || (INDICATIFS[pays] ? '+' + INDICATIFS[pays] : '');
+  const o = (n, i) => `<option value="+${i}"${'+' + i === g ? ' selected' : ''}>${esc(n)} (+${i})</option>`;
+  s.innerHTML = `<option value="">${en ? 'Choose…' : 'Choisir…'}</option><optgroup label="${en ? 'Africa' : 'Afrique'}">${PAYS.filter(p => INDICATIFS[p[0]]).map(p => o(T(p[1]), INDICATIFS[p[0]])).join('')}</optgroup><optgroup label="${en ? 'Elsewhere' : 'Ailleurs'}">${IND_AILLEURS.map(([f, e, i]) => o(en ? e : f, i)).join('')}</optgroup>`;
+};
+document.querySelectorAll('.men-c [name=contact]').forEach(r => r.addEventListener('change', () => {
+  document.querySelectorAll('.men-c .men-l').forEach(b => { const on = b.dataset.c === r.value; b.classList.toggle('hide', !on); b.querySelectorAll('input,select').forEach(x => { x.disabled = !on; }); });
+}));
 const MAILTO = 'contact@syxafrica.com';
 const sendMail = (subject, body, out, extra = '') => {
   const rc = typeof refCode === 'function' ? refCode() : ''; if (rc && !/ambassadeur:/.test(body)) body += `\nambassadeur: ${rc}`;
@@ -5548,7 +5582,7 @@ const sendMail = (subject, body, out, extra = '') => {
 document.querySelectorAll('.pf').forEach(f => f.addEventListener('submit', e => {
   e.preventDefault();
   const k = f.dataset.k, sub = {op: ['Opportunité proposée', 'Suggested opportunity'], tem: ['Témoignage', 'Success story'], men: ['Proposition de mentorat', 'Mentoring offer'], rec: ['Offre proposée par une organisation', 'Offer submitted by an organisation'], sig: ['Signalement', 'Report'], gag: ['Lettre ou CV gagnant à publier', 'Winning letter or CV to publish'], amb: ['Candidature ambassadeur', 'Ambassador application'], spo: ['Demande de sponsoring', 'Sponsorship request']}[k];
-  const body = [...new FormData(f).entries()].map(([a, v]) => `${a}: ${v}`).join('\n');
+  const body = [...new FormData(f).entries()].filter(([a, v]) => k !== 'men' || (a !== 'contact' && a !== 'indicatif' && v)).map(([a, v]) => k === 'men' && a === 'numero' ? `telephone: ${f.elements.indicatif.value} ${v}` : `${a}: ${v}`).join('\n');
   const en = lang === 'en', extra = k === 'gag' ? (en ? ' Before sending, attach your letter or CV and the proof of your success (admission or award letter) to the email. We reply within a week and publish nothing without your final approval.' : ' Avant d’envoyer, joignez à l’e-mail votre lettre ou votre CV et la preuve de votre réussite (lettre d’admission ou d’attribution). Nous répondons dans la semaine et ne publions rien sans votre accord final.') : k === 'sig' ? (en ? ' We read every report within a week. If the problem is confirmed, the sheet is corrected or removed and the correction is listed on the Our results page. We reply to you by email if you left an address.' : ' Nous lisons chaque signalement dans la semaine. Si le problème est confirmé, la fiche est corrigée ou retirée, et la correction est listée sur la page Nos résultats. Nous vous répondons par e-mail si vous avez laissé une adresse.') : '';
   sendMail(NOM + ', ' + T(sub), body, f.querySelector('.pf-out'), extra);
 }));
