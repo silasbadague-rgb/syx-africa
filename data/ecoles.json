@@ -11828,13 +11828,13 @@
    "lieu_en": "Itasy, Madagascar",
    "texte_fr": "Nouvelle université : instituts des arts, lettres et sciences humaines, des sciences et technologies, institut paramédical de Soavinandriana ; écoles supérieures d'ingénierie et d'économie-droit-gestion. Jusqu'à 3 000 étudiants.",
    "texte_en": "New public university (humanities, science and technology, paramedical, engineering, economics and law).",
-   "lien": "",
+   "lien": "https://univ-itasy.com/site/",
    "acces_fr": "Admission par faculté ou école : sélection sur dossier ou concours selon l'établissement ; pas de plateforme nationale unique identifiée.",
    "acces_en": "Admission by faculty or school, on file or by entrance exam depending on the institution. Calendar to be checked.",
    "liens": [
     {
-     "texte_fr": "Source principale (site officiel non trouvé)",
-     "texte_en": "Main source (official website not found)",
+     "texte_fr": "Autre source d'information",
+     "texte_en": "Other source of information",
      "lien": "https://www.mesupres.gov.mg/"
     }
    ],
@@ -11865,10 +11865,14 @@
    "places": "Non publié : à vérifier.",
    "places_en": "Not published: to be checked.",
    "contact": "",
-   "a_savoir": "Site officiel propre à l'établissement non trouvé : le lien renvoie vers la source d'information.",
-   "a_savoir_en": "No official website of its own found: the link points to the source of information.",
+   "a_savoir": "Site officiel vérifié en décembre 2026 ; conditions, calendrier et frais 2026-2027 à vérifier sur le site.",
+   "a_savoir_en": "Official website checked in December 2026; 2026-2027 requirements, calendar and fees to be checked on the website.",
    "lien_admission": "",
    "sources": [
+    {
+     "texte_fr": "Site officiel (vérifié en décembre 2026)",
+     "lien": "https://univ-itasy.com/site/"
+    },
     {
      "texte_fr": "Études supérieures : l'accès aux universités publiques s'élargit, L'Express de Madagascar, août 2025",
      "lien": "https://www.lexpress.mg/2025/08/etudes-superieures-lacces-aux.html"
@@ -12444,13 +12448,13 @@
    "lieu_en": "Nouakchott, Mauritania",
    "texte_fr": "Formations au numérique et à l'informatique.",
    "texte_en": "Digital and computing institute.",
-   "lien": "",
+   "lien": "https://supnum.mr",
    "acces_fr": "Orientation des nouveaux bacheliers par le ministère de l'Enseignement supérieur (Commission nationale de l'orientation et des bourses) ; écoles et instituts sélectifs.",
    "acces_en": "New bac holders are assigned by the Higher Education ministry; schools and institutes are selective.",
    "liens": [
     {
-     "texte_fr": "Source principale (site officiel non trouvé)",
-     "texte_en": "Main source (official website not found)",
+     "texte_fr": "Autre source d'information",
+     "texte_en": "Other source of information",
      "lien": "https://ami.mr/fr/archives/252889"
     }
    ],
@@ -12477,10 +12481,14 @@
    "places": "200 places en 2024 (repère).",
    "places_en": "200 places in 2024 (as a guide).",
    "contact": "",
-   "a_savoir": "Site officiel propre à l'établissement non trouvé : le lien renvoie vers la source d'information.",
-   "a_savoir_en": "No official website of its own found: the link points to the source of information.",
+   "a_savoir": "Site officiel vérifié en décembre 2026 ; conditions, calendrier et frais 2026-2027 à vérifier sur le site.",
+   "a_savoir_en": "Official website checked in December 2026; 2026-2027 requirements, calendar and fees to be checked on the website.",
    "lien_admission": "",
    "sources": [
+    {
+     "texte_fr": "Site officiel (vérifié en décembre 2026)",
+     "lien": "https://supnum.mr"
+    },
     {
      "texte_fr": "Communiqué sur l'orientation des nouveaux bacheliers, AMI, 26/08/2024",
      "lien": "https://ami.mr/fr/archives/252889"
