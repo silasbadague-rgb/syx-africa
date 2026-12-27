@@ -1,3 +1,20 @@
 {
- "liste": []
+ "liste": [
+  {
+   "prenom": "Exemple (personne fictive)",
+   "pays": "TD",
+   "texte_fr": "Ceci est un exemple, pas un vrai avis. Le site est clair et j'ai trouvé rapidement les bourses ouvertes pour mon pays.",
+   "texte_en": "This is an example, not a real review. The site is clear and I quickly found the scholarships open to my country."
+  },
+  {
+   "prenom": "Exemple (personne fictive)",
+   "pays": "CM",
+   "programme": "Nom de la bourse",
+   "annee": 2026,
+   "texte_fr": "Ceci est un exemple, pas un vrai parcours. J'ai trouvé la bourse sur SYX Africa, j'ai préparé mon dossier et j'ai été retenu.",
+   "texte_en": "This is an example, not a real story. I found the scholarship on SYX Africa, prepared my application and was selected.",
+   "conseil_fr": "Commencez votre dossier deux mois avant la date limite.",
+   "conseil_en": "Start your application two months before the deadline."
+  }
+ ]
 }
