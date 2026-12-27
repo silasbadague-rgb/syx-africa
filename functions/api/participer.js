@@ -5,7 +5,7 @@
 import {json, ensure, readBody, now, today, sha, clean, cleanLong, validEmail, notify, logJ} from './_base.js';
 import {lireTel} from './compte/_identifiants.js';
 
-const LANGUES = ['fr', 'en', 'ar', 'pt'], AIDES = ['dossier', 'bourse', 'orientation', 'entretien', 'emploi', 'projet'], DISPOS = ['1-2', '3-5', '5+'];
+const LANGUES = ['fr', 'en', 'ar', 'pt'], GENRES = ['bourse', 'stage', 'emploi', 'jeunes', 'concours', 'formation', 'evenement', 'autre'], AIDES = ['dossier', 'bourse', 'orientation', 'entretien', 'emploi', 'projet'], DISPOS = ['1-2', '3-5', '5+'];
 const pays = v => /^[A-Z]{2}$/.test(String(v || '')) ? v : '';
 const url = v => /^https?:\/\/[^\s"'<>]+$/i.test(String(v || '')) ? String(v).slice(0, 500) : '';
 const parmi = (v, L) => (Array.isArray(v) ? v : [v]).filter((x, i, a) => L.includes(x) && a.indexOf(x) === i);
@@ -19,8 +19,9 @@ const TYPES = {
     conseil: cleanLong(b.conseil, 800), preuve: clean(b.preuve, 200), anonyme: b.anonyme === 'oui'}),
     requis: ['prenom', 'pays', 'quoi', 'etapes'], accord: 'accord'},
   opportunite: {notif: 'propositions', titre: 'Opportunité proposée', vue: 'opportunites', nom: d => d.titre, lire: b => ({
-    titre: clean(b.titre, 200), lien: url(b.lien), date: /^\d{4}-\d{2}-\d{2}$/.test(String(b.date || '')) ? b.date : '', public: clean(b.public, 300)}),
-    requis: ['titre', 'lien']}
+    titre: clean(b.titre, 200), lien: url(b.lien), date: /^\d{4}-\d{2}-\d{2}$/.test(String(b.date || '')) ? b.date : '', public: clean(b.public, 300),
+    genre: parmi(b.genre, GENRES)[0] || '', organisation: clean(b.organisation, 160), description: cleanLong(b.description, 2000), conditions: cleanLong(b.conditions, 1500)}),
+    requis: ['genre', 'titre', 'lien', 'description']}
 };
 
 export async function onRequestPost({request, env}) {
@@ -34,8 +35,9 @@ export async function onRequestPost({request, env}) {
   if (T.requis.some(k => !d[k] || !d[k].length)) return json({erreur: 'champs'}, 400);
   if (T.accord && b[T.accord] !== 'oui') return json({erreur: 'accord'}, 400);
   let email = null, telephone = null;
-  if (b.type !== 'opportunite') {
-    if (b.type === 'mentor' && b.contact === 'telephone') { const t = lireTel(b.indicatif, b.numero); telephone = t && t.telephone; }
+  // Le contact est facultatif pour une opportunité, mais il doit être juste s'il est donné
+  if (b.type !== 'opportunite' || clean(b.email, 254) || clean(b.numero, 30)) {
+    if (b.type !== 'temoignage' && b.contact === 'telephone') { const t = lireTel(b.indicatif, b.numero); telephone = t && t.telephone; }
     else { const e = clean(b.email, 254).toLowerCase(); email = validEmail(e) ? e : null; }
     if (!email && !telephone) return json({erreur: 'contact'}, 400);
   }

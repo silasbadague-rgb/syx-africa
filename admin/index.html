@@ -274,6 +274,7 @@ html.dark .cc .top .ic{color:var(--gold)}
 .dec{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-start;margin-top:12px}
 .dec textarea,.dec input,.mf input,.mf select{flex:1;min-width:220px;font:inherit;color:inherit;background:var(--tint);border:1px solid var(--rule);border-radius:12px;padding:9px 12px}
 .dec textarea{min-height:42px;resize:vertical}
+.opd{margin-top:14px;border:1px solid var(--rule);border-radius:14px;padding:12px 16px}.opd>summary{cursor:pointer;font-weight:700}.opg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;margin-top:12px}.opl{display:grid;gap:4px;font-size:14px;align-content:start;margin-top:12px}.opg .opl{margin-top:0}.opl>span{color:var(--soft)}.opw{grid-column:1/-1}.opc{display:flex;gap:8px;align-items:center}.opl input:not([type=checkbox]),.opl select,.opl textarea{width:100%;box-sizing:border-box;font:inherit;color:inherit;background:var(--tint);border:1px solid var(--rule);border-radius:12px;padding:9px 12px}.opm{display:flex;flex-wrap:wrap;gap:6px 14px;max-height:150px;overflow:auto}@media (max-width:640px){.opg{grid-template-columns:minmax(0,1fr)}}
 .btn.ok{background:var(--ok);color:#fff}
 .btn.no{background:var(--card);border-color:var(--rule);color:var(--bad)}
 table.mt{width:100%;border-collapse:collapse;font-size:14px}
@@ -1340,7 +1341,7 @@ const lienExt = u => u ? `<a href="${esc(u)}" target="_blank" rel="noopener nore
 const contactHtml = x => x.email ? `<a href="mailto:${esc(x.email)}">${esc(x.email)}</a>` : x.telephone ? `<a href="tel:${esc(x.telephone)}">${esc(x.telephone)}</a> · <a href="https://wa.me/${esc(x.telephone.replace(/\D/g, ''))}" target="_blank" rel="noopener noreferrer">WhatsApp</a>` : '';
 const partFin = (list, titre, nom, plus = () => '') => list.length ? `<h3 style="margin:22px 0 10px;font-size:16px">${titre}</h3><div class="card" style="padding:6px 10px"><table class="mt">${list.slice(0, 100).map(x => `<tr><td>${nom(x)}<br><span class="muted sm">${dd(x.decide_le || x.cree_le)}${x.message ? ' · ' + esc(x.message) : ''}</span></td><td><span class="pill ${PARTL.statut[x.statut][0]}">${PARTL.statut[x.statut][1]}</span></td><td>${plus(x)}<button class="btn line" data-pd="effacer" data-id="${x.id}">Effacer</button></td></tr>`).join('')}</table></div>` : '';
 const partClic = (envoi, ok) => { $('#mpane').onclick = e => { const b = e.target.closest('[data-pd]'); if (!b) return; const dec = b.dataset.pd, box = b.closest('.mc');
-  const q = {effacer: 'Effacer définitivement cet envoi ?', refuser: 'Refuser cette candidature ?', retirer: 'Retirer cette personne des mentors ?', publier: 'Publier ce témoignage sur le site ?'}[dec]; if (q && !confirm(q)) return;
+  const q = {effacer: 'Effacer définitivement cet envoi ?', refuser: 'Refuser cette candidature ?', retirer: 'Retirer cette personne des mentors ?', publier: 'Publier sur le site ?'}[dec]; if (q && !confirm(q)) return;
   const v = box && box.querySelector('[data-pv]'); if ((dec === 'accepter' || dec === 'publier') && !(v && v.checked)) return alert('Cochez d\'abord la case de vérification.');
   b.disabled = true; act({quoi: 'participation', id: +b.dataset.id, decision: dec, verifie: !!(v && v.checked), ...(box ? envoi(box) : {})}, j => ok && ok(dec, j)).finally(() => { b.disabled = false; }); }; };
 const verif = t => `<label class="sm" style="display:flex;gap:8px;align-items:flex-start;margin-top:12px"><input type="checkbox" data-pv style="margin-top:3px"> <span>${t}</span></label>`;
@@ -1367,13 +1368,44 @@ function mTemRecus() {
     + partFin(all.filter(x => x.statut !== 'nouveau'), 'Déjà traités', x => `${esc(x.donnees.prenom)} · ${esc(x.donnees.quoi)}`);
   partClic(box => ({texte: box.querySelector('[data-pt]').value, conseil: box.querySelector('[data-pc]').value, annee: box.querySelector('[data-pa]').value}), dec => { if (dec === 'publier') alert('Publié. Le témoignage apparaît sur le site dans une à deux minutes.'); });
 }
+/* Opportunités : la fiche de la rubrique choisie est préremplie avec l'envoi du visiteur */
+const GENRES = {bourse: ['Bourse d\'études', 'bourses'], stage: ['Stage', 'offres'], emploi: ['Emploi', 'offres'], jeunes: ['Programme pour jeunes', 'offres'], concours: ['Concours ou prix', 'concours'], formation: ['Formation gratuite', 'formations'], evenement: ['Événement', 'evenements'], autre: ['Autre', '']};
+const RUB_OPP = ['bourses', 'offres', 'concours', 'formations', 'evenements'];
+const ficheOpp = (rub, d, en) => {
+  const texte = [d.description, d.conditions].filter(Boolean).join('\n\n'), jour = isoD(maintenant()), deux = (k, v) => ({[k + '_fr']: v, ...(en ? {[k + '_en']: v} : {})});
+  return {bourses: {nom: d.titre, ...deux('public', d.public), ...deux('texte', texte), lien: d.lien, date_limite: d.date},
+    offres: {...deux('nom', d.titre), organisme: d.organisation, type: ['stage', 'emploi', 'jeunes'].includes(d.genre) ? d.genre : '', ...deux('conditions', texte), date_limite: d.date, lien: d.lien, source: 'officielle', ajoute_le: jour, verifie_le: jour},
+    concours: {nom: d.titre, ...deux('texte', texte), date_limite: d.date, lien: d.lien},
+    formations: {nom: d.titre, ...deux('texte', texte), lien: d.lien},
+    evenements: {...deux('nom', d.titre), type: 'organisation', organisateur: d.organisation, ...deux('texte', texte), date: d.date, lien: d.lien}}[rub] || {};
+};
+const champOpp = (f, v) => {
+  const a = `data-f="${f.n}"`, req = !f.opt && f.w !== 'boolean', lab = `${esc(f.l)}${req ? ' *' : ''}`;
+  if (f.w === 'boolean') return `<label class="opl opc"><input type="checkbox" ${a} ${v ? 'checked' : ''}> <span>${lab}</span></label>`;
+  if (f.w === 'select' && f.multiple) return `<div class="opl opw"><span>${lab}</span><div class="opm" ${a}>${(f.o || []).map(o => `<label><input type="checkbox" value="${esc(o.value)}" ${[].concat(v || []).includes(o.value) ? 'checked' : ''}> ${esc(o.label)}</label>`).join('')}</div></div>`;
+  if (f.w === 'select') return `<label class="opl"><span>${lab}</span><select ${a}><option value="">Choisir…</option>${(f.o || []).map(o => `<option value="${esc(o.value)}" ${String(o.value) === String(v || '') ? 'selected' : ''}>${esc(o.label)}</option>`).join('')}</select></label>`;
+  if (f.w === 'text') return `<label class="opl opw"><span>${lab}</span><textarea rows="5" ${a}>${esc(v || '')}</textarea></label>`;
+  return `<label class="opl"><span>${lab}</span><input ${f.w === 'datetime' ? 'type="date"' : f.w === 'number' ? 'type="number"' : ''} ${a} value="${esc(v || '')}"></label>`;
+};
+const dessineOpp = (box, d, en) => {
+  const rub = box.querySelector('[data-rub]').value, R = (RUBS || {})[rub], z = box.querySelector('[data-fiche]');
+  if (!R) { z.innerHTML = '<p class="muted sm">Choisissez une rubrique pour voir la fiche préremplie.</p>'; return; }
+  const v = ficheOpp(rub, d, en), utile = f => (!f.opt && f.w !== 'boolean') || v[f.n];
+  z.innerHTML = `<div class="opg">${R.fields.filter(utile).map(f => champOpp(f, v[f.n])).join('')}</div><details class="sm" style="margin-top:12px"><summary>Autres champs (facultatifs)</summary><div class="opg">${R.fields.filter(f => !utile(f)).map(f => champOpp(f, v[f.n])).join('')}</div></details>`;
+};
+const litOpp = box => { const out = {}; box.querySelectorAll('[data-f]').forEach(e => { out[e.dataset.f] = e.classList.contains('opm') ? [...e.querySelectorAll(':checked')].map(x => x.value) : e.type === 'checkbox' ? e.checked : e.value.trim(); }); return out; };
 function mOppor() {
   const all = parts('opportunite'), pend = all.filter(x => x.statut === 'nouveau');
-  $('#mpane').innerHTML = `<p class="muted sm" style="margin:0 0 12px">Ouvrez le lien officiel pour vérifier, ajoutez l'offre dans <a href="#contenus">Contenus du site</a>, puis marquez-la comme ajoutée.</p>`
-    + (pend.length ? pend.map(x => { const d = x.donnees; return `<div class="card mc"><h3>${esc(d.titre)}</h3><div class="meta">Proposée le ${dd(x.cree_le)}</div>${qa([['Lien officiel', lienExt(d.lien)], ['Date limite', d.date ? esc(d.date.split('-').reverse().join('/')) : ''], ['Pays et public', esc(d.public)]])}
-      <div class="dec"><button class="btn ok" data-pd="traiter" data-id="${x.id}">Ajoutée au site</button><button class="btn line" data-pd="classer" data-id="${x.id}">Classer sans suite</button><button class="btn no" data-pd="effacer" data-id="${x.id}">Effacer</button></div></div>`; }).join('') : '<div class="card empty" style="padding:22px">Aucune opportunité proposée.</div>')
+  $('#mpane').innerHTML = `<p class="muted sm" style="margin:0 0 12px">Ouvrez le lien officiel et vérifiez les informations. La fiche est déjà préremplie : complétez les champs marqués *, puis publiez.</p>`
+    + (pend.length ? pend.map(x => { const d = x.donnees, r0 = (GENRES[d.genre] || ['', ''])[1]; return `<div class="card mc" data-opp="${x.id}"><h3>${esc(d.titre)}</h3><div class="meta">${esc((GENRES[d.genre] || ['Autre'])[0])} · proposée le ${dd(x.cree_le)}</div>
+      ${qa([['Organisation', esc(d.organisation)], ['Lien officiel', lienExt(d.lien)], ['Date limite', d.date ? esc(d.date.split('-').reverse().join('/')) : ''], ['Description', esc(d.description)], ['Conditions', esc(d.conditions)], ['Pays et public', esc(d.public)], ['Proposée par', contactHtml(x)]])}
+      <details class="opd"><summary>Préparer la fiche et publier</summary>${x.langue === 'en' ? '<p class="warnb">Texte écrit en anglais : traduisez les champs « français » avant de publier.</p>' : ''}
+        <label class="opl"><span>Rubrique du site</span><select data-rub><option value="">Choisir…</option>${RUB_OPP.map(k => `<option value="${k}" ${k === r0 ? 'selected' : ''}>${esc(rubLabel(k))}</option>`).join('')}</select></label><div data-fiche></div>
+        ${verif('J\'ai ouvert le lien officiel et vérifié les informations')}<div class="dec"><button class="btn ok" data-pd="publier" data-id="${x.id}">Publier sur le site</button></div></details>
+      <div class="dec"><button class="btn line" data-pd="traiter" data-id="${x.id}">Déjà sur le site</button><button class="btn line" data-pd="classer" data-id="${x.id}">Classer sans suite</button><button class="btn no" data-pd="effacer" data-id="${x.id}">Effacer</button></div></div>`; }).join('') : '<div class="card empty" style="padding:22px">Aucune opportunité proposée.</div>')
     + partFin(all.filter(x => x.statut !== 'nouveau'), 'Déjà traitées', x => esc(x.donnees.titre));
-  partClic(() => ({}));
+  document.querySelectorAll('[data-opp]').forEach(box => { const x = pend.find(y => y.id === +box.dataset.opp), go = () => dessineOpp(box, x.donnees, x.langue === 'en'); box.querySelector('[data-rub]').onchange = go; go(); });
+  partClic(box => { const s = box.querySelector('[data-rub]'); return s ? {rubrique: s.value, fiche: litOpp(box)} : {}; }, dec => { if (dec === 'publier') alert('Publiée. L\'offre apparaît sur le site dans une à deux minutes.'); });
 }
 /* Avis des visiteurs sur le site : publiés dans les témoignages seulement avec leur accord */
 function mAvis() {
