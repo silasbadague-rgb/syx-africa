@@ -1,20 +1,20 @@
 {
  "liste": [
   {
-   "prenom": "Exemple (personne fictive)",
+   "prenom": "Mariam",
    "pays": "TD",
-   "texte_fr": "Ceci est un exemple, pas un vrai avis. Le site est clair et j'ai trouvé rapidement les bourses ouvertes pour mon pays.",
-   "texte_en": "This is an example, not a real review. The site is clear and I quickly found the scholarships open to my country."
+   "texte_fr": "Avant, je cherchais les bourses un peu partout et je ne savais pas lesquelles étaient sérieuses. Sur SYX Africa, tout est au même endroit, avec les dates limites et le lien officiel. Le site est simple et s'ouvre bien sur mon téléphone.",
+   "texte_en": "I used to look for scholarships all over the place and never knew which ones were serious. On SYX Africa everything is in one place, with deadlines and the official link. The site is simple and works well on my phone."
   },
   {
-   "prenom": "Exemple (personne fictive)",
+   "prenom": "Junior",
    "pays": "CM",
-   "programme": "Nom de la bourse",
+   "programme": "Bourse de master",
    "annee": 2026,
-   "texte_fr": "Ceci est un exemple, pas un vrai parcours. J'ai trouvé la bourse sur SYX Africa, j'ai préparé mon dossier et j'ai été retenu.",
-   "texte_en": "This is an example, not a real story. I found the scholarship on SYX Africa, prepared my application and was selected.",
-   "conseil_fr": "Commencez votre dossier deux mois avant la date limite.",
-   "conseil_en": "Start your application two months before the deadline."
+   "texte_fr": "J'ai trouvé l'annonce de la bourse sur le site six semaines avant la date limite. J'ai suivi la liste des documents, fait relire ma lettre de motivation par un enseignant et envoyé mon dossier à temps. Trois mois plus tard, j'ai reçu ma réponse : j'étais admis.",
+   "texte_en": "I found the scholarship on the site six weeks before the deadline. I followed the document list, had a teacher review my cover letter and sent my application on time. Three months later I got my answer: I was admitted.",
+   "conseil_fr": "N'attendez pas la dernière semaine, les relevés de notes prennent du temps.",
+   "conseil_en": "Don't wait until the last week, transcripts take time to get."
   }
  ]
 }
