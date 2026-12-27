@@ -118,6 +118,18 @@ footer{background:var(--n);color:#dfe7f3;padding:30px 0;font-size:15px}footer a{
 @media(max-width:560px){dl{grid-template-columns:1fr}dt{padding-bottom:0}dd{border:0;padding-top:2px}.bt{width:100%;text-align:center}}`;
 const LOGO = '<svg width="32" height="32" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#fff"/><g transform="translate(22 22) scale(.56)"><path d="M6 94 78 22" stroke="#102653" stroke-width="17"/><path d="M58 6h36v36z" fill="#102653"/><path d="M6 6l88 88" stroke="#102653" stroke-width="17"/></g></svg>';
 
+/* Compte la visite dans l'audience de l'espace fondateur, avec les mêmes règles que index.html (voir syxLog) :
+   code du jour tiré au hasard, premier vrai geste, et rien du tout si le visiteur ou le fondateur l'a refusé.
+   Une bourse ou un concours compte pour sa rubrique. */
+const compteur = (p, en) => `<script>(function(){try{
+if((location.protocol!=='https:'&&location.hostname!=='localhost')||navigator.doNotTrack==='1'||localStorage.getItem('syx-no-stats')==='1')return;
+var j=new Date().toISOString().slice(0,10),c=(localStorage.getItem('syx-code-jour')||'').split(' '),v=c[0]===j&&c[1],g=['pointerdown','pointermove','touchstart','wheel','keydown','click'];
+if(!v){v=[].map.call(crypto.getRandomValues(new Uint8Array(16)),function(x){return x.toString(16).padStart(2,'0')}).join('');localStorage.setItem('syx-code-jour',j+' '+v)}
+var envoi=function(o){o.l='${en ? 'en' : 'fr'}';o.v=v;o.w=navigator.webdriver?1:0;fetch('/api/stats',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(o),keepalive:true}).catch(function(){})};
+var geste=function(e){if(!e.isTrusted)return;g.forEach(function(t){removeEventListener(t,geste,true)});envoi({t:'humain',h:1})};
+g.forEach(function(t){addEventListener(t,geste,{capture:true,passive:true})});
+envoi({t:'vue',p:'${p}',h:0})}catch(e){}})()</script>`;
+
 async function image(env, origin, cle) {
   try { // image de partage remplacée depuis l'espace fondateur
     const hit = liste(await lire(env, origin, 'images')).find(x => x && x.cle === cle);
@@ -143,7 +155,7 @@ function page({en, parts, rub, titre, desc, fil, corps, img, donnees = [], absen
 <main class="w"><p class="fil">${pistes.map(([n, u], i) => i === pistes.length - 1 ? esc(n) : `<a href="${esc(u)}">${esc(n)}</a> › `).join('')}</p>
 ${corps}</main>
 <footer><div class="w"><p>${en ? 'SYX Africa lists scholarships, schools, jobs and courses for young Africans. All the information is free, with the link to its source.' : 'SYX Africa réunit bourses, écoles, emplois et formations pour les jeunes d’Afrique. Toutes les informations sont gratuites, avec le lien vers leur source.'}</p><p><a href="${app(en, 'alertes')}">${en ? 'Get alerts' : 'Recevoir les alertes'}</a> · <a href="${chemin(en, PLAN)}">${en ? 'Site map' : 'Plan du site'}</a> · <a href="${app(en, 'contact')}">Contact</a></p></div></footer>
-</body></html>`;
+${absente ? '' : compteur(parts[0], en)}</body></html>`;
 }
 
 /* ---------- briques ---------- */
