@@ -160,7 +160,7 @@ Alertes par e-mail
 Réglages dans index.html (rechercher ces noms dans le fichier)
 ---------------------------------------------------------------
 NOM              nom du site
-TELEGRAM         lien de la chaîne Telegram, quand elle existera
+Réseaux sociaux  les liens se règlent dans l'espace fondateur, « Réglages du site » (data/site.json) ; un réseau sans lien n'est pas affiché
 NEWSLETTER_URL   adresse du formulaire d'inscription Brevo pour les alertes
 MEMBRES_URL      adresse Supabase pour l'espace membres
 MEMBRES_KEY      clé publique Supabase (jamais la clé secrète)

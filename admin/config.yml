@@ -490,13 +490,19 @@ collections:
     label: "Réglages du site"
     files:
       - name: site
-        label: "Date de mise à jour et WhatsApp"
+        label: "Date de mise à jour et réseaux sociaux"
         file: data/site.json
         fields:
           - {name: mise_a_jour_fr, label: "Dernière mise à jour (français, facultatif)", widget: string, required: false, hint: "Le site calcule cette date tout seul d'après les offres, les actualités et les bourses vérifiées. Remplissez ce champ seulement pour signaler une correction plus récente, par exemple 13 décembre 2026."}
           - {name: mise_a_jour_en, widget: hidden, required: false}
           - {name: whatsapp_numero, label: "Numéro WhatsApp de SYX Africa (facultatif)", widget: string, required: false, hint: "Avec l'indicatif du pays, par exemple +237 6 90 00 00 00. Sert de secours pour les inscriptions aux alertes par WhatsApp."}
-          - {name: whatsapp_chaine, label: "Lien de la chaîne WhatsApp (facultatif)", widget: string, required: false, hint: "Par exemple https://whatsapp.com/channel/... Un bouton « Suivre la chaîne WhatsApp » apparaît alors sur la page des alertes."}
+          - {name: whatsapp_chaine, label: "Lien de la chaîne WhatsApp (facultatif)", widget: string, required: false, pattern: ['^(https://.*)?$', "Le lien doit commencer par https://"], hint: "Par exemple https://whatsapp.com/channel/.... Affiché aussi en bouton sur la page des alertes. Vide, le réseau n'est pas affiché sur le site."}
+          - {name: facebook, label: "Lien de la page Facebook (facultatif)", widget: string, required: false, pattern: ['^(https://.*)?$', "Le lien doit commencer par https://"], hint: "Par exemple https://www.facebook.com/.... Vide, le réseau n'est pas affiché sur le site."}
+          - {name: telegram, label: "Lien de la chaîne Telegram (facultatif)", widget: string, required: false, pattern: ['^(https://.*)?$', "Le lien doit commencer par https://"], hint: "Par exemple https://t.me/.... Vide, le réseau n'est pas affiché sur le site."}
+          - {name: linkedin, label: "Lien de la page LinkedIn de SYX Africa (facultatif)", widget: string, required: false, pattern: ['^(https://.*)?$', "Le lien doit commencer par https://"], hint: "Par exemple https://www.linkedin.com/company/.... Vide, le réseau n'est pas affiché sur le site."}
+          - {name: tiktok, label: "Lien du compte TikTok (facultatif)", widget: string, required: false, pattern: ['^(https://.*)?$', "Le lien doit commencer par https://"], hint: "Par exemple https://www.tiktok.com/@.... Vide, le réseau n'est pas affiché sur le site."}
+          - {name: instagram, label: "Lien du compte Instagram (facultatif)", widget: string, required: false, pattern: ['^(https://.*)?$', "Le lien doit commencer par https://"], hint: "Par exemple https://www.instagram.com/.... Vide, le réseau n'est pas affiché sur le site."}
+          - {name: youtube, label: "Lien de la chaîne YouTube (facultatif)", widget: string, required: false, pattern: ['^(https://.*)?$', "Le lien doit commencer par https://"], hint: "Par exemple https://www.youtube.com/@.... Vide, le réseau n'est pas affiché sur le site."}
       - name: ambassadeurs
         label: "Points et niveaux des ambassadeurs"
         file: data/ambassadeurs.json

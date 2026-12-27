@@ -316,7 +316,7 @@ form.f label{font-weight:600;font-size:15px;margin-top:6px}
 form.f input,form.f textarea,form.f select{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border:2px solid var(--ink);border-radius:6px;background:var(--bg);color:var(--ink);width:100%}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:8px 20px;border-radius:6px;font-weight:700;font-size:16px;text-decoration:none;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
 .btn.ghost{background:transparent;color:var(--ink)}
-.contact dt{font-weight:700;font-size:14px;color:var(--soft);margin-top:12px}.contact dd{margin:0;font-size:18px}
+.contact dt{font-weight:700;font-size:14px;color:var(--soft);margin-top:12px}.contact dd{margin:0;font-size:18px}.contact ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 
 footer{background:#0c1d40;color:#dbe4f0;font-size:15px}
 footer a{color:#9cc3f5}
@@ -3253,7 +3253,7 @@ body.lite .mos svg>*{animation:none!important}
    <h2><span class="fr">Notre histoire</span><span class="en">Our story</span></h2>
    <ol class="tl">
     <li><b>2026</b><span class="fr"><span class="sn"></span> naît d'un constat partagé par beaucoup de jeunes du continent : bourses, concours, stages, emplois et formations existent, mais l'information arrive trop tard, dispersée ou noyée parmi les fausses annonces, tandis que les entreprises peinent à atteindre les bons profils. Le site ouvre en français et en anglais, avec des fiches reliées aux sources officielles, un assistant et des alertes.</span><span class="en"><span class="sn"></span> was born from an observation shared by many young people on the continent: scholarships, exams, internships, jobs and courses exist, but information arrives too late, scattered or buried among fake offers, while companies struggle to reach the right candidates. The site opens in French and English, with entries linked to official sources, an assistant and alerts.</span></li>
-    <li><b><span class="fr">Prochaines étapes</span><span class="en">Next steps</span></b><span class="fr">Des comptes pour les jeunes et pour les recruteurs, une chaîne Telegram, des partenariats avec des universités et des organisations, et des relais dans chaque pays d'Afrique.</span><span class="en">Accounts for young people and recruiters, a Telegram channel, partnerships with universities and organisations, and relays in every African country.</span></li>
+    <li><b><span class="fr">Prochaines étapes</span><span class="en">Next steps</span></b><span class="fr">Des comptes pour les jeunes et pour les recruteurs, des partenariats avec des universités et des organisations, et des relais dans chaque pays d'Afrique.</span><span class="en">Accounts for young people and recruiters, partnerships with universities and organisations, and relays in every African country.</span></li>
    </ol>
    <h2><span class="fr">L'équipe</span><span class="en">The team</span></h2>
    <div class="team">
@@ -3387,7 +3387,7 @@ body.lite .mos svg>*{animation:none!important}
   <dl class="contact">
    <dt>E-mail</dt><dd><a href="mailto:contact@syxafrica.com">contact@syxafrica.com</a></dd>
    <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/silas-badague-yingmon-231181331" target="_blank" rel="noopener">Silas Badagué Yingmon</a></dd>
-   <dt>Facebook</dt><dd class="muted"><span class="fr">Bientôt</span><span class="en">Coming soon</span></dd>
+   <dt><span class="fr">Suivre SYX Africa</span><span class="en">Follow SYX Africa</span></dt><dd><ul id="ct-res"></ul></dd>
   </dl>
   <form class="f" id="f">
    <h3><span class="fr">Votre message</span><span class="en">Your message</span></h3>
@@ -4555,7 +4555,11 @@ const UI = {
 
 
 /* ===== Fellowships, subventions, hackathons, études à l'étranger, outils ===== */
-const TELEGRAM = "";
+/* Réseaux officiels : les liens se règlent dans data/site.json (espace fondateur, Réglages du site). Un réseau sans lien n'est pas affiché.
+   SUIVRE donne les liens utilisés tant que data/site.json n'est pas lu. */
+let SUIVRE = {facebook: "https://www.facebook.com/profile.php?id=61597773816338", whatsapp_chaine: "https://whatsapp.com/channel/0029Vb9cbgK3LdQNL3XXIX2b"};
+const SUIVRE_NOMS = [['facebook', 'Facebook', 'Facebook'], ['whatsapp_chaine', 'Chaîne WhatsApp', 'WhatsApp channel'], ['telegram', 'Telegram', 'Telegram'], ['linkedin', 'LinkedIn', 'LinkedIn'], ['tiktok', 'TikTok', 'TikTok'], ['instagram', 'Instagram', 'Instagram'], ['youtube', 'YouTube', 'YouTube']];
+const suivre = () => SUIVRE_NOMS.map(([k, fr, en]) => [lang === 'en' ? en : fr, String(SUIVRE[k] || '').trim()]).filter(([, u]) => /^https:\/\//.test(u));
 const MEMBRES_URL = "", MEMBRES_KEY = "";   /* espace membres : adresse et clé publique Supabase, à remplir à l'hébergement */   /* lien de la chaîne Telegram, à remplir quand elle existera */
 const FELLOWS = [
  {h:["Fellowships et programmes de leadership","Fellowships and leadership programmes"], i:["Ces programmes sélectifs forment de futurs responsables et leur ouvrent un réseau international. Ils comptent beaucoup dans un CV et dans un dossier de bourse.","These selective programmes train future leaders and open an international network to them. They carry real weight on a CV and in a scholarship application."], ic:"star", items:[
@@ -5427,7 +5431,8 @@ const drawFoot = () => {
   const li = ids => ids.map(id => `<li><a href="#${id}">${esc(pname(id))}</a></li>`).join('');
   $('#ft-exp').innerHTML = li(FOOTX.explore);
   $('#ft-tools').innerHTML = `<li><a href="#aide" data-tour="1">${lang === 'en' ? 'Guided tour' : 'Visite guidée'}</a></li>` + li(FOOTX.tools);
-  $('#ft-about').innerHTML = li(FOOTX.about) + `<li><a href="https://www.linkedin.com/in/silas-badague-yingmon-231181331" target="_blank" rel="noopener">LinkedIn</a></li>` + (TELEGRAM ? `<li><a href="${esc(TELEGRAM)}" target="_blank" rel="noopener">Telegram</a></li>` : `<li class="soon">${lang === 'en' ? 'Telegram channel, coming soon' : 'Chaîne Telegram, bientôt'}</li>`);
+  $('#ft-about').innerHTML = li(FOOTX.about) + (/^https:\/\//.test(SUIVRE.linkedin || '') ? '' : `<li><a href="https://www.linkedin.com/in/silas-badague-yingmon-231181331" target="_blank" rel="noopener">LinkedIn</a></li>`) + suivre().map(([n, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${n}</a></li>`).join('');
+  $('#ct-res').innerHTML = suivre().map(([n, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${n}</a></li>`).join('');
   $('#ft-legal').innerHTML = ['confidentialite', 'conditions', 'verification'].map(id => `<a href="#${id}">${esc(pname(id))}</a>`).join('') + (lang === 'en' ? '<a href="/en/plan-du-site">Site map</a>' : '<a href="/plan-du-site">Plan du site</a>');
 };
 
@@ -6775,7 +6780,7 @@ const applyData = d => {
   if (d.gagnants) fill(GAGNANTS, d.gagnants.map(x => ({doc: x.document || 'lettre', type: x.type || 'bourse', prog: x.programme || '', annee: x.annee || '', pays: x.pays || '', domaine: two(x, 'domaine'), conseil: two(x, 'conseil'), f: x.fichier || ''})));
   if (d.temoignages) TEMOIGNAGES = d.temoignages;
   if (d.ambassadeurs && d.ambassadeurs.niveaux) { AMB = d.ambassadeurs; try { drawTiers(); } catch (e) {} }
-  if (d.site) MAJ_MIN = isoFr(d.site.mise_a_jour_fr);
+  if (d.site) { MAJ_MIN = isoFr(d.site.mise_a_jour_fr); SUIVRE = d.site; }
   if (d['lexique-actualites']) fill(NLEX, d['lexique-actualites'].filter(x => !x.masquer).map(x => ({t: two(x, 'terme'), v: (x.variantes || []).map(v => typeof v === 'string' ? v : v.mot), d: x.definition_fr ? two(x, 'definition') : null})));
   if (d['lexique-reglages']) { LEX_SET.seuil = +d['lexique-reglages'].seuil || 3; LEX_SET.ignores = (d['lexique-reglages'].ignores || []).map(v => typeof v === 'string' ? v : v.mot); }
   try { dedupNews(); } catch (e) {}
