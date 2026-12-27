@@ -370,7 +370,8 @@ const bindLogin = () => SYXConnexion.monter($('#cx'), CX);
    et recopiées sur le compte pour les retrouver sur tous ses appareils. */
 const store = {get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }};
 const favs = () => store.get('syx-fav', []), apps = () => store.get('syx-apps', []), steps = () => store.get('syx-steps', {}), alerte = () => store.get('syx-alerte-profil', null);
-const isoToday = () => new Date().toISOString().slice(0, 10);
+const jourIso = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; // jour à l'heure de l'appareil : il change à minuit chez la personne, pas à minuit UTC
+const isoToday = () => jourIso();
 const daysLeft = iso => Math.round((new Date(iso + 'T00:00:00') - new Date(isoToday() + 'T00:00:00')) / 864e5);
 const fmtIso = iso => new Date(iso + 'T12:00:00').toLocaleDateString(lang === 'en' ? 'en-GB' : 'fr-FR', {day: 'numeric', month: 'long', year: 'numeric'});
 const fmtShort = iso => new Date(iso + 'T12:00:00').toLocaleDateString(lang === 'en' ? 'en-GB' : 'fr-FR', {day: 'numeric', month: 'short'});
@@ -612,6 +613,16 @@ const bindOpps = () => {
 };
 /* Redessine la partie ouverte et les compteurs du menu, sans quitter la page */
 const refresh = () => { const y = window.scrollY, open = [...document.querySelectorAll('#pane details[open]')].map(d => d.dataset.k).filter(Boolean); render(); open.forEach(k => { const d = document.querySelector(`#pane details[data-k="${CSS.escape(k)}"]`); if (d) d.open = true; }); window.scrollTo(0, y); };
+/* Page restée ouverte : la date et les échéances passent au jour suivant à minuit, sans interrompre une saisie en cours */
+let JOUR = isoToday();
+const jourSuivant = () => {
+  if (JOUR === isoToday() || STATE !== 'in' || !['accueil', 'favoris', 'candidatures'].includes(TAB)) return;
+  const a = document.activeElement; if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return;
+  JOUR = isoToday(); refresh();
+};
+setInterval(jourSuivant, 1000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) jourSuivant(); });
+window.addEventListener('pageshow', jourSuivant);
 
 /* ----- Pour vous ----- */
 let PV = {f: 'tout', q: '', all: false};
@@ -924,7 +935,7 @@ const photoKey = 'syx-equipe-photo';
 function paneAttestation() {
   const A = myAtts(), K = myCards(), c = ME.compte, nom = [c.prenom, c.nom].filter(Boolean).join(' ');
   const x = A.find(z => z.numero === ATTSEL) || A.find(z => !z.annulee) || A[0];
-  const k = K.find(z => !z.annulee) || K[0], today = new Date().toISOString().slice(0, 10);
+  const k = K.find(z => !z.annulee) || K[0], today = isoToday();
   $('#pane').innerHTML = head(t('Mes documents', 'My documents'), t('Votre carte de membre et votre attestation de fonction dans l’équipe SYX Africa, délivrées par le fondateur. Elles ne sont visibles que par vous.', 'Your member card and certificate of service in the SYX Africa team, issued by the founder. Only you can see them.'))
     + (k ? `<div class="card pad" style="margin-bottom:16px"><h2 class="s">${t('Ma carte de membre', 'My member card')}</h2>
       ${k.annulee ? `<p class="msg on bad">${t('Cette carte a été annulée. Elle n’est plus valable.', 'This card has been revoked. It is no longer valid.')}</p>` : k.jusqu_au < today ? `<p class="msg on bad">${t('Cette carte a expiré. Demandez-en une nouvelle au fondateur.', 'This card has expired. Ask the founder for a new one.')}</p>` : ''}
@@ -969,7 +980,7 @@ const POSTE_TXT = {
   ambassadeurs: ['Animez le programme Ambassadeurs : candidatures, actions déclarées et classement.', 'Run the Ambassador programme: applications, declared actions and ranking.'],
   moderation: ['Protégez les jeunes : vérifiez les offres des organisations, les signalements et les offres en ligne douteuses.', 'Protect young people: check organisations’ offers, visitor reports and suspicious live offers.']
 };
-const plusDays = n => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
+const plusDays = n => { const d = new Date(); d.setDate(d.getDate() + n); return jourIso(d); };
 const dShort = iso => new Date(String(iso).slice(0, 10) + 'T12:00:00').toLocaleDateString(lang === 'en' ? 'en-GB' : 'fr-FR', {day: 'numeric', month: 'short', year: 'numeric'});
 const nameOf = x => x.nom_fr || x.nom || x.titre_fr || x.prenom || x.texte_fr || '—';
 const kpi = (n, l, hl) => `<div class="${hl ? 'hl' : ''}"><b>${nf(n)}</b><span>${l}</span></div>`;

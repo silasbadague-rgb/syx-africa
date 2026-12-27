@@ -3918,7 +3918,8 @@ const EDOMS = {inge: ['Ingénierie', 'Engineering'], sante: ['Santé', 'Health']
 const EADM = {concours: ['Concours', 'Competitive exam'], dossier: ['Sur dossier', 'On application']};
 const EFIAB = {v: ['Vérifié 2026-2027', 'Checked 2026-27'], s: ['Source secondaire', 'Secondary source'], a: ['À vérifier', 'To be checked']};
 /* fraîcheur des dates : passée l'année ou la date, la fiche le dit au lieu de présenter les dates comme actuelles */
-const isStale = (y, d) => { const t = new Date().toISOString().slice(0, 10); return !!y && (y < +t.slice(0, 4) || (!!d && d < t)); };
+const jourIso = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; // jour à l'heure de l'appareil : il change à minuit chez la personne, pas à minuit UTC
+const isStale = (y, d) => { const t = jourIso(); return !!y && (y < +t.slice(0, 4) || (!!d && d < t)); };
 const nextYr = y => { const d = new Date(); return Math.max(y + 1, d.getFullYear() + (d.getMonth() >= 9 ? 1 : 0)); };
 const staleMsg = y => lang === 'en' ? `${y} dates given as a guide only, ${nextYr(y)} notice not yet published` : `Dates ${y} données à titre indicatif, communiqué ${nextYr(y)} en attente`;
 const staleTag = (y, d) => isStale(y, d) ? `<span class="fiab fiab-old">${esc(staleMsg(y))}</span>` : '';
@@ -4646,7 +4647,7 @@ let cTab = 'tous';
 const MOISL = [['Janvier', 'January'], ['Février', 'February'], ['Mars', 'March'], ['Avril', 'April'], ['Mai', 'May'], ['Juin', 'June'], ['Juillet', 'July'], ['Août', 'August'], ['Septembre', 'September'], ['Octobre', 'October'], ['Novembre', 'November'], ['Décembre', 'December']];
 const drawCal = () => {
   const box = $('#ccal'); if (!box) return;
-  const en = lang === 'en', k = en ? 1 : 0, today = new Date().toISOString().slice(0, 10);
+  const en = lang === 'en', k = en ? 1 : 0, today = jourIso();
   const allC = ECOLES.filter(e => e.dr && e.adm.includes('concours') && e.pays && e.pays !== 'XX');
   const cnt = {}; allC.forEach(e => { cnt[e.pays] = (cnt[e.pays] || 0) + 1; });
   const ctry = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a] || (paysName(a)[k] || a).localeCompare(paysName(b)[k] || b));
@@ -4705,7 +4706,7 @@ const FICHES = [
  [['Dévaluation', 'Devaluation'], ['C’est la baisse officielle de la valeur d’une monnaie face aux autres. Les exportations deviennent moins chères pour l’étranger, mais les produits importés et les dettes en devises coûtent plus cher.', 'An official cut in a currency’s value against others. Exports become cheaper for foreign buyers, but imports and foreign-currency debts cost more.']],
  [['Notation souveraine', 'Sovereign rating'], ['C’est une note donnée à un État par des agences comme Moody’s, S&P ou Fitch, selon sa capacité à rembourser. Une meilleure note permet d’emprunter moins cher.', 'A grade given to a state by agencies such as Moody’s, S&P or Fitch, based on its ability to repay. A better rating means cheaper borrowing.']],
  [['Déficit budgétaire', 'Budget deficit'], ['C’est l’écart quand un État dépense plus qu’il ne gagne en impôts et recettes sur une année. On le mesure en pourcentage du PIB, et il est en général comblé par de nouveaux emprunts.', 'The gap when a state spends more than it earns from taxes and revenue in a year. It is measured as a share of GDP and usually covered by new borrowing.']]];
-const daysTo = d => Math.round((new Date(d) - new Date(new Date().toISOString().slice(0, 10))) / 864e5);
+const daysTo = d => Math.round((new Date(d) - new Date(jourIso())) / 864e5);
 const waLink = (t, u) => 'https://wa.me/?text=' + encodeURIComponent(t + ' ' + u + (lang === 'en' ? ' (via SYX Africa)' : ' (via SYX Africa)'));
 const newsHTML = () => {
   const en = lang === 'en', k = en ? 1 : 0;
@@ -4750,7 +4751,7 @@ document.addEventListener('touchstart', e => { const t = e.target.closest && e.t
 const drawNewsX = () => {
   try { drawArch(); } catch (e) {} try { drawLex(); } catch (e) {} try { drawNT(); } catch (e) {}
   if (!$('#nmiss')) return;
-  const en = lang === 'en', k = en ? 1 : 0, td = new Date().toISOString().slice(0, 10), lim = new Date(Date.now() + 30 * 864e5).toISOString().slice(0, 10);
+  const en = lang === 'en', k = en ? 1 : 0, td = jourIso(), lim = jourIso(new Date(Date.now() + 30 * 864e5));
   const M = [];
   BOURSES.forEach(b => { if (b.dl && b.dl >= td && b.dl <= lim) M.push({d: b.dl, n: b.n, u: b.dlu || b.u, t: en ? 'Scholarship' : 'Bourse', p: ''}); });
   ECOLES.forEach(e => { if (e.dr && e.dr >= td && e.dr <= lim && e.adm.includes('concours')) M.push({d: e.dr, n: T(e.n), u: e.ladm || e.u, t: en ? 'Exam / enrolment' : 'Concours / inscription', p: e.pays}); });
@@ -4951,7 +4952,7 @@ const sxIndex = () => {
   GUIDES.forEach((g, i) => add('guide', g, () => lien(T(g.t), en ? 'Practical guide' : 'Guide pratique', court(T(g.b)), '#guides', 'book', ` data-g="${i}"`), g.t, '', {pays: null}));
   FAQ.forEach(([q, r]) => add('guide', q, () => lien(T(q), en ? 'Frequently asked question' : 'Question fréquente', T(r), '#ressources', 'book'), q, '', {pays: null}));
   NEWS.forEach(n => add('news', n, () => row({ic: 'globe', cat: T(n[0]) + ', ' + n[4], title: T(n[2]), fr: n[2][0], url: n[5], desc: T(n[3])}), [n[2], n[1]].flat(), T(n[3]), {pays: (n[7] || []).length ? n[7] : null, dt: n[8] || ''}));
-  const auj = new Date().toISOString().slice(0, 10);
+  const auj = jourIso();
   (SXEV || []).forEach(v => { if (v.date && (v.date_fin || v.date) < auj) return; const l = [v.nom_fr, v.nom_en || v.nom_fr]; add('event', v, () => row({ic: 'star', cat: [v.date ? fmtDate(v.date) : v.jour ? (en ? 'Every year on ' + (+v.jour.slice(3)) + ' ' + MOISL[+v.jour.slice(0, 2) - 1][1] : 'Chaque année, le ' + (+v.jour.slice(3)) + ' ' + MOISL[+v.jour.slice(0, 2) - 1][0].toLowerCase()) : ''].join(''), title: T(l), fr: l[0], url: v.lien || '', desc: (en && v.texte_en) || v.texte_fr || ''}), l, (en && v.texte_en) || v.texte_fr || '', {pays: v.pays ? [v.pays].flat() : null}); });
   const voc = new Set(); D.forEach(d => (d.br).split(' ').forEach(w => { if (w.length > 3) voc.add(sxStem(w)); }));
   return SXC = {cle, D, voc};
@@ -5342,7 +5343,7 @@ const drawFoot = () => {
    des bourses) ou saisie à la main dans data/site.json. Jamais une date à venir, et rien n'avance si rien n'a été ajouté. */
 const isoFr = s => { const m = /(\d{1,2})(?:er)?\s+(\S+)\s+(\d{4})/.exec(s || ''); if (!m) return ''; const mo = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'].indexOf(m[2].toLowerCase()) + 1; return mo ? `${m[3]}-${String(mo).padStart(2, '0')}-${m[1].padStart(2, '0')}` : ''; };
 const majAuto = () => {
-  const n = new Date(), auj = `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, '0')}-${String(n.getDate()).padStart(2, '0')}`;
+  const auj = jourIso();
   const ds = [MAJ_MIN, ...[...OFFRES, ...AGRIOPP].flatMap(x => [x.add, x.v]), ...NEWS.map(x => x[8]), ...BOURSES.map(b => b.pv && b.pv[0])].filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d || '') && d <= auj).sort();
   if (!ds.length) return;
   const d = new Date(ds[ds.length - 1] + 'T12:00:00'), o = {day: 'numeric', month: 'long', year: 'numeric'};
@@ -5570,7 +5571,7 @@ let DATA = ''; const mkDATA = () => { DATA = JSON.stringify({
   actualites: NEWS.map(n => ({date: n[0][0], titre: n[2][0], resume: n[3][0], source: n[4], lien: n[5]})),
   guides: GUIDES.map(g => g.t[0]), faq: FAQ.map(f => [f[0][0], f[1][0]])
 }); }; mkDATA();
-const soon = () => { const t = new Date(), d0 = t.toISOString().slice(0, 10), d1 = new Date(t.getTime() + 60 * 864e5).toISOString().slice(0, 10), out = [];
+const soon = () => { const t = new Date(), d0 = jourIso(t), d1 = jourIso(new Date(t.getTime() + 60 * 864e5)), out = [];
   BOURSES.forEach(b => { if (b.dl && b.dl >= d0 && b.dl <= d1 && !b.closed) out.push(b.dl + ' : bourse ' + b.n + ' (' + (b.dlu || b.u) + ')'); });
   ECOLES.forEach((e, i) => { if (e.dr && e.dr >= d0 && e.dr <= d1) out.push(e.dr + ' : ' + e.n[0] + ', date repère de la session (fiche #ecole-' + i + ')'); });
   return out.sort().join(' ; ') || 'aucune dans les 60 prochains jours'; };
@@ -6250,7 +6251,7 @@ document.addEventListener('change', e => {
 favCount();
 /* ---------- suivi des candidatures ---------- */
 const addApp = (n, u, p) => { const A = apps(); if (A.some(a => a.n === n)) return false; const b = BOURSES.find(x => x.n === n); A.push({n, u: u || '', p: p || '', s: 'rep', dl: (b && b.dl) || '', rl: '', note: '', t: Date.now()}); return store.set('syx-apps', A); };
-const isoToday = () => new Date().toISOString().slice(0, 10);
+const isoToday = () => jourIso();
 const drawApps = () => {
   const out = $('#app-out'); if (!out) return;
   const A = apps(), en = lang === 'en', k = en ? 1 : 0, td = isoToday();
@@ -7353,7 +7354,7 @@ try { drawLex(); } catch (e) {}
   const fmt = n => Number(n || 0).toLocaleString(en() ? 'en-US' : 'fr-FR').replace(/\u202f|\u00a0/g, ' ');
   const prix = p => p.prix ? `${fmt(p.prix)} ${PM.devise || 'FCFA'}` : L('Tarif à venir', 'Price to come');
   const safeUrl = u => /^https:\/\//i.test(u || '') ? u : '';
-  const today = () => new Date().toISOString().slice(0, 10);
+  const today = () => jourIso();
   /* prix masqués (afficher_prix à false dans data/premium.json) : les formules restent, sans montant, et la page passe en préinscription */
   const prixOk = () => PM.afficher_prix !== false;
   const mode0 = () => prixOk() && (PM.paiement && PM.paiement.mode) || 'preinscription';
