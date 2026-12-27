@@ -48,7 +48,7 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke
 
 /* Couverture */
 .cover{padding:0;overflow:hidden}
-.cover .haut{background:var(--gold);padding:18mm 18mm 13mm;display:flex;flex-direction:column;flex:1}
+.cover .haut{background:var(--ciel);padding:18mm 18mm 13mm;display:flex;flex-direction:column;flex:1}
 .cover .marque{display:flex;align-items:center;gap:12px;font-size:21px;font-weight:750;color:var(--navy)}
 .cover .marque img{width:46px;height:46px}
 .cover h1{font-size:92px;line-height:.9;font-weight:800;font-stretch:88%;letter-spacing:-.035em;margin-top:auto}
@@ -247,7 +247,7 @@ const FORMES = [
   c => `<path d="M14 86 62 38" stroke="${c}" stroke-width="22"/><path d="M36 10h54v54Z" fill="${c}"/>`,
   c => `<g fill="none" stroke="${c}" stroke-width="13"><path d="M0 22A78 78 0 0 1 78 100M0 50A50 50 0 0 1 50 100M0 78A22 22 0 0 1 22 100"/></g>`,
   c => `<path fill-rule="evenodd" d="M50 0 100 50 50 100 0 50ZM50 30 30 50 50 70 70 50Z" fill="${c}"/>`];
-const TONS = [['#102653', '#DDA52B'], ['#DDA52B', '#102653'], ['#c2532d', '#fbf5e6'], ['#fbf5e6', '#c2532d'], ['#2457c5', '#dfe9fb'], ['#dfe9fb', '#2457c5'], ['#DDA52B', '#fbf5e6'], ['#fbf5e6', '#102653']];
+const TONS = [['#102653', '#DDA52B'], ['#DDA52B', '#102653'], ['#c2532d', '#fbf5e6'], ['#fbf5e6', '#c2532d'], ['#2457c5', '#dfe9fb'], ['#dfe9fb', '#2457c5'], ['#c2532d', '#dfe9fb'], ['#fbf5e6', '#102653']];
 let nT = 0;
 const tuile = (f, [fond, c], x = 0, y = 0) => { const id = 'k' + (++nT); return `<g transform="translate(${x} ${y})"><clipPath id="${id}"><path d="M0 0h100v100H0z"/></clipPath><path d="M-.4-.4h100.8v100.8H-.4z" fill="${fond}"/><g clip-path="url(#${id})">${FORMES[f](c)}</g></g>`; };
 const icone = (f, k) => `<svg viewBox="0 0 100 100" aria-hidden="true">${tuile(f, TONS[k])}</svg>`;
@@ -257,7 +257,7 @@ const mosaique = (cols, rows, graine, cls) => {
   const G = []; let s = '';
   for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
     const v = [x && G[y * cols + x - 1], y && G[(y - 1) * cols + x]].filter(Boolean); let f, k, n = 0;
-    do { f = al(6); k = al(8); } while (++n < 60 && v.some(q => q[0] === f || TONS[q[1]][0] === TONS[k][0]) || (n < 60 && !y && rows > 1 && TONS[k][0] === TONS[1][0]));
+    do { f = al(6); k = al(8); } while (++n < 60 && v.some(q => q[0] === f || TONS[q[1]][0] === TONS[k][0]) || (n < 60 && !y && rows > 1 && TONS[k][0] === '#dfe9fb'));
     G.push([f, k]); s += tuile(f, TONS[k], x * 100, y * 100);
   }
   return `<svg class="${cls}" viewBox="0 0 ${cols * 100} ${rows * 100}" aria-hidden="true">${s}</svg>`;
