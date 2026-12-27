@@ -328,7 +328,7 @@ collections:
               - {name: texte_en, label: "Résumé (anglais)", widget: text, required: false, hint: "Laissez vide pour reprendre le texte français."}
               - {name: source, label: "Nom de la source", widget: string}
               - {name: lien, label: "Lien vers l'article", widget: string}
-              - {name: rubrique, label: "Rubrique", widget: select, default: eco, options: [{label: "Économie et finance", value: "eco"}, {label: "Bourses", value: "bourses"}, {label: "Concours", value: "concours"}, {label: "Emplois et stages", value: "emplois"}, {label: "Résultats d'examens", value: "resultats"}, {label: "Alertes arnaques", value: "arnaques"}]}
+              - {name: rubrique, label: "Rubrique", widget: select, default: eco, options: [{label: "Économie", value: "eco"}, {label: "Finance et actuariat", value: "finance"}, {label: "Santé", value: "sante"}, {label: "Technologie", value: "tech"}, {label: "Sciences, maths et statistique", value: "sciences"}, {label: "Bourses", value: "bourses"}, {label: "Concours", value: "concours"}, {label: "Emplois et stages", value: "emplois"}, {label: "Résultats d'examens", value: "resultats"}, {label: "Alertes arnaques", value: "arnaques"}]}
               - {name: pays, label: "Pays concernés (codes à deux lettres, par exemple NG, SN). Vide = toute l'Afrique", widget: list, required: false}
               - {name: date_iso, label: "Date de l'article (pour le tri)", widget: datetime, format: YYYY-MM-DD, date_format: YYYY-MM-DD, time_format: false, required: false}
               - {name: date_limite, label: "Date limite éventuelle", widget: datetime, format: YYYY-MM-DD, date_format: YYYY-MM-DD, time_format: false, required: false}
@@ -359,7 +359,7 @@ collections:
               - {name: texte_en, label: "Résumé (anglais)", widget: text, required: false, hint: "Laissez vide pour reprendre le texte français."}
               - {name: source, label: "Nom de la source", widget: string}
               - {name: lien, label: "Lien vers l'article", widget: string}
-              - {name: rubrique, label: "Rubrique", widget: select, default: eco, options: [{label: "Économie et finance", value: "eco"}, {label: "Bourses", value: "bourses"}, {label: "Concours", value: "concours"}, {label: "Emplois et stages", value: "emplois"}, {label: "Résultats d'examens", value: "resultats"}, {label: "Alertes arnaques", value: "arnaques"}]}
+              - {name: rubrique, label: "Rubrique", widget: select, default: eco, options: [{label: "Économie", value: "eco"}, {label: "Finance et actuariat", value: "finance"}, {label: "Santé", value: "sante"}, {label: "Technologie", value: "tech"}, {label: "Sciences, maths et statistique", value: "sciences"}, {label: "Bourses", value: "bourses"}, {label: "Concours", value: "concours"}, {label: "Emplois et stages", value: "emplois"}, {label: "Résultats d'examens", value: "resultats"}, {label: "Alertes arnaques", value: "arnaques"}]}
               - {name: pays, label: "Pays concernés (codes à deux lettres, par exemple NG, SN). Vide = toute l'Afrique", widget: list, required: false}
               - {name: date_iso, label: "Date de l'article (pour le tri)", widget: datetime, format: YYYY-MM-DD, date_format: YYYY-MM-DD, time_format: false, required: false}
               - {name: date_limite, label: "Date limite éventuelle", widget: datetime, format: YYYY-MM-DD, date_format: YYYY-MM-DD, time_format: false, required: false}
@@ -387,7 +387,7 @@ collections:
               - {name: site, label: "Site du média", widget: string}
               - {name: flux_rss, label: "Adresse du flux RSS", widget: string, required: false, hint: "Copiez-la depuis le site du média (souvent un lien RSS en bas de page). Sans flux, le serveur ignore cette source."}
               - {name: pays, label: "Pays principal", widget: string, required: false}
-              - {name: rubrique, label: "Rubrique par défaut", widget: select, default: "eco", options: [{label: "Économie et finance", value: "eco"}, {label: "Bourses", value: "bourses"}, {label: "Concours", value: "concours"}, {label: "Emplois et stages", value: "emplois"}, {label: "Résultats", value: "resultats"}, {label: "Arnaques", value: "arnaques"}]}
+              - {name: rubrique, label: "Rubrique par défaut", widget: select, default: "eco", options: [{label: "Économie", value: "eco"}, {label: "Finance et actuariat", value: "finance"}, {label: "Santé", value: "sante"}, {label: "Technologie", value: "tech"}, {label: "Sciences, maths et statistique", value: "sciences"}, {label: "Bourses", value: "bourses"}, {label: "Concours", value: "concours"}, {label: "Emplois et stages", value: "emplois"}, {label: "Résultats", value: "resultats"}, {label: "Arnaques", value: "arnaques"}]}
   - name: lexique_actualites
     label: "Lexique de l'actualité"
     description: "Les définitions affichées en bas de la page Actualités. Le site compte tout seul combien d'articles emploient chaque terme. Un terme repéré mais absent d'ici apparaît « À définir » sur le site : ajoutez-le ici avec sa définition."

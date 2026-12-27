@@ -1129,7 +1129,7 @@ function render(D) {
   /* Répartition : une seule série par graphique, une seule couleur */
   const tally = (arr, key) => { const m = new Map(); arr.forEach(x => [].concat(key(x)).forEach(k => k && m.set(k, (m.get(k) || 0) + 1))); return [...m].sort((a, b) => b[1] - a[1]); };
   const eByC = tally(E, x => x.pays).map(([c, n]) => [country(c), n]);
-  const RUB = {eco: 'Économie', arnaques: 'Arnaques', concours: 'Concours', resultats: 'Résultats', bourses: 'Bourses', emplois: 'Emplois'};
+  const RUB = {eco: 'Économie', finance: 'Finance et actuariat', sante: 'Santé', tech: 'Technologie', sciences: 'Sciences', arnaques: 'Arnaques', concours: 'Concours', resultats: 'Résultats', bourses: 'Bourses', emplois: 'Emplois'};
   $('#charts').innerHTML =
     chart('Écoles par pays', `Les 10 pays les mieux couverts sur ${countries.size}. Les moins couverts : ${eByC.slice(-3).map(x => esc(x[0])).join(', ')}.`, eByC.slice(0, 10), ['école', 'écoles']) +
     chart('Bourses par niveau', `Une bourse peut viser plusieurs niveaux.`, tally(B, x => x.niveaux), ['bourse', 'bourses']) +
