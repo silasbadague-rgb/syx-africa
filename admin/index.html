@@ -783,6 +783,9 @@ const TABS = [
     ['propositions', 'Propositions à valider', 'membres', 'Les mises à jour du site préparées par votre équipe et les organisations.'],
     ['contributions', 'Actions déclarées', 'membres', 'Ce que les ambassadeurs disent avoir fait, à vérifier avant de donner les points.'],
     ['signalements', 'Offres signalées', 'membres', 'Les offres que des visiteurs jugent fausses, expirées ou douteuses.'],
+    ['mentors', 'Mentors', 'membres', 'Les personnes qui proposent de guider un jeune. Vous vérifiez, puis vous décidez.'],
+    ['temrecus', 'Témoignages reçus', 'membres', 'Les parcours de réussite envoyés par les visiteurs, à vérifier avant de les publier.'],
+    ['opportunites', 'Opportunités proposées', 'membres', 'Les bourses, stages et concours signalés par les visiteurs.'],
     ['avis', 'Avis sur le site', 'membres', 'Ce que les visiteurs pensent du site. Vous choisissez ce qui est publié.'],
     ['classement', 'Classement', 'membres', 'Les ambassadeurs, leurs points et leurs filleuls.'],
     ['comptes', 'Comptes', 'membres', 'Toutes les personnes et organisations inscrites.'],
@@ -1223,9 +1226,11 @@ function drawMem() {
   const cand = j.ambassadeurs.filter(a => a.statut === 'candidature'), ambs = j.ambassadeurs.filter(a => a.statut === 'accepte' || a.statut === 'suspendu');
   const props = j.propositions.filter(p => p.statut === 'en_attente'), contr = j.contributions.filter(c => c.statut === 'en_attente');
   const sigs = (j.signalements || []).filter(x => x.statut === 'nouveau');
+  const partNew = ty => (j.participations || []).filter(x => x.type === ty && x.statut === 'nouveau').length;
   const attente = [['candidatures', 'i-star', cand.length, 'candidature à traiter', 'candidatures à traiter'], ['propositions', 'i-edit', props.length, 'proposition à valider', 'propositions à valider'],
     ['contributions', 'i-check', contr.length, 'action déclarée à vérifier', 'actions déclarées à vérifier'], ['signalements', 'i-alert', sigs.length, 'offre signalée', 'offres signalées'],
-    ['avis', 'i-msg', (j.avis_site || []).filter(x => x.statut === 'nouveau').length, 'avis à lire', 'avis à lire']];
+    ['avis', 'i-msg', (j.avis_site || []).filter(x => x.statut === 'nouveau').length, 'avis à lire', 'avis à lire'],
+    ['mentors', 'i-users', partNew('mentor'), 'mentor à examiner', 'mentors à examiner'], ['temrecus', 'i-msg', partNew('temoignage'), 'témoignage à vérifier', 'témoignages à vérifier'], ['opportunites', 'i-star', partNew('opportunite'), 'opportunité proposée', 'opportunités proposées']];
   attente.forEach(([k, , n]) => navCntSet(k, n));
   const warn = [!j.reglages.email && 'Les e-mails ne partent pas encore : ajoutez BREVO_API_KEY et MAIL_FROM dans Cloudflare. Sans eux, personne ne peut recevoir de code de connexion.',
     !j.reglages.publication && 'La publication automatique n\'est pas encore branchée : ajoutez GITHUB_TOKEN dans Cloudflare pour publier les propositions de l\'équipe en un clic.',
@@ -1234,7 +1239,7 @@ function drawMem() {
     <div class="akpis"><div class="card hl"><b>${nf(T.comptes || 0)}</b><span>comptes créés</span></div><div class="card"><b>${nf(T.nouveaux_7j || 0)}</b><span>nouveaux cette semaine</span></div><div class="card"><b>${nf(T.actifs_30j || 0)}</b><span>venus ces 30 jours</span></div><div class="card"><b>${nf(T.parraines || 0)}</b><span>inscrits par un ambassadeur</span></div><div class="card"><b>${nf(ambs.filter(a => a.statut === 'accepte').length)}</b><span>ambassadeurs actifs</span></div></div>
     <div class="jt" style="margin-top:14px">${attente.map(([k, ic, n, one, many]) => `<a href="${adresse(VUES[k])}" class="${n ? 'on' : ''}"><span class="ic">${ico(ic)}</span><b>${nf(n)}</b><span>${n === 1 ? one : many}</span></a>`).join('')}</div>`; };
   $('#mem').innerHTML = '<div id="mpane"></div>';
-  ({membres: accueil, candidatures: () => mCand(cand), classement: () => mAmb(ambs), propositions: () => mProps(j.propositions), contributions: () => mContr(j.contributions), signalements: mSig, avis: mAvis, equipe: mEquipe, comptes: mComptes, attequipe: mAttEq, carteequipe: mCarteEq, attestations: mAtt})[MTAB]();
+  ({membres: accueil, candidatures: () => mCand(cand), classement: () => mAmb(ambs), propositions: () => mProps(j.propositions), contributions: () => mContr(j.contributions), signalements: mSig, avis: mAvis, mentors: mMentors, temrecus: mTemRecus, opportunites: mOppor, equipe: mEquipe, comptes: mComptes, attequipe: mAttEq, carteequipe: mCarteEq, attestations: mAtt})[MTAB]();
 }
 /* Seule la sous-rubrique choisie est dessinée dans « Membres et équipe » */
 surVue = v => { if (v.sections[0] === 'membres' && v.cle !== MTAB) { MTAB = v.cle; if (MEM) drawMem(); } };
@@ -1324,6 +1329,51 @@ function mSig() {
   $('#mpane').onclick = e => { const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.st) act({quoi: 'signalement', id: +b.dataset.st, decision: 'traite', message: msg(b.dataset.st)});
     if (b.dataset.sc) act({quoi: 'signalement', id: +b.dataset.sc, decision: 'classe', message: msg(b.dataset.sc)}); };
+}
+/* Envois de la page Participer : candidatures de mentors, témoignages, opportunités proposées */
+const PARTL = {langues: {fr: 'Français', en: 'Anglais', ar: 'Arabe', pt: 'Portugais'}, dispo: {'1-2': '1 à 2 heures par mois', '3-5': '3 à 5 heures par mois', '5+': 'Plus de 5 heures par mois'},
+  aide: {dossier: 'Relecture de CV et de lettres', bourse: 'Candidature à une bourse', orientation: 'Orientation et choix d\'études', entretien: 'Préparation aux entretiens', emploi: 'Recherche de stage ou d\'emploi', projet: 'Projet ou entreprise'},
+  statut: {accepte: ['ok', 'accepté'], refuse: ['', 'refusé'], retire: ['', 'retiré'], publie: ['ok', 'publié'], traite: ['ok', 'ajoutée'], classe: ['', 'classé']}};
+const parts = ty => (MEM.participations || []).filter(x => x.type === ty);
+const qa = rows => `<dl class="qa">${rows.filter(r => r[1]).map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`;
+const lienExt = u => u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(u)}</a>` : '';
+const contactHtml = x => x.email ? `<a href="mailto:${esc(x.email)}">${esc(x.email)}</a>` : x.telephone ? `<a href="tel:${esc(x.telephone)}">${esc(x.telephone)}</a> · <a href="https://wa.me/${esc(x.telephone.replace(/\D/g, ''))}" target="_blank" rel="noopener noreferrer">WhatsApp</a>` : '';
+const partFin = (list, titre, nom, plus = () => '') => list.length ? `<h3 style="margin:22px 0 10px;font-size:16px">${titre}</h3><div class="card" style="padding:6px 10px"><table class="mt">${list.slice(0, 100).map(x => `<tr><td>${nom(x)}<br><span class="muted sm">${dd(x.decide_le || x.cree_le)}${x.message ? ' · ' + esc(x.message) : ''}</span></td><td><span class="pill ${PARTL.statut[x.statut][0]}">${PARTL.statut[x.statut][1]}</span></td><td>${plus(x)}<button class="btn line" data-pd="effacer" data-id="${x.id}">Effacer</button></td></tr>`).join('')}</table></div>` : '';
+const partClic = (envoi, ok) => { $('#mpane').onclick = e => { const b = e.target.closest('[data-pd]'); if (!b) return; const dec = b.dataset.pd, box = b.closest('.mc');
+  const q = {effacer: 'Effacer définitivement cet envoi ?', refuser: 'Refuser cette candidature ?', retirer: 'Retirer cette personne des mentors ?', publier: 'Publier ce témoignage sur le site ?'}[dec]; if (q && !confirm(q)) return;
+  const v = box && box.querySelector('[data-pv]'); if ((dec === 'accepter' || dec === 'publier') && !(v && v.checked)) return alert('Cochez d\'abord la case de vérification.');
+  b.disabled = true; act({quoi: 'participation', id: +b.dataset.id, decision: dec, verifie: !!(v && v.checked), ...(box ? envoi(box) : {})}, j => ok && ok(dec, j)).finally(() => { b.disabled = false; }); }; };
+const verif = t => `<label class="sm" style="display:flex;gap:8px;align-items:flex-start;margin-top:12px"><input type="checkbox" data-pv style="margin-top:3px"> <span>${t}</span></label>`;
+function mMentors() {
+  const all = parts('mentor'), pend = all.filter(x => x.statut === 'nouveau'), L = (m, a) => (a || []).map(k => esc(m[k] || k)).join(', ');
+  const nom = x => `<b>${esc(x.donnees.nom)}</b> · ${esc(x.donnees.domaine)} · ${esc(country(x.donnees.pays))}<br><span class="sm">${contactHtml(x)} · ${L(PARTL.aide, x.donnees.aide)} · ${L(PARTL.langues, x.donnees.langues)}</span>`;
+  $('#mpane').innerHTML = `<p class="muted sm" style="margin:0 0 12px">Des mineurs utilisent le site. Avant d'accepter, parlez avec la personne et vérifiez son identité et son parcours. Ses coordonnées ne sont visibles qu'ici.</p>`
+    + (pend.length ? pend.map(x => { const d = x.donnees; return `<div class="card mc"><h3>${esc(d.nom)}</h3><div class="meta">${esc(d.domaine)} · ${esc(country(d.pays))} · candidature du ${dd(x.cree_le)}</div>
+      ${qa([['Contact', contactHtml(x)], ['Expérience', esc(d.experience)], ['Motivation', esc(d.motivation)], ['Aide proposée', L(PARTL.aide, d.aide)], ['Langues', L(PARTL.langues, d.langues)], ['Disponibilité', esc(PARTL.dispo[d.disponibilite] || '')], ['LinkedIn ou site', lienExt(d.linkedin)]])}
+      ${verif('J\'ai vérifié l\'identité et le parcours de cette personne')}
+      <div class="dec"><textarea data-pm placeholder="${x.email ? 'Message joint à votre réponse (facultatif)' : 'Note pour vous (facultatif)'}"></textarea><button class="btn ok" data-pd="accepter" data-id="${x.id}">Accepter</button><button class="btn no" data-pd="refuser" data-id="${x.id}">Refuser</button><button class="btn line" data-pd="effacer" data-id="${x.id}">Effacer</button></div></div>`; }).join('') : '<div class="card empty" style="padding:22px">Aucune candidature de mentor en attente.</div>')
+    + partFin(all.filter(x => x.statut === 'accepte'), 'Mentors acceptés', nom, x => `<button class="btn line" data-pd="retirer" data-id="${x.id}">Retirer</button> `)
+    + partFin(all.filter(x => x.statut === 'refuse' || x.statut === 'retire'), 'Refusés ou retirés', nom);
+  partClic(box => ({message: box.querySelector('[data-pm]').value}), (dec, j) => { if (dec === 'accepter' || dec === 'refuser') alert(j.envoye ? 'C\'est noté. La personne est prévenue par e-mail.' : 'C\'est noté. Aucun e-mail n\'est parti : prévenez la personne vous-même.'); });
+}
+function mTemRecus() {
+  const all = parts('temoignage'), pend = all.filter(x => x.statut === 'nouveau');
+  $('#mpane').innerHTML = `<p class="muted sm" style="margin:0 0 12px">Écrivez à la personne pour voir la preuve de sa réussite, puis publiez. Corrigez seulement les fautes, sans changer le sens.</p>`
+    + (pend.length ? pend.map(x => { const d = x.donnees; return `<div class="card mc"><h3>${esc([d.prenom, d.nom].filter(Boolean).join(' '))} · ${esc(d.quoi)}</h3><div class="meta">${esc(country(d.pays))} · reçu le ${dd(x.cree_le)}${d.anonyme ? ' · <span class="pill">à publier sans son nom</span>' : ''}</div>
+      ${qa([['Contact', contactHtml(x)], ['Preuve annoncée', esc(d.preuve)]])}
+      <div class="dec"><textarea data-pt rows="7" maxlength="3500" aria-label="Texte du témoignage" style="flex-basis:100%">${esc([d.etapes, d.difficultes].filter(Boolean).join('\n\n'))}</textarea><textarea data-pc rows="2" maxlength="800" aria-label="Conseil" placeholder="Conseil (facultatif)">${esc(d.conseil)}</textarea><input data-pa inputmode="numeric" maxlength="4" placeholder="Année (facultatif)" aria-label="Année" style="flex:0 1 170px;min-width:150px"></div>
+      ${verif('J\'ai vérifié la réussite avec la personne')}
+      <div class="dec"><button class="btn ok" data-pd="publier" data-id="${x.id}">Publier sur le site</button><button class="btn line" data-pd="classer" data-id="${x.id}">Garder sans publier</button><button class="btn no" data-pd="effacer" data-id="${x.id}">Effacer</button></div></div>`; }).join('') : '<div class="card empty" style="padding:22px">Aucun témoignage en attente.</div>')
+    + partFin(all.filter(x => x.statut !== 'nouveau'), 'Déjà traités', x => `${esc(x.donnees.prenom)} · ${esc(x.donnees.quoi)}`);
+  partClic(box => ({texte: box.querySelector('[data-pt]').value, conseil: box.querySelector('[data-pc]').value, annee: box.querySelector('[data-pa]').value}), dec => { if (dec === 'publier') alert('Publié. Le témoignage apparaît sur le site dans une à deux minutes.'); });
+}
+function mOppor() {
+  const all = parts('opportunite'), pend = all.filter(x => x.statut === 'nouveau');
+  $('#mpane').innerHTML = `<p class="muted sm" style="margin:0 0 12px">Ouvrez le lien officiel pour vérifier, ajoutez l'offre dans <a href="#contenus">Contenus du site</a>, puis marquez-la comme ajoutée.</p>`
+    + (pend.length ? pend.map(x => { const d = x.donnees; return `<div class="card mc"><h3>${esc(d.titre)}</h3><div class="meta">Proposée le ${dd(x.cree_le)}</div>${qa([['Lien officiel', lienExt(d.lien)], ['Date limite', d.date ? esc(d.date.split('-').reverse().join('/')) : ''], ['Pays et public', esc(d.public)]])}
+      <div class="dec"><button class="btn ok" data-pd="traiter" data-id="${x.id}">Ajoutée au site</button><button class="btn line" data-pd="classer" data-id="${x.id}">Classer sans suite</button><button class="btn no" data-pd="effacer" data-id="${x.id}">Effacer</button></div></div>`; }).join('') : '<div class="card empty" style="padding:22px">Aucune opportunité proposée.</div>')
+    + partFin(all.filter(x => x.statut !== 'nouveau'), 'Déjà traitées', x => esc(x.donnees.titre));
+  partClic(() => ({}));
 }
 /* Avis des visiteurs sur le site : publiés dans les témoignages seulement avec leur accord */
 function mAvis() {
