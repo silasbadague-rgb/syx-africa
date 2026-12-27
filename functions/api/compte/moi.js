@@ -2,7 +2,7 @@
 // (filleuls par état et par catégorie, points, niveaux, contributions et attestations).
 // GET pour lire, POST pour modifier son profil.
 
-import {json, ensure, readBody, readSession, now, today, clean, CATEGORIES, ambRules, FILLEULS_SQL, PENDING_SQL, summarize, POSTES, civilite, nomSansLien} from '../_base.js';
+import {json, ensure, readBody, readSession, now, today, clean, CATEGORIES, ambRules, FILLEULS_SQL, PENDING_SQL, summarize, tachesDe, POSTES, civilite, nomSansLien} from '../_base.js';
 
 export async function onRequestGet({request, env}) {
   if (!env.DB) return json({erreur: 'sans-base'}, 503);
@@ -42,10 +42,10 @@ export async function onRequestGet({request, env}) {
   if (atq.results.length) out.attestations_equipe = atq.results;
   const crt = await env.DB.prepare('SELECT poste, poste_label, depuis, jusqu_au, code, delivree_le, annulee, nationalite FROM cartes_equipe WHERE compte_id = ? ORDER BY delivree_le DESC').bind(me.id).all();
   if (crt.results.length) out.cartes_equipe = crt.results;
-  const eq = await env.DB.prepare('SELECT role, rubriques, mode, poste, pays FROM equipe WHERE compte_id = ?').bind(me.id).first();
+  const eq = await env.DB.prepare('SELECT role, rubriques, mode, poste, pays, taches FROM equipe WHERE compte_id = ?').bind(me.id).first();
   if (eq) {
     const props = await env.DB.prepare('SELECT id, rubrique, action, apres, texte, statut, cree_le, decide_le, message FROM propositions WHERE compte_id = ? ORDER BY cree_le DESC LIMIT 60').bind(me.id).all();
-    out.equipe = {poste: POSTES[eq.poste] ? eq.poste : null, poste_label: POSTES[eq.poste] ? POSTES[eq.poste].label : null, role: eq.role, rubriques: JSON.parse(eq.rubriques || '[]'), mode: eq.mode, pays: eq.pays || null, propositions: props.results};
+    out.equipe = {poste: POSTES[eq.poste] ? eq.poste : null, poste_label: POSTES[eq.poste] ? POSTES[eq.poste].label : null, taches: tachesDe(eq).map(k => ({cle: k, label: POSTES[k].label})), role: eq.role, rubriques: JSON.parse(eq.rubriques || '[]'), mode: eq.mode, pays: eq.pays || null, propositions: props.results};
   }
   return json(out);
 }

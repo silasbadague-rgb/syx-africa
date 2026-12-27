@@ -143,7 +143,7 @@ export const ensure = async db => {
   if (ready) return;
   await db.batch(SCHEMA.map(s => db.prepare(s)));
   // Colonnes ajoutées après la création des premières bases : l'erreur « colonne déjà présente » est normale
-  for (const sql of ['ALTER TABLE equipe ADD COLUMN poste TEXT', 'ALTER TABLE equipe ADD COLUMN pays TEXT', 'ALTER TABLE cartes_equipe ADD COLUMN nationalite TEXT', 'ALTER TABLE visiteurs ADD COLUMN derniere_vue INTEGER', 'ALTER TABLE comptes ADD COLUMN civilite TEXT']) { try { await db.prepare(sql).run(); } catch (e) {} }
+  for (const sql of ['ALTER TABLE equipe ADD COLUMN poste TEXT', 'ALTER TABLE equipe ADD COLUMN pays TEXT', 'ALTER TABLE equipe ADD COLUMN taches TEXT', 'ALTER TABLE cartes_equipe ADD COLUMN nationalite TEXT', 'ALTER TABLE visiteurs ADD COLUMN derniere_vue INTEGER', 'ALTER TABLE comptes ADD COLUMN civilite TEXT']) { try { await db.prepare(sql).run(); } catch (e) {} }
   ready = true;
 };
 
@@ -160,6 +160,8 @@ export const debutCompteur = async db => {
 export const POSTES = {
   contenus: {label: 'Responsable contenus', role: 'gestionnaire', avis: ['proposition'],
     rubriques: ['bourses', 'offres', 'concours', 'evenements', 'formations', 'agriculture', 'emplois', 'actualites']},
+  // Ne lit que les contenus déjà publics : aucune donnée de la base ne lui est envoyée (voir equipe/poste.js)
+  communication: {label: 'Chargé de communication', role: 'contributeur', avis: [], rubriques: []},
   community: {label: 'Community manager', role: 'contributeur', avis: ['signalement'],
     rubriques: ['temoignages', 'citations', 'actualites']},
   partenariats: {label: 'Responsable partenariats', role: 'contributeur', avis: ['proposition'],
@@ -168,6 +170,21 @@ export const POSTES = {
     rubriques: []},
   moderation: {label: 'Modérateur des offres', role: 'gestionnaire', avis: ['proposition', 'signalement'],
     rubriques: ['offres', 'emplois', 'agriculture', 'bourses']}
+};
+// Tâches permises à un membre de l'équipe, cochées une par une par le fondateur : chaque tâche ouvre l'écran du poste du même nom.
+// Sans choix enregistré (accès donnés avant les cases à cocher), la personne garde exactement la tâche de son poste.
+export const tachesDe = eq => {
+  if (!eq) return [];
+  let L = null;
+  try { L = eq.taches ? JSON.parse(eq.taches) : null; } catch (e) { L = []; }
+  if (!Array.isArray(L)) L = eq.poste ? [eq.poste] : [];
+  return Object.keys(POSTES).filter(k => L.includes(k));
+};
+// Tâches qui montrent des coordonnées ou des informations personnelles : jamais cochées sans un avertissement
+export const TACHES_PERSO = {
+  partenariats: 'les noms, e-mails et téléphones des partenaires, et les inscriptions des organisations',
+  ambassadeurs: 'les noms, e-mails et candidatures des ambassadeurs',
+  moderation: 'les inscriptions des organisations, avec leurs coordonnées'
 };
 export const AVIS = {favorable: 'Favorable', reserve: 'À revoir', defavorable: 'Défavorable', arnaque: 'Arnaque probable'};
 export const MOTIFS = {arnaque: 'Arnaque ou faux recruteur', argent: 'On demande de l\'argent', lien: 'Lien cassé ou faux', expiree: 'Offre expirée', erreur: 'Information fausse', autre: 'Autre'};
