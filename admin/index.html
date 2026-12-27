@@ -1007,7 +1007,7 @@ function render(D) {
   const add = (sev, title, desc, items, fix) => C.push({sev, title, desc, items, fix});
   const expO = O.filter(x => !x.en_continu && parse(x.date_limite) && days(parse(x.date_limite)) < 0);
   add('bad', 'Offres dont la date limite est passée', 'Elles restent visibles alors qu\'on ne peut plus postuler.', expO.map(x => [x.nom_fr, `passée le ${fmtD(parse(x.date_limite), {day: 'numeric', month: 'short'})}`, edit('offres')]), 'Retirez-les, ou cochez « en continu » si le recrutement reste ouvert.');
-  const expA = A.filter(x => !x.en_continu && parse(x.date_limite) && days(parse(x.date_limite)) < 0);
+  const expA = A.filter(x => !x.en_continu && !x.recurrent && parse(x.date_limite) && days(parse(x.date_limite)) < 0);
   add('bad', 'Opportunités agricoles expirées', 'Date limite dépassée.', expA.map(x => [x.nom_fr, `passée le ${fmtD(parse(x.date_limite), {day: 'numeric', month: 'short'})}`, edit('agriculture')]), 'Retirez-les ou indiquez la prochaine date d\'ouverture.');
   const expB = B.filter(x => !x.cloturee && parse(x.date_limite) && days(parse(x.date_limite)) < 0);
   add('warn', 'Bourses à clôturer ou à remettre à jour', 'La date limite est passée mais la bourse n\'est pas marquée « clôturée ».', expB.map(x => [x.nom, `passée le ${fmtD(parse(x.date_limite), {day: 'numeric', month: 'short'})}`, edit('bourses')]), 'Cochez « clôturée », ou entrez la date de la prochaine session si elle est annoncée.');

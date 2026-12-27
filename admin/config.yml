@@ -148,7 +148,7 @@ collections:
               - {name: liens, label: "Liens utiles", widget: list, required: false, summary: "{{fields.texte_fr}}", fields: [{name: texte_fr, label: "Texte (français)", widget: string}, {name: texte_en, label: "Texte (anglais)", widget: string, required: false}, {name: lien, label: "Lien", widget: string}]}
   - name: concours
     label: "Concours et prix"
-    description: "Concours d'entrepreneuriat, prix et appels."
+    description: "Concours des écoles et de l'État, prix et olympiades. Une date passée reste affichée, avec la mention « Date passée »."
     files:
       - name: concours
         label: "Concours et prix"
@@ -161,6 +161,12 @@ collections:
             label_singular: "élément"
             fields:
               - {name: nom, label: "Nom", widget: string}
+              - {name: nom_en, label: "Nom (anglais)", widget: string, required: false, hint: "Laissez vide pour reprendre le nom français."}
+              - {name: type, label: "Type", widget: select, options: [{label: "Grande école ou université", value: "ecole"}, {label: "Santé et social", value: "sante"}, {label: "Enseignement", value: "enseignement"}, {label: "Administration et justice", value: "admin"}, {label: "Armée, police, gendarmerie", value: "defense"}, {label: "Prix et entrepreneuriat", value: "prix"}, {label: "Écriture, sciences, olympiades", value: "savoir"}]}
+              - {name: pays, label: "Pays (codes à deux lettres). Vide = plusieurs pays ou toute l'Afrique", widget: list, required: false}
+              - {name: ouverture, label: "Ouverture des inscriptions", widget: datetime, format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false, picker_utc: true, required: false}
+              - {name: date_limite, label: "Date limite d'inscription", widget: datetime, format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false, picker_utc: true, required: false, hint: "Seulement si elle est publiée. Une fois passée, le site affiche tout seul « Date passée » et garde le concours pour le faire découvrir."}
+              - {name: date_epreuves, label: "Date des épreuves (premier jour)", widget: datetime, format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false, picker_utc: true, required: false}
               - {name: texte_fr, label: "Description (français)", widget: text}
               - {name: texte_en, label: "Description (anglais)", widget: text, required: false, hint: "Laissez vide pour reprendre le texte français."}
               - {name: periode_fr, label: "Période habituelle (français)", widget: string}
@@ -225,6 +231,7 @@ collections:
               - {name: ouverture, label: "Date d'ouverture (si pas encore ouverte)", widget: datetime, format: YYYY-MM-DD, date_format: YYYY-MM-DD, time_format: false, required: false}
               - {name: date_limite, label: "Date limite (vide si en continu ou inconnue)", widget: datetime, format: YYYY-MM-DD, date_format: YYYY-MM-DD, time_format: false, required: false}
               - {name: en_continu, label: "Candidatures en continu", widget: boolean, default: false}
+              - {name: recurrent, label: "Programme qui revient (reste affiché, signalé « date déjà passée », après la date limite)", widget: boolean, default: false}
               - {name: lien, label: "Lien officiel", widget: string}
               - {name: verifie_le, label: "Vérifiée le", widget: datetime, format: YYYY-MM-DD, date_format: YYYY-MM-DD, time_format: false}
               - {name: ajoute_le, label: "Ajoutée le", widget: datetime, format: YYYY-MM-DD, date_format: YYYY-MM-DD, time_format: false, required: false}

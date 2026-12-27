@@ -68,7 +68,7 @@ body.lite .syx-tem figcaption img.ph{display:none}
     if (page === 'bourses') add(B.BOURSES, b => ({n: [b.n, b.n], d: b.t, dl: b.closed ? '' : b.dl, u: b.u, pays: b.pays || [], niv: b.niv || [], dom: b.dom || ['*'], k: ['Bourse', 'Scholarship']}));
     if (page === 'emplois') { add(B.OFFRES, o => ({n: arr(o.n), d: o.c, dl: o.dl, u: o.u, pays: o.pays || [], org: o.org, k: ['Stage ou emploi', 'Internship or job']})); add(B.EMPLOIS, o => ({n: arr(o.n), d: o.t, u: o.u, k: ['Site d’emplois', 'Job site']})); }
     if (page === 'formations') add(B.FORMATIONS, f => ({n: arr(f.n), d: f.t, u: f.u, k: ['Formation gratuite', 'Free course']}));
-    if (page === 'concours') add(B.CONCOURS, c => ({n: arr(c.n), d: c.t, u: c.u, k: ['Concours', 'Competition']}));
+    if (page === 'concours') add(B.CONCOURS, c => ({n: [c.n, c.nen || c.n], d: c.t, dl: c.dl || c.ep || '', pays: c.pays || [], u: c.u, k: ['Concours', 'Competition']}));
     if (page === 'agriculture') add(B.AGRIOPP, a => ({n: arr(a.n), d: a.c, dl: a.dl, u: a.u, pays: a.pays || [], k: ['Agriculture', 'Agriculture']}));
     return out;
   };
