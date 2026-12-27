@@ -1665,8 +1665,10 @@ function mCarteEq() {
   CEQ_PICK = null;
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if ($('#cq-cv')) show(); });
 }
+/* Une valeur qui commence par = + - @ serait lue par Excel comme une formule : l'apostrophe la garde en texte */
+function celluleSure(v) { const s = String(v ?? ''); return /^[=@\t\r]|^[+-](?![\d\s().,-]*$)/.test(s) ? "'" + s : s; }
 function dl(name, rows) {
-  const s = '\ufeff' + rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(';')).join('\r\n');
+  const s = '\ufeff' + rows.map(r => r.map(v => `"${celluleSure(v).replace(/"/g, '""')}"`).join(';')).join('\r\n');
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([s], {type: 'text/csv;charset=utf-8'})); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 
@@ -2079,7 +2081,7 @@ function enqBind() {
 }
 /* Fichier CSV lisible par Excel en français : point-virgule, accents conservés */
 function enqExport(withContact) {
-  const Qs = eQs(), R = eRows(), cell = v => { const s = String(v ?? ''); return /[;"\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  const Qs = eQs(), R = eRows(), cell = v => { const s = celluleSure(v); return /[;"\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
   const head = ['N°', 'Date', 'Langue', 'À vérifier', ...Qs.filter(q => !CONTACT_Q.includes(q.id)).map((q, i) => `${i + 1}. ${q.fr}`), ...(withContact ? ['Prénom', 'E-mail', 'WhatsApp'] : [])];
   const lines = R.slice().reverse().map(x => [x.id, new Date(x.cree_le).toLocaleString('fr-FR'), x.langue === 'en' ? 'Anglais' : 'Français', x.r._verifier ? 'oui' : '',
     ...Qs.filter(q => !CONTACT_Q.includes(q.id)).map(q => eVal(q, x.r[q.id])), ...(withContact ? [x.contact.prenom || '', x.contact.email || x.contact.texte || '', x.contact.whatsapp || ''] : [])].map(cell).join(';'));

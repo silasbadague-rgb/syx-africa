@@ -62,11 +62,11 @@ Organisation : ${f.nom}
 Type : ${TYPES_ORG[f.type][0]}
 Pays : ${f.pays || 'non précisé'}${f.ville ? ', ' + f.ville : ''}
 Site officiel : ${f.site}
-${f.description ? 'Présentation : ' + f.description + '\n' : ''}Contact : ${me.prenom || ''} ${me.nom || ''}${f.fonction ? ', ' + f.fonction : ''} · ${me.email}${f.telephone ? ' · ' + f.telephone : ''}
+${f.logo ? 'Logo : ' + f.logo + '\n' : ''}${f.description ? 'Présentation : ' + f.description + '\n' : ''}Contact : ${me.prenom || ''} ${me.nom || ''}${f.fonction ? ', ' + f.fonction : ''} · ${me.email}${f.telephone ? ' · ' + f.telephone : ''}
 Domaine de l'adresse e-mail : ${validEmail(me.email) ? me.email.split('@')[1] : '?'}`;
 
-  // Une nouvelle vérification est demandée à la création, après un refus, ou si le nom, le type ou le site change
-  const sensible = !prev || prev.p_statut === 'refusee' || prev.nom !== f.nom || prev.type !== f.type || prev.site !== f.site;
+  // Une nouvelle vérification est demandée à la création, après un refus, ou si le nom, le type, le site ou le logo change
+  const sensible = !prev || prev.p_statut === 'refusee' || prev.nom !== f.nom || prev.type !== f.type || prev.site !== f.site || (prev.logo || null) !== f.logo;
   let prop_id = prev ? prev.prop_id : null;
   if (sensible) {
     if (prev && prev.p_statut === 'en_attente' && prev.prop_id) {

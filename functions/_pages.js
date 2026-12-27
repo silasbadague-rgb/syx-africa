@@ -3,6 +3,8 @@
    une bourse ou un concours, la page et le plan du site (/sitemap.xml) suivent tout seuls.
    Ce fichier n'exporte aucun gestionnaire de requête : il ne crée donc aucune adresse. */
 
+import {SECURITE} from './_securite.js';
+
 export const SITE = 'https://syxafrica.com';
 
 /* L'ordre est celui du menu. `f` : fichiers de data/ ; `fiches` : une page par élément de la liste. */
@@ -260,7 +262,7 @@ ${proches.length ? `<h2>${B ? (en ? 'Similar scholarships' : 'Bourses proches') 
 
 /* ---------- réponses ---------- */
 const reponse = (request, html, status) => {
-  const h = {'content-type': 'text/html; charset=utf-8', 'cache-control': status === 200 ? 'public, max-age=300' : 'no-store', 'x-content-type-options': 'nosniff', 'referrer-policy': 'strict-origin-when-cross-origin', 'x-frame-options': 'SAMEORIGIN'};
+  const h = {'content-type': 'text/html; charset=utf-8', 'cache-control': status === 200 ? 'public, max-age=300' : 'no-store', ...SECURITE};
   // Les versions d'essai et l'adresse pages.dev ne doivent pas apparaître dans Google.
   if (new URL(request.url).origin !== SITE) h['x-robots-tag'] = 'noindex';
   return new Response(html, {status, headers: h});

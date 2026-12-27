@@ -10,6 +10,7 @@
 // Une opportunité est « nouvelle » pour un inscrit si elle est apparue sur le site après sa dernière alerte.
 // Le tout premier message d'un inscrit reprend les meilleures opportunités ouvertes qui lui correspondent.
 import {gabarit, carteOpp, para, petit, avis, bouton, signer, esc} from '../_mail.js';
+import {celluleSure} from '../_base.js';
 import {json, ensure, adminCheck, loadItems, matches} from './_commun.js';
 
 const MAX_ITEMS = 8;
@@ -100,7 +101,7 @@ export const onRequestGet = async ({request, env}) => {
   if (new URL(request.url).searchParams.get('format') === 'csv') {
     await ensure(env.DB);
     const rows = (await env.DB.prepare('SELECT canal, contact, nom, pays, niveau, interets, domaines, langue, cree_le, dernier_envoi, nb_envois FROM alertes ORDER BY id').all()).results;
-    const q = v => `"${String(v ?? '').replace(/"/g, '""')}"`, d = v => v ? new Date(v).toISOString().slice(0, 10) : '';
+    const q = v => `"${celluleSure(v).replace(/"/g, '""')}"`, d = v => v ? new Date(v).toISOString().slice(0, 10) : '';
     const csv = ['canal;contact;nom;pays;niveau;rubriques;domaines;langue;inscrit_le;derniere_alerte;alertes_recues']
       .concat(rows.map(r => [r.canal, r.contact, r.nom, r.pays, r.niveau, r.interets, r.domaines, r.langue, d(r.cree_le), d(r.dernier_envoi), r.nb_envois].map(q).join(';'))).join('\n');
     return new Response('\ufeff' + csv, {headers: {'content-type': 'text/csv; charset=utf-8', 'content-disposition': 'attachment; filename="syx-alertes.csv"', 'cache-control': 'no-store'}});

@@ -4057,6 +4057,8 @@ let ECOLES_N = CPT.ecoles;
 const nbSuivies = () => dataOk ? BOURSES.filter(b => !b.closed).length : CPT.suivies, nbBourses = () => dataOk ? BOURSES.length : CPT.bourses, nbConcours = () => dataOk ? CONCOURS.length : CPT.concours;
 const gardeCompte = () => { try { if (dataOk) CPT = {suivies: nbSuivies(), bourses: BOURSES.length, ecoles: ECOLES.length || ECOLES_N, concours: CONCOURS.length}; localStorage.setItem('syx-compte', JSON.stringify({le: Date.now(), n: CPT})); } catch (e) {} };
 let ecState = 0, ecTimer = 0;
+/* Dernière barrière : un contenu lu dans data/ ne peut jamais contenir de lien piégé (« javascript: », « data: »), même publié par erreur. */
+const sansPiege = x => typeof x === 'string' ? (/^[\s\u0000-\u001f]*(javascript|data|vbscript)[\s\u0000-\u001f]*:/i.test(x) ? '' : x) : Array.isArray(x) ? x.map(sansPiege) : x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, sansPiege(v)])) : x;
 const isHosted = () => /^https?:$/.test(location.protocol) && !window.claude && window.top === window && typeof fetch === 'function';
 const afterEcoles = () => { try { mkSECTIONS(); mkDATA(); mkALL(); } catch (e) {} try { render(); } catch (e) {} try { route(false); } catch (e) {} };
 const needEcoles = () => {
@@ -4064,7 +4066,7 @@ const needEcoles = () => {
   const done = list => { ECOLES.length = 0; ECOLES.push(...list.map(mapEcole)); ecState = 2; ECOLES_N = ECOLES.length; gardeCompte(); afterEcoles(); };
   const fail = () => { ecState = 3; try { drawEcoles(); } catch (e) {} };
   const viaScript = () => { if (window.SYX_ECOLES) return void setTimeout(() => done(window.SYX_ECOLES)); const sc = document.createElement('script'); sc.src = 'data/ecoles-data.js'; sc.onload = () => window.SYX_ECOLES ? done(window.SYX_ECOLES) : fail(); sc.onerror = fail; document.head.appendChild(sc); };
-  if (isHosted()) fetch('data/ecoles.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : Promise.reject()).then(j => { const l = j && (j.liste || j); if (Array.isArray(l) && l.length) done(l); else viaScript(); }).catch(viaScript);
+  if (isHosted()) fetch('data/ecoles.json', {cache: 'no-cache'}).then(r => r.ok ? r.json().then(sansPiege) : Promise.reject()).then(j => { const l = j && (j.liste || j); if (Array.isArray(l) && l.length) done(l); else viaScript(); }).catch(viaScript);
   else viaScript();
 };
 document.addEventListener('focusin', e => { if (ecState !== 2 && e.target.matches && e.target.matches('input[type=search], #hq, #q, #gq, #eq, #ask-q')) needEcoles(); });
@@ -4711,7 +4713,7 @@ const PRESSE = /(^|\.)(moussonews\.com|beninwebtv\.bj|ami\.mr|acp\.cd|idaraty\.t
 const shareLinks = (title, page, dl) => { const d = document.createElement('div'); d.innerHTML = shareBar(title, page, dl); const wa = d.querySelector('.sh-wa'); const w = wa.outerHTML; wa.remove(); return [w, `<details class="shm"><summary>${lang === 'en' ? 'Share' : 'Partager'}</summary><div class="share">${d.firstElementChild.innerHTML}</div></details>`]; };
 const bRow = b => { const en = lang === 'en', cd = countdown(b), [wa, menu] = shareLinks(b.n, 'bourses', b.dl), lieu = T(b.d);
   const side = [[T(UI2.pour), T(b.p)], ...(b.dl ? [[en ? 'Deadline' : 'Date limite', fmtDate(b.dl)]] : []), [T(UI2.per), T(b.per)]];
-  return `<li class="row rb">${lgBox(b.logo, 'cap')}<div><h3>${b.u ? `<a href="${esc(b.u)}" target="_blank" rel="noopener">${esc(b.n)}</a>` : esc(b.n)}</h3><div class="rb-l">${flagsIn(lieu)}<span>${esc(lieu)}</span></div><p>${esc(T(b.t))}</p><div class="rb-t">${b.niv.map(n => `<span>${esc(T(NIVEAUX[n]))}</span>`).join('')}<span class="f-${esc(b.fin || 'c')}">${esc(T(FINL[b.fin || 'c']))}</span>${cd ? `<span class="${b.dl && daysLeft(b.dl) >= 0 ? (daysLeft(b.dl) <= 14 ? 'hot' : 'open') : 'off'}">${esc(cd)}</span>` : `<span class="off">${en ? 'Next call to prepare for' : 'Prochain appel à préparer'}</span>`}${b.dc ? `<span class="off">${en ? 'Date to confirm' : 'Date à confirmer'}</span>` : ''}${b.av ? `<span class="off">${en ? 'Country conditions to check' : 'Conditions de pays à vérifier'}</span>` : ''}</div>${b.u2 ? (b.u2[1][0] === '#' ? `<a class="go" href="${b.u2[1]}">${esc(T(b.u2[0]))} →</a>` : extLink(b.u2[1], T(b.u2[0]))) : ''}<div class="rb-x">${costBox(b) + trustBox(b) + stepsBox(b.n, b.dl)}</div></div><div class="side">${side.map(([k, v]) => `<b>${esc(k)}</b>${esc(v)}`).join('<br>')}</div><div class="rb-a">${b.u ? `<a class="rb-go" href="${esc(b.u)}" target="_blank" rel="noopener">${PRESSE.test(logoHost(b.u)) ? (en ? 'See the source page' : 'Voir la page source') : (en ? 'See the official call' : 'Voir l’appel officiel')} <span aria-hidden="true">↗</span></a>` : ''}${wa}${favBtn(b.n, b.u, 'bourses')}${appBtn(b.n, b.u, 'bourses')}${menu}</div></li>`; };
+  return `<li class="row rb">${lgBox(b.logo, 'cap')}<div><h3>${b.u ? `<a href="${esc(b.u)}" target="_blank" rel="noopener">${esc(b.n)}</a>` : esc(b.n)}</h3><div class="rb-l">${flagsIn(lieu)}<span>${esc(lieu)}</span></div><p>${esc(T(b.t))}</p><div class="rb-t">${b.niv.map(n => `<span>${esc(T(NIVEAUX[n]))}</span>`).join('')}<span class="f-${esc(b.fin || 'c')}">${esc(T(FINL[b.fin || 'c']))}</span>${cd ? `<span class="${b.dl && daysLeft(b.dl) >= 0 ? (daysLeft(b.dl) <= 14 ? 'hot' : 'open') : 'off'}">${esc(cd)}</span>` : `<span class="off">${en ? 'Next call to prepare for' : 'Prochain appel à préparer'}</span>`}${b.dc ? `<span class="off">${en ? 'Date to confirm' : 'Date à confirmer'}</span>` : ''}${b.av ? `<span class="off">${en ? 'Country conditions to check' : 'Conditions de pays à vérifier'}</span>` : ''}</div>${b.u2 ? (b.u2[1][0] === '#' ? `<a class="go" href="${esc(b.u2[1])}">${esc(T(b.u2[0]))} →</a>` : extLink(b.u2[1], T(b.u2[0]))) : ''}<div class="rb-x">${costBox(b) + trustBox(b) + stepsBox(b.n, b.dl)}</div></div><div class="side">${side.map(([k, v]) => `<b>${esc(k)}</b>${esc(v)}`).join('<br>')}</div><div class="rb-a">${b.u ? `<a class="rb-go" href="${esc(b.u)}" target="_blank" rel="noopener">${PRESSE.test(logoHost(b.u)) ? (en ? 'See the source page' : 'Voir la page source') : (en ? 'See the official call' : 'Voir l’appel officiel')} <span aria-hidden="true">↗</span></a>` : ''}${wa}${favBtn(b.n, b.u, 'bourses')}${appBtn(b.n, b.u, 'bourses')}${menu}</div></li>`; };
 document.addEventListener('click', e => { document.querySelectorAll('.shm[open]').forEach(d => { if (!d.contains(e.target)) d.open = false; }); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.shm[open]').forEach(d => { d.open = false; d.firstElementChild.focus(); }); });
 const fRow = f => row({rel: relOf(f), share: 'formations', lv: f.lg ? [f.lg, T(f.lvl), T(CERTL[f.cert])] : [], ic: f.tag[0] === 'Agriculture' ? 'leaf' : /Entrepreneuriat/.test(f.tag[0]) ? 'chart' : 'book', cat: T(f.tag), title: f.n, logo: f.logo, url: f.u, desc: T(f.t)});
@@ -5196,8 +5198,8 @@ let sxTab = 'tout', sxPour = '';
 const drawSearch = () => {
   if (ecState === 0) needEcoles();
   if (!ORFIL) loadOrFil().then(() => { if (ORFIL && gquery) drawSearch(); });
-  if (lang === 'en' && !SXFE && isHosted()) { SXFE = {}; fetch('data/filieres-en.json').then(r => r.json()).then(j => { SXFE = j.filieres || {}; SXC = null; if (gquery) drawSearch(); }).catch(() => {}); }
-  if (!SXEV) { SXEV = []; if (isHosted()) fetch('data/evenements.json', {cache: 'no-cache'}).then(r => r.json()).then(j => { SXEV = j.liste || []; SXC = null; if (gquery) drawSearch(); }).catch(() => {}); }
+  if (lang === 'en' && !SXFE && isHosted()) { SXFE = {}; fetch('data/filieres-en.json').then(r => r.json().then(sansPiege)).then(j => { SXFE = j.filieres || {}; SXC = null; if (gquery) drawSearch(); }).catch(() => {}); }
+  if (!SXEV) { SXEV = []; if (isHosted()) fetch('data/evenements.json', {cache: 'no-cache'}).then(r => r.json().then(sansPiege)).then(j => { SXEV = j.liste || []; SXC = null; if (gquery) drawSearch(); }).catch(() => {}); }
   if (sxPour !== gquery) { sxPour = gquery; sxTab = 'tout'; }
   const en = lang === 'en', Q = sxLire(gquery), {r, proche} = sxCherche(Q), S = {};
   r.forEach(([d, n]) => { (S[d.k] = S[d.k] || [[], [], [], []])[n.g - 1].push([d, n]); });
@@ -5904,7 +5906,7 @@ const ecTxt = x => ({fiche_site: '#ecole-' + x.i, nom: T(x.e.n), lieu: T(x.e.l),
 const bTxt = b => ({nom: b.n, destination: T(b.d), niveaux: b.niv, pour: T(b.p), lien: b.u, date_limite: b.dl || ''});
 /* fiches des filières (data/filieres.json) et aide du site, jointes à la question quand elles s'y rapportent */
 let ORFIL = null;
-const loadOrFil = () => ORFIL ? Promise.resolve(ORFIL) : Promise.race([fetch('data/filieres.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).then(j => (ORFIL = j && j.filieres || null)), new Promise(r => setTimeout(r, 3000))]).catch(() => null);
+const loadOrFil = () => ORFIL ? Promise.resolve(ORFIL) : Promise.race([fetch('data/filieres.json', {cache: 'no-cache'}).then(r => r.ok ? r.json().then(sansPiege) : null).then(j => (ORFIL = j && j.filieres || null)), new Promise(r => setTimeout(r, 3000))]).catch(() => null);
 const ORIENT_RE = /filiere|orient|apres (le |mon )?bac|bachelier|quoi etudier|que faire comme|choisir|metier|debouch|salaire|payant|paie|porteur|passion|specialis|carriere|career|major|field of study|what (should i|to) study|job prospect|pay(s|ing)? well/;
 const filData = (q, ctx) => {
   if (!ORFIL) return null;
@@ -6415,7 +6417,7 @@ const drawFav = () => {
   $('#fav-pdf').hidden = !F.length; $('#fav-clr').hidden = !F.length;
 };
 let jspdfP = null;
-const loadPdf = () => jspdfP || (jspdfP = new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'; s.onload = () => ok(window.jspdf.jsPDF); s.onerror = () => { jspdfP = null; ko(new Error('load')); }; document.head.appendChild(s); }));
+const loadPdf = () => jspdfP || (jspdfP = new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'lib/jspdf-2.5.1.umd.min.js'; s.onload = () => ok(window.jspdf.jsPDF); s.onerror = () => { jspdfP = null; ko(new Error('load')); }; document.head.appendChild(s); }));
 const pdfTxt = s => String(s).replace(/[→↗]/g, '').replace(/[^\x00-\xFF’‘“”–—…œŒ€•]/g, '');
 const saveFile = async (name, blob, msgEl) => {
   const en = lang === 'en', say = t => { if (msgEl) msgEl.textContent = t; };
@@ -6898,7 +6900,7 @@ const applyData = d => {
 };
 const loadData = () => {
   const names = ['bourses', 'formations', 'concours', 'employeurs', 'emplois', 'offres', 'agriculture', 'actualites', 'citations', 'gagnants', 'temoignages', 'site', 'ambassadeurs', 'lexique-actualites', 'lexique-reglages'];
-  return Promise.all(names.map(n => fetch('data/' + n + '.json', {cache: 'no-cache'}).then(r => { const t = Date.parse(r.headers.get('date') || ''); if (!isNaN(t) && jourIso(new Date(t)) > JOUR_SERVEUR) JOUR_SERVEUR = jourIso(new Date(t)); return r.ok ? r.json() : null; }).catch(() => null)))
+  return Promise.all(names.map(n => fetch('data/' + n + '.json', {cache: 'no-cache'}).then(r => { const t = Date.parse(r.headers.get('date') || ''); if (!isNaN(t) && jourIso(new Date(t)) > JOUR_SERVEUR) JOUR_SERVEUR = jourIso(new Date(t)); return r.ok ? r.json().then(sansPiege) : null; }).catch(() => null)))
     .then(rs => { const d = {}; rs.forEach((r, i) => { if (r) d[names[i]] = (names[i] === 'site' || names[i] === 'ambassadeurs' || names[i] === 'lexique-reglages') ? r : r.liste; }); if (Object.keys(d).length) applyData(d); if (!d.bourses) { dataOk = true; try { drawBourses(); } catch (e) {} } });
 };
 drawTem();
@@ -6923,7 +6925,7 @@ const imgByline = (im, name) => { const f = im.closest('figure'); if (!f) return
   el.textContent = (lang === 'en' ? 'Photo: ' : 'Photo : ') + name; };
 if (isHosted()) {
   try { applyImgs(JSON.parse(localStorage.getItem(IMG_KEY) || '[]')); } catch (e) {}
-  fetch('data/images.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).then(j => { if (!j) return; const L = Array.isArray(j.liste) ? j.liste : [];
+  fetch('data/images.json', {cache: 'no-cache'}).then(r => r.ok ? r.json().then(sansPiege) : null).then(j => { if (!j) return; const L = Array.isArray(j.liste) ? j.liste : [];
     try { localStorage.setItem(IMG_KEY, JSON.stringify(L)); } catch (e) {}
     /* Image remise d'origine depuis l'espace fondateur : on reprend la photo prévue dans la page */
     document.querySelectorAll('img[data-img-on]').forEach(im => { if (L.some(x => x && x.cle === im.dataset.img && x.grand)) return;
@@ -7095,7 +7097,7 @@ const vambCheck = c => { const en = lang === 'en', o = $('#vamb-out'); if (!o) r
     const who = [v.nom, v.ville, v.pays && (() => { try { return new Intl.DisplayNames([en ? 'en' : 'fr'], {type: 'region'}).of(v.pays); } catch (x) { return v.pays; } })()].filter(Boolean).join(', '), d = x => new Date(x).toLocaleDateString(en ? 'en-GB' : 'fr-FR', {day: 'numeric', month: 'long', year: 'numeric'});
     if (v.type === 'carte' && v.etat === 'valide') { o.className = 'vamb-r ok'; o.textContent = (en ? 'Valid card: ' : 'Carte valide : ') + who + (en ? '. Active ambassador since ' : '. Ambassadeur actif depuis le ') + d(v.depuis) + '.'; return; }
     if (v.type === 'carte') { o.className = 'vamb-r no'; o.textContent = en ? 'This card exists but the ambassador is no longer active. Do not give this person money or documents.' : 'Cette carte existe, mais l’ambassadeur n’est plus actif. Ne donnez ni argent ni documents à cette personne.'; return; }
-    if (v.type === 'attestation' && v.etat === 'valide') { o.className = 'vamb-r ok'; o.textContent = (en ? 'Valid certificate ' : 'Attestation valide ') + v.numero + (en ? ', level ' : ', niveau ') + v.niveau + ' : ' + who + (en ? ', issued on ' : ', délivrée le ') + d(v.delivree_le) + '.'; return; }
+    if (v.type === 'attestation' && v.etat === 'valide') { o.className = 'vamb-r ok'; o.textContent = (en ? 'Valid certificate ' : 'Attestation valide ') + v.numero + (en ? ', level ' : ', niveau ') + v.niveau + (who ? ' : ' + who : '') + (en ? ', issued on ' : ', délivrée le ') + d(v.delivree_le) + '.' + (who ? '' : en ? ' To check the name, enter the code printed on the certificate.' : ' Pour vérifier le nom, entrez le code imprimé sur l’attestation.'); return; }
     if (v.type === 'attestation') { o.className = 'vamb-r no'; o.textContent = (en ? 'Certificate ' : 'L’attestation ') + v.numero + (en ? ' has been revoked.' : ' a été annulée.'); return; }
     if (v.type === 'equipe' && v.etat === 'valide') { const p = x => d(x + 'T12:00:00'); o.className = 'vamb-r ok'; o.textContent = (en ? 'Valid certificate ' : 'Attestation valide ') + v.numero + ' : ' + who + (en ? ', ' + v.poste + ' in the SYX Africa team ' : ', ' + v.poste + ' dans l’équipe SYX Africa ') + (v.fin ? (en ? 'from ' : 'du ') + p(v.debut) + (en ? ' to ' : ' au ') + p(v.fin) : (en ? 'since ' : 'depuis le ') + p(v.debut)) + '.'; return; }
     if (v.type === 'carte_equipe' && v.etat === 'valide') { o.className = 'vamb-r ok'; o.textContent = (en ? 'Valid card: ' : 'Carte valide : ') + who + (en ? ', ' + v.poste + ' in the SYX Africa team, valid until ' : ', ' + v.poste + ' dans l’équipe SYX Africa, valable jusqu’au ') + d(v.jusqu_au + 'T12:00:00') + '.'; return; }
@@ -7223,7 +7225,7 @@ const certPrint = (a, o, title) => { let p = document.getElementById('cprint'); 
   addEventListener('afterprint', done); setTimeout(() => { window.print(); if (!('onafterprint' in window)) setTimeout(done, 500); }, 120); };
 /* Vrai fichier PDF (sans passer par l'impression, qui échoue souvent sur téléphone) : html2canvas + jsPDF */
 let h2cP = null;
-const loadH2C = () => h2cP || (h2cP = new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js'; s.onload = () => window.html2canvas ? ok(window.html2canvas) : ko(new Error('load')); s.onerror = () => { h2cP = null; ko(new Error('load')); }; document.head.appendChild(s); }));
+const loadH2C = () => h2cP || (h2cP = new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'lib/html2canvas-1.4.1.min.js'; s.onload = () => window.html2canvas ? ok(window.html2canvas) : ko(new Error('load')); s.onerror = () => { h2cP = null; ko(new Error('load')); }; document.head.appendChild(s); }));
 const certPdf = async (a, o, name, msgEl) => { const en = lang === 'en', say = t => { if (msgEl) msgEl.textContent = t; };
   say(en ? 'Preparing the PDF…' : 'Préparation du PDF…');
   const w = document.createElement('div'); w.setAttribute('aria-hidden', 'true'); w.style.cssText = 'position:fixed;left:-20000px;top:0;width:1123px;height:794px;overflow:hidden;background:#FCF9F2'; w.innerHTML = certHTML(a, o); document.body.append(w);
@@ -7393,7 +7395,7 @@ try { drawLex(); } catch (e) {}
   let FIL = null, FR = null, EN = null, G = null, cur = null, loading = false, cmpF = 'tous';
   const merge = (a, b) => { if (b == null) return a; if (Array.isArray(a) && Array.isArray(b)) return a.map((x, i) => (x && typeof x === 'object' && !Array.isArray(x) && b[i]) ? merge(x, b[i]) : (b[i] != null ? b[i] : x)); if (a && typeof a === 'object') { const o = Object.assign({}, a); Object.keys(b).forEach(k => { o[k] = merge(a[k], b[k]); }); return o; } return b; };
   const applyLang = () => {
-    if (lang === 'en' && !EN) { fetch('data/filieres-en.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : Promise.reject()).then(j => { EN = j; draw(); }).catch(() => { EN = {filieres: {}}; }); }
+    if (lang === 'en' && !EN) { fetch('data/filieres-en.json', {cache: 'no-cache'}).then(r => r.ok ? r.json().then(sansPiege) : Promise.reject()).then(j => { EN = j; draw(); }).catch(() => { EN = {filieres: {}}; }); }
     const useEn = lang === 'en' && EN && EN.filieres;
     FIL = FR.filieres.map(f => useEn && EN.filieres[f.id] ? merge(f, EN.filieres[f.id]) : f);
     G = useEn && EN.guide ? {q: FR.guide.q.map((q, i) => [EN.guide[i] || q[0], q[1]])} : FR.guide;
@@ -7408,7 +7410,7 @@ try { drawLex(); } catch (e) {}
   const dem = v => `<span class="or-dots" data-v="${v}" aria-hidden="true"><i></i><i></i><i></i></span> ${esc([, L('faible', 'low'), L('moyenne', 'medium'), L('forte', 'strong')][v])}`;
   const load = () => {
     if (FIL || loading) return; loading = true;
-    fetch('data/filieres.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : Promise.reject()).then(j => { FR = j; FIL = j.filieres || []; G = j.guide; draw(); })
+    fetch('data/filieres.json', {cache: 'no-cache'}).then(r => r.ok ? r.json().then(sansPiege) : Promise.reject()).then(j => { j.filieres = (j.filieres || []).filter(f => /^[\w-]+$/.test(f.id)).map(f => ({...f, c: /^#[0-9a-f]{3,8}$/i.test(f.c) ? f.c : '#102653'})); FR = j; FIL = j.filieres; G = j.guide; draw(); })
       .catch(() => { loading = false; const g = $('#or-grid'); if (g) g.innerHTML = `<li class="muted">${L('Impossible de charger les fiches. Vérifiez votre connexion et rechargez la page.', 'Could not load the profiles. Check your connection and reload the page.')}</li>`; });
   };
   const drawGrid = () => {
@@ -7689,7 +7691,7 @@ try { drawLex(); } catch (e) {}
   });
   $('#lang').addEventListener('click', () => setTimeout(draw, 0));
   draw();
-  if (isHosted()) Promise.all(['premium', 'sponsors'].map(n => fetch('data/' + n + '.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).catch(() => null))).then(([p, s]) => { if (p && p.formules) PM = p; if (s) SP = s; PM.paiement = PM.paiement || {}; draw(); });
+  if (isHosted()) Promise.all(['premium', 'sponsors'].map(n => fetch('data/' + n + '.json', {cache: 'no-cache'}).then(r => r.ok ? r.json().then(sansPiege) : null).catch(() => null))).then(([p, s]) => { if (p && p.formules) PM = p; if (s) SP = s; PM.paiement = PM.paiement || {}; draw(); });
   /* les compteurs de la page « Devenir sponsor » se remettent à jour quand les données du site arrivent */
   addEventListener('hashchange', () => { if (location.hash === '#devenir-sponsor' || location.hash === '#sponsors') draw(); });
 })();
@@ -7806,7 +7808,7 @@ try { drawLex(); } catch (e) {}
   };
   const loadEV = () => {
     if (EV) return;
-    fetch('data/evenements.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : Promise.reject()).then(j => { EV = Array.isArray(j && j.liste) ? j.liste : []; draw(); drawHome(); }).catch(() => { EV = EV || []; const b = $('#aglist'); if (b) b.innerHTML = `<p class="muted">${en() ? 'The calendar could not be loaded. Check your connection and try again.' : 'L’agenda n’a pas pu être chargé. Vérifiez votre connexion et réessayez.'}</p>`; });
+    fetch('data/evenements.json', {cache: 'no-cache'}).then(r => r.ok ? r.json().then(sansPiege) : Promise.reject()).then(j => { EV = Array.isArray(j && j.liste) ? j.liste : []; draw(); drawHome(); }).catch(() => { EV = EV || []; const b = $('#aglist'); if (b) b.innerHTML = `<p class="muted">${en() ? 'The calendar could not be loaded. Check your connection and try again.' : 'L’agenda n’a pas pu être chargé. Vérifiez votre connexion et réessayez.'}</p>`; });
   };
   { const t = $('#v-accueil').children[2]; if (t) t.insertAdjacentHTML('beforeend', '<div class="nmiss" id="ag-home" style="margin-top:18px" hidden></div>'); }
   document.addEventListener('click', e => { const b = e.target.closest('#v-agenda [data-agt]'); if (!b) return; agType = b.dataset.agt; draw(); if (!b.closest('#agtabs')) $('#agtabs').scrollIntoView({block: 'start', behavior: 'smooth'}); });

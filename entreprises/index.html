@@ -200,6 +200,8 @@ const errText = j => { const e = ERR[j.erreur]; return (e ? t(...e) : t('Une err
 
 /* Description des champs de chaque rubrique (les mêmes que l'éditeur du fondateur) */
 let RUBS = null;
+/* Dernière barrière : un contenu lu dans data/ ne peut jamais contenir de lien piégé (« javascript: », « data: »), même publié par erreur. */
+const sansPiege = x => typeof x === 'string' ? (/^[\s\u0000-\u001f]*(javascript|data|vbscript)[\s\u0000-\u001f]*:/i.test(x) ? '' : x) : Array.isArray(x) ? x.map(sansPiege) : x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, sansPiege(v)])) : x;
 const loadRubs = async () => RUBS || (RUBS = await fetch('../espace/rubriques.json', {cache: 'no-cache'}).then(r => r.json()).catch(() => ({})));
 const fdef = (rub, n) => ((RUBS[rub] || {}).fields || []).find(f => f.n === n) || {n, w: 'string', l: n, opt: true};
 
@@ -439,7 +441,7 @@ async function ficheSearch(F) {
     <p style="margin-top:12px"><button class="btn line" type="button" id="fs-new">${t('Ma fiche n\'existe pas encore : la créer', 'My profile does not exist yet: create it')}</button></p></div>`;
   $('#fs-new').onclick = () => { FICHE = {item: null}; panePublier(); };
   const file = F.rub === 'ecoles' ? 'ecoles' : 'employeurs';
-  if (!DATA[file]) DATA[file] = await fetch('../data/' + file + '.json', {cache: 'no-cache'}).then(r => r.json()).then(j => j.liste || []).catch(() => []);
+  if (!DATA[file]) DATA[file] = await fetch('../data/' + file + '.json', {cache: 'no-cache'}).then(r => r.json().then(sansPiege)).then(j => j.liste || []).catch(() => []);
   const L = DATA[file];
   const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   const draw = () => {

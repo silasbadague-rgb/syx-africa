@@ -424,9 +424,11 @@ const IC = {
 };
 const ico = (k, s = 20) => `<svg class="ico" width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[k]}"/></svg>`;
 
+/* Dernière barrière : un contenu lu dans data/ ne peut jamais contenir de lien piégé (« javascript: », « data: »), même publié par erreur. */
+const sansPiege = x => typeof x === 'string' ? (/^[\s\u0000-\u001f]*(javascript|data|vbscript)[\s\u0000-\u001f]*:/i.test(x) ? '' : x) : Array.isArray(x) ? x.map(sansPiege) : x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, sansPiege(v)])) : x;
 /* Catalogue des opportunités : lu dans data/, comme le site */
 let CAT = null, catP = null;
-const loadCat = () => catP || (catP = Promise.all(['bourses', 'offres'].map(f => fetch('../data/' + f + '.json', {cache: 'no-cache'}).then(r => r.json()).then(j => j.liste || []).catch(() => [])))
+const loadCat = () => catP || (catP = Promise.all(['bourses', 'offres'].map(f => fetch('../data/' + f + '.json', {cache: 'no-cache'}).then(r => r.json().then(sansPiege)).then(j => j.liste || []).catch(() => [])))
   .then(([B, O]) => {
     const td = isoToday();
     const b = B.map(x => ({p: 'bourses', kind: t('Bourse', 'Scholarship'), n: x.nom, alt: [x.nom], u: x.lien, org: lang === 'en' ? x.destination_en : x.destination_fr, desc: lang === 'en' ? x.texte_en : x.texte_fr, who: lang === 'en' ? x.public_en : x.public_fr, per: lang === 'en' ? x.periode_en : x.periode_fr,
@@ -854,7 +856,7 @@ async function paneEquipe() {
   if (!CUR) return $('#ed').innerHTML = `<div class="card pad empty">${t('Choisissez une rubrique ci-dessus.', 'Choose a section above.')}</div>`;
   if (CORR[CUR]) return editorCorrection();
   const R = RUBS[CUR];
-  if (!DATA) { try { DATA = (await (await fetch('../' + R.file, {cache: 'no-cache'})).json()).liste || []; } catch (e) { DATA = []; } }
+  if (!DATA) { try { DATA = (await (await fetch('../' + R.file, {cache: 'no-cache'})).json().then(sansPiege)).liste || []; } catch (e) { DATA = []; } }
   $('#ed').innerHTML = `<div class="card pad"><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between"><div><h2 class="s">${esc(R.label)}</h2><p class="muted sm" style="margin:2px 0 0">${esc(R.desc || '')}</p></div><button class="btn gold" type="button" id="add">+ ${t('Ajouter', 'Add')}</button></div>
     <input class="i" id="q" placeholder="${t('Rechercher dans', 'Search in')} ${esc(R.label)} (${DATA.length})" style="margin-top:12px"><div class="items" id="items"></div></div>`;
   const mine = x => !E.pays || String(Array.isArray(x.pays) ? x.pays.join(',') : x.pays || '').toUpperCase() === E.pays;
@@ -992,7 +994,7 @@ const ptabs = (list) => `<div class="tabs">${list.map(([k, l, n]) => `<button ty
 const loadRubs = async () => { if (!RUBS) { try { RUBS = await (await fetch('rubriques.json', {cache: 'no-cache'})).json(); } catch (e) { RUBS = {}; } } return RUBS; };
 const rubL = k => (RUBS && RUBS[k] && RUBS[k].label) || (CORR[k] ? t(...CORR[k]) : k);
 const DATAF = {};
-const dataFile = f => DATAF[f] || (DATAF[f] = fetch('../data/' + f + '.json', {cache: 'no-cache'}).then(r => r.json()).then(j => j.liste || []).catch(() => []));
+const dataFile = f => DATAF[f] || (DATAF[f] = fetch('../data/' + f + '.json', {cache: 'no-cache'}).then(r => r.json().then(sansPiege)).then(j => j.liste || []).catch(() => []));
 // Ouvre la fiche dans « Mettre à jour le site » (si la personne a cette rubrique)
 const canEdit = rub => ME.equipe.rubriques.includes('*') || ME.equipe.rubriques.includes(rub);
 const editBtn = (rub, i, label) => canEdit(rub) ? `<button class="btn line" data-ed="${rub}:${i}">${label || t('Mettre à jour', 'Update')}</button>` : '';

@@ -3,7 +3,7 @@
 // Les réponses se consultent et se téléchargent en Excel dans /admin, onglet « Enquête étudiants ».
 // POST /api/enquete {langue, reponses: {q1: 'TD', q5: ['maths', 'svt'], q14: '...', q21: 'awa@exemple.com'}}
 
-import {json, ensure, readBody, now, today, sha, clean, cleanLong, validEmail, logJ} from './_base.js';
+import {json, ensure, readBody, now, today, empreinteVisiteur, clean, cleanLong, validEmail, logJ} from './_base.js';
 
 const TABLE = [
   `CREATE TABLE IF NOT EXISTS enquete (
@@ -55,7 +55,7 @@ export async function onRequestPost({request, env}) {
   const Q = await questions(env, request);
   const [rep, missing] = cleanAnswers(Q, b.reponses);
   if (missing.length) return json({erreur: 'champs', manque: missing}, 400);
-  const visiteur = await sha((request.headers.get('cf-connecting-ip') || '') + '|enquete|' + today());
+  const visiteur = await empreinteVisiteur(request, env, 'enquete');
   const n = await env.DB.prepare('SELECT COUNT(*) AS n FROM enquete WHERE visiteur = ?').bind(visiteur).first();
   if ((n && n.n) >= 8) return json({erreur: 'trop'}, 429); // un même réseau (cybercafé, campus) peut répondre plusieurs fois, pas sans limite
   // Prénom, e-mail et WhatsApp sont rangés à part, pour pouvoir partager les réponses sans eux

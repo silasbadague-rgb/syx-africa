@@ -5,6 +5,8 @@
    Ce fichier se charge après la page (defer) et s'appuie sur ses outils, exposés par window.SYXB. */
 (() => {
   'use strict';
+/* Dernière barrière : un contenu lu dans data/ ne peut jamais contenir de lien piégé (« javascript: », « data: »), même publié par erreur. */
+const sansPiege = x => typeof x === 'string' ? (/^[\s\u0000-\u001f]*(javascript|data|vbscript)[\s\u0000-\u001f]*:/i.test(x) ? '' : x) : Array.isArray(x) ? x.map(sansPiege) : x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, sansPiege(v)])) : x;
   const B = window.SYXB; if (!B) return;
   const esc = v => B.esc(v);
   const both = (fr, en) => `<span class="fr">${esc(fr)}</span><span class="en">${esc(en)}</span>`;
@@ -54,7 +56,7 @@ details.org-mail form{margin-top:12px}
       + `<article class="pm-plan best"><h3>${both('Partenaire ou sponsor', 'Partner or sponsor')}</h3><p class="pm-price"><b>${both('dès 25 000 FCFA par mois', 'from 25,000 FCFA per month')}</b></p><p class="sm muted">${both('Votre logo sur le site, des messages dans nos alertes, une rubrique « soutenue par » votre organisation.', 'Your logo on the site, messages in our alerts, a section “supported by” your organisation.')}</p><a class="btn ghost" href="#devenir-sponsor">${both('Voir les offres', 'See the packages')}</a></article>`;
   };
   drawPlans();
-  if (B.hosted) fetch('data/entreprises.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).then(j => { if (j) { OFF = j; drawPlans(); } }).catch(() => {});
+  if (B.hosted) fetch('data/entreprises.json', {cache: 'no-cache'}).then(r => r.ok ? r.json().then(sansPiege) : null).then(j => { if (j) { OFF = j; drawPlans(); } }).catch(() => {});
 
   /* ---------- organisations validées et encarts « À la une » ---------- */
   const VIEW = {offres: 'emplois', bourses: 'bourses', formations: 'formations', concours: 'concours', ecoles: 'ecoles', employeurs: 'emplois'};
@@ -91,7 +93,7 @@ details.org-mail form{margin-top:12px}
     document.querySelectorAll('.une-c[data-une]').forEach(c => { if (!seen.has(c.dataset.une)) io.observe(c); });
   };
   document.addEventListener('click', e => { const c = e.target.closest('.une-c[data-une]'); if (c) ping(c.dataset.une, 'clic'); });
-  if (B.hosted) fetch('api/organisation/public').then(r => r.ok ? r.json() : null).then(j => { if (j) { PUB = j; drawWall(); drawUne(); } }).catch(() => {});
+  if (B.hosted) fetch('api/organisation/public').then(r => r.ok ? r.json().then(sansPiege) : null).then(j => { if (j) { PUB = j; drawWall(); drawUne(); } }).catch(() => {});
 
   /* ---------- « Devenir sponsor » : la demande entre dans le suivi des partenaires ---------- */
   document.addEventListener('submit', e => {

@@ -2,7 +2,7 @@
 // (filleuls par état et par catégorie, points, niveaux, contributions et attestations).
 // GET pour lire, POST pour modifier son profil.
 
-import {json, ensure, readBody, readSession, now, today, clean, CATEGORIES, ambRules, FILLEULS_SQL, PENDING_SQL, summarize, POSTES, civilite} from '../_base.js';
+import {json, ensure, readBody, readSession, now, today, clean, CATEGORIES, ambRules, FILLEULS_SQL, PENDING_SQL, summarize, POSTES, civilite, nomSansLien} from '../_base.js';
 
 export async function onRequestGet({request, env}) {
   if (!env.DB) return json({erreur: 'sans-base'}, 503);
@@ -56,8 +56,8 @@ export async function onRequestPost({request, env}) {
   await ensure(env.DB);
   const me = await readSession(request, env);
   if (!me) return json({connecte: false}, 401);
-  const prenom = clean(b.prenom, 60) || me.prenom;
+  const prenom = nomSansLien(b.prenom, 60) || me.prenom;
   await env.DB.prepare('UPDATE comptes SET prenom = ?, nom = ?, pays = ?, ville = ?, categorie = ?, civilite = ? WHERE id = ?')
-    .bind(prenom, clean(b.nom, 60) || null, clean(b.pays, 2).toUpperCase() || null, clean(b.ville, 60) || null, CATEGORIES[b.categorie] ? b.categorie : me.categorie, 'civilite' in b ? civilite(b.civilite) : (me.civilite || null), me.id).run();
+    .bind(prenom, nomSansLien(b.nom, 60) || null, clean(b.pays, 2).toUpperCase() || null, clean(b.ville, 60) || null, CATEGORIES[b.categorie] ? b.categorie : me.categorie, 'civilite' in b ? civilite(b.civilite) : (me.civilite || null), me.id).run();
   return json({ok: true});
 }

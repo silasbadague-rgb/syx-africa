@@ -8,11 +8,14 @@
 //   AI_MODEL       modèle utilisé (par défaut claude-opus-5-5 ; claude-haiku-5-5 coûte environ 40 fois moins cher)
 //   AI_MAX_PER_IP  nombre de questions par visiteur et par heure (par défaut 30)
 //   AI_MAX_PER_DAY nombre de questions par visiteur et par jour (par défaut 80)
+//   AI_MAX_TOTAL   nombre de questions par jour pour tout le site (par défaut 500)
 //
 // Protection contre les abus : seules les questions posées depuis la page du site
 // (même adresse, consignes de l'assistant de SYX Africa en tête) sont acceptées,
 // et les réponses sont plafonnées en longueur. La vraie limite de dépense se règle
 // dans la console Claude (Billing > Spend limits).
+
+import {readBody, limite, HEURE, JOUR} from './_base.js';
 
 const API = 'https://api.anthropic.com/v1/messages';
 const MAX_MSGS = 20, MAX_CHARS = 60000, MAX_OUT = 2000;
@@ -43,8 +46,10 @@ export const onRequestPost = async ({request, env}) => {
   const ip = request.headers.get('cf-connecting-ip') || 'inconnu';
   if (tooMany(ip, Number(env.AI_MAX_PER_IP) || 30, Number(env.AI_MAX_PER_DAY) || 80)) return json({error: 'rate_limited'}, 429);
 
-  let body;
-  try { body = await request.json(); } catch { return json({error: 'bad_request'}, 400); }
+  // Les mêmes limites pour tous les serveurs, et un plafond pour tout le site : une attaque ne peut pas vider le crédit de l'IA
+  if (await limite(env, 'ia-h', ip, Number(env.AI_MAX_PER_IP) || 30, HEURE) || await limite(env, 'ia-j', ip, Number(env.AI_MAX_PER_DAY) || 80, JOUR)) return json({error: 'rate_limited'}, 429);
+
+  const [body, err] = await readBody(request, 2e5); if (err) return json({error: 'bad_request'}, 400);
   const msgs = Array.isArray(body && body.messages) ? body.messages : [];
   const clean = msgs.slice(-MAX_MSGS)
     .filter(m => m && (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string' && m.content.trim())
@@ -54,6 +59,9 @@ export const onRequestPost = async ({request, env}) => {
   if (!clean.length || clean[clean.length - 1].role !== 'user' || size > MAX_CHARS) return json({error: 'bad_request'}, 400);
   // L'assistant ne sert qu'aux questions posées depuis le site, pas de relais vers l'IA pour d'autres usages.
   if (!PREAMBLES.some(p => clean[0].content.startsWith(p))) return json({error: 'forbidden'}, 403);
+
+  // Compté seulement pour une vraie question, juste avant l'appel payant
+  if (await limite(env, 'ia-total', 'tous', Number(env.AI_MAX_TOTAL) || 500, JOUR)) return json({error: 'rate_limited'}, 429);
 
   const model = env.AI_MODEL || 'claude-opus-5-5';
   const payload = {

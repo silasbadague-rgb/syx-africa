@@ -8,7 +8,7 @@ export const onRequestGet = ({request, env}) => {
   const go = new URL('https://github.com/login/oauth/authorize');
   go.searchParams.set('client_id', env.GITHUB_CLIENT_ID);
   go.searchParams.set('redirect_uri', url.origin + '/api/callback');
-  go.searchParams.set('scope', 'repo,user');
+  go.searchParams.set('scope', 'repo');
   go.searchParams.set('state', state);
   return new Response(null, {status: 302, headers: {
     location: go.toString(),

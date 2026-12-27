@@ -2,7 +2,7 @@
 // Tout arrive chez le fondateur (/admin › Membres et équipe). Rien n'est publié ni transmis à un jeune sans sa décision.
 // POST /api/participer {type: 'mentor' | 'temoignage' | 'opportunite', langue, …champs du formulaire}
 
-import {json, ensure, readBody, now, today, sha, clean, cleanLong, validEmail, notify, logJ} from './_base.js';
+import {json, ensure, readBody, now, empreinteVisiteur, clean, cleanLong, validEmail, notify, logJ} from './_base.js';
 import {lireTel} from './compte/_identifiants.js';
 
 const LANGUES = ['fr', 'en', 'ar', 'pt'], GENRES = ['bourse', 'stage', 'emploi', 'jeunes', 'concours', 'formation', 'evenement', 'autre'], AIDES = ['dossier', 'bourse', 'orientation', 'entretien', 'emploi', 'projet'], DISPOS = ['1-2', '3-5', '5+'];
@@ -41,7 +41,7 @@ export async function onRequestPost({request, env}) {
     else { const e = clean(b.email, 254).toLowerCase(); email = validEmail(e) ? e : null; }
     if (!email && !telephone) return json({erreur: 'contact'}, 400);
   }
-  const visiteur = await sha((request.headers.get('cf-connecting-ip') || '') + '|' + today());
+  const visiteur = await empreinteVisiteur(request, env);
   const n = await env.DB.prepare('SELECT COUNT(*) AS n FROM participations WHERE visiteur = ?').bind(visiteur).first();
   if ((n && n.n) >= 10) return json({erreur: 'trop'}, 429);
   await env.DB.prepare('INSERT INTO participations (type, donnees, email, telephone, langue, visiteur, cree_le) VALUES (?, ?, ?, ?, ?, ?, ?)')
