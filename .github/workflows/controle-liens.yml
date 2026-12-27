@@ -1,4 +1,4 @@
-# Contrôle des liens des bourses, chaque matin.
+# Contrôle des liens du site, chaque matin.
 # Le robot ouvre les liens et range la liste de ceux qui ne marchent plus dans la branche « etat-liens ».
 # Il ne modifie jamais le site. L'espace fondateur (page « Liens à réparer ») lit cette liste.
 name: Contrôle des liens
@@ -7,9 +7,13 @@ on:
   schedule:
     - cron: '20 5 * * *' # tous les jours à 5 h 20 UTC (6 h 20 à Yaoundé et N'Djamena)
   workflow_dispatch: {}
-  push: # et juste après chaque correction des bourses
-    branches: [main]
-    paths: ['data/bourses.json', 'outils/controle-liens.py', '.github/workflows/controle-liens.yml']
+  push: # et juste après chaque correction des contenus
+    branches: [main, jojo-tout]
+    paths: ['data/*.json', 'outils/controle-liens.py', '.github/workflows/controle-liens.yml']
+
+concurrency:
+  group: liens-${{ github.ref_name }}
+  cancel-in-progress: true
 
 permissions:
   contents: write
@@ -17,7 +21,7 @@ permissions:
 jobs:
   controler:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - name: Ouvrir chaque lien
@@ -28,4 +32,4 @@ jobs:
           git init -q -b etat-liens
           git config user.name "Robot des liens" && git config user.email "actions@users.noreply.github.com"
           git add liens.json && git commit -qm "[CF-Pages-Skip] Contrôle des liens du $(date -u +%d/%m/%Y)"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" etat-liens
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" etat-liens:etat-liens-essai
