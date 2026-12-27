@@ -198,8 +198,11 @@ body.lite .syx-tem figcaption img.ph{display:none}
     const fs = document.getElementById('al-int'); const fsBox = fs && fs.closest('fieldset');
     if (fsBox && DOMS_.length) fsBox.insertAdjacentHTML('afterend', `<fieldset><legend>${both('Mes domaines (bourses)', 'My fields (scholarships)')}</legend><div id="al-dom">${DOMS_.map(k => `<label><input type="checkbox" name="domaines" value="${k}"${(p.domaines || []).includes(k) ? ' checked' : ''}> ${both(esc(B.DOMS[k][0]), esc(B.DOMS[k][1]))}</label>`).join('')}</div><p class="muted" style="margin:4px 0 0;font-size:13px">${both('Ne cochez rien pour tous les domaines.', 'Tick nothing for all fields.')}</p></fieldset>`);
     if (p.contact && p.canal !== 'whatsapp' && !mail.value) mail.value = p.contact;
-    // Chaîne WhatsApp de SYX Africa, quand elle existe
-    if (SITE.chaine && !document.getElementById('syx-chaine')) {
+  };
+  // Chaîne WhatsApp de SYX Africa, quand elle existe : le lien arrive après le formulaire, d'où une fonction à part
+  const drawChaine = () => {
+    const f = document.getElementById('alf');
+    if (f && SITE.chaine && !document.getElementById('syx-chaine')) {
       const pr = f.parentNode.querySelector('.prose'); if (pr) pr.insertAdjacentHTML('afterbegin', `<p id="syx-chaine"><a class="btn syx-wa-btn" href="${esc(SITE.chaine)}" target="_blank" rel="noopener">${B.WA_ICON}${both('Suivre la chaîne WhatsApp', 'Follow the WhatsApp channel')}</a></p>`);
     }
   };
@@ -284,11 +287,11 @@ body.lite .syx-tem figcaption img.ph{display:none}
   /* ---------- réglages du site (numéro et chaîne WhatsApp) ---------- */
   if (hosted) fetch('data/site.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).then(j => {
     if (!j) return; SITE.wa = String(j.whatsapp_numero || '').replace(/[^\d]/g, ''); SITE.chaine = /^https:\/\//.test(j.whatsapp_chaine || '') ? j.whatsapp_chaine : '';
-    enhanceForm();
+    enhanceForm(); drawChaine();
   }).catch(() => {});
 
   /* ---------- mise à jour des blocs ---------- */
-  const refresh = () => { try { drawFor(); } catch (e) {} try { drawTemHome(); } catch (e) {} try { enhanceForm(); } catch (e) {} try { drawFootApp(); } catch (e) {} };
+  const refresh = () => { try { drawFor(); } catch (e) {} try { drawTemHome(); } catch (e) {} try { enhanceForm(); drawChaine(); } catch (e) {} try { drawFootApp(); } catch (e) {} };
   const lb = document.getElementById('lang'); if (lb) lb.addEventListener('click', () => setTimeout(() => { refresh(); const m = location.hash.match(/^#([a-z]+)\/([a-z0-9-]+)$/); if (m && document.querySelector('.syx-pop')) { const it = findItem(m[1], m[2]); if (it) pop(m[1], it); } }, 30));
   refresh();
   if (/^#[a-z]+\/[a-z0-9-]+$/.test(location.hash)) B.route();

@@ -138,7 +138,7 @@ async function image(env, origin, cle) {
   return SITE + '/img/' + cle + '.jpg';
 }
 
-function page({en, parts, rub, titre, desc, fil, corps, img, donnees = [], absente}) {
+function page({en, parts, rub, titre, desc, fil, corps, img, donnees = [], absente, reseaux = []}) {
   const ici = chemin(en, ...parts), fr = SITE + chemin(false, ...parts), ang = SITE + chemin(true, ...parts), T = a => a[+en];
   const pistes = [[en ? 'Home' : 'Accueil', '/' + (en ? '?lang=en' : '')], ...fil];
   const ld = absente ? [] : [{'@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: pistes.map(([n, u], i) => ({'@type': 'ListItem', position: i + 1, name: n, item: SITE + u}))}, ...donnees];
@@ -154,7 +154,7 @@ function page({en, parts, rub, titre, desc, fil, corps, img, donnees = [], absen
 <nav class="m" aria-label="${en ? 'Sections' : 'Rubriques'}"><div class="w">${Object.keys(RUB).map(k => `<a href="${chemin(en, k)}"${k === rub ? ' aria-current="page"' : ''}>${esc(T(RUB[k].nom))}</a>`).join('')}</div></nav>
 <main class="w"><p class="fil">${pistes.map(([n, u], i) => i === pistes.length - 1 ? esc(n) : `<a href="${esc(u)}">${esc(n)}</a> › `).join('')}</p>
 ${corps}</main>
-<footer><div class="w"><p>${en ? 'SYX Africa lists scholarships, schools, jobs and courses for young Africans. All the information is free, with the link to its source.' : 'SYX Africa réunit bourses, écoles, emplois et formations pour les jeunes d’Afrique. Toutes les informations sont gratuites, avec le lien vers leur source.'}</p><p><a href="${app(en, 'alertes')}">${en ? 'Get alerts' : 'Recevoir les alertes'}</a> · <a href="${chemin(en, PLAN)}">${en ? 'Site map' : 'Plan du site'}</a> · <a href="${app(en, 'contact')}">Contact</a></p></div></footer>
+<footer><div class="w"><p>${en ? 'SYX Africa lists scholarships, schools, jobs and courses for young Africans. All the information is free, with the link to its source.' : 'SYX Africa réunit bourses, écoles, emplois et formations pour les jeunes d’Afrique. Toutes les informations sont gratuites, avec le lien vers leur source.'}</p><p><a href="${app(en, 'alertes')}">${en ? 'Get alerts' : 'Recevoir les alertes'}</a> · <a href="${chemin(en, PLAN)}">${en ? 'Site map' : 'Plan du site'}</a> · <a href="${app(en, 'contact')}">Contact</a></p>${reseaux.length ? `<p>${en ? 'Follow us:' : 'Suivez-nous :'} ${reseaux.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${n}</a>`).join(' · ')}</p>` : ''}</div></footer>
 ${absente ? '' : compteur(parts[0], en)}</body></html>`;
 }
 
@@ -267,16 +267,21 @@ const reponse = (request, html, status) => {
 };
 
 /* Répond à une adresse. `parts` : les morceaux après la langue, par exemple ['bourses', 'chevening']. */
+/* Réseaux officiels réglés dans data/site.json : même liste que SUIVRE_NOMS dans index.html. Un réseau sans lien n'est pas affiché. */
+const RESEAUX = [['facebook', 'Facebook', 'Facebook'], ['whatsapp_chaine', 'Chaîne WhatsApp', 'WhatsApp channel'], ['telegram', 'Telegram', 'Telegram'], ['linkedin', 'LinkedIn', 'LinkedIn'], ['tiktok', 'TikTok', 'TikTok'], ['instagram', 'Instagram', 'Instagram'], ['youtube', 'YouTube', 'YouTube']];
+const liensReseaux = (site, en) => RESEAUX.map(([k, f, a]) => [en ? a : f, String((site && site[k]) || '').trim()]).filter(([, u]) => /^https:\/\//.test(u));
+
 async function rendre({request, env}, parts, en) {
   const origin = new URL(request.url).origin, rub = parts[0], R = RUB[rub], T = a => a[+en];
-  const absente = async () => reponse(request, page({en, parts: R ? [rub] : [PLAN], rub, absente: true, titre: (en ? 'Page not found' : 'Page introuvable') + ' · SYX Africa', desc: '', fil: [[en ? 'Page not found' : 'Page introuvable', '']],
+  const site = await lire(env, origin, 'site').catch(() => null), reseaux = liensReseaux(site, en), pg = o => page({...o, reseaux});
+  const absente = async () => reponse(request, pg({en, parts: R ? [rub] : [PLAN], rub, absente: true, titre: (en ? 'Page not found' : 'Page introuvable') + ' · SYX Africa', desc: '', fil: [[en ? 'Page not found' : 'Page introuvable', '']],
     corps: `<h1>${en ? 'This page no longer exists' : 'Cette page n’existe plus'}</h1><p class="dek">${en ? 'The listing may have been removed or renamed.' : 'L’annonce a peut-être été retirée ou renommée.'}</p><div class="ac"><a class="bt" href="${R ? chemin(en, rub) : chemin(en, PLAN)}">${R ? esc(T(R.h1)) : en ? 'See all sections' : 'Voir toutes les rubriques'}</a></div>`}), 404);
 
   if (rub === PLAN && parts.length === 1) {
     const bs = fiches('bourses', await lire(env, origin, 'bourses')), cs = fiches('concours', await lire(env, origin, 'concours'));
     const col = (k, l) => `<h2>${esc(T(RUB[k].nom))} (${l.length})</h2><ul class="cp">${l.map(o => `<li><a href="${chemin(en, k, o.slug)}">${esc(nomDe(o.x, en))}</a></li>`).join('')}</ul>`;
     const nom = en ? 'Site map' : 'Plan du site';
-    return reponse(request, page({en, parts, titre: nom + ' · SYX Africa', desc: en ? 'All the sections, scholarships and competitions on SYX Africa.' : 'Toutes les rubriques, les bourses et les concours de SYX Africa.', img: await image(env, origin, 'partage'), fil: [[nom, chemin(en, PLAN)]],
+    return reponse(request, pg({en, parts, titre: nom + ' · SYX Africa', desc: en ? 'All the sections, scholarships and competitions on SYX Africa.' : 'Toutes les rubriques, les bourses et les concours de SYX Africa.', img: await image(env, origin, 'partage'), fil: [[nom, chemin(en, PLAN)]],
       corps: `<h1>${nom}</h1><h2>${en ? 'Sections' : 'Rubriques'}</h2><ul class="cp">${Object.keys(RUB).map(k => `<li><a href="${chemin(en, k)}">${esc(T(RUB[k].nom))}</a></li>`).join('')}</ul>${col('bourses', bs)}${col('concours', cs)}`}), 200);
   }
   if (!R || parts.length > 2 || (parts.length === 2 && !R.fiches)) return absente();
@@ -286,10 +291,10 @@ async function rendre({request, env}, parts, en) {
     const toutes = fiches(rub, d[0]), o = toutes.find(p => p.slug === parts[1]);
     if (!o) return absente();
     const f = fiche(rub, o, toutes, en);
-    return reponse(request, page({en, parts, rub, img, titre: f.titre, desc: f.desc, corps: f.corps, fil: [piste, [nomDe(o.x, en), chemin(en, rub, o.slug)]]}), 200);
+    return reponse(request, pg({en, parts, rub, img, titre: f.titre, desc: f.desc, corps: f.corps, fil: [piste, [nomDe(o.x, en), chemin(en, rub, o.slug)]]}), 200);
   }
   const donnees = R.fiches ? [{'@context': 'https://schema.org', '@type': 'ItemList', itemListElement: trier(rub, fiches(rub, d[0]), en).map((o, i) => ({'@type': 'ListItem', position: i + 1, url: SITE + chemin(en, rub, o.slug)}))}] : [];
-  return reponse(request, page({en, parts, rub, img, donnees, titre: T(R.h1) + ' · SYX Africa', desc: cut(T(R.dek), 158), fil: [piste],
+  return reponse(request, pg({en, parts, rub, img, donnees, titre: T(R.h1) + ' · SYX Africa', desc: cut(T(R.dek), 158), fil: [piste],
     corps: `<h1>${esc(T(R.h1))}</h1><p class="dek">${esc(T(R.dek))}</p><div class="ac"><a class="bt" href="${app(en, rub)}">${en ? 'Search and filter on SYX Africa' : 'Chercher et filtrer sur SYX Africa'}</a><a class="bt g" href="${app(en, 'alertes')}">${en ? 'Get alerts' : 'Recevoir les alertes'}</a></div>${LISTES[rub](d, en)}`}), 200);
 }
 

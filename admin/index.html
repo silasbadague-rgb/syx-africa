@@ -1075,7 +1075,7 @@ function render(D) {
       ['gagnants', 'Lettres et CV gagnants', 'i-trophy', L(D, 'gagnants').length, 'Documents anonymisés, avec accord écrit.'],
       ['sponsors', 'Sponsors et partenaires', 'i-trophy', ((D.sponsors && D.sponsors.liste) || []).filter(x => x.actif !== false && (!x.fin || x.fin >= todayIso)).length, 'Logos, liens, niveaux et dates de fin. Offres de la page « Devenir sponsor ».'],
       ['premium', 'Abonnement Premium', 'i-gear', null, `Formules, prix et paiement. Mode actuel : ${({preinscription: 'préinscription, aucun paiement', lien: 'lien de paiement', manuel: 'numéro marchand'})[(D.premium && D.premium.paiement && D.premium.paiement.mode) || 'preinscription'] || 'préinscription'}.`],
-      ['site', 'Réglages du site', 'i-gear', null, 'Date de mise à jour, barème des ambassadeurs.']]]
+      ['site', 'Réglages du site', 'i-gear', null, 'Liens Facebook, WhatsApp, Telegram, LinkedIn, TikTok, Instagram et YouTube, date de mise à jour, barème des ambassadeurs.']]]
   ];
   $('#cgroups').innerHTML = G.map(([g, xs]) => `<div class="cgrp"><h3>${g}</h3><div class="cgrid">${xs.map(([c, l, ic, n, d, f]) => `
     <div class="card cc"><div class="top"><span class="ic">${ico(ic)}</span><b>${l}</b>${n == null ? '' : `<span class="n">${nf(n)}</span>`}</div><p>${d}</p>
