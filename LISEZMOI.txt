@@ -221,3 +221,9 @@ Tout passe par vous, dans /admin › Membres et équipe › Propositions à vali
 Les demandes « À la une » et le formulaire « Devenir sponsor » entrent aussi dans votre suivi des partenaires (/admin › Partenaires), et vous recevez un e-mail.
 Les formules et les prix « À la une » sont dans data/entreprises.json.
 Fichiers : entreprises/index.html (l'espace), entreprises.js (page Organisations, encarts « À la une », formulaire sponsor), functions/api/organisation/ (le serveur).
+
+Sécurité : règles à garder
+--------------------------
+  Les en-têtes de sécurité sont dans _headers (fichiers du site) et functions/_securite.js (pages fabriquées) : garder les mêmes valeurs dans les deux. Si une page doit un jour lire un autre site, ajouter son adresse à « connect-src » dans les deux fichiers, sinon le navigateur bloque l'appel.
+  Les bibliothèques PDF sont dans lib/ avec leur numéro de version, et l'éditeur de /admin/contenus est figé avec une empreinte : ne pas les remplacer par une adresse extérieure sans version.
+  Réglages facultatifs dans Cloudflare : AI_MAX_TOTAL (questions à l'assistant par jour pour tout le site, 500 par défaut) et VOICE_MAX_TOTAL (dictées par jour, 500 par défaut).
