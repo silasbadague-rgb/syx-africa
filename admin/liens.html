@@ -33,9 +33,9 @@ li b{display:block}li .url{overflow-wrap:anywhere;font-size:14px}
 <div class="w">
  <p class="muted"><a href="./">← Administration</a></p>
  <h1>Liens à réparer</h1>
- <p class="muted">Chaque matin vers 6 h 20 (heure de Yaoundé), un robot ouvre les liens des bourses affichées sur le site. Il ne modifie rien : il vous montre seulement ce qui ne marche plus.</p>
+ <p class="muted">Chaque matin vers 6 h 20 (heure de Yaoundé), Jojo, le robot, ouvre les liens des bourses affichées sur le site. Il ne modifie rien : il vous montre seulement ce qui ne marche plus.</p>
  <div class="robot">
-  <svg viewBox="0 0 124 146" role="img" aria-label="Le robot des liens vous salue">
+  <svg viewBox="0 0 124 146" role="img" aria-label="Jojo, le robot des liens, vous salue">
    <path d="M60 20V9" stroke="#102653" stroke-width="4" stroke-linecap="round"/><circle cx="60" cy="7" r="6" fill="#e0a526"/>
    <rect x="22" y="20" width="76" height="54" rx="17" fill="#102653"/><rect x="30" y="28" width="60" height="38" rx="11" fill="#eaf1fb"/>
    <g class="yeux" fill="#102653"><circle cx="47" cy="45" r="5"/><circle cx="73" cy="45" r="5"/></g>
@@ -47,7 +47,7 @@ li b{display:block}li .url{overflow-wrap:anywhere;font-size:14px}
    <g fill="none" stroke="#fff" stroke-width="4"><rect x="44" y="106" width="18" height="11" rx="5.5"/><rect x="58" y="106" width="18" height="11" rx="5.5"/></g>
    <path d="M46 127v12M74 127v12" stroke="#102653" stroke-width="9" stroke-linecap="round"/>
   </svg>
-  <p class="bulle" role="status"><b id="salut">Bonjour Silas !</b><span id="dit">Je regarde ma liste…</span></p>
+  <p class="bulle" role="status"><b id="salut">Bonjour Silas, c'est Jojo !</b><span id="dit">Je regarde ma liste…</span></p>
  </div>
  <p class="card" id="st" role="status">Chargement…</p>
  <div id="out" hidden>
@@ -56,7 +56,7 @@ li b{display:block}li .url{overflow-wrap:anywhere;font-size:14px}
   <h2>À réparer</h2>
   <div class="card" id="ko"></div>
   <h2>À ouvrir vous-même</h2>
-  <p class="muted">Le robot n'a pas pu entrer sur ces sites. Souvent la page marche bien : certains sites refusent les robots ou répondent lentement. Touchez le lien pour voir. Les dates les plus proches sont en premier.</p>
+  <p class="muted">Jojo n'a pas pu entrer sur ces sites. Souvent la page marche bien : certains sites refusent les robots ou répondent lentement. Touchez le lien pour voir. Les dates les plus proches sont en premier.</p>
   <div class="card" id="ver"></div>
  </div>
 </div>
@@ -66,11 +66,11 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const jour = d => new Date(d + 'T12:00:00').toLocaleDateString('fr-FR', {day: 'numeric', month: 'long', year: 'numeric'});
 const fiche = f => esc(f.nom) + (f.date_limite ? `, clôture le ${jour(f.date_limite)}` : '');
 const liste = (l, vide) => l.length ? '<ul>' + l.map(p => `<li>${[...new Set(p.fiches.map(fiche))].map(t => `<b>${t}</b>`).join('')}<a class="url" href="${/^https?:/.test(p.url) ? esc(p.url) : '#'}" target="_blank" rel="noopener noreferrer">${esc(p.url)}</a><p class="muted">${esc([...new Set(p.fiches.map(f => f.ou))].join(', '))} : ${esc(p.raison)}</p></li>`).join('') + '</ul>' : `<p class="ok">${vide}</p>`;
-const h = new Date().getHours(); if (h >= 18 || h < 4) $('#salut').textContent = 'Bonsoir Silas !';
+const h = new Date().getHours(); if (h >= 18 || h < 4) $('#salut').textContent = 'Bonsoir Silas, c\'est Jojo !';
 fetch('https://raw.githubusercontent.com/silasbadague-rgb/syx-africa/etat-liens/liens.json?x=' + Date.now()).then(r => { if (!r.ok) throw 0; return r.json(); }).then(j => {
   const ko = j.pannes.filter(p => p.etat !== 'verifier'), ver = j.pannes.filter(p => p.etat === 'verifier'), d = new Date(j.controle_le);
   $('#n-ok').textContent = j.ok; $('#n-ko').textContent = ko.length; $('#n-ver').textContent = ver.length;
-  $('#quand').textContent = `Dernier passage du robot : ${d.toLocaleDateString('fr-FR', {weekday: 'long', day: 'numeric', month: 'long'})} à ${d.toLocaleTimeString('fr-FR', {hour: '2-digit', minute: '2-digit'})}.` + (Date.now() - d > 2 * 864e5 ? ' Attention : le robot n\'est pas passé depuis plus de deux jours.' : '');
+  $('#quand').textContent = `Dernier passage de Jojo : ${d.toLocaleDateString('fr-FR', {weekday: 'long', day: 'numeric', month: 'long'})} à ${d.toLocaleTimeString('fr-FR', {hour: '2-digit', minute: '2-digit'})}.` + (Date.now() - d > 2 * 864e5 ? ' Attention : Jojo n\'est pas passé depuis plus de deux jours.' : '');
   $('#dit').textContent = (ko.length ? `J'ai contrôlé ${j.total} liens. ${ko.length > 1 ? ko.length + ' sont cassés' : 'Un seul est cassé'}, regardez plus bas.` : `J'ai contrôlé ${j.total} liens et je n'en ai trouvé aucun de cassé.`) + (ver.length ? ` ${ver.length} site${ver.length > 1 ? 's ne m\'ont' : ' ne m\'a'} pas laissé entrer.` : '');
   if (ko.length) $('#bouche').setAttribute('d', 'M51 57h18');
   $('#ko').innerHTML = liste(ko, 'Rien à réparer.'); $('#ver').innerHTML = liste(ver, 'Aucun lien à vérifier.');
