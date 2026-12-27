@@ -7,6 +7,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%230b3a78'/><g transform='translate(22 22) scale(.56)'><path d='M6 94 78 22' stroke='%23ffffff' stroke-width='17' fill='none'/><path d='M58 6h36v36z' fill='%23ffffff'/><path d='M8 8 38 40M58 62 92 94' stroke='%23ffffff' stroke-width='17' fill='none'/></g></svg>">
 <meta name="claude:search" content="Portail bilingue français-anglais d'opportunités pour les jeunes africains : bourses d'études, écoles, stages et emplois, formations gratuites, concours, entrepreneuriat, agriculture et guides pratiques. On cherche, on filtre les listes et on pose ses questions à un assistant. Mise en page éditoriale de magazine, bandeau jaune soleil, listes à filets et illustration de savane. Ressemble à un site de bourses ou à un portail jeunesse.">
 <meta name="description" content="Bourses, emplois, formations gratuites et concours pour les jeunes d'Afrique, avec la source de chaque information. Scholarships, jobs, free courses and competitions for young Africans.">
+<link rel="canonical" href="https://syxafrica.com/">
 <meta name="theme-color" content="#0b3a78">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="SYX Africa">
@@ -5427,7 +5428,7 @@ const drawFoot = () => {
   $('#ft-exp').innerHTML = li(FOOTX.explore);
   $('#ft-tools').innerHTML = `<li><a href="#aide" data-tour="1">${lang === 'en' ? 'Guided tour' : 'Visite guidée'}</a></li>` + li(FOOTX.tools);
   $('#ft-about').innerHTML = li(FOOTX.about) + `<li><a href="https://www.linkedin.com/in/silas-badague-yingmon-231181331" target="_blank" rel="noopener">LinkedIn</a></li>` + (TELEGRAM ? `<li><a href="${esc(TELEGRAM)}" target="_blank" rel="noopener">Telegram</a></li>` : `<li class="soon">${lang === 'en' ? 'Telegram channel, coming soon' : 'Chaîne Telegram, bientôt'}</li>`);
-  $('#ft-legal').innerHTML = ['confidentialite', 'conditions', 'verification'].map(id => `<a href="#${id}">${esc(pname(id))}</a>`).join('');
+  $('#ft-legal').innerHTML = ['confidentialite', 'conditions', 'verification'].map(id => `<a href="#${id}">${esc(pname(id))}</a>`).join('') + (lang === 'en' ? '<a href="/en/plan-du-site">Site map</a>' : '<a href="/plan-du-site">Plan du site</a>');
 };
 
 /* Dernière mise à jour du site : la date la plus récente portée par les contenus (offres, agriculture, actualités, pays vérifiés
