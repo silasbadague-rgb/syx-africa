@@ -13,11 +13,9 @@
 //  supprimer     supprimer définitivement un ou plusieurs comptes (membre, organisation, ambassadeur) et tout ce qui s'y rattache
 
 import {ensureOrg} from '../organisation/_org.js';
-import {json, ensure, adminCheck, readBody, now, clean, randCode, sendMail, rubriques, CORRECTIONS, canPublish, publishChange, applyProposal, logJ, POSTES, siteUrl, salut, nomComplet, cleanLong, cleanItem, missingFields} from '../_base.js';
+import {json, ensure, adminCheck, readBody, now, clean, randCode, sendMail, rubriques, CORRECTIONS, canPublish, publishChange, applyProposal, logJ, POSTES, siteUrl, salut, nomComplet, cleanLong} from '../_base.js';
 import {lettre} from '../_mail.js';
 
-// Rubriques où le fondateur peut publier une opportunité proposée par un visiteur
-const RUB_OPP = ['bourses', 'offres', 'concours', 'formations', 'evenements'];
 const ROLES = ['contributeur', 'gestionnaire'];
 // Accès donné automatiquement à chaque ambassadeur accepté : les fiches de son pays, en mode validation
 export const AMB_RUBRIQUES = ['evenements', 'ecoles'];
@@ -370,21 +368,6 @@ export async function onRequestPost({request, env}) {
         try {
           const url = await publishChange(env, 'data/temoignages.json', x => { if (!Array.isArray(x.liste)) x.liste = []; x.liste.unshift(fiche); }, 'Témoignages : parcours vérifié et validé par le fondateur');
           await statut('publie'); await J('Témoignage publié', fiche.prenom);
-          return json({ok: true, url});
-        } catch (e) { return json({erreur: 'publication', detail: e.message}, 502); }
-      }
-      if (p.type === 'opportunite' && b.decision === 'publier') {
-        // La fiche préremplie depuis l'envoi, relue et complétée par le fondateur, devient une offre de la rubrique choisie
-        if (b.verifie !== true) return json({erreur: 'a-verifier', detail: 'cochez d\'abord la vérification de la source officielle'}, 400);
-        const R = RUB_OPP.includes(b.rubrique) ? (await rubriques(env, request))[b.rubrique] : null;
-        if (!R) return json({erreur: 'rubrique'}, 400);
-        const fiche = cleanItem(R.fields, b.fiche), manque = missingFields(R.fields, fiche);
-        if (manque.length) return json({erreur: 'champs', detail: 'à remplir : ' + manque.join(', ')}, 400);
-        if (fiche.lien && !/^https?:\/\/[^\s"'<>]+$/i.test(fiche.lien)) return json({erreur: 'lien', detail: 'le lien officiel doit commencer par https://'}, 400);
-        if (!canPublish(env)) return json({erreur: 'sans-github'}, 503);
-        try {
-          const url = await publishChange(env, R.file, x => { if (!Array.isArray(x.liste)) throw new Error('liste absente'); if (fiche.lien && x.liste.some(y => y.lien === fiche.lien)) throw new Error('une offre avec ce lien existe déjà dans cette rubrique'); x.liste.unshift(fiche); }, `${R.label} : opportunité proposée par un visiteur, validée par le fondateur`);
-          await statut('publie'); await J('Opportunité publiée', `${R.label} · ${nom}`);
           return json({ok: true, url});
         } catch (e) { return json({erreur: 'publication', detail: e.message}, 502); }
       }
