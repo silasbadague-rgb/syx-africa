@@ -1,0 +1,2751 @@
+{
+ "controle_le": "2026-12-27T21:20:48+00:00",
+ "total": 1073,
+ "ok": 907,
+ "rubriques": [
+  {
+   "nom": "Bourses",
+   "total": 140,
+   "a_reparer": 0
+  },
+  {
+   "nom": "Stages et emplois",
+   "total": 168,
+   "a_reparer": 5
+  },
+  {
+   "nom": "Concours",
+   "total": 42,
+   "a_reparer": 2
+  },
+  {
+   "nom": "Écoles",
+   "total": 495,
+   "a_reparer": 16
+  },
+  {
+   "nom": "Formations",
+   "total": 43,
+   "a_reparer": 1
+  },
+  {
+   "nom": "Agriculture",
+   "total": 31,
+   "a_reparer": 2
+  },
+  {
+   "nom": "Agenda",
+   "total": 47,
+   "a_reparer": 0
+  },
+  {
+   "nom": "Filières",
+   "total": 133,
+   "a_reparer": 3
+  }
+ ],
+ "pannes": [
+  {
+   "url": "https://www.concours.administrationpenitentiaire.sn",
+   "etat": "mort",
+   "raison": "Adresse du site inconnue",
+   "arrivee": "https://www.concours.administrationpenitentiaire.sn",
+   "fiches": [
+    {
+     "rubrique": "Concours",
+     "nom": "Concours de l'administration pénitentiaire du Sénégal (ENAP)",
+     "ou": "Lien principal",
+     "date_limite": "2027-01-04"
+    }
+   ]
+  },
+  {
+   "url": "https://emploi.fnecm.org/offre/NET-OE-2026-009408",
+   "etat": "mort",
+   "raison": "Page introuvable (erreur 404)",
+   "arrivee": "https://emploi.fnecm.org/offre/NET-OE-2026-009408",
+   "fiches": [
+    {
+     "rubrique": "Stages et emplois",
+     "nom": "Cadre gestionnaire des ressources humaines",
+     "ou": "Lien principal",
+     "date_limite": "2027-01-30"
+    }
+   ]
+  },
+  {
+   "url": "https://jobs.unicef.org/en-us/filter/?search-keyword=&work-type=internship",
+   "etat": "mort",
+   "raison": "Page introuvable (erreur 404)",
+   "arrivee": "https://jobs.unicef.org/en-us/filter/?search-keyword=&work-type=internship",
+   "fiches": [
+    {
+     "rubrique": "Stages et emplois",
+     "nom": "Stages de l'UNICEF",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://au.int/careers",
+   "etat": "mort",
+   "raison": "Page introuvable (erreur 404)",
+   "arrivee": "https://au.int/careers",
+   "fiches": [
+    {
+     "rubrique": "Stages et emplois",
+     "nom": "Union africaine",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://www.imf.org/en/About/Recruitment",
+   "etat": "mort",
+   "raison": "Page introuvable (erreur 404)",
+   "arrivee": "https://www.imf.org/en/About/Recruitment",
+   "fiches": [
+    {
+     "rubrique": "Stages et emplois",
+     "nom": "Stages au FMI et à la Banque mondiale",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://careers.standardbank.com/sbg/standard-bank-group/careers/early-careers/graduate-programmes",
+   "etat": "mort",
+   "raison": "Page introuvable (erreur 404)",
+   "arrivee": "https://careers.standardbank.com/sbg/standard-bank-group/careers/early-careers/graduate-programmes",
+   "fiches": [
+    {
+     "rubrique": "Stages et emplois",
+     "nom": "Standard Bank, programmes jeunes diplômés",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://poesam.orange.com/en/news/look-out-entrepreneurs-osvp-is-back/",
+   "etat": "mort",
+   "raison": "Page introuvable (erreur 404)",
+   "arrivee": "https://poesam.orange.com/en/news/look-out-entrepreneurs-osvp-is-back/",
+   "fiches": [
+    {
+     "rubrique": "Concours",
+     "nom": "Prix Orange de l'Entrepreneur Social (POESAM)",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://uniba.cm/documents/UBa%20Student%20Guide.pdf",
+   "etat": "mort",
+   "raison": "Page introuvable (erreur 404)",
+   "arrivee": "https://uniba.cm/documents/UBa%20Student%20Guide.pdf",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "UBa, University of Bamenda",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://www.enam.cm",
+   "etat": "mort",
+   "raison": "Page introuvable (erreur 404)",
+   "arrivee": "https://www.enam.cm",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "ENAM, École Nationale d'Administration et de Magistrature",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "ENAM, École Nationale d'Administration et de Magistrature",
+     "ou": "Page des admissions",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://univ-segou.ml",
+   "etat": "mort",
+   "raison": "Adresse du site inconnue",
+   "arrivee": "https://univ-segou.ml",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "US, Université de Ségou",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://v3.uidt.sn/inscription/",
+   "etat": "mort",
+   "raison": "Page introuvable (erreur 404)",
+   "arrivee": "https://v3.uidt.sn/inscription/",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "UIDT, Université Iba Der Thiam de Thiès",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://univuob.org",
+   "etat": "mort",
+   "raison": "Adresse du site inconnue",
+   "arrivee": "https://univuob.org",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "UOB, Université Omar Bongo",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "UOB, Université Omar Bongo",
+     "ou": "Page des admissions",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://www.univ-antananarivo.mg",
+   "etat": "mort",
+   "raison": "Adresse du site inconnue",
+   "arrivee": "https://www.univ-antananarivo.mg",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "UA, Université d'Antananarivo",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://www.univ-antananarivo.mg/Admission-Inscription",
+   "etat": "mort",
+   "raison": "Adresse du site inconnue",
+   "arrivee": "https://www.univ-antananarivo.mg/Admission-Inscription",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "UA, Université d'Antananarivo",
+     "ou": "Page des admissions",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "UA, Université d'Antananarivo",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "http://e-soratra.univ-antananarivo.mg/inscription",
+   "etat": "mort",
+   "raison": "Adresse du site inconnue",
+   "arrivee": "http://e-soratra.univ-antananarivo.mg/inscription",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "UA, Université d'Antananarivo",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://um6p.ma/fr/inscription/candidature",
+   "etat": "mort",
+   "raison": "Page introuvable (erreur 404)",
+   "arrivee": "https://um6p.ma/fr/inscription/candidature",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "UM6P, Université Mohammed VI Polytechnique",
+     "ou": "Page des admissions",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "UM6P, Université Mohammed VI Polytechnique",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://um6p.ma/fr/education/bourses-d-etudes",
+   "etat": "mort",
+   "raison": "Page introuvable (erreur 404)",
+   "arrivee": "https://um6p.ma/fr/education/bourses-d-etudes",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "UM6P, Université Mohammed VI Polytechnique",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://www.um6p.ma/fr/programme-mastercard-foundation-lum6p",
+   "etat": "mort",
+   "raison": "Page introuvable (erreur 404)",
+   "arrivee": "https://www.um6p.ma/fr/programme-mastercard-foundation-lum6p",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "UM6P, Université Mohammed VI Polytechnique",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://aau.edu.et/oerpc/?p=764",
+   "etat": "mort",
+   "raison": "Page introuvable (erreur 404)",
+   "arrivee": "https://aau.edu.et/oerpc/?p=764",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "AAU, Addis Ababa University",
+     "ou": "Page des admissions",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "AAU, Addis Ababa University",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://www.must.ac.mw",
+   "etat": "mort",
+   "raison": "Adresse du site inconnue",
+   "arrivee": "https://www.must.ac.mw",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "MUST, Malawi University of Science and Technology",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://songhai.org/iv-who-is-elligible-for-songhai-training/",
+   "etat": "mort",
+   "raison": "Page introuvable (erreur 404)",
+   "arrivee": "https://songhai.org/iv-who-is-elligible-for-songhai-training/",
+   "fiches": [
+    {
+     "rubrique": "Agriculture",
+     "nom": "Formations agricoles du Centre Songhaï",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://www.iita.org/partnerships/training/programs/",
+   "etat": "mort",
+   "raison": "Page introuvable (erreur 404)",
+   "arrivee": "https://www.iita.org/partnerships/training/programs/",
+   "fiches": [
+    {
+     "rubrique": "Agriculture",
+     "nom": "Stages et recherche de fin d'études à l'IITA",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://languagecareers.un.org/",
+   "etat": "mort",
+   "raison": "Adresse du site inconnue",
+   "arrivee": "https://languagecareers.un.org/",
+   "fiches": [
+    {
+     "rubrique": "Filières",
+     "nom": "Langues, lettres et sciences humaines",
+     "ou": "Lien utile",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://aims.ac/",
+   "etat": "mort",
+   "raison": "Adresse du site inconnue",
+   "arrivee": "https://aims.ac/",
+   "fiches": [
+    {
+     "rubrique": "Filières",
+     "nom": "Économie, statistique et mathématiques",
+     "ou": "Lien utile",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://unz.bf/index.php/392-des-communiques-sur-les-inscriptions",
+   "etat": "deplace",
+   "raison": "La page n'existe plus : le lien renvoie à l'accueil du site",
+   "arrivee": "https://site.unz.bf/",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "UNZ, Université Norbert Zongo",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://usta.bf/wp-content/uploads/2025/10/Livret-de-letudiant-de-lUSTA_V2025.pdf",
+   "etat": "deplace",
+   "raison": "La page n'existe plus : le lien renvoie à l'accueil du site",
+   "arrivee": "https://usta-bf.org/",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "USTA, Université Saint Thomas d'Aquin",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://www.diplomatie.gouv.fr/IMG/pdf/CENTRAFRIQUE_22-8-12_cle05d819.pdf",
+   "etat": "deplace",
+   "raison": "La page n'existe plus : le lien renvoie à l'accueil du site",
+   "arrivee": "https://www.diplomatie.gouv.fr/fr",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "ENS, École normale supérieure de Bangui",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "ISDR, Institut supérieur de développement rural",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "IST, Institut supérieur de technologie",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "IUGE, Institut universitaire de gestion des entreprises",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://www.edx.org/school/wageningenx",
+   "etat": "deplace",
+   "raison": "La page n'existe plus : le lien renvoie à l'accueil du site",
+   "arrivee": "https://www.edx.org/",
+   "fiches": [
+    {
+     "rubrique": "Formations",
+     "nom": "WageningenX (edX)",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://www.fao.org/fao-who-codexalimentarius/",
+   "etat": "deplace",
+   "raison": "La page n'existe plus : le lien renvoie à l'accueil du site",
+   "arrivee": "https://codex.fao.org/",
+   "fiches": [
+    {
+     "rubrique": "Filières",
+     "nom": "Agriculture, élevage et agro-industrie",
+     "ou": "Lien utile",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://www.ohchr.org/en/special-procedures/sr-sale-of-children/third-youth-human-rights-challenge",
+   "etat": "verifier",
+   "raison": "Le site refuse le robot ou répond mal (erreur 403)",
+   "arrivee": "https://www.ohchr.org/en/special-procedures/sr-sale-of-children/third-youth-human-rights-challenge",
+   "fiches": [
+    {
+     "rubrique": "Concours",
+     "nom": "Défi de la jeunesse pour les droits humains (ONU)",
+     "ou": "Lien principal",
+     "date_limite": "2026-12-31"
+    },
+    {
+     "rubrique": "Concours",
+     "nom": "Défi de la jeunesse pour les droits humains (ONU)",
+     "ou": "Communiqué",
+     "date_limite": "2026-12-31"
+    }
+   ]
+  },
+  {
+   "url": "https://www.insead.edu/phd/academics-and-research/finance",
+   "etat": "verifier",
+   "raison": "Le site refuse le robot ou répond mal (erreur 403)",
+   "arrivee": "https://www.insead.edu/phd/academics-and-research/finance",
+   "fiches": [
+    {
+     "rubrique": "Bourses",
+     "nom": "Doctorat en finance à l'INSEAD",
+     "ou": "Lien principal",
+     "date_limite": "2027-01-04"
+    },
+    {
+     "rubrique": "Bourses",
+     "nom": "Doctorat en finance à l'INSEAD",
+     "ou": "Preuve de la date limite",
+     "date_limite": "2027-01-04"
+    }
+   ]
+  },
+  {
+   "url": "https://www.sbs.ox.ac.uk/oxford-experience/scholarships-and-funding/afox-graduate-scholarships",
+   "etat": "verifier",
+   "raison": "Le site refuse le robot ou répond mal (erreur 403)",
+   "arrivee": "https://www.sbs.ox.ac.uk/oxford-experience/scholarships-and-funding/afox-graduate-scholarships",
+   "fiches": [
+    {
+     "rubrique": "Bourses",
+     "nom": "Bourses AfOx de la Mastercard Foundation (MBA Oxford)",
+     "ou": "Lien principal",
+     "date_limite": "2027-01-06"
+    },
+    {
+     "rubrique": "Bourses",
+     "nom": "Bourses AfOx de la Mastercard Foundation (MBA Oxford)",
+     "ou": "Preuve de la date limite",
+     "date_limite": "2027-01-06"
+    }
+   ]
+  },
+  {
+   "url": "https://www.ens-lyon.fr/actualite/formation/appel-candidatures-bourses-dexcellence-2027-2028",
+   "etat": "verifier",
+   "raison": "Le site refuse le robot ou répond mal (erreur 403)",
+   "arrivee": "https://www.ens-lyon.fr/actualite/formation/appel-candidatures-bourses-dexcellence-2027-2028",
+   "fiches": [
+    {
+     "rubrique": "Bourses",
+     "nom": "Bourses d'excellence Ampère, ENS de Lyon",
+     "ou": "Lien principal",
+     "date_limite": "2027-01-22"
+    },
+    {
+     "rubrique": "Bourses",
+     "nom": "Bourses d'excellence Ampère, ENS de Lyon",
+     "ou": "Preuve de la date limite",
+     "date_limite": "2027-01-22"
+    }
+   ]
+  },
+  {
+   "url": "https://www.bayer-foundation.com/social-innovation/supporting-women-entrepreneurs",
+   "etat": "verifier",
+   "raison": "Le site refuse le robot ou répond mal (erreur 403)",
+   "arrivee": "https://www.bayer-foundation.com/social-innovation/supporting-women-entrepreneurs",
+   "fiches": [
+    {
+     "rubrique": "Agriculture",
+     "nom": "Prix Bayer Foundation des femmes entrepreneures 2027",
+     "ou": "Lien principal",
+     "date_limite": "2027-01-25"
+    }
+   ]
+  },
+  {
+   "url": "https://www.emm-aces.org/apply/",
+   "etat": "verifier",
+   "raison": "Pas de réponse (RemoteDisconnected)",
+   "arrivee": "https://www.emm-aces.org/apply/",
+   "fiches": [
+    {
+     "rubrique": "Agriculture",
+     "nom": "Master Erasmus Mundus en aquaculture ACES-STAR 2027",
+     "ou": "Lien principal",
+     "date_limite": "2027-01-29"
+    }
+   ]
+  },
+  {
+   "url": "https://help.unhcr.org/rwanda/2026/12/19/applications-open-mastercard-foundation-scholars-program-at-the-university-of-global-health-equity-ughe/",
+   "etat": "verifier",
+   "raison": "Le site refuse le robot ou répond mal (erreur 403)",
+   "arrivee": "https://help.unhcr.org/rwanda/2026/12/19/applications-open-mastercard-foundation-scholars-program-at-the-university-of-global-health-equity-ughe/",
+   "fiches": [
+    {
+     "rubrique": "Bourses",
+     "nom": "Mastercard Foundation Scholars Program, UGHE, master en santé mondiale",
+     "ou": "Preuve de la date limite",
+     "date_limite": "2027-01-31"
+    }
+   ]
+  },
+  {
+   "url": "https://ifdesign.com/en/if-design-student-award",
+   "etat": "verifier",
+   "raison": "Le site refuse le robot ou répond mal (erreur 403)",
+   "arrivee": "https://ifdesign.com/en/if-design-student-award",
+   "fiches": [
+    {
+     "rubrique": "Concours",
+     "nom": "Prix étudiant iF Design 2027",
+     "ou": "Lien principal",
+     "date_limite": "2027-02-03"
+    },
+    {
+     "rubrique": "Concours",
+     "nom": "Prix étudiant iF Design 2027",
+     "ou": "Communiqué",
+     "date_limite": "2027-02-03"
+    }
+   ]
+  },
+  {
+   "url": "https://www.campuschina.org/",
+   "etat": "verifier",
+   "raison": "Le site refuse le robot ou répond mal (erreur 412)",
+   "arrivee": "https://www.campuschina.org/",
+   "fiches": [
+    {
+     "rubrique": "Bourses",
+     "nom": "Chinese Government Scholarship (CSC)",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://www.studyinkorea.go.kr/",
+   "etat": "verifier",
+   "raison": "Pas de réponse (TimeoutError)",
+   "arrivee": "https://www.studyinkorea.go.kr/",
+   "fiches": [
+    {
+     "rubrique": "Bourses",
+     "nom": "Global Korea Scholarship (GKS)",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://exchanges.state.gov/non-us/program/fulbright-foreign-student-program/applying",
+   "etat": "verifier",
+   "raison": "Le site refuse le robot ou répond mal (erreur 403)",
+   "arrivee": "https://exchanges.state.gov/non-us/program/fulbright-foreign-student-program/applying",
+   "fiches": [
+    {
+     "rubrique": "Bourses",
+     "nom": "Fulbright Foreign Student Program",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://fondation-hadamard.fr/en/our-programs/transversal-programs/graduate-program/",
+   "etat": "verifier",
+   "raison": "Pas de réponse (TimeoutError)",
+   "arrivee": "https://fondation-hadamard.fr/en/our-programs/transversal-programs/graduate-program/",
+   "fiches": [
+    {
+     "rubrique": "Bourses",
+     "nom": "Bourses Sophie Germain (Fondation Hadamard)",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://www.parisschoolofeconomics.eu/en/teaching/pse-masters-programs/master-public-policy-and-development/applications",
+   "etat": "verifier",
+   "raison": "Le site refuse le robot ou répond mal (erreur 418)",
+   "arrivee": "https://www.parisschoolofeconomics.eu/en/teaching/pse-masters-programs/master-public-policy-and-development/applications",
+   "fiches": [
+    {
+     "rubrique": "Bourses",
+     "nom": "Bourses d'excellence de l'École d'économie de Paris (PSE)",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://univ-lome.tg",
+   "etat": "verifier",
+   "raison": "Pas de réponse (SSLCertVerificationError)",
+   "arrivee": "https://univ-lome.tg",
+   "fiches": [
+    {
+     "rubrique": "Bourses",
+     "nom": "Bourses et aides de l'État togolais et bourses de coopération",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "UL, Université de Lomé",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://help.unhcr.org/rwanda/2026/07/15/call-for-application-for-dafi-scholarship-programme-for-academic-year-2026-2027/",
+   "etat": "verifier",
+   "raison": "Le site refuse le robot ou répond mal (erreur 403)",
+   "arrivee": "https://help.unhcr.org/rwanda/2026/07/15/call-for-application-for-dafi-scholarship-programme-for-academic-year-2026-2027/",
+   "fiches": [
+    {
+     "rubrique": "Bourses",
+     "nom": "Programme de bourses DAFI (HCR) pour réfugiés",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://idaraty.tn/fr/procedures/obtention-dune-bourse-universitaire-en-tunisie-etranger",
+   "etat": "verifier",
+   "raison": "Le site refuse le robot ou répond mal (erreur 403)",
+   "arrivee": "https://idaraty.tn/fr/procedures/obtention-dune-bourse-universitaire-en-tunisie-etranger",
+   "fiches": [
+    {
+     "rubrique": "Bourses",
+     "nom": "Bourse universitaire tunisienne pour étudiants étrangers",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "Tunisie-public, Universités publiques tunisiennes (accès des étudiants étrangers)",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://www.dfat.gov.au/geo/africa-middle-east/development-assistance-in-sub-saharan-africa/australia-awards-africa",
+   "etat": "verifier",
+   "raison": "Pas de réponse (TimeoutError)",
+   "arrivee": "https://www.dfat.gov.au/geo/africa-middle-east/development-assistance-in-sub-saharan-africa/australia-awards-africa",
+   "fiches": [
+    {
+     "rubrique": "Bourses",
+     "nom": "Australia Awards Africa",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://oasis.dfat.gov.au/",
+   "etat": "verifier",
+   "raison": "Le site refuse le robot ou répond mal (erreur 503)",
+   "arrivee": "https://oasis.dfat.gov.au/",
+   "fiches": [
+    {
+     "rubrique": "Bourses",
+     "nom": "Australia Awards Africa",
+     "ou": "Source des pays",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://www.nsfas.org.za",
+   "etat": "verifier",
+   "raison": "Pas de réponse (SSLCertVerificationError)",
+   "arrivee": "https://www.nsfas.org.za",
+   "fiches": [
+    {
+     "rubrique": "Bourses",
+     "nom": "NSFAS (bourses de l'État sud-africain)",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://www.helb.co.ke",
+   "etat": "verifier",
+   "raison": "Pas de réponse (SSLCertVerificationError)",
+   "arrivee": "https://www.helb.co.ke",
+   "fiches": [
+    {
+     "rubrique": "Bourses",
+     "nom": "HELB, prêts et bourses de l'État kényan",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://www.helsb.gov.zm",
+   "etat": "verifier",
+   "raison": "Pas de réponse (TimeoutError)",
+   "arrivee": "https://www.helsb.gov.zm",
+   "fiches": [
+    {
+     "rubrique": "Bourses",
+     "nom": "HELSB, prêts et bourses de l'État zambien",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://helsb.gov.zm/how-to-apply-loans",
+   "etat": "verifier",
+   "raison": "Pas de réponse (TimeoutError)",
+   "arrivee": "https://helsb.gov.zm/how-to-apply-loans",
+   "fiches": [
+    {
+     "rubrique": "Bourses",
+     "nom": "HELSB, prêts et bourses de l'État zambien",
+     "ou": "Deuxième lien",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://sfmis.heslgb.mw/",
+   "etat": "verifier",
+   "raison": "Pas de réponse (TimeoutError)",
+   "arrivee": "https://sfmis.heslgb.mw/",
+   "fiches": [
+    {
+     "rubrique": "Bourses",
+     "nom": "HESLGB, prêts et bourses de l'État malawite",
+     "ou": "Deuxième lien",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://www.inagbe.gov.ao",
+   "etat": "verifier",
+   "raison": "Pas de réponse (TimeoutError)",
+   "arrivee": "https://www.inagbe.gov.ao",
+   "fiches": [
+    {
+     "rubrique": "Bourses",
+     "nom": "INAGBE, bourses de l'État angolais",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://cs.mak.ac.ug/funding/scholarships/2026/mastercard",
+   "etat": "verifier",
+   "raison": "Pas de réponse (TimeoutError)",
+   "arrivee": "https://cs.mak.ac.ug/funding/scholarships/2026/mastercard",
+   "fiches": [
+    {
+     "rubrique": "Bourses",
+     "nom": "Mastercard Foundation Scholars Program, Université Makerere",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://climatecollaborative.mak.ac.ug/scholarships",
+   "etat": "verifier",
+   "raison": "Pas de réponse (TimeoutError)",
+   "arrivee": "https://climatecollaborative.mak.ac.ug/scholarships",
+   "fiches": [
+    {
+     "rubrique": "Bourses",
+     "nom": "Africa Climate Collaborative, Université Makerere",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/funding/clarendon",
+   "etat": "verifier",
+   "raison": "Le site refuse le robot ou répond mal (erreur 403)",
+   "arrivee": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/funding/clarendon",
+   "fiches": [
+    {
+     "rubrique": "Bourses",
+     "nom": "Bourses Clarendon, Université d'Oxford",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://www.unhcr.org/internships",
+   "etat": "verifier",
+   "raison": "Le site refuse le robot ou répond mal (erreur 403)",
+   "arrivee": "https://www.unhcr.org/internships",
+   "fiches": [
+    {
+     "rubrique": "Stages et emplois",
+     "nom": "Stages du HCR (Agence des Nations unies pour les réfugiés)",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://www.ifad.org/en/internship-programme",
+   "etat": "verifier",
+   "raison": "Le site refuse le robot ou répond mal (erreur 403)",
+   "arrivee": "https://www.ifad.org/en/internship-programme",
+   "fiches": [
+    {
+     "rubrique": "Stages et emplois",
+     "nom": "Programme de stages du FIDA",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Agriculture",
+     "nom": "Programme de stages du FIDA",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://www.unwomen.org/en/about-us/employment/internship-programme",
+   "etat": "verifier",
+   "raison": "Le site refuse le robot ou répond mal (erreur 403)",
+   "arrivee": "https://www.unwomen.org/en/about-us/employment/internship-programme",
+   "fiches": [
+    {
+     "rubrique": "Stages et emplois",
+     "nom": "Stages d'ONU Femmes",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://anapec.ma/accueil/services-aux-chercheurs-demploi/",
+   "etat": "verifier",
+   "raison": "Pas de réponse (TimeoutError)",
+   "arrivee": "https://anapec.ma/accueil/services-aux-chercheurs-demploi/",
+   "fiches": [
+    {
+     "rubrique": "Stages et emplois",
+     "nom": "ANAPEC",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://www.emploi.ci/recherche-jobs-cote-ivoire",
+   "etat": "verifier",
+   "raison": "Le site refuse le robot ou répond mal (erreur 403)",
+   "arrivee": "https://www.emploi.ci/recherche-jobs-cote-ivoire",
+   "fiches": [
+    {
+     "rubrique": "Stages et emplois",
+     "nom": "Emploi.ci",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://www.goafricaonline.com/cm/emploi",
+   "etat": "verifier",
+   "raison": "Le site refuse le robot ou répond mal (erreur 403)",
+   "arrivee": "https://www.goafricaonline.com/cm/emploi",
+   "fiches": [
+    {
+     "rubrique": "Stages et emplois",
+     "nom": "Go Africa Online, emplois au Cameroun",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://bank-of-africa.net/en/work-at-boa/",
+   "etat": "verifier",
+   "raison": "Le site refuse le robot ou répond mal (erreur 500)",
+   "arrivee": "https://bank-of-africa.net/en/work-at-boa/",
+   "fiches": [
+    {
+     "rubrique": "Stages et emplois",
+     "nom": "Bank of Africa",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://www.nestle-cwa.com/en/jobs/students-graduates",
+   "etat": "verifier",
+   "raison": "Le site refuse le robot ou répond mal (erreur 403)",
+   "arrivee": "https://www.nestle-cwa.com/en/jobs/students-graduates",
+   "fiches": [
+    {
+     "rubrique": "Stages et emplois",
+     "nom": "Nestlé Afrique centrale et de l'Ouest",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://law.mak.ac.ug/pre-entry-examination-for-admission-to-the-bachelor-of-laws-for-2026-2027-ay/",
+   "etat": "verifier",
+   "raison": "Pas de réponse (TimeoutError)",
+   "arrivee": "https://law.mak.ac.ug/pre-entry-examination-for-admission-to-the-bachelor-of-laws-for-2026-2027-ay/",
+   "fiches": [
+    {
+     "rubrique": "Concours",
+     "nom": "Examen d'entrée en droit de l'Université Makerere (Ouganda)",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://www.arso-oran.org/ova_dep/continental-essay-competition/",
+   "etat": "verifier",
+   "raison": "Pas de réponse (SSLCertVerificationError)",
+   "arrivee": "https://www.arso-oran.org/ova_dep/continental-essay-competition/",
+   "fiches": [
+    {
+     "rubrique": "Concours",
+     "nom": "Concours continental d'essai de l'ARSO",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Concours",
+     "nom": "Concours continental d'essai de l'ARSO",
+     "ou": "Communiqué",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://www.univ-ndere.cm",
+   "etat": "verifier",
+   "raison": "Pas de réponse (ConnectionRefusedError)",
+   "arrivee": "https://www.univ-ndere.cm",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "UN, Université de Ngaoundéré",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://sekande.univ-maroua.cm",
+   "etat": "verifier",
+   "raison": "Pas de réponse (SSLCertVerificationError)",
+   "arrivee": "https://sekande.univ-maroua.cm",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "UMa, Université de Maroua",
+     "ou": "Page des admissions",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "ENSPM, École Nationale Supérieure Polytechnique de Maroua",
+     "ou": "Page des admissions",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://enspm.univ-maroua.cm",
+   "etat": "verifier",
+   "raison": "Pas de réponse (SSLCertVerificationError)",
+   "arrivee": "https://enspm.univ-maroua.cm",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "ENSPM, École Nationale Supérieure Polytechnique de Maroua",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://issea-cemac.org",
+   "etat": "verifier",
+   "raison": "Pas de réponse (TimeoutError)",
+   "arrivee": "https://issea-cemac.org",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "ISSEA, Institut Sous-régional de Statistique et d'Économie Appliquée",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://www.ansd.sn/actualite/proces-verbaux-dadmission-aux-concours",
+   "etat": "verifier",
+   "raison": "Pas de réponse (SSLCertVerificationError)",
+   "arrivee": "https://www.ansd.sn/actualite/proces-verbaux-dadmission-aux-concours",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "ENSAE Sénégal",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://nexteinstein.org/",
+   "etat": "verifier",
+   "raison": "Pas de réponse (SSLError)",
+   "arrivee": "https://nexteinstein.org/",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "AIMS, Institut africain des sciences mathématiques",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://www.2ie-edu.org/",
+   "etat": "verifier",
+   "raison": "Pas de réponse (RemoteDisconnected)",
+   "arrivee": "https://www.2ie-edu.org/",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "Institut 2iE",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://www.ujkz.bf",
+   "etat": "verifier",
+   "raison": "Pas de réponse (gaierror)",
+   "arrivee": "https://www.ujkz.bf",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "UJKZ, Université Joseph Ki-Zerbo",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://www.mesrsi.gov.bf/fileadmin/user_upload/storage/fichiers/Arre__te___2025-246_Carte_universitaire_annexe.pdf",
+   "etat": "verifier",
+   "raison": "Pas de réponse (SSLCertVerificationError)",
+   "arrivee": "https://www.mesrsi.gov.bf/fileadmin/user_upload/storage/fichiers/Arre__te___2025-246_Carte_universitaire_annexe.pdf",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "UJKZ, Université Joseph Ki-Zerbo",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "UTS, Université Thomas Sankara",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "UNB, Université Nazi Boni",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "UNZ, Université Norbert Zongo",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "UDOC, Université Daniel Ouezzin Coulibaly",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "ULBO, Université Lédéa Bernard Ouédraogo",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "UYAT, Université Yembila Abdoulaye Toguyeni",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "UV-BF, Université Virtuelle du Burkina Faso",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "Centres universitaires régionaux (Banfora, Gaoua, Dori, Kaya, Ziniaré, Manga, Tenkodogo)",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "EPO, École Polytechnique de Ouagadougou",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "ENS, École Normale Supérieure",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://www.mesrsi.gov.bf/fileadmin/user_upload/storage/fichiers/Declaration_liminaire__Orientation_2025__.pdf",
+   "etat": "verifier",
+   "raison": "Pas de réponse (SSLCertVerificationError)",
+   "arrivee": "https://www.mesrsi.gov.bf/fileadmin/user_upload/storage/fichiers/Declaration_liminaire__Orientation_2025__.pdf",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "UJKZ, Université Joseph Ki-Zerbo",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "http://ulshb.edu.ml",
+   "etat": "verifier",
+   "raison": "Pas de réponse (TimeoutError)",
+   "arrivee": "http://ulshb.edu.ml",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "ULSHB, Université des Lettres et des Sciences Humaines de Bamako",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://concours.ept.edu.sn",
+   "etat": "verifier",
+   "raison": "Le site refuse le robot ou répond mal (erreur 403)",
+   "arrivee": "https://concours.ept.edu.sn",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "EPT, École Polytechnique de Thiès (et classes préparatoires de Thiès)",
+     "ou": "Page des admissions",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://orientationsup.net",
+   "etat": "verifier",
+   "raison": "Pas de réponse (ConnectionRefusedError)",
+   "arrivee": "https://orientationsup.net",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "UFHB, Université Félix Houphouët-Boigny",
+     "ou": "Page des admissions",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "UNA, Université Nangui Abrogoua",
+     "ou": "Page des admissions",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "UAO, Université Alassane Ouattara",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "UAO, Université Alassane Ouattara",
+     "ou": "Page des admissions",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "UJLoG, Université Jean Lorougnon Guédé",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "UJLoG, Université Jean Lorougnon Guédé",
+     "ou": "Page des admissions",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "UPGC, Université Peleforo Gon Coulibaly",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "UPGC, Université Peleforo Gon Coulibaly",
+     "ou": "Page des admissions",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "USP, Université Polytechnique de San-Pédro",
+     "ou": "Page des admissions",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "UPMan, Université Polytechnique de Man",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "UPMan, Université Polytechnique de Man",
+     "ou": "Page des admissions",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "UB, Université de Bondoukou",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "UB, Université de Bondoukou",
+     "ou": "Page des admissions",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "UVCI, Université Virtuelle de Côte d'Ivoire",
+     "ou": "Page des admissions",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "Universités et grandes écoles privées (bacheliers affectés par l'État)",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "Universités et grandes écoles privées (bacheliers affectés par l'État)",
+     "ou": "Page des admissions",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://apresmonbac.bj",
+   "etat": "verifier",
+   "raison": "Pas de réponse (TimeoutError)",
+   "arrivee": "https://apresmonbac.bj",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "UAC, Université d'Abomey-Calavi",
+     "ou": "Page des admissions",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "UP, Université de Parakou",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "UP, Université de Parakou",
+     "ou": "Page des admissions",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "UNSTIM, Université Nationale des Sciences, Technologies, Ingénierie et Mathématiques",
+     "ou": "Page des admissions",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "UNA, Université Nationale d'Agriculture",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "UNA, Université Nationale d'Agriculture",
+     "ou": "Page des admissions",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://upn.ac.cd/upn/index.php",
+   "etat": "verifier",
+   "raison": "Le site refuse le robot ou répond mal (erreur 403)",
+   "arrivee": "https://upn.ac.cd/upn/index.php",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "UPN, Université Pédagogique Nationale",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://upn.ac.cd/upn/inscription.php",
+   "etat": "verifier",
+   "raison": "Le site refuse le robot ou répond mal (erreur 403)",
+   "arrivee": "https://upn.ac.cd/upn/inscription.php",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "UPN, Université Pédagogique Nationale",
+     "ou": "Page des admissions",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://www.eamac.ne",
+   "etat": "verifier",
+   "raison": "Le site refuse le robot ou répond mal (erreur 403)",
+   "arrivee": "https://www.eamac.ne",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "EAMAC, École Africaine de la Météorologie et de l'Aviation Civile",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://www.eamac.ne/index.php/pages/qui-sommes-nous",
+   "etat": "verifier",
+   "raison": "Le site refuse le robot ou répond mal (erreur 403)",
+   "arrivee": "https://www.eamac.ne/index.php/pages/qui-sommes-nous",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "EAMAC, École Africaine de la Météorologie et de l'Aviation Civile",
+     "ou": "Page des admissions",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://www.eamac.ne/index.php/component/content/article/presentation-eamac?catid=8&Itemid=101",
+   "etat": "verifier",
+   "raison": "Le site refuse le robot ou répond mal (erreur 403)",
+   "arrivee": "https://www.eamac.ne/index.php/component/content/article/presentation-eamac?catid=8&Itemid=101",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "EAMAC, École Africaine de la Météorologie et de l'Aviation Civile",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://paul.univ-lome.tg/",
+   "etat": "verifier",
+   "raison": "Pas de réponse (SSLCertVerificationError)",
+   "arrivee": "https://paul.univ-lome.tg/",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "UL, Université de Lomé",
+     "ou": "Page des admissions",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "UL, Université de Lomé",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://univ-lome.tg/universite-de-lome-seance-dinformation-a-lintention-des-nouveaux-bacheliers/",
+   "etat": "verifier",
+   "raison": "Pas de réponse (SSLCertVerificationError)",
+   "arrivee": "https://univ-lome.tg/universite-de-lome-seance-dinformation-a-lintention-des-nouveaux-bacheliers/",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "UL, Université de Lomé",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://univ-lome.tg/category/appels-a-candidatures/",
+   "etat": "verifier",
+   "raison": "Pas de réponse (SSLCertVerificationError)",
+   "arrivee": "https://univ-lome.tg/category/appels-a-candidatures/",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "UL, Université de Lomé",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://www.emploitogo.com",
+   "etat": "verifier",
+   "raison": "Pas de réponse (SSLCertVerificationError)",
+   "arrivee": "https://www.emploitogo.com",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "UDA, Université de Datcha",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "UDA, Université de Datcha",
+     "ou": "Communiqué",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://fr.allafrica.com/stories/202509070167.html",
+   "etat": "verifier",
+   "raison": "Le site refuse le robot ou répond mal (erreur 403)",
+   "arrivee": "https://fr.allafrica.com/stories/202509070167.html",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "UTM, Université de Toamasina",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "UMG, Université de Mahajanga",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "UF, Université de Fianarantsoa",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "UT, Université de Toliara",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "UNA, Université d'Antsiranana",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://fr.allafrica.com/stories/202509090492.html",
+   "etat": "verifier",
+   "raison": "Le site refuse le robot ou répond mal (erreur 403)",
+   "arrivee": "https://fr.allafrica.com/stories/202509090492.html",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "ENEM, École nationale de l'enseignement maritime",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://master.ub.edu.bi/inscriptions-2/",
+   "etat": "verifier",
+   "raison": "Le site refuse le robot ou répond mal (erreur 500)",
+   "arrivee": "https://master.ub.edu.bi/inscriptions-2/",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "UB, Université du Burundi",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://allafrica.com/stories/202511060175.html",
+   "etat": "verifier",
+   "raison": "Le site refuse le robot ou répond mal (erreur 403)",
+   "arrivee": "https://allafrica.com/stories/202511060175.html",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "UR, University of Rwanda",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://studyinalgeria.com",
+   "etat": "verifier",
+   "raison": "Pas de réponse (RemoteDisconnected)",
+   "arrivee": "https://studyinalgeria.com",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "Universités algériennes : programme « Study in Algeria »",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "Universités algériennes : programme « Study in Algeria »",
+     "ou": "Page des admissions",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://saharareporters.com/2026/12/07/jamb-warns-2027-utme-candidates-against-paying-cybercafes-free-pre-registration",
+   "etat": "verifier",
+   "raison": "Le site refuse le robot ou répond mal (erreur 403)",
+   "arrivee": "https://saharareporters.com/2026/12/07/jamb-warns-2027-utme-candidates-against-paying-cybercafes-free-pre-registration",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "Universités nigérianes : examen national UTME (JAMB)",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://ipo.ug.edu.gh/sites/ipo.ug.edu.gh/files/documents/FACT%20SHEET-20262027.pdf",
+   "etat": "verifier",
+   "raison": "Pas de réponse (TimeoutError)",
+   "arrivee": "https://ipo.ug.edu.gh/sites/ipo.ug.edu.gh/files/documents/FACT%20SHEET-20262027.pdf",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "UG, University of Ghana",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://www.kuccps.net",
+   "etat": "verifier",
+   "raison": "Pas de réponse (SSLCertVerificationError)",
+   "arrivee": "https://www.kuccps.net",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "Universités kényanes : placement national KUCCPS",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "Universités kényanes : placement national KUCCPS",
+     "ou": "Page des admissions",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://www.kuccps.net/sites/default/files/2026-05/Media%20Release%20-%20KUCCPS%20Final%20Urgent%20Call%20for%20Applications%20-%206.5.2026%20C.pdf",
+   "etat": "verifier",
+   "raison": "Pas de réponse (SSLCertVerificationError)",
+   "arrivee": "https://www.kuccps.net/sites/default/files/2026-05/Media%20Release%20-%20KUCCPS%20Final%20Urgent%20Call%20for%20Applications%20-%206.5.2026%20C.pdf",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "Universités kényanes : placement national KUCCPS",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://www.tcu.go.tz",
+   "etat": "verifier",
+   "raison": "Pas de réponse (SSLCertVerificationError)",
+   "arrivee": "https://www.tcu.go.tz",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "Universités tanzaniennes : admissions encadrées par la TCU",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://uonbi.ac.ke",
+   "etat": "verifier",
+   "raison": "Pas de réponse (SSLCertVerificationError)",
+   "arrivee": "https://uonbi.ac.ke",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "UoN, University of Nairobi",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "UoN, University of Nairobi",
+     "ou": "Page des admissions",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://business.uonbi.ac.ke/node/320",
+   "etat": "verifier",
+   "raison": "Pas de réponse (SSLCertVerificationError)",
+   "arrivee": "https://business.uonbi.ac.ke/node/320",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "UoN, University of Nairobi",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://www.utg.edu.gm",
+   "etat": "verifier",
+   "raison": "Pas de réponse (RemoteDisconnected)",
+   "arrivee": "https://www.utg.edu.gm",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "UTG, University of The Gambia",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://www.utg.edu.gm/admissions/",
+   "etat": "verifier",
+   "raison": "Pas de réponse (RemoteDisconnected)",
+   "arrivee": "https://www.utg.edu.gm/admissions/",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "UTG, University of The Gambia",
+     "ou": "Page des admissions",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "UTG, University of The Gambia",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://www.utg.edu.gm/utg-undergraduate-admission-criteria/",
+   "etat": "verifier",
+   "raison": "Pas de réponse (RemoteDisconnected)",
+   "arrivee": "https://www.utg.edu.gm/utg-undergraduate-admission-criteria/",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "UTG, University of The Gambia",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://umat.edu.gh",
+   "etat": "verifier",
+   "raison": "Le site refuse le robot ou répond mal (erreur 403)",
+   "arrivee": "https://umat.edu.gh",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "UMaT, University of Mines and Technology",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://gimpa.edu.gh",
+   "etat": "verifier",
+   "raison": "Pas de réponse (SSLCertVerificationError)",
+   "arrivee": "https://gimpa.edu.gh",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "GIMPA, Ghana Institute of Management and Public Administration",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://unilag.edu.ng",
+   "etat": "verifier",
+   "raison": "Pas de réponse (gaierror)",
+   "arrivee": "https://unilag.edu.ng",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "UNILAG, University of Lagos",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://futa.edu.ng",
+   "etat": "verifier",
+   "raison": "Le site refuse le robot ou répond mal (erreur 403)",
+   "arrivee": "https://futa.edu.ng",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "FUTA, Federal University of Technology, Akure",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://jkuat.ac.ke",
+   "etat": "verifier",
+   "raison": "Pas de réponse (SSLCertVerificationError)",
+   "arrivee": "https://jkuat.ac.ke",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "JKUAT, Jomo Kenyatta University of Agriculture and Technology",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://strathmore.edu",
+   "etat": "verifier",
+   "raison": "Pas de réponse (SSLCertVerificationError)",
+   "arrivee": "https://strathmore.edu",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "Strathmore University",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://ucu.ac.ug",
+   "etat": "verifier",
+   "raison": "Pas de réponse (OSError)",
+   "arrivee": "https://ucu.ac.ug",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "UCU, Uganda Christian University",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://aru.ac.tz",
+   "etat": "verifier",
+   "raison": "Pas de réponse (SSLCertVerificationError)",
+   "arrivee": "https://aru.ac.tz",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "ARU, Ardhi University",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://ju.edu.et",
+   "etat": "verifier",
+   "raison": "Pas de réponse (SSLCertVerificationError)",
+   "arrivee": "https://ju.edu.et",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "JU, Jimma University",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://www.sun.ac.za",
+   "etat": "verifier",
+   "raison": "Le site refuse le robot ou répond mal (erreur 403)",
+   "arrivee": "https://www.sun.ac.za",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "SU, Stellenbosch University",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://www.up.ac.za",
+   "etat": "verifier",
+   "raison": "Le site refuse le robot ou répond mal (erreur 403)",
+   "arrivee": "https://www.up.ac.za",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "UP, University of Pretoria",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://www.uj.ac.za",
+   "etat": "verifier",
+   "raison": "Le site refuse le robot ou répond mal (erreur 403)",
+   "arrivee": "https://www.uj.ac.za",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "UJ, University of Johannesburg",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://www.cbu.ac.zm",
+   "etat": "verifier",
+   "raison": "Le site refuse le robot ou répond mal (erreur 503)",
+   "arrivee": "https://www.cbu.ac.zm",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "CBU, Copperbelt University",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://www.africau.edu",
+   "etat": "verifier",
+   "raison": "Pas de réponse (RemoteDisconnected)",
+   "arrivee": "https://www.africau.edu",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "AU, Africa University",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://www.utm.ac.mu",
+   "etat": "verifier",
+   "raison": "Le site refuse le robot ou répond mal (erreur 403)",
+   "arrivee": "https://www.utm.ac.mu",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "UTM, Université de Technologie, Maurice",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://www.um5.ac.ma",
+   "etat": "verifier",
+   "raison": "Pas de réponse (SSLCertVerificationError)",
+   "arrivee": "https://www.um5.ac.ma",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "UM5, Université Mohammed V de Rabat",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://www.usmba.ac.ma",
+   "etat": "verifier",
+   "raison": "Pas de réponse (SSLCertVerificationError)",
+   "arrivee": "https://www.usmba.ac.ma",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "USMBA, Université Sidi Mohamed Ben Abdellah",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://www.uir.ac.ma",
+   "etat": "verifier",
+   "raison": "Pas de réponse (SSLCertVerificationError)",
+   "arrivee": "https://www.uir.ac.ma",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "UIR, Université Internationale de Rabat",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://www.umc.edu.dz",
+   "etat": "verifier",
+   "raison": "Pas de réponse (gaierror)",
+   "arrivee": "https://www.umc.edu.dz",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "UFMC1, Université Frères Mentouri Constantine 1",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://utm.rnu.tn",
+   "etat": "verifier",
+   "raison": "Pas de réponse (TimeoutError)",
+   "arrivee": "https://utm.rnu.tn",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "UTM, Université de Tunis El Manar",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://uss.rnu.tn",
+   "etat": "verifier",
+   "raison": "Pas de réponse (TimeoutError)",
+   "arrivee": "https://uss.rnu.tn",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "USS, Université de Sfax",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://insat.rnu.tn",
+   "etat": "verifier",
+   "raison": "Pas de réponse (TimeoutError)",
+   "arrivee": "https://insat.rnu.tn",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "INSAT, Institut National des Sciences Appliquées et de Technologie",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://www.asu.edu.eg",
+   "etat": "verifier",
+   "raison": "Pas de réponse (TimeoutError)",
+   "arrivee": "https://www.asu.edu.eg",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "ASU, Ain Shams University",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://www.mans.edu.eg",
+   "etat": "verifier",
+   "raison": "Pas de réponse (TimeoutError)",
+   "arrivee": "https://www.mans.edu.eg",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "MU, Mansoura University",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://www.unilus.ac.zm",
+   "etat": "verifier",
+   "raison": "Pas de réponse (TimeoutError)",
+   "arrivee": "https://www.unilus.ac.zm",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "UNILUS, University of Lusaka",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://www.biust.ac.bw",
+   "etat": "verifier",
+   "raison": "Pas de réponse (TimeoutError)",
+   "arrivee": "https://www.biust.ac.bw",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "BIUST, Botswana International University of Science and Technology",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://limkokwing.net/lesotho/academic/application_procedures",
+   "etat": "verifier",
+   "raison": "Le site refuse le robot ou répond mal (erreur 403)",
+   "arrivee": "https://limkokwing.net/lesotho/academic/application_procedures",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "Limkokwing University of Creative Technology, Lesotho",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://um.rnu.tn",
+   "etat": "verifier",
+   "raison": "Pas de réponse (TimeoutError)",
+   "arrivee": "https://um.rnu.tn",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "UM, Université de Monastir",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://www.mu.ac.ke",
+   "etat": "verifier",
+   "raison": "Pas de réponse (SSLCertVerificationError)",
+   "arrivee": "https://www.mu.ac.ke",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "MU, Moi University",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://uoj.edu.ss",
+   "etat": "verifier",
+   "raison": "Le site refuse le robot ou répond mal (erreur 403)",
+   "arrivee": "https://uoj.edu.ss",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "UoJ, University of Juba",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://uoj.edu.ss/apply-to-the-university-of-juba/",
+   "etat": "verifier",
+   "raison": "Le site refuse le robot ou répond mal (erreur 403)",
+   "arrivee": "https://uoj.edu.ss/apply-to-the-university-of-juba/",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "UoJ, University of Juba",
+     "ou": "Page des admissions",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://www.open.edu/openlearn/",
+   "etat": "verifier",
+   "raison": "Le site refuse le robot ou répond mal (erreur 403)",
+   "arrivee": "https://www.open.edu/openlearn/",
+   "fiches": [
+    {
+     "rubrique": "Formations",
+     "nom": "OpenLearn (Open University)",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://www.afdb.org/en/topics-and-sectors/initiatives-partnerships/coding-for-employment",
+   "etat": "verifier",
+   "raison": "Le site refuse le robot ou répond mal (erreur 403)",
+   "arrivee": "https://www.afdb.org/en/topics-and-sectors/initiatives-partnerships/coding-for-employment",
+   "fiches": [
+    {
+     "rubrique": "Formations",
+     "nom": "Banque africaine de développement, Coding for Employment",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://apprendre.tv5monde.com/",
+   "etat": "verifier",
+   "raison": "Le site refuse le robot ou répond mal (erreur 403)",
+   "arrivee": "https://apprendre.tv5monde.com/",
+   "fiches": [
+    {
+     "rubrique": "Formations",
+     "nom": "TV5MONDE Apprendre le français",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://learning.intracen.org/",
+   "etat": "verifier",
+   "raison": "Le site refuse le robot ou répond mal (erreur 403)",
+   "arrivee": "https://learning.intracen.org/",
+   "fiches": [
+    {
+     "rubrique": "Formations",
+     "nom": "ITC SME Trade Academy",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://yase.eac.int/",
+   "etat": "verifier",
+   "raison": "Pas de réponse (SSLCertVerificationError)",
+   "arrivee": "https://yase.eac.int/",
+   "fiches": [
+    {
+     "rubrique": "Agriculture",
+     "nom": "Portail des jeunes de l'agrobusiness en Afrique de l'Est",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://afchub.org/funding/afnet-flexible-grant",
+   "etat": "verifier",
+   "raison": "Le site refuse le robot ou répond mal (erreur 403)",
+   "arrivee": "https://afchub.org/funding/afnet-flexible-grant",
+   "fiches": [
+    {
+     "rubrique": "Agriculture",
+     "nom": "Subvention flexible AFNet pour les femmes de l'agroalimentaire",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://www.unv.org/fr",
+   "etat": "verifier",
+   "raison": "Le site refuse le robot ou répond mal (erreur 403)",
+   "arrivee": "https://www.unv.org/fr",
+   "fiches": [
+    {
+     "rubrique": "Agenda",
+     "nom": "Journée internationale des volontaires",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://www.sun.ac.za/",
+   "etat": "verifier",
+   "raison": "Le site refuse le robot ou répond mal (erreur 403)",
+   "arrivee": "https://www.sun.ac.za/",
+   "fiches": [
+    {
+     "rubrique": "Agenda",
+     "nom": "Journée portes ouvertes de Stellenbosch University",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://www.2ie-edu.org/journee-portes-ouvertes-2026-dans-la-peau-de-lingenieur-2ie/",
+   "etat": "verifier",
+   "raison": "Pas de réponse (RemoteDisconnected)",
+   "arrivee": "https://www.2ie-edu.org/journee-portes-ouvertes-2026-dans-la-peau-de-lingenieur-2ie/",
+   "fiches": [
+    {
+     "rubrique": "Agenda",
+     "nom": "Journée portes ouvertes de l'Institut 2iE",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://smartafrica.org/",
+   "etat": "verifier",
+   "raison": "Pas de réponse (SSLCertVerificationError)",
+   "arrivee": "https://smartafrica.org/",
+   "fiches": [
+    {
+     "rubrique": "Filières",
+     "nom": "Informatique et numérique",
+     "ou": "Lien utile",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://www.weforum.org/stories/2025/01/future-of-jobs-report-2025-the-fastest-growing-and-declining-jobs/",
+   "etat": "verifier",
+   "raison": "Le site refuse le robot ou répond mal (erreur 403)",
+   "arrivee": "https://www.weforum.org/stories/2025/01/future-of-jobs-report-2025-the-fastest-growing-and-declining-jobs/",
+   "fiches": [
+    {
+     "rubrique": "Filières",
+     "nom": "Informatique et numérique",
+     "ou": "Lien utile",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Filières",
+     "nom": "Commerce, gestion et finance",
+     "ou": "Lien utile",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Filières",
+     "nom": "Ingénierie, BTP et énergie",
+     "ou": "Lien utile",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Filières",
+     "nom": "Économie, statistique et mathématiques",
+     "ou": "Lien utile",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Filières",
+     "nom": "Métiers techniques et artisanat",
+     "ou": "Lien utile",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://internationalmidwives.org/",
+   "etat": "verifier",
+   "raison": "Le site refuse le robot ou répond mal (erreur 403)",
+   "arrivee": "https://internationalmidwives.org/",
+   "fiches": [
+    {
+     "rubrique": "Filières",
+     "nom": "Santé",
+     "ou": "Lien utile",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://www.ifrc.org/",
+   "etat": "verifier",
+   "raison": "Le site refuse le robot ou répond mal (erreur 403)",
+   "arrivee": "https://www.ifrc.org/",
+   "fiches": [
+    {
+     "rubrique": "Filières",
+     "nom": "Santé",
+     "ou": "Lien utile",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://www.coraf.org/",
+   "etat": "verifier",
+   "raison": "Pas de réponse (TimeoutError)",
+   "arrivee": "https://www.coraf.org/",
+   "fiches": [
+    {
+     "rubrique": "Filières",
+     "nom": "Agriculture, élevage et agro-industrie",
+     "ou": "Lien utile",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://www.cifor-icraf.org/",
+   "etat": "verifier",
+   "raison": "Le site refuse le robot ou répond mal (erreur 403)",
+   "arrivee": "https://www.cifor-icraf.org/",
+   "fiches": [
+    {
+     "rubrique": "Filières",
+     "nom": "Agriculture, élevage et agro-industrie",
+     "ou": "Lien utile",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://www.ifad.org/",
+   "etat": "verifier",
+   "raison": "Le site refuse le robot ou répond mal (erreur 403)",
+   "arrivee": "https://www.ifad.org/",
+   "fiches": [
+    {
+     "rubrique": "Filières",
+     "nom": "Agriculture, élevage et agro-industrie",
+     "ou": "Lien utile",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://www.unv.org/",
+   "etat": "verifier",
+   "raison": "Le site refuse le robot ou répond mal (erreur 403)",
+   "arrivee": "https://www.unv.org/",
+   "fiches": [
+    {
+     "rubrique": "Filières",
+     "nom": "Droit et sciences politiques",
+     "ou": "Lien utile",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://www.beac.int/",
+   "etat": "verifier",
+   "raison": "Pas de réponse (gaierror)",
+   "arrivee": "https://www.beac.int/",
+   "fiches": [
+    {
+     "rubrique": "Filières",
+     "nom": "Commerce, gestion et finance",
+     "ou": "Lien utile",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://www.irena.org/",
+   "etat": "verifier",
+   "raison": "Le site refuse le robot ou répond mal (erreur 403)",
+   "arrivee": "https://www.irena.org/",
+   "fiches": [
+    {
+     "rubrique": "Filières",
+     "nom": "Ingénierie, BTP et énergie",
+     "ou": "Lien utile",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Filières",
+     "nom": "Métiers techniques et artisanat",
+     "ou": "Lien utile",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://www.auf.org/",
+   "etat": "verifier",
+   "raison": "Le site refuse le robot ou répond mal (erreur 403)",
+   "arrivee": "https://www.auf.org/",
+   "fiches": [
+    {
+     "rubrique": "Filières",
+     "nom": "Enseignement et éducation",
+     "ou": "Lien utile",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://unevoc.unesco.org/",
+   "etat": "verifier",
+   "raison": "Pas de réponse (ConnectionResetError)",
+   "arrivee": "https://unevoc.unesco.org/",
+   "fiches": [
+    {
+     "rubrique": "Filières",
+     "nom": "Enseignement et éducation",
+     "ou": "Lien utile",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://moodle.org/",
+   "etat": "verifier",
+   "raison": "Le site refuse le robot ou répond mal (erreur 403)",
+   "arrivee": "https://moodle.org/",
+   "fiches": [
+    {
+     "rubrique": "Filières",
+     "nom": "Enseignement et éducation",
+     "ou": "Lien utile",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://www.cameroondesks.com/2026/04/salaire-ens-enset-cameroun-sty.html",
+   "etat": "verifier",
+   "raison": "Le site refuse le robot ou répond mal (erreur 429)",
+   "arrivee": "https://www.cameroondesks.com/2026/04/salaire-ens-enset-cameroun-sty.html",
+   "fiches": [
+    {
+     "rubrique": "Filières",
+     "nom": "Enseignement et éducation",
+     "ou": "Lien utile",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://www.canva.com/designschool/",
+   "etat": "verifier",
+   "raison": "Le site refuse le robot ou répond mal (erreur 403)",
+   "arrivee": "https://www.canva.com/designschool/",
+   "fiches": [
+    {
+     "rubrique": "Filières",
+     "nom": "Communication, journalisme et médias",
+     "ou": "Lien utile",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://www.britishcouncil.org/",
+   "etat": "verifier",
+   "raison": "Pas de réponse (TimeoutError)",
+   "arrivee": "https://www.britishcouncil.org/",
+   "fiches": [
+    {
+     "rubrique": "Filières",
+     "nom": "Langues, lettres et sciences humaines",
+     "ou": "Lien utile",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://www.goethe.de/",
+   "etat": "verifier",
+   "raison": "Le site refuse le robot ou répond mal (erreur 403)",
+   "arrivee": "https://www.goethe.de/",
+   "fiches": [
+    {
+     "rubrique": "Filières",
+     "nom": "Langues, lettres et sciences humaines",
+     "ou": "Lien utile",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://www.unwto.org/",
+   "etat": "verifier",
+   "raison": "Le site refuse le robot ou répond mal (erreur 403)",
+   "arrivee": "https://www.unwto.org/",
+   "fiches": [
+    {
+     "rubrique": "Filières",
+     "nom": "Langues, lettres et sciences humaines",
+     "ou": "Lien utile",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://www.afdb.org/",
+   "etat": "verifier",
+   "raison": "Le site refuse le robot ou répond mal (erreur 403)",
+   "arrivee": "https://www.afdb.org/",
+   "fiches": [
+    {
+     "rubrique": "Filières",
+     "nom": "Économie, statistique et mathématiques",
+     "ou": "Lien utile",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://intracen.org/",
+   "etat": "verifier",
+   "raison": "Le site refuse le robot ou répond mal (erreur 403)",
+   "arrivee": "https://intracen.org/",
+   "fiches": [
+    {
+     "rubrique": "Filières",
+     "nom": "Métiers techniques et artisanat",
+     "ou": "Lien utile",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://www.interpol.int/",
+   "etat": "verifier",
+   "raison": "Le site refuse le robot ou répond mal (erreur 403)",
+   "arrivee": "https://www.interpol.int/",
+   "fiches": [
+    {
+     "rubrique": "Filières",
+     "nom": "Fonction publique, défense et sécurité",
+     "ou": "Lien utile",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://www.uclga.org/",
+   "etat": "verifier",
+   "raison": "Le site refuse le robot ou répond mal (erreur 403)",
+   "arrivee": "https://www.uclga.org/",
+   "fiches": [
+    {
+     "rubrique": "Filières",
+     "nom": "Fonction publique, défense et sécurité",
+     "ou": "Lien utile",
+     "date_limite": ""
+    }
+   ]
+  }
+ ]
+}
