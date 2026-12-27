@@ -109,7 +109,7 @@ nav.m{background:var(--n);border-top:1px solid rgba(255,255,255,.22)}nav.m .w{di
 nav.m a{flex:none;color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:11px 10px 9px;border-bottom:3px solid transparent}nav.m a[aria-current]{border-color:#fff}
 .fil{font-size:14.5px;color:var(--s);padding:20px 0 12px}.dek{font-size:19px;color:var(--s);max-width:60ch;margin:12px 0 0}
 main.w{padding-bottom:56px}ul.li{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.li>li,.box{background:#fff;border:1px solid var(--r);border-radius:12px;padding:18px 20px}.li p{margin:6px 0 0}.mu{color:var(--s);font-size:15px}
+.li>li,.box{background:#fff;border:1px solid var(--r);border-radius:12px;padding:18px 20px}.li>li:target{border-color:var(--n);box-shadow:0 0 0 2px var(--n);scroll-margin-top:16px}.li p{margin:6px 0 0}.mu{color:var(--s);font-size:15px}
 .tg{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}.tg span{font-size:13.5px;font-weight:600;border-radius:999px;padding:3px 11px;background:#eaf0f8;color:var(--n)}
 .tg .hot{background:#fde8e0;color:#8f2b0a}.tg .open{background:#e0f2e6;color:#14562c}.tg .off{background:#edeae5;color:#554d43}
 dl{display:grid;grid-template-columns:minmax(120px,210px) 1fr;gap:0;margin:0}dt,dd{padding:11px 0;margin:0;border-top:1px solid var(--r)}dt{font-weight:700;padding-right:14px}dl>dt:first-child,dl>dt:first-child+dd{border:0}
@@ -162,7 +162,9 @@ ${absente ? '' : compteur(parts[0], en)}</body></html>`;
 
 /* ---------- briques ---------- */
 const etiquettes = l => { l = l.filter(t => t && t[0]); return l.length ? `<div class="tg">${l.map(([t, c]) => `<span${c ? ` class="${c}"` : ''}>${esc(t)}</span>`).join('')}</div>` : ''; };
-const ligne = ({titre, url, sous, texte, tags = [], ext}) => `<li><h3>${url ? `<a href="${esc(url)}"${ext ? ' target="_blank" rel="noopener"' : ''}>${esc(titre)}</a>` : esc(titre)}</h3>${sous ? `<p class="mu">${esc(sous)}</p>` : ''}${texte ? `<p>${esc(texte)}</p>` : ''}${etiquettes(tags)}</li>`;
+/* Repère d'un élément dans la page de sa rubrique : l'espace fondateur (lienFiche, admin/index.html) y mène quand l'élément n'a pas d'adresse à lui. */
+const ancre = x => slugOf(x.nom_fr || x.titre_fr).slice(0, 50) + '-' + slugOf(String(x.lien || x.date_limite || '').slice(-28));
+const ligne = ({titre, url, sous, texte, tags = [], ext, id}) => `<li${id ? ` id="${id}"` : ''}><h3>${url ? `<a href="${esc(url)}"${ext ? ' target="_blank" rel="noopener"' : ''}>${esc(titre)}</a>` : esc(titre)}</h3>${sous ? `<p class="mu">${esc(sous)}</p>` : ''}${texte ? `<p>${esc(texte)}</p>` : ''}${etiquettes(tags)}</li>`;
 const bloc = (h, l) => l.length ? `<h2>${esc(h)} (${l.length})</h2><ul class="li">${l.join('')}</ul>` : '';
 const faits = l => `<dl>${l.filter(([, v]) => v).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`;
 const nomDe = (x, en) => (en && x.nom_en) || x.nom_fr || x.nom;
@@ -188,7 +190,7 @@ const LISTES = {
   },
   emplois(d, en) {
     const t = auj(), l = liste(d[0]).filter(x => !iso(x.date_limite) || iso(x.date_limite) >= t).sort((a, b) => parDate(iso(a.date_limite) || '9', iso(b.date_limite) || '9'));
-    return bloc(en ? 'Current offers' : 'Offres en cours', l.map(x => ligne({titre: nomDe(x, en), url: lien(x.lien), ext: 1, sous: [x.organisme, ...pays(x.pays, en)].filter(Boolean).join(' · '), texte: cut(champ(x, 'conditions', en), 260), tags: [[(TYPES_OFFRES[x.type] || TYPES_OFFRES.emploi)[+en]], [limite(x, en) || (x.en_continu ? (en ? 'Open all year' : 'Candidatures en continu') : ''), 'open']]})))
+    return bloc(en ? 'Current offers' : 'Offres en cours', l.map(x => ligne({id: ancre(x), titre: nomDe(x, en), url: lien(x.lien), ext: 1, sous: [x.organisme, ...pays(x.pays, en)].filter(Boolean).join(' · '), texte: cut(champ(x, 'conditions', en), 260), tags: [[(TYPES_OFFRES[x.type] || TYPES_OFFRES.emploi)[+en]], [limite(x, en) || (x.en_continu ? (en ? 'Open all year' : 'Candidatures en continu') : ''), 'open']]})))
       + bloc(en ? 'Where to look' : 'Où chercher', liste(d[1]).map(x => ligne({titre: nomDe(x, en), url: lien(x.lien), ext: 1, sous: champ(x, 'categorie', en), texte: champ(x, 'texte', en)})));
   },
   formations(d, en) {
@@ -219,7 +221,8 @@ const LISTES = {
     return bloc(en ? 'Coming up' : 'À venir', l.map(({x, d: j}) => ligne({titre: nomDe(x, en), url: lien(x.lien), ext: 1, sous: [x.lieu, PAYS[x.pays] && PAYS[x.pays][+en]].filter(Boolean).join(' · '), texte: champ(x, 'texte', en), tags: [[fmt(j, en) + (iso(x.date_fin) && iso(x.date_fin) !== j ? (en ? ' to ' : ' au ') + fmt(iso(x.date_fin), en) : ''), 'open']]})));
   },
   actualites(d, en) {
-    return bloc(en ? 'Latest articles' : 'Derniers articles', liste(d[0]).slice().sort((a, b) => parDate(b.date_iso || '', a.date_iso || '')).slice(0, 50).map(x => ligne({titre: champ(x, 'titre', en), url: lien(x.lien), ext: 1, sous: [champ(x, 'date', en), champ(x, 'secteur', en), x.source].filter(Boolean).join(' · '), texte: champ(x, 'texte', en)})));
+    const t = auj(); // les 50 derniers articles, et les plus anciens dont la date limite n'est pas passée
+    return bloc(en ? 'Latest articles' : 'Derniers articles', liste(d[0]).slice().sort((a, b) => parDate(b.date_iso || '', a.date_iso || '')).filter((x, i) => i < 50 || iso(x.date_limite) >= t).map(x => ligne({id: ancre(x), titre: champ(x, 'titre', en), url: lien(x.lien), ext: 1, sous: [champ(x, 'date', en), champ(x, 'secteur', en), x.source].filter(Boolean).join(' · '), texte: champ(x, 'texte', en)})));
   }
 };
 

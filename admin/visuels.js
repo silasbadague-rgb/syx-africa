@@ -477,6 +477,39 @@ function quoteContent(c, W, H, u, q, o, th, box, al, land) {
   c.textAlign = 'left';
 }
 
+/* ============ Échéances en image (bouton « Partager » du bloc « Échéances à venir », dans index.html) ============ */
+function drawEcheance(cv, e, fmt) {
+  const [W, H] = FMTS[fmt] || FMTS.carre; cv.width = W; cv.height = H;
+  const c = cv.getContext('2d'), th = THEMES.kente, u = Math.sqrt(W * H) / 1080, P = 84 * u, M = th.marge(W, H, u), l = P, r = W - P;
+  const g = c.createLinearGradient(0, 0, W, H); g.addColorStop(0, th.bg[0]); g.addColorStop(1, th.bg[1]); c.fillStyle = g; c.fillRect(0, 0, W, H);
+  th.decor(c, W, H, u); c.textBaseline = 'alphabetic';
+  const top = M + P * .8, ph = 58 * u, etiq = e.type.toUpperCase();
+  c.font = `800 ${27 * u}px ${SANS}`; const sp = 3 * u, tw = spacedW(c, etiq, sp);
+  c.fillStyle = th.pillBg; rrect(c, l, top, tw + 52 * u, ph, ph / 2); c.fill();
+  c.fillStyle = th.pillInk; spaced(c, etiq, l + 26 * u, top + ph / 2 + 9.5 * u, sp);
+  /* Pied : logo, nom, adresse */
+  const fh = 72 * u, fy = H - M - P * .7 - fh;
+  drawLogo(c, l, fy, fh, th.logoBg, th.logoFg);
+  c.fillStyle = th.ink; c.font = `800 ${34 * u}px ${SANS}`; c.fillText('SYX Africa', l + fh + 18 * u, fy + 47 * u);
+  c.fillStyle = th.url; c.font = `700 ${30 * u}px ${SANS}`; c.textAlign = 'right'; c.fillText('syxafrica.com', r, fy + 46 * u); c.textAlign = 'left';
+  /* Date limite, dans un cartouche d'or */
+  const bh = 172 * u, by = fy - 44 * u - bh;
+  c.fillStyle = th.rule; rrect(c, l, by, r - l, bh, 24 * u); c.fill();
+  c.fillStyle = '#102653'; c.font = `800 ${25 * u}px ${SANS}`; spaced(c, 'DATE LIMITE' + (e.note ? ' (' + e.note.toUpperCase() + ')' : ''), l + 36 * u, by + 54 * u, 3 * u);
+  let ds = 76 * u; do { c.font = `800 ${ds}px ${SANS}`; ds -= 2 * u; } while (c.measureText(e.date).width > r - l - 72 * u);
+  c.fillText(e.date, l + 36 * u, by + 132 * u);
+  /* Titre : la plus grande taille qui tient dans la place restante */
+  const zT = top + ph + 44 * u, zB = by - 44 * u, titre = String(e.titre).replace(/'/g, '’').replace(/ ([!?;:»])/g, '\u00A0$1');
+  const ss = 32 * u; c.font = `500 ${ss}px ${SANS}`; const sous = e.sous ? wrap(c, String(e.sous).replace(/'/g, '’'), r - l).slice(0, 2) : [], sh = sous.length ? 22 * u + sous.length * ss * 1.3 : 0;
+  let size = 96 * u, lignes;
+  for (; ; size -= 2 * u) { c.font = `800 ${size}px ${SANS}`; lignes = balanced(c, titre, r - l);
+    if (size <= 26 * u || (lignes.length * size * 1.14 + sh <= zB - zT && lignes.every(t => c.measureText(t).width <= r - l))) break; }
+  let y = zT + Math.max(0, (zB - zT - lignes.length * size * 1.14 - sh) / 2) + size * .86;
+  c.fillStyle = th.ink; lignes.forEach(t => { c.fillText(t, l, y); y += size * 1.14; });
+  if (sous.length) { y += 22 * u - size * .86 + ss * .9; c.fillStyle = th.soft; c.font = `500 ${ss}px ${SANS}`; sous.forEach(t => { c.fillText(t, l, y); y += ss * 1.3; }); }
+}
+window.SYXVisuels = {pret: fontsReady, echeance: drawEcheance};
+
 const slug = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const dayNo = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5);
 const defUrl = () => { const h = location.hostname.replace(/^www\./, ''); return !h || h === 'localhost' || /^[\d.]+$/.test(h) ? 'syxafrica.com' : h; };
