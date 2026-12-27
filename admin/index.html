@@ -1166,7 +1166,7 @@ function drawAud(j) {
   const langs = Object.fromEntries((j.langues || []).map(x => [x.langue, x.n])); const lt = (langs.fr || 0) + (langs.en || 0);
   const F = j.fiabilite || {}, ecartes = (F.robots || 0) + (F.serveurs || 0);
   const detail = x => [x.sans_geste && `${nf(x.sans_geste)} sans geste`, (x.robots + x.serveurs) && `${plural(x.robots + x.serveurs, 'robot écarté', 'robots écartés')}`].filter(Boolean).join(' · ');
-  $('#aud').innerHTML = `${noStats() ? `<p class="muted sm" data-v="audience pays recherches croissance" style="margin:0 0 12px">Vos propres visites et recherches depuis cet appareil ne sont pas comptées. <a href="${adresse(VUES.compteur)}">Changer ce réglage</a></p>` : ''}
+  $('#aud').innerHTML = `${noStats() ? `<p class="muted sm" data-v="audience pays recherches questions croissance" style="margin:0 0 12px">Vos propres visites, recherches et questions à l'assistant depuis cet appareil ne sont pas enregistrées. <a href="${adresse(VUES.compteur)}">Changer ce réglage</a></p>` : ''}
     <div class="akpis" data-v="audience">
       <div class="card hl"><b>${n(t.visiteurs)}</b><span>visites (${per})</span></div>
       <div class="card"><b>${n(t.vues)}</b><span>pages vues</span></div>
@@ -1189,7 +1189,7 @@ function drawAud(j) {
       ${list('Recherches rares', 'i-search', 'Tapées une seule fois : des besoins de niche ou des fautes de frappe.', j.rares, x => `<li><span>${esc(x.texte)}<small>${fd(x.jour)}${x.resultats === 0 ? ' · aucun résultat' : ''}</small></span><em>1×</em></li>`, 'recherches')}
       ${list('Pages les plus vues', 'i-files', 'Les rubriques qui attirent le plus.', j.pages, x => `<li><span>${esc(pageName(x.page))}</span><em>${nf(x.n)}</em></li>`, 'audience')}
       ${list('Robots écartés', 'i-alert', 'Reconnus à leur signature ou à leur réseau. Ils ne comptent dans aucun chiffre.', j.robots, x => `<li><span>${esc(x.nom)}</span><em>${nf(x.n)}</em></li>`, 'audience')}
-      ${list('Dernières questions à l\'assistant', 'i-msg', 'Les 40 plus récentes, sans nom ni e-mail. Celles posées depuis vos appareils portent la mention « Vous » et ne comptent pas dans les chiffres.', j.questions, x => `<li><span>${esc(x.texte)}<small>${x.moi ? '<b>Vous</b> · ' : ''}${when(x.ts)}${x.pays ? ' · ' + esc(paysV(x.pays)) : ''}</small></span><em>${x.langue === 'en' ? 'EN' : 'FR'}</em></li>`, 'questions', 'wide')}
+      ${list('Dernières questions à l\'assistant', 'i-msg', 'Les 40 plus récentes, sans nom ni e-mail.', j.questions, x => `<li><span>${esc(x.texte)}<small>${fd(x.jour)}${x.pays ? ' · ' + esc(paysV(x.pays)) : ''}</small></span><em>${x.langue === 'en' ? 'EN' : 'FR'}</em></li>`, 'questions', 'wide')}
     </div>
     <div class="abar" data-v="compteur"><button class="btn line" type="button" id="nostat">${noStats() ? 'Vos visites ne comptent pas ici. Les compter' : 'Ne pas compter mes visites sur cet appareil'}</button><button class="btn line" type="button" id="czero">${ico('i-clock')}Remettre le compteur à zéro</button>${F.zero ? '<button class="btn line" type="button" id="cretour">Afficher de nouveau les anciennes visites</button>' : ''}<button class="btn line" type="button" id="kout">${ico('i-lock')}Oublier la clé sur cet appareil</button></div>`;
   $('#nostat').onclick = () => { try { noStats() ? localStorage.setItem('syx-no-stats', '0') : localStorage.setItem('syx-no-stats', '1'); } catch (e) {} drawAud(j); };

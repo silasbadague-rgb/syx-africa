@@ -5714,14 +5714,11 @@ $('#lang').addEventListener('click', () => { lang = lang === 'en' ? 'fr' : 'en';
 const ids = [...PAGES.map(p => p[0]), 'recherche', ...HIDDEN.map(p => p[0])];
 /* Statistiques anonymes pour l'espace fondateur : page vue, recherche (avec son nombre de résultats)
    et question posée à l'assistant. Ni nom, ni e-mail, ni cookie. Rien n'est envoyé si le visiteur
-   a activé « Ne pas me suivre » ou si le site est ouvert sans hébergement. Sur l'appareil du fondateur, quand ses
-   propres visites ne comptent pas, seules ses questions à l'assistant partent, marquées « m » : elles s'affichent
-   dans son espace sans entrer dans les chiffres. */
+   a activé « Ne pas me suivre », si le site est ouvert sans hébergement, ou sur l'appareil du fondateur
+   quand il a choisi de ne pas compter ses propres visites. */
 let syxLast = ''; const syxSeen = new Set();
 let syxVu = false, syxGeste = false;
-const syxMoi = () => localStorage.getItem('syx-no-stats') === '1';
-const syxMuet = () => (location.protocol !== 'https:' && location.hostname !== 'localhost') || navigator.doNotTrack === '1';
-const syxOff = () => syxMuet() || syxMoi();
+const syxOff = () => (location.protocol !== 'https:' && location.hostname !== 'localhost') || navigator.doNotTrack === '1' || localStorage.getItem('syx-no-stats') === '1';
 /* Code du jour, tiré au hasard sur l'appareil et remplacé le lendemain : une personne qui passe du Wi-Fi
    aux données mobiles ne compte qu'une fois. */
 function syxCode() {
@@ -5747,8 +5744,7 @@ function syxHumain(e) {
 SYX_GESTES.forEach(t => addEventListener(t, syxHumain, {capture: true, passive: true}));
 function syxLog(t, q, n) {
   try {
-    if (syxMuet()) return;
-    if (syxMoi()) { if (t === 'question') syxSend({t, q, p: (location.hash || '').slice(1), m: 1}); return; }
+    if (syxOff()) return;
     const k = t + '|' + String(q).toLowerCase().trim();
     if (t === 'vue') { if (k === syxLast) return; syxLast = k; } else { if (syxSeen.has(k)) return; syxSeen.add(k); }
     syxVu = true;

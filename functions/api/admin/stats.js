@@ -1,7 +1,7 @@
 // Statistiques pour l'espace fondateur (/admin). Réservé : il faut la clé ADMIN_KEY,
 // réglée dans Cloudflare (Settings > Variables and Secrets), envoyée dans l'en-tête x-cle-admin.
 
-import {json, ensure, adminCheck, debutCompteur, DEPUIS_ZERO, ZERO_SQL} from '../_base.js';
+import {json, ensure, adminCheck, debutCompteur, DEPUIS_ZERO} from '../_base.js';
 
 export async function onRequestGet({request, env}) {
   const deny = adminCheck(request, env); if (deny) return deny;
@@ -30,10 +30,7 @@ export async function onRequestGet({request, env}) {
     q(`SELECT ${norm} AS texte, COUNT(*) AS n, ROUND(AVG(nb)) AS resultats FROM visites_confirmees WHERE jour >= ? AND type='recherche' GROUP BY 1 ORDER BY n DESC LIMIT 20`),
     q(`SELECT ${norm} AS texte, MAX(jour) AS jour, MAX(nb) AS resultats FROM visites_confirmees WHERE jour >= ? AND type='recherche' GROUP BY 1 HAVING COUNT(*) = 1 ORDER BY MAX(ts) DESC LIMIT 20`),
     q(`SELECT ${norm} AS texte, COUNT(*) AS n, MAX(jour) AS jour FROM visites_confirmees WHERE jour >= ? AND type='recherche' AND nb = 0 GROUP BY 1 ORDER BY n DESC, MAX(ts) DESC LIMIT 25`),
-    // Les questions du fondateur (question_moi) figurent dans cette liste seulement, jamais dans les totaux
-    q(`SELECT texte, ts, langue, pays, 0 AS moi FROM visites_confirmees WHERE jour >= ?1 AND type='question'
-       UNION ALL SELECT texte, ts, langue, pays, 1 FROM evenements WHERE jour >= ?1 AND type='question_moi' AND ts >= ${ZERO_SQL}
-       ORDER BY ts DESC LIMIT 40`),
+    q(`SELECT texte, jour, langue, pays FROM visites_confirmees WHERE jour >= ? AND type='question' ORDER BY ts DESC LIMIT 40`),
     q(`SELECT ${norm} AS texte, COUNT(*) AS n FROM visites_confirmees WHERE jour >= ? AND type='question' GROUP BY 1 HAVING COUNT(*) > 1 ORDER BY n DESC LIMIT 15`),
     q(`SELECT langue, COUNT(DISTINCT visiteur || jour) AS n FROM visites_confirmees WHERE jour >= ? AND type='vue' GROUP BY langue`),
     q(`SELECT COALESCE(robot, 'Serveur ' || serveur || ', aucun geste') AS nom, COUNT(*) AS n FROM visiteurs
