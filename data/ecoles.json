@@ -6478,13 +6478,13 @@
    "lieu_en": "Maradi, Niger",
    "texte_fr": "Université publique régionale. Facultés et filières : à vérifier sur le site ou auprès du rectorat.",
    "texte_en": "Regional public university in Niger.",
-   "lien": "",
+   "lien": "https://www.uddm.edu.ne",
    "acces_fr": "Dépôt de dossier des nouveaux bacheliers auprès de l'université (préinscription), puis inscription et paiement. Les modalités et dates sont fixées chaque année par communiqué : à vérifier.",
    "acces_en": "New bac holders file an application with the university, then register and pay. Dates are set by communiqué each year.",
    "liens": [
     {
-     "texte_fr": "Source principale (site officiel non trouvé)",
-     "texte_en": "Main source (official website not found)",
+     "texte_fr": "Autre source d'information",
+     "texte_en": "Other source of information",
      "lien": "https://www.stat-niger.org/wp-content/uploads/publication_sectorielle/annuaire/MESRI/Annuaire_2024_2025.pdf"
     }
    ],
@@ -6509,10 +6509,14 @@
    "places": "Non publié : à vérifier.",
    "places_en": "Not published: to be checked.",
    "contact": "",
-   "a_savoir": "Site officiel propre à l'établissement non trouvé : le lien renvoie vers la source d'information.",
-   "a_savoir_en": "No official website of its own found: the link points to the source of information.",
+   "a_savoir": "Site officiel vérifié en décembre 2026 ; conditions, calendrier et frais 2026-2027 à vérifier sur le site.",
+   "a_savoir_en": "Official website checked in December 2026; 2026-2027 requirements, calendar and fees to be checked on the website.",
    "lien_admission": "",
    "sources": [
+    {
+     "texte_fr": "Site officiel (vérifié en décembre 2026)",
+     "lien": "https://www.uddm.edu.ne"
+    },
     {
      "texte_fr": "Annuaire statistique de l'enseignement supérieur 2024-2025 (INS Niger)",
      "lien": "https://www.stat-niger.org/wp-content/uploads/publication_sectorielle/annuaire/MESRI/Annuaire_2024_2025.pdf"
@@ -6531,13 +6535,13 @@
    "lieu_en": "Zinder, Niger",
    "texte_fr": "Université publique régionale. Facultés et filières : à vérifier sur le site ou auprès du rectorat.",
    "texte_en": "Regional public university in Niger.",
-   "lien": "",
+   "lien": "https://www.uas.edu.ne",
    "acces_fr": "Dépôt de dossier des nouveaux bacheliers auprès de l'université (préinscription), puis inscription et paiement. Les modalités et dates sont fixées chaque année par communiqué : à vérifier.",
    "acces_en": "New bac holders file an application with the university, then register and pay. Dates are set by communiqué each year.",
    "liens": [
     {
-     "texte_fr": "Source principale (site officiel non trouvé)",
-     "texte_en": "Main source (official website not found)",
+     "texte_fr": "Autre source d'information",
+     "texte_en": "Other source of information",
      "lien": "https://www.stat-niger.org/wp-content/uploads/publication_sectorielle/annuaire/MESRI/Annuaire_2024_2025.pdf"
     }
    ],
@@ -6562,10 +6566,14 @@
    "places": "Non publié : à vérifier.",
    "places_en": "Not published: to be checked.",
    "contact": "",
-   "a_savoir": "Site officiel propre à l'établissement non trouvé : le lien renvoie vers la source d'information.",
-   "a_savoir_en": "No official website of its own found: the link points to the source of information.",
+   "a_savoir": "Site officiel vérifié en décembre 2026 ; conditions, calendrier et frais 2026-2027 à vérifier sur le site.",
+   "a_savoir_en": "Official website checked in December 2026; 2026-2027 requirements, calendar and fees to be checked on the website.",
    "lien_admission": "",
    "sources": [
+    {
+     "texte_fr": "Site officiel (vérifié en décembre 2026)",
+     "lien": "https://www.uas.edu.ne"
+    },
     {
      "texte_fr": "Annuaire statistique de l'enseignement supérieur 2024-2025 (INS Niger)",
      "lien": "https://www.stat-niger.org/wp-content/uploads/publication_sectorielle/annuaire/MESRI/Annuaire_2024_2025.pdf"
@@ -6583,13 +6591,13 @@
    "lieu_en": "Tahoua, Niger",
    "texte_fr": "Université publique régionale. Facultés et filières : à vérifier sur le site ou auprès du rectorat.",
    "texte_en": "Regional public university in Niger.",
-   "lien": "",
+   "lien": "https://www.udh.edu.ne",
    "acces_fr": "Dépôt de dossier des nouveaux bacheliers auprès de l'université (préinscription), puis inscription et paiement. Les modalités et dates sont fixées chaque année par communiqué : à vérifier.",
    "acces_en": "New bac holders file an application with the university, then register and pay. Dates are set by communiqué each year.",
    "liens": [
     {
-     "texte_fr": "Source principale (site officiel non trouvé)",
-     "texte_en": "Main source (official website not found)",
+     "texte_fr": "Autre source d'information",
+     "texte_en": "Other source of information",
      "lien": "https://www.stat-niger.org/wp-content/uploads/publication_sectorielle/annuaire/MESRI/Annuaire_2024_2025.pdf"
     }
    ],
@@ -6614,10 +6622,14 @@
    "places": "Non publié : à vérifier.",
    "places_en": "Not published: to be checked.",
    "contact": "",
-   "a_savoir": "Site officiel propre à l'établissement non trouvé : le lien renvoie vers la source d'information.",
-   "a_savoir_en": "No official website of its own found: the link points to the source of information.",
+   "a_savoir": "Site officiel vérifié en décembre 2026 ; conditions, calendrier et frais 2026-2027 à vérifier sur le site.",
+   "a_savoir_en": "Official website checked in December 2026; 2026-2027 requirements, calendar and fees to be checked on the website.",
    "lien_admission": "",
    "sources": [
+    {
+     "texte_fr": "Site officiel (vérifié en décembre 2026)",
+     "lien": "https://www.udh.edu.ne"
+    },
     {
      "texte_fr": "Annuaire statistique de l'enseignement supérieur 2024-2025 (INS Niger)",
      "lien": "https://www.stat-niger.org/wp-content/uploads/publication_sectorielle/annuaire/MESRI/Annuaire_2024_2025.pdf"
@@ -6685,13 +6697,13 @@
    "lieu_en": "Agadez, Niger",
    "texte_fr": "Université publique régionale. Facultés et filières : à vérifier sur le site ou auprès du rectorat.",
    "texte_en": "Regional public university in Niger.",
-   "lien": "",
+   "lien": "https://www.univ-agadez.edu.ne",
    "acces_fr": "Dépôt de dossier des nouveaux bacheliers auprès de l'université (préinscription), puis inscription et paiement. Les modalités et dates sont fixées chaque année par communiqué : à vérifier.",
    "acces_en": "New bac holders file an application with the university, then register and pay. Dates are set by communiqué each year.",
    "liens": [
     {
-     "texte_fr": "Source principale (site officiel non trouvé)",
-     "texte_en": "Main source (official website not found)",
+     "texte_fr": "Autre source d'information",
+     "texte_en": "Other source of information",
      "lien": "https://www.stat-niger.org/wp-content/uploads/publication_sectorielle/annuaire/MESRI/Annuaire_2024_2025.pdf"
     }
    ],
@@ -6716,10 +6728,14 @@
    "places": "Non publié : à vérifier.",
    "places_en": "Not published: to be checked.",
    "contact": "",
-   "a_savoir": "Site officiel propre à l'établissement non trouvé : le lien renvoie vers la source d'information.",
-   "a_savoir_en": "No official website of its own found: the link points to the source of information.",
+   "a_savoir": "Site officiel vérifié en décembre 2026 ; conditions, calendrier et frais 2026-2027 à vérifier sur le site. Le site présente l'université sous le nom de Université Jibril Oumar d'Agadez.",
+   "a_savoir_en": "Official website checked in December 2026; 2026-2027 requirements, calendar and fees to be checked on the website. The website now calls it Université Jibril Oumar d'Agadez.",
    "lien_admission": "",
    "sources": [
+    {
+     "texte_fr": "Site officiel (vérifié en décembre 2026)",
+     "lien": "https://www.univ-agadez.edu.ne"
+    },
     {
      "texte_fr": "Annuaire statistique de l'enseignement supérieur 2024-2025 (INS Niger)",
      "lien": "https://www.stat-niger.org/wp-content/uploads/publication_sectorielle/annuaire/MESRI/Annuaire_2024_2025.pdf"
@@ -6737,13 +6753,13 @@
    "lieu_en": "Diffa, Niger",
    "texte_fr": "Université publique régionale. Facultés et filières : à vérifier sur le site ou auprès du rectorat.",
    "texte_en": "Regional public university in Niger.",
-   "lien": "",
+   "lien": "https://www.univ-diffa.ne",
    "acces_fr": "Dépôt de dossier des nouveaux bacheliers auprès de l'université (préinscription), puis inscription et paiement. Les modalités et dates sont fixées chaque année par communiqué : à vérifier.",
    "acces_en": "New bac holders file an application with the university, then register and pay. Dates are set by communiqué each year.",
    "liens": [
     {
-     "texte_fr": "Source principale (site officiel non trouvé)",
-     "texte_en": "Main source (official website not found)",
+     "texte_fr": "Autre source d'information",
+     "texte_en": "Other source of information",
      "lien": "https://www.stat-niger.org/wp-content/uploads/publication_sectorielle/annuaire/MESRI/Annuaire_2024_2025.pdf"
     }
    ],
@@ -6768,10 +6784,14 @@
    "places": "Non publié : à vérifier.",
    "places_en": "Not published: to be checked.",
    "contact": "",
-   "a_savoir": "Site officiel propre à l'établissement non trouvé : le lien renvoie vers la source d'information.",
-   "a_savoir_en": "No official website of its own found: the link points to the source of information.",
+   "a_savoir": "Site officiel vérifié en décembre 2026 ; conditions, calendrier et frais 2026-2027 à vérifier sur le site. Le site présente l'université sous le nom de Université Hummay Salamna de Diffa.",
+   "a_savoir_en": "Official website checked in December 2026; 2026-2027 requirements, calendar and fees to be checked on the website. The website now calls it Université Hummay Salamna de Diffa.",
    "lien_admission": "",
    "sources": [
+    {
+     "texte_fr": "Site officiel (vérifié en décembre 2026)",
+     "lien": "https://www.univ-diffa.ne"
+    },
     {
      "texte_fr": "Annuaire statistique de l'enseignement supérieur 2024-2025 (INS Niger)",
      "lien": "https://www.stat-niger.org/wp-content/uploads/publication_sectorielle/annuaire/MESRI/Annuaire_2024_2025.pdf"
@@ -6842,13 +6862,13 @@
    "lieu_en": "Niamey / Say (à vérifier), Niger",
    "texte_fr": "Université publique régionale. Facultés et filières : à vérifier sur le site ou auprès du rectorat. Enseignement en arabe et en français (à vérifier).",
    "texte_en": "Regional public university in Niger.",
-   "lien": "",
+   "lien": "https://www.uin-ne.org/fr/",
    "acces_fr": "Dépôt de dossier des nouveaux bacheliers auprès de l'université (préinscription), puis inscription et paiement. Les modalités et dates sont fixées chaque année par communiqué : à vérifier.",
    "acces_en": "New bac holders file an application with the university, then register and pay. Dates are set by communiqué each year.",
    "liens": [
     {
-     "texte_fr": "Source principale (site officiel non trouvé)",
-     "texte_en": "Main source (official website not found)",
+     "texte_fr": "Autre source d'information",
+     "texte_en": "Other source of information",
      "lien": "https://www.stat-niger.org/wp-content/uploads/publication_sectorielle/annuaire/MESRI/Annuaire_2024_2025.pdf"
     }
    ],
@@ -6873,10 +6893,14 @@
    "places": "Non publié : à vérifier.",
    "places_en": "Not published: to be checked.",
    "contact": "",
-   "a_savoir": "Site officiel propre à l'établissement non trouvé : le lien renvoie vers la source d'information.",
-   "a_savoir_en": "No official website of its own found: the link points to the source of information.",
+   "a_savoir": "Site officiel vérifié en décembre 2026 ; conditions, calendrier et frais 2026-2027 à vérifier sur le site.",
+   "a_savoir_en": "Official website checked in December 2026; 2026-2027 requirements, calendar and fees to be checked on the website.",
    "lien_admission": "",
    "sources": [
+    {
+     "texte_fr": "Site officiel (vérifié en décembre 2026)",
+     "lien": "https://www.uin-ne.org/fr/"
+    },
     {
      "texte_fr": "Annuaire statistique de l'enseignement supérieur 2024-2025 (INS Niger)",
      "lien": "https://www.stat-niger.org/wp-content/uploads/publication_sectorielle/annuaire/MESRI/Annuaire_2024_2025.pdf"
@@ -6894,13 +6918,13 @@
    "lieu_en": "Niamey, Niger",
    "texte_fr": "Formations d'ingénieurs et de techniciens en mines, géologie, industrie, électromécanique.",
    "texte_en": "Public school of mines, industry and geology in Niamey.",
-   "lien": "",
+   "lien": "https://www.emig-niger.org",
    "acces_fr": "Concours d'entrée.",
    "acces_en": "Entry by competitive exam; dates and official website still to be confirmed.",
    "liens": [
     {
-     "texte_fr": "Source principale (site officiel non trouvé)",
-     "texte_en": "Main source (official website not found)",
+     "texte_fr": "Autre source d'information",
+     "texte_en": "Other source of information",
      "lien": "https://www.stat-niger.org/wp-content/uploads/publication_sectorielle/annuaire/MESRI/Annuaire_2024_2025.pdf"
     }
    ],
@@ -6927,10 +6951,14 @@
    "places": "Non publié : à vérifier.",
    "places_en": "Not published: to be checked.",
    "contact": "",
-   "a_savoir": "Site officiel propre à l'établissement non trouvé : le lien renvoie vers la source d'information.",
-   "a_savoir_en": "No official website of its own found: the link points to the source of information.",
+   "a_savoir": "Site officiel vérifié en décembre 2026 ; conditions, calendrier et frais 2026-2027 à vérifier sur le site.",
+   "a_savoir_en": "Official website checked in December 2026; 2026-2027 requirements, calendar and fees to be checked on the website.",
    "lien_admission": "",
    "sources": [
+    {
+     "texte_fr": "Site officiel (vérifié en décembre 2026)",
+     "lien": "https://www.emig-niger.org"
+    },
     {
      "texte_fr": "Annuaire statistique de l'enseignement supérieur 2024-2025 (INS Niger)",
      "lien": "https://www.stat-niger.org/wp-content/uploads/publication_sectorielle/annuaire/MESRI/Annuaire_2024_2025.pdf"
@@ -6949,13 +6977,13 @@
    "lieu_en": "Niamey, Zinder, Tahoua, Agadez, Diffa, Niger",
    "texte_fr": "Formations paramédicales : infirmiers, sages-femmes, techniciens de santé.",
    "texte_en": "Public health schools training nurses, midwives and health technicians.",
-   "lien": "",
+   "lien": "https://www.ensp.edu.ne",
    "acces_fr": "Concours d'entrée.",
    "acces_en": "Entry by competitive exam; check annual communiqués.",
    "liens": [
     {
-     "texte_fr": "Source principale (site officiel non trouvé)",
-     "texte_en": "Main source (official website not found)",
+     "texte_fr": "Autre source d'information",
+     "texte_en": "Other source of information",
      "lien": "https://www.stat-niger.org/wp-content/uploads/publication_sectorielle/annuaire/MESRI/Annuaire_2024_2025.pdf"
     }
    ],
@@ -6982,10 +7010,14 @@
    "places": "Non publié : à vérifier.",
    "places_en": "Not published: to be checked.",
    "contact": "",
-   "a_savoir": "Site officiel propre à l'établissement non trouvé : le lien renvoie vers la source d'information.",
-   "a_savoir_en": "No official website of its own found: the link points to the source of information.",
+   "a_savoir": "Site officiel vérifié en décembre 2026 ; conditions, calendrier et frais 2026-2027 à vérifier sur le site. Le lien est celui de l'ENSP Damouré Zika de Niamey ; aucun site trouvé pour les autres villes.",
+   "a_savoir_en": "Official website checked in December 2026; 2026-2027 requirements, calendar and fees to be checked on the website. The link is for ENSP Damouré Zika in Niamey; no website found for the other towns.",
    "lien_admission": "",
    "sources": [
+    {
+     "texte_fr": "Site officiel (vérifié en décembre 2026)",
+     "lien": "https://www.ensp.edu.ne"
+    },
     {
      "texte_fr": "Annuaire statistique de l'enseignement supérieur 2024-2025 (INS Niger)",
      "lien": "https://www.stat-niger.org/wp-content/uploads/publication_sectorielle/annuaire/MESRI/Annuaire_2024_2025.pdf"
@@ -9812,13 +9844,13 @@
    "lieu_en": "Libreville (Owendo), Gabon",
    "texte_fr": "Médecine, pharmacie, sciences paramédicales.",
    "texte_en": "Health sciences university in Libreville. Official website still to be confirmed.",
-   "lien": "",
+   "lien": "https://univ-uss.ga",
    "acces_fr": "Concours (à vérifier).",
    "acces_en": "Admission depends on the institution: competitive exam, pre-selection or online pre-registration.",
    "liens": [
     {
-     "texte_fr": "Source principale (site officiel non trouvé)",
-     "texte_en": "Main source (official website not found)",
+     "texte_fr": "Autre source d'information",
+     "texte_en": "Other source of information",
      "lien": "https://www.gabonreview.com/gabon-ces-etablissements-qui-accueilleront-les-nouveaux-bacheliers/"
     }
    ],
@@ -9845,10 +9877,14 @@
    "places": "1 000 places en 2024-2025 (repère).",
    "places_en": "1,000 places in 2024-2025 (as a guide).",
    "contact": "",
-   "a_savoir": "Site officiel propre à l'établissement non trouvé : le lien renvoie vers la source d'information.",
-   "a_savoir_en": "No official website of its own found: the link points to the source of information.",
+   "a_savoir": "Site officiel vérifié en décembre 2026 ; conditions, calendrier et frais 2026-2027 à vérifier sur le site.",
+   "a_savoir_en": "Official website checked in December 2026; 2026-2027 requirements, calendar and fees to be checked on the website.",
    "lien_admission": "",
    "sources": [
+    {
+     "texte_fr": "Site officiel (vérifié en décembre 2026)",
+     "lien": "https://univ-uss.ga"
+    },
     {
      "texte_fr": "Gabon : ces établissements qui accueilleront les nouveaux bacheliers (places 2024-2025), Gabonreview, 07/07/2024",
      "lien": "https://www.gabonreview.com/gabon-ces-etablissements-qui-accueilleront-les-nouveaux-bacheliers/"
@@ -9924,13 +9960,13 @@
    "lieu_en": "Formation à distance, Gabon",
    "texte_fr": "Université en ligne (filières à vérifier).",
    "texte_en": "Gabon's online public university. Official website still to be confirmed.",
-   "lien": "",
+   "lien": "https://www.ung.ga",
    "acces_fr": "Concours, présélection ou préinscription selon l'établissement (pas de plateforme nationale unique identifiée).",
    "acces_en": "Admission depends on the institution: competitive exam, pre-selection or online pre-registration.",
    "liens": [
     {
-     "texte_fr": "Source principale (site officiel non trouvé)",
-     "texte_en": "Main source (official website not found)",
+     "texte_fr": "Autre source d'information",
+     "texte_en": "Other source of information",
      "lien": "https://www.gabonreview.com/gabon-ces-etablissements-qui-accueilleront-les-nouveaux-bacheliers/"
     }
    ],
@@ -9957,10 +9993,14 @@
    "places": "2 000 places en 2024-2025 (repère).",
    "places_en": "2,000 places in 2024-2025 (as a guide).",
    "contact": "",
-   "a_savoir": "Site officiel propre à l'établissement non trouvé : le lien renvoie vers la source d'information.",
-   "a_savoir_en": "No official website of its own found: the link points to the source of information.",
+   "a_savoir": "Site officiel vérifié en décembre 2026 ; conditions, calendrier et frais 2026-2027 à vérifier sur le site.",
+   "a_savoir_en": "Official website checked in December 2026; 2026-2027 requirements, calendar and fees to be checked on the website.",
    "lien_admission": "",
    "sources": [
+    {
+     "texte_fr": "Site officiel (vérifié en décembre 2026)",
+     "lien": "https://www.ung.ga"
+    },
     {
      "texte_fr": "Gabon : ces établissements qui accueilleront les nouveaux bacheliers (places 2024-2025), Gabonreview, 07/07/2024",
      "lien": "https://www.gabonreview.com/gabon-ces-etablissements-qui-accueilleront-les-nouveaux-bacheliers/"
@@ -9978,13 +10018,13 @@
    "lieu_en": "Koulamoutou, Gabon",
    "texte_fr": "Sciences et technologies.",
    "texte_en": "Provincial university centre in Koulamoutou.",
-   "lien": "",
+   "lien": "https://cuk.univ-masuku.org",
    "acces_fr": "Concours, présélection ou préinscription selon l'établissement (pas de plateforme nationale unique identifiée).",
    "acces_en": "Admission depends on the institution: competitive exam, pre-selection or online pre-registration.",
    "liens": [
     {
-     "texte_fr": "Source principale (site officiel non trouvé)",
-     "texte_en": "Main source (official website not found)",
+     "texte_fr": "Autre source d'information",
+     "texte_en": "Other source of information",
      "lien": "https://www.gabonreview.com/gabon-ces-etablissements-qui-accueilleront-les-nouveaux-bacheliers/"
     }
    ],
@@ -10011,10 +10051,14 @@
    "places": "200 places en 2024-2025 (repère).",
    "places_en": "200 places in 2024-2025 (as a guide).",
    "contact": "",
-   "a_savoir": "Site officiel propre à l'établissement non trouvé : le lien renvoie vers la source d'information.",
-   "a_savoir_en": "No official website of its own found: the link points to the source of information.",
+   "a_savoir": "Site officiel vérifié en décembre 2026 ; conditions, calendrier et frais 2026-2027 à vérifier sur le site.",
+   "a_savoir_en": "Official website checked in December 2026; 2026-2027 requirements, calendar and fees to be checked on the website.",
    "lien_admission": "",
    "sources": [
+    {
+     "texte_fr": "Site officiel (vérifié en décembre 2026)",
+     "lien": "https://cuk.univ-masuku.org"
+    },
     {
      "texte_fr": "Gabon : ces établissements qui accueilleront les nouveaux bacheliers (places 2024-2025), Gabonreview, 07/07/2024",
      "lien": "https://www.gabonreview.com/gabon-ces-etablissements-qui-accueilleront-les-nouveaux-bacheliers/"
@@ -10140,13 +10184,13 @@
    "lieu_en": "Libreville, Gabon",
    "texte_fr": "Gestion, comptabilité, finance, commerce.",
    "texte_en": "National management school (accounting, finance, business), entry by exam.",
-   "lien": "",
+   "lien": "https://insg-gabon.com",
    "acces_fr": "Concours d'entrée.",
    "acces_en": "Admission depends on the institution: competitive exam, pre-selection or online pre-registration.",
    "liens": [
     {
-     "texte_fr": "Source principale (site officiel non trouvé)",
-     "texte_en": "Main source (official website not found)",
+     "texte_fr": "Autre source d'information",
+     "texte_en": "Other source of information",
      "lien": "https://www.gabonreview.com/institut-national-des-sciences-de-gestion-750-admis-au-concours-dentree/"
     }
    ],
@@ -10173,10 +10217,14 @@
    "places": "Non publié : à vérifier.",
    "places_en": "Not published: to be checked.",
    "contact": "",
-   "a_savoir": "Site officiel propre à l'établissement non trouvé : le lien renvoie vers la source d'information.",
-   "a_savoir_en": "No official website of its own found: the link points to the source of information.",
+   "a_savoir": "Site officiel vérifié en décembre 2026 ; conditions, calendrier et frais 2026-2027 à vérifier sur le site.",
+   "a_savoir_en": "Official website checked in December 2026; 2026-2027 requirements, calendar and fees to be checked on the website.",
    "lien_admission": "",
    "sources": [
+    {
+     "texte_fr": "Site officiel (vérifié en décembre 2026)",
+     "lien": "https://insg-gabon.com"
+    },
     {
      "texte_fr": "INSG : 750 admis au concours d'entrée 2024-2025, Gabonreview",
      "lien": "https://www.gabonreview.com/institut-national-des-sciences-de-gestion-750-admis-au-concours-dentree/"
@@ -10248,13 +10296,13 @@
    "lieu_en": "Libreville, Gabon",
    "texte_fr": "Métiers du numérique, réseaux, télécoms, poste.",
    "texte_en": "Digital and telecom school, popular with bac holders.",
-   "lien": "",
+   "lien": "https://inptic-ga.org",
    "acces_fr": "Concours.",
    "acces_en": "Admission depends on the institution: competitive exam, pre-selection or online pre-registration.",
    "liens": [
     {
-     "texte_fr": "Source principale (site officiel non trouvé)",
-     "texte_en": "Main source (official website not found)",
+     "texte_fr": "Autre source d'information",
+     "texte_en": "Other source of information",
      "lien": "https://gabonmediatime.com/libreville-ruee-de-plus-de-1-000-bacheliers-vers-les-metiers-du-numerique-a-linptic/"
     }
    ],
@@ -10284,10 +10332,14 @@
    "places": "Non publié : à vérifier.",
    "places_en": "Not published: to be checked.",
    "contact": "",
-   "a_savoir": "Site officiel propre à l'établissement non trouvé : le lien renvoie vers la source d'information.",
-   "a_savoir_en": "No official website of its own found: the link points to the source of information.",
+   "a_savoir": "Site officiel vérifié en décembre 2026 ; conditions, calendrier et frais 2026-2027 à vérifier sur le site.",
+   "a_savoir_en": "Official website checked in December 2026; 2026-2027 requirements, calendar and fees to be checked on the website.",
    "lien_admission": "",
    "sources": [
+    {
+     "texte_fr": "Site officiel (vérifié en décembre 2026)",
+     "lien": "https://inptic-ga.org"
+    },
     {
      "texte_fr": "Ruée de plus de 1 000 bacheliers vers l'INPTIC, Gabon Media Time",
      "lien": "https://gabonmediatime.com/libreville-ruee-de-plus-de-1-000-bacheliers-vers-les-metiers-du-numerique-a-linptic/"
@@ -10309,13 +10361,18 @@
    "lieu_en": "Libreville, Gabon",
    "texte_fr": "IST : technologies ; IUSO : sciences de l'organisation et gestion.",
    "texte_en": "Technology and management institutes in Libreville.",
-   "lien": "",
+   "lien": "https://ist.univ-lbv.com",
    "acces_fr": "Présélection ou concours (à vérifier).",
    "acces_en": "Admission depends on the institution: competitive exam, pre-selection or online pre-registration.",
    "liens": [
     {
-     "texte_fr": "Source principale (site officiel non trouvé)",
-     "texte_en": "Main source (official website not found)",
+     "texte_fr": "Site de l'IUSO",
+     "texte_en": "IUSO website",
+     "lien": "https://iuso-sne.com"
+    },
+    {
+     "texte_fr": "Autre source d'information",
+     "texte_en": "Other source of information",
      "lien": "https://www.gabonreview.com/gabon-ces-etablissements-qui-accueilleront-les-nouveaux-bacheliers/"
     }
    ],
@@ -10344,10 +10401,14 @@
    "places": "IST 320 et IUSO 700 places en 2024-2025 (repère).",
    "places_en": "IST 320 and IUSO 700 places in 2024-2025 (as a guide).",
    "contact": "",
-   "a_savoir": "Site officiel propre à l'établissement non trouvé : le lien renvoie vers la source d'information.",
-   "a_savoir_en": "No official website of its own found: the link points to the source of information.",
+   "a_savoir": "Site officiel vérifié en décembre 2026 ; conditions, calendrier et frais 2026-2027 à vérifier sur le site. Le lien principal est celui de l'IST ; celui de l'IUSO est indiqué à part.",
+   "a_savoir_en": "Official website checked in December 2026; 2026-2027 requirements, calendar and fees to be checked on the website. The main link is for IST; the IUSO link is listed separately.",
    "lien_admission": "",
    "sources": [
+    {
+     "texte_fr": "Site officiel (vérifié en décembre 2026)",
+     "lien": "https://ist.univ-lbv.com"
+    },
     {
      "texte_fr": "Gabon : ces établissements qui accueilleront les nouveaux bacheliers (places 2024-2025), Gabonreview, 07/07/2024",
      "lien": "https://www.gabonreview.com/gabon-ces-etablissements-qui-accueilleront-les-nouveaux-bacheliers/"
@@ -10471,13 +10532,13 @@
    "lieu_en": "Bangui, Central African Republic",
    "texte_fr": "Seule université publique du pays (environ 12 800 étudiants inscrits en 2023-2024). Facultés dont sciences économiques et de gestion (FASEG), sciences, lettres, droit, sciences de la santé ; instituts et école normale supérieure (liste à vérifier). Campus numérique inauguré.",
    "texte_en": "The Central African Republic's only public university, in Bangui.",
-   "lien": "",
+   "lien": "https://univ-bangui.cf",
    "acces_fr": "Inscription des nouveaux bacheliers auprès des facultés ; concours pour les filières sélectives (santé, écoles) : à vérifier.",
    "acces_en": "Registration with the faculties; no official online information found for 2026-2027. Official website still to be found.",
    "liens": [
     {
-     "texte_fr": "Source principale (site officiel non trouvé)",
-     "texte_en": "Main source (official website not found)",
+     "texte_fr": "Autre source d'information",
+     "texte_en": "Other source of information",
      "lien": "https://www.alwihdainfo.com/rca-le-president-touadera-lance-officiellement-de-la-rentree-universitaire-2024-2025-a136502/"
     }
    ],
@@ -10509,10 +10570,14 @@
    "places": "Non publié : à vérifier.",
    "places_en": "Not published: to be checked.",
    "contact": "",
-   "a_savoir": "Site officiel propre à l'établissement non trouvé : le lien renvoie vers la source d'information.",
-   "a_savoir_en": "No official website of its own found: the link points to the source of information.",
+   "a_savoir": "Site officiel vérifié en décembre 2026 ; conditions, calendrier et frais 2026-2027 à vérifier sur le site.",
+   "a_savoir_en": "Official website checked in December 2026; 2026-2027 requirements, calendar and fees to be checked on the website.",
    "lien_admission": "",
    "sources": [
+    {
+     "texte_fr": "Site officiel (vérifié en décembre 2026)",
+     "lien": "https://univ-bangui.cf"
+    },
     {
      "texte_fr": "Rentrée universitaire 2024-2025, Alwihda Info, 31/10/2024",
      "lien": "https://www.alwihdainfo.com/rca-le-president-touadera-lance-officiellement-de-la-rentree-universitaire-2024-2025-a136502/"
@@ -11523,13 +11588,13 @@
    "lieu_en": "Mahajanga, Madagascar",
    "texte_fr": "Université publique régionale (sciences, médecine, odontologie, lettres).",
    "texte_en": "Regional public university in Mahajanga.",
-   "lien": "",
+   "lien": "https://www.mahajanga-univ.mg",
    "acces_fr": "Admission par faculté ou école : sélection sur dossier ou concours selon l'établissement ; pas de plateforme nationale unique identifiée.",
    "acces_en": "Admission by faculty or school, on file or by entrance exam depending on the institution. Calendar to be checked.",
    "liens": [
     {
-     "texte_fr": "Source principale (site officiel non trouvé)",
-     "texte_en": "Main source (official website not found)",
+     "texte_fr": "Autre source d'information",
+     "texte_en": "Other source of information",
      "lien": "https://www.mesupres.gov.mg/"
     }
    ],
@@ -11557,10 +11622,14 @@
    "places": "Non publié : à vérifier.",
    "places_en": "Not published: to be checked.",
    "contact": "",
-   "a_savoir": "Site officiel propre à l'établissement non trouvé : le lien renvoie vers la source d'information.",
-   "a_savoir_en": "No official website of its own found: the link points to the source of information.",
+   "a_savoir": "Site officiel vérifié en décembre 2026 ; conditions, calendrier et frais 2026-2027 à vérifier sur le site.",
+   "a_savoir_en": "Official website checked in December 2026; 2026-2027 requirements, calendar and fees to be checked on the website.",
    "lien_admission": "",
    "sources": [
+    {
+     "texte_fr": "Site officiel (vérifié en décembre 2026)",
+     "lien": "https://www.mahajanga-univ.mg"
+    },
     {
      "texte_fr": "Environ 80 000 nouveaux bacheliers pour 40 000 places, AllAfrica, 07/09/2025",
      "lien": "https://fr.allafrica.com/stories/202509070167.html"
@@ -11579,13 +11648,13 @@
    "lieu_en": "Fianarantsoa, Madagascar",
    "texte_fr": "Université publique régionale (sciences, droit, lettres, informatique avec l'École nationale d'informatique).",
    "texte_en": "Regional public university in Fianarantsoa.",
-   "lien": "",
+   "lien": "https://www.univ-fianarantsoa.mg",
    "acces_fr": "Admission par faculté ou école : sélection sur dossier ou concours selon l'établissement ; pas de plateforme nationale unique identifiée.",
    "acces_en": "Admission by faculty or school, on file or by entrance exam depending on the institution. Calendar to be checked.",
    "liens": [
     {
-     "texte_fr": "Source principale (site officiel non trouvé)",
-     "texte_en": "Main source (official website not found)",
+     "texte_fr": "Autre source d'information",
+     "texte_en": "Other source of information",
      "lien": "https://www.mesupres.gov.mg/"
     }
    ],
@@ -11614,10 +11683,14 @@
    "places": "Non publié : à vérifier.",
    "places_en": "Not published: to be checked.",
    "contact": "",
-   "a_savoir": "Site officiel propre à l'établissement non trouvé : le lien renvoie vers la source d'information.",
-   "a_savoir_en": "No official website of its own found: the link points to the source of information.",
+   "a_savoir": "Site officiel vérifié en décembre 2026 ; conditions, calendrier et frais 2026-2027 à vérifier sur le site.",
+   "a_savoir_en": "Official website checked in December 2026; 2026-2027 requirements, calendar and fees to be checked on the website.",
    "lien_admission": "",
    "sources": [
+    {
+     "texte_fr": "Site officiel (vérifié en décembre 2026)",
+     "lien": "https://www.univ-fianarantsoa.mg"
+    },
     {
      "texte_fr": "Environ 80 000 nouveaux bacheliers pour 40 000 places, AllAfrica, 07/09/2025",
      "lien": "https://fr.allafrica.com/stories/202509070167.html"
@@ -11636,13 +11709,13 @@
    "lieu_en": "Toliara, Madagascar",
    "texte_fr": "Université publique régionale (lettres, sciences, halieutique).",
    "texte_en": "Regional public university in Toliara.",
-   "lien": "",
+   "lien": "https://www.univ-toliara.mg",
    "acces_fr": "Admission par faculté ou école : sélection sur dossier ou concours selon l'établissement ; pas de plateforme nationale unique identifiée.",
    "acces_en": "Admission by faculty or school, on file or by entrance exam depending on the institution. Calendar to be checked.",
    "liens": [
     {
-     "texte_fr": "Source principale (site officiel non trouvé)",
-     "texte_en": "Main source (official website not found)",
+     "texte_fr": "Autre source d'information",
+     "texte_en": "Other source of information",
      "lien": "https://www.mesupres.gov.mg/"
     }
    ],
@@ -11670,10 +11743,14 @@
    "places": "Non publié : à vérifier.",
    "places_en": "Not published: to be checked.",
    "contact": "",
-   "a_savoir": "Site officiel propre à l'établissement non trouvé : le lien renvoie vers la source d'information.",
-   "a_savoir_en": "No official website of its own found: the link points to the source of information.",
+   "a_savoir": "Site officiel vérifié en décembre 2026 ; conditions, calendrier et frais 2026-2027 à vérifier sur le site.",
+   "a_savoir_en": "Official website checked in December 2026; 2026-2027 requirements, calendar and fees to be checked on the website.",
    "lien_admission": "",
    "sources": [
+    {
+     "texte_fr": "Site officiel (vérifié en décembre 2026)",
+     "lien": "https://www.univ-toliara.mg"
+    },
     {
      "texte_fr": "Environ 80 000 nouveaux bacheliers pour 40 000 places, AllAfrica, 07/09/2025",
      "lien": "https://fr.allafrica.com/stories/202509070167.html"
@@ -11691,13 +11768,13 @@
    "lieu_en": "Antsiranana, Madagascar",
    "texte_fr": "Université publique régionale (sciences, École supérieure polytechnique, lettres).",
    "texte_en": "Regional public university in Antsiranana.",
-   "lien": "",
+   "lien": "https://univants.mg",
    "acces_fr": "Admission par faculté ou école : sélection sur dossier ou concours selon l'établissement ; pas de plateforme nationale unique identifiée.",
    "acces_en": "Admission by faculty or school, on file or by entrance exam depending on the institution. Calendar to be checked.",
    "liens": [
     {
-     "texte_fr": "Source principale (site officiel non trouvé)",
-     "texte_en": "Main source (official website not found)",
+     "texte_fr": "Autre source d'information",
+     "texte_en": "Other source of information",
      "lien": "https://www.mesupres.gov.mg/"
     }
    ],
@@ -11725,10 +11802,14 @@
    "places": "Non publié : à vérifier.",
    "places_en": "Not published: to be checked.",
    "contact": "",
-   "a_savoir": "Site officiel propre à l'établissement non trouvé : le lien renvoie vers la source d'information.",
-   "a_savoir_en": "No official website of its own found: the link points to the source of information.",
+   "a_savoir": "Site officiel vérifié en décembre 2026 ; conditions, calendrier et frais 2026-2027 à vérifier sur le site.",
+   "a_savoir_en": "Official website checked in December 2026; 2026-2027 requirements, calendar and fees to be checked on the website.",
    "lien_admission": "",
    "sources": [
+    {
+     "texte_fr": "Site officiel (vérifié en décembre 2026)",
+     "lien": "https://univants.mg"
+    },
     {
      "texte_fr": "Environ 80 000 nouveaux bacheliers pour 40 000 places, AllAfrica, 07/09/2025",
      "lien": "https://fr.allafrica.com/stories/202509070167.html"
@@ -11805,13 +11886,13 @@
    "lieu_en": "Antsirabe, Madagascar",
    "texte_fr": "Nouvelle université : une dizaine de formations dont le cinéma (Sticom) ; environ 2 000 étudiants.",
    "texte_en": "New public university in the Vakinankaratra region, including film studies.",
-   "lien": "",
+   "lien": "https://www.univ-vakinankaratra.mg",
    "acces_fr": "Admission par faculté ou école : sélection sur dossier ou concours selon l'établissement ; pas de plateforme nationale unique identifiée.",
    "acces_en": "Admission by faculty or school, on file or by entrance exam depending on the institution. Calendar to be checked.",
    "liens": [
     {
-     "texte_fr": "Source principale (site officiel non trouvé)",
-     "texte_en": "Main source (official website not found)",
+     "texte_fr": "Autre source d'information",
+     "texte_en": "Other source of information",
      "lien": "https://www.mesupres.gov.mg/"
     }
    ],
@@ -11838,10 +11919,14 @@
    "places": "Non publié : à vérifier.",
    "places_en": "Not published: to be checked.",
    "contact": "",
-   "a_savoir": "Site officiel propre à l'établissement non trouvé : le lien renvoie vers la source d'information.",
-   "a_savoir_en": "No official website of its own found: the link points to the source of information.",
+   "a_savoir": "Site officiel vérifié en décembre 2026 ; conditions, calendrier et frais 2026-2027 à vérifier sur le site.",
+   "a_savoir_en": "Official website checked in December 2026; 2026-2027 requirements, calendar and fees to be checked on the website.",
    "lien_admission": "",
    "sources": [
+    {
+     "texte_fr": "Site officiel (vérifié en décembre 2026)",
+     "lien": "https://www.univ-vakinankaratra.mg"
+    },
     {
      "texte_fr": "Études supérieures : l'accès aux universités publiques s'élargit, L'Express de Madagascar, août 2025",
      "lien": "https://www.lexpress.mg/2025/08/etudes-superieures-lacces-aux.html"
@@ -11913,13 +11998,13 @@
    "lieu_en": "En ligne, Madagascar",
    "texte_fr": "Université publique à distance en cours de mise en place (annonce de février 2026).",
    "texte_en": "Public online university being set up (announced February 2026).",
-   "lien": "",
+   "lien": "https://www.cntemad.mg",
    "acces_fr": "Admission par faculté ou école : sélection sur dossier ou concours selon l'établissement ; pas de plateforme nationale unique identifiée.",
    "acces_en": "Admission by faculty or school, on file or by entrance exam depending on the institution. Calendar to be checked.",
    "liens": [
     {
-     "texte_fr": "Source principale (site officiel non trouvé)",
-     "texte_en": "Main source (official website not found)",
+     "texte_fr": "Autre source d'information",
+     "texte_en": "Other source of information",
      "lien": "https://www.mesupres.gov.mg/"
     }
    ],
@@ -11944,10 +12029,14 @@
    "places": "Non publié : à vérifier.",
    "places_en": "Not published: to be checked.",
    "contact": "",
-   "a_savoir": "Site officiel propre à l'établissement non trouvé : le lien renvoie vers la source d'information.",
-   "a_savoir_en": "No official website of its own found: the link points to the source of information.",
+   "a_savoir": "Site officiel vérifié en décembre 2026 ; conditions, calendrier et frais 2026-2027 à vérifier sur le site. Le lien est celui du CNTEMAD, le centre national de télé-enseignement appelé à devenir l'université virtuelle publique.",
+   "a_savoir_en": "Official website checked in December 2026; 2026-2027 requirements, calendar and fees to be checked on the website. The link is for CNTEMAD, the national distance-learning centre due to become the public virtual university.",
    "lien_admission": "",
    "sources": [
+    {
+     "texte_fr": "Site officiel (vérifié en décembre 2026)",
+     "lien": "https://www.cntemad.mg"
+    },
     {
      "texte_fr": "Mise en place d'une université virtuelle publique, AllAfrica, 22/02/2026",
      "lien": "https://fr.allafrica.com/stories/202602220082.html"
@@ -11965,13 +12054,13 @@
    "lieu_en": "Mahajanga, Madagascar",
    "texte_fr": "Formation aux métiers de la marine marchande.",
    "texte_en": "Merchant navy school in Mahajanga.",
-   "lien": "",
+   "lien": "https://enem.mg",
    "acces_fr": "Entrée sur concours.",
    "acces_en": "Entrance exam, usually opened in September (2025 reference).",
    "liens": [
     {
-     "texte_fr": "Source principale (site officiel non trouvé)",
-     "texte_en": "Main source (official website not found)",
+     "texte_fr": "Autre source d'information",
+     "texte_en": "Other source of information",
      "lien": "https://fr.allafrica.com/stories/202509090492.html"
     }
    ],
@@ -11996,10 +12085,14 @@
    "places": "Non publié : à vérifier.",
    "places_en": "Not published: to be checked.",
    "contact": "",
-   "a_savoir": "Site officiel propre à l'établissement non trouvé : le lien renvoie vers la source d'information.",
-   "a_savoir_en": "No official website of its own found: the link points to the source of information.",
+   "a_savoir": "Site officiel vérifié en décembre 2026 ; conditions, calendrier et frais 2026-2027 à vérifier sur le site.",
+   "a_savoir_en": "Official website checked in December 2026; 2026-2027 requirements, calendar and fees to be checked on the website.",
    "lien_admission": "",
    "sources": [
+    {
+     "texte_fr": "Site officiel (vérifié en décembre 2026)",
+     "lien": "https://enem.mg"
+    },
     {
      "texte_fr": "Mahajanga/École maritime : le concours d'entrée à l'Enem ouvert, AllAfrica, 09/09/2025",
      "lien": "https://fr.allafrica.com/stories/202509090492.html"
@@ -12732,13 +12825,13 @@
    "lieu_en": "Tunis, Sfax, Sousse, Monastir…, Tunisia",
    "texte_fr": "Universités publiques (sciences, ingénierie, médecine, gestion). Inscription des étrangers soumise à l'accord préalable de la direction de la coopération internationale du ministère.",
    "texte_en": "Tunisian public universities, open to foreign students with prior ministry approval.",
-   "lien": "",
+   "lien": "https://studyintunisia.rnu.tn",
    "acces_fr": "Demande auprès du ministère (coopération internationale) ou via une bourse de coopération ; les étudiants étrangers inscrits peuvent ensuite demander une bourse universitaire tunisienne.",
    "acces_en": "Apply through the ministry's international cooperation directorate or a cooperation scholarship.",
    "liens": [
     {
-     "texte_fr": "Source principale (site officiel non trouvé)",
-     "texte_en": "Main source (official website not found)",
+     "texte_fr": "Autre source d'information",
+     "texte_en": "Other source of information",
      "lien": "https://idaraty.tn/fr/procedures/obtention-dune-bourse-universitaire-en-tunisie-etranger"
     }
    ],
@@ -12767,10 +12860,14 @@
    "places": "Non publié : à vérifier.",
    "places_en": "Not published: to be checked.",
    "contact": "",
-   "a_savoir": "Site officiel propre à l'établissement non trouvé : le lien renvoie vers la source d'information.",
-   "a_savoir_en": "No official website of its own found: the link points to the source of information.",
+   "a_savoir": "Site officiel vérifié en décembre 2026 ; conditions, calendrier et frais 2026-2027 à vérifier sur le site. Le lien est la plateforme publique de candidature des étudiants étrangers, qui met surtout en avant le doctorat : vérifiez votre niveau.",
+   "a_savoir_en": "Official website checked in December 2026; 2026-2027 requirements, calendar and fees to be checked on the website. The link is the public application platform for foreign students, which mainly highlights doctoral studies: check your level.",
    "lien_admission": "",
    "sources": [
+    {
+     "texte_fr": "Site officiel (vérifié en décembre 2026)",
+     "lien": "https://studyintunisia.rnu.tn"
+    },
     {
      "texte_fr": "Obtention d'une bourse universitaire en Tunisie (étudiants étrangers), portail administratif Idaraty",
      "lien": "https://idaraty.tn/fr/procedures/obtention-dune-bourse-universitaire-en-tunisie-etranger"
@@ -13887,13 +13984,13 @@
    "lieu_en": "Le Caire, Alexandrie et autres villes, Egypt",
    "texte_fr": "Universités publiques et privées accréditées (liste mise à jour par le ministère en juillet 2026). L'Égypte veut fortement augmenter le nombre d'étudiants étrangers.",
    "texte_en": "Egyptian universities, many reached through the official Study in Egypt platform.",
-   "lien": "",
+   "lien": "https://admission.study-in-egypt.gov.eg",
    "acces_fr": "Candidature des étudiants internationaux via la plateforme officielle Study in Egypt pour plusieurs universités ; d'autres ont leur propre procédure (exemple : Université d'Alexandrie).",
    "acces_en": "Apply through Study in Egypt or the university's own procedure; main intake in September.",
    "liens": [
     {
-     "texte_fr": "Source principale (site officiel non trouvé)",
-     "texte_en": "Main source (official website not found)",
+     "texte_fr": "Autre source d'information",
+     "texte_en": "Other source of information",
      "lien": "https://egyptianstreets.com/2026/09/08/study-in-egypt-2026-all-you-need-to-get-started/"
     }
    ],
@@ -13918,10 +14015,14 @@
    "places": "Non publié : à vérifier.",
    "places_en": "Not published: to be checked.",
    "contact": "",
-   "a_savoir": "Site officiel propre à l'établissement non trouvé : le lien renvoie vers la source d'information.",
-   "a_savoir_en": "No official website of its own found: the link points to the source of information.",
+   "a_savoir": "Site officiel vérifié en décembre 2026 ; conditions, calendrier et frais 2026-2027 à vérifier sur le site. Le lien est la plateforme officielle de candidature « Study in Egypt ».",
+   "a_savoir_en": "Official website checked in December 2026; 2026-2027 requirements, calendar and fees to be checked on the website. The link is the official \"Study in Egypt\" application platform.",
    "lien_admission": "https://alexu.edu.eg/index.php/en/admission/1183-steps-for-registration-of-foreign-students",
    "sources": [
+    {
+     "texte_fr": "Site officiel (vérifié en décembre 2026)",
+     "lien": "https://admission.study-in-egypt.gov.eg"
+    },
     {
      "texte_fr": "Study in Egypt 2026 : all you need to get started, Egyptian Streets, 08/09/2026",
      "lien": "https://egyptianstreets.com/2026/09/08/study-in-egypt-2026-all-you-need-to-get-started/"
@@ -19196,13 +19297,13 @@
    "lieu_en": "Oyala (Ciudad de la Paz), Equatorial Guinea",
    "texte_fr": "Université à Oyala (enseignement en espagnol et en anglais) : ingénierie, économie, droit, informatique, langues.",
    "texte_en": "University in Oyala (Spanish and English).",
-   "lien": "",
+   "lien": "https://aaucauniversity.com",
    "acces_fr": "Admission sur dossier (candidature auprès de l'établissement ou de la plateforme nationale).",
    "acces_en": "Admission on application.",
    "liens": [
     {
-     "texte_fr": "Source principale (site officiel non trouvé)",
-     "texte_en": "Main source (official website not found)",
+     "texte_fr": "Autre source d'information",
+     "texte_en": "Other source of information",
      "lien": "https://en.wikipedia.org/wiki/Afro-American_University_of_Central_Africa"
     }
    ],
@@ -19233,10 +19334,14 @@
    "places": "Non publié : à vérifier.",
    "places_en": "Not published: to be checked.",
    "contact": "",
-   "a_savoir": "Site officiel propre à l'établissement non trouvé : fiche à confirmer auprès de l'établissement ou du ministère.",
-   "a_savoir_en": "No official website of its own found: sheet to be confirmed with the institution or the ministry.",
+   "a_savoir": "Site officiel vérifié en décembre 2026 ; conditions, calendrier et frais 2026-2027 à vérifier sur le site.",
+   "a_savoir_en": "Official website checked in December 2026; 2026-2027 requirements, calendar and fees to be checked on the website.",
    "lien_admission": "",
    "sources": [
+    {
+     "texte_fr": "Site officiel (vérifié en décembre 2026)",
+     "lien": "https://aaucauniversity.com"
+    },
     {
      "texte_fr": "Afro-American University of Central Africa, Wikipedia",
      "lien": "https://en.wikipedia.org/wiki/Afro-American_University_of_Central_Africa"
@@ -19311,13 +19416,13 @@
    "lieu_en": "Cabinda, Angola",
    "texte_fr": "Université publique régionale de Cabinda ; examens d'accès.",
    "texte_en": "Regional public university in Cabinda.",
-   "lien": "",
+   "lien": "https://uon.edu.ao",
    "acces_fr": "Admission sur concours ou examen d'entrée.",
    "acces_en": "Entrance exam.",
    "liens": [
     {
-     "texte_fr": "Source principale (site officiel non trouvé)",
-     "texte_en": "Main source (official website not found)",
+     "texte_fr": "Autre source d'information",
+     "texte_en": "Other source of information",
      "lien": "https://en.wikipedia.org/wiki/Agostinho_Neto_University"
     }
    ],
@@ -19347,10 +19452,14 @@
    "places": "Non publié : à vérifier.",
    "places_en": "Not published: to be checked.",
    "contact": "",
-   "a_savoir": "Site officiel propre à l'établissement non trouvé : fiche à confirmer auprès de l'établissement ou du ministère.",
-   "a_savoir_en": "No official website of its own found: sheet to be confirmed with the institution or the ministry.",
+   "a_savoir": "Site officiel vérifié en décembre 2026 ; conditions, calendrier et frais 2026-2027 à vérifier sur le site.",
+   "a_savoir_en": "Official website checked in December 2026; 2026-2027 requirements, calendar and fees to be checked on the website.",
    "lien_admission": "",
    "sources": [
+    {
+     "texte_fr": "Site officiel (vérifié en décembre 2026)",
+     "lien": "https://uon.edu.ao"
+    },
     {
      "texte_fr": "Agostinho Neto University (universités régionales créées en 2009), Wikipedia",
      "lien": "https://en.wikipedia.org/wiki/Agostinho_Neto_University"
@@ -19368,13 +19477,13 @@
    "lieu_en": "Huambo, Angola",
    "texte_fr": "Université publique régionale de Huambo, connue pour l'agronomie et la médecine vétérinaire ; examens d'accès.",
    "texte_en": "Regional public university in Huambo, known for agronomy.",
-   "lien": "",
+   "lien": "https://www.ujes.ao",
    "acces_fr": "Admission sur concours ou examen d'entrée.",
    "acces_en": "Entrance exam.",
    "liens": [
     {
-     "texte_fr": "Source principale (site officiel non trouvé)",
-     "texte_en": "Main source (official website not found)",
+     "texte_fr": "Autre source d'information",
+     "texte_en": "Other source of information",
      "lien": "https://en.wikipedia.org/wiki/Agostinho_Neto_University"
     }
    ],
@@ -19404,10 +19513,14 @@
    "places": "Non publié : à vérifier.",
    "places_en": "Not published: to be checked.",
    "contact": "",
-   "a_savoir": "Site officiel propre à l'établissement non trouvé : fiche à confirmer auprès de l'établissement ou du ministère.",
-   "a_savoir_en": "No official website of its own found: sheet to be confirmed with the institution or the ministry.",
+   "a_savoir": "Site officiel vérifié en décembre 2026 ; conditions, calendrier et frais 2026-2027 à vérifier sur le site.",
+   "a_savoir_en": "Official website checked in December 2026; 2026-2027 requirements, calendar and fees to be checked on the website.",
    "lien_admission": "",
    "sources": [
+    {
+     "texte_fr": "Site officiel (vérifié en décembre 2026)",
+     "lien": "https://www.ujes.ao"
+    },
     {
      "texte_fr": "Agostinho Neto University (universités régionales créées en 2009), Wikipedia",
      "lien": "https://en.wikipedia.org/wiki/Agostinho_Neto_University"
@@ -19425,13 +19538,13 @@
    "lieu_en": "Lubango, Angola",
    "texte_fr": "Université publique régionale de Lubango ; examens d'accès.",
    "texte_en": "Regional public university in Lubango.",
-   "lien": "",
+   "lien": "https://umn.edu.ao",
    "acces_fr": "Admission sur concours ou examen d'entrée.",
    "acces_en": "Entrance exam.",
    "liens": [
     {
-     "texte_fr": "Source principale (site officiel non trouvé)",
-     "texte_en": "Main source (official website not found)",
+     "texte_fr": "Autre source d'information",
+     "texte_en": "Other source of information",
      "lien": "https://en.wikipedia.org/wiki/Agostinho_Neto_University"
     }
    ],
@@ -19461,10 +19574,14 @@
    "places": "Non publié : à vérifier.",
    "places_en": "Not published: to be checked.",
    "contact": "",
-   "a_savoir": "Site officiel propre à l'établissement non trouvé : fiche à confirmer auprès de l'établissement ou du ministère.",
-   "a_savoir_en": "No official website of its own found: sheet to be confirmed with the institution or the ministry.",
+   "a_savoir": "Site officiel vérifié en décembre 2026 ; conditions, calendrier et frais 2026-2027 à vérifier sur le site.",
+   "a_savoir_en": "Official website checked in December 2026; 2026-2027 requirements, calendar and fees to be checked on the website.",
    "lien_admission": "",
    "sources": [
+    {
+     "texte_fr": "Site officiel (vérifié en décembre 2026)",
+     "lien": "https://umn.edu.ao"
+    },
     {
      "texte_fr": "Agostinho Neto University (universités régionales créées en 2009), Wikipedia",
      "lien": "https://en.wikipedia.org/wiki/Agostinho_Neto_University"
@@ -19476,19 +19593,19 @@
    "lien_communique": ""
   },
   {
-   "nom_fr": "ULAN, Universidade Lueij A'Nkonde",
-   "nom_en": "ULAN, Universidade Lueij A'Nkonde",
-   "lieu_fr": "Malanje, Angola",
-   "lieu_en": "Malanje, Angola",
-   "texte_fr": "Université publique régionale de Malanje ; examens d'accès.",
-   "texte_en": "Regional public university in Malanje.",
-   "lien": "",
+   "nom_fr": "ULAN, Universidade Lueji A'Nkonde",
+   "nom_en": "ULAN, Universidade Lueji A'Nkonde",
+   "lieu_fr": "Dundo, Angola",
+   "lieu_en": "Dundo, Angola",
+   "texte_fr": "Université publique régionale de Dundo ; examens d'accès.",
+   "texte_en": "Regional public university in Dundo.",
+   "lien": "https://ulan.edu.ao",
    "acces_fr": "Admission sur concours ou examen d'entrée.",
    "acces_en": "Entrance exam.",
    "liens": [
     {
-     "texte_fr": "Source principale (site officiel non trouvé)",
-     "texte_en": "Main source (official website not found)",
+     "texte_fr": "Autre source d'information",
+     "texte_en": "Other source of information",
      "lien": "https://en.wikipedia.org/wiki/Agostinho_Neto_University"
     }
    ],
@@ -19502,7 +19619,7 @@
    "admission": [
     "concours"
    ],
-   "ville": "Malanje",
+   "ville": "Dundo",
    "fiabilite": "a",
    "statut": "Public",
    "tutelle": "",
@@ -19517,10 +19634,14 @@
    "places": "Non publié : à vérifier.",
    "places_en": "Not published: to be checked.",
    "contact": "",
-   "a_savoir": "Site officiel propre à l'établissement non trouvé : fiche à confirmer auprès de l'établissement ou du ministère.",
-   "a_savoir_en": "No official website of its own found: sheet to be confirmed with the institution or the ministry.",
+   "a_savoir": "Site officiel vérifié en décembre 2026 ; conditions, calendrier et frais 2026-2027 à vérifier sur le site.",
+   "a_savoir_en": "Official website checked in December 2026; 2026-2027 requirements, calendar and fees to be checked on the website.",
    "lien_admission": "",
    "sources": [
+    {
+     "texte_fr": "Site officiel (vérifié en décembre 2026)",
+     "lien": "https://ulan.edu.ao"
+    },
     {
      "texte_fr": "Agostinho Neto University (universités régionales créées en 2009), Wikipedia",
      "lien": "https://en.wikipedia.org/wiki/Agostinho_Neto_University"
@@ -19538,13 +19659,13 @@
    "lieu_en": "Uíge, Angola",
    "texte_fr": "Université publique régionale d'Uíge ; examens d'accès.",
    "texte_en": "Regional public university in Uíge.",
-   "lien": "",
+   "lien": "https://unikivi.ao",
    "acces_fr": "Admission sur concours ou examen d'entrée.",
    "acces_en": "Entrance exam.",
    "liens": [
     {
-     "texte_fr": "Source principale (site officiel non trouvé)",
-     "texte_en": "Main source (official website not found)",
+     "texte_fr": "Autre source d'information",
+     "texte_en": "Other source of information",
      "lien": "https://en.wikipedia.org/wiki/Agostinho_Neto_University"
     }
    ],
@@ -19573,10 +19694,14 @@
    "places": "Non publié : à vérifier.",
    "places_en": "Not published: to be checked.",
    "contact": "",
-   "a_savoir": "Site officiel propre à l'établissement non trouvé : fiche à confirmer auprès de l'établissement ou du ministère.",
-   "a_savoir_en": "No official website of its own found: sheet to be confirmed with the institution or the ministry.",
+   "a_savoir": "Site officiel vérifié en décembre 2026 ; conditions, calendrier et frais 2026-2027 à vérifier sur le site.",
+   "a_savoir_en": "Official website checked in December 2026; 2026-2027 requirements, calendar and fees to be checked on the website.",
    "lien_admission": "",
    "sources": [
+    {
+     "texte_fr": "Site officiel (vérifié en décembre 2026)",
+     "lien": "https://unikivi.ao"
+    },
     {
      "texte_fr": "Agostinho Neto University (universités régionales créées en 2009), Wikipedia",
      "lien": "https://en.wikipedia.org/wiki/Agostinho_Neto_University"
@@ -19594,13 +19719,13 @@
    "lieu_en": "Luanda, Angola",
    "texte_fr": "Université privée catholique : économie, droit, ingénierie, informatique, sciences sociales ; examen d'accès.",
    "texte_en": "Private Catholic university; entrance exam.",
-   "lien": "",
+   "lien": "https://www.ucan.co.ao",
    "acces_fr": "Admission sur concours ou examen d'entrée.",
    "acces_en": "Entrance exam.",
    "liens": [
     {
-     "texte_fr": "Source principale (site officiel non trouvé)",
-     "texte_en": "Main source (official website not found)",
+     "texte_fr": "Autre source d'information",
+     "texte_en": "Other source of information",
      "lien": "https://en.wikipedia.org/wiki/Catholic_University_of_Angola"
     }
    ],
@@ -19631,10 +19756,14 @@
    "places": "Non publié : à vérifier.",
    "places_en": "Not published: to be checked.",
    "contact": "",
-   "a_savoir": "Site officiel propre à l'établissement non trouvé : fiche à confirmer auprès de l'établissement ou du ministère.",
-   "a_savoir_en": "No official website of its own found: sheet to be confirmed with the institution or the ministry.",
+   "a_savoir": "Site officiel vérifié en décembre 2026 ; conditions, calendrier et frais 2026-2027 à vérifier sur le site.",
+   "a_savoir_en": "Official website checked in December 2026; 2026-2027 requirements, calendar and fees to be checked on the website.",
    "lien_admission": "",
    "sources": [
+    {
+     "texte_fr": "Site officiel (vérifié en décembre 2026)",
+     "lien": "https://www.ucan.co.ao"
+    },
     {
      "texte_fr": "Catholic University of Angola, Wikipedia",
      "lien": "https://en.wikipedia.org/wiki/Catholic_University_of_Angola"
