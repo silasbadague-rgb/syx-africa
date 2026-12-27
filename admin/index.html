@@ -707,6 +707,7 @@ html.dark .nav a.on{background:#18243d}
     <div class="links">
      <a class="card lk" href="contenus.html"><span class="ic"><svg class="i"><use href="#i-edit"/></svg></span><div><b>Éditeur des contenus</b><span>Bourses, offres, écoles, actualités, citations…</span></div></a>
      <a class="card lk" href="lettre.html"><span class="ic"><svg class="i"><use href="#i-files"/></svg></span><div><b>Lettre de recommandation</b><span>Préparée à partir de l'activité d'un ambassadeur, à relire, signer et enregistrer en PDF.</span></div></a>
+     <a class="card lk" href="alertes.html"><span class="ic"><svg class="i"><use href="#i-msg"/></svg></span><div><b>Inscrits aux alertes</b><span>Qui reçoit les alertes par e-mail ou WhatsApp, et les messages WhatsApp à envoyer.</span></div></a>
      <a class="card lk" href="rapport.html"><span class="ic"><svg class="i"><use href="#i-files"/></svg></span><div><b>Rapport mensuel</b><span>Le bilan du mois, prêt à envoyer aux sponsors et bailleurs en PDF.</span></div></a>
      <a class="card lk" href="contenus.html#/workflow"><span class="ic"><svg class="i"><use href="#i-flow"/></svg></span><div><b>Modifications en attente</b><span>Brouillons, relectures et changements prêts à publier.</span></div></a>
      <a class="card lk" href="https://github.com/silasbadague-rgb/syx-africa/commits/main" target="_blank" rel="noopener"><span class="ic"><svg class="i"><use href="#i-clock"/></svg></span><div><b>Historique des versions</b><span>Chaque modification publiée, avec la possibilité de revenir en arrière.</span></div></a>
@@ -1165,7 +1166,7 @@ function drawAud(j) {
   const langs = Object.fromEntries((j.langues || []).map(x => [x.langue, x.n])); const lt = (langs.fr || 0) + (langs.en || 0);
   const F = j.fiabilite || {}, ecartes = (F.robots || 0) + (F.serveurs || 0);
   const detail = x => [x.sans_geste && `${nf(x.sans_geste)} sans geste`, (x.robots + x.serveurs) && `${plural(x.robots + x.serveurs, 'robot écarté', 'robots écartés')}`].filter(Boolean).join(' · ');
-  $('#aud').innerHTML = `
+  $('#aud').innerHTML = `${noStats() ? `<p class="muted sm" data-v="audience pays recherches croissance" style="margin:0 0 12px">Vos propres visites et recherches depuis cet appareil ne sont pas comptées. <a href="${adresse(VUES.compteur)}">Changer ce réglage</a></p>` : ''}
     <div class="akpis" data-v="audience">
       <div class="card hl"><b>${n(t.visiteurs)}</b><span>visites (${per})</span></div>
       <div class="card"><b>${n(t.vues)}</b><span>pages vues</span></div>
@@ -1188,7 +1189,7 @@ function drawAud(j) {
       ${list('Recherches rares', 'i-search', 'Tapées une seule fois : des besoins de niche ou des fautes de frappe.', j.rares, x => `<li><span>${esc(x.texte)}<small>${fd(x.jour)}${x.resultats === 0 ? ' · aucun résultat' : ''}</small></span><em>1×</em></li>`, 'recherches')}
       ${list('Pages les plus vues', 'i-files', 'Les rubriques qui attirent le plus.', j.pages, x => `<li><span>${esc(pageName(x.page))}</span><em>${nf(x.n)}</em></li>`, 'audience')}
       ${list('Robots écartés', 'i-alert', 'Reconnus à leur signature ou à leur réseau. Ils ne comptent dans aucun chiffre.', j.robots, x => `<li><span>${esc(x.nom)}</span><em>${nf(x.n)}</em></li>`, 'audience')}
-      ${list('Dernières questions à l\'assistant', 'i-msg', 'Les 40 plus récentes, sans nom ni e-mail.', j.questions, x => `<li><span>${esc(x.texte)}<small>${fd(x.jour)}${x.pays ? ' · ' + esc(paysV(x.pays)) : ''}</small></span><em>${x.langue === 'en' ? 'EN' : 'FR'}</em></li>`, 'questions', 'wide')}
+      ${list('Dernières questions à l\'assistant', 'i-msg', 'Les 40 plus récentes, sans nom ni e-mail. Celles posées depuis vos appareils portent la mention « Vous » et ne comptent pas dans les chiffres.', j.questions, x => `<li><span>${esc(x.texte)}<small>${x.moi ? '<b>Vous</b> · ' : ''}${when(x.ts)}${x.pays ? ' · ' + esc(paysV(x.pays)) : ''}</small></span><em>${x.langue === 'en' ? 'EN' : 'FR'}</em></li>`, 'questions', 'wide')}
     </div>
     <div class="abar" data-v="compteur"><button class="btn line" type="button" id="nostat">${noStats() ? 'Vos visites ne comptent pas ici. Les compter' : 'Ne pas compter mes visites sur cet appareil'}</button><button class="btn line" type="button" id="czero">${ico('i-clock')}Remettre le compteur à zéro</button>${F.zero ? '<button class="btn line" type="button" id="cretour">Afficher de nouveau les anciennes visites</button>' : ''}<button class="btn line" type="button" id="kout">${ico('i-lock')}Oublier la clé sur cet appareil</button></div>`;
   $('#nostat').onclick = () => { try { noStats() ? localStorage.setItem('syx-no-stats', '0') : localStorage.setItem('syx-no-stats', '1'); } catch (e) {} drawAud(j); };
@@ -1687,22 +1688,33 @@ function loadPil(garder) {
     }).catch(() => { if (!garder) ['#rev', '#part', '#jrn'].forEach(x => $(x).innerHTML = '<div class="card empty" style="padding:22px">Pas de réponse du site. Vérifiez votre connexion, puis touchez « Actualiser ».</div>'); return false; });
 }
 
+/* Partenaire qui vous attend : sa date de relance est arrivée, ou sa demande vient du site (action écrite par le serveur)
+   et vous ne lui avez pas encore donné de date */
+const aRelancer = x => !['signe', 'refuse'].includes(x.statut) && (x.relance ? x.relance <= todayIso : /^(Répondre à la demande|Encaisser «)/.test(x.prochaine_action || ''));
 /* Votre journée : tout ce qui vous attend, en un coup d'œil */
 function drawJour() {
   const M = MEM, P = PIL, t = Date.now();
   const cand = M ? M.ambassadeurs.filter(a => a.statut === 'candidature').length : null;
   const props = M ? M.propositions.filter(p => p.statut === 'en_attente').length : null;
   const contr = M ? M.contributions.filter(c => c.statut === 'en_attente').length : null;
+  const neufs = L => M ? (L || []).filter(x => x.statut === 'nouveau') : null;
+  const sig = M ? neufs(M.signalements).length : null, avis = M ? neufs(M.avis_site).length : null;
+  const recu = type => M ? neufs(M.participations).filter(x => x.type === type).length : null;
   const nouv = M ? M.comptes.filter(c => c.cree_le > t - 864e5).length : null;
   const pre = P ? P.premium.filter(x => x.statut === 'preinscrit').length : null;
-  const rel = P ? P.partenaires.filter(x => x.relance && x.relance <= todayIso && !['signe', 'refuse'].includes(x.statut)).length : null;
+  const rel = P ? P.partenaires.filter(aRelancer).length : null;
   const fins = sponsorsEnding(30).length;
   const tiles = [
     ['candidatures', 'i-star', cand, 'candidature à traiter', 'candidatures à traiter'],
     ['propositions', 'i-edit', props, 'proposition à valider', 'propositions à valider'],
     ['contributions', 'i-check', contr, 'action d\'ambassadeur à vérifier', 'actions d\'ambassadeurs à vérifier'],
+    ['signalements', 'i-alert', sig, 'offre signalée', 'offres signalées'],
+    ['mentors', 'i-users', recu('mentor'), 'mentor à examiner', 'mentors à examiner'],
+    ['temrecus', 'i-msg', recu('temoignage'), 'témoignage à vérifier', 'témoignages à vérifier'],
+    ['opportunites', 'i-star', recu('opportunite'), 'opportunité proposée', 'opportunités proposées'],
+    ['avis', 'i-msg', avis, 'avis à lire', 'avis à lire'],
     ['premium', 'i-coin', pre, 'préinscription Premium à confirmer', 'préinscriptions Premium à confirmer'],
-    ['partenaires', 'i-msg', rel, 'partenaire à relancer', 'partenaires à relancer'],
+    ['partenaires', 'i-msg', rel, 'partenaire à contacter ou relancer', 'partenaires à contacter ou relancer'],
     ['sponsors', 'i-cal', fins, 'contrat sponsor finit sous 30 jours', 'contrats sponsors finissent sous 30 jours'],
     ['echeances', 'i-clock', CONT.ready ? CONT.wk : null, 'date limite cette semaine', 'dates limites cette semaine'],
     ['verifier', 'i-alert', CONT.ready ? CONT.urgent : null, 'point du site à corriger', 'points du site à corriger']
@@ -1816,7 +1828,7 @@ function drawRev() {
 function drawPart() {
   const P = PIL.partenaires;
   $('#part').innerHTML = `<div class="kb">${ETAPES.map(([k, l, c]) => { const L2 = P.filter(x => x.statut === k);
-    return `<div class="kc" style="--k:${c}"><h4><span>${l}</span><i>${L2.length}</i></h4>${L2.map(x => { const due = x.relance && x.relance <= todayIso && !['signe', 'refuse'].includes(k);
+    return `<div class="kc" style="--k:${c}"><h4><span>${l}</span><i>${L2.length}</i></h4>${L2.map(x => { const due = aRelancer(x);
       return `<button type="button" class="pc ${due ? 'due' : ''}" data-pid="${x.id}"><b>${esc(x.nom)}</b><small>${esc(PTYPES[x.type] || 'Autre')}${x.pays ? ' · ' + esc(x.pays) : ''}${x.montant ? ' · ' + money(x.montant) : ''}</small>${x.prochaine_action ? `<small>→ ${esc(x.prochaine_action)}</small>` : ''}${x.relance ? `<span class="tg" style="${due ? 'background:var(--gold-soft);color:#8a5a00' : ''}">Relance ${left(days(parse(x.relance)))}</span>` : ''}</button>`; }).join('') || '<p class="muted sm" style="margin:4px">—</p>'}</div>`; }).join('')}</div>
     ${P.length ? '' : '<p class="muted sm">Ajoutez vos premiers contacts : les écoles à démarcher, les employeurs, les sponsors possibles. Faites avancer chaque fiche d\'une colonne à l\'autre.</p>'}`;
   $('#part').onclick = e => { const b = e.target.closest('[data-pid]'); if (b) partDlg(P.find(x => x.id === +b.dataset.pid)); };

@@ -8,7 +8,7 @@ export const json = (body, status = 200, headers = {}) => new Response(JSON.stri
 });
 
 // Heure de la dernière remise à zéro du compteur de visites (0 si le fondateur n'en a jamais demandé)
-const ZERO_SQL = "COALESCE((SELECT CAST(valeur AS INTEGER) FROM reglages WHERE cle = 'compteur_zero'), 0)";
+export const ZERO_SQL = "COALESCE((SELECT CAST(valeur AS INTEGER) FROM reglages WHERE cle = 'compteur_zero'), 0)";
 /* Condition pour lire la table visiteurs : vus depuis la remise à zéro */
 export const DEPUIS_ZERO = `COALESCE(derniere_vue, CAST(strftime('%s', jour) AS INTEGER) * 1000) >= ${ZERO_SQL}`;
 
