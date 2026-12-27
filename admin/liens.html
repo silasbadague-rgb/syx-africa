@@ -15,6 +15,8 @@ a{color:#1d4f9e}
 .figs{display:flex;gap:12px;flex-wrap:wrap}.figs div{flex:1 1 140px;background:#f4f6f9;border-radius:10px;padding:12px}.figs b{display:block;font-size:26px;color:#102653}
 .figs .ko b{color:#b3261e}
 ul{padding:0;list-style:none;margin:0}li{padding:14px 0;border-top:1px solid #e6ebf2}li:first-child{border-top:0;padding-top:0}li:last-child{padding-bottom:0}
+.tri{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}.tri button{font:inherit;font-size:15px;min-height:42px;padding:6px 14px;border:1px solid #cfd8e5;border-radius:999px;background:#fff;color:#102653;cursor:pointer}.tri button[aria-pressed=true]{background:#102653;border-color:#102653;color:#fff}.tri .nb{font-weight:700;color:#b3261e}.tri [aria-pressed=true] .nb{color:#f3c755}
+.plus{font:inherit;font-weight:700;border:2px solid #102653;border-radius:999px;padding:9px 18px;margin-top:14px;background:#fff;color:#102653;cursor:pointer}
 li b{display:block}li .url{overflow-wrap:anywhere;font-size:14px}
 .ok{color:#1f6f40;font-weight:600;margin:0}
 .robot{display:flex;align-items:center;gap:16px;margin:18px 0 4px}
@@ -33,7 +35,7 @@ li b{display:block}li .url{overflow-wrap:anywhere;font-size:14px}
 <div class="w">
  <p class="muted"><a href="./">← Administration</a></p>
  <h1>Liens à réparer</h1>
- <p class="muted">Chaque matin vers 6 h 20 (heure de Yaoundé), Jojo, le robot, ouvre les liens des bourses affichées sur le site. Il ne modifie rien : il vous montre seulement ce qui ne marche plus.</p>
+ <p class="muted">Chaque matin vers 6 h 20 (heure de Yaoundé), Jojo, le robot, ouvre les liens du site : bourses, stages et emplois, concours, écoles, formations, agriculture, agenda et filières. Il ne modifie rien : il vous montre seulement ce qui ne marche plus.</p>
  <div class="robot">
   <svg viewBox="0 0 124 146" role="img" aria-label="Jojo, le robot des liens, vous salue">
    <path d="M60 20V9" stroke="#102653" stroke-width="4" stroke-linecap="round"/><circle cx="60" cy="7" r="6" fill="#e0a526"/>
@@ -53,10 +55,11 @@ li b{display:block}li .url{overflow-wrap:anywhere;font-size:14px}
  <div id="out" hidden>
   <div class="card"><div class="figs"><div><b id="n-ok"></b>liens qui marchent</div><div class="ko"><b id="n-ko"></b>à réparer</div><div><b id="n-ver"></b>à ouvrir vous-même</div></div>
    <p class="muted" id="quand" style="margin-top:12px"></p></div>
+  <div class="tri" id="tri" role="group" aria-label="Choisir une rubrique"></div>
   <h2>À réparer</h2>
   <div class="card" id="ko"></div>
   <h2>À ouvrir vous-même</h2>
-  <p class="muted">Jojo n'a pas pu entrer sur ces sites. Souvent la page marche bien : certains sites refusent les robots ou répondent lentement. Touchez le lien pour voir. Les dates les plus proches sont en premier.</p>
+  <p class="muted">Jojo n'a pas pu entrer sur ces sites. Souvent la page marche bien : certains sites refusent les robots ou répondent lentement. Touchez le lien pour voir. Les dates limites les plus proches sont en premier.</p>
   <div class="card" id="ver"></div>
  </div>
 </div>
@@ -64,16 +67,26 @@ li b{display:block}li .url{overflow-wrap:anywhere;font-size:14px}
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const jour = d => new Date(d + 'T12:00:00').toLocaleDateString('fr-FR', {day: 'numeric', month: 'long', year: 'numeric'});
-const fiche = f => esc(f.nom) + (f.date_limite ? `, clôture le ${jour(f.date_limite)}` : '');
+const fiche = f => (f.rubrique ? esc(f.rubrique) + ' : ' : '') + esc(f.nom) + (f.date_limite ? `, clôture le ${jour(f.date_limite)}` : '');
 const liste = (l, vide) => l.length ? '<ul>' + l.map(p => `<li>${[...new Set(p.fiches.map(fiche))].map(t => `<b>${t}</b>`).join('')}<a class="url" href="${/^https?:/.test(p.url) ? esc(p.url) : '#'}" target="_blank" rel="noopener noreferrer">${esc(p.url)}</a><p class="muted">${esc([...new Set(p.fiches.map(f => f.ou))].join(', '))} : ${esc(p.raison)}</p></li>`).join('') + '</ul>' : `<p class="ok">${vide}</p>`;
 const h = new Date().getHours(); if (h >= 18 || h < 4) $('#salut').textContent = 'Bonsoir Silas, c\'est Jojo !';
-fetch('https://raw.githubusercontent.com/silasbadague-rgb/syx-africa/etat-liens/liens.json?x=' + Date.now()).then(r => { if (!r.ok) throw 0; return r.json(); }).then(j => {
+fetch('https://raw.githubusercontent.com/silasbadague-rgb/syx-africa/etat-liens-essai/liens.json?x=' + Date.now()).then(r => { if (!r.ok) throw 0; return r.json(); }).then(j => {
   const ko = j.pannes.filter(p => p.etat !== 'verifier'), ver = j.pannes.filter(p => p.etat === 'verifier'), d = new Date(j.controle_le);
   $('#n-ok').textContent = j.ok; $('#n-ko').textContent = ko.length; $('#n-ver').textContent = ver.length;
   $('#quand').textContent = `Dernier passage de Jojo : ${d.toLocaleDateString('fr-FR', {weekday: 'long', day: 'numeric', month: 'long'})} à ${d.toLocaleTimeString('fr-FR', {hour: '2-digit', minute: '2-digit'})}.` + (Date.now() - d > 2 * 864e5 ? ' Attention : Jojo n\'est pas passé depuis plus de deux jours.' : '');
   $('#dit').textContent = (ko.length ? `J'ai contrôlé ${j.total} liens. ${ko.length > 1 ? ko.length + ' sont cassés' : 'Un seul est cassé'}, regardez plus bas.` : `J'ai contrôlé ${j.total} liens et je n'en ai trouvé aucun de cassé.`) + (ver.length ? ` ${ver.length} site${ver.length > 1 ? 's ne m\'ont' : ' ne m\'a'} pas laissé entrer.` : '');
   if (ko.length) $('#bouche').setAttribute('d', 'M51 57h18');
-  $('#ko').innerHTML = liste(ko, 'Rien à réparer.'); $('#ver').innerHTML = liste(ver, 'Aucun lien à vérifier.');
+  // Une rubrique à la fois, et vingt lignes à la fois
+  const R = j.rubriques || [], long = {ko: 20, ver: 20}; let choix = '';
+  const dans = l => choix ? l.filter(p => p.fiches.some(f => f.rubrique === choix)) : l;
+  const montrer = () => {
+    $('#tri').innerHTML = [{nom: '', a_reparer: ko.length}, ...R].map(r => `<button type="button" data-r="${esc(r.nom)}" aria-pressed="${r.nom === choix}">${esc(r.nom || 'Tout')}${r.a_reparer ? ` <span class="nb">${r.a_reparer}</span>` : ''}</button>`).join('');
+    for (const [id, l, vide] of [['ko', dans(ko), 'Rien à réparer.'], ['ver', dans(ver), 'Aucun lien à vérifier.']])
+      $('#' + id).innerHTML = liste(l.slice(0, long[id]), vide) + (l.length > long[id] ? `<button type="button" class="plus" data-p="${id}">Voir la suite (${l.length - long[id]})</button>` : '');
+  };
+  $('#tri').hidden = !R.length;
+  $('#out').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.p) long[b.dataset.p] += 40; else { choix = b.dataset.r; long.ko = long.ver = 20; } montrer(); if (!b.dataset.p) [...document.querySelectorAll('#tri button')].find(x => x.dataset.r === choix).focus(); });
+  montrer();
   $('#st').hidden = true; $('#out').hidden = false;
 }).catch(() => { $('#dit').textContent = 'Je n\'arrive pas à lire ma liste.'; $('#st').textContent = 'La liste n\'a pas pu être chargée. Vérifiez la connexion puis rechargez la page.'; });
 </script>
