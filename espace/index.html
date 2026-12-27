@@ -1171,7 +1171,7 @@ async function pComm() {
   if (PTAB === 'ech') listePartage($('#cg-l'), S, 'echeances');
   if (PTAB === 'actu') listePartage($('#cg-l'), S, 'actualites');
   $('#pp').onclick = e => { const b = e.target.closest('[data-idee],[data-cv]'); if (b) SYXPartage.ouvrir(jourJ[+(b.dataset.idee ?? b.dataset.cv)], S.site); };
-  const M = ['photo', 'calendrier', 'kente', 'photoclair', 'etoiles', 'zellige'];
+  const M = ['s1', 's2', 's3', 's1', 's2', 's3'];
   document.querySelectorAll('[data-cv]').forEach((cv, i) => SYXPartage.apercu(cv, jourJ[i], M[i]));
 }
 

@@ -233,7 +233,31 @@ const rrect = (c, x, y, w, h, r) => { c.beginPath(); c.roundRect ? c.roundRect(x
 const ombre = (c, u, f) => { c.save(); c.shadowColor = 'rgba(0,0,0,.28)'; c.shadowBlur = 40 * u; c.shadowOffsetY = 14 * u; f(); c.restore(); };
 
 /* ============ 2. Images à publier ============ */
+/* Images par rubrique : des scènes originales, dessinées en 3D pour le site (img/partage/<rubrique>-<n>.webp), sans photo ni logo de tiers.
+   Chaque scène a le nom affiché et les couleurs du texte qui la prolonge. s1, s2 et s3 prennent la scène de la rubrique du contenu partagé. */
+const SCENES = {
+  eco: [['Croissance', 'nuit'], ['Port', 'ocean'], ['Ville', 'ivoire']],
+  finance: [['Épargne', 'emeraude'], ['Calcul', 'ivoire'], ['Banque', 'nuit']],
+  sante: [['Cœur', 'ocean'], ['Pharmacie', 'aube'], ['Prévention', 'emeraude']],
+  tech: [['Puce', 'nuit'], ['Code', 'ivoire'], ['Robot', 'terre']],
+  sciences: [['ADN', 'ocean'], ['Laboratoire', 'ivoire'], ['Espace', 'nuit']],
+  educ: [['Livres', 'nuit'], ['Crayons', 'terre'], ['Savoir', 'ivoire']],
+  entrep: [['Fusée', 'nuit'], ['Idée', 'emeraude'], ['Boutique', 'aube']],
+  env: [['Éoliennes', 'ocean'], ['Soleil', 'terre'], ['Planète', 'nuit']],
+  agri: [['Champ', 'ocean'], ['Tracteur', 'ivoire'], ['Récolte', 'terre']],
+  culture: [['Djembés', 'terre'], ['Football', 'emeraude'], ['Scène', 'nuit']],
+  arnaques: [['Protection', 'terre'], ['Alerte', 'ivoire'], ['Hameçon', 'ocean']],
+  concours: [['Trophée', 'nuit'], ['Podium', 'ivoire'], ['Épreuve', 'emeraude']],
+  resultats: [['Médaille', 'emeraude'], ['Liste', 'nuit'], ['Cible', 'ivoire']],
+  bourses: [['Bourse', 'emeraude'], ['Voyage', 'ocean'], ['Diplôme', 'nuit']],
+  emplois: [['Mallette', 'ivoire'], ['Bureau', 'nuit'], ['Chantier', 'ocean']]
+};
+/* La couleur unie qui prolonge le sol de chaque scène */
+const SOLS = {nuit: '#12306a', ocean: '#0d5a7c', ivoire: '#f4e6c9', emeraude: '#11583c', terre: '#a34a26', aube: '#f0c4a8'};
+const DOMAINE = {Bourse: 'bourses', Concours: 'concours', Prix: 'concours', Agriculture: 'agri', Stage: 'emplois', Emploi: 'emplois', 'Jeunes diplômés': 'emplois', Offre: 'emplois'};
+const rubDe = x => SCENES[x.r] ? x.r : DOMAINE[x.k] || null;
 const MODELES = {
+  s1: {scene: 1}, s2: {scene: 2}, s3: {scene: 3},
   kente: {nom: 'Kente', th: 'kente'},
   photo: {nom: 'Photo bleu nuit', th: 'nuit', forme: 'photo'},
   photoclair: {nom: 'Photo ivoire', th: 'ivoire', forme: 'photo'},
@@ -254,8 +278,52 @@ const MODELES = {
 const PHOTOS = {Bourse: ['etudier', .42], Concours: ['groupe-ordinateur', .42], Prix: ['hero-afrique', .3], Agriculture: ['agriculture', .45], 'Actualité': ['campus', .5],
   'Économie': ['hero-afrique', .3], Bourses: ['etudier', .42], 'Résultats': ['campus', .5], 'Alerte arnaque': ['groupe-ordinateur', .42]};
 const photos = {};
-const photoDe = type => { const n = (PHOTOS[type] || ['forum-emploi', .5])[0];
-  return photos[n] = photos[n] || new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => { delete photos[n]; r(null); }; i.src = `../img/${n}-1200.webp`; }); };
+const charger = n => photos[n] = photos[n] || new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => { delete photos[n]; r(null); }; i.src = `../img/${n}.webp`; });
+const photoDe = type => charger((PHOTOS[type] || ['forum-emploi', .5])[0] + '-1200');
+const nomModele = (k, rub) => MODELES[k].scene ? SCENES[rub][MODELES[k].scene - 1][0] : MODELES[k].nom;
+/* Une scène de rubrique : l'illustration en haut, fondue dans un aplat qui porte le titre */
+function corpsScene(c, u, e, th, W, H, im, sol, miroir) {
+  const haut = H > W * 1.4, hi = H * (haut ? .47 : .54), y0 = (haut ? 92 : 0) * u, l = 72 * u, r = W - l;
+  c.fillStyle = sol; c.fillRect(0, 0, W, H);
+  if (im) { const hv = hi - y0, k = Math.max(W / im.width, hv / im.height), sw = W / k, sh = hv / k, sx = (im.width - sw) / 2, sy = (im.height - sh) * .35;
+    /* En statut, le décor est prolongé vers le haut pour laisser l'étiquette au-dessus des objets : en miroir s'il a des étoiles ou un fil, sinon par la couleur du bord */
+    if (y0 && miroir) { c.save(); c.translate(0, y0 + 1); c.scale(1, -1); c.drawImage(im, sx, sy, sw, y0 / k, 0, 0, W, y0 + 1); c.restore(); }
+    else if (y0) { const b = document.createElement('canvas'); b.width = 16; b.height = 1; b.getContext('2d').drawImage(im, sx, sy, sw, 2, 0, 0, 16, 1); c.imageSmoothingQuality = 'high'; c.drawImage(b, .5, 0, 15, 1, 0, 0, W, y0 + 1); }
+    c.drawImage(im, sx, sy, sw, sh, 0, y0, W, hv); }
+  const f = c.createLinearGradient(0, hi * .74, 0, hi); f.addColorStop(0, sol + '00'); f.addColorStop(.75, sol + 'e6'); f.addColorStop(1, sol); c.fillStyle = f; c.fillRect(0, hi * .74, W, hi * .26 + 2);
+  /* Étiquette, sur l'image */
+  const top = (haut ? 84 : 44) * u, ph = 58 * u, etiq = (e.rub === 'env' ? 'Environnement' : e.type).toUpperCase(), sp = 3 * u;
+  c.textBaseline = 'alphabetic'; c.textAlign = 'left'; c.font = `800 ${27 * u}px ${SANS}`; const tw = spacedW(c, etiq, sp);
+  c.fillStyle = th.pillBg; rrect(c, l, top, tw + 52 * u, ph, ph / 2); c.fill(); c.fillStyle = th.pillInk; spaced(c, etiq, l + 26 * u, top + ph / 2 + 9.5 * u, sp);
+  if (e.actu && haut) { c.fillStyle = th.ink; c.font = `700 ${28 * u}px ${SANS}`; c.textAlign = 'right'; c.fillText(e.court, r, top + ph / 2 + 10 * u); c.textAlign = 'left'; }
+  /* Pied, posé sur une frise dorée */
+  const n = Math.round(W / (30 * u)), pas = W / n; c.fillStyle = th.rule;
+  for (let i = 0; i < n; i++) { c.beginPath(); c.moveTo(i * pas, H); c.lineTo((i + .5) * pas, H - 20 * u); c.lineTo((i + 1) * pas, H); c.fill(); }
+  const fh = 66 * u, fy = H - (haut ? 84 : 44) * u - fh;
+  drawLogo(c, l, fy, fh, th.logoBg, th.logoFg);
+  c.fillStyle = th.ink; c.font = `800 ${32 * u}px ${SANS}`; c.fillText('SYX Africa', l + fh + 16 * u, fy + 44 * u);
+  c.fillStyle = th.url; c.font = `800 ${40 * u}px ${SANS}`; c.textAlign = 'right'; c.fillText('syxafrica.com', r, fy + 46 * u); c.textAlign = 'left';
+  /* Date limite, ou source et date de l'article, sur une seule ligne */
+  const lib = e.actu ? 'SOURCE' : 'DATE LIMITE', bh = 88 * u, by = fy - 28 * u - bh, val = e.actu ? e.source : e.date + (e.note ? ' (' + e.note + ')' : '');
+  c.fillStyle = th.rule; rrect(c, l, by, r - l, bh, 20 * u); c.fill(); c.fillStyle = '#102653'; if (sol === SOLS.aube) c.fillStyle = '#ffffff';
+  c.font = `800 ${23 * u}px ${SANS}`; const lw = spacedW(c, lib, sp); spaced(c, lib, l + 28 * u, by + 53 * u, sp);
+  let t = 50 * u, dw = 0;
+  if (e.actu && !haut) { c.font = `700 ${26 * u}px ${SANS}`; dw = c.measureText(e.court).width + 24 * u; c.textAlign = 'right'; c.fillText(e.court, r - 28 * u, by + 53 * u); c.textAlign = 'left'; }
+  const max = r - l - lw - 84 * u - dw; do { c.font = `800 ${t}px ${SANS}`; t -= 2 * u; } while (c.measureText(val).width > max && t > 18 * u); c.fillText(val, l + lw + 56 * u, by + bh / 2 + t * .37);
+  /* Titre à la plus grande taille qui tient, puis l'organisme ou le résumé s'il reste de la place. Jamais de phrase coupée. */
+  const zT = hi - (haut ? 10 : 26) * u, zB = by - 30 * u, propre = x => String(x).replace(/'/g, '’').replace(/ ([!?;:»%€$])|(?<=\d) (?=\d{3}(?!\d))/g, (m, a) => '\u00A0' + (a || '')), titre = propre(e.titre);
+  const essais = e.actu ? [...(e.resumes || []).map(x => [x, haut ? 36 : 30, haut ? 60 : 52]), ['', 34, 30]] : [...(e.sous ? [[e.sous, 32, 44]] : []), ['', 32, 30]];
+  let size, L, S, ss, sh;
+  for (const [x, k, mini] of essais) {
+    ss = k * u; c.font = `500 ${ss}px ${SANS}`; S = x ? wrap(c, propre(x), r - l) : []; sh = S.length ? 16 * u + S.length * ss * 1.3 : 0; let ok = false;
+    for (size = (haut ? 100 : 84) * u; ; size -= 2 * u) { c.font = `800 ${size}px ${SANS}`; L = balanced(c, titre, r - l);
+      ok = L.length * size * 1.12 + sh <= zB - zT && L.every(y => c.measureText(y).width <= r - l); if (ok || size <= mini * u) break; }
+    if (ok) break;
+  }
+  let y = zT + Math.max(0, (zB - zT - L.length * size * 1.12 - sh) / 2) + size * .86;
+  c.fillStyle = th.ink; L.forEach(x => { c.fillText(x, l, y); y += size * 1.12; });
+  if (S.length) { y += 16 * u - size * .86 + ss * .9; c.fillStyle = th.soft; c.font = `500 ${ss}px ${SANS}`; S.forEach(x => { c.fillText(x, l, y); y += ss * 1.3; }); }
+}
 
 /* Le contenu, dans la zone `z` : étiquette, titre à la plus grande taille qui tient, organisme, date limite, pied avec l'adresse du site */
 function corpsEcheance(c, u, e, th, z, mode) {
@@ -289,12 +357,12 @@ function corpsEcheance(c, u, e, th, z, mode) {
     c.fillStyle = nu ? th.url : th.cart || '#102653'; c.font = `800 ${25 * u}px ${SANS}`; spaced(c, lib, l + px, by + (e.actu ? 46 : 54) * u, 3 * u);
     c.fillStyle = nu ? th.ink : th.cart || '#102653'; ecrire(e.actu ? e.source : e.date, l + px, by + (e.actu ? 104 : 132) * u, (e.actu ? 50 : 76) * u, r - l - 2 * px);
   }
-  const zT = top + ph + (e.actu && z.surPhoto ? 52 : 44) * u, zB = by - 44 * u, titre = String(e.titre).replace(/'/g, '’').replace(/ ([!?;:»])/g, '\u00A0$1');
+  const zT = top + ph + (e.actu && z.surPhoto ? 52 : 44) * u, zB = by - 44 * u, titre = String(e.titre).replace(/'/g, '’').replace(/ ([!?;:»])|(?<=\d) (?=\d{3}(?!\d))/g, (m, a) => '\u00A0' + (a || ''));
   /* Le texte sous le titre : l'organisme, ou pour une actualité le plus long des résumés qui tient. Jamais de phrase coupée. */
   const essais = e.actu ? [...(e.resumes || []).map(t => [t, 34, 50]), ...(e.resumes || []).slice(-1).map(t => [t, 29, 44]), ['', 34, 26]] : [[e.sous || '', 32, 26]];
   let size, lignes, sous, ss, sh;
   for (const [t, k, mini] of essais) {
-    ss = k * u; c.font = `500 ${ss}px ${SANS}`; sous = t ? wrap(c, String(t).replace(/'/g, '’').replace(/ ([!?;:»%€$])/g, '\u00A0$1'), r - l) : []; if (!e.actu) sous = sous.slice(0, 2);
+    ss = k * u; c.font = `500 ${ss}px ${SANS}`; sous = t ? wrap(c, String(t).replace(/'/g, '’').replace(/ ([!?;:»%€$])|(?<=\d) (?=\d{3}(?!\d))/g, (m, a) => '\u00A0' + (a || '')), r - l) : []; if (!e.actu) sous = sous.slice(0, 2);
     sh = sous.length ? 22 * u + sous.length * ss * 1.3 : 0; let tient = false;
     for (size = (e.actu ? 80 : 96) * u; ; size -= 2 * u) { c.font = `800 ${size}px ${SANS}`; lignes = balanced(c, titre, r - l);
       tient = lignes.length * size * 1.14 + sh <= zB - zT && lignes.every(t => c.measureText(t).width <= r - l); if (tient || size <= mini * u) break; }
@@ -306,7 +374,17 @@ function corpsEcheance(c, u, e, th, z, mode) {
 }
 /* e : {titre, sous, type, date, jour, mois, semaine, note}, et pour une actualité {actu, resumes, source}. echelle : 1 pour l'image, moins pour une vignette. `encore` : faux si un autre dessin a été demandé entre-temps. */
 async function drawEcheance(cv, e, fmt, modele, echelle = 1, encore = () => true) {
-  const M = MODELES[modele] || MODELES.kente, th = {...THEMES[M.th]}, [W, H] = FMTS[fmt] || FMTS.carre;
+  let M = MODELES[modele] || MODELES.kente; const [W, H] = FMTS[fmt] || FMTS.carre;
+  if (M.scene) {
+    const S = SCENES[e.rub];
+    if (!S) M = MODELES.kente;
+    else {
+      const im = await charger(`partage/${e.rub}-${M.scene}`); await fontsReady; if (!encore()) return;
+      cv.width = Math.round(W * echelle); cv.height = Math.round(H * echelle); const c = cv.getContext('2d'), p = S[M.scene - 1][1]; c.scale(echelle, echelle);
+      return corpsScene(c, Math.sqrt(W * H) / 1080, e, THEMES[p], W, H, im, SOLS[p], ['sciences-3', 'entrep-1', 'arnaques-3'].includes(e.rub + '-' + M.scene));
+    }
+  }
+  const th = {...THEMES[M.th]};
   const im = M.forme === 'photo' ? await photoDe(e.type) : null; await fontsReady;
   if (!encore()) return;
   cv.width = Math.round(W * echelle); cv.height = Math.round(H * echelle);
@@ -368,7 +446,7 @@ function echeances(D) {
   C.forEach(x => { const d = parse(x.date_limite); if (d) out.push({d, t: x.nom, k: x.type === 'prix' ? 'Prix' : 'Concours', c: 'concours', l: x.lien, u: lienFiche('concours', x, C), p: x.pays, ouv: x.ouverture}); });
   O.forEach(x => { const d = parse(x.date_limite); if (d && !x.en_continu) out.push({d, t: x.nom_fr, k: {stage: 'Stage', emploi: 'Emploi', jeunes: 'Jeunes diplômés'}[x.type] || 'Offre', c: 'offres', l: x.lien, o: x.organisme, u: lienFiche('offres', x, O), p: x.pays}); });
   A.forEach(x => { const d = parse(x.date_limite); if (d && !x.en_continu) out.push({d, t: x.nom_fr, k: 'Agriculture', c: 'agriculture', l: x.lien, o: x.organisme, u: lienFiche('agriculture', x, A), p: x.pays, ouv: x.ouverture}); });
-  N.forEach(x => { const d = parse(x.date_limite); if (d) out.push({d, t: x.titre_fr, k: 'Actualité', c: 'actualites', l: x.lien, o: x.source, u: lienFiche('actualites', x, N)}); });
+  N.forEach(x => { const d = parse(x.date_limite); if (d) out.push({d, t: x.titre_fr, k: 'Actualité', r: x.rubrique, c: 'actualites', l: x.lien, o: x.source, u: lienFiche('actualites', x, N)}); });
   return out.sort((a, b) => a.d - b.d);
 }
 const actualites = N => N.filter(x => x.titre_fr && parse(x.date_iso)).map(x => ({actu: true, d: parse(x.date_iso), t: x.titre_fr, k: RUBRIQUES[x.rubrique] || 'Actualité', r: x.rubrique, c: 'actualites', l: x.lien, o: x.source || '', u: lienFiche('actualites', x, N), txt: x.texte_fr || '', fin: parse(x.date_limite)})).sort((a, b) => b.d - a.d);
@@ -405,6 +483,7 @@ css.textContent = `
 #pxd .bt{display:flex;gap:8px;flex-wrap:wrap}#pxd .bt .btn{font-size:13.5px;padding:9px 13px}
 #pxd canvas{display:block;max-width:100%;max-height:380px;margin:0 auto 12px;border-radius:12px}
 #pxd .mo{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:0 0 14px}
+#pxd h5{margin:0 0 6px;font-size:13px;color:var(--soft)}#pxd .mo.th{grid-template-columns:repeat(3,minmax(0,1fr))}
 #pxd .mo button{padding:0;border:0;border-radius:8px;background:var(--tint);cursor:pointer;overflow:hidden;line-height:0;aspect-ratio:1;outline-offset:2px}
 #pxd .mo button.on{outline:3px solid var(--navy)}html.dark #pxd .mo button.on{outline-color:var(--gold)}
 #pxd .mo canvas{width:100%;height:100%;max-height:none;margin:0;border-radius:0}
@@ -428,14 +507,15 @@ css.textContent = `
 `;
 document.head.appendChild(css);
 
-const infosDe = x => ({actu: !!x.actu, titre: x.t, sous: x.o || '', source: x.o || 'SYX Africa', resumes: x.actu ? resumes(x.txt, 330) : null, type: x.k, date: dateLongue(x.d), jour: String(x.d.getDate()), mois: fmtD(x.d, {month: 'long'}), semaine: fmtD(x.d, {weekday: 'long'}).replace(/^./, m => m.toUpperCase()), note: x.conf ? 'à confirmer' : ''});
+const infosDe = x => ({rub: rubDe(x), actu: !!x.actu, titre: x.t, sous: x.o || '', source: x.o || 'SYX Africa', resumes: x.actu ? resumes(x.txt, 330) : null, type: x.k, date: dateLongue(x.d), court: fmtD(x.d, {day: 'numeric', month: 'short', year: 'numeric'}).replace(/^1 /, '1er '), jour: String(x.d.getDate()), mois: fmtD(x.d, {month: 'long'}), semaine: fmtD(x.d, {weekday: 'long'}).replace(/^./, m => m.toUpperCase()), note: x.conf ? 'à confirmer' : ''});
 /* Petite image d'un élément, pour une carte */
-const apercu = (cv, x, modele) => drawEcheance(cv, infosDe(x), 'carre', modele, .5);
+const apercu = (cv, x, modele = 's1') => drawEcheance(cv, infosDe(x), 'carre', modele, .5);
 
 function ouvrir(x, site) {
   site = site || {};
   const vieux = document.getElementById('pxd'); if (vieux) vieux.remove();
   const https = u => /^https:\/\//.test(u || '') ? u : '', chaine = https(site.whatsapp_chaine), page = https(site.facebook);
+  const rub = rubDe(x), bouton = k => `<button type="button" data-mo="${k}" title="${esc(nomModele(k, rub))}" aria-label="Modèle ${esc(nomModele(k, rub))}"><canvas></canvas></button>`;
   const d = document.createElement('dialog'); d.id = 'pxd'; if (x.actu) d.className = 'actu'; d.setAttribute('aria-labelledby', 'pxd-t');
   d.innerHTML = `<div class="hd"><h3 id="pxd-t">Partager : ${esc(x.t)}</h3><button class="x" type="button" data-a="fermer" aria-label="Fermer">×</button></div>
     <div class="co"><div><h4><label for="pxd-x">Le texte, que vous pouvez modifier</label></h4><textarea id="pxd-x" spellcheck="true"></textarea>
@@ -447,12 +527,13 @@ function ouvrir(x, site) {
     <div><h4>L'image, si vous en voulez une</h4><div class="px-seg"><button type="button" data-f="carre" class="on">Carré</button><button type="button" data-f="story">Statut WhatsApp</button></div>
       <canvas id="pxd-c" role="img" aria-label="Image à partager"></canvas>
       <p style="margin-bottom:8px">Choisissez un modèle : <b class="mn"></b></p>
-      <div class="mo">${Object.entries(MODELES).map(([k, m]) => `<button type="button" data-mo="${k}" title="${esc(m.nom)}" aria-label="Modèle ${esc(m.nom)}"><canvas></canvas></button>`).join('')}</div>
+      ${rub ? `<h5>Pour ce thème</h5><div class="mo th">${bouton('s1')}${bouton('s2')}${bouton('s3')}</div><h5>Pour tous les sujets</h5>` : ''}
+      <div class="mo">${Object.keys(MODELES).filter(k => !MODELES[k].scene).map(bouton).join('')}</div>
       <div class="bt"><button class="btn line" type="button" data-a="image">Télécharger l'image</button><button class="btn line" type="button" data-a="envoyer" hidden>${ICO}Partager l'image et le texte</button></div>
       <p class="ms" role="status"></p></div></div>`;
   document.body.appendChild(d);
-  const q = s => d.querySelector(s), zone = q('#pxd-x'), cv = q('#pxd-c'); let fmt = 'carre', modele = 'kente', tour = 0, pret = Promise.resolve();
-  try { const m = localStorage.getItem('syx-echeance-modele'); if (MODELES[m]) modele = m; } catch (e) {} // le dernier modèle choisi revient
+  const q = s => d.querySelector(s), zone = q('#pxd-x'), cv = q('#pxd-c'); let fmt = 'carre', modele = rub ? 's1' : 'kente', tour = 0, pret = Promise.resolve();
+  try { const m = localStorage.getItem('syx-partage-modele'); if (MODELES[m] && (rub || !MODELES[m].scene)) modele = m; } catch (e) {} // le dernier modèle choisi revient
   zone.value = texte(x);
   const dire = (t, bad) => { q('.ms').textContent = t; q('.ms').classList.toggle('bad', !!bad); };
   const pourWa = () => zone.value.replace(x.t, () => `*${x.t}*`); // le titre en gras, à la façon de WhatsApp
@@ -463,18 +544,18 @@ function ouvrir(x, site) {
   const infos = infosDe(x);
   const dessiner = () => { const t = ++tour;
     d.querySelectorAll('[data-mo]').forEach(b => { const on = b.dataset.mo === modele; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
-    q('.mn').textContent = MODELES[modele].nom;
+    q('.mn').textContent = nomModele(modele, rub);
     pret = drawEcheance(cv, infos, fmt, modele, 1, () => t === tour); };
   /* Vignettes : une par une, pour que la fenêtre s'ouvre sans attendre */
   const vignettes = async () => { for (const b of d.querySelectorAll('[data-mo]')) { if (!d.open) return; await drawEcheance(b.firstChild, infos, 'carre', b.dataset.mo, .2); await new Promise(z => setTimeout(z)); } };
-  const nom = () => `SYX-${x.actu ? 'actualite' : 'echeance'}-${slugOf(x.t).slice(0, 50)}-${modele}-${fmt}.png`;
+  const nom = () => `SYX-${x.actu ? 'actualite' : 'echeance'}-${slugOf(x.t).slice(0, 50)}-${MODELES[modele].scene ? slugOf(nomModele(modele, rub)) : modele}-${fmt}.png`;
   const fichier = () => pret.then(() => new Promise(r => cv.toBlob(b => r(new File([b], nom(), {type: 'image/png'})), 'image/png')));
   const essai = window.File && new File(['x'], 'x.png', {type: 'image/png'});
   if (essai && navigator.canShare && navigator.canShare({files: [essai]})) q('[data-a="envoyer"]').hidden = false;
   d.onclick = e => {
     if (e.target === d) return d.close();
     const f = e.target.closest('[data-f]'); if (f) { fmt = f.dataset.f; d.querySelectorAll('[data-f]').forEach(b => b.classList.toggle('on', b === f)); dessiner(); return; }
-    const mo = e.target.closest('[data-mo]'); if (mo) { modele = mo.dataset.mo; try { localStorage.setItem('syx-echeance-modele', modele); } catch (e) {} dessiner(); return; }
+    const mo = e.target.closest('[data-mo]'); if (mo) { modele = mo.dataset.mo; try { localStorage.setItem('syx-partage-modele', modele); } catch (e) {} dessiner(); return; }
     const b = e.target.closest('[data-a]'); if (!b) return;
     const a = b.dataset.a;
     if (a === 'fermer') d.close();
@@ -516,5 +597,5 @@ function monter(el, {genre, items, site, editer}) {
   voir();
 }
 
-window.SYXPartage = {SITE_URL, echeances, actualites, ouvrir, monter, apercu, dessin: {FMTS, THEMES, PLEINES, CARD, drawLogo, spaced, spacedW, wrap, balanced, rrect, ombre}};
+window.SYXPartage = {rubriques: Object.keys(SCENES), dessiner: (cv, x, fmt, modele, echelle) => drawEcheance(cv, infosDe(x), fmt, modele, echelle), SITE_URL, echeances, actualites, ouvrir, monter, apercu, dessin: {FMTS, THEMES, PLEINES, CARD, drawLogo, spaced, spacedW, wrap, balanced, rrect, ombre}};
 })();
