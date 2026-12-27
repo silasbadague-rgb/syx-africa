@@ -524,9 +524,9 @@
    ],
    "public_fr": "Ressortissants des pays partenaires de la Hongrie",
    "public_en": "Nationals of Hungary's partner countries",
-   "texte_fr": "Le gouvernement hongrois finance des études complètes, mais votre pays doit figurer parmi ses partenaires et la candidature passe aussi par l'organisme national désigné. L'appel 2027-2028 a été publié en décembre 2026. Le dépôt ferme le 15 janvier 2027 à 14 h, heure de Budapest.",
-   "texte_en": "The Hungarian government funds full degrees, but your country must be a partner and you also apply through its designated national body. The 2027-2028 call was published in December 2026. Applications close on 15 January 2027 at 2 pm, Budapest time.",
-   "lien": "https://stipendiumhungaricum.hu/partners/",
+   "texte_fr": "Le gouvernement hongrois finance des études complètes, mais votre pays doit figurer parmi ses partenaires et la candidature passe aussi par l'organisme national désigné. L'appel 2027-2028 a été publié en décembre 2026. La date limite a été repoussée au 1er février 2027 à 14 h, heure de Budapest. La candidature se fait sur la plateforme officielle.",
+   "texte_en": "The Hungarian government funds full degrees, but your country must be a partner and you also apply through its designated national body. The 2027-2028 call was published in December 2026. The deadline has been extended to 1 February 2027 at 2 pm, Budapest time. Apply on the official platform.",
+   "lien": "https://apply.stipendiumhungaricum.hu/",
    "periode_fr": "En général de novembre à janvier",
    "periode_en": "Usually November to January",
    "domaines": [
@@ -563,13 +563,13 @@
     "TZ",
     "UG"
    ],
-   "date_limite": "2027-01-15",
-   "lien_date_limite": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/BA_MA_OTM_Call_for_Applications_2027_28.pdf",
+   "date_limite": "2027-02-01",
+   "lien_date_limite": "https://apply.stipendiumhungaricum.hu/news/new/142-application-deadline-extended-1-february-2027-important-updates-applicants",
    "cloturee": false,
    "mois_ouverture": 11,
    "mois_cloture": 1,
    "pays_verifie_le": "2026-12-25",
-   "pays_source": "https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/BA_MA_OTM_Call_for_Applications_2027_28.pdf"
+   "pays_source": "https://apply.stipendiumhungaricum.hu/"
   },
   {
    "nom": "Pan African University (PAU)",
