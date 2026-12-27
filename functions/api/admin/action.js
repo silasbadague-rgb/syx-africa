@@ -8,10 +8,11 @@
 //  equipe        donner, modifier ou retirer un accès à des rubriques
 //  proposition   publier ou refuser une proposition de modification
 //  signalement   clore un signalement d'offre (traité : l'offre a été corrigée ou retirée ; classé : sans suite)
+//  avis_site     publier l'avis d'un visiteur dans les témoignages (seulement avec son accord), le garder sans le publier, ou l'effacer
 //  supprimer     supprimer définitivement un ou plusieurs comptes (membre, organisation, ambassadeur) et tout ce qui s'y rattache
 
 import {ensureOrg} from '../organisation/_org.js';
-import {json, ensure, adminCheck, readBody, now, clean, randCode, sendMail, rubriques, CORRECTIONS, canPublish, publishChange, applyProposal, logJ, POSTES, siteUrl, salut, nomComplet} from '../_base.js';
+import {json, ensure, adminCheck, readBody, now, clean, randCode, sendMail, rubriques, CORRECTIONS, canPublish, publishChange, applyProposal, logJ, POSTES, siteUrl, salut, nomComplet, cleanLong} from '../_base.js';
 import {lettre} from '../_mail.js';
 
 const ROLES = ['contributeur', 'gestionnaire'];
@@ -296,6 +297,35 @@ export async function onRequestPost({request, env}) {
       }
       if (!faits.length) return json({erreur: 'introuvable'}, 404);
       return json({ok: true, supprimes: faits.length});
+    }
+    case 'avis_site': {
+      const a = await DB.prepare('SELECT * FROM avis_site WHERE id = ?').bind(b.id).first();
+      if (!a) return json({erreur: 'introuvable'}, 404);
+      if (b.decision === 'effacer') {
+        await DB.prepare('DELETE FROM avis_site WHERE id = ?').bind(a.id).run();
+        await J('Avis effacé', `n° ${a.id}`);
+        return json({ok: true});
+      }
+      if (a.statut !== 'nouveau') return json({erreur: 'introuvable'}, 404);
+      if (b.decision === 'garder') {
+        await DB.prepare("UPDATE avis_site SET statut = 'garde', decide_le = ? WHERE id = ?").bind(t, a.id).run();
+        await J('Avis gardé sans publication', `${a.prenom} · n° ${a.id}`);
+        return json({ok: true});
+      }
+      if (b.decision === 'publier') {
+        if (!a.accord) return json({erreur: 'sans-accord'}, 403);
+        if (!canPublish(env)) return json({erreur: 'sans-github'}, 503);
+        // Le fondateur peut corriger une faute avant de publier. Un avis écrit en anglais s'affiche tel quel dans les deux langues.
+        const texte = cleanLong(b.texte, 600) || a.texte;
+        const fiche = {prenom: a.prenom, pays: a.pays, texte_fr: texte, ...(a.langue === 'en' ? {texte_en: texte} : {})};
+        try {
+          const url = await publishChange(env, 'data/temoignages.json', d => { if (!Array.isArray(d.liste)) d.liste = []; d.liste.unshift(fiche); }, 'Témoignages : avis d\'un visiteur, validé par le fondateur');
+          await DB.prepare("UPDATE avis_site SET statut = 'publie', decide_le = ?, texte = ? WHERE id = ?").bind(t, texte, a.id).run();
+          await J('Avis publié', `${a.prenom} · n° ${a.id}`);
+          return json({ok: true, url});
+        } catch (e) { return json({erreur: 'publication', detail: e.message}, 502); }
+      }
+      break;
     }
     case 'signalement': {
       const to = b.decision === 'traite' ? 'traite' : b.decision === 'classe' ? 'classe' : null;

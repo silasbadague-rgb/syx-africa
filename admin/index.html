@@ -783,6 +783,7 @@ const TABS = [
     ['propositions', 'Propositions à valider', 'membres', 'Les mises à jour du site préparées par votre équipe et les organisations.'],
     ['contributions', 'Actions déclarées', 'membres', 'Ce que les ambassadeurs disent avoir fait, à vérifier avant de donner les points.'],
     ['signalements', 'Offres signalées', 'membres', 'Les offres que des visiteurs jugent fausses, expirées ou douteuses.'],
+    ['avis', 'Avis sur le site', 'membres', 'Ce que les visiteurs pensent du site. Vous choisissez ce qui est publié.'],
     ['classement', 'Classement', 'membres', 'Les ambassadeurs, leurs points et leurs filleuls.'],
     ['comptes', 'Comptes', 'membres', 'Toutes les personnes et organisations inscrites.'],
     ['equipe', 'Équipe et accès', 'membres', 'Qui peut faire quoi sur le site.'],
@@ -1223,7 +1224,8 @@ function drawMem() {
   const props = j.propositions.filter(p => p.statut === 'en_attente'), contr = j.contributions.filter(c => c.statut === 'en_attente');
   const sigs = (j.signalements || []).filter(x => x.statut === 'nouveau');
   const attente = [['candidatures', 'i-star', cand.length, 'candidature à traiter', 'candidatures à traiter'], ['propositions', 'i-edit', props.length, 'proposition à valider', 'propositions à valider'],
-    ['contributions', 'i-check', contr.length, 'action déclarée à vérifier', 'actions déclarées à vérifier'], ['signalements', 'i-alert', sigs.length, 'offre signalée', 'offres signalées']];
+    ['contributions', 'i-check', contr.length, 'action déclarée à vérifier', 'actions déclarées à vérifier'], ['signalements', 'i-alert', sigs.length, 'offre signalée', 'offres signalées'],
+    ['avis', 'i-msg', (j.avis_site || []).filter(x => x.statut === 'nouveau').length, 'avis à lire', 'avis à lire']];
   attente.forEach(([k, , n]) => navCntSet(k, n));
   const warn = [!j.reglages.email && 'Les e-mails ne partent pas encore : ajoutez BREVO_API_KEY et MAIL_FROM dans Cloudflare. Sans eux, personne ne peut recevoir de code de connexion.',
     !j.reglages.publication && 'La publication automatique n\'est pas encore branchée : ajoutez GITHUB_TOKEN dans Cloudflare pour publier les propositions de l\'équipe en un clic.',
@@ -1232,7 +1234,7 @@ function drawMem() {
     <div class="akpis"><div class="card hl"><b>${nf(T.comptes || 0)}</b><span>comptes créés</span></div><div class="card"><b>${nf(T.nouveaux_7j || 0)}</b><span>nouveaux cette semaine</span></div><div class="card"><b>${nf(T.actifs_30j || 0)}</b><span>venus ces 30 jours</span></div><div class="card"><b>${nf(T.parraines || 0)}</b><span>inscrits par un ambassadeur</span></div><div class="card"><b>${nf(ambs.filter(a => a.statut === 'accepte').length)}</b><span>ambassadeurs actifs</span></div></div>
     <div class="jt" style="margin-top:14px">${attente.map(([k, ic, n, one, many]) => `<a href="${adresse(VUES[k])}" class="${n ? 'on' : ''}"><span class="ic">${ico(ic)}</span><b>${nf(n)}</b><span>${n === 1 ? one : many}</span></a>`).join('')}</div>`; };
   $('#mem').innerHTML = '<div id="mpane"></div>';
-  ({membres: accueil, candidatures: () => mCand(cand), classement: () => mAmb(ambs), propositions: () => mProps(j.propositions), contributions: () => mContr(j.contributions), signalements: mSig, equipe: mEquipe, comptes: mComptes, attequipe: mAttEq, carteequipe: mCarteEq, attestations: mAtt})[MTAB]();
+  ({membres: accueil, candidatures: () => mCand(cand), classement: () => mAmb(ambs), propositions: () => mProps(j.propositions), contributions: () => mContr(j.contributions), signalements: mSig, avis: mAvis, equipe: mEquipe, comptes: mComptes, attequipe: mAttEq, carteequipe: mCarteEq, attestations: mAtt})[MTAB]();
 }
 /* Seule la sous-rubrique choisie est dessinée dans « Membres et équipe » */
 surVue = v => { if (v.sections[0] === 'membres' && v.cle !== MTAB) { MTAB = v.cle; if (MEM) drawMem(); } };
@@ -1322,6 +1324,19 @@ function mSig() {
   $('#mpane').onclick = e => { const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.st) act({quoi: 'signalement', id: +b.dataset.st, decision: 'traite', message: msg(b.dataset.st)});
     if (b.dataset.sc) act({quoi: 'signalement', id: +b.dataset.sc, decision: 'classe', message: msg(b.dataset.sc)}); };
+}
+/* Avis des visiteurs sur le site : publiés dans les témoignages seulement avec leur accord */
+function mAvis() {
+  const all = MEM.avis_site || [], pend = all.filter(x => x.statut === 'nouveau'), done = all.filter(x => x.statut !== 'nouveau').slice(0, 50);
+  $('#mpane').innerHTML = `<p class="muted sm" style="margin:0 0 12px">Les visiteurs écrivent leur avis depuis la page Participer (« Donner votre avis »). Un avis publié s'affiche avec les témoignages, sur la page Participer et sur l'accueil. Corrigez seulement les fautes, sans changer le sens.</p>`
+    + (pend.length ? pend.map(x => `<div class="card mc"><h3>${esc(x.prenom)} · ${esc(country(x.pays))}</h3><div class="meta">Reçu le ${dd(x.cree_le)} · ${x.accord ? '<span class="pill ok">accepte la publication</span>' : '<span class="pill">ne souhaite pas être publié</span>'}</div>
+      ${x.accord ? '' : `<p style="white-space:pre-wrap">${esc(x.texte)}</p>`}
+      <div class="dec">${x.accord ? `<textarea data-avt="${x.id}" maxlength="600" rows="4" aria-label="Texte de l'avis">${esc(x.texte)}</textarea><button class="btn ok" data-avp="${x.id}">Publier sur le site</button>` : ''}<button class="btn line" data-avg="${x.id}">Garder sans publier</button><button class="btn no" data-ave="${x.id}">Effacer</button></div></div>`).join('') : '<div class="card empty" style="padding:22px">Aucun nouvel avis.</div>')
+    + (done.length ? `<h3 style="margin:22px 0 10px;font-size:16px">Avis déjà lus</h3><div class="card" style="padding:6px 10px"><table class="mt">${done.map(x => `<tr><td>${esc(x.prenom)} · ${esc(country(x.pays))}<br><span class="muted sm">${esc(x.texte)}</span></td><td>${x.statut === 'publie' ? '<span class="pill ok">publié</span>' : '<span class="pill">gardé</span>'}</td><td><button class="btn line" data-ave="${x.id}">Effacer</button></td></tr>`).join('')}</table></div>` : '');
+  $('#mpane').onclick = e => { const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.avp && confirm('Publier cet avis sur le site ?')) { b.disabled = true; act({quoi: 'avis_site', id: +b.dataset.avp, decision: 'publier', texte: document.querySelector(`[data-avt="${b.dataset.avp}"]`).value}, () => alert('Publié. L\'avis apparaît sur le site dans une à deux minutes.')).finally(() => { b.disabled = false; }); }
+    if (b.dataset.avg) act({quoi: 'avis_site', id: +b.dataset.avg, decision: 'garder'});
+    if (b.dataset.ave && confirm('Effacer cet avis de votre liste ? S\'il est publié, retirez-le aussi dans Contenus du site, rubrique Témoignages.')) act({quoi: 'avis_site', id: +b.dataset.ave, decision: 'effacer'}); };
 }
 const POSTE_D = {contenus: 'Tient à jour bourses, offres, concours, journées : voit les dates dépassées, les fiches à revérifier, et donne son avis sur les propositions reçues.',
   community: 'Prépare les textes à partager sur WhatsApp, Facebook et LinkedIn, suit les chiffres de la communauté et les témoignages.',
