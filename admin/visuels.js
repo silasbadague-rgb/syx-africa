@@ -478,27 +478,59 @@ function quoteContent(c, W, H, u, q, o, th, box, al, land) {
 }
 
 /* ============ Échéances en image (bouton « Partager » du bloc « Échéances à venir », dans index.html) ============ */
-function drawEcheance(cv, e, fmt) {
-  const [W, H] = FMTS[fmt] || FMTS.carre; cv.width = W; cv.height = H;
-  const c = cv.getContext('2d'), th = THEMES.kente, u = Math.sqrt(W * H) / 1080, P = 84 * u, M = th.marge(W, H, u), l = P, r = W - P;
-  const g = c.createLinearGradient(0, 0, W, H); g.addColorStop(0, th.bg[0]); g.addColorStop(1, th.bg[1]); c.fillStyle = g; c.fillRect(0, 0, W, H);
-  th.decor(c, W, H, u); c.textBaseline = 'alphabetic';
-  const top = M + P * .8, ph = 58 * u, etiq = e.type.toUpperCase();
+const MODELES = {
+  kente: {nom: 'Kente', th: 'kente'},
+  photo: {nom: 'Photo bleu nuit', th: 'nuit', forme: 'photo'},
+  photoclair: {nom: 'Photo ivoire', th: 'ivoire', forme: 'photo'},
+  calendrier: {nom: 'Calendrier ivoire', th: 'ivoire', date: 'feuillet'},
+  calterre: {nom: 'Calendrier terre', th: 'terre', date: 'feuillet'},
+  billet: {nom: 'Billet wax', th: 'wax', forme: 'billet', date: 'nu'},
+  zellige: {nom: 'Carte zellige', th: 'zellige', forme: 'carte'},
+  savane: {nom: 'Savane', th: 'savane'},
+  etoiles: {nom: 'Nuit étoilée', th: 'etoiles'},
+  feuillage: {nom: 'Feuillage', th: 'feuillage'},
+  emeraude: {nom: 'Émeraude', th: 'emeraude'},
+  ocean: {nom: 'Calendrier océan', th: 'ocean', date: 'feuillet'},
+  bogolan: {nom: 'Bogolan', th: 'bogolan'},
+  eclats: {nom: "Éclats d'or", th: 'eclats'},
+  aube: {nom: 'Calendrier aube', th: 'aube', date: 'feuillet'}
+};
+/* Photos du site, avec le point à garder au centre quand l'image est rognée. eleve-orientation n'y est pas : sa licence exige un crédit. */
+const PHOTOS = {Bourse: ['etudier', .42], Concours: ['groupe-ordinateur', .42], Prix: ['hero-afrique', .3], Agriculture: ['agriculture', .45], 'Actualité': ['campus', .5]};
+const photos = {};
+const photoDe = type => { const n = (PHOTOS[type] || ['forum-emploi', .5])[0];
+  return photos[n] = photos[n] || new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => { delete photos[n]; r(null); }; i.src = `../img/${n}-1200.webp`; }); };
+
+/* Le contenu, dans la zone `z` : étiquette, titre à la plus grande taille qui tient, organisme, date limite, pied avec l'adresse du site */
+function corpsEcheance(c, u, e, th, z, mode) {
+  const {l, r} = z, top = z.t, ph = 58 * u, etiq = e.type.toUpperCase();
+  c.textBaseline = 'alphabetic'; c.textAlign = 'left';
   c.font = `800 ${27 * u}px ${SANS}`; const sp = 3 * u, tw = spacedW(c, etiq, sp);
   c.fillStyle = th.pillBg; rrect(c, l, top, tw + 52 * u, ph, ph / 2); c.fill();
   c.fillStyle = th.pillInk; spaced(c, etiq, l + 26 * u, top + ph / 2 + 9.5 * u, sp);
-  /* Pied : logo, nom, adresse */
-  const fh = 72 * u, fy = H - M - P * .7 - fh;
+  /* Pied */
+  const fh = 72 * u, fy = z.b - fh;
   drawLogo(c, l, fy, fh, th.logoBg, th.logoFg);
   c.fillStyle = th.ink; c.font = `800 ${34 * u}px ${SANS}`; c.fillText('SYX Africa', l + fh + 18 * u, fy + 47 * u);
-  c.fillStyle = th.url; c.font = `700 ${30 * u}px ${SANS}`; c.textAlign = 'right'; c.fillText('syxafrica.com', r, fy + 46 * u); c.textAlign = 'left';
-  /* Date limite, dans un cartouche d'or */
-  const bh = 172 * u, by = fy - 44 * u - bh;
-  c.fillStyle = th.rule; rrect(c, l, by, r - l, bh, 24 * u); c.fill();
-  c.fillStyle = '#102653'; c.font = `800 ${25 * u}px ${SANS}`; spaced(c, 'DATE LIMITE' + (e.note ? ' (' + e.note.toUpperCase() + ')' : ''), l + 36 * u, by + 54 * u, 3 * u);
-  let ds = 76 * u; do { c.font = `800 ${ds}px ${SANS}`; ds -= 2 * u; } while (c.measureText(e.date).width > r - l - 72 * u);
-  c.fillText(e.date, l + 36 * u, by + 132 * u);
-  /* Titre : la plus grande taille qui tient dans la place restante */
+  c.fillStyle = th.url; c.font = `800 ${40 * u}px ${SANS}`; c.textAlign = 'right'; c.fillText('syxafrica.com', r, fy + 49 * u); c.textAlign = 'left';
+  /* Date limite : cartouche plein, feuillet de calendrier, ou texte seul sous le pointillé du billet */
+  const lib = 'DATE LIMITE' + (e.note ? ' (' + e.note.toUpperCase() + ')' : ''), bh = (mode === 'feuillet' ? 262 : 172) * u, by = fy - 44 * u - bh;
+  const ecrire = (texte, x, y, taille, max, pol = 800) => { let t = taille; do { c.font = `${pol} ${t}px ${SANS}`; t -= 2 * u; } while (c.measureText(texte).width > max && t > 16 * u); c.fillText(texte, x, y); };
+  if (mode === 'feuillet') {
+    const fw = 236 * u, tx = l + fw + 40 * u;
+    ombre(c, u, () => { c.fillStyle = '#fffdf8'; rrect(c, l, by, fw, bh, 22 * u); c.fill(); });
+    c.save(); rrect(c, l, by, fw, bh, 22 * u); c.clip(); c.fillStyle = '#c0392b'; c.fillRect(l, by, fw, 74 * u); c.restore();
+    c.textAlign = 'center'; c.fillStyle = '#ffffff'; ecrire(e.mois.toUpperCase(), l + fw / 2, by + 52 * u, 32 * u, fw - 28 * u);
+    c.fillStyle = '#102653'; ecrire(e.jour, l + fw / 2, by + 224 * u, 160 * u, fw - 24 * u); c.textAlign = 'left';
+    [.28, .72].forEach(k => { c.fillStyle = '#d9dee8'; rrect(c, l + fw * k - 6 * u, by - 14 * u, 12 * u, 34 * u, 6 * u); c.fill(); });
+    c.fillStyle = th.url; ecrire(lib, tx, by + 88 * u, 28 * u, r - tx);
+    c.fillStyle = th.ink; ecrire(e.semaine, tx, by + 146 * u, 46 * u, r - tx, 700); ecrire(e.date, tx, by + 210 * u, 56 * u, r - tx);
+  } else {
+    const nu = mode === 'nu', px = nu ? 0 : 36 * u;
+    if (!nu) { c.fillStyle = th.rule; rrect(c, l, by, r - l, bh, 24 * u); c.fill(); }
+    c.fillStyle = nu ? th.url : th.cart || '#102653'; c.font = `800 ${25 * u}px ${SANS}`; spaced(c, lib, l + px, by + 54 * u, 3 * u);
+    c.fillStyle = nu ? th.ink : th.cart || '#102653'; ecrire(e.date, l + px, by + 132 * u, 76 * u, r - l - 2 * px);
+  }
   const zT = top + ph + 44 * u, zB = by - 44 * u, titre = String(e.titre).replace(/'/g, '’').replace(/ ([!?;:»])/g, '\u00A0$1');
   const ss = 32 * u; c.font = `500 ${ss}px ${SANS}`; const sous = e.sous ? wrap(c, String(e.sous).replace(/'/g, '’'), r - l).slice(0, 2) : [], sh = sous.length ? 22 * u + sous.length * ss * 1.3 : 0;
   let size = 96 * u, lignes;
@@ -508,7 +540,40 @@ function drawEcheance(cv, e, fmt) {
   c.fillStyle = th.ink; lignes.forEach(t => { c.fillText(t, l, y); y += size * 1.14; });
   if (sous.length) { y += 22 * u - size * .86 + ss * .9; c.fillStyle = th.soft; c.font = `500 ${ss}px ${SANS}`; sous.forEach(t => { c.fillText(t, l, y); y += ss * 1.3; }); }
 }
-window.SYXVisuels = {pret: fontsReady, echeance: drawEcheance};
+/* e : {titre, sous, type, date, jour, mois, semaine, note}. echelle : 1 pour l'image, moins pour une vignette. `encore` : faux si un autre dessin a été demandé entre-temps. */
+async function drawEcheance(cv, e, fmt, modele, echelle = 1, encore = () => true) {
+  const M = MODELES[modele] || MODELES.kente, th = {...THEMES[M.th]}, [W, H] = FMTS[fmt] || FMTS.carre;
+  const im = M.forme === 'photo' ? await photoDe(e.type) : null; await fontsReady;
+  if (!encore()) return;
+  cv.width = Math.round(W * echelle); cv.height = Math.round(H * echelle);
+  const c = cv.getContext('2d'), u = Math.sqrt(W * H) / 1080, P = 84 * u; c.scale(echelle, echelle);
+  if (M.th === 'bogolan') th.cart = '#fff3dc'; // sur la terre cuite, le bleu nuit ne se lirait pas
+  const g = th.vertical ? c.createLinearGradient(0, 0, 0, H) : c.createLinearGradient(0, 0, W, H);
+  th.bg.forEach((col, i) => g.addColorStop(i / (th.bg.length - 1), col)); c.fillStyle = g; c.fillRect(0, 0, W, H);
+  if (M.forme === 'photo') {
+    const hp = H * (H > W * 1.4 ? .42 : .37);
+    if (im) { const k = Math.max(W / im.width, hp / im.height), sw = W / k, sh = hp / k, f = (PHOTOS[e.type] || [0, .5])[1];
+      c.drawImage(im, Math.min(im.width - sw, Math.max(0, im.width * f - sw / 2)), (im.height - sh) * .3, sw, sh, 0, 0, W, hp); }
+    c.fillStyle = th.rule; c.fillRect(0, hp, W, 10 * u);
+    corpsEcheance(c, u, e, th, {l: P, r: W - P, t: hp - 24 * u, b: H - P * .62}, M.date);
+    return;
+  }
+  if (th.decor && M.th !== 'ivoire') th.decor(c, W, H, u, th, M.forme === 'carte' || M.forme === 'billet' ? 'carte' : 'classique');
+  if (M.th === 'ivoire') sawBorder(c, W, H, u, 'rgba(200,146,29,.75)', 22 * u);
+  if (M.forme) {
+    const ci = 56 * u, w = W - 2 * ci, h = H - 2 * ci, p = 58 * u, b = ci + h - p * .8, ny = b - (72 + 44 + 172) * u - 14 * u, n = 26 * u, q = 26 * u;
+    ombre(c, u, () => { c.fillStyle = '#fffdf8';
+      if (M.forme === 'carte') rrect(c, ci, ci, w, h, 34 * u);
+      else { c.beginPath(); c.moveTo(ci + q, ci); c.arcTo(ci + w, ci, ci + w, ci + q, q); c.lineTo(ci + w, ny - n); c.arc(ci + w, ny, n, -Math.PI / 2, Math.PI / 2, true); c.arcTo(ci + w, ci + h, ci + w - q, ci + h, q); c.arcTo(ci, ci + h, ci, ci + h - q, q); c.lineTo(ci, ny + n); c.arc(ci, ny, n, Math.PI / 2, -Math.PI / 2, true); c.arcTo(ci, ci, ci + q, ci, q); c.closePath(); }
+      c.fill(); });
+    if (M.forme === 'billet') { c.save(); c.setLineDash([12 * u, 12 * u]); c.strokeStyle = '#b9a57a'; c.lineWidth = 3 * u; c.beginPath(); c.moveTo(ci + n + 16 * u, ny); c.lineTo(ci + w - n - 16 * u, ny); c.stroke(); c.restore(); }
+    corpsEcheance(c, u, e, CARD, {l: ci + p, r: ci + w - p, t: ci + p, b}, M.date);
+    return;
+  }
+  const m = th.marge ? th.marge(W, H, u) : 0;
+  corpsEcheance(c, u, e, th, {l: P, r: W - P, t: m + P * .8, b: H - m - P * .7}, M.date);
+}
+window.SYXVisuels = {echeance: drawEcheance, modeles: MODELES};
 
 const slug = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const dayNo = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5);

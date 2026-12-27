@@ -538,6 +538,10 @@ html.dark .tip{background:#eef1f6;color:#0f1b33}
 #edlg p{margin:0 0 10px;font-size:13.5px;color:var(--soft)}
 #edlg .bt{display:flex;gap:8px;flex-wrap:wrap}#edlg .bt .btn{font-size:13.5px;padding:9px 13px}
 #edlg canvas{display:block;max-width:100%;max-height:380px;margin:0 auto 12px;border-radius:12px}
+#edlg .mo{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:0 0 14px}
+#edlg .mo button{padding:0;border:0;border-radius:8px;background:var(--tint);cursor:pointer;overflow:hidden;line-height:0;aspect-ratio:1;outline-offset:2px}
+#edlg .mo button.on{outline:3px solid var(--navy)}html.dark #edlg .mo button.on{outline-color:var(--gold)}
+#edlg .mo canvas{width:100%;height:100%;max-height:none;margin:0;border-radius:0}
 #edlg .seg{margin-bottom:12px}#edlg .ms{min-height:21px;margin:12px 0 0;font-weight:650;color:var(--ok)}#edlg .ms.bad{color:var(--bad)}
 @media (max-width:760px){#edlg textarea{min-height:262px}#edlg .co{grid-template-columns:1fr;padding:12px 16px 18px}#edlg .hd{padding:16px 16px 0}#edlg .bt .btn{flex:1 1 100%;justify-content:center}#edlg .ms{position:sticky;bottom:0;background:var(--card);padding:8px 0}}
 .pdlg .acts{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
@@ -1035,11 +1039,14 @@ function partagerEcheance(x, site) {
       <div class="bl"><h4>Facebook</h4><p>Pour votre page : le texte est copié et la page s'ouvre. Agissez au nom de la page, créez une publication, collez, puis publiez.</p>
         <div class="bt">${page ? `<a class="btn gold" href="${esc(page)}" target="_blank" rel="noopener" data-a="page">Copier et ouvrir ma page</a>` : ''}<a class="btn line" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(x.u)}" target="_blank" rel="noopener">Partager sur mon profil</a></div></div></div>
     <div><h4>L'image, si vous en voulez une</h4><div class="seg"><button type="button" data-f="carre" class="on">Carré</button><button type="button" data-f="story">Statut WhatsApp</button></div>
-      <canvas role="img" aria-label="Image de l'échéance"></canvas>
+      <canvas id="edlg-c" role="img" aria-label="Image de l'échéance"></canvas>
+      <p style="margin-bottom:8px">Choisissez un modèle : <b class="mn"></b></p>
+      <div class="mo">${Object.entries((window.SYXVisuels || {}).modeles || {}).map(([k, m]) => `<button type="button" data-mo="${k}" title="${esc(m.nom)}" aria-label="Modèle ${esc(m.nom)}"><canvas></canvas></button>`).join('')}</div>
       <div class="bt"><button class="btn line" type="button" data-a="image">Télécharger l'image</button><button class="btn line" type="button" data-a="envoyer" hidden>${ico('i-share')}Partager l'image et le texte</button></div>
       <p class="ms" role="status"></p></div></div>`;
   document.body.appendChild(d);
-  const q = s => d.querySelector(s), zone = q('#edlg-x'), cv = q('canvas'), V = window.SYXVisuels; let fmt = 'carre';
+  const q = s => d.querySelector(s), zone = q('#edlg-x'), cv = q('#edlg-c'), V = window.SYXVisuels; let fmt = 'carre', modele = 'kente', tour = 0, pret = Promise.resolve();
+  try { const m = localStorage.getItem('syx-echeance-modele'); if (V && V.modeles[m]) modele = m; } catch (e) {} // le dernier modèle choisi revient
   zone.value = texteEcheance(x);
   const dire = (t, bad) => { q('.ms').textContent = t; q('.ms').classList.toggle('bad', !!bad); };
   const pourWa = () => zone.value.replace(x.t, () => `*${x.t}*`); // le titre en gras, à la façon de WhatsApp
@@ -1047,14 +1054,21 @@ function partagerEcheance(x, site) {
   const copier = t => { const z = document.createElement('textarea'); z.value = t; z.readOnly = true; z.style.cssText = 'position:fixed;left:0;top:0;width:1px;height:1px;min-height:0;opacity:0'; d.appendChild(z); z.focus({preventScroll: true}); z.setSelectionRange(0, t.length);
     let ok = false; try { ok = document.execCommand('copy'); } catch (e) {} z.remove(); return ok; };
   const copie = (t, suite) => copier(t) ? dire(suite) : dire('La copie a été refusée. Sélectionnez le texte et copiez-le à la main.', true);
-  const dessiner = () => V && V.pret.then(() => V.echeance(cv, {titre: x.t, sous: x.o || '', type: x.k, date: dateLongue(x.d), note: x.conf ? 'à confirmer' : ''}, fmt));
-  const nom = () => `SYX-echeance-${slugOf(x.t).slice(0, 50)}-${fmt}.png`;
-  const fichier = () => new Promise(r => cv.toBlob(b => r(new File([b], nom(), {type: 'image/png'})), 'image/png'));
+  const infos = {titre: x.t, sous: x.o || '', type: x.k, date: dateLongue(x.d), jour: String(x.d.getDate()), mois: fmtD(x.d, {month: 'long'}), semaine: fmtD(x.d, {weekday: 'long'}).replace(/^./, m => m.toUpperCase()), note: x.conf ? 'à confirmer' : ''};
+  const dessiner = () => { if (!V) return; const t = ++tour;
+    d.querySelectorAll('[data-mo]').forEach(b => { const on = b.dataset.mo === modele; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+    q('.mn').textContent = V.modeles[modele].nom;
+    pret = V.echeance(cv, infos, fmt, modele, 1, () => t === tour); };
+  /* Vignettes : une par une, pour que la fenêtre s'ouvre sans attendre */
+  const vignettes = async () => { for (const b of d.querySelectorAll('[data-mo]')) { if (!d.open) return; await V.echeance(b.firstChild, infos, 'carre', b.dataset.mo, .2); await new Promise(z => setTimeout(z)); } };
+  const nom = () => `SYX-echeance-${slugOf(x.t).slice(0, 50)}-${modele}-${fmt}.png`;
+  const fichier = () => pret.then(() => new Promise(r => cv.toBlob(b => r(new File([b], nom(), {type: 'image/png'})), 'image/png')));
   const essai = window.File && new File(['x'], 'x.png', {type: 'image/png'});
   if (essai && navigator.canShare && navigator.canShare({files: [essai]})) q('[data-a="envoyer"]').hidden = false;
   d.onclick = e => {
     if (e.target === d) return d.close();
     const f = e.target.closest('[data-f]'); if (f) { fmt = f.dataset.f; d.querySelectorAll('[data-f]').forEach(b => b.classList.toggle('on', b === f)); dessiner(); return; }
+    const mo = e.target.closest('[data-mo]'); if (mo) { modele = mo.dataset.mo; try { localStorage.setItem('syx-echeance-modele', modele); } catch (e) {} dessiner(); return; }
     const b = e.target.closest('[data-a]'); if (!b) return;
     const a = b.dataset.a;
     if (a === 'fermer') d.close();
@@ -1066,7 +1080,7 @@ function partagerEcheance(x, site) {
     if (a === 'envoyer') fichier().then(f => navigator.share({files: [f], text: pourWa()})).catch(e => { if (e.name !== 'AbortError') dire('Le partage n\'a pas marché. Téléchargez l\'image.', true); });
   };
   d.onclose = () => d.remove();
-  d.showModal(); dessiner();
+  d.showModal(); dessiner(); if (V) vignettes();
 }
 
 function render(D) {
