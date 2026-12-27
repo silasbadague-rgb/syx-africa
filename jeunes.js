@@ -13,7 +13,7 @@
   const both = (fr, e) => `<span class="fr">${fr}</span><span class="en">${e}</span>`;
   const hosted = B.hosted;
   const slug = v => B.slugOf(v);
-  const today = () => new Date().toISOString().slice(0, 10);
+  const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }; // à l'heure de l'appareil
   const SITE = {wa: '', chaine: ''}; // numéro WhatsApp de SYX Africa et lien de la chaîne WhatsApp, réglés dans /admin (Réglages du site)
 
   /* ---------- styles ---------- */

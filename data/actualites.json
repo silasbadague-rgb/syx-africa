@@ -1352,6 +1352,60 @@
    ],
    "date_iso": "2026-12-26",
    "date_limite": "2027-04-17"
+  },
+  {
+   "date_fr": "24 décembre 2026",
+   "date_en": "24 December 2026",
+   "secteur_fr": "Gabon",
+   "secteur_en": "Gabon",
+   "titre_fr": "Gabon : la FMCT lève 12,2 milliards de FCFA avec le premier emprunt vert public d'Afrique centrale",
+   "titre_en": "Gabon: FMCT raises 12.2 billion CFA francs with Central Africa's first public green bond",
+   "texte_fr": "La société qui aménage le projet urbain de la Baie des Rois à Libreville a levé environ 12,2 milliards de FCFA, plus que les 10 milliards visés, grâce à un emprunt obligataire vert, c'est-à-dire un prêt du public réservé à des projets respectueux de l'environnement. Les deux tranches de 3 et 5 ans rapportent 6,75 % et 7,50 % par an, et les titres seront cotés à la bourse régionale BVMAC. Plus de 80 % des 67 investisseurs sont des particuliers du Gabon, du Cameroun, du Congo, de Centrafrique et de la diaspora.",
+   "texte_en": "The company developing the Baie des Rois urban project in Libreville raised about 12.2 billion CFA francs, more than the 10 billion targeted, through a green bond, meaning a loan from the public reserved for environmentally friendly projects. The two tranches of 3 and 5 years pay 6.75% and 7.50% a year, and the securities will be listed on the regional BVMAC exchange. More than 80% of the 67 investors are individuals from Gabon, Cameroon, Congo, the Central African Republic and the diaspora.",
+   "source": "Sika Finance",
+   "lien": "https://www.sikafinance.com/marches/gabon-la-fmct-mobilise-12-milliards-fcfa-a-travers-son-premier-emprunt-obligataire-vert_66548",
+   "rubrique": "bourses",
+   "pays": [
+    "GA"
+   ],
+   "date_iso": "2026-12-24",
+   "date_limite": ""
+  },
+  {
+   "date_fr": "24 décembre 2026",
+   "date_en": "24 December 2026",
+   "secteur_fr": "Sénégal",
+   "secteur_en": "Senegal",
+   "titre_fr": "Sénégal : la Corée du Sud finance un centre national de l'intelligence artificielle à Diamniadio",
+   "titre_en": "Senegal: South Korea funds a national artificial intelligence centre in Diamniadio",
+   "texte_fr": "L'agence coréenne de coopération KOICA donne environ 14,5 millions de dollars, soit près de 9 milliards de FCFA, pour construire et équiper un centre de formation à l'intelligence artificielle dans la Cité du Savoir de Diamniadio, près de Dakar. Le projet court de 2026 à 2033 et vise environ 13 400 bénéficiaires directs, diplômés, enseignants, fonctionnaires et salariés, dont 30 % des places de formation réservées aux jeunes femmes.",
+   "texte_en": "Korea's cooperation agency KOICA is giving about $14.5 million, nearly 9 billion CFA francs, to build and equip an artificial intelligence training centre in the Cité du Savoir in Diamniadio, near Dakar. The project runs from 2026 to 2033 and targets about 13,400 direct beneficiaries, graduates, teachers, civil servants and employees, with 30% of training places reserved for young women.",
+   "source": "Sika Finance",
+   "lien": "https://www.sikafinance.com/marches/senegal-la-coree-du-sud-va-injecter-9-milliards-fcfa-dans-un-centre-d-ia-a-diamniadio_66547",
+   "rubrique": "eco",
+   "pays": [
+    "SN"
+   ],
+   "date_iso": "2026-12-24",
+   "date_limite": ""
+  },
+  {
+   "date_fr": "18 décembre 2026",
+   "date_en": "18 December 2026",
+   "secteur_fr": "Nigeria",
+   "secteur_en": "Nigeria",
+   "titre_fr": "Nigeria : la NNPC et Indorama signent un accord de 1,65 milliard de dollars pour une usine de méthanol",
+   "titre_en": "Nigeria: NNPC and Indorama sign a $1.65 billion deal for a methanol plant",
+   "texte_fr": "La compagnie pétrolière nationale NNPC et le groupe Indorama ont signé le 18 décembre à Abuja un protocole d'accord pour le projet Meliora Methanol, estimé à environ 1,65 milliard de dollars. L'usine, prévue à Eleme dans l'État de Rivers, doit transformer du gaz nigérian en 1,75 million de tonnes de méthanol par an, un produit chimique utilisé par l'industrie. L'objectif est de vendre un produit transformé plutôt que du gaz brut, mais il s'agit encore d'un accord-cadre et non d'un investissement définitif.",
+   "texte_en": "State oil company NNPC and the Indorama group signed on 18 December in Abuja a memorandum of understanding for the Meliora Methanol project, estimated at about $1.65 billion. The plant, planned at Eleme in Rivers State, is to turn Nigerian gas into 1.75 million tonnes of methanol a year, a chemical used by industry. The aim is to sell a processed product rather than raw gas, but this is still a framework agreement and not a final investment decision.",
+   "source": "Sika Finance",
+   "lien": "https://www.sikafinance.com/marches/nigeria-la-nnpc-et-indorama-signent-un-accord-de-1-65-milliard-usd-pour-la-construction-dune-usine-de-methanol_66546",
+   "rubrique": "eco",
+   "pays": [
+    "NG"
+   ],
+   "date_iso": "2026-12-24",
+   "date_limite": ""
   }
  ]
 }
