@@ -8,6 +8,8 @@
 //
 // Variable facultative : VOICE_MAX_PER_IP, messages vocaux par visiteur et par heure (par défaut 40).
 
+import {limite, HEURE, JOUR} from './_base.js';
+
 const MAX_BYTES = 3 * 1024 * 1024; // environ 2 à 3 minutes de voix compressée
 const hits = new Map();
 
@@ -41,6 +43,9 @@ export const onRequestPost = async ({request, env}) => {
   const ip = request.headers.get('cf-connecting-ip') || 'inconnu';
   if (tooMany(ip, Number(env.VOICE_MAX_PER_IP) || 40)) return json({error: 'rate_limited'}, 429);
   if (!/^(audio|video)\//.test(request.headers.get('content-type') || '')) return json({error: 'bad_request'}, 400);
+
+  if (await limite(env, 'voix', ip, Number(env.VOICE_MAX_PER_IP) || 40, HEURE) || await limite(env, 'voix-total', 'tous', Number(env.VOICE_MAX_TOTAL) || 500, JOUR)) return json({error: 'rate_limited'}, 429);
+  if (Number(request.headers.get('content-length')) > MAX_BYTES) return json({error: 'too_long'}, 413);
 
   const buf = await request.arrayBuffer();
   if (buf.byteLength < 800) return json({text: ''});

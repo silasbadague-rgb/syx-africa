@@ -79,7 +79,7 @@ const commitSur = async (env, change, message) => { try { return await commit(en
 
 export async function onRequestPost({request, env}) {
   const deny = adminCheck(request, env); if (deny) return deny;
-  const [b, err] = await readBody(request); if (err) return err;
+  const [b, err] = await readBody(request, 12e6); if (err) return err;
   if (!canPublish(env)) return json({etat: 'sans-github'}, 503);
   // Vérification, sans rien modifier : le jeton GitHub peut-il écrire dans le dépôt ?
   if (b.quoi === 'etat') {

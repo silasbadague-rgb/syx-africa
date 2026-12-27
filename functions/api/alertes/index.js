@@ -2,6 +2,7 @@
 //   GET  /api/alertes             dit au site si les alertes sont branchées (base DB liée)
 //   GET  /api/alertes?stop=JETON  désinscription en un clic, depuis le lien de chaque alerte
 //   POST /api/alertes             {canal, contact, nom, pays, niveau, interets[], domaines[], langue}
+import {readSession, readBody, nomSansLien, limite, adresseIp, HEURE, JOUR, ensure as ensureComptes} from '../_base.js';
 import {json, ensure, clean, validEmail, phone, randToken} from './_commun.js';
 
 const INTS = ['bourses', 'emplois', 'formations', 'concours', 'entreprendre', 'actualites'];
@@ -30,18 +31,25 @@ export const onRequestPost = async ({request, env}) => {
   const ip = request.headers.get('cf-connecting-ip') || '?', t = Date.now();
   const l = (hits.get(ip) || []).filter(x => t - x < 3600e3); l.push(t); hits.set(ip, l); if (hits.size > 5000) hits.clear();
   if (l.length > 60) return json({erreur: 'trop'}, 429);
-  let b; try { b = await request.json(); } catch (e) { return json({erreur: 'format'}, 400); }
+  const [b, err] = await readBody(request); if (err) return err;
+  if (await limite(env, 'alertes', ip, 60, HEURE)) return json({erreur: 'trop'}, 429);
   if (b.site) return json({ok: true}); // champ piège laissé vide par les vrais visiteurs
   const canal = b.canal === 'whatsapp' ? 'whatsapp' : 'email';
   const contact = canal === 'email' ? clean(b.contact, 254).toLowerCase() : phone(b.contact);
   if (canal === 'email' ? !validEmail(contact) : !contact) return json({erreur: 'contact'}, 400);
   await ensure(env.DB);
   if (b.action === 'desinscrire') {
+    // Réservé à une personne connectée (Mon espace). Sans compte, on se désinscrit avec le lien de chaque e-mail :
+    // sinon n'importe qui pourrait couper les alertes d'un autre.
+    await ensureComptes(env.DB);
+    const me = await readSession(request, env);
+    if (!me) return json({erreur: 'connexion'}, 401);
+    if (await limite(env, 'desinscrire', 'c' + me.id, 10, JOUR)) return json({erreur: 'trop'}, 429);
     await env.DB.prepare('DELETE FROM alertes WHERE canal = ? AND contact = ?').bind(canal, contact).run();
     return json({ok: true, desinscrit: true});
   }
   const list = (v, ok) => (Array.isArray(v) ? v : []).map(String).filter(x => ok.includes(x)).join(',');
-  const row = [clean(b.nom, 120), clean(b.pays, 8), clean(b.niveau, 40), list(b.interets, INTS), list(b.domaines, DOMS), b.langue === 'en' ? 'en' : 'fr'];
+  const row = [nomSansLien(b.nom, 120), clean(b.pays, 8), clean(b.niveau, 40), list(b.interets, INTS), list(b.domaines, DOMS), b.langue === 'en' ? 'en' : 'fr'];
   await env.DB.prepare(`INSERT INTO alertes (canal, contact, nom, pays, niveau, interets, domaines, langue, jeton, cree_le, maj_le)
     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     ON CONFLICT (canal, contact) DO UPDATE SET nom = excluded.nom, pays = excluded.pays, niveau = excluded.niveau,

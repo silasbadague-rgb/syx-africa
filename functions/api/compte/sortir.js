@@ -23,6 +23,10 @@ export async function onRequestPost({request, env}) {
       env.DB.prepare('DELETE FROM codes WHERE email = ?').bind(me.email),
       env.DB.prepare('DELETE FROM comptes WHERE id = ?').bind(id)
     ]);
+    // Équipe, propositions et organisation (tables créées au premier usage) : ses coordonnées et son encart ne restent pas dans la base
+    for (const sql of ['DELETE FROM equipe WHERE compte_id = ?', 'DELETE FROM avis WHERE compte_id = ?', 'DELETE FROM une WHERE compte_id = ?', 'DELETE FROM organisations WHERE compte_id = ?', 'DELETE FROM propositions WHERE compte_id = ?']) {
+      try { await env.DB.prepare(sql).bind(id).run(); } catch (e) {}
+    }
     // Favoris, candidatures et alertes gardés pour « Mon espace » (table créée au premier usage)
     try { await env.DB.prepare('DELETE FROM espace_donnees WHERE compte_id = ?').bind(id).run(); } catch (e) {}
     try { await env.DB.prepare("DELETE FROM alertes WHERE canal = 'email' AND contact = ?").bind(me.email).run(); } catch (e) {}

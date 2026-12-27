@@ -2,7 +2,7 @@
 // Le signalement arrive chez le modérateur de l'équipe (espace « Mon poste ») et chez le fondateur (/admin › Membres et équipe › Signalements).
 // POST /api/signaler {page, titre, lien, motif, detail, contact}
 
-import {json, ensure, readBody, now, today, sha, clean, cleanLong, validEmail, MOTIFS, notify, logJ} from './_base.js';
+import {json, ensure, readBody, now, empreinteVisiteur, clean, cleanLong, validEmail, MOTIFS, notify, logJ} from './_base.js';
 
 export async function onRequestPost({request, env}) {
   if (!env.DB) return json({erreur: 'sans-base'}, 503);
@@ -11,7 +11,7 @@ export async function onRequestPost({request, env}) {
   if (b.site) return json({ok: true}); // champ piège invisible : rempli seulement par les robots
   const titre = clean(b.titre, 200), motif = MOTIFS[b.motif] ? b.motif : null;
   if (!titre || !motif) return json({erreur: 'champs'}, 400);
-  const visiteur = await sha((request.headers.get('cf-connecting-ip') || '') + '|' + today());
+  const visiteur = await empreinteVisiteur(request, env);
   const n = await env.DB.prepare('SELECT COUNT(*) AS n FROM signalements WHERE visiteur = ?').bind(visiteur).first();
   if ((n && n.n) >= 10) return json({erreur: 'trop'}, 429);
   const lien = /^https?:\/\/[^\s"'<>]+$/i.test(String(b.lien || '')) ? String(b.lien).slice(0, 500) : null;

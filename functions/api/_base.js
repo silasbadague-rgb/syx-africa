@@ -109,7 +109,9 @@ const SCHEMA = [
     pays TEXT, statut TEXT NOT NULL, prochaine_action TEXT, relance TEXT, montant INTEGER, notes TEXT, maj INTEGER NOT NULL, cree_le INTEGER NOT NULL)`,
   'CREATE TABLE IF NOT EXISTS journal (id INTEGER PRIMARY KEY AUTOINCREMENT, ts INTEGER NOT NULL, acteur TEXT NOT NULL, action TEXT NOT NULL, detail TEXT)',
   'CREATE INDEX IF NOT EXISTS journal_ts ON journal (ts)',
-  'CREATE TABLE IF NOT EXISTS reglages (cle TEXT PRIMARY KEY, valeur TEXT NOT NULL)'
+  'CREATE TABLE IF NOT EXISTS reglages (cle TEXT PRIMARY KEY, valeur TEXT NOT NULL)',
+  // Limites d'appels communes à tous les serveurs (voir limite) : la clé est une empreinte, jamais une adresse IP lisible
+  'CREATE TABLE IF NOT EXISTS limites (cle TEXT PRIMARY KEY, n INTEGER NOT NULL, fin INTEGER NOT NULL)'
 ];
 
 /* Journal d'activité : qui a fait quoi, et quand */
@@ -189,12 +191,47 @@ export const same = (a, b) => {
   return d === 0;
 };
 
-/* Requêtes POST du site lui-même seulement (protection contre les formulaires d'autres sites) */
-export const readBody = async request => {
+/* Une case d'export Excel : une valeur qui commence par = + - @ serait lue comme une formule. L'apostrophe la garde en texte. */
+export const celluleSure = v => { const s = String(v ?? ''); return /^[=@\t\r]|^[+-](?![\d\s().,-]*$)/.test(s) ? "'" + s : s; };
+/* Un lien publié sur le site : https:// ou http://, ou une page du site (#ecoles). Tout le reste (« javascript: »…) est écarté. */
+export const lienSur = u => { u = String(u ?? '').trim(); return /^https?:\/\/[^\s"'<>]+$/i.test(u) || /^#[a-z0-9/-]+$/i.test(u) ? u : ''; };
+const PIEGE = /^[\s\u0000-\u001f]*(javascript|data|vbscript)[\s\u0000-\u001f]*:/i;
+const sansPiege = x => typeof x === 'string' ? (PIEGE.test(x) ? '' : x) : Array.isArray(x) ? x.map(sansPiege) : x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, sansPiege(v)])) : x;
+/* Un nom écrit dans un formulaire ouvert à tous et repris dans un e-mail : aucun lien ne doit y rester cliquable,
+   sinon un escroc pourrait faire partir son lien dans un e-mail de SYX Africa. */
+export const nomSansLien = (v, max = 120) => clean(String(v ?? '').replace(/\b(?:https?|ftp):\/*\S*|\bwww\.\S*/gi, ' ').replace(/[<>/\\@]/g, ' ').replace(/\.(?=[\p{L}\d])/gu, '. '), max);
+
+/* Empreinte d'un visiteur, sans garder son adresse IP. ADMIN_KEY sert de sel : sans elle, l'adresse ne se retrouve pas par essais. */
+export const adresseIp = request => request.headers.get('cf-connecting-ip') || '';
+export const empreinteVisiteur = (request, env, plus = '') => sha([adresseIp(request), plus, today(), env.ADMIN_KEY || ''].join('|'));
+
+/* Limite d'appels gardée dans la base, donc la même pour tous les serveurs de Cloudflare (une limite en mémoire se contourne
+   en changeant de serveur). Compte l'appel et rend true quand le maximum est dépassé. En cas de panne de la base, laisse passer. */
+export const limite = async (env, quoi, qui, max, duree) => {
+  if (!env.DB) return false;
+  try {
+    await ensure(env.DB);
+    const t = now(), cle = quoi + '|' + (await sha([qui, env.ADMIN_KEY || ''].join('|'))).slice(0, 32);
+    const r = await env.DB.prepare(`INSERT INTO limites (cle, n, fin) VALUES (?1, 1, ?2)
+      ON CONFLICT (cle) DO UPDATE SET n = CASE WHEN fin < ?3 THEN 1 ELSE n + 1 END, fin = CASE WHEN fin < ?3 THEN ?2 ELSE fin END RETURNING n`).bind(cle, t + duree, t).first();
+    if (Math.random() < 0.01) await env.DB.prepare('DELETE FROM limites WHERE fin < ?').bind(t).run();
+    return r.n > max;
+  } catch (e) { return false; }
+};
+export const HEURE = 3600e3, JOUR = 864e5;
+
+/* Requêtes POST du site lui-même seulement (protection contre les formulaires d'autres sites).
+   La taille est vérifiée pendant la lecture : un envoi géant est coupé avant d'être lu en entier. */
+export const readBody = async (request, max = 1e6) => {
   const url = new URL(request.url), origin = request.headers.get('origin');
   if (origin && origin !== url.origin) return [null, json({erreur: 'origine'}, 403)];
   if (!(request.headers.get('content-type') || '').includes('application/json')) return [null, json({erreur: 'format'}, 415)];
-  try { return [await request.json(), null]; } catch (e) { return [null, json({erreur: 'format'}, 400)]; }
+  try {
+    const bouts = []; let n = 0;
+    if (request.body) for await (const b of request.body) { n += b.byteLength; if (n > max) return [null, json({erreur: 'trop-gros'}, 413)]; bouts.push(b); }
+    const v = JSON.parse(await new Blob(bouts).text());
+    return v && typeof v === 'object' && !Array.isArray(v) ? [v, null] : [null, json({erreur: 'format'}, 400)];
+  } catch (e) { return [null, json({erreur: 'format'}, 400)]; }
 };
 
 /* Sessions : un jeton aléatoire dans un cookie protégé, dont seule l'empreinte est gardée en base */
@@ -310,7 +347,8 @@ const cleanField = (f, v) => {
       return a.map(x => clean(x, 200)).filter(Boolean).slice(0, 100);
     }
     case 'text': return cleanLong(v, 8000) || undefined;
-    default: return clean(v, 600) || undefined;
+    // Champs d'adresse (lien, lien_admission, lien2…) : seulement un vrai lien, jamais « javascript: »
+    default: return (/^lien(?!.*texte)/.test(f.n) ? lienSur(clean(v, 600)) : clean(v, 600)) || undefined;
   }
 };
 export const cleanItem = (fields, item) => {
@@ -344,7 +382,7 @@ const sameJson = (a, b) => JSON.stringify(a) === JSON.stringify(b);
    pour ne jamais écraser une fiche qui a changé entre-temps. */
 export const applyProposal = (data, prop, fields) => {
   const L = data.liste; if (!Array.isArray(L)) throw new Error('liste absente');
-  const avant = prop.avant ? JSON.parse(prop.avant) : null, apres = prop.apres ? JSON.parse(prop.apres) : null;
+  const avant = prop.avant ? JSON.parse(prop.avant) : null, apres = prop.apres ? sansPiege(JSON.parse(prop.apres)) : null;
   if (prop.action === 'ajout') { L.unshift(apres); return; }
   let i = Number.isInteger(prop.idx) && sameJson(L[prop.idx], avant) ? prop.idx : L.findIndex(x => sameJson(x, avant));
   if (i < 0) throw new Error('fiche modifiée entre-temps');

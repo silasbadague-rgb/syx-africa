@@ -1,13 +1,13 @@
 // Connexion : {email, mdp} ou {indicatif, numero, mdp}. Aucun code n'est envoyé.
 // Un compte créé avant l'arrivée des mots de passe reçoit « sans-mdp » : la page lui propose alors d'en choisir un.
 
-import {json, ensure, readBody} from '../_base.js';
+import {json, ensure, readBody, limite, adresseIp, HEURE} from '../_base.js';
 import {trouver, verifierMdp, compterEssai, oublierEssais, tropDepuisIp, ouvrirSession} from './_identifiants.js';
 
 export async function onRequestPost({request, env}) {
   if (!env.DB) return json({erreur: 'sans-base'}, 503);
   const [b, err] = await readBody(request); if (err) return err;
-  if (tropDepuisIp(request, 'connexion', 150)) return json({erreur: 'trop'}, 429);
+  if (tropDepuisIp(request, 'connexion', 150) || await limite(env, 'connexion', adresseIp(request), 150, HEURE)) return json({erreur: 'trop'}, 429);
   await ensure(env.DB);
   const q = await trouver(env, b);
   if (q.erreur) return json({erreur: q.erreur}, 400);

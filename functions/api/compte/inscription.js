@@ -1,13 +1,13 @@
 // Création du compte, dernière étape : le code reçu par e-mail, le profil, le numéro et le mot de passe choisi.
 // Le compte est rattaché à l'ambassadeur dont le lien a été utilisé, puis la session s'ouvre.
 
-import {json, ensure, readBody, now, today, clean, validEmail, CATEGORIES, notify, logJ, civilite} from '../_base.js';
+import {json, ensure, readBody, now, today, clean, validEmail, CATEGORIES, notify, logJ, civilite, nomSansLien} from '../_base.js';
 import {lireTel, hacher, mdpRefuse, verifierCode, userCode, ouvrirSession} from './_identifiants.js';
 
 export async function onRequestPost({request, env}) {
   if (!env.DB) return json({erreur: 'sans-base'}, 503);
   const [b, err] = await readBody(request); if (err) return err;
-  const email = clean(b.email, 254).toLowerCase(), prenom = clean(b.prenom, 60);
+  const email = clean(b.email, 254).toLowerCase(), prenom = nomSansLien(b.prenom, 60);
   if (!validEmail(email)) return json({erreur: 'email'}, 400);
   if (!prenom) return json({erreur: 'champs'}, 400);
   // Sans numéro seulement si la personne l'a choisi (numéro familial déjà utilisé par un autre compte)
@@ -32,7 +32,7 @@ export async function onRequestPost({request, env}) {
   const t = now();
   await DB.batch([
     DB.prepare('INSERT INTO comptes (email, prenom, nom, pays, ville, categorie, ref, langue, cree_le, jour_inscription, derniere_visite, civilite) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
-      .bind(email, prenom, clean(b.nom, 60) || null, clean(b.pays, 2).toUpperCase() || null, clean(b.ville, 60) || null, CATEGORIES[b.categorie] ? b.categorie : 'autre', ref, b.langue === 'en' ? 'en' : 'fr', t, today(t), t, civilite(b.civilite)),
+      .bind(email, prenom, nomSansLien(b.nom, 60) || null, clean(b.pays, 2).toUpperCase() || null, clean(b.ville, 60) || null, CATEGORIES[b.categorie] ? b.categorie : 'autre', ref, b.langue === 'en' ? 'en' : 'fr', t, today(t), t, civilite(b.civilite)),
     DB.prepare('INSERT INTO identifiants (compte_id, telephone, tel_cle, mdp, mdp_le) SELECT id, ?, ?, ?, ? FROM comptes WHERE email = ?')
       .bind(tel && tel.telephone, tel && tel.cle, mdp, t, email)
   ]);

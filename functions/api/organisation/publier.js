@@ -61,8 +61,11 @@ export async function onRequestPost({request, env}) {
   if (apres.lien && !lienOk(apres.lien)) return json({erreur: 'champs', manque: ['Lien officiel']}, 400);
   if (!modif && !apres.lien && rub !== 'ecoles') return json({erreur: 'champs', manque: ['Lien officiel']}, 400);
 
+  // Une fiche déjà en ligne peut appartenir à quelqu'un d'autre : le fondateur est prévenu si le nom ne correspond pas
+  const net = s => String(s || '').normalize('NFD').replace(/[^a-z0-9]/gi, '').toLowerCase(), cible = modif ? JSON.parse(avant).nom_fr || '' : '';
+  const maj = !modif ? '' : net(cible) === net(org.nom) ? ' · mise à jour de sa propre fiche' : ` · ATTENTION : modifie la fiche « ${clean(cible, 120)} », dont le nom n'est pas celui de l'organisation. Vérifiez qu'elle en a le droit`;
   const etat = org.p_statut === 'publiee' ? 'organisation validée' : 'organisation PAS ENCORE validée : vérifiez-la d\'abord';
-  const note = `Envoyé par ${org.nom} (${TYPES_ORG[org.type] ? TYPES_ORG[org.type][0] : org.type}, ${etat}) · ${org.site || ''} · ${me.email}${modif ? ' · mise à jour de sa propre fiche' : ''}${b.note ? ' · Message : ' + clean(b.note, 300) : ''}`.slice(0, 600);
+  const note = `Envoyé par ${org.nom} (${TYPES_ORG[org.type] ? TYPES_ORG[org.type][0] : org.type}, ${etat}) · ${org.site || ''} · ${me.email}${maj}${b.note ? ' · Message : ' + clean(b.note, 300) : ''}`.slice(0, 600);
   const r = await DB.prepare('INSERT INTO propositions (compte_id, rubrique, action, idx, avant, apres, texte, cree_le) VALUES (?, ?, ?, ?, ?, ?, ?, ?) RETURNING id')
     .bind(me.id, rub, action, idx, avant, JSON.stringify(apres), note, t).first();
   const titre = apres.nom_fr || apres.nom || org.nom;

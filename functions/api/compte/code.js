@@ -3,7 +3,7 @@
 //   {usage: 'mdp', email} ou {usage: 'mdp', indicatif, numero}   choisir un nouveau mot de passe
 // La connexion de tous les jours ne passe pas par ici : voir connexion.js.
 
-import {json, ensure, readBody, now, canMail, sendMail} from '../_base.js';
+import {json, ensure, readBody, now, canMail, sendMail, limite, adresseIp, HEURE, JOUR} from '../_base.js';
 import {lettre} from '../_mail.js';
 import {trouver, tropDepuisIp, empreinteCode, USAGES} from './_identifiants.js';
 
@@ -13,7 +13,7 @@ export async function onRequestPost({request, env}) {
   const [b, err] = await readBody(request); if (err) return err;
   if (!USAGES.includes(b.usage)) return json({erreur: 'champs'}, 400);
   const inscription = b.usage === 'inscription';
-  if (tropDepuisIp(request, 'code', 60)) return json({erreur: 'trop'}, 429);
+  if (tropDepuisIp(request, 'code', 60) || await limite(env, 'code-h', adresseIp(request), 60, HEURE) || await limite(env, 'code-j', adresseIp(request), 400, JOUR)) return json({erreur: 'trop'}, 429);
 
   await ensure(env.DB);
   const q = await trouver(env, inscription ? {email: b.email} : b);

@@ -1,9 +1,10 @@
 // Connexion à l'administration (/admin) avec GitHub, étape 2 : retour de GitHub.
 // Échange le code contre un jeton, puis le transmet à la fenêtre de l'administration.
+const js = v => JSON.stringify(v).replace(/</g, '\\u003c'); // jamais de balise dans le script
 const page = (status, content, origin) => new Response(`<!doctype html><html><body><script>
 (function () {
-  var origin = ${JSON.stringify(origin)};
-  var msg = 'authorization:github:${status}:' + ${JSON.stringify(JSON.stringify(content))};
+  var origin = ${js(origin)};
+  var msg = 'authorization:github:${status}:' + ${js(JSON.stringify(content))};
   function receive(e) {
     if (e.origin !== origin) return;
     window.opener.postMessage(msg, origin);
@@ -12,7 +13,7 @@ const page = (status, content, origin) => new Response(`<!doctype html><html><bo
   window.addEventListener('message', receive, false);
   window.opener.postMessage('authorizing:github', origin);
 })();
-</script></body></html>`, {headers: {'content-type': 'text/html; charset=utf-8', 'set-cookie': 'syx_oauth=; Path=/api; Max-Age=0'}});
+</script></body></html>`, {headers: {'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'set-cookie': 'syx_oauth=; Path=/api; Max-Age=0'}});
 
 export const onRequestGet = async ({request, env}) => {
   const url = new URL(request.url), origin = url.origin;

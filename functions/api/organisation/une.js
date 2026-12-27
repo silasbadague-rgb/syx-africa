@@ -45,7 +45,7 @@ Formule : ${F.nom_fr} · ${F.prix_fr}
 Rubrique : ${LABEL[rubrique] || rubrique}
 Mis en avant : ${titre}
 Lien : ${lien}
-Contact : ${me.prenom || ''} ${me.nom || ''} · ${me.email}${org.telephone ? ' · ' + org.telephone : ''}${msg ? '\nMessage : ' + msg : ''}`;
+${texte ? 'Texte affiché : ' + texte + '\n' : ''}Contact : ${me.prenom || ''} ${me.nom || ''} · ${me.email}${org.telephone ? ' · ' + org.telephone : ''}${msg ? '\nMessage : ' + msg : ''}`;
   const pr = await DB.prepare("INSERT INTO propositions (compte_id, rubrique, action, texte, cree_le) VALUES (?, 'pages', 'correction', ?, ?) RETURNING id").bind(me.id, txt, t).first();
   const u = await DB.prepare('INSERT INTO une (compte_id, rubrique, titre, lien, texte, date_limite, formule, jours, prop_id, cree_le) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id')
     .bind(me.id, rubrique, clean(titre, 200), lien, texte, date_limite, F.id, F.jours, pr.id, t).first();
