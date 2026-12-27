@@ -342,7 +342,8 @@ function draw(R, D) {
   const partS = Object.fromEntries(c.partenaires.map(x => [x.statut, x.n])), disc = (partS.discussion || 0) + (partS.repondu || 0);
   const today = new Date(); today.setHours(0, 0, 0, 0);
   const ouverte = x => !x.cloturee && (x.en_continu || !x.date_limite || new Date(x.date_limite) >= today);
-  const bOpen = D.bourses.filter(ouverte).length, oOpen = D.offres.filter(ouverte).length;
+  // Comme sur la page Bourses : sans date limite annoncée, l'appel n'est pas encore ouvert
+  const bOpen = D.bourses.filter(x => x.date_limite && ouverte(x)).length, oOpen = D.offres.filter(ouverte).length;
   const pays = new Set(D.ecoles.map(x => x.pays).filter(x => x && x !== 'XX')).size;
   const newsM = D.actualites.filter(x => x.date_iso && String(x.date_iso).slice(0, 7) === M).length;
   const S = saved(), A = window.AFRIQUE || {};
@@ -375,7 +376,7 @@ function draw(R, D) {
     : t('Aucun encaissement n\'a été enregistré ce mois-ci.', 'No income was recorded this month.');
   const P5 = (signes.length ? t(`${signes.length > 1 ? 'Partenariats signés' : 'Partenariat signé'} ce mois-ci : <b>${signes.map(s => esc(s.nom)).join(', ')}</b>. `, `${signes.length > 1 ? 'Partnerships' : 'Partnership'} signed this month: <b>${signes.map(s => esc(s.nom)).join(', ')}</b>. `) : '')
     + (disc ? t(`${pl(disc, 'échange est en cours', 'échanges sont en cours')} avec de futurs partenaires. `, `${pl(disc, '', '', 'conversation is', 'conversations are')} under way with future partners. `) : '')
-    + t(`Le site propose ${pl(bOpen, 'bourse ouverte', 'bourses ouvertes')}, ${pl(oOpen, 'offre de stage ou d\'emploi', 'offres de stage ou d\'emploi')} et ${pl(D.ecoles.length, 'école', 'écoles')} dans ${nf(pays)} pays.`, `The site lists ${pl(bOpen, '', '', 'open scholarship', 'open scholarships')}, ${pl(oOpen, '', '', 'internship or job', 'internships and jobs')} and ${pl(D.ecoles.length, '', '', 'school', 'schools')} in ${pl(pays, '', '', 'country', 'countries')}.`);
+    + t(`Le site propose ${pl(bOpen, 'bourse ouverte ou à venir', 'bourses ouvertes ou à venir')}, ${pl(oOpen, 'offre de stage ou d\'emploi', 'offres de stage ou d\'emploi')} et ${pl(D.ecoles.length, 'école', 'écoles')} dans ${nf(pays)} pays.`, `The site lists ${pl(bOpen, '', '', 'scholarship open or opening soon', 'scholarships open or opening soon')}, ${pl(oOpen, '', '', 'internship or job', 'internships and jobs')} and ${pl(D.ecoles.length, '', '', 'school', 'schools')} in ${pl(pays, '', '', 'country', 'countries')}.`);
   const lede = a.visites && comptesN ? t(`${PARTIAL ? 'À ce jour' : 'Ce mois-ci'}, ${visites} et ${membres} : des jeunes d'Afrique qui cherchent une bourse, une école ou un premier emploi, et trouvent une information vérifiée.`, `${PARTIAL ? 'So far' : 'This month'}, ${visites} and ${membres}: young Africans looking for a scholarship, a school or a first job, and finding information they can trust.`)
     : t('SYX Africa aide les jeunes d\'Afrique à trouver une bourse, une école ou un premier emploi, avec une information gratuite et reliée à sa source.', 'SYX Africa helps young Africans find a scholarship, a school or a first job, with free information linked to its source.');
 
@@ -421,7 +422,7 @@ function draw(R, D) {
   <section class="sheet">
     ${chap(0, 4, t('Qui sommes-nous', 'Who we are'), t('Une plateforme indépendante, en français et en anglais', 'An independent platform, in French and English'))}
     ${ed('qui', t('L\'Afrique ne manque ni de talents ni d\'ambition. Ce qui manque encore trop souvent, c\'est l\'information qui ouvre les portes. SYX Africa la rassemble, la vérifie et l\'explique simplement.', 'Africa lacks neither talent nor ambition. What is still too often missing is the information that opens doors. SYX Africa gathers it, checks it and explains it simply.'), 'p', 'lede', t('Votre présentation en une phrase', 'Your introduction in one sentence'))}
-    <div class="kp" style="margin-top:9mm">${kpi(nf(bOpen), t('bourses ouvertes', 'open scholarships'))}${kpi(nf(oOpen), t('offres de stage et d\'emploi', 'internships and jobs'))}${kpi(nf(D.ecoles.length), t(`écoles dans ${nf(pays)} pays`, `schools in ${pl(pays, '', '', 'country', 'countries')}`))}${kpi(nf(D.formations.length), t('formations gratuites', 'free courses'))}</div>
+    <div class="kp" style="margin-top:9mm">${kpi(nf(D.bourses.length), t(`bourses présentées, dont ${nf(bOpen)} ouvertes ou à venir`, `scholarships listed, ${nf(bOpen)} open or opening soon`))}${kpi(nf(oOpen), t('offres de stage et d\'emploi', 'internships and jobs'))}${kpi(nf(D.ecoles.length), t(`écoles dans ${nf(pays)} pays`, `schools in ${pl(pays, '', '', 'country', 'countries')}`))}${kpi(nf(D.formations.length), t('formations gratuites', 'free courses'))}</div>
     <div class="resume">
       ${[['q1', t('Pour qui', 'Who it is for'), t('Les lycéens, les étudiants, les jeunes diplômés et les jeunes entrepreneurs d\'Afrique, en particulier ceux qui n\'ont ni réseau ni accompagnement.', 'Secondary school students, university students, recent graduates and young entrepreneurs across Africa, especially those with no network and no guidance.')],
         ['q2', t('Ce qu\'ils y trouvent', 'What they find'), t('Des bourses, des écoles, des concours, des stages, des emplois, des formations gratuites et des programmes agricoles. Un test d\'orientation et des guides les aident à choisir leurs études et à préparer leur dossier.', 'Scholarships, schools, competitions, internships, jobs, free courses and agricultural programmes. A career test and guides help them choose their studies and prepare their applications.')],
@@ -435,7 +436,7 @@ function draw(R, D) {
   <section class="sheet">
     ${chap(1, 0, t('Le mois en bref', 'The month in brief'), quand)}
     ${ed('lede', lede, 'p', 'lede', t('La phrase qui résume le mois', 'The sentence that sums up the month'))}
-    <div class="kp" style="margin-top:9mm">${kpi(vu(a.visites), t('visites', 'visits'), a.visites, ap.visites)}${kpi(nf(comptesN), t('nouveaux membres', 'new members'), comptesN, p.comptes.n)}${kpi(nf(amb.actifs), t('ambassadeurs actifs', 'active ambassadors'), amb.actifs, p.ambassadeurs.actifs)}${kpi(nf(bOpen), t('bourses ouvertes', 'open scholarships'))}</div>
+    <div class="kp" style="margin-top:9mm">${kpi(vu(a.visites), t('visites', 'visits'), a.visites, ap.visites)}${kpi(nf(comptesN), t('nouveaux membres', 'new members'), comptesN, p.comptes.n)}${kpi(nf(amb.actifs), t('ambassadeurs actifs', 'active ambassadors'), amb.actifs, p.ambassadeurs.actifs)}${kpi(nf(bOpen), t('bourses ouvertes ou à venir', 'scholarships open or opening soon'))}</div>
     <div class="resume">
       ${[['p1', t('Audience', 'Audience'), P1], ['p2', t('Communauté', 'Community'), P2], ['p3', t('Ambassadeurs', 'Ambassadors'), P3], ['p5', t('Contenus et partenaires', 'Content and partners'), P5], ...(REV ? [['p4', t('Revenus', 'Income'), P4]] : [])].map(([k, h, x]) => `<div><h3>${h}</h3>${ed(k, x, 'div', 'prose')}</div>`).join('')}
     </div>
