@@ -2355,6 +2355,91 @@
    "source": "officielle",
    "verifie_le": "2026-12-27",
    "ajoute_le": "2026-12-27"
+  },
+  {
+   "nom_fr": "Comptable",
+   "nom_en": "Accountant",
+   "organisme": "Employeur inscrit au FNE, Douala",
+   "type": "emploi",
+   "pays": [
+    "CM"
+   ],
+   "conditions_fr": "Le poste est un CDI à Douala pour tenir la comptabilité, déclarer la TVA, l'IRPP et la CNPS et répondre aux redressements fiscaux, avec un salaire annoncé de 100 000 FCFA. Il faut au moins 24 mois d'expérience et avoir entre 25 et 40 ans. La candidature passe par le Fonds national de l'emploi.",
+   "conditions_en": "This is a permanent contract in Douala keeping the accounts, filing VAT, income tax and social security returns and answering tax reassessments, with an advertised salary of 100,000 CFA francs. At least 24 months of experience is required and applicants must be aged 25 to 40. Applications go through the National Employment Fund (FNE).",
+   "date_limite": "2027-08-04",
+   "en_continu": false,
+   "lien": "https://fnecm.org/offre/C01-OE-2026-001809",
+   "source": "officielle",
+   "verifie_le": "2026-12-27",
+   "ajoute_le": "2026-12-27"
+  },
+  {
+   "nom_fr": "Aide-comptable",
+   "nom_en": "Accounting assistant",
+   "organisme": "Employeur inscrit au FNE, Douala",
+   "type": "emploi",
+   "pays": [
+    "CM"
+   ],
+   "conditions_fr": "Le poste est un CDI à Douala pour suivre la comptabilité, les salaires et le stock de l'entreprise, avec un salaire annoncé de 100 000 FCFA. Il faut au moins 24 mois d'expérience. La candidature passe par le Fonds national de l'emploi.",
+   "conditions_en": "This is a permanent contract in Douala handling the company's accounts, payroll and stock, with an advertised salary of 100,000 CFA francs. At least 24 months of experience is required. Applications go through the National Employment Fund (FNE).",
+   "date_limite": "2027-08-04",
+   "en_continu": false,
+   "lien": "https://fnecm.org/offre/C01-OE-2026-001808",
+   "source": "officielle",
+   "verifie_le": "2026-12-27",
+   "ajoute_le": "2026-12-27"
+  },
+  {
+   "nom_fr": "Directeur d'hôtel",
+   "nom_en": "Hotel manager",
+   "organisme": "Employeur inscrit au FNE, Yaoundé",
+   "type": "emploi",
+   "pays": [
+    "CM"
+   ],
+   "conditions_fr": "Le poste est un CDI à Yaoundé pour diriger l'administration, la réception et la cuisine d'un hôtel, avec un salaire annoncé de 200 000 FCFA. Il faut au moins 24 mois d'expérience et avoir entre 25 et 45 ans. La candidature passe par le Fonds national de l'emploi.",
+   "conditions_en": "This is a permanent contract in Yaoundé running a hotel's administration, reception and kitchen, with an advertised salary of 200,000 CFA francs. At least 24 months of experience is required and applicants must be aged 25 to 45. Applications go through the National Employment Fund (FNE).",
+   "date_limite": "2027-03-06",
+   "en_continu": false,
+   "lien": "https://fnecm.org/offre/J04-OE-2026-000233",
+   "source": "officielle",
+   "verifie_le": "2026-12-27",
+   "ajoute_le": "2026-12-27"
+  },
+  {
+   "nom_fr": "Juriste",
+   "nom_en": "Legal officer",
+   "organisme": "Employeur inscrit au FNE, Yaoundé",
+   "type": "emploi",
+   "pays": [
+    "CM"
+   ],
+   "conditions_fr": "Le poste est un CDI à Yaoundé pour animer le service juridique, suivre les litiges et gérer les documents, avec un salaire annoncé de 150 000 à 200 000 FCFA. Il faut au moins 24 mois d'expérience et avoir entre 22 et 35 ans, et l'annonce vise des femmes. La candidature passe par le Fonds national de l'emploi.",
+   "conditions_en": "This is a permanent contract in Yaoundé running the legal department, handling disputes and managing documents, with an advertised salary of 150,000 to 200,000 CFA francs. At least 24 months of experience is required, applicants must be aged 22 to 35, and the posting is aimed at women. Applications go through the National Employment Fund (FNE).",
+   "date_limite": "2027-02-28",
+   "en_continu": false,
+   "lien": "https://fnecm.org/offre/J04-OE-2026-000091",
+   "source": "officielle",
+   "verifie_le": "2026-12-27",
+   "ajoute_le": "2026-12-27"
+  },
+  {
+   "nom_fr": "Agent commercial",
+   "nom_en": "Sales agent",
+   "organisme": "Employeur inscrit au FNE, Yaoundé",
+   "type": "emploi",
+   "pays": [
+    "CM"
+   ],
+   "conditions_fr": "Le poste est un CDI à Yaoundé pour la prospection et la vente, avec un salaire annoncé de 60 000 FCFA. Six mois d'expérience sont souhaités et il faut avoir entre 22 et 40 ans. La candidature passe par le Fonds national de l'emploi.",
+   "conditions_en": "This is a permanent contract in Yaoundé prospecting and selling, with an advertised salary of 60,000 CFA francs. Six months of experience is preferred and applicants must be aged 22 to 40. Applications go through the National Employment Fund (FNE).",
+   "date_limite": "2027-02-28",
+   "en_continu": false,
+   "lien": "https://fnecm.org/offre/J04-OE-2026-000088",
+   "source": "officielle",
+   "verifie_le": "2026-12-27",
+   "ajoute_le": "2026-12-27"
   }
  ]
 }
