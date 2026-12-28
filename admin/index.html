@@ -1760,7 +1760,7 @@ $('#sauv-b').onclick = async () => {
       // Une table qui a perdu des lignes en route donnerait une copie incomplète : on le dit au lieu de l'enregistrer
       if (tables[x.nom].length < x.lignes) throw new Error('La copie est incomplète. Recommencez.');
     }
-    const url = URL.createObjectURL(new Blob([JSON.stringify({site: 'SYX Africa', version: 1, faite_le: new Date().toISOString(), tables})], {type: 'application/json'})), a = document.createElement('a');
+    const url = URL.createObjectURL(new Blob([JSON.stringify({site: 'SYX Africa', version: 1, faite_le: new Date().toISOString(), tables}, null, 1)], {type: 'application/json'})), a = document.createElement('a');
     a.href = url; a.download = `SYX-Africa-sauvegarde-${new Date().toLocaleDateString('sv-SE')}.json`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60e3);
     await fetch('../api/admin/sauvegarde', {method: 'POST', headers: {'content-type': 'application/json', 'x-cle-admin': getKey()}, body: JSON.stringify({lignes: fait})}).catch(() => {});
     e.textContent = `C’est fait : ${nf(fait)} lignes copiées. Gardez ce fichier dans un endroit privé et ne l’envoyez à personne : il contient les coordonnées de vos membres.`;
