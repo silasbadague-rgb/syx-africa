@@ -3196,8 +3196,8 @@
    ],
    "public_fr": "Étudiants africains candidats à un master de la KU Leuven",
    "public_en": "African students applying to a KU Leuven master's",
-   "texte_fr": "Une seule bourse : frais de scolarité supprimés et 4 000 euros pour tout le master. Il faut vivre en Afrique au moment du dossier et avoir passé le test d'anglais avant le 15 janvier. La même candidature vous inscrit aussi aux bourses Master Mind et Inspiring the Outstanding.",
-   "texte_en": "One award: tuition waived and €4,000 for the whole master's. You must live in Africa when you apply and have taken the English test before 15 January. The same application also enters you for the Master Mind and Inspiring the Outstanding scholarships.",
+   "texte_fr": "Une seule bourse : frais de scolarité supprimés et 4 000 euros pour tout le master. Il faut vivre en Afrique au moment du dossier et avoir passé le test d'anglais avant le 15 janvier. La même candidature vous inscrit aussi aux bourses Master Mind et Inspiring the Outstanding. Le master en actuariat et ingénierie financière fait partie des formations acceptées.",
+   "texte_en": "One award: tuition waived and €4,000 for the whole master's. You must live in Africa when you apply and have taken the English test before 15 January. The same application also enters you for the Master Mind and Inspiring the Outstanding scholarships. The Master of Actuarial and Financial Engineering is among the eligible programmes.",
    "lien": "https://www.kuleuven.be/scholarships/year/2027-2028/ku-leuven-scholarship-for-africa",
    "periode_fr": "Jusqu'au 15 janvier 2027, 23 h 59",
    "periode_en": "Until 15 January 2027, 11:59 pm",
@@ -3675,6 +3675,207 @@
    "cloturee": true,
    "mois_ouverture": 9,
    "mois_cloture": 10
+  },
+  {
+   "nom": "Bourse de doctorat Hickman en actuariat (Society of Actuaries)",
+   "logo": "",
+   "destination_fr": "Université de votre choix",
+   "destination_en": "University of your choice",
+   "niveaux": [
+    "Doctorat"
+   ],
+   "public_fr": "Doctorants en actuariat ou domaine proche, de tous pays, avec au moins deux examens d'actuaire réussis",
+   "public_en": "PhD students in actuarial science or a related field, from any country, with at least two actuarial exams passed",
+   "texte_fr": "La Society of Actuaries verse jusqu'à 20 000 dollars par an à de futurs enseignants-chercheurs en actuariat. Le montant peut varier selon le pays, et l'aide peut être renouvelée une fois. Il faut aussi préparer un titre d'actuaire (SOA, CAS, IFoA ou équivalent).",
+   "texte_en": "The Society of Actuaries pays up to $20,000 a year to future academics in actuarial science. The amount may vary by country, and the award can be renewed once. You must also be working towards an actuarial credential (SOA, CAS, IFoA or equivalent).",
+   "lien": "https://www.soa.org/education/resources/academic-initiatives/soa-doc-stipend",
+   "periode_fr": "Jusqu'au 1er mars 2027",
+   "periode_en": "Until 1 March 2027",
+   "domaines": [
+    "eco",
+    "sci"
+   ],
+   "financement": "p",
+   "pays_eligibles": [],
+   "date_limite": "2027-03-01",
+   "lien_date_limite": "https://www.soa.org/education/resources/academic-initiatives/soa-doc-stipend",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 3
+  },
+  {
+   "nom": "Bourse IABA pour futurs actuaires",
+   "logo": "",
+   "destination_fr": "États-Unis ou Canada",
+   "destination_en": "United States or Canada",
+   "niveaux": [
+    "Licence",
+    "Master"
+   ],
+   "public_fr": "Étudiants noirs, dont les citoyens de pays africains, admis dans une université des États-Unis ou du Canada, avec une moyenne d'au moins 3,0 sur 4",
+   "public_en": "Black students, including citizens of African countries, admitted to a university in the United States or Canada, with a GPA of at least 3.0 out of 4",
+   "texte_fr": "L'association internationale des actuaires noirs aide des étudiants qui visent le métier d'actuaire. Attention, cette bourse ne sert pas à partir. Il faut déjà être admis là-bas et avoir un visa étudiant des États-Unis ou du Canada.",
+   "texte_en": "The International Association of Black Actuaries supports students aiming for an actuarial career. Please note that it does not fund your move. You must already be admitted there and hold a US or Canadian student visa.",
+   "lien": "https://www.blackactuaries.org/for-students/",
+   "periode_fr": "Jusqu'au 31 mars 2027",
+   "periode_en": "Until 31 March 2027",
+   "domaines": [
+    "eco",
+    "sci"
+   ],
+   "financement": "p",
+   "pays_eligibles": [],
+   "date_limite": "2027-03-31",
+   "lien_date_limite": "https://www.blackactuaries.org/for-students/",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 3
+  },
+  {
+   "nom": "Africa Scholarship Fund, examens d'actuaire (Kenya, Ouganda, Tanzanie, Malawi)",
+   "logo": "",
+   "destination_fr": "Afrique de l'Est et Malawi",
+   "destination_en": "East Africa and Malawi",
+   "niveaux": [
+    "Licence"
+   ],
+   "public_fr": "Étudiants en actuariat, mathématiques, économie ou statistique de neuf universités partenaires au Kenya, en Ouganda, en Tanzanie et au Malawi",
+   "public_en": "Students in actuarial science, mathematics, economics or statistics at nine partner universities in Kenya, Uganda, Tanzania and Malawi",
+   "texte_fr": "L'Actuarial Academy of East Africa paie les examens professionnels d'actuaire, l'inscription, les supports de cours et les tutorats, avec un mentor. Ce n'est pas une bourse pour les frais d'université. Le dernier appel affiché sur le site est clos, et la date du prochain n'y est pas indiquée.",
+   "texte_en": "The Actuarial Academy of East Africa pays for professional actuarial exams, registration, study packs and tutorials, with a mentor. It does not cover university fees. The latest call shown on its site is closed, and no date is given for the next one.",
+   "lien": "https://www.actuarialacademy.africa/africa-scholarship-fund/",
+   "periode_fr": "Date du prochain appel non publiée",
+   "periode_en": "Date of the next call not published",
+   "domaines": [
+    "eco",
+    "sci"
+   ],
+   "financement": "p",
+   "pays_eligibles": [],
+   "date_limite": "",
+   "lien_date_limite": "",
+   "cloturee": true,
+   "mois_ouverture": 0,
+   "mois_cloture": 0
+  },
+  {
+   "nom": "Bourses de master en actuariat du régulateur kényan des assurances (IRA)",
+   "logo": "",
+   "destination_fr": "Royaume-Uni",
+   "destination_en": "United Kingdom",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Citoyens kényans, titulaires d'une licence en actuariat avec mention (Upper Second au moins) depuis cinq ans au plus, et d'au moins cinq examens professionnels",
+   "public_en": "Kenyan citizens with a bachelor's in actuarial science (at least Upper Second) obtained within five years, and at least five professional papers",
+   "texte_fr": "L'Insurance Regulatory Authority a offert huit bourses pour le master Actuarial Management de Bayes Business School, au Royaume-Uni. Elles couvrent les frais d'études, le voyage et le logement. Le dernier appel s'est terminé le 2 mars 2026.",
+   "texte_en": "The Insurance Regulatory Authority offered eight scholarships for the MSc in Actuarial Management at Bayes Business School in the United Kingdom. They cover tuition, travel and accommodation. The last call closed on 2 March 2026.",
+   "lien": "https://gaa.go.ke/node/3443",
+   "periode_fr": "Dernier appel clos le 2 mars 2026, il avait été publié en février",
+   "periode_en": "Last call closed on 2 March 2026, it was published in February",
+   "domaines": [
+    "eco",
+    "sci"
+   ],
+   "financement": "c",
+   "pays_eligibles": [
+    "KE"
+   ],
+   "date_limite": "",
+   "lien_date_limite": "",
+   "cloturee": true,
+   "mois_ouverture": 2,
+   "mois_cloture": 3,
+   "pays_verifie_le": "2026-12-28",
+   "pays_source": "https://gaa.go.ke/node/3443"
+  },
+  {
+   "nom": "Bourse SAADP en actuariat, Université du Witwatersrand",
+   "logo": "",
+   "destination_fr": "Afrique du Sud",
+   "destination_en": "South Africa",
+   "niveaux": [
+    "Licence"
+   ],
+   "public_fr": "Sud-Africains inscrits ou candidats à temps plein en actuariat à l'Université du Witwatersrand, avec au moins 80 % en mathématiques en Grade 12",
+   "public_en": "South African nationals studying or applying full-time for actuarial science at Wits, with at least 80% in Grade 12 mathematics",
+   "texte_fr": "Le South African Actuaries Development Programme paie les études, la résidence, les repas, les livres et une allocation. Il ajoute un mentorat et des ateliers. La bourse est reconduite chaque année si les résultats sont bons.",
+   "texte_en": "The South African Actuaries Development Programme pays tuition, residence, meals, books and a living allowance. It adds mentoring and workshops. The bursary is renewed each year if results are good.",
+   "lien": "https://www.wits.ac.za/stats/development-programme/",
+   "periode_fr": "Clôture le 30 septembre de chaque année",
+   "periode_en": "Closes on 30 September every year",
+   "domaines": [
+    "eco",
+    "sci"
+   ],
+   "financement": "c",
+   "pays_eligibles": [
+    "ZA"
+   ],
+   "date_limite": "",
+   "lien_date_limite": "",
+   "cloturee": true,
+   "mois_ouverture": 0,
+   "mois_cloture": 9,
+   "pays_verifie_le": "2026-12-28",
+   "pays_source": "https://www.wits.ac.za/stats/development-programme/"
+  },
+  {
+   "nom": "Bourse d'actuariat Old Mutual",
+   "logo": "",
+   "destination_fr": "Afrique du Sud",
+   "destination_en": "South Africa",
+   "niveaux": [
+    "Licence"
+   ],
+   "public_fr": "Citoyens sud-africains, avec un A en mathématiques au matric et des B dans les autres matières",
+   "public_en": "South African citizens with an A in matric Maths and Bs in all other subjects",
+   "texte_fr": "L'assureur Old Mutual finance des études d'actuariat dans huit universités sud-africaines. Il paie les frais, le logement, les repas et les livres, puis garantit un emploi après le diplôme.",
+   "texte_en": "The insurer Old Mutual funds actuarial studies at eight South African universities. It pays tuition, accommodation, meals and books, then guarantees a job after graduation.",
+   "lien": "https://www.oldmutual.co.za/careers/actuarial-bursary",
+   "periode_fr": "Dernier appel d'avril au 30 juin 2026",
+   "periode_en": "Last call from April to 30 June 2026",
+   "domaines": [
+    "eco",
+    "sci"
+   ],
+   "financement": "c",
+   "pays_eligibles": [
+    "ZA"
+   ],
+   "date_limite": "",
+   "lien_date_limite": "",
+   "cloturee": true,
+   "mois_ouverture": 4,
+   "mois_cloture": 6,
+   "pays_verifie_le": "2026-12-28",
+   "pays_source": "https://www.oldmutual.co.za/careers/actuarial-bursary"
+  },
+  {
+   "nom": "Bourses de master de l'Université de Lausanne (UNIL)",
+   "logo": "",
+   "destination_fr": "Suisse",
+   "destination_en": "Switzerland",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Diplômés d'une université étrangère avec d'excellents résultats et un niveau C1 dans la langue du master",
+   "public_en": "Graduates of a foreign university with outstanding results and C1 level in the language of the master's",
+   "texte_fr": "Une dizaine de bourses par an, de 1 600 francs suisses par mois. Ce montant ne couvre pas tout le coût de la vie en Suisse. Le master en sciences actuarielles ne figure pas parmi les formations exclues, mais vérifiez-le sur la liste officielle. Le dossier coûte 200 francs suisses.",
+   "texte_en": "About ten grants a year, of 1,600 Swiss francs a month. This does not cover the full cost of living in Switzerland. The master's in actuarial science is not among the excluded programmes, but check the official list. Applying costs 200 Swiss francs.",
+   "lien": "https://unil.ch/unil/en/home/menuinst/etudier/mobilite-et-echange/etudiantes-et-etudiants-internationaux/etudiantes-internationaux-reguliers/bourses-master-de-lunil.html",
+   "periode_fr": "Clôture le 1er novembre de chaque année",
+   "periode_en": "Closes on 1 November every year",
+   "domaines": [
+    "*"
+   ],
+   "financement": "p",
+   "pays_eligibles": [],
+   "date_limite": "",
+   "lien_date_limite": "",
+   "cloturee": true,
+   "mois_ouverture": 9,
+   "mois_cloture": 11
   },
   {
    "nom": "Bourses de doctorat de l'Université de Gand pour les pays du Sud",
