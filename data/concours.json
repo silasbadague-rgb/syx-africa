@@ -1226,6 +1226,321 @@
    "lien": "https://thecommonwealth.org/news/nominations-2027-commonwealth-youth-awards-open"
   },
   {
+   "nom": "Concours de l'École polytechnique de Thiès (EPT)",
+   "nom_en": "École Polytechnique de Thiès exam (EPT)",
+   "type": "ecole",
+   "ouverture": "2026-02-02",
+   "date_limite": "2026-04-22",
+   "date_epreuves": "2026-06-13",
+   "texte_fr": "Une école publique d'ingénieurs accessible dès le bac, avec une seule épreuve de trois heures à choix multiples.",
+   "texte_en": "A public engineering school open straight after the bac, with a single three-hour multiple-choice test.",
+   "periode_fr": "Session 2026 : dossiers du 2 février au 22 avril, épreuve le 13 juin 2026",
+   "periode_en": "2026 session: files from 2 February to 22 April, test on 13 June 2026",
+   "annee_dates": 2026,
+   "lien": "https://ept.edu.sn/concours-d-entree-a-l-ept/",
+   "pays": [
+    "SN"
+   ],
+   "fiche": {
+    "cond": [
+     "Être en terminale ou avoir un bac S1, S2, S3, STIDD, T1 ou T2, et avoir moins de 22 ans au 1er octobre de l'année du concours. Les étrangers qui résident au Sénégal peuvent se présenter avec un titre de séjour valide.",
+     "Be in the final year or hold a bac S1, S2, S3, STIDD, T1 or T2, and be under 22 on 1 October of the exam year. Foreigners living in Senegal may apply with a valid residence permit."
+    ],
+    "dates": [
+     "2 février 2026 : ouverture.\n22 avril : clôture, après un report d'une semaine.\n13 juin, de 15 h à 18 h : épreuve, dans toutes les régions.",
+     "2 February 2026: opening.\n22 April: deadline, after a one-week extension.\n13 June, 3 pm to 6 pm: test, in every region."
+    ],
+    "epr": [
+     "Un questionnaire à choix multiples de 3 h : mathématiques, physique, français et anglais.",
+     "One 3-hour multiple-choice paper: mathematics, physics, French and English."
+    ],
+    "dos": [
+     "Élève de terminale : fiche de candidature, bulletins de seconde, de première et du premier semestre de terminale. Bacheliers : attestation et relevé de notes du bac en plus.",
+     "Final-year pupils: application form and reports for the last three school years, up to the first semester of the final year. Bac holders: bac certificate and transcript too."
+    ],
+    "frais": [
+     "7 000 F CFA, non remboursables.",
+     "7,000 CFA francs, non-refundable."
+    ],
+    "prep": [
+     "Trois heures pour quatre matières : entraînez-vous à répondre vite, sans négliger le français et l'anglais.",
+     "Three hours for four subjects: practise answering quickly, and do not neglect French and English."
+    ],
+    "apres": [
+     "Ingénieur en génie civil, électromécanique, industriel, aérospatial, ou informatique et télécommunications.",
+     "Engineer in civil, electromechanical, industrial or aerospace engineering, or computing and telecommunications."
+    ],
+    "src": [
+     [
+      "EPT, page du concours",
+      "https://ept.edu.sn/concours-d-entree-a-l-ept/"
+     ],
+     [
+      "EPT, plateforme et questions fréquentes",
+      "https://concours.ept.edu.sn/"
+     ]
+    ],
+    "le": "2026-12-28"
+   }
+  },
+  {
+   "nom": "Concours de l'ENSA, agronomie (Thiès)",
+   "nom_en": "ENSA agronomy exam (Thiès)",
+   "type": "ecole",
+   "ouverture": "2026-02-27",
+   "date_limite": "2026-05-15",
+   "date_epreuves": "2026-05-30",
+   "texte_fr": "L'école publique qui forme les ingénieurs agronomes du Sénégal recrute dès la terminale.",
+   "texte_en": "The public school that trains Senegal's agricultural engineers recruits from the final school year.",
+   "periode_fr": "Session 2026 : inscriptions du 27 février au 15 mai, écrits le 30 mai 2026",
+   "periode_en": "2026 session: registration from 27 February to 15 May, papers on 30 May 2026",
+   "annee_dates": 2026,
+   "lien": "https://guindima.sn/concours/detail/concours-dentree-directe-a-lensa-de-thies-session-2026/",
+   "pays": [
+    "SN"
+   ],
+   "fiche": {
+    "cond": [
+     "Être sénégalais, avoir 22 ans au plus au 1er janvier 2026, et être en terminale ou avoir un bac de S1 à S5.",
+     "Be Senegalese, aged 22 or under on 1 January 2026, and be in the final year or hold a bac from S1 to S5."
+    ],
+    "frais": [
+     "7 500 F CFA, payés en ligne.",
+     "7,500 CFA francs, paid online."
+    ],
+    "dos": [
+     "Rien à déposer avant l'écrit. Les admissibles présentent à l'oral la carte d'identité, le relevé du bac et les relevés de seconde, première et terminale.",
+     "Nothing to submit before the papers. Shortlisted candidates bring their identity card, bac transcript and reports for the last three years to the oral."
+    ],
+    "savoir": [
+     "On compose dans 22 centres, dont Dakar, Thiès, Saint-Louis, Ziguinchor, Kaolack et Tambacounda.",
+     "There are 22 exam centres, including Dakar, Thiès, Saint-Louis, Ziguinchor, Kaolack and Tambacounda."
+    ],
+    "voies": [
+     {
+      "n": [
+       "Les écrits",
+       "The papers"
+      ],
+      "r": [],
+      "ep": [
+       [
+        "Mathématiques",
+        "Mathematics",
+        "2 h",
+        1
+       ],
+       [
+        "Sciences de la vie et de la Terre",
+        "Life and earth sciences",
+        "2 h",
+        1
+       ],
+       [
+        "Physique et chimie",
+        "Physics and chemistry",
+        "2 h",
+        1
+       ]
+      ]
+     }
+    ],
+    "src": [
+     [
+      "GuindiMa, session 2026",
+      "https://guindima.sn/concours/detail/concours-dentree-directe-a-lensa-de-thies-session-2026/"
+     ]
+    ],
+    "le": "2026-12-28"
+   }
+  },
+  {
+   "nom": "Concours des douanes du Sénégal",
+   "nom_en": "Senegal customs exam",
+   "type": "admin",
+   "texte_fr": "L'École des douanes recrute à trois niveaux : certificat d'études, BFEM et bac. Les inspecteurs, eux, passent par l'ENA.",
+   "texte_en": "The Customs School recruits at three levels: primary certificate, BFEM and bac. Inspectors go through the ENA.",
+   "periode_fr": "Pas de date annoncée pour 2027 : surveillez le site de l'École des douanes",
+   "periode_en": "No date announced for 2027: watch the Customs School website",
+   "annee_dates": 2027,
+   "lien": "https://www.ecoledesdouanes.sn/formation-initiale/",
+   "pays": [
+    "SN"
+   ],
+   "fiche": {
+    "cond": [
+     "Être sénégalais, jouir de ses droits civiques et être apte. Un ancien avis demandait 1,65 m au moins pour les hommes et 1,60 m pour les femmes.",
+     "Be Senegalese, hold full civic rights and be fit. An earlier notice required at least 1.65 m for men and 1.60 m for women."
+    ],
+    "dos": [
+     "D'après cet ancien avis : demande manuscrite, copie certifiée du diplôme, certificat de nationalité, carte d'identité, casier judiciaire et certificats médicaux de moins de trois mois, état des services militaires si on l'a fait, reçu.",
+     "According to that earlier notice: handwritten request, certified copy of the diploma, nationality certificate, identity card, criminal record and medical certificates under three months old, military record if applicable, receipt."
+    ],
+    "savoir": [
+     "Le concours direct comprend des épreuves physiques, organisées en région. L'âge se calcule au 1er janvier de l'année du concours.",
+     "The direct exam includes physical tests, held in the regions. Age is calculated on 1 January of the exam year."
+    ],
+    "voies": [
+     {
+      "n": [
+       "Contrôleur et sous-officier",
+       "Controller and NCO"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "Bac, de 21 à 30 ans.",
+        "Bac, aged 21 to 30."
+       ],
+       [
+        "Service militaire",
+        "Military service",
+        "Deux ans accomplis pour les sous-officiers. Pas pour les contrôleurs.",
+        "Two years completed for NCOs. Not for controllers."
+       ]
+      ]
+     },
+     {
+      "n": [
+       "Agent de constatation et agent breveté",
+       "Assessment officer and certified officer"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "BFEM, de 21 à 30 ans.",
+        "BFEM, aged 21 to 30."
+       ],
+       [
+        "Service militaire",
+        "Military service",
+        "Deux ans accomplis pour les agents brevetés seulement.",
+        "Two years completed, for certified officers only."
+       ]
+      ]
+     },
+     {
+      "n": [
+       "Préposé",
+       "Junior officer"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "Certificat de fin d'études élémentaires, de 21 à 28 ans.",
+        "Primary school certificate, aged 21 to 28."
+       ],
+       [
+        "Service militaire",
+        "Military service",
+        "Deux ans accomplis.",
+        "Two years completed."
+       ]
+      ]
+     }
+    ],
+    "src": [
+     [
+      "École des douanes, formation initiale",
+      "https://www.ecoledesdouanes.sn/formation-initiale/"
+     ],
+     [
+      "Kamerpower, texte d'un ancien avis",
+      "https://sn.kamerpower.com/www-douanes-sn-concours-2018-2019-senegal-depot-ouverts/"
+     ]
+    ],
+    "le": "2026-12-28"
+   }
+  },
+  {
+   "nom": "Concours de la police nationale du Sénégal",
+   "nom_en": "Senegal national police exam",
+   "type": "defense",
+   "texte_fr": "La police recrute des agents, des sous-officiers, des officiers et des commissaires, formés à l'École nationale de police.",
+   "texte_en": "The police recruit agents, NCOs, officers and superintendents, trained at the National Police School.",
+   "periode_fr": "Aucune session 2027 annoncée à ce jour : attendez le communiqué de la police",
+   "periode_en": "No 2027 session announced so far: wait for the police notice",
+   "annee_dates": 2027,
+   "lien": "https://rifxalima.com/comment-reussir-le-concours-de-la-police-nationale/",
+   "pays": [
+    "SN"
+   ],
+   "fiche": {
+    "savoir": [
+     "Les limites d'âge et de taille changent selon les sites consultés : fiez-vous seulement au communiqué officiel. En 2024, le service militaire était exigé de tous les candidats au corps des agents.",
+     "Age and height limits differ between the websites we checked: trust only the official notice. In 2024, military service was required of all candidates for the agent corps."
+    ],
+    "prep": [
+     "Entraînez-vous tôt à la course, puis révisez le français, l'histoire ou la géographie et le droit public.",
+     "Train early for the running, then revise French, history or geography and public law."
+    ],
+    "voies": [
+     {
+      "n": [
+       "Agent de police, concours direct",
+       "Police agent, direct exam"
+      ],
+      "r": [
+       [
+        "Épreuves physiques",
+        "Physical tests",
+        "Hommes : 100 m et 1 000 m. Femmes : 60 m et 600 m.",
+        "Men: 100 m and 1,000 m. Women: 60 m and 600 m."
+       ]
+      ],
+      "ep": [
+       [
+        "Français",
+        "French",
+        "3 h",
+        3
+       ],
+       [
+        "Histoire ou géographie",
+        "History or geography",
+        "2 h",
+        3
+       ],
+       [
+        "Droit public",
+        "Public law",
+        "2 h",
+        1
+       ]
+      ]
+     },
+     {
+      "n": [
+       "Sous-officier",
+       "NCO"
+      ],
+      "r": [
+       [
+        "Épreuves",
+        "Exams",
+        "Épreuves physiques, écrits, puis un oral sur les problèmes politiques, économiques et sociaux actuels.",
+        "Physical tests, papers, then an oral on current political, economic and social issues."
+       ]
+      ]
+     }
+    ],
+    "src": [
+     [
+      "Rif Xalima, épreuves",
+      "https://rifxalima.com/comment-reussir-le-concours-de-la-police-nationale/"
+     ],
+     [
+      "Kamerpower, session 2024",
+      "https://sn.kamerpower.com/concours-police-senegal-2018-2019-concours-special-www-policenationale-gouv-sn/"
+     ]
+    ],
+    "le": "2026-12-28"
+   }
+  },
+  {
    "nom": "Concours commun REPFIS (écoles d'ingénieurs du Sénégal)",
    "nom_en": "REPFIS joint exam (Senegal's engineering schools)",
    "type": "ecole",
@@ -1294,7 +1609,169 @@
      "On s'inscrit avant même de passer le bac.",
      "You register before sitting the baccalaureate."
     ],
-    "court": true
+    "le": "2026-12-28",
+    "cond": [
+     "Ouvert aux Sénégalais et aux étrangers.",
+     "Open to Senegalese and foreign candidates."
+    ],
+    "epr": [
+     "Mathématiques, français et anglais pour tous, puis une épreuve propre à la filière. Calculatrice non programmable seulement.",
+     "Mathematics, French and English for everyone, then a paper specific to the programme. Non-programmable calculators only."
+    ],
+    "dos": [
+     "Fiche de candidature, copie de la carte d'identité et bulletins. Les élèves de terminale passent par leur lycée. Les bacheliers ajoutent l'attestation et le relevé du bac.",
+     "Application form, copy of identity card and school reports. Final-year pupils go through their school. Bac holders add the bac certificate and transcript."
+    ],
+    "frais": [
+     "5 000 F CFA, non remboursables.",
+     "5,000 CFA francs, non-refundable."
+    ],
+    "voies": [
+     {
+      "n": [
+       "Génie chimique et biologie appliquée",
+       "Chemical engineering and applied biology"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "Bac S1, S2, S3, F6 ou F7.",
+        "Bac S1, S2, S3, F6 or F7."
+       ],
+       [
+        "Options",
+        "Options",
+        "Analyses biologiques, génie chimique, industries alimentaires.",
+        "Laboratory analysis, chemical engineering, food industries."
+       ],
+       [
+        "Épreuve propre",
+        "Specific paper",
+        "Chimie, biologie et physique.",
+        "Chemistry, biology and physics."
+       ]
+      ]
+     },
+     {
+      "n": [
+       "Génie civil",
+       "Civil engineering"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "Bac S1, S2 ou S3.",
+        "Bac S1, S2 or S3."
+       ],
+       [
+        "Épreuve propre",
+        "Specific paper",
+        "Physique et électricité.",
+        "Physics and electricity."
+       ]
+      ]
+     },
+     {
+      "n": [
+       "Génie électrique",
+       "Electrical engineering"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "Bac S1, S2, S3 ou T2.",
+        "Bac S1, S2, S3 or T2."
+       ],
+       [
+        "Options",
+        "Options",
+        "Électronique, automatique et télécommunications. Génie biomédical.",
+        "Electronics, control and telecommunications. Biomedical engineering."
+       ],
+       [
+        "Épreuve propre",
+        "Specific paper",
+        "Physique et électricité.",
+        "Physics and electricity."
+       ]
+      ]
+     },
+     {
+      "n": [
+       "Génie informatique",
+       "Computer engineering"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "Bac S1, S2 ou S3.",
+        "Bac S1, S2 or S3."
+       ],
+       [
+        "Options",
+        "Options",
+        "Informatique. Télécommunications et réseaux.",
+        "Computing. Telecommunications and networks."
+       ],
+       [
+        "Épreuve propre",
+        "Specific paper",
+        "Physique et électricité.",
+        "Physics and electricity."
+       ]
+      ]
+     },
+     {
+      "n": [
+       "Génie mécanique",
+       "Mechanical engineering"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "Bac S1, S2, S3 ou T1.",
+        "Bac S1, S2, S3 or T1."
+       ],
+       [
+        "Épreuve propre",
+        "Specific paper",
+        "Physique et électricité.",
+        "Physics and electricity."
+       ]
+      ]
+     },
+     {
+      "n": [
+       "Gestion",
+       "Management"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "Bac G, L2, S1 ou S2.",
+        "Bac G, L2, S1 or S2."
+       ],
+       [
+        "Épreuve propre",
+        "Specific paper",
+        "À vérifier dans le communiqué.",
+        "Check in the notice."
+       ]
+      ]
+     }
+    ],
+    "src": [
+     [
+      "ESP, communiqué officiel 2026 (PDF)",
+      "https://esp.sn/wp-content/uploads/2026/02/Communique-DUT-concours-2026_signe.pdf"
+     ]
+    ]
    }
   },
   {
@@ -1586,7 +2063,65 @@
      "10 000 FCFA.",
      "10,000 CFA francs."
     ],
-    "court": true
+    "le": "2026-12-28",
+    "dos": [
+     "Inscription en ligne d'abord. Seuls les admissibles déposent un dossier papier : demande au doyen, carte d'identité légalisée, bonne vie et mœurs, casier judiciaire et certificat médical de moins de trois mois, diplômes et relevés légalisés.",
+     "Register online first. Only shortlisted candidates hand in a paper file: request to the dean, certified identity card, good conduct certificate, criminal record and medical certificate under three months old, certified diplomas and transcripts."
+    ],
+    "savoir": [
+     "Les élèves de terminale et les étudiants de licence 3 ou de master 2 peuvent tenter leur chance. En 2026, il fallait présenter son diplôme avant le 22 août.",
+     "Pupils in their final year and students finishing a bachelor's or master's may apply. In 2026, the diploma had to be shown by 22 August."
+    ],
+    "voies": [
+     {
+      "n": [
+       "Avec le bac",
+       "With the bac"
+      ],
+      "r": [
+       [
+        "Options",
+        "Options",
+        "Deux matières à la fois : mathématiques et physique-chimie, mathématiques et SVT, lettres et anglais, lettres et histoire-géographie, entre autres. Arabe aussi.",
+        "Two subjects at once: mathematics and physics-chemistry, mathematics and life sciences, French and English, French and history-geography, among others. Arabic too."
+       ]
+      ]
+     },
+     {
+      "n": [
+       "Avec une licence",
+       "With a bachelor's"
+      ],
+      "r": [
+       [
+        "Options",
+        "Options",
+        "Une seule matière : mathématiques, physique-chimie, SVT, lettres modernes, histoire-géographie, arabe, anglais, allemand, espagnol, italien, portugais ou russe.",
+        "One subject: mathematics, physics-chemistry, life sciences, modern French, history-geography, Arabic, English, German, Spanish, Italian, Portuguese or Russian."
+       ]
+      ]
+     },
+     {
+      "n": [
+       "Avec un master 2",
+       "With a second-year master's"
+      ],
+      "r": [
+       [
+        "Options",
+        "Options",
+        "Les mêmes matières, plus la philosophie et les lettres classiques.",
+        "The same subjects, plus philosophy and classics."
+       ]
+      ]
+     }
+    ],
+    "src": [
+     [
+      "GuindiMa, options et dossier",
+      "https://guindima.sn/news/article/concours-fastef-recrutement-eleves-professeurs-2026-2027/"
+     ]
+    ]
    }
   },
   {
@@ -1611,7 +2146,69 @@
      "10 000 FCFA, payables en ligne.",
      "10,000 CFA francs, paid online."
     ],
-    "court": true
+    "le": "2026-12-28",
+    "cond": [
+     "Être sénégalais, avoir le bac et de 18 à 33 ans au 31 décembre de l'année.",
+     "Be Senegalese, hold the bac and be aged 18 to 33 on 31 December of the year."
+    ],
+    "prep": [
+     "Reprenez les livres de CM1 et de CM2 : grammaire, conjugaison, orthographe, opérations et petits problèmes. Le niveau est simple, donc il faut presque tout réussir.",
+     "Go back to the last two years of primary textbooks: grammar, conjugation, spelling, sums and short problems. The level is simple, so you need to get almost everything right."
+    ],
+    "savoir": [
+     "Il existe aussi des options en arabe et en anglais, avec leurs propres épreuves.",
+     "There are also Arabic and English options, with their own papers."
+    ],
+    "voies": [
+     {
+      "n": [
+       "Présélection, option français",
+       "Shortlisting, French option"
+      ],
+      "r": [
+       [
+        "Épreuve",
+        "Paper",
+        "Une seule épreuve de 2 h 30 : français sur 20 points et mathématiques sur 20 points.",
+        "A single 2 h 30 paper: French for 20 points and mathematics for 20 points."
+       ],
+       [
+        "Programme",
+        "Syllabus",
+        "CM1 et CM2. La dictée a été supprimée en 2026.",
+        "Last two years of primary school. Dictation was dropped in 2026."
+       ]
+      ]
+     },
+     {
+      "n": [
+       "Admissibilité, option français",
+       "Written stage, French option"
+      ],
+      "r": [
+       [
+        "Épreuves",
+        "Papers",
+        "Dissertation, puis contrôle des connaissances en français, en mathématiques et en sciences.",
+        "Essay, then a test of knowledge in French, mathematics and science."
+       ]
+      ]
+     }
+    ],
+    "src": [
+     [
+      "GuindiMa, nouvelles épreuves",
+      "https://www.guindima.sn/news/article/crem-2026-nouvelles-epreuves-de-preselection-annoncees-par-le-ministere-de-leducation/"
+     ],
+     [
+      "SenBaat, communiqué",
+      "https://senbaat.com/concours-de-recrutement-deleves-maitres-crem-2026-les-inscriptions-ouvertes-du-10-juillet-au-10-aout.html"
+     ],
+     [
+      "Postbac, suite du concours",
+      "https://www.postbac.sn/concours-crem/"
+     ]
+    ]
    }
   },
   {
@@ -1632,14 +2229,144 @@
    "lien_communique": "https://www.guindima.sn/concours/detail/concours-directs-et-professionnels-dacces-a-lecole-nationale-dadministration-ena-session-2026/",
    "fiche": {
     "cond": [
-     "184 places en 2026, avec un cycle B accessible dès le bac et un cycle A avec une maîtrise, entre 18 et 33 ans pour le concours direct.",
-     "184 places in 2026, with cycle B open from the baccalaureate and cycle A with a four-year degree, aged 18 to 33 for the direct exam."
+     "Concours direct : de 18 à 33 ans.",
+     "Direct exam: aged 18 to 33."
     ],
     "epr": [
-     "La suite des épreuves se poursuit début 2027.",
-     "The selection continues into early 2027."
+     "D'abord un test psychotechnique de deux heures au plus, puis les écrits, puis l'entretien. Les coefficients ci-dessous servent de repère : l'arrêté de l'année fait foi.",
+     "First a psychometric test of up to two hours, then the papers, then the interview. The weightings below are a guide: the year's official order prevails."
     ],
-    "court": true
+    "le": "2026-12-28",
+    "places": [
+     "184 : 74 au cycle A et 110 au cycle B.",
+     "184: 74 in cycle A and 110 in cycle B."
+    ],
+    "dates": [
+     "15 et 22 novembre 2026 : tests de présélection.\n13 et 20 décembre : premiers écrits.\n27 janvier 2027 : clôture des dossiers papier des admissibles.",
+     "15 and 22 November 2026: shortlisting tests.\n13 and 20 December: first papers.\n27 January 2027: deadline for shortlisted candidates' paper files."
+    ],
+    "savoir": [
+     "6 360 candidats ont été présélectionnés au cycle B direct, et 995 au cycle A.",
+     "6,360 candidates were shortlisted for direct cycle B, and 995 for cycle A."
+    ],
+    "voies": [
+     {
+      "n": [
+       "Cycle A, concours direct",
+       "Cycle A, direct exam"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "Maîtrise ou diplôme équivalent.",
+        "Four-year degree or equivalent."
+       ],
+       [
+        "Places",
+        "Places",
+        "51.",
+        "51."
+       ]
+      ],
+      "ep": [
+       [
+        "Culture générale",
+        "General culture",
+        "4 h",
+        1
+       ],
+       [
+        "Droit public, économie politique ou gestion publique",
+        "Public law, political economy or public management",
+        "4 h",
+        2
+       ],
+       [
+        "Synthèse, à l'admission",
+        "Summary paper, final stage",
+        "4 h",
+        2
+       ],
+       [
+        "Entretien",
+        "Interview",
+        "",
+        3
+       ]
+      ]
+     },
+     {
+      "n": [
+       "Cycle B, concours direct",
+       "Cycle B, direct exam"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "Bac.",
+        "Bac."
+       ],
+       [
+        "Places",
+        "Places",
+        "72.",
+        "72."
+       ]
+      ],
+      "ep": [
+       [
+        "Résumé de texte",
+        "Text summary",
+        "4 h",
+        4
+       ],
+       [
+        "Dissertation de culture générale",
+        "General culture essay",
+        "4 h",
+        3
+       ],
+       [
+        "Entretien",
+        "Interview",
+        "",
+        3
+       ]
+      ]
+     },
+     {
+      "n": [
+       "Concours professionnels",
+       "Internal exams"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "Agents publics en poste. Dossier par la voie hiérarchique.",
+        "Serving public servants. File through their superiors."
+       ],
+       [
+        "Places",
+        "Places",
+        "23 au cycle A, 38 au cycle B.",
+        "23 in cycle A, 38 in cycle B."
+       ]
+      ]
+     }
+    ],
+    "src": [
+     [
+      "Samabac, durées et coefficients",
+      "https://samabac.sn/les-epreuves-du-concours-ena-programme-durees-et-coefficients"
+     ],
+     [
+      "Netcom, calendrier",
+      "https://netcomsn.com/concours-ena-2026/"
+     ]
+    ]
    }
   },
   {

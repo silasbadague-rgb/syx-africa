@@ -9718,35 +9718,42 @@
     "concours"
    ],
    "ville": "Thiès",
-   "fiabilite": "s",
+   "fiabilite": "v",
    "statut": "Public",
    "tutelle": "MESRI",
-   "conditions": "Élèves de terminale ou bacheliers des séries S1, S2, S3, STIDD, T1, T2 ; moins de 22 ans au 1er octobre de l'année ; Sénégalais et étrangers résidant au Sénégal.",
-   "conditions_en": "Final-year pupils or bac holders from series S1, S2, S3, STIDD, T1, T2; under 22 on 1 October of the year; Senegalese nationals and foreigners living in Senegal.",
-   "calendrier": "Session 2026 : inscriptions du 2 février au 15 avril 2026, épreuve le samedi 13 juin 2026 (15 h-18 h), résultats en juillet. Repère pour 2027.",
-   "calendrier_en": "2026 session: registration from 2 February to 15 April 2026, exam on Saturday 13 June 2026 (3 pm-6 pm), results in July. A guide for 2027.",
-   "pieces": "Formulaire en ligne puis dossier physique : bulletins de seconde, première et terminale ; pour les bacheliers, copie légalisée du diplôme et relevé du bac.",
-   "pieces_en": "Online form then paper file: report cards from Seconde, Première and Terminale; for bac holders, legalised copy of the diploma and bac transcript.",
-   "frais": "Frais de dossier 7 000 FCFA (non remboursables).",
-   "frais_en": "Application fee 7,000 FCFA (non-refundable).",
+   "conditions": "Être en terminale ou avoir un bac S1, S2, S3, STIDD, T1 ou T2, et avoir moins de 22 ans au 1er octobre de l'année du concours. Les étrangers qui résident au Sénégal peuvent se présenter avec un titre de séjour valide.",
+   "conditions_en": "Be in the final year or hold a bac S1, S2, S3, STIDD, T1 or T2, and be under 22 on 1 October of the exam year. Foreigners living in Senegal may apply with a valid residence permit.",
+   "calendrier": "Session 2026 : dossiers du 2 février au 22 avril, épreuve le 13 juin 2026",
+   "calendrier_en": "2026 session: files from 2 February to 22 April, test on 13 June 2026",
+   "pieces": "Élève de terminale : fiche de candidature, bulletins de seconde, de première et du premier semestre de terminale. Bacheliers : attestation et relevé de notes du bac en plus.",
+   "pieces_en": "Final-year pupils: application form and reports for the last three school years, up to the first semester of the final year. Bac holders: bac certificate and transcript too.",
+   "frais": "7 000 F CFA, non remboursables.",
+   "frais_en": "7,000 CFA francs, non-refundable.",
    "places": "Centres d'examen à Dakar, Thiès, Diourbel, Kaolack, Louga, Saint-Louis, etc.",
    "places_en": "Exam centres in Dakar, Thiès, Diourbel, Kaolack, Louga, Saint-Louis, etc.",
    "contact": "",
-   "a_savoir": "",
+   "a_savoir": "Le détail du concours est dans la rubrique Concours, fiche « Concours de l'École polytechnique de Thiès (EPT) ».",
    "lien_admission": "https://concours.ept.edu.sn",
    "sources": [
     {
-     "texte_fr": "Concours EPT 2026, SenCampus",
-     "lien": "https://www.sencampus.com/concours-ept-thies-2026-conditions-dates-inscription/"
+     "texte_fr": "EPT, page du concours",
+     "texte_en": "EPT, page du concours",
+     "lien": "https://ept.edu.sn/concours-d-entree-a-l-ept/"
+    },
+    {
+     "texte_fr": "EPT, plateforme et questions fréquentes",
+     "texte_en": "EPT, plateforme et questions fréquentes",
+     "lien": "https://concours.ept.edu.sn/"
     }
    ],
-   "date_repere": "2026-06-13",
+   "date_repere": "2026-04-22",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
    "lien_communique": "https://www.sencampus.com/concours-ept-thies-2026-conditions-dates-inscription/",
    "logo": "/img/logos/ept-thies.webp",
-   "debouches_fr": "Ingénieur en génie civil, électromécanique, informatique ou aéronautique.",
-   "debouches_en": "Civil, electromechanical, computer or aeronautical engineer."
+   "debouches_fr": "Ingénieur en génie civil, électromécanique, industriel, aérospatial, ou informatique et télécommunications.",
+   "debouches_en": "Engineer in civil, electromechanical, industrial or aerospace engineering, or computing and telecommunications.",
+   "a_savoir_en": "Exam details are in the Exams section, under “École Polytechnique de Thiès exam (EPT)”."
   },
   {
    "nom_fr": "ENSA, École Nationale Supérieure d'Agriculture de Thiès",
@@ -9769,32 +9776,34 @@
     "concours"
    ],
    "ville": "Thiès",
-   "fiabilite": "a",
+   "fiabilite": "v",
    "statut": "Public",
    "tutelle": "MESRI",
-   "conditions": "Conditions d'âge et de série : voir le communiqué annuel.",
-   "conditions_en": "Age and series requirements: see the annual notice.",
-   "calendrier": "Session 2026 : date limite, centres et conditions d'âge publiés par voie de presse ; 2027 à vérifier.",
-   "calendrier_en": "2026 session: deadline, centres and age requirements published in the press; 2027 to be checked.",
-   "pieces": "Selon le communiqué.",
-   "pieces_en": "According to the notice.",
-   "frais": "Non publié : à vérifier.",
-   "frais_en": "Not published: to be checked.",
+   "conditions": "Être sénégalais, avoir 22 ans au plus au 1er janvier 2026, et être en terminale ou avoir un bac de S1 à S5.",
+   "conditions_en": "Be Senegalese, aged 22 or under on 1 January 2026, and be in the final year or hold a bac from S1 to S5.",
+   "calendrier": "Session 2026 : inscriptions du 27 février au 15 mai, écrits le 30 mai 2026",
+   "calendrier_en": "2026 session: registration from 27 February to 15 May, papers on 30 May 2026",
+   "pieces": "Rien à déposer avant l'écrit. Les admissibles présentent à l'oral la carte d'identité, le relevé du bac et les relevés de seconde, première et terminale.",
+   "pieces_en": "Nothing to submit before the papers. Shortlisted candidates bring their identity card, bac transcript and reports for the last three years to the oral.",
+   "frais": "7 500 F CFA, payés en ligne.",
+   "frais_en": "7,500 CFA francs, paid online.",
    "places": "Non publié : à vérifier.",
    "places_en": "Not published: to be checked.",
    "contact": "",
-   "a_savoir": "",
+   "a_savoir": "Le détail du concours est dans la rubrique Concours, fiche « Concours de l'ENSA, agronomie (Thiès) ».",
    "lien_admission": "https://orientation.campusen.sn",
    "sources": [
     {
-     "texte_fr": "Concours ENSA 2026, Ndarinfo",
-     "lien": "https://www.ndarinfo.com/Concours-ENSA-2026-Date-limite-centres-d-examen-et-conditions-d-age_a43668.html"
+     "texte_fr": "GuindiMa, session 2026",
+     "texte_en": "GuindiMa, session 2026",
+     "lien": "https://guindima.sn/concours/detail/concours-dentree-directe-a-lensa-de-thies-session-2026/"
     }
    ],
-   "date_repere": "",
+   "date_repere": "2026-05-15",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": "https://lesoleil.sn/actualites/education/campusen-ouvre-le-17-aout/"
+   "lien_communique": "https://lesoleil.sn/actualites/education/campusen-ouvre-le-17-aout/",
+   "a_savoir_en": "Exam details are in the Exams section, under “ENSA agronomy exam (Thiès)”."
   },
   {
    "nom_fr": "UFHB, Université Félix Houphouët-Boigny",
