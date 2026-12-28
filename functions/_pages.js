@@ -37,7 +37,7 @@ const RUB = {
     nom: ['Actualités', 'News'], h1: ['Actualités pour les jeunes d’Afrique', 'News for young Africans'],
     dek: ['Concours, bourses, résultats et économie africaine, expliqués simplement, avec la source de chaque article.', 'Exams, scholarships, results and the African economy, explained simply, with the source of every article.']}
 };
-const PLAN = 'plan-du-site';
+const PLAN = 'plan-du-site', APROPOS = 'a-propos';
 
 const PAYS = {ZA: ['Afrique du Sud', 'South Africa'], DZ: ['Algérie', 'Algeria'], AO: ['Angola', 'Angola'], BJ: ['Bénin', 'Benin'], BW: ['Botswana', 'Botswana'], BF: ['Burkina Faso', 'Burkina Faso'], BI: ['Burundi', 'Burundi'], CM: ['Cameroun', 'Cameroon'], CV: ['Cap-Vert', 'Cabo Verde'], CF: ['Centrafrique', 'Central African Republic'], KM: ['Comores', 'Comoros'], CG: ['Congo', 'Congo'], CI: ['Côte d’Ivoire', 'Côte d’Ivoire'], DJ: ['Djibouti', 'Djibouti'], EG: ['Égypte', 'Egypt'], ER: ['Érythrée', 'Eritrea'], SZ: ['Eswatini', 'Eswatini'], ET: ['Éthiopie', 'Ethiopia'], GA: ['Gabon', 'Gabon'], GM: ['Gambie', 'The Gambia'], GH: ['Ghana', 'Ghana'], GN: ['Guinée', 'Guinea'], GQ: ['Guinée équatoriale', 'Equatorial Guinea'], GW: ['Guinée-Bissau', 'Guinea-Bissau'], KE: ['Kenya', 'Kenya'], LS: ['Lesotho', 'Lesotho'], LR: ['Liberia', 'Liberia'], LY: ['Libye', 'Libya'], MG: ['Madagascar', 'Madagascar'], MW: ['Malawi', 'Malawi'], ML: ['Mali', 'Mali'], MA: ['Maroc', 'Morocco'], MU: ['Maurice', 'Mauritius'], MR: ['Mauritanie', 'Mauritania'], MZ: ['Mozambique', 'Mozambique'], NA: ['Namibie', 'Namibia'], NE: ['Niger', 'Niger'], NG: ['Nigeria', 'Nigeria'], UG: ['Ouganda', 'Uganda'], CD: ['RD Congo', 'DR Congo'], RW: ['Rwanda', 'Rwanda'], ST: ['Sao Tomé-et-Principe', 'São Tomé and Príncipe'], SN: ['Sénégal', 'Senegal'], SC: ['Seychelles', 'Seychelles'], SL: ['Sierra Leone', 'Sierra Leone'], SO: ['Somalie', 'Somalia'], SD: ['Soudan', 'Sudan'], SS: ['Soudan du Sud', 'South Sudan'], TZ: ['Tanzanie', 'Tanzania'], TD: ['Tchad', 'Chad'], TG: ['Togo', 'Togo'], TN: ['Tunisie', 'Tunisia'], ZM: ['Zambie', 'Zambia'], ZW: ['Zimbabwe', 'Zimbabwe'], XX: ['Autres pays d’Afrique', 'Other African countries']};
 const NIVEAUX = {Licence: ['Licence', 'Bachelor’s'], Master: ['Master', 'Master’s'], Doctorat: ['Doctorat', 'PhD'], Leadership: ['Leadership', 'Leadership'], 'Lycée': ['Lycée', 'Secondary school']};
@@ -164,8 +164,8 @@ function page({en, parts, rub, titre, desc, fil, corps, img, donnees = [], absen
 <nav class="m" aria-label="${en ? 'Sections' : 'Rubriques'}"><div class="w">${Object.keys(RUB).map(k => `<a href="${chemin(en, k)}"${k === rub ? ' aria-current="page"' : ''}>${esc(T(RUB[k].nom))}</a>`).join('')}</div></nav>
 <main class="w"><p class="fil">${pistes.map(([n, u], i) => i === pistes.length - 1 ? esc(n) : `<a href="${esc(u)}">${esc(n)}</a> › `).join('')}</p>
 ${corps}</main>
-<footer><div class="w"><p>${en ? 'SYX Africa lists scholarships, schools, jobs and courses for young Africans. All the information is free, with the link to its source.' : 'SYX Africa réunit bourses, écoles, emplois et formations pour les jeunes d’Afrique. Toutes les informations sont gratuites, avec le lien vers leur source.'}</p><p><a href="${app(en, 'alertes')}">${en ? 'Get alerts' : 'Recevoir les alertes'}</a> · <a href="${chemin(en, PLAN)}">${en ? 'Site map' : 'Plan du site'}</a> · <a href="${app(en, 'contact')}">Contact</a></p>${reseaux.length ? `<p>${en ? 'Follow us:' : 'Suivez-nous :'} ${reseaux.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${n}</a>`).join(' · ')}</p>` : ''}</div></footer>
-${absente ? '' : compteur(parts[0], en)}</body></html>`;
+<footer><div class="w"><p>${en ? 'SYX Africa lists scholarships, schools, jobs and courses for young Africans. All the information is free, with the link to its source.' : 'SYX Africa réunit bourses, écoles, emplois et formations pour les jeunes d’Afrique. Toutes les informations sont gratuites, avec le lien vers leur source.'}</p><p><a href="${app(en, 'alertes')}">${en ? 'Get alerts' : 'Recevoir les alertes'}</a> · <a href="${chemin(en, APROPOS)}">${en ? 'About' : 'À propos'}</a> · <a href="${chemin(en, PLAN)}">${en ? 'Site map' : 'Plan du site'}</a> · <a href="${app(en, 'contact')}">Contact</a></p>${reseaux.length ? `<p>${en ? 'Follow us:' : 'Suivez-nous :'} ${reseaux.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${n}</a>`).join(' · ')}</p>` : ''}</div></footer>
+${absente ? '' : compteur(parts[0] === APROPOS ? 'apropos' : parts[0], en)}</body></html>`;
 }
 
 /* ---------- briques ---------- */
@@ -341,6 +341,37 @@ function article(o, en) {
 <p style="margin-top:24px"><a href="${chemin(en, 'actualites')}">${en ? 'See all news' : 'Voir toutes les actualités'}</a></p>`};
 }
 
+/* ---------- à propos : la mission et le fondateur ----------
+   Quand on cherche le nom du fondateur sur Google, c'est cette page qui doit sortir : son nom est donc dans le titre.
+   Pas d'adresse, de téléphone, d'e-mail personnel ni de date de naissance ici. */
+const LINKEDIN = 'https://www.linkedin.com/in/silas-badague-yingmon-231181331', COURRIEL = 'badague@syxafrica.com';
+function aPropos(en) {
+  const url = SITE + chemin(en, APROPOS), org = SITE + '/#organisation', moi = SITE + '/a-propos#fondateur';
+  const intro = en ? 'SYX Africa is a free information platform that helps young Africans choose their studies and find scholarships, schools, internships, jobs and courses, in French and English, with the link to the official source.'
+    : 'SYX Africa est une plateforme d’information gratuite qui aide les jeunes d’Afrique à choisir leurs études et à trouver bourses, écoles, stages, emplois et formations, en français et en anglais, avec le lien vers la source officielle.';
+  const bio = en ? ['<b>Silas Badagué Yingmon</b> is the founder of SYX Africa. He created it in 2026 so that information about studies and opportunities arrives in time, even for those with no network.',
+      'After a scientific bac in N’Djamena and a degree in mathematics at the University of Yaoundé I, he is completing his training as a statistician-economist engineer at ISSEA in Yaoundé, specialising in finance and actuarial science. He is also taking WorldQuant University’s online Master’s in Financial Engineering.',
+      'His academic work focuses on financial and climate risks and on African economies.']
+    : ['<b>Silas Badagué Yingmon</b> est le fondateur de SYX Africa. Il l’a créé en 2026 pour que l’information sur les études et les opportunités arrive à temps, même à ceux qui n’ont pas de réseau.',
+      'Après un bac C à N’Djamena et une licence de mathématiques à l’Université de Yaoundé I, il termine sa formation d’ingénieur statisticien économiste à l’ISSEA de Yaoundé, spécialité finance et actuariat. Il suit aussi, en ligne, le master en ingénierie financière de WorldQuant University.',
+      'Ses travaux d’étude portent sur les risques financiers et climatiques et sur les économies africaines.'];
+  const engagements = en ? ['The information on the site is and will remain free. Some optional services, such as Premium support, are paid.', 'Every listing links to its source.', 'We promise no outcome: the decision always belongs to the school or organisation.']
+    : ['Les informations du site sont et resteront gratuites. Certains services facultatifs, comme l’accompagnement Premium, sont payants.', 'Chaque information renvoie à sa source.', 'Nous ne promettons aucun résultat : la décision appartient toujours à l’école ou à l’organisme.'];
+  return {titre: en ? 'Silas Badagué Yingmon, founder of SYX Africa · About' : 'Silas Badagué Yingmon, fondateur de SYX Africa · À propos',
+    desc: en ? 'SYX Africa helps young Africans find scholarships, schools, jobs and courses. Meet its founder, Silas Badagué Yingmon.' : 'SYX Africa aide les jeunes d’Afrique à trouver bourses, écoles, emplois et formations. Découvrez son fondateur, Silas Badagué Yingmon.',
+    donnees: [{'@context': 'https://schema.org', '@graph': [
+      {'@type': 'AboutPage', '@id': url, url, name: en ? 'About SYX Africa' : 'À propos de SYX Africa', inLanguage: en ? 'en' : 'fr', about: [{'@id': org}, {'@id': moi}]},
+      {'@type': 'Organization', '@id': org, name: 'SYX Africa', url: SITE + '/', logo: SITE + '/logo-syx-africa.png', foundingDate: '2026', description: intro, founder: {'@id': moi}},
+      {'@type': 'Person', '@id': moi, name: 'Silas Badagué Yingmon', alternateName: ['Silas Badague Yingmon', 'Badagué Yingmon Silas'], givenName: 'Silas', familyName: 'Badagué Yingmon',
+        jobTitle: en ? 'Founder of SYX Africa' : 'Fondateur de SYX Africa', worksFor: {'@id': org}, url: SITE + '/a-propos', email: COURRIEL, sameAs: [LINKEDIN],
+        alumniOf: {'@type': 'CollegeOrUniversity', name: en ? 'University of Yaoundé I' : 'Université de Yaoundé I'}}]}],
+    corps: `<h1>${en ? 'About SYX Africa' : 'À propos de SYX Africa'}</h1><p class="dek">${intro}</p>
+<h2 id="fondateur">${en ? 'The founder' : 'Le fondateur'}</h2><div class="box">${bio.map((t, i) => `<p style="margin:${i ? '12px' : '0'} 0 0">${t}</p>`).join('')}<p style="margin:16px 0 0"><a href="${LINKEDIN}" target="_blank" rel="me noopener">${en ? 'Silas Badagué Yingmon on LinkedIn' : 'Silas Badagué Yingmon sur LinkedIn'}</a> · <a href="mailto:${COURRIEL}">${COURRIEL}</a></p></div>
+<h2>${en ? 'Our mission' : 'Notre mission'}</h2><p>${en ? 'To give every young African, whatever their neighbourhood, school or network, the same reliable information as the best-informed, at the right time and for free.' : 'Donner à chaque jeune Africain, quel que soit son quartier, son école ou son réseau, la même information fiable que les mieux informés, au bon moment et gratuitement.'}</p>
+<h2>${en ? 'Our commitments' : 'Nos engagements'}</h2><ul>${engagements.map(t => `<li>${t}</li>`).join('')}</ul>
+<div class="ac"><a class="bt" href="${app(en, 'apropos')}">${en ? 'Read our full story' : 'Lire toute notre histoire'}</a><a class="bt g" href="${app(en, 'contact')}">${en ? 'Contact us' : 'Nous écrire'}</a></div>`};
+}
+
 /* ---------- réponses ---------- */
 const reponse = (request, html, status) => {
   const h = {'content-type': 'text/html; charset=utf-8', 'cache-control': status === 200 ? 'public, max-age=300' : 'no-store', ...SECURITE};
@@ -360,12 +391,16 @@ async function rendre({request, env}, parts, en) {
   const absente = async () => reponse(request, pg({en, parts: R ? [rub] : [PLAN], rub, absente: true, titre: (en ? 'Page not found' : 'Page introuvable') + ' · SYX Africa', desc: '', fil: [[en ? 'Page not found' : 'Page introuvable', '']],
     corps: `<h1>${en ? 'This page no longer exists' : 'Cette page n’existe plus'}</h1><p class="dek">${en ? 'The listing may have been removed or renamed.' : 'L’annonce a peut-être été retirée ou renommée.'}</p><div class="ac"><a class="bt" href="${R ? chemin(en, rub) : chemin(en, PLAN)}">${R ? esc(T(R.h1)) : en ? 'See all sections' : 'Voir toutes les rubriques'}</a></div>`}), 404);
 
+  if (rub === APROPOS && parts.length === 1) {
+    const nom = en ? 'About' : 'À propos';
+    return reponse(request, pg({en, parts, ...aPropos(en), img: await image(env, origin, 'partage'), fil: [[nom, chemin(en, APROPOS)]]}), 200);
+  }
   if (rub === PLAN && parts.length === 1) {
     const bs = fiches('bourses', await lire(env, origin, 'bourses')), cs = fiches('concours', await lire(env, origin, 'concours'));
     const col = (k, l) => `<h2>${esc(T(RUB[k].nom))} (${l.length})</h2><ul class="cp">${l.map(o => `<li><a href="${chemin(en, k, o.slug)}">${esc(nomDe(o.x, en))}</a></li>`).join('')}</ul>`;
     const nom = en ? 'Site map' : 'Plan du site';
     return reponse(request, pg({en, parts, titre: nom + ' · SYX Africa', desc: en ? 'All the sections, scholarships and competitions on SYX Africa.' : 'Toutes les rubriques, les bourses et les concours de SYX Africa.', img: await image(env, origin, 'partage'), fil: [[nom, chemin(en, PLAN)]],
-      corps: `<h1>${nom}</h1><h2>${en ? 'Sections' : 'Rubriques'}</h2><ul class="cp">${Object.keys(RUB).map(k => `<li><a href="${chemin(en, k)}">${esc(T(RUB[k].nom))}</a></li>`).join('')}</ul>${col('bourses', bs)}${col('concours', cs)}`}), 200);
+      corps: `<h1>${nom}</h1><h2>${en ? 'Sections' : 'Rubriques'}</h2><ul class="cp">${Object.keys(RUB).map(k => `<li><a href="${chemin(en, k)}">${esc(T(RUB[k].nom))}</a></li>`).join('')}<li><a href="${chemin(en, APROPOS)}">${en ? 'About' : 'À propos'}</a></li></ul>${col('bourses', bs)}${col('concours', cs)}`}), 200);
   }
   if (!R || parts.length > 2 || (parts.length === 2 && !R.fiches && rub !== 'actualites')) return absente();
 
@@ -401,6 +436,7 @@ export async function plan({request, env}) {
   const origin = new URL(request.url).origin, l = [];
   const deux = (...p) => { const fr = SITE + chemin(false, ...p), en = SITE + chemin(true, ...p), alt = `<xhtml:link rel="alternate" hreflang="fr" href="${fr}"/><xhtml:link rel="alternate" hreflang="en" href="${en}"/>`; l.push(`<url><loc>${fr}</loc>${alt}</url>`, `<url><loc>${en}</loc>${alt}</url>`); };
   l.push(`<url><loc>${SITE}/</loc></url>`);
+  deux(APROPOS);
   for (const k of Object.keys(RUB)) {
     deux(k);
     if (RUB[k].fiches) for (const o of fiches(k, await lire(env, origin, k))) deux(k, o.slug);
