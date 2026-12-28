@@ -345,16 +345,33 @@ function article(o, en) {
    Quand on cherche le nom du fondateur sur Google, c'est cette page qui doit sortir : son nom est donc dans le titre.
    Pas d'adresse, de téléphone, d'e-mail personnel ni de date de naissance ici. */
 const LINKEDIN = 'https://www.linkedin.com/in/silas-badague-yingmon-231181331', COURRIEL = 'badague@syxafrica.com';
+const CSS_FD = `main>.fd-h,main>.fd-p,main>.fd-q{max-width:none}
+.fd-h{display:grid;grid-template-columns:1.1fr .9fr;background:#ffc8ae;border-radius:24px;overflow:hidden;color:var(--n)}
+.fd-t{padding:clamp(26px,4.5vw,60px);align-self:center}.fd-h h1{font-size:clamp(40px,6vw,72px);line-height:1;letter-spacing:-.02em}
+.fd-r{font:800 clamp(20px,2.2vw,26px)/1.2 var(--d);font-stretch:85%;margin:16px 0 0;padding-top:16px;position:relative}.fd-r::before{content:"";position:absolute;top:0;left:0;width:72px;height:4px;border-radius:2px;background:var(--n)}
+.fd-i{font-size:19px;margin:12px 0 0;max-width:46ch}.fd-l{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:26px 0 0}.fd-m{color:var(--n);font-weight:600;padding:8px 0}
+.fd-g{display:block;width:100%;height:100%;min-height:100%}.fd-g text{font:800 128px var(--d);font-stretch:85%;letter-spacing:-6px}
+.fd-p{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.fd-p li{position:relative;padding:30px 24px 0 0}
+.fd-p li::before{content:"";position:absolute;top:8px;left:0;right:0;height:3px;background:var(--n)}.fd-p li::after{content:"";box-sizing:border-box;position:absolute;top:0;left:0;width:19px;height:19px;border-radius:50%;background:var(--n)}.fd-p .on::before{background:#dfa62a}.fd-p .on::after{background:#f0b430;border:3px solid var(--n)}
+.fd-o{font-weight:600;font-size:15px;color:var(--s)}.fd-p h3{margin:4px 0 6px;color:var(--n)}.fd-p p{margin:0;font-size:16px;line-height:1.5}.fd-s{margin:26px 0 0}
+.fd-q{background:var(--n);color:#fff;border-radius:24px;padding:clamp(26px,4.5vw,56px);margin:44px 0 0}.fd-q h2{margin:0 0 14px;font-size:22px;color:#f0b430}.fd-q p{font:800 clamp(24px,3.2vw,38px)/1.2 var(--d);font-stretch:85%;margin:0;max-width:30em;text-wrap:pretty}
+main ul:not([class]){padding-left:20px}main ul:not([class]) li{margin:0 0 6px}
+@media(max-width:860px){.fd-h{grid-template-columns:1fr}.fd-g{order:-1;height:auto;min-height:0}.fd-p{grid-template-columns:1fr}.fd-p li{padding:0 0 24px 36px}.fd-p li::before{top:8px;bottom:-8px;right:auto;left:8px;width:3px;height:auto}.fd-p li:last-child::before{display:none}.fd-p li:last-child{padding-bottom:0}}`;
+/* Mosaïque de l'accueil autour des initiales. Pour mettre une photo : remplacer le carré « SB » par <image href="…" x="100" y="100" width="300" height="300" preserveAspectRatio="xMidYMid slice"/>. */
+const MOSAIQUE = `<svg class="fd-g" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#fff" d="M0 0h400v400H0z"/>
+<path fill="#102653" d="M0 100A100 100 0 0 0 100 0v100z"/><path fill="#f0b430" d="M100 0h100v100H100z"/><path fill="#d9572b" d="M100 0a50 50 0 0 1 0 100zM150 0a50 50 0 0 1 0 100z"/>
+<path fill="#cfdff8" d="M200 0h100v100H200z"/><g fill="none" stroke="#102653" stroke-width="13"><circle cx="300" cy="0" r="28"/><circle cx="300" cy="0" r="56"/><circle cx="300" cy="0" r="84"/></g>
+<path fill="#2d5bb5" d="M300 0h100v100H300z"/><path fill="#f0b430" d="M350 0l50 50-50 50-50-50z"/><path fill="#2d5bb5" d="M350 29l21 21-21 21-21-21z"/>
+<path fill="#2d5bb5" d="M0 100h100v100H0z"/><path fill="#cfdff8" d="M30 100h34l34 50-34 50H30l34-50z"/>
+<path fill="#d9572b" d="M12 212l12-12 26 26 26-26 24 24-26 26 26 26-24 24-26-26-26 26-24-24 26-26-26-26z"/>
+<path fill="#f0b430" d="M0 300h100v100H0z"/><path fill="#102653" d="M0 400a100 100 0 0 1 100-100v100z"/>
+<path fill="#102653" d="M100 100h300v300H100z"/><path fill="#1b3a78" d="M400 100v300H100A300 300 0 0 1 400 100z"/><text x="247" y="296" text-anchor="middle" fill="#fff">SB</text></svg>`;
 function aPropos(en) {
   const url = SITE + chemin(en, APROPOS), org = SITE + '/#organisation', moi = SITE + '/a-propos#fondateur';
   const intro = en ? 'SYX Africa is a free information platform that helps young Africans choose their studies and find scholarships, schools, internships, jobs and courses, in French and English, with the link to the official source.'
     : 'SYX Africa est une plateforme d’information gratuite qui aide les jeunes d’Afrique à choisir leurs études et à trouver bourses, écoles, stages, emplois et formations, en français et en anglais, avec le lien vers la source officielle.';
-  const bio = en ? ['<b>Silas Badagué Yingmon</b> is the founder of SYX Africa. He created it in 2026 so that information about studies and opportunities arrives in time, even for those with no network.',
-      'After a scientific bac in N’Djamena and a degree in mathematics at the University of Yaoundé I, he is completing his training as a statistician-economist engineer at ISSEA in Yaoundé, specialising in finance and actuarial science. He is also taking WorldQuant University’s online Master’s in Financial Engineering.',
-      'His academic work focuses on financial and climate risks and on African economies.']
-    : ['<b>Silas Badagué Yingmon</b> est le fondateur de SYX Africa. Il l’a créé en 2026 pour que l’information sur les études et les opportunités arrive à temps, même à ceux qui n’ont pas de réseau.',
-      'Après un bac C à N’Djamena et une licence de mathématiques à l’Université de Yaoundé I, il termine sa formation d’ingénieur statisticien économiste à l’ISSEA de Yaoundé, spécialité finance et actuariat. Il suit aussi, en ligne, le master en ingénierie financière de WorldQuant University.',
-      'Ses travaux d’étude portent sur les risques financiers et climatiques et sur les économies africaines.'];
+  const parcours = en ? [['N’Djamena', 'Scientific bac', 'Series C, with a focus on mathematics.'], ['Yaoundé', 'Degree in mathematics', 'University of Yaoundé I, probability and statistics option.'], ['Yaoundé', 'Statistician-economist engineer', 'Final year at ISSEA, specialising in finance and actuarial science.', 1], ['Online', 'Master’s in Financial Engineering', 'WorldQuant University, alongside ISSEA.', 1]]
+    : [['N’Djamena', 'Baccalauréat scientifique', 'Série C, à dominante mathématique.'], ['Yaoundé', 'Licence de mathématiques', 'Université de Yaoundé I, option probabilités et statistique.'], ['Yaoundé', 'Ingénieur statisticien économiste', 'Dernière année à l’ISSEA, spécialité finance et actuariat.', 1], ['En ligne', 'Master en ingénierie financière', 'WorldQuant University, en parallèle de l’ISSEA.', 1]];
   const engagements = en ? ['The information on the site is and will remain free. Some optional services, such as Premium support, are paid.', 'Every listing links to its source.', 'We promise no outcome: the decision always belongs to the school or organisation.']
     : ['Les informations du site sont et resteront gratuites. Certains services facultatifs, comme l’accompagnement Premium, sont payants.', 'Chaque information renvoie à sa source.', 'Nous ne promettons aucun résultat : la décision appartient toujours à l’école ou à l’organisme.'];
   return {titre: en ? 'Silas Badagué Yingmon, founder of SYX Africa · About' : 'Silas Badagué Yingmon, fondateur de SYX Africa · À propos',
@@ -365,10 +382,13 @@ function aPropos(en) {
       {'@type': 'Person', '@id': moi, name: 'Silas Badagué Yingmon', alternateName: ['Silas Badague Yingmon', 'Badagué Yingmon Silas'], givenName: 'Silas', familyName: 'Badagué Yingmon',
         jobTitle: en ? 'Founder of SYX Africa' : 'Fondateur de SYX Africa', worksFor: {'@id': org}, url: SITE + '/a-propos', email: COURRIEL, sameAs: [LINKEDIN],
         alumniOf: {'@type': 'CollegeOrUniversity', name: en ? 'University of Yaoundé I' : 'Université de Yaoundé I'}}]}],
-    corps: `<h1>${en ? 'About SYX Africa' : 'À propos de SYX Africa'}</h1><p class="dek">${intro}</p>
-<h2 id="fondateur">${en ? 'The founder' : 'Le fondateur'}</h2><div class="box">${bio.map((t, i) => `<p style="margin:${i ? '12px' : '0'} 0 0">${t}</p>`).join('')}<p style="margin:16px 0 0"><a href="${LINKEDIN}" target="_blank" rel="me noopener">${en ? 'Silas Badagué Yingmon on LinkedIn' : 'Silas Badagué Yingmon sur LinkedIn'}</a> · <a href="mailto:${COURRIEL}">${COURRIEL}</a></p></div>
-<h2>${en ? 'Our mission' : 'Notre mission'}</h2><p>${en ? 'To give every young African, whatever their neighbourhood, school or network, the same reliable information as the best-informed, at the right time and for free.' : 'Donner à chaque jeune Africain, quel que soit son quartier, son école ou son réseau, la même information fiable que les mieux informés, au bon moment et gratuitement.'}</p>
-<h2>${en ? 'Our commitments' : 'Nos engagements'}</h2><ul>${engagements.map(t => `<li>${t}</li>`).join('')}</ul>
+    corps: `<style>${CSS_FD}</style><section class="fd-h" id="fondateur"><div class="fd-t"><h1>Silas Badagué Yingmon</h1><p class="fd-r">${en ? 'Founder of SYX Africa' : 'Fondateur de SYX Africa'}</p>
+<p class="fd-i">${en ? 'He created SYX Africa in 2026 so that information about studies and opportunities arrives in time, even for those with no network.' : 'Il a créé SYX Africa en 2026 pour que l’information sur les études et les opportunités arrive à temps, même à ceux qui n’ont pas de réseau.'}</p>
+<p class="fd-l"><a class="bt" href="${LINKEDIN}" target="_blank" rel="me noopener">${en ? 'See his LinkedIn profile' : 'Voir son profil LinkedIn'}</a><a class="fd-m" href="mailto:${COURRIEL}">${COURRIEL}</a></p></div>${MOSAIQUE}</section>
+<h2>${en ? 'His path' : 'Son parcours'}</h2><ol class="fd-p">${parcours.map(([ou, quoi, detail, cours]) => `<li${cours ? ' class="on"' : ''}><span class="fd-o">${ou}${cours ? (en ? ', in progress' : ', en cours') : ''}</span><h3>${quoi}</h3><p>${detail}</p></li>`).join('')}</ol>
+<p class="fd-s">${en ? 'His academic work focuses on financial and climate risks and on African economies.' : 'Ses travaux d’étude portent sur les risques financiers et climatiques et sur les économies africaines.'}</p>
+<section class="fd-q"><h2>${en ? 'Why SYX Africa' : 'Pourquoi SYX Africa'}</h2><p>${en ? 'To give every young African, whatever their neighbourhood, school or network, the same reliable information as the best-informed, at the right time and for free.' : 'Donner à chaque jeune Africain, quel que soit son quartier, son école ou son réseau, la même information fiable que les mieux informés, au bon moment et gratuitement.'}</p></section>
+<h2>${en ? 'The platform' : 'La plateforme'}</h2><p>${intro}</p><ul>${engagements.map(t => `<li>${t}</li>`).join('')}</ul>
 <div class="ac"><a class="bt" href="${app(en, 'apropos')}">${en ? 'Read our full story' : 'Lire toute notre histoire'}</a><a class="bt g" href="${app(en, 'contact')}">${en ? 'Contact us' : 'Nous écrire'}</a></div>`};
 }
 
