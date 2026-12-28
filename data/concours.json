@@ -109,11 +109,52 @@
    "type": "ecole",
    "date_limite": "2027-01-29",
    "date_epreuves": "2027-04-05",
-   "texte_fr": "Ce concours commun, organisé par le CAPESA, ouvre les portes de l'ISSEA (Yaoundé), de l'ENSEA (Abidjan), de l'ENSAE Sénégal (Dakar) et, pour le cycle ISE en trois ans, de l'ENEAM (Cotonou). Le dossier se dépose au centre d'examen de votre pays de résidence. Au Cameroun, ce centre est l'ISSEA. Le CAPESA publie les brochures et les sujets des années passées. Épreuves 2027. ISE après une licence, option mathématiques : deux compositions de mathématiques, une dissertation d'ordre général, une contraction de texte et un test d'anglais. Option économie : deux compositions de mathématiques, une épreuve d'économie, une dissertation d'ordre général et un test d'anglais. Il faut au moins 5 sur 20 à la première composition de mathématiques pour que les autres copies soient corrigées. ISE en cinq ans et AS, après le bac : deux compositions de mathématiques, une dissertation d'ordre général et une contraction de texte, sans anglais.",
-   "texte_en": "This joint exam, run by CAPESA, opens the doors of ISSEA (Yaoundé), ENSEA (Abidjan), ENSAE Senegal (Dakar) and, for the three-year ISE track, ENEAM (Cotonou). Files are submitted to the exam centre in your country of residence. In Cameroon, that centre is ISSEA. CAPESA publishes the brochures and past papers. 2027 papers. ISE after a bachelor's, mathematics track: two mathematics papers, a general essay, a text summary and an English test. Economics track: two mathematics papers, an economics paper, a general essay and an English test. You need at least 5 out of 20 in the first mathematics paper for the other papers to be marked. Five-year ISE and AS, after the baccalaureate: two mathematics papers, a general essay and a text summary, with no English.",
+   "texte_fr": "Un concours commun, organisé par le CAPESA, pour devenir ingénieur statisticien économiste (ISE) ou analyste statisticien (AS). Il ouvre l'ISSEA à Yaoundé, l'ENSEA à Abidjan, l'ENSAE à Dakar et, pour l'ISE après une licence, l'ENEAM à Cotonou.",
+   "texte_en": "One joint exam, run by CAPESA, to become a statistician-economist engineer (ISE) or a statistical analyst (AS). It opens ISSEA in Yaoundé, ENSEA in Abidjan, ENSAE in Dakar and, for the ISE after a bachelor's, ENEAM in Cotonou.",
    "periode_fr": "Session 2027 : dossier avant le 29 janvier 2027, épreuves du 5 au 8 avril 2027",
    "periode_en": "2027 session: file by 29 January 2027, exams 5 to 8 April 2027",
-   "lien": "https://capesa.ensai.fr/"
+   "lien": "https://capesa.ensai.fr/inscriptions/",
+   "fiche": {
+    "cond": [
+     "Après le bac (ISE en cinq ans ou AS en trois ans) : bac scientifique C, D, E ou S, ou élève de terminale, né après le 31 décembre 2004.\nAprès la licence (ISE en trois ans) : troisième année de licence de mathématiques ou d'économie, mathématiques spéciales, ou diplôme ITS ou AS, né après le 31 décembre 2000.\nLes fonctionnaires de la statistique suivent la limite d'âge de leur pays.\nTrois tentatives au plus pour l'ISE après la licence.",
+     "After the bac (five-year ISE or three-year AS): scientific bac C, D, E or S, or final-year pupil, born after 31 December 2004.\nAfter a bachelor's (three-year ISE): third year of a mathematics or economics degree, special mathematics class, or an ITS or AS diploma, born after 31 December 2000.\nCivil servants in statistics follow their own country's age limit.\nThree attempts at most for the ISE after a bachelor's."
+    ],
+    "epr": [
+     "Écrit seulement. Option mathématiques : deux compositions de mathématiques, une dissertation d'ordre général, une contraction de texte et un test d'anglais.\nOption économie : deux compositions de mathématiques, une épreuve d'économie, une dissertation et un test d'anglais.\nIl faut au moins 5 sur 20 à la première composition de mathématiques.\nAprès le bac : deux compositions de mathématiques (4 h et 3 h), une dissertation d'ordre général (3 h) et une contraction de texte (3 h), sans anglais.",
+     "Written papers only. Mathematics track: two mathematics papers, a general essay, a text summary and an English test.\nEconomics track: two mathematics papers, an economics paper, an essay and an English test.\nYou need at least 5 out of 20 in the first mathematics paper.\nAfter the bac: two mathematics papers (4 h and 3 h), a general essay (3 h) and a text summary (3 h), with no English."
+    ],
+    "dates": [
+     "Dossier au plus tard le 29 janvier 2027. Épreuves les 5 et 6 avril 2027 après le bac, à partir du 7 avril après la licence.",
+     "File by 29 January 2027. Papers on 5 and 6 April 2027 after the bac, and from 7 April after a bachelor's."
+    ],
+    "dos": [
+     "Dossier du CAPESA rempli, acte de naissance, copies certifiées des diplômes et certificat de scolarité de l'année, selon la notice de la session 2026. Il se dépose au centre d'examen de votre pays de résidence, pas au CAPESA. Au Cameroun, ce centre est l'ISSEA.",
+     "CAPESA form filled in, birth certificate, certified copies of diplomas and this year's enrolment certificate, according to the 2026 session notice. Hand it in at the exam centre of your country of residence, not to CAPESA. In Cameroon, that centre is ISSEA."
+    ],
+    "apres": [
+     "Instituts nationaux de statistique, banques centrales, banques, assurances, ministères et organisations internationales.",
+     "National statistics offices, central banks, banks, insurance companies, ministries and international organisations."
+    ],
+    "savoir": [
+     "La bourse n'est pas automatique : les admis la demandent à leur gouvernement. Les sujets des années passées sont en ligne sur le site du CAPESA.",
+     "A scholarship is not automatic: successful candidates apply to their own government. Past papers are online on the CAPESA website."
+    ],
+    "src": [
+     [
+      "CAPESA, inscriptions 2027",
+      "https://capesa.ensai.fr/inscriptions/"
+     ],
+     [
+      "CAPESA, programmes",
+      "https://capesa.ensai.fr/informations/"
+     ],
+     [
+      "CAPESA, annales",
+      "https://capesa.ensai.fr/annales/"
+     ]
+    ],
+    "le": "2026-12-28"
+   }
   },
   {
    "nom": "Commonwealth Youth Awards",
@@ -135,13 +176,42 @@
    "ouverture": "2026-04-20",
    "date_limite": "2026-05-20",
    "date_epreuves": "2026-06-01",
-   "texte_fr": "Un seul concours ouvre huit écoles publiques, dont l'ESP de Dakar, l'École polytechnique de Thiès, l'IPSL de Saint-Louis et Polytech Diamniadio. Il s'adresse aux étudiants de niveau L2 scientifique, de classe préparatoire ou de DEUG. Épreuves de mathématiques, physique, français, anglais et une épreuve de spécialité. Frais : 10 000 FCFA.",
-   "texte_en": "One exam opens eight public schools, including ESP Dakar, École polytechnique de Thiès, IPSL Saint-Louis and Polytech Diamniadio. It is for students with two years of science study or preparatory classes. Papers in mathematics, physics, French, English and a specialist subject. Fee: 10,000 CFA francs.",
+   "texte_fr": "Un seul concours pour entrer dans huit écoles publiques d'ingénieurs du Sénégal, après deux ans d'études scientifiques. La formation dure trois ans.",
+   "texte_en": "One exam to enter eight public engineering schools in Senegal, after two years of science study. The programme lasts three years.",
    "periode_fr": "Session 2026 : inscriptions du 20 avril 2026 au 20 mai 2026, épreuves à partir du 1er juin 2026",
    "periode_en": "2026 session: registration 20 April 2026 to 20 May 2026, exams from 1 June 2026",
    "annee_dates": 2026,
    "lien": "https://e-concours.ucad.sn",
-   "lien_communique": "https://www.guindima.sn/concours/detail/concours-commun-dentree-aux-grandes-ecoles-dingenieurs-du-senegal-repfis-session-2026/"
+   "lien_communique": "https://www.guindima.sn/concours/detail/concours-commun-dentree-aux-grandes-ecoles-dingenieurs-du-senegal-repfis-session-2026/",
+   "fiche": {
+    "cond": [
+     "Niveau licence 2 en sciences et technologies, classes préparatoires ou DEUG scientifique. Les étudiants en cours de licence 2 sont acceptés sous condition.",
+     "Second year of a science and technology degree, preparatory classes or a scientific DEUG. Students still in their second year are accepted conditionally."
+    ],
+    "epr": [
+     "Mathématiques (4 h), physique (4 h), français (2 h), anglais (2 h) et une épreuve de spécialité (3 h) : chimie, sciences de l'ingénieur ou informatique.",
+     "Mathematics (4 h), physics (4 h), French (2 h), English (2 h) and a specialist paper (3 h): chemistry, engineering science or computing."
+    ],
+    "dos": [
+     "En ligne : pièce d'identité, certificat d'inscription de l'année, relevés de notes du bac et du dernier diplôme, copie des diplômes et reçu de paiement.",
+     "Online: ID, this year's enrolment certificate, transcripts for the bac and latest diploma, copies of diplomas and proof of payment."
+    ],
+    "frais": [
+     "10 000 FCFA",
+     "10,000 CFA francs"
+    ],
+    "savoir": [
+     "Les huit écoles : ESP Dakar, École polytechnique de Thiès, IPSL Saint-Louis, UFR Sciences de l'ingénieur de Thiès, Polytech Diamniadio, ENSA, ENSMG et ISFAR.",
+     "The eight schools: ESP Dakar, École Polytechnique de Thiès, IPSL Saint-Louis, the engineering faculty in Thiès, Polytech Diamniadio, ENSA, ENSMG and ISFAR."
+    ],
+    "src": [
+     [
+      "GuindiMa, session 2026",
+      "https://www.guindima.sn/concours/detail/concours-commun-dentree-aux-grandes-ecoles-dingenieurs-du-senegal-repfis-session-2026/"
+     ]
+    ],
+    "le": "2026-12-28"
+   }
   },
   {
    "nom": "Concours d'entrée en DUT, École supérieure polytechnique de Dakar (ESP)",
@@ -153,13 +223,20 @@
    "ouverture": "2026-02-02",
    "date_limite": "2026-04-30",
    "date_epreuves": "2026-06-06",
-   "texte_fr": "Entrée en première année de DUT pour les élèves de terminale et les bacheliers des séries scientifiques et techniques, candidats libres compris. On s'inscrit avant même de passer le bac.",
-   "texte_en": "First-year DUT entry for final-year pupils and holders of a science or technical baccalaureate, including independent candidates. You register before sitting the baccalaureate.",
+   "texte_fr": "Entrée en première année de DUT pour les élèves de terminale et les bacheliers des séries scientifiques et techniques, candidats libres compris.",
+   "texte_en": "First-year DUT entry for final-year pupils and holders of a science or technical baccalaureate, including independent candidates.",
    "periode_fr": "Session 2026 : inscriptions du 2 février 2026 au 30 avril 2026, épreuves à partir du 6 juin 2026",
    "periode_en": "2026 session: registration 2 February 2026 to 30 April 2026, exams from 6 June 2026",
    "annee_dates": 2026,
    "lien": "https://concours.esp.sn",
-   "lien_communique": "https://www.guindima.sn/concours/detail/concours-dentree-en-1ere-annee-dut-esp-dakar-2026/"
+   "lien_communique": "https://www.guindima.sn/concours/detail/concours-dentree-en-1ere-annee-dut-esp-dakar-2026/",
+   "fiche": {
+    "savoir": [
+     "On s'inscrit avant même de passer le bac.",
+     "You register before sitting the baccalaureate."
+    ],
+    "court": true
+   }
   },
   {
    "nom": "Concours d'entrée à Polytech Diamniadio (UAM)",
@@ -170,13 +247,20 @@
    ],
    "ouverture": "2026-07-23",
    "date_limite": "2026-08-16",
-   "texte_fr": "Réservé aux bacheliers sénégalais de l'année, âgés de 22 ans au plus au 31 décembre. Épreuves de mathématiques, d'anglais et de logique, avec physique-chimie ou français selon la filière.",
-   "texte_en": "For Senegalese baccalaureate holders of the year, aged 22 or under on 31 December. Papers in mathematics, English and logic, plus physics-chemistry or French depending on the programme.",
+   "texte_fr": "Réservé aux bacheliers sénégalais de l'année, âgés de 22 ans au plus au 31 décembre.",
+   "texte_en": "For Senegalese baccalaureate holders of the year, aged 22 or under on 31 December.",
    "periode_fr": "Session 2026 : inscriptions du 23 juillet 2026 au 16 août 2026",
    "periode_en": "2026 session: registration 23 July 2026 to 16 August 2026",
    "annee_dates": 2026,
    "lien": "https://depot.uam.sn/concours",
-   "lien_communique": "https://www.guindima.sn/concours/detail/concours-dentree-a-polytech-diamniadio-uam-edition-2026/"
+   "lien_communique": "https://www.guindima.sn/concours/detail/concours-dentree-a-polytech-diamniadio-uam-edition-2026/",
+   "fiche": {
+    "epr": [
+     "Épreuves de mathématiques, d'anglais et de logique, avec physique-chimie ou français selon la filière.",
+     "Papers in mathematics, English and logic, plus physics-chemistry or French depending on the programme."
+    ],
+    "court": true
+   }
   },
   {
    "nom": "Concours du cycle préparatoire de l'IPSL (Université Gaston Berger, Saint-Louis)",
@@ -188,13 +272,28 @@
    "ouverture": "2026-03-01",
    "date_limite": "2026-06-12",
    "date_epreuves": "2026-06-20",
-   "texte_fr": "Première étape vers le diplôme d'ingénieur à Saint-Louis. Ouvert aux élèves de terminale et bacheliers S1, S2, S3, T1 et T2 de moins de 22 ans au 1er octobre. Épreuves de mathématiques, physique, français et anglais. Frais : 7 000 FCFA.",
-   "texte_en": "The first step towards an engineering degree in Saint-Louis. Open to final-year pupils and baccalaureate holders in series S1, S2, S3, T1 and T2, under 22 on 1 October. Papers in mathematics, physics, French and English. Fee: 7,000 CFA francs.",
+   "texte_fr": "Première étape vers le diplôme d'ingénieur à Saint-Louis.",
+   "texte_en": "The first step towards an engineering degree in Saint-Louis.",
    "periode_fr": "Session 2026 : inscriptions du 1er mars 2026 au 12 juin 2026, épreuves à partir du 20 juin 2026",
    "periode_en": "2026 session: registration 1 March 2026 to 12 June 2026, exams from 20 June 2026",
    "annee_dates": 2026,
    "lien": "https://ipsl-concours.ugb.sn/",
-   "lien_communique": "https://www.guindima.sn/concours/detail/concours-dentree-au-cpi-de-lipsl-ugb-saint-louis-session-2026/"
+   "lien_communique": "https://www.guindima.sn/concours/detail/concours-dentree-au-cpi-de-lipsl-ugb-saint-louis-session-2026/",
+   "fiche": {
+    "cond": [
+     "Ouvert aux élèves de terminale et bacheliers S1, S2, S3, T1 et T2 de moins de 22 ans au 1er octobre.",
+     "Open to final-year pupils and baccalaureate holders in series S1, S2, S3, T1 and T2, under 22 on 1 October."
+    ],
+    "epr": [
+     "Épreuves de mathématiques, physique, français et anglais.",
+     "Papers in mathematics, physics, French and English."
+    ],
+    "frais": [
+     "7 000 FCFA.",
+     "7,000 CFA francs."
+    ],
+    "court": true
+   }
   },
   {
    "nom": "Concours de l'École nationale supérieure des mines et de la géologie (ENSMG, Dakar)",
@@ -206,13 +305,20 @@
    "ouverture": "2026-05-23",
    "date_limite": "2026-07-18",
    "date_epreuves": "2026-07-25",
-   "texte_fr": "Entrée dans le cycle préparatoire intégré pour les élèves de terminale S1, S2, S4 ou S5 inscrits au bac de l'année. Frais : 10 000 FCFA.",
-   "texte_en": "Entry to the integrated preparatory cycle for final-year pupils in series S1, S2, S4 or S5 registered for that year's baccalaureate. Fee: 10,000 CFA francs.",
+   "texte_fr": "Entrée dans le cycle préparatoire intégré pour les élèves de terminale S1, S2, S4 ou S5 inscrits au bac de l'année.",
+   "texte_en": "Entry to the integrated preparatory cycle for final-year pupils in series S1, S2, S4 or S5 registered for that year's baccalaureate.",
    "periode_fr": "Session 2026 : inscriptions du 23 mai 2026 au 18 juillet 2026, épreuves à partir du 25 juillet 2026",
    "periode_en": "2026 session: registration 23 May 2026 to 18 July 2026, exams from 25 July 2026",
    "annee_dates": 2026,
    "lien": "https://concours.ucad.sn/ENSMG",
-   "lien_communique": "https://www.guindima.sn/concours/detail/concours-dentree-en-1ere-annee-du-cycle-preparatoire-integre-cpi-de-lecole-nationale-superieure-des-mines-et-de-la-geologie-ensmg-ex-ist-session-2026/"
+   "lien_communique": "https://www.guindima.sn/concours/detail/concours-dentree-en-1ere-annee-du-cycle-preparatoire-integre-cpi-de-lecole-nationale-superieure-des-mines-et-de-la-geologie-ensmg-ex-ist-session-2026/",
+   "fiche": {
+    "frais": [
+     "10 000 FCFA.",
+     "10,000 CFA francs."
+    ],
+    "court": true
+   }
   },
   {
    "nom": "Concours du CESTI, école de journalisme de Dakar",
@@ -224,12 +330,19 @@
    "ouverture": "2026-02-16",
    "date_limite": "2026-07-31",
    "date_epreuves": "2026-09-03",
-   "texte_fr": "L'école de journalisme de l'Université Cheikh Anta Diop recrute des élèves de terminale et des bacheliers de 17 à 24 ans, ainsi que des professionnels et des titulaires d'une licence, sans limite d'âge pour ces derniers. Frais : environ 10 000 FCFA.",
-   "texte_en": "The journalism school of Cheikh Anta Diop University recruits final-year pupils and baccalaureate holders aged 17 to 24, as well as professionals and bachelor's degree holders, with no age limit for the latter. Fee: about 10,000 CFA francs.",
+   "texte_fr": "L'école de journalisme de l'Université Cheikh Anta Diop recrute des élèves de terminale et des bacheliers de 17 à 24 ans, ainsi que des professionnels et des titulaires d'une licence, sans limite d'âge pour ces derniers.",
+   "texte_en": "The journalism school of Cheikh Anta Diop University recruits final-year pupils and baccalaureate holders aged 17 to 24, as well as professionals and bachelor's degree holders, with no age limit for the latter.",
    "periode_fr": "Session 2026 : inscriptions du 16 février 2026 au 31 juillet 2026, épreuves à partir du 3 septembre 2026",
    "periode_en": "2026 session: registration 16 February 2026 to 31 July 2026, exams from 3 September 2026",
    "annee_dates": 2026,
-   "lien": "https://www.guindima.sn/concours/detail/concours-dentree-au-cesti-session-2026/"
+   "lien": "https://www.guindima.sn/concours/detail/concours-dentree-au-cesti-session-2026/",
+   "fiche": {
+    "frais": [
+     "Environ 10 000 FCFA.",
+     "About 10,000 CFA francs."
+    ],
+    "court": true
+   }
   },
   {
    "nom": "Concours de l'École supérieure d'économie appliquée (ESEA, ex-ENEA, Dakar)",
@@ -241,13 +354,24 @@
    "ouverture": "2026-07-17",
    "date_limite": "2026-08-29",
    "date_epreuves": "2026-09-08",
-   "texte_fr": "Formations en aménagement du territoire et gestion urbaine, en animation du développement et en planification. Il faut avoir 24 ans au plus au 31 décembre. Frais : 10 000 FCFA.",
-   "texte_en": "Programmes in land-use planning and urban management, development work and planning. Candidates must be 24 or under on 31 December. Fee: 10,000 CFA francs.",
+   "texte_fr": "Formations en aménagement du territoire et gestion urbaine, en animation du développement et en planification.",
+   "texte_en": "Programmes in land-use planning and urban management, development work and planning.",
    "periode_fr": "Session 2026 : inscriptions du 17 juillet 2026 au 29 août 2026, épreuves à partir du 8 septembre 2026",
    "periode_en": "2026 session: registration 17 July 2026 to 29 August 2026, exams from 8 September 2026",
    "annee_dates": 2026,
    "lien": "https://concours.ucad.sn",
-   "lien_communique": "https://www.guindima.sn/concours/detail/concours-direct-dentree-a-lecole-superieure-deconomie-appliquee-esea-ex-enea-session-2026-2027/"
+   "lien_communique": "https://www.guindima.sn/concours/detail/concours-direct-dentree-a-lecole-superieure-deconomie-appliquee-esea-ex-enea-session-2026-2027/",
+   "fiche": {
+    "cond": [
+     "Il faut avoir 24 ans au plus au 31 décembre.",
+     "Candidates must be 24 or under on 31 December."
+    ],
+    "frais": [
+     "10 000 FCFA.",
+     "10,000 CFA francs."
+    ],
+    "court": true
+   }
   },
   {
    "nom": "Concours de licence pêche et aquaculture (IUPA, Dakar)",
@@ -259,13 +383,24 @@
    "ouverture": "2026-07-13",
    "date_limite": "2026-09-30",
    "date_epreuves": "2026-10-20",
-   "texte_fr": "L'Institut universitaire de pêche et d'aquaculture recrute des bacheliers S1 à S5 ou F6 des deux dernières sessions, de moins de 23 ans au 1er octobre. Un entretien suit l'écrit. Frais : 10 000 FCFA.",
-   "texte_en": "The University Institute of Fisheries and Aquaculture recruits baccalaureate holders in series S1 to S5 or F6 from the last two sessions, under 23 on 1 October. An interview follows the written papers. Fee: 10,000 CFA francs.",
+   "texte_fr": "L'Institut universitaire de pêche et d'aquaculture recrute des bacheliers S1 à S5 ou F6 des deux dernières sessions, de moins de 23 ans au 1er octobre.",
+   "texte_en": "The University Institute of Fisheries and Aquaculture recruits baccalaureate holders in series S1 to S5 or F6 from the last two sessions, under 23 on 1 October.",
    "periode_fr": "Session 2026 : inscriptions du 13 juillet 2026 au 30 septembre 2026, épreuves à partir du 20 octobre 2026",
    "periode_en": "2026 session: registration 13 July 2026 to 30 September 2026, exams from 20 October 2026",
    "annee_dates": 2026,
    "lien": "https://concours.ucad.sn/iupa",
-   "lien_communique": "https://www.guindima.sn/concours/detail/concours-dentree-en-premiere-annee-de-licence-peche-et-aquaculture-iupa-session-2026-2027/"
+   "lien_communique": "https://www.guindima.sn/concours/detail/concours-dentree-en-premiere-annee-de-licence-peche-et-aquaculture-iupa-session-2026-2027/",
+   "fiche": {
+    "epr": [
+     "Un entretien suit l'écrit.",
+     "An interview follows the written papers."
+    ],
+    "frais": [
+     "10 000 FCFA.",
+     "10,000 CFA francs."
+    ],
+    "court": true
+   }
   },
   {
    "nom": "Concours de l'École nationale de formation maritime (ENFM, Dakar)",
@@ -276,12 +411,19 @@
    ],
    "ouverture": "2026-08-28",
    "date_limite": "2026-10-02",
-   "texte_fr": "Deux sections de 10 places chacune, l'une avec le BFEM, l'autre avec le bac, pour les Sénégalais qui visent les métiers de la mer. Frais : 5 000 FCFA.",
-   "texte_en": "Two sections of 10 places each, one with the BFEM and one with the baccalaureate, for Senegalese nationals aiming at careers at sea. Fee: 5,000 CFA francs.",
+   "texte_fr": "Deux sections de 10 places chacune, l'une avec le BFEM, l'autre avec le bac, pour les Sénégalais qui visent les métiers de la mer.",
+   "texte_en": "Two sections of 10 places each, one with the BFEM and one with the baccalaureate, for Senegalese nationals aiming at careers at sea.",
    "periode_fr": "Session 2026 : inscriptions du 28 août 2026 au 2 octobre 2026",
    "periode_en": "2026 session: registration 28 August 2026 to 2 October 2026",
    "annee_dates": 2026,
-   "lien": "https://www.guindima.sn/concours/detail/concours-dentree-a-lecole-nationale-de-formation-maritime-enfm-session-2026-2027/"
+   "lien": "https://www.guindima.sn/concours/detail/concours-dentree-a-lecole-nationale-de-formation-maritime-enfm-session-2026-2027/",
+   "fiche": {
+    "frais": [
+     "5 000 FCFA.",
+     "5,000 CFA francs."
+    ],
+    "court": true
+   }
   },
   {
    "nom": "Concours des centres nationaux de formation des techniciens (CNFT, Sénégal)",
@@ -293,13 +435,24 @@
    "ouverture": "2026-08-24",
    "date_limite": "2026-09-25",
    "date_epreuves": "2026-10-10",
-   "texte_fr": "Accessible avec le BFEM, à Ziguinchor et à Saint-Louis, pour les Sénégalais de 16 à 30 ans. 65 places lors de la session 2026, avec un écrit puis une épreuve pratique et un entretien. Frais : 5 000 FCFA.",
-   "texte_en": "Open with the BFEM, in Ziguinchor and Saint-Louis, for Senegalese nationals aged 16 to 30. 65 places in the 2026 session, with written papers then a practical test and interview. Fee: 5,000 CFA francs.",
+   "texte_fr": "Accessible avec le BFEM, à Ziguinchor et à Saint-Louis, pour les Sénégalais de 16 à 30 ans.",
+   "texte_en": "Open with the BFEM, in Ziguinchor and Saint-Louis, for Senegalese nationals aged 16 to 30.",
    "periode_fr": "Session 2026 : inscriptions du 24 août 2026 au 25 septembre 2026, épreuves à partir du 10 octobre 2026",
    "periode_en": "2026 session: registration 24 August 2026 to 25 September 2026, exams from 10 October 2026",
    "annee_dates": 2026,
    "lien": "https://www.decpc.net",
-   "lien_communique": "https://www.guindima.sn/concours/detail/concours-dentree-aux-centres-nationaux-de-formation-des-techniciens-cnft-session-2026/"
+   "lien_communique": "https://www.guindima.sn/concours/detail/concours-dentree-aux-centres-nationaux-de-formation-des-techniciens-cnft-session-2026/",
+   "fiche": {
+    "epr": [
+     "65 places lors de la session 2026, avec un écrit puis une épreuve pratique et un entretien.",
+     "65 places in the 2026 session, with written papers then a practical test and interview."
+    ],
+    "frais": [
+     "5 000 FCFA.",
+     "5,000 CFA francs."
+    ],
+    "court": true
+   }
   },
   {
    "nom": "Concours direct de l'ENDSS pour les bacheliers (santé et social, Dakar)",
@@ -311,13 +464,20 @@
    "ouverture": "2026-06-15",
    "date_limite": "2026-08-02",
    "date_epreuves": "2026-08-11",
-   "texte_fr": "L'École nationale de développement sanitaire et social forme aux métiers paramédicaux et sociaux. Le bac L ou S est demandé selon la filière, et le bac S1 ou S2 pour les analyses biologiques.",
-   "texte_en": "The National School of Health and Social Development trains for paramedical and social careers. An L or S baccalaureate is required depending on the programme, and S1 or S2 for laboratory analysis.",
+   "texte_fr": "L'École nationale de développement sanitaire et social forme aux métiers paramédicaux et sociaux.",
+   "texte_en": "The National School of Health and Social Development trains for paramedical and social careers.",
    "periode_fr": "Session 2026 : inscriptions du 15 juin 2026 au 2 août 2026, épreuves à partir du 11 août 2026",
    "periode_en": "2026 session: registration 15 June 2026 to 2 August 2026, exams from 11 August 2026",
    "annee_dates": 2026,
    "lien": "https://concours.ucad.sn/endss",
-   "lien_communique": "https://www.guindima.sn/concours/detail/concours-direct-dentree-a-lecole-nationale-de-developpement-sanitaire-et-social-endss-pour-les-bacheliers-session-2026/"
+   "lien_communique": "https://www.guindima.sn/concours/detail/concours-direct-dentree-a-lecole-nationale-de-developpement-sanitaire-et-social-endss-pour-les-bacheliers-session-2026/",
+   "fiche": {
+    "cond": [
+     "Le bac L ou S est demandé selon la filière, et le bac S1 ou S2 pour les analyses biologiques.",
+     "An L or S baccalaureate is required depending on the programme, and S1 or S2 for laboratory analysis."
+    ],
+    "court": true
+   }
   },
   {
    "nom": "Concours de l'ENTSS, travail social (Dakar)",
@@ -328,12 +488,23 @@
    ],
    "ouverture": "2026-03-03",
    "date_limite": "2026-04-22",
-   "texte_fr": "L'École nationale des travailleurs sociaux spécialisés recrute avec le bac toutes séries pour le premier cycle, et avec une licence ou un diplôme d'État de travailleur social pour le second. L'écrit du second cycle a eu lieu le 3 mai 2026. Frais : 10 200 FCFA.",
-   "texte_en": "The National School of Specialised Social Workers recruits with any baccalaureate for the first cycle, and with a bachelor's or a state social work diploma for the second. The second-cycle written paper was held on 3 May 2026. Fee: 10,200 CFA francs.",
+   "texte_fr": "L'École nationale des travailleurs sociaux spécialisés recrute avec le bac toutes séries pour le premier cycle, et avec une licence ou un diplôme d'État de travailleur social pour le second.",
+   "texte_en": "The National School of Specialised Social Workers recruits with any baccalaureate for the first cycle, and with a bachelor's or a state social work diploma for the second.",
    "periode_fr": "Session 2026 : inscriptions du 3 mars 2026 au 22 avril 2026",
    "periode_en": "2026 session: registration 3 March 2026 to 22 April 2026",
    "annee_dates": 2026,
-   "lien": "https://www.guindima.sn/concours/detail/concours-dentree-a-lentss-premier-et-second-cycles-session-2026/"
+   "lien": "https://www.guindima.sn/concours/detail/concours-dentree-a-lentss-premier-et-second-cycles-session-2026/",
+   "fiche": {
+    "savoir": [
+     "L'écrit du second cycle a eu lieu le 3 mai 2026.",
+     "The second-cycle written paper was held on 3 May 2026."
+    ],
+    "frais": [
+     "10 200 FCFA.",
+     "10,200 CFA francs."
+    ],
+    "court": true
+   }
   },
   {
    "nom": "Concours des élèves-professeurs de la FASTEF (Dakar)",
@@ -344,13 +515,20 @@
    ],
    "ouverture": "2026-02-19",
    "date_limite": "2026-04-03",
-   "texte_fr": "La faculté qui forme les professeurs de collège et de lycée au Sénégal recrute à trois niveaux : bac (terminale acceptée sous réserve), licence et master 2. Frais : 10 000 FCFA.",
-   "texte_en": "The faculty that trains Senegal's secondary school teachers recruits at three levels: baccalaureate (final-year pupils accepted conditionally), bachelor's and second-year master's. Fee: 10,000 CFA francs.",
+   "texte_fr": "La faculté qui forme les professeurs de collège et de lycée au Sénégal recrute à trois niveaux : bac (terminale acceptée sous réserve), licence et master 2.",
+   "texte_en": "The faculty that trains Senegal's secondary school teachers recruits at three levels: baccalaureate (final-year pupils accepted conditionally), bachelor's and second-year master's.",
    "periode_fr": "Session 2026 : inscriptions du 19 février 2026 au 3 avril 2026",
    "periode_en": "2026 session: registration 19 February 2026 to 3 April 2026",
    "annee_dates": 2026,
    "lien": "https://fastef.ucad.sn",
-   "lien_communique": "https://www.guindima.sn/concours/detail/concours-de-recrutement-des-eleves-professeurs-fastef-session-2026/"
+   "lien_communique": "https://www.guindima.sn/concours/detail/concours-de-recrutement-des-eleves-professeurs-fastef-session-2026/",
+   "fiche": {
+    "frais": [
+     "10 000 FCFA.",
+     "10,000 CFA francs."
+    ],
+    "court": true
+   }
   },
   {
    "nom": "CREM, concours des élèves-maîtres (Sénégal)",
@@ -362,13 +540,20 @@
    "ouverture": "2026-07-10",
    "date_limite": "2026-08-10",
    "date_epreuves": "2026-08-20",
-   "texte_fr": "Pour devenir instituteur, avec le bac, entre 18 et 33 ans au 31 décembre. Frais : 10 000 FCFA, payables en ligne.",
-   "texte_en": "To become a primary school teacher, with the baccalaureate, aged 18 to 33 on 31 December. Fee: 10,000 CFA francs, paid online.",
+   "texte_fr": "Pour devenir instituteur, avec le bac, entre 18 et 33 ans au 31 décembre.",
+   "texte_en": "To become a primary school teacher, with the baccalaureate, aged 18 to 33 on 31 December.",
    "periode_fr": "Session 2026 : inscriptions du 10 juillet 2026 au 10 août 2026, épreuves à partir du 20 août 2026",
    "periode_en": "2026 session: registration 10 July 2026 to 10 August 2026, exams from 20 August 2026",
    "annee_dates": 2026,
    "lien": "https://crem.education.sn",
-   "lien_communique": "https://www.guindima.sn/concours/detail/concours-de-recrutement-deleves-maitres-crem-session-2026/"
+   "lien_communique": "https://www.guindima.sn/concours/detail/concours-de-recrutement-deleves-maitres-crem-session-2026/",
+   "fiche": {
+    "frais": [
+     "10 000 FCFA, payables en ligne.",
+     "10,000 CFA francs, paid online."
+    ],
+    "court": true
+   }
   },
   {
    "nom": "Concours de l'ENA du Sénégal",
@@ -379,13 +564,24 @@
    ],
    "ouverture": "2026-08-25",
    "date_limite": "2026-09-30",
-   "texte_fr": "L'École nationale d'administration forme les cadres de l'État : administration, diplomatie, douanes, impôts, Trésor, travail. 184 places en 2026, avec un cycle B accessible dès le bac et un cycle A avec une maîtrise, entre 18 et 33 ans pour le concours direct. La suite des épreuves se poursuit début 2027.",
-   "texte_en": "The national school of administration trains the state's senior staff: administration, diplomacy, customs, tax, treasury, labour. 184 places in 2026, with cycle B open from the baccalaureate and cycle A with a four-year degree, aged 18 to 33 for the direct exam. The selection continues into early 2027.",
+   "texte_fr": "L'École nationale d'administration forme les cadres de l'État : administration, diplomatie, douanes, impôts, Trésor, travail.",
+   "texte_en": "The national school of administration trains the state's senior staff: administration, diplomacy, customs, tax, treasury, labour.",
    "periode_fr": "Session 2026 : inscriptions du 25 août 2026 au 30 septembre 2026",
    "periode_en": "2026 session: registration 25 August 2026 to 30 September 2026",
    "annee_dates": 2026,
    "lien": "https://www.ena.sn",
-   "lien_communique": "https://www.guindima.sn/concours/detail/concours-directs-et-professionnels-dacces-a-lecole-nationale-dadministration-ena-session-2026/"
+   "lien_communique": "https://www.guindima.sn/concours/detail/concours-directs-et-professionnels-dacces-a-lecole-nationale-dadministration-ena-session-2026/",
+   "fiche": {
+    "cond": [
+     "184 places en 2026, avec un cycle B accessible dès le bac et un cycle A avec une maîtrise, entre 18 et 33 ans pour le concours direct.",
+     "184 places in 2026, with cycle B open from the baccalaureate and cycle A with a four-year degree, aged 18 to 33 for the direct exam."
+    ],
+    "epr": [
+     "La suite des épreuves se poursuit début 2027.",
+     "The selection continues into early 2027."
+    ],
+    "court": true
+   }
   },
   {
    "nom": "Concours du Centre de formation judiciaire (CFJ, Dakar)",
@@ -397,13 +593,24 @@
    "ouverture": "2026-06-15",
    "date_limite": "2026-07-31",
    "date_epreuves": "2026-09-20",
-   "texte_fr": "Pour devenir magistrat (master ou maîtrise en droit), greffier (licence en droit) ou éducateur spécialisé (bac). 132 places en 2026. Frais : de 15 000 à 25 000 FCFA selon le concours.",
-   "texte_en": "To become a magistrate (master's or four-year law degree), court clerk (law bachelor's) or specialised youth worker (baccalaureate). 132 places in 2026. Fee: 15,000 to 25,000 CFA francs depending on the exam.",
+   "texte_fr": "Pour devenir magistrat (master ou maîtrise en droit), greffier (licence en droit) ou éducateur spécialisé (bac).",
+   "texte_en": "To become a magistrate (master's or four-year law degree), court clerk (law bachelor's) or specialised youth worker (baccalaureate).",
    "periode_fr": "Session 2026 : inscriptions du 15 juin 2026 au 31 juillet 2026, épreuves à partir du 20 septembre 2026",
    "periode_en": "2026 session: registration 15 June 2026 to 31 July 2026, exams from 20 September 2026",
    "annee_dates": 2026,
    "lien": "https://www.cfj.sn",
-   "lien_communique": "https://www.guindima.sn/concours/detail/concours-dentree-au-centre-de-formation-judiciaire-cfj-session-2026/"
+   "lien_communique": "https://www.guindima.sn/concours/detail/concours-dentree-au-centre-de-formation-judiciaire-cfj-session-2026/",
+   "fiche": {
+    "places": [
+     "132 places en 2026.",
+     "132 places in 2026."
+    ],
+    "frais": [
+     "De 15 000 à 25 000 FCFA selon le concours.",
+     "15,000 to 25,000 CFA francs depending on the exam."
+    ],
+    "court": true
+   }
   },
   {
    "nom": "Concours de l'administration pénitentiaire du Sénégal (ENAP)",
@@ -415,13 +622,46 @@
    "ouverture": "2026-11-20",
    "date_limite": "2027-01-03",
    "date_epreuves": "2027-01-21",
-   "texte_fr": "480 places annoncées, du niveau CFEE pour les surveillants au master pour les inspecteurs, en passant par le BFEM et le bac. Il faut avoir entre 20 et 30 ans au 1er janvier 2026. Les épreuves physiques commencent le 21 janvier et les écrits fin février. Frais : 5 000 ou 10 000 FCFA.",
-   "texte_en": "480 places announced, from primary certificate level for guards to a master's for inspectors, with BFEM and baccalaureate levels in between. Candidates must be aged 20 to 30 on 1 January 2026. Physical tests start on 21 January and written papers in late February. Fee: 5,000 or 10,000 CFA francs.",
+   "texte_fr": "L'administration pénitentiaire recrute 480 personnes, du certificat d'études au master, pour les métiers de surveillant, d'agent administratif, de contrôleur et d'inspecteur.",
+   "texte_en": "The prison service is recruiting 480 people, from primary certificate to master's level, as guards, administrative officers, controllers and inspectors.",
    "periode_fr": "Session 2027 : inscriptions du 20 novembre 2026 au 3 janvier 2027 au soir (fermeture à minuit), épreuves à partir du 21 janvier 2027",
    "periode_en": "2027 session: registration 20 November 2026 to the evening of 3 January 2027 (closes at midnight), exams from 21 January 2027",
    "annee_dates": 2027,
    "lien": "https://concours.administrationpenitentiaire.sn",
-   "lien_communique": "https://www.guindima.sn/concours/detail/concours-directs-et-professionnels-dentree-a-lecole-nationale-dadministration-penitentiaire-enap-session-2026/"
+   "lien_communique": "https://www.guindima.sn/concours/detail/concours-directs-et-professionnels-dentree-a-lecole-nationale-dadministration-penitentiaire-enap-session-2026/",
+   "fiche": {
+    "cond": [
+     "Être sénégalais, avoir entre 20 et 30 ans au 1er janvier 2026, mesurer au moins 1,65 m (hommes) ou 1,60 m (femmes) et avoir une vue d'au moins 15/20 sans correction. Les hommes qui se présentent comme surveillants doivent avoir fait leur service militaire.",
+     "Be Senegalese, aged 20 to 30 on 1 January 2026, at least 1.65 m tall (men) or 1.60 m (women), with uncorrected eyesight of at least 15/20. Men applying as guards must have completed military service."
+    ],
+    "places": [
+     "Surveillants : 345 (CFEE). Surveillantes : 50 (CFEE). Agents administratifs : 10 au concours direct (BFEM). Contrôleurs : 6 (bac). Inspecteurs : 2 (master ou maîtrise). Emplois réservés : 5. S'y ajoutent 62 places pour les agents déjà en poste.",
+     "Male guards: 345 (CFEE). Female guards: 50 (CFEE). Administrative officers: 10 by direct exam (BFEM). Controllers: 6 (bac). Inspectors: 2 (master's). Reserved posts: 5. Another 62 places are for staff already in service."
+    ],
+    "epr": [
+     "Épreuves physiques à partir du 21 janvier 2027, puis écrits entre fin février et mi-mars selon le corps. Un entretien est prévu pour les inspecteurs, contrôleurs et agents administratifs.",
+     "Physical tests from 21 January 2027, then written papers between late February and mid-March depending on the grade. Inspectors, controllers and administrative officers also have an interview."
+    ],
+    "dos": [
+     "À l'inscription en ligne : reçu de paiement, diplôme et carte d'identité légalisés, certificat de nationalité et certificat médical militaire, plus l'état des services pour les surveillants.",
+     "For online registration: payment receipt, certified diploma and ID card, nationality certificate and military medical certificate, plus the service record for guards."
+    ],
+    "frais": [
+     "5 000 FCFA pour les surveillants et surveillantes, 10 000 FCFA pour les autres corps. Non remboursables.",
+     "5,000 CFA francs for guards, 10,000 CFA francs for the other grades. Non-refundable."
+    ],
+    "src": [
+     [
+      "Plateforme officielle",
+      "https://concours.administrationpenitentiaire.sn"
+     ],
+     [
+      "GuindiMa",
+      "https://www.guindima.sn/concours/detail/concours-directs-et-professionnels-dentree-a-lecole-nationale-dadministration-penitentiaire-enap-session-2026/"
+     ]
+    ],
+    "le": "2026-12-28"
+   }
   },
   {
    "nom": "Concours des sous-officiers de la gendarmerie du Sénégal (ESOGN)",
@@ -432,13 +672,42 @@
    ],
    "ouverture": "2026-12-24",
    "date_limite": "2027-01-31",
-   "texte_fr": "58e promotion. Les candidats directs doivent avoir le bac et entre 18 et 28 ans au 31 décembre 2026. Les militaires et les spécialistes diplômés ont leurs propres conditions. Frais : 10 000 FCFA.",
-   "texte_en": "58th intake. Direct candidates need the baccalaureate and must be aged 18 to 28 on 31 December 2026. Serving soldiers and qualified specialists have their own conditions. Fee: 10,000 CFA francs.",
+   "texte_fr": "La gendarmerie sénégalaise recrute les élèves de sa 58e promotion, par trois voies : bacheliers, spécialistes diplômés et militaires.",
+   "texte_en": "Senegal's gendarmerie is recruiting its 58th class through three routes: bac holders, qualified specialists and soldiers.",
    "periode_fr": "Session 2027 : inscriptions du 24 décembre 2026 au 31 janvier 2027",
    "periode_en": "2027 session: registration 24 December 2026 to 31 January 2027",
    "annee_dates": 2027,
    "lien": "https://esogn.gendarmerie.sn",
-   "lien_communique": "https://www.guindima.sn/concours/detail/concours-dadmission-a-lecole-des-sous-officiers-de-la-gendarmerie-nationale-esogn-58e-promotion-session-2027/"
+   "lien_communique": "https://www.guindima.sn/concours/detail/concours-dadmission-a-lecole-des-sous-officiers-de-la-gendarmerie-nationale-esogn-58e-promotion-session-2027/",
+   "fiche": {
+    "cond": [
+     "Être sénégalais et mesurer au moins 1,65 m (garçons) ou 1,55 m (filles). Candidats directs : bac et de 18 à 28 ans au 31 décembre 2026. Spécialistes : diplôme d'État obtenu après le BFEM, même âge. Militaires : BFEM, 30 ans au plus.",
+     "Be Senegalese and at least 1.65 m tall (men) or 1.55 m (women). Direct candidates: bac, aged 18 to 28 on 31 December 2026. Specialists: a state diploma obtained after the BFEM, same age. Soldiers: BFEM, aged 30 at most."
+    ],
+    "epr": [
+     "Visite médicale, épreuves physiques et épreuves écrites à Dakar, Thiès, Saint-Louis, Fatick, Tambacounda et Ziguinchor. Les dates seront précisées par la gendarmerie.",
+     "Medical check, physical tests and written papers in Dakar, Thiès, Saint-Louis, Fatick, Tambacounda and Ziguinchor. The gendarmerie will announce the dates."
+    ],
+    "dos": [
+     "En ligne : lettre au ministre des Forces armées, acte de naissance ou carte d'identité certifiée, certificat médical d'un médecin militaire et casier judiciaire de moins de trois mois, deux photos et reçu de paiement.",
+     "Online: letter to the Minister of the Armed Forces, birth certificate or certified ID card, certificate from a military doctor and criminal record under three months old, two photos and payment receipt."
+    ],
+    "frais": [
+     "10 000 FCFA. Prenez le numéro de compte seulement sur le site de la gendarmerie.",
+     "10,000 CFA francs. Take the account number only from the gendarmerie's own website."
+    ],
+    "src": [
+     [
+      "Plateforme officielle",
+      "https://esogn.gendarmerie.sn"
+     ],
+     [
+      "GuindiMa",
+      "https://www.guindima.sn/concours/detail/concours-dadmission-a-lecole-des-sous-officiers-de-la-gendarmerie-nationale-esogn-58e-promotion-session-2027/"
+     ]
+    ],
+    "le": "2026-12-28"
+   }
   },
   {
    "nom": "Concours de l'École nationale des officiers d'active (ENOA, Thiès)",
@@ -450,12 +719,23 @@
    "ouverture": "2025-11-28",
    "date_limite": "2026-02-06",
    "date_epreuves": "2026-03-07",
-   "texte_fr": "Pour devenir officier de l'armée sénégalaise, avec une licence 3 et entre 20 et 25 ans au 1er janvier. Épreuves physiques, puis écrites fin avril, puis orales. Frais : 5 500 FCFA.",
-   "texte_en": "To become an officer in the Senegalese army, with a three-year bachelor's and aged 20 to 25 on 1 January. Physical tests, then written papers in late April, then orals. Fee: 5,500 CFA francs.",
+   "texte_fr": "Pour devenir officier de l'armée sénégalaise, avec une licence 3 et entre 20 et 25 ans au 1er janvier.",
+   "texte_en": "To become an officer in the Senegalese army, with a three-year bachelor's and aged 20 to 25 on 1 January.",
    "periode_fr": "Session 2026 : inscriptions du 28 novembre 2025 au 6 février 2026, épreuves à partir du 7 mars 2026",
    "periode_en": "2026 session: registration 28 November 2025 to 6 February 2026, exams from 7 March 2026",
    "annee_dates": 2026,
-   "lien": "https://www.guindima.sn/concours/detail/concours-direct-dentree-a-lecole-nationale-des-officiers-dactive-enoa-46eme-promotion-2026/"
+   "lien": "https://www.guindima.sn/concours/detail/concours-direct-dentree-a-lecole-nationale-des-officiers-dactive-enoa-46eme-promotion-2026/",
+   "fiche": {
+    "epr": [
+     "Épreuves physiques, puis écrites fin avril, puis orales.",
+     "Physical tests, then written papers in late April, then orals."
+    ],
+    "frais": [
+     "5 500 FCFA.",
+     "5,500 CFA francs."
+    ],
+    "court": true
+   }
   },
   {
    "nom": "Concours de l'École nationale des sous-officiers d'active (ENSOA, Sénégal)",
@@ -467,12 +747,23 @@
    "ouverture": "2025-11-28",
    "date_limite": "2026-02-20",
    "date_epreuves": "2026-04-18",
-   "texte_fr": "Accessible avec le BFEM entre 18 et 21 ans, ou sur titre avec un bac, un BTS ou un diplôme équivalent. Épreuves physiques en avril et écrites en mai 2026. Frais : 5 500 FCFA.",
-   "texte_en": "Open with the BFEM between 18 and 21, or on qualifications with a baccalaureate, BTS or equivalent. Physical tests in April and written papers in May 2026. Fee: 5,500 CFA francs.",
+   "texte_fr": "Accessible avec le BFEM entre 18 et 21 ans, ou sur titre avec un bac, un BTS ou un diplôme équivalent.",
+   "texte_en": "Open with the BFEM between 18 and 21, or on qualifications with a baccalaureate, BTS or equivalent.",
    "periode_fr": "Session 2026 : inscriptions du 28 novembre 2025 au 20 février 2026, épreuves à partir du 18 avril 2026",
    "periode_en": "2026 session: registration 28 November 2025 to 20 February 2026, exams from 18 April 2026",
    "annee_dates": 2026,
-   "lien": "https://www.guindima.sn/concours/detail/concours-direct-dentree-a-lecole-nationale-des-sous-officiers-dactive-ensoa-46eme-promotion-2026/"
+   "lien": "https://www.guindima.sn/concours/detail/concours-direct-dentree-a-lecole-nationale-des-sous-officiers-dactive-ensoa-46eme-promotion-2026/",
+   "fiche": {
+    "epr": [
+     "Épreuves physiques en avril et écrites en mai 2026.",
+     "Physical tests in April and written papers in May 2026."
+    ],
+    "frais": [
+     "5 500 FCFA.",
+     "5,500 CFA francs."
+    ],
+    "court": true
+   }
   },
   {
    "nom": "Concours de l'École militaire de santé de Dakar (EMS)",
@@ -484,13 +775,24 @@
    "ouverture": "2025-11-28",
    "date_limite": "2026-02-06",
    "date_epreuves": "2026-06-06",
-   "texte_fr": "Études de médecine, pharmacie, chirurgie dentaire ou médecine vétérinaire sous statut militaire. Il faut un bac S1 ou S2, ou être en terminale, et avoir de 17 à 20 ans pour la médecine, jusqu'à 22 ans pour les autres filières. Frais : 5 500 FCFA.",
-   "texte_en": "Medicine, pharmacy, dental surgery or veterinary studies under military status. Candidates need an S1 or S2 baccalaureate, or be in the final year, and be aged 17 to 20 for medicine, up to 22 for the other programmes. Fee: 5,500 CFA francs.",
+   "texte_fr": "Études de médecine, pharmacie, chirurgie dentaire ou médecine vétérinaire sous statut militaire.",
+   "texte_en": "Medicine, pharmacy, dental surgery or veterinary studies under military status.",
    "periode_fr": "Session 2026 : inscriptions du 28 novembre 2025 au 6 février 2026, épreuves à partir du 6 juin 2026",
    "periode_en": "2026 session: registration 28 November 2025 to 6 February 2026, exams from 6 June 2026",
    "annee_dates": 2026,
    "lien": "https://www.ecolemilitairesante.com",
-   "lien_communique": "https://www.guindima.sn/concours/detail/concours-direct-dentree-a-lecole-militaire-de-sante-ems-session-2026/"
+   "lien_communique": "https://www.guindima.sn/concours/detail/concours-direct-dentree-a-lecole-militaire-de-sante-ems-session-2026/",
+   "fiche": {
+    "cond": [
+     "Il faut un bac S1 ou S2, ou être en terminale, et avoir de 17 à 20 ans pour la médecine, jusqu'à 22 ans pour les autres filières.",
+     "Candidates need an S1 or S2 baccalaureate, or be in the final year, and be aged 17 to 20 for medicine, up to 22 for the other programmes."
+    ],
+    "frais": [
+     "5 500 FCFA.",
+     "5,500 CFA francs."
+    ],
+    "court": true
+   }
   },
   {
    "nom": "CUGEM, grandes écoles militaires étrangères (Sénégal)",
@@ -502,13 +804,24 @@
    "ouverture": "2025-11-19",
    "date_limite": "2026-02-13",
    "date_epreuves": "2026-04-11",
-   "texte_fr": "Un concours unique pour étudier dans une grande école militaire à l'étranger, avec le bac (18 à 21 ans) ou une licence 3 (19 à 25 ans). Épreuves physiques, puis écrites début mai 2026. Frais : 5 500 FCFA.",
-   "texte_en": "A single exam to study at a military academy abroad, with the baccalaureate (aged 18 to 21) or a three-year bachelor's (19 to 25). Physical tests, then written papers in early May 2026. Fee: 5,500 CFA francs.",
+   "texte_fr": "Un concours unique pour étudier dans une grande école militaire à l'étranger, avec le bac (18 à 21 ans) ou une licence 3 (19 à 25 ans).",
+   "texte_en": "A single exam to study at a military academy abroad, with the baccalaureate (aged 18 to 21) or a three-year bachelor's (19 to 25).",
    "periode_fr": "Session 2026 : inscriptions du 19 novembre 2025 au 13 février 2026, épreuves à partir du 11 avril 2026",
    "periode_en": "2026 session: registration 19 November 2025 to 13 February 2026, exams from 11 April 2026",
    "annee_dates": 2026,
    "lien": "https://formations.armees.sn/communiques",
-   "lien_communique": "https://www.guindima.sn/concours/detail/concours-unique-dentree-dans-les-grandes-ecoles-militaires-etrangeres-cugem-2026/"
+   "lien_communique": "https://www.guindima.sn/concours/detail/concours-unique-dentree-dans-les-grandes-ecoles-militaires-etrangeres-cugem-2026/",
+   "fiche": {
+    "epr": [
+     "Épreuves physiques, puis écrites début mai 2026.",
+     "Physical tests, then written papers in early May 2026."
+    ],
+    "frais": [
+     "5 500 FCFA.",
+     "5,500 CFA francs."
+    ],
+    "court": true
+   }
   },
   {
    "nom": "Prytanée militaire de Saint-Louis et écoles militaires préparatoires",
@@ -520,13 +833,24 @@
    "ouverture": "2025-11-28",
    "date_limite": "2026-03-15",
    "date_epreuves": "2026-05-20",
-   "texte_fr": "Pour les élèves de CM2 qui veulent entrer en sixième dans un établissement militaire d'excellence. L'enfant doit avoir 14 ans au plus au 31 décembre. Frais : 5 500 FCFA.",
-   "texte_en": "For final-year primary pupils who want to enter a leading military secondary school. The child must be 14 or under on 31 December. Fee: 5,500 CFA francs.",
+   "texte_fr": "Pour les élèves de CM2 qui veulent entrer en sixième dans un établissement militaire d'excellence.",
+   "texte_en": "For final-year primary pupils who want to enter a leading military secondary school.",
    "periode_fr": "Session 2026 : inscriptions du 28 novembre 2025 au 15 mars 2026, épreuves à partir du 20 mai 2026",
    "periode_en": "2026 session: registration 28 November 2025 to 15 March 2026, exams from 20 May 2026",
    "annee_dates": 2026,
    "lien": "https://www.prytanee.sn",
-   "lien_communique": "https://www.guindima.sn/concours/detail/concours-dentree-en-classe-de-sixieme-des-ecoles-militaires-preparatoires-emp-session-2026/"
+   "lien_communique": "https://www.guindima.sn/concours/detail/concours-dentree-en-classe-de-sixieme-des-ecoles-militaires-preparatoires-emp-session-2026/",
+   "fiche": {
+    "cond": [
+     "L'enfant doit avoir 14 ans au plus au 31 décembre.",
+     "The child must be 14 or under on 31 December."
+    ],
+    "frais": [
+     "5 500 FCFA.",
+     "5,500 CFA francs."
+    ],
+    "court": true
+   }
   },
   {
    "nom": "Concours de l'ENA de Côte d'Ivoire",
@@ -538,13 +862,24 @@
    "ouverture": "2026-03-16",
    "date_limite": "2026-04-30",
    "date_epreuves": "2026-05-30",
-   "texte_fr": "600 places pour la rentrée 2027, dont 450 au concours direct, dans les cycles moyen, moyen supérieur et supérieur. Pour le cycle supérieur, il faut un diplôme de second cycle et 43 ans au plus. Frais annoncés : 27 500 FCFA, dont 10 000 FCFA de droit de candidature.",
-   "texte_en": "600 places for the 2027 intake, 450 of them by direct exam, in the middle, upper-middle and higher cycles. The higher cycle requires a postgraduate-level degree and an age of 43 or under. Announced fee: 27,500 CFA francs, including a 10,000 CFA application charge.",
+   "texte_fr": "600 places pour la rentrée 2027, dont 450 au concours direct, dans les cycles moyen, moyen supérieur et supérieur.",
+   "texte_en": "600 places for the 2027 intake, 450 of them by direct exam, in the middle, upper-middle and higher cycles.",
    "periode_fr": "Session 2026 : inscriptions du 16 mars 2026 au 30 avril 2026, épreuves à partir du 30 mai 2026",
    "periode_en": "2026 session: registration 16 March 2026 to 30 April 2026, exams from 30 May 2026",
    "annee_dates": 2026,
    "lien": "https://www.ena.ci",
-   "lien_communique": "https://fr.allafrica.com/stories/202603310399.html"
+   "lien_communique": "https://fr.allafrica.com/stories/202603310399.html",
+   "fiche": {
+    "cond": [
+     "Pour le cycle supérieur, il faut un diplôme de second cycle et 43 ans au plus.",
+     "The higher cycle requires a postgraduate-level degree and an age of 43 or under."
+    ],
+    "frais": [
+     "27 500 FCFA, dont 10 000 FCFA de droit de candidature.",
+     "27,500 CFA francs, including a 10,000 CFA application charge."
+    ],
+    "court": true
+   }
   },
   {
    "nom": "Concours administratifs de la fonction publique ivoirienne",
@@ -555,13 +890,20 @@
    ],
    "ouverture": "2026-03-16",
    "date_limite": "2026-04-30",
-   "texte_fr": "Plus de 400 concours en 2026, dont 199 de recrutement nouveau, pour des métiers accessibles à tous les niveaux d'études. La limite d'âge a été relevée de deux ans : 42 ans pour les grades D1 à A3 et 47 ans pour le grade A4.",
-   "texte_en": "More than 400 exams in 2026, 199 of them for new recruits, covering jobs at every level of education. The age limit was raised by two years: 42 for grades D1 to A3 and 47 for grade A4.",
+   "texte_fr": "Plus de 400 concours en 2026, dont 199 de recrutement nouveau, pour des métiers accessibles à tous les niveaux d'études.",
+   "texte_en": "More than 400 exams in 2026, 199 of them for new recruits, covering jobs at every level of education.",
    "periode_fr": "Session 2026 : inscriptions du 16 mars 2026 au 30 avril 2026",
    "periode_en": "2026 session: registration 16 March 2026 to 30 April 2026",
    "annee_dates": 2026,
    "lien": "https://www.fonctionpublique.gouv.ci",
-   "lien_communique": "https://www.alwihdainfo.com/cote-d-ivoire-plus-de-400-concours-administratifs-pour-2026-et-six-concours-d-entree-a-l-ena-pour-2027-a148617/"
+   "lien_communique": "https://www.alwihdainfo.com/cote-d-ivoire-plus-de-400-concours-administratifs-pour-2026-et-six-concours-d-entree-a-l-ena-pour-2027-a148617/",
+   "fiche": {
+    "cond": [
+     "La limite d'âge a été relevée de deux ans : 42 ans pour les grades D1 à A3 et 47 ans pour le grade A4.",
+     "The age limit was raised by two years: 42 for grades D1 to A3 and 47 for grade A4."
+    ],
+    "court": true
+   }
   },
   {
    "nom": "Concours du CAFOP, instituteurs (Côte d'Ivoire)",
@@ -573,13 +915,24 @@
    "ouverture": "2025-12-08",
    "date_limite": "2026-02-13",
    "date_epreuves": "2026-04-11",
-   "texte_fr": "Pour devenir instituteur, avec le BEPC, entre 18 et 38 ans. La session 2026 offrait 7 000 places pour près de 68 000 inscrits. Frais : 10 000 FCFA.",
-   "texte_en": "To become a primary teacher, with the BEPC, aged 18 to 38. The 2026 session offered 7,000 places for nearly 68,000 candidates. Fee: 10,000 CFA francs.",
+   "texte_fr": "Pour devenir instituteur, avec le BEPC, entre 18 et 38 ans.",
+   "texte_en": "To become a primary teacher, with the BEPC, aged 18 to 38.",
    "periode_fr": "Session 2026 : inscriptions du 8 décembre 2025 au 13 février 2026, épreuves à partir du 11 avril 2026",
    "periode_en": "2026 session: registration 8 December 2025 to 13 February 2026, exams from 11 April 2026",
    "annee_dates": 2026,
    "lien": "https://epedago.men-deco.org/cafop-ia",
-   "lien_communique": "https://www.afrique-sur7.fr/concours-cafop-cote-divoire"
+   "lien_communique": "https://www.afrique-sur7.fr/concours-cafop-cote-divoire",
+   "fiche": {
+    "places": [
+     "La session 2026 offrait 7 000 places pour près de 68 000 inscrits.",
+     "The 2026 session offered 7,000 places for nearly 68,000 candidates."
+    ],
+    "frais": [
+     "10 000 FCFA.",
+     "10,000 CFA francs."
+    ],
+    "court": true
+   }
   },
   {
    "nom": "Concours de l'École normale supérieure d'Abidjan (ENS)",
@@ -588,13 +941,20 @@
    "pays": [
     "CI"
    ],
-   "texte_fr": "Pour devenir professeur de collège, professeur de lycée ou éducateur. La préinscription se fait en ligne sur le site de l'école. La session 2026 a été ouverte en février 2026.",
-   "texte_en": "To become a lower or upper secondary teacher or an educational supervisor. Pre-registration is online on the school's website. The 2026 session opened in February 2026.",
+   "texte_fr": "Pour devenir professeur de collège, professeur de lycée ou éducateur.",
+   "texte_en": "To become a lower or upper secondary teacher or an educational supervisor.",
    "periode_fr": "Ouverture en février en 2026",
    "periode_en": "Opened in February in 2026",
    "annee_dates": 2026,
    "lien": "https://www.ens-abidjan.ci",
-   "lien_communique": "https://www.koaci.com/article/2026/02/19/cote-divoire/societe/cote-divoire-ouverture-au-titre-de-lannee-2026-des-concours-directs-dentree-a-lens_194491.html"
+   "lien_communique": "https://www.koaci.com/article/2026/02/19/cote-divoire/societe/cote-divoire-ouverture-au-titre-de-lannee-2026-des-concours-directs-dentree-a-lens_194491.html",
+   "fiche": {
+    "savoir": [
+     "La préinscription se fait en ligne sur le site de l'école. La session 2026 a été ouverte en février 2026.",
+     "Pre-registration is online on the school's website. The 2026 session opened in February 2026."
+    ],
+    "court": true
+   }
   },
   {
    "nom": "Concours de l'INP-HB pour les bacheliers (Yamoussoukro)",
@@ -605,12 +965,41 @@
    ],
    "ouverture": "2026-07-02",
    "date_limite": "2026-07-22",
-   "texte_fr": "L'Institut national polytechnique Félix Houphouët-Boigny recrute après le bac par deux concours : les classes préparatoires aux écoles d'ingénieurs, jusqu'à 22 ans au 31 décembre, et les cycles de techniciens supérieurs, jusqu'à 24 ans.",
-   "texte_en": "The Félix Houphouët-Boigny National Polytechnic Institute recruits after the baccalaureate through two exams: engineering preparatory classes, up to age 22 on 31 December, and higher technician programmes, up to 24.",
+   "texte_fr": "L'Institut national polytechnique Félix Houphouët-Boigny recrute après le bac par deux voies : les classes préparatoires, qui mènent au concours d'ingénieur, et la formation de technicien supérieur en trois ans.",
+   "texte_en": "Institut National Polytechnique Félix Houphouët-Boigny recruits after the bac through two routes: preparatory classes, which lead to the engineering exam, and the three-year higher technician programme.",
    "periode_fr": "Session 2026 : inscriptions du 2 juillet 2026 au 22 juillet 2026",
    "periode_en": "2026 session: registration 2 July 2026 to 22 July 2026",
    "annee_dates": 2026,
-   "lien": "https://inphb.edu.ci"
+   "lien": "https://inphb.edu.ci",
+   "fiche": {
+    "cond": [
+     "Classes préparatoires : bac C, D, E ou brevet de technicien industriel, 22 ans au plus au 31 décembre. Technicien supérieur : 24 ans au plus.",
+     "Preparatory classes: bac C, D or E, or an industrial technician certificate, aged 22 at most on 31 December. Higher technician: aged 24 at most."
+    ],
+    "epr": [
+     "Présélection sur le dossier scolaire, puis un écrit de 3 h 30 : culture générale, anglais et une matière scientifique selon le profil.",
+     "Shortlisting on school results, then a 3 h 30 written test: general knowledge, English and a science subject depending on your profile."
+    ],
+    "frais": [
+     "19 000 FCFA pour un concours et 34 000 FCFA pour les deux en 2026, frais de dossier et de photo compris.",
+     "19,000 CFA francs for one exam and 34,000 for both in 2026, including file and photo fees."
+    ],
+    "savoir": [
+     "Après un bac+2, un autre concours ouvre directement le cycle ingénieur. Ses inscriptions ont eu lieu de fin février à fin mars en 2026.",
+     "After two years of higher education, another exam opens the engineering cycle directly. Registration ran from late February to late March in 2026."
+    ],
+    "src": [
+     [
+      "INP-HB",
+      "https://inphb.edu.ci"
+     ],
+     [
+      "Erooamba, calendrier 2026-2027",
+      "https://erooamba.com/posts/concours-inphb-2026-2027-dates-tous-cycles"
+     ]
+    ],
+    "le": "2026-12-28"
+   }
   },
   {
    "nom": "Concours de l'INSFS, éducateurs et travail social (Abidjan)",
@@ -621,12 +1010,19 @@
    ],
    "ouverture": "2026-05-11",
    "date_limite": "2026-12-14",
-   "texte_fr": "L'Institut national de formation sociale recrute des éducateurs spécialisés, des maîtres d'éducation spécialisée et des éducateurs préscolaires. Les inscriptions se font en ligne.",
-   "texte_en": "The National Institute for Social Training recruits specialised youth workers, special education teachers and preschool educators. Registration is online.",
+   "texte_fr": "L'Institut national de formation sociale recrute des éducateurs spécialisés, des maîtres d'éducation spécialisée et des éducateurs préscolaires.",
+   "texte_en": "The National Institute for Social Training recruits specialised youth workers, special education teachers and preschool educators.",
    "periode_fr": "Session 2026 : inscriptions du 11 mai 2026 au 14 décembre 2026",
    "periode_en": "2026 session: registration 11 May 2026 to 14 December 2026",
    "annee_dates": 2026,
-   "lien": "https://fr.allafrica.com/stories/202605020154.html"
+   "lien": "https://fr.allafrica.com/stories/202605020154.html",
+   "fiche": {
+    "savoir": [
+     "Les inscriptions se font en ligne.",
+     "Registration is online."
+    ],
+    "court": true
+   }
   },
   {
    "nom": "Concours des écoles de gendarmerie (Côte d'Ivoire)",
@@ -638,13 +1034,20 @@
    "ouverture": "2026-03-30",
    "date_limite": "2026-04-19",
    "date_epreuves": "2026-05-03",
-   "texte_fr": "Pour les Ivoiriens de 18 à 25 ans au 31 décembre, titulaires du BEPC ou d'un diplôme équivalent. Inscription uniquement en ligne, puis visite médicale et épreuves sportives pour les admissibles.",
-   "texte_en": "For Ivorians aged 18 to 25 on 31 December, holding the BEPC or an equivalent diploma. Online registration only, then a medical check and sports tests for shortlisted candidates.",
+   "texte_fr": "Pour les Ivoiriens de 18 à 25 ans au 31 décembre, titulaires du BEPC ou d'un diplôme équivalent.",
+   "texte_en": "For Ivorians aged 18 to 25 on 31 December, holding the BEPC or an equivalent diploma.",
    "periode_fr": "Session 2026 : inscriptions du 30 mars 2026 au 19 avril 2026, épreuves à partir du 3 mai 2026",
    "periode_en": "2026 session: registration 30 March 2026 to 19 April 2026, exams from 3 May 2026",
    "annee_dates": 2026,
    "lien": "https://defense.ciconcours.net",
-   "lien_communique": "https://fr.allafrica.com/stories/202603290088.html"
+   "lien_communique": "https://fr.allafrica.com/stories/202603290088.html",
+   "fiche": {
+    "epr": [
+     "Inscription uniquement en ligne, puis visite médicale et épreuves sportives pour les admissibles.",
+     "Online registration only, then a medical check and sports tests for shortlisted candidates."
+    ],
+    "court": true
+   }
   },
   {
    "nom": "Concours de l'EMPT de Bingerville (Côte d'Ivoire)",
@@ -672,13 +1075,24 @@
    "ouverture": "2026-02-03",
    "date_limite": "2026-03-03",
    "date_epreuves": "2026-05-14",
-   "texte_fr": "Après deux ans de classes préparatoires MP, PSI ou TSI, ce concours ouvre l'EMI, l'EHTP, l'ENSIAS, l'INSEA, l'INPT et d'autres écoles : 4 590 places en 2026. Les élèves de classes préparatoires étrangères peuvent s'inscrire. Il faut avoir moins de 25 ans au 31 décembre. Frais : 500 dirhams, ou 50 euros depuis l'étranger.",
-   "texte_en": "After two years of MP, PSI or TSI preparatory classes, this exam opens EMI, EHTP, ENSIAS, INSEA, INPT and other schools: 4,590 places in 2026. Students from foreign preparatory classes may register. Candidates must be under 25 on 31 December. Fee: 500 dirhams, or 50 euros from abroad.",
+   "texte_fr": "Après deux ans de classes préparatoires MP, PSI ou TSI, ce concours ouvre l'EMI, l'EHTP, l'ENSIAS, l'INSEA, l'INPT et d'autres écoles : 4 590 places en 2026.",
+   "texte_en": "After two years of MP, PSI or TSI preparatory classes, this exam opens EMI, EHTP, ENSIAS, INSEA, INPT and other schools: 4,590 places in 2026.",
    "periode_fr": "Session 2026 : inscriptions du 3 février 2026 au 3 mars 2026, épreuves à partir du 14 mai 2026",
    "periode_en": "2026 session: registration 3 February 2026 to 3 March 2026, exams from 14 May 2026",
    "annee_dates": 2026,
    "lien": "https://insea-cnc2026.ma",
-   "lien_communique": "https://insea.ac.ma/files/Notice_CNC_VFinale_03_02_2026.pdf"
+   "lien_communique": "https://insea.ac.ma/files/Notice_CNC_VFinale_03_02_2026.pdf",
+   "fiche": {
+    "cond": [
+     "Les élèves de classes préparatoires étrangères peuvent s'inscrire. Il faut avoir moins de 25 ans au 31 décembre.",
+     "Students from foreign preparatory classes may register. Candidates must be under 25 on 31 December."
+    ],
+    "frais": [
+     "500 dirhams, ou 50 euros depuis l'étranger.",
+     "500 dirhams, or 50 euros from abroad."
+    ],
+    "court": true
+   }
   },
   {
    "nom": "Concours commun des ENSA du Maroc",
@@ -689,13 +1103,24 @@
    ],
    "ouverture": "2026-06-19",
    "date_limite": "2026-07-10",
-   "texte_fr": "Entrée en première année des treize écoles nationales des sciences appliquées, de Tanger à Agadir, avec un bac scientifique ou technique. Présélection sur les notes du bac, puis écrit fin juillet. Les titulaires d'un bac étranger sont sélectionnés sur leur moyenne générale.",
-   "texte_en": "First-year entry to the thirteen national schools of applied sciences, from Tangier to Agadir, with a science or technical baccalaureate. Shortlisting on baccalaureate marks, then a written exam in late July. Foreign baccalaureate holders are selected on their overall average.",
+   "texte_fr": "Entrée en première année des treize écoles nationales des sciences appliquées, de Tanger à Agadir, avec un bac scientifique ou technique.",
+   "texte_en": "First-year entry to the thirteen national schools of applied sciences, from Tangier to Agadir, with a science or technical baccalaureate.",
    "periode_fr": "Session 2026 : inscriptions du 19 juin 2026 au 10 juillet 2026",
    "periode_en": "2026 session: registration 19 June 2026 to 10 July 2026",
    "annee_dates": 2026,
    "lien": "https://www.cursussup.gov.ma",
-   "lien_communique": "https://www.9rayti.com/concoursa/concours-ensa-maroc-2026-bacheliers"
+   "lien_communique": "https://www.9rayti.com/concoursa/concours-ensa-maroc-2026-bacheliers",
+   "fiche": {
+    "epr": [
+     "Présélection sur les notes du bac, puis écrit fin juillet.",
+     "Shortlisting on baccalaureate marks, then a written exam in late July."
+    ],
+    "cond": [
+     "Les titulaires d'un bac étranger sont sélectionnés sur leur moyenne générale.",
+     "Foreign baccalaureate holders are selected on their overall average."
+    ],
+    "court": true
+   }
   },
   {
    "nom": "TAFEM, écoles de commerce ENCG (Maroc)",
@@ -707,13 +1132,20 @@
    "ouverture": "2026-06-19",
    "date_limite": "2026-07-10",
    "date_epreuves": "2026-07-20",
-   "texte_fr": "Test commun, sous forme de questionnaire, pour entrer dans les écoles nationales de commerce et de gestion après un bac économique, scientifique ou professionnel tertiaire. Les bacs étrangers sont acceptés.",
-   "texte_en": "A joint multiple-choice test to enter the national business and management schools after an economics, science or business vocational baccalaureate. Foreign baccalaureates are accepted.",
+   "texte_fr": "Test commun, sous forme de questionnaire, pour entrer dans les écoles nationales de commerce et de gestion après un bac économique, scientifique ou professionnel tertiaire.",
+   "texte_en": "A joint multiple-choice test to enter the national business and management schools after an economics, science or business vocational baccalaureate.",
    "periode_fr": "Session 2026 : inscriptions du 19 juin 2026 au 10 juillet 2026, épreuves à partir du 20 juillet 2026",
    "periode_en": "2026 session: registration 19 June 2026 to 10 July 2026, exams from 20 July 2026",
    "annee_dates": 2026,
    "lien": "https://www.cursussup.gov.ma",
-   "lien_communique": "https://www.9rayti.com/concoursa/candidatures-ouvertes-tafem-encg-2026-2027"
+   "lien_communique": "https://www.9rayti.com/concoursa/candidatures-ouvertes-tafem-encg-2026-2027",
+   "fiche": {
+    "cond": [
+     "Les bacs étrangers sont acceptés.",
+     "Foreign baccalaureates are accepted."
+    ],
+    "court": true
+   }
   },
   {
    "nom": "Concours ENSAM, arts et métiers (Maroc)",
@@ -725,13 +1157,20 @@
    "ouverture": "2026-06-19",
    "date_limite": "2026-07-10",
    "date_epreuves": "2026-07-24",
-   "texte_fr": "1 080 places en première année à Meknès, Casablanca et Rabat pour les bacs mathématiques, sciences expérimentales et techniques. Présélection sur les notes du bac, puis épreuve nationale.",
-   "texte_en": "1,080 first-year places in Meknes, Casablanca and Rabat for mathematics, experimental science and technical baccalaureates. Shortlisting on baccalaureate marks, then a national exam.",
+   "texte_fr": "1 080 places en première année à Meknès, Casablanca et Rabat pour les bacs mathématiques, sciences expérimentales et techniques.",
+   "texte_en": "1,080 first-year places in Meknes, Casablanca and Rabat for mathematics, experimental science and technical baccalaureates.",
    "periode_fr": "Session 2026 : inscriptions du 19 juin 2026 au 10 juillet 2026, épreuves à partir du 24 juillet 2026",
    "periode_en": "2026 session: registration 19 June 2026 to 10 July 2026, exams from 24 July 2026",
    "annee_dates": 2026,
    "lien": "https://www.cursussup.gov.ma",
-   "lien_communique": "https://www.dreamjob.ma/orientation/inscription-concours-ensam-2026-2027/"
+   "lien_communique": "https://www.dreamjob.ma/orientation/inscription-concours-ensam-2026-2027/",
+   "fiche": {
+    "epr": [
+     "Présélection sur les notes du bac, puis épreuve nationale.",
+     "Shortlisting on baccalaureate marks, then a national exam."
+    ],
+    "court": true
+   }
   },
   {
    "nom": "Concours des écoles nationales d'architecture (ENA, Maroc)",
@@ -742,13 +1181,20 @@
    ],
    "date_limite": "2026-07-13",
    "date_epreuves": "2026-07-26",
-   "texte_fr": "Entrée à Rabat, Marrakech, Tétouan, Fès, Agadir ou Oujda pour les Marocains de moins de 25 ans, avec un bac scientifique, technique ou économique et au moins 12 sur 20. Le choix de l'école est définitif.",
-   "texte_en": "Entry in Rabat, Marrakech, Tetouan, Fes, Agadir or Oujda for Moroccans under 25 with a science, technical or economics baccalaureate and at least 12 out of 20. The choice of school is final.",
+   "texte_fr": "Entrée à Rabat, Marrakech, Tétouan, Fès, Agadir ou Oujda pour les Marocains de moins de 25 ans, avec un bac scientifique, technique ou économique et au moins 12 sur 20.",
+   "texte_en": "Entry in Rabat, Marrakech, Tetouan, Fes, Agadir or Oujda for Moroccans under 25 with a science, technical or economics baccalaureate and at least 12 out of 20.",
    "periode_fr": "Session 2026 : inscriptions jusqu'au 13 juillet 2026, épreuves à partir du 26 juillet 2026",
    "periode_en": "2026 session: registration until 13 July 2026, exams from 26 July 2026",
    "annee_dates": 2026,
    "lien": "https://concoursena.ma",
-   "lien_communique": "https://www.9rayti.com/concoursa/concours-dacces-aux-ecoles-nationales-darchitecture-ena-2026-2027"
+   "lien_communique": "https://www.9rayti.com/concoursa/concours-dacces-aux-ecoles-nationales-darchitecture-ena-2026-2027",
+   "fiche": {
+    "savoir": [
+     "Le choix de l'école est définitif.",
+     "The choice of school is final."
+    ],
+    "court": true
+   }
   },
   {
    "nom": "Concours ISCAE (Maroc)",
@@ -759,13 +1205,24 @@
    ],
    "ouverture": "2026-04-21",
    "date_limite": "2026-05-11",
-   "texte_fr": "Le Groupe ISCAE, école publique de commerce, recrute après les classes préparatoires scientifiques ou économiques. Oral seul pour les scientifiques, écrit puis oral pour les filières économiques. Frais : 700 dirhams, gratuit pour les boursiers.",
-   "texte_en": "The ISCAE Group, a public business school, recruits after science or economics preparatory classes. Oral only for science students, written then oral for economics tracks. Fee: 700 dirhams, free for scholarship holders.",
+   "texte_fr": "Le Groupe ISCAE, école publique de commerce, recrute après les classes préparatoires scientifiques ou économiques.",
+   "texte_en": "The ISCAE Group, a public business school, recruits after science or economics preparatory classes.",
    "periode_fr": "Session 2026 : inscriptions du 21 avril 2026 au 11 mai 2026",
    "periode_en": "2026 session: registration 21 April 2026 to 11 May 2026",
    "annee_dates": 2026,
    "lien": "https://www.groupeiscae.ma",
-   "lien_communique": "https://orientation-chabab.com/licence-professionnelle/concours-iscae-maroc-2026"
+   "lien_communique": "https://orientation-chabab.com/licence-professionnelle/concours-iscae-maroc-2026",
+   "fiche": {
+    "epr": [
+     "Oral seul pour les scientifiques, écrit puis oral pour les filières économiques.",
+     "Oral only for science students, written then oral for economics tracks."
+    ],
+    "frais": [
+     "700 dirhams, gratuit pour les boursiers.",
+     "700 dirhams, free for scholarship holders."
+    ],
+    "court": true
+   }
   },
   {
    "nom": "Concours de médecine, pharmacie et médecine dentaire (Maroc)",
@@ -777,13 +1234,20 @@
    "ouverture": "2026-06-19",
    "date_limite": "2026-07-10",
    "date_epreuves": "2026-07-18",
-   "texte_fr": "Concours commun des facultés publiques : 7 340 places en 2026, plus un quota de 5 % pour les étudiants étrangers éligibles. Épreuve de deux heures en sciences naturelles, physique, chimie et mathématiques, en arabe, en français ou en anglais.",
-   "texte_en": "Joint exam for the public faculties: 7,340 places in 2026, plus a 5% quota for eligible foreign students. A two-hour paper in natural sciences, physics, chemistry and mathematics, in Arabic, French or English.",
+   "texte_fr": "Concours commun des facultés publiques : 7 340 places en 2026, plus un quota de 5 % pour les étudiants étrangers éligibles.",
+   "texte_en": "Joint exam for the public faculties: 7,340 places in 2026, plus a 5% quota for eligible foreign students.",
    "periode_fr": "Session 2026 : inscriptions du 19 juin 2026 au 10 juillet 2026, épreuves à partir du 18 juillet 2026",
    "periode_en": "2026 session: registration 19 June 2026 to 10 July 2026, exams from 18 July 2026",
    "annee_dates": 2026,
    "lien": "https://www.cursussup.gov.ma",
-   "lien_communique": "https://lematin.ma/enseignement/concours-medecine-2026-plus-de-7000-places-ouvertes-au-maroc/351395"
+   "lien_communique": "https://lematin.ma/enseignement/concours-medecine-2026-plus-de-7000-places-ouvertes-au-maroc/351395",
+   "fiche": {
+    "epr": [
+     "Épreuve de deux heures en sciences naturelles, physique, chimie et mathématiques, en arabe, en français ou en anglais.",
+     "A two-hour paper in natural sciences, physics, chemistry and mathematics, in Arabic, French or English."
+    ],
+    "court": true
+   }
   },
   {
    "nom": "Concours nationaux d'entrée aux écoles d'ingénieurs (Tunisie)",
@@ -794,13 +1258,20 @@
    ],
    "date_limite": "2026-04-20",
    "date_epreuves": "2026-06-01",
-   "texte_fr": "Quatre concours après deux ans de cycle préparatoire : mathématiques et physique, physique et chimie, technologie, biologie et géologie. 3 238 places ont été ouvertes pour 2026-2027.",
-   "texte_en": "Four exams after two years of preparatory study: mathematics and physics, physics and chemistry, technology, biology and geology. 3,238 places were open for 2026-2027.",
+   "texte_fr": "Quatre concours après deux ans de cycle préparatoire : mathématiques et physique, physique et chimie, technologie, biologie et géologie.",
+   "texte_en": "Four exams after two years of preparatory study: mathematics and physics, physics and chemistry, technology, biology and geology.",
    "periode_fr": "Session 2026 : inscriptions jusqu'au 20 avril 2026, épreuves à partir du 1er juin 2026",
    "periode_en": "2026 session: registration until 20 April 2026, exams from 1 June 2026",
    "annee_dates": 2026,
    "lien": "https://concours-ingenieurs.rnu.tn",
-   "lien_communique": "https://www.lapresse.tn/2026/04/04/ingeniorat-ouverture-des-concours-nationaux-dentree-aux-cycles-de-formation-au-titre-de-lannee-universitaire-2026-2027/"
+   "lien_communique": "https://www.lapresse.tn/2026/04/04/ingeniorat-ouverture-des-concours-nationaux-dentree-aux-cycles-de-formation-au-titre-de-lannee-universitaire-2026-2027/",
+   "fiche": {
+    "places": [
+     "3 238 places ont été ouvertes pour 2026-2027.",
+     "3,238 places were open for 2026-2027."
+    ],
+    "court": true
+   }
   },
   {
    "nom": "Concours d'accès au troisième cycle des études médicales (résidanat, Tunisie)",
@@ -810,12 +1281,19 @@
     "TN"
    ],
    "date_epreuves": "2026-12-23",
-   "texte_fr": "Le concours qui permet aux étudiants en médecine de choisir leur spécialité. La session 2026 était fixée au 23 décembre 2026.",
-   "texte_en": "The exam that lets medical students enter a specialty. The 2026 session was set for 23 December 2026.",
+   "texte_fr": "Le concours qui permet aux étudiants en médecine de choisir leur spécialité.",
+   "texte_en": "The exam that lets medical students enter a specialty.",
    "periode_fr": "Session 2026 : épreuves à partir du 23 décembre 2026",
    "periode_en": "2026 session: exams from 23 December 2026",
    "annee_dates": 2026,
-   "lien": "https://www.lapresse.tn/2026/11/14/medecine-le-concours-dacces-au-troisieme-cycle-des-etudes-medicales-fixe-au-23-decembre-2026/"
+   "lien": "https://www.lapresse.tn/2026/11/14/medecine-le-concours-dacces-au-troisieme-cycle-des-etudes-medicales-fixe-au-23-decembre-2026/",
+   "fiche": {
+    "savoir": [
+     "La session 2026 était fixée au 23 décembre 2026.",
+     "The 2026 session was set for 23 December 2026."
+    ],
+    "court": true
+   }
   },
   {
    "nom": "Concours de l'ENA d'Algérie (Moulay Ahmed Medeghri)",
@@ -825,12 +1303,19 @@
     "DZ"
    ],
    "date_limite": "2026-05-14",
-   "texte_fr": "80 places en 2026 pour les Algériens titulaires d'une licence, d'un master ou d'un diplôme d'ingénieur en droit, économie, finances, management ou sciences politiques. Frais : 200 dinars.",
-   "texte_en": "80 places in 2026 for Algerians holding a bachelor's, master's or engineering degree in law, economics, finance, management or political science. Fee: 200 dinars.",
+   "texte_fr": "80 places en 2026 pour les Algériens titulaires d'une licence, d'un master ou d'un diplôme d'ingénieur en droit, économie, finances, management ou sciences politiques.",
+   "texte_en": "80 places in 2026 for Algerians holding a bachelor's, master's or engineering degree in law, economics, finance, management or political science.",
    "periode_fr": "Session 2026 : inscriptions jusqu'au 14 mai 2026",
    "periode_en": "2026 session: registration until 14 May 2026",
    "annee_dates": 2026,
-   "lien": "https://www.algerie360.com/cette-prestigieuse-ecole-lance-son-concours-dacces-2026-inscriptions-ouvertes-jusquau-14-mai/"
+   "lien": "https://www.algerie360.com/cette-prestigieuse-ecole-lance-son-concours-dacces-2026-inscriptions-ouvertes-jusquau-14-mai/",
+   "fiche": {
+    "frais": [
+     "200 dinars.",
+     "200 dinars."
+    ],
+    "court": true
+   }
   },
   {
    "nom": "Concours national de doctorat (Algérie)",
@@ -842,12 +1327,19 @@
    "ouverture": "2025-12-13",
    "date_limite": "2025-12-22",
    "date_epreuves": "2026-01-20",
-   "texte_fr": "Accès au doctorat dans les écoles doctorales de cinq universités : Sétif 1, USTHB, Tlemcen, Annaba et Sidi Bel Abbès. 706 postes dans 18 spécialités pour l'année 2025-2026.",
-   "texte_en": "Entry to doctoral study in the doctoral schools of five universities: Sétif 1, USTHB, Tlemcen, Annaba and Sidi Bel Abbès. 706 places in 18 fields for 2025-2026.",
+   "texte_fr": "Accès au doctorat dans les écoles doctorales de cinq universités : Sétif 1, USTHB, Tlemcen, Annaba et Sidi Bel Abbès.",
+   "texte_en": "Entry to doctoral study in the doctoral schools of five universities: Sétif 1, USTHB, Tlemcen, Annaba and Sidi Bel Abbès.",
    "periode_fr": "Session 2025 : inscriptions du 13 décembre 2025 au 22 décembre 2025, épreuves à partir du 20 janvier 2026",
    "periode_en": "2025 session: registration 13 December 2025 to 22 December 2025, exams from 20 January 2026",
    "annee_dates": 2025,
-   "lien": "https://www.algerie360.com/concours-doctorat-2026/"
+   "lien": "https://www.algerie360.com/concours-doctorat-2026/",
+   "fiche": {
+    "places": [
+     "706 postes dans 18 spécialités pour l'année 2025-2026.",
+     "706 places in 18 fields for 2025-2026."
+    ],
+    "court": true
+   }
   },
   {
    "nom": "Concours d'entrée dans les écoles et instituts publics du Bénin",
@@ -858,12 +1350,19 @@
    ],
    "date_limite": "2026-08-17",
    "date_epreuves": "2026-09-10",
-   "texte_fr": "Entrée en première année de plusieurs écoles des universités publiques, pour les titulaires du bac de l'année avec au moins la mention assez bien. Des aménagements existent pour les candidats handicapés.",
-   "texte_en": "First-year entry to several schools of the public universities, for that year's baccalaureate holders with at least the “assez bien” grade. Arrangements exist for candidates with disabilities.",
+   "texte_fr": "Entrée en première année de plusieurs écoles des universités publiques, pour les titulaires du bac de l'année avec au moins la mention assez bien.",
+   "texte_en": "First-year entry to several schools of the public universities, for that year's baccalaureate holders with at least the “assez bien” grade.",
    "periode_fr": "Session 2026 : inscriptions jusqu'au 17 août 2026, épreuves à partir du 10 septembre 2026",
    "periode_en": "2026 session: registration until 17 August 2026, exams from 10 September 2026",
    "annee_dates": 2026,
-   "lien": "https://www.gouv.bj/article/3619/concours-entree-dans-ecoles-instituts-universites-publiques-benin-inscriptions-ouvertes/"
+   "lien": "https://www.gouv.bj/article/3619/concours-entree-dans-ecoles-instituts-universites-publiques-benin-inscriptions-ouvertes/",
+   "fiche": {
+    "savoir": [
+     "Des aménagements existent pour les candidats handicapés.",
+     "Arrangements exist for candidates with disabilities."
+    ],
+    "court": true
+   }
   },
   {
    "nom": "Concours des auditeurs de justice et des greffiers (Bénin)",
@@ -875,12 +1374,19 @@
    "ouverture": "2026-04-27",
    "date_limite": "2026-05-11",
    "date_epreuves": "2026-06-20",
-   "texte_fr": "100 places en 2026 : 50 auditeurs de justice, avec un master en droit et de 21 à 35 ans, et 50 élèves greffiers, avec une licence en droit et de 18 à 38 ans. Frais : 5 000 FCFA.",
-   "texte_en": "100 places in 2026: 50 trainee magistrates, with a master's in law and aged 21 to 35, and 50 trainee clerks, with a law bachelor's and aged 18 to 38. Fee: 5,000 CFA francs.",
+   "texte_fr": "100 places en 2026 : 50 auditeurs de justice, avec un master en droit et de 21 à 35 ans, et 50 élèves greffiers, avec une licence en droit et de 18 à 38 ans.",
+   "texte_en": "100 places in 2026: 50 trainee magistrates, with a master's in law and aged 21 to 35, and 50 trainee clerks, with a law bachelor's and aged 18 to 38.",
    "periode_fr": "Session 2026 : inscriptions du 27 avril 2026 au 11 mai 2026, épreuves à partir du 20 juin 2026",
    "periode_en": "2026 session: registration 27 April 2026 to 11 May 2026, exams from 20 June 2026",
    "annee_dates": 2026,
-   "lien": "https://lanouvelletribune.info/2026/04/benin-recrutement-de-100-agents-pour-la-justice/"
+   "lien": "https://lanouvelletribune.info/2026/04/benin-recrutement-de-100-agents-pour-la-justice/",
+   "fiche": {
+    "frais": [
+     "5 000 FCFA.",
+     "5,000 CFA francs."
+    ],
+    "court": true
+   }
   },
   {
    "nom": "Concours des Eaux, Forêts et Chasse (Bénin)",
@@ -892,13 +1398,24 @@
    "ouverture": "2026-07-27",
    "date_limite": "2026-08-09",
    "date_epreuves": "2026-08-15",
-   "texte_fr": "135 postes en 2026 : gardes forestiers, contrôleurs et conservateurs, avec un diplôme forestier. Épreuve physique, puis écrit une semaine plus tard. Frais : 10 000 FCFA.",
-   "texte_en": "135 posts in 2026: forest guards, controllers and conservators, with a forestry qualification. A physical test, then a written exam a week later. Fee: 10,000 CFA francs.",
+   "texte_fr": "135 postes en 2026 : gardes forestiers, contrôleurs et conservateurs, avec un diplôme forestier.",
+   "texte_en": "135 posts in 2026: forest guards, controllers and conservators, with a forestry qualification.",
    "periode_fr": "Session 2026 : inscriptions du 27 juillet 2026 au 9 août 2026, épreuves à partir du 15 août 2026",
    "periode_en": "2026 session: registration 27 July 2026 to 9 August 2026, exams from 15 August 2026",
    "annee_dates": 2026,
    "lien": "https://www.concours.dgefc.bj",
-   "lien_communique": "https://lanouvelletribune.info/2026/07/benin-un-concours-lance-pour-recruter-135-agents-des-eaux-forets-et-chasse/"
+   "lien_communique": "https://lanouvelletribune.info/2026/07/benin-un-concours-lance-pour-recruter-135-agents-des-eaux-forets-et-chasse/",
+   "fiche": {
+    "epr": [
+     "Épreuve physique, puis écrit une semaine plus tard.",
+     "A physical test, then a written exam a week later."
+    ],
+    "frais": [
+     "10 000 FCFA.",
+     "10,000 CFA francs."
+    ],
+    "court": true
+   }
   },
   {
    "nom": "Recrutement des Forces armées béninoises",
@@ -908,12 +1425,19 @@
     "BJ"
    ],
    "date_epreuves": "2026-03-07",
-   "texte_fr": "850 militaires du rang recrutés en 2026, dont 100 spécialistes sur titre. Seuls les candidats retenus après l'étude des dossiers passent les épreuves écrites, pratiques et l'entretien.",
-   "texte_en": "850 enlisted soldiers recruited in 2026, including 100 qualified specialists. Only candidates kept after the file review take the written and practical tests and the interview.",
+   "texte_fr": "850 militaires du rang recrutés en 2026, dont 100 spécialistes sur titre.",
+   "texte_en": "850 enlisted soldiers recruited in 2026, including 100 qualified specialists.",
    "periode_fr": "Session 2026 : épreuves à partir du 7 mars 2026",
    "periode_en": "2026 session: exams from 7 March 2026",
    "annee_dates": 2026,
-   "lien": "https://www.gouv.bj/article/3460/recrutement-militaire-2026-epreuves-concours-prevues-samedi-mars/"
+   "lien": "https://www.gouv.bj/article/3460/recrutement-militaire-2026-epreuves-concours-prevues-samedi-mars/",
+   "fiche": {
+    "epr": [
+     "Seuls les candidats retenus après l'étude des dossiers passent les épreuves écrites, pratiques et l'entretien.",
+     "Only candidates kept after the file review take the written and practical tests and the interview."
+    ],
+    "court": true
+   }
   },
   {
    "nom": "Concours directs de la fonction publique (Burkina Faso)",
@@ -925,13 +1449,24 @@
    "ouverture": "2026-05-11",
    "date_limite": "2026-05-20",
    "date_epreuves": "2026-07-04",
-   "texte_fr": "Les concours directs couvrent des dizaines de métiers, du CEP à la licence : 7 545 postes en 2026 pour plus de 2 millions de candidatures. Les dates données ici sont celles du niveau bac. Les épreuves en ligne ont commencé le 4 juillet et celles sur table le 15 juillet.",
-   "texte_en": "Direct exams cover dozens of jobs, from primary certificate to bachelor's level: 7,545 posts in 2026 for more than 2 million applications. The dates here are for baccalaureate level. Online tests began on 4 July and paper tests on 15 July.",
+   "texte_fr": "Les concours directs couvrent des dizaines de métiers, du CEP à la licence : 7 545 postes en 2026 pour plus de 2 millions de candidatures.",
+   "texte_en": "Direct exams cover dozens of jobs, from primary certificate to bachelor's level: 7,545 posts in 2026 for more than 2 million applications.",
    "periode_fr": "Session 2026 : inscriptions du 11 mai 2026 au 20 mai 2026, épreuves à partir du 4 juillet 2026",
    "periode_en": "2026 session: registration 11 May 2026 to 20 May 2026, exams from 4 July 2026",
    "annee_dates": 2026,
    "lien": "https://www.sidwaya.info/2026/07/06/concours-directs-2026-plus-de-2-millions-de-candidatures-pour-7-545-postes/",
-   "lien_communique": "https://www.laborpresse.net/concours-directs-niveau-bac-de-ladministration-publique-du-burkina-faso-inscription-en-ligne-du-11-au-20-mai-2026/"
+   "lien_communique": "https://www.laborpresse.net/concours-directs-niveau-bac-de-ladministration-publique-du-burkina-faso-inscription-en-ligne-du-11-au-20-mai-2026/",
+   "fiche": {
+    "savoir": [
+     "Les dates données ici sont celles du niveau bac.",
+     "The dates here are for baccalaureate level."
+    ],
+    "epr": [
+     "Les épreuves en ligne ont commencé le 4 juillet et celles sur table le 15 juillet.",
+     "Online tests began on 4 July and paper tests on 15 July."
+    ],
+    "court": true
+   }
   },
   {
    "nom": "Concours de l'ENA du Togo",
@@ -943,13 +1478,28 @@
    "ouverture": "2026-06-15",
    "date_limite": "2026-07-17",
    "date_epreuves": "2026-08-12",
-   "texte_fr": "110 places en 2026 dans les cycles II et III. Les candidats externes doivent avoir 30 ans au plus et les fonctionnaires 45 ans au plus. Épreuves à Lomé, Kara et Dapaong. Frais : 5 000 FCFA pour les externes.",
-   "texte_en": "110 places in 2026 in cycles II and III. External candidates must be 30 or under and civil servants 45 or under. Exams in Lomé, Kara and Dapaong. Fee: 5,000 CFA francs for external candidates.",
+   "texte_fr": "110 places en 2026 dans les cycles II et III.",
+   "texte_en": "110 places in 2026 in cycles II and III.",
    "periode_fr": "Session 2026 : inscriptions du 15 juin 2026 au 17 juillet 2026, épreuves à partir du 12 août 2026",
    "periode_en": "2026 session: registration 15 June 2026 to 17 July 2026, exams from 12 August 2026",
    "annee_dates": 2026,
    "lien": "https://www.fonctionpublique.gouv.tg",
-   "lien_communique": "https://www.emploitogo.info/concours-dentree-a-lena-cycles-ii-et-iii-promotion-2026-2029/"
+   "lien_communique": "https://www.emploitogo.info/concours-dentree-a-lena-cycles-ii-et-iii-promotion-2026-2029/",
+   "fiche": {
+    "cond": [
+     "Les candidats externes doivent avoir 30 ans au plus et les fonctionnaires 45 ans au plus.",
+     "External candidates must be 30 or under and civil servants 45 or under."
+    ],
+    "epr": [
+     "Épreuves à Lomé, Kara et Dapaong.",
+     "Exams in Lomé, Kara and Dapaong."
+    ],
+    "frais": [
+     "5 000 FCFA pour les externes.",
+     "5,000 CFA francs for external candidates."
+    ],
+    "court": true
+   }
   },
   {
    "nom": "Concours national des enseignants (Togo)",
@@ -960,13 +1510,24 @@
    ],
    "ouverture": "2026-01-05",
    "date_limite": "2026-03-06",
-   "texte_fr": "Recrutement de fonctionnaires enseignants togolais pour le préscolaire, le primaire et le secondaire général et technique. Les dossiers se déposent dans les directions régionales de l'éducation. Les épreuves ont eu lieu en avril 2026.",
-   "texte_en": "Recruitment of Togolese civil servant teachers for preschool, primary and general or technical secondary education. Files are submitted to the regional education offices. The exams were held in April 2026.",
+   "texte_fr": "Recrutement de fonctionnaires enseignants togolais pour le préscolaire, le primaire et le secondaire général et technique.",
+   "texte_en": "Recruitment of Togolese civil servant teachers for preschool, primary and general or technical secondary education.",
    "periode_fr": "Session 2026 : inscriptions du 5 janvier 2026 au 6 mars 2026",
    "periode_en": "2026 session: registration 5 January 2026 to 6 March 2026",
    "annee_dates": 2026,
    "lien": "https://www.fonctionpublique.gouv.tg",
-   "lien_communique": "https://www.emploitogo.info/concours-national-de-recrutement-de-fonctionnaires-enseignants-2026/"
+   "lien_communique": "https://www.emploitogo.info/concours-national-de-recrutement-de-fonctionnaires-enseignants-2026/",
+   "fiche": {
+    "dos": [
+     "Les dossiers se déposent dans les directions régionales de l'éducation.",
+     "Files are submitted to the regional education offices."
+    ],
+    "epr": [
+     "Les épreuves ont eu lieu en avril 2026.",
+     "The exams were held in April 2026."
+    ],
+    "court": true
+   }
   },
   {
    "nom": "Concours directs de la fonction publique (Mali)",
@@ -978,13 +1539,24 @@
    "ouverture": "2026-10-14",
    "date_limite": "2026-11-13",
    "date_epreuves": "2027-01-09",
-   "texte_fr": "1 122 postes ouverts, avec 15 % réservés aux personnes handicapées. Au 31 décembre 2026, il faut avoir au plus 43 ans pour la catégorie A, 38 ans pour la catégorie B et 35 ans pour la catégorie C. Épreuves du 9 au 24 janvier 2027 à Bamako et en région.",
-   "texte_en": "1,122 posts open, 15% of them reserved for people with disabilities. On 31 December 2026, candidates must be 43 or under for category A, 38 for category B and 35 for category C. Exams from 9 to 24 January 2027 in Bamako and the regions.",
+   "texte_fr": "1 122 postes ouverts, avec 15 % réservés aux personnes handicapées.",
+   "texte_en": "1,122 posts open, 15% of them reserved for people with disabilities.",
    "periode_fr": "Session 2026 : inscriptions du 14 octobre 2026 au 13 novembre 2026, épreuves à partir du 9 janvier 2027",
    "periode_en": "2026 session: registration 14 October 2026 to 13 November 2026, exams from 9 January 2027",
    "annee_dates": 2026,
    "lien": "https://cncfp.gouv.ml/calendrier-des-concours/",
-   "lien_communique": "https://www.malipages.com/concours-de-la-fonction-publique-2026-au-mali-1-122-postes-conditions-dossier-et-dates/"
+   "lien_communique": "https://www.malipages.com/concours-de-la-fonction-publique-2026-au-mali-1-122-postes-conditions-dossier-et-dates/",
+   "fiche": {
+    "cond": [
+     "Au 31 décembre 2026, il faut avoir au plus 43 ans pour la catégorie A, 38 ans pour la catégorie B et 35 ans pour la catégorie C.",
+     "On 31 December 2026, candidates must be 43 or under for category A, 38 for category B and 35 for category C."
+    ],
+    "epr": [
+     "Épreuves du 9 au 24 janvier 2027 à Bamako et en région.",
+     "Exams from 9 to 24 January 2027 in Bamako and the regions."
+    ],
+    "court": true
+   }
   },
   {
    "nom": "Guinée : 2 000 agents pour l'eau, l'assainissement et les hydrocarbures",
@@ -996,12 +1568,19 @@
    "ouverture": "2026-11-28",
    "date_limite": "2026-12-28",
    "date_epreuves": "2027-01-09",
-   "texte_fr": "Concours de recrutement d'agents contractuels de l'État guinéen. Les conditions et les pièces à fournir sont publiées par le ministère de la Fonction publique.",
-   "texte_en": "Recruitment exam for contract staff of the Guinean state. Conditions and required documents are published by the civil service ministry.",
+   "texte_fr": "Concours de recrutement d'agents contractuels de l'État guinéen.",
+   "texte_en": "Recruitment exam for contract staff of the Guinean state.",
    "periode_fr": "Session 2026 : inscriptions du 28 novembre 2026 au 28 décembre 2026, épreuves à partir du 9 janvier 2027",
    "periode_en": "2026 session: registration 28 November 2026 to 28 December 2026, exams from 9 January 2027",
    "annee_dates": 2026,
-   "lien": "https://guineenews.org/2026/09/19/guinee-le-calendrier-des-concours-dintegration-a-ladministration-publique-devoile/?noamp=mobile"
+   "lien": "https://guineenews.org/2026/09/19/guinee-le-calendrier-des-concours-dintegration-a-ladministration-publique-devoile/?noamp=mobile",
+   "fiche": {
+    "savoir": [
+     "Les conditions et les pièces à fournir sont publiées par le ministère de la Fonction publique.",
+     "Conditions and required documents are published by the civil service ministry."
+    ],
+    "court": true
+   }
   },
   {
    "nom": "Guinée : 200 greffiers et 100 magistrats",
@@ -1013,12 +1592,19 @@
    "ouverture": "2027-04-05",
    "date_limite": "2027-05-10",
    "date_epreuves": "2027-05-15",
-   "texte_fr": "Concours prévu dans le calendrier officiel des recrutements 2026-2027. Les conditions seront publiées à l'ouverture des inscriptions.",
-   "texte_en": "An exam planned in the official 2026-2027 recruitment calendar. Conditions will be published when registration opens.",
+   "texte_fr": "Concours prévu dans le calendrier officiel des recrutements 2026-2027.",
+   "texte_en": "An exam planned in the official 2026-2027 recruitment calendar.",
    "periode_fr": "Session 2027 : inscriptions du 5 avril 2027 au 10 mai 2027, épreuves à partir du 15 mai 2027",
    "periode_en": "2027 session: registration 5 April 2027 to 10 May 2027, exams from 15 May 2027",
    "annee_dates": 2027,
-   "lien": "https://guineenews.org/2026/09/19/guinee-le-calendrier-des-concours-dintegration-a-ladministration-publique-devoile/?noamp=mobile"
+   "lien": "https://guineenews.org/2026/09/19/guinee-le-calendrier-des-concours-dintegration-a-ladministration-publique-devoile/?noamp=mobile",
+   "fiche": {
+    "savoir": [
+     "Les conditions seront publiées à l'ouverture des inscriptions.",
+     "Conditions will be published when registration opens."
+    ],
+    "court": true
+   }
   },
   {
    "nom": "Guinée : 3 000 enseignants fonctionnaires",
@@ -1030,12 +1616,19 @@
    "ouverture": "2027-06-04",
    "date_limite": "2027-07-03",
    "date_epreuves": "2027-07-17",
-   "texte_fr": "Deuxième vague du plan de recrutement 2026-2027, après une première de 6 000 enseignants à l'automne 2026. Les conditions seront publiées à l'ouverture.",
-   "texte_en": "Second wave of the 2026-2027 recruitment plan, after a first one of 6,000 teachers in autumn 2026. Conditions will be published at opening.",
+   "texte_fr": "Deuxième vague du plan de recrutement 2026-2027, après une première de 6 000 enseignants à l'automne 2026.",
+   "texte_en": "Second wave of the 2026-2027 recruitment plan, after a first one of 6,000 teachers in autumn 2026.",
    "periode_fr": "Session 2027 : inscriptions du 4 juin 2027 au 3 juillet 2027, épreuves à partir du 17 juillet 2027",
    "periode_en": "2027 session: registration 4 June 2027 to 3 July 2027, exams from 17 July 2027",
    "annee_dates": 2027,
-   "lien": "https://guineenews.org/2026/09/19/guinee-le-calendrier-des-concours-dintegration-a-ladministration-publique-devoile/?noamp=mobile"
+   "lien": "https://guineenews.org/2026/09/19/guinee-le-calendrier-des-concours-dintegration-a-ladministration-publique-devoile/?noamp=mobile",
+   "fiche": {
+    "savoir": [
+     "Les conditions seront publiées à l'ouverture.",
+     "Conditions will be published at opening."
+    ],
+    "court": true
+   }
   },
   {
    "nom": "Guinée : 2 500 agents de santé fonctionnaires",
@@ -1047,12 +1640,19 @@
    "ouverture": "2027-09-01",
    "date_limite": "2027-10-02",
    "date_epreuves": "2027-10-17",
-   "texte_fr": "Deuxième vague de recrutement dans la santé, après 4 500 postes ouverts fin 2026. Les conditions seront publiées à l'ouverture.",
-   "texte_en": "Second health recruitment wave, after 4,500 posts opened in late 2026. Conditions will be published at opening.",
+   "texte_fr": "Deuxième vague de recrutement dans la santé, après 4 500 postes ouverts fin 2026.",
+   "texte_en": "Second health recruitment wave, after 4,500 posts opened in late 2026.",
    "periode_fr": "Session 2027 : inscriptions du 1er septembre 2027 au 2 octobre 2027, épreuves à partir du 17 octobre 2027",
    "periode_en": "2027 session: registration 1 September 2027 to 2 October 2027, exams from 17 October 2027",
    "annee_dates": 2027,
-   "lien": "https://guineenews.org/2026/09/19/guinee-le-calendrier-des-concours-dintegration-a-ladministration-publique-devoile/?noamp=mobile"
+   "lien": "https://guineenews.org/2026/09/19/guinee-le-calendrier-des-concours-dintegration-a-ladministration-publique-devoile/?noamp=mobile",
+   "fiche": {
+    "savoir": [
+     "Les conditions seront publiées à l'ouverture.",
+     "Conditions will be published at opening."
+    ],
+    "court": true
+   }
   },
   {
    "nom": "Concours de la Police nationale (Cameroun)",
@@ -1061,15 +1661,52 @@
    "pays": [
     "CM"
    ],
-   "date_limite": "2026-07-31",
+   "date_limite": "2026-08-21",
    "date_epreuves": "2026-09-12",
-   "texte_fr": "2 500 places en 2026, pour les 17 à 27 ans au 1er janvier : gardien de la paix avec le CEP, inspecteur avec le BEPC, officier avec le bac et commissaire avec la licence. Les écrits se sont étalés du 12 septembre au 3 octobre 2026.",
-   "texte_en": "2,500 places in 2026, for people aged 17 to 27 on 1 January: constable with the primary certificate, inspector with the BEPC, officer with the baccalaureate and superintendent with a bachelor's. Written papers ran from 12 September to 3 October 2026.",
-   "periode_fr": "Session 2026 : inscriptions jusqu'au 31 juillet 2026, épreuves à partir du 12 septembre 2026",
-   "periode_en": "2026 session: registration until 31 July 2026, exams from 12 September 2026",
+   "texte_fr": "La Sûreté nationale recrute à quatre niveaux, du CEP à la licence : 2 500 places en 2026, par voie directe ou spéciale.",
+   "texte_en": "Cameroon's police recruit at four levels, from primary certificate to bachelor's degree: 2,500 places in 2026, by direct or special exam.",
+   "periode_fr": "Session 2026 : inscriptions prolongées au 14 août (commissaires, officiers) et au 21 août 2026 (inspecteurs, gardiens), épreuves à partir du 12 septembre 2026",
+   "periode_en": "2026 session: registration extended to 14 August (superintendents, officers) and 21 August 2026 (inspectors, constables), exams from 12 September 2026",
    "annee_dates": 2026,
    "lien": "https://www.concours-dgsn.cm",
-   "lien_communique": "https://infospratiques.cm/?p=465"
+   "lien_communique": "https://infospratiques.cm/?p=465",
+   "fiche": {
+    "cond": [
+     "Être camerounais.\nGardien de la paix : CEP, de 17 à 27 ans.\nInspecteur : BEPC, de 17 à 28 ans.\nOfficier : bac, de 17 à 30 ans.\nCommissaire : licence, de 17 à 30 ans.\nÂges au 1er janvier 2026.\nTaille minimale de 1,68 m (hommes) et 1,60 m (femmes) pour les gardiens et inspecteurs, 1,65 m et 1,58 m pour les officiers et commissaires.",
+     "Be Cameroonian.\nConstable: CEP, aged 17 to 27.\nInspector: BEPC, aged 17 to 28.\nOfficer: bac, aged 17 to 30.\nSuperintendent: bachelor's, aged 17 to 30.\nAges on 1 January 2026.\nMinimum height 1.68 m (men) and 1.60 m (women) for constables and inspectors, 1.65 m and 1.58 m for officers and superintendents."
+    ],
+    "epr": [
+     "Écrit d'abord : à Yaoundé pour les commissaires et officiers, dans les chefs-lieux de région pour les autres. Puis visite médicale, épreuves physiques et enquête de moralité.",
+     "Written papers first: in Yaoundé for superintendents and officers, in regional capitals for the others. Then a medical check, physical tests and a background check."
+    ],
+    "dos": [
+     "Demande manuscrite timbrée, fiche d'inscription, photos, actes de naissance et diplôme certifiés, casier judiciaire de moins de trois mois, certificat médical, certificat de toise et reçu de paiement. Un dossier incomplet est rejeté.",
+     "Stamped handwritten request, registration form, photos, certified birth certificate and diploma, criminal record under three months old, medical certificate, height certificate and payment receipt. Incomplete files are rejected."
+    ],
+    "frais": [
+     "16 000 FCFA pour gardien et inspecteur, 21 000 FCFA pour officier et commissaire en 2026.",
+     "16,000 CFA francs for constable and inspector, 21,000 CFA francs for officer and superintendent in 2026."
+    ],
+    "src": [
+     [
+      "Plateforme officielle",
+      "https://www.concours-dgsn.cm"
+     ],
+     [
+      "Cameroon Tribune, communiqué",
+      "https://cameroon-tribune.cm/article.html/77718/fr.html/details_2"
+     ],
+     [
+      "Digital Business Africa, frais et délais",
+      "https://www.digitalbusiness.africa/cameroun-concours-de-la-police-2026-plus-que-trois-jours-pour-postuler-sur-www-concours-dgsn-cm/"
+     ],
+     [
+      "Cameroon Desks, âges et tailles",
+      "https://www.cameroondesks.com/2024/12/concours-police-cameroun-10-choses-a-savoir-avant-de-composer-sty.html"
+     ]
+    ],
+    "le": "2026-12-28"
+   }
   },
   {
    "nom": "Concours des douanes et des impôts, MINFOPRA (Cameroun)",
@@ -1080,13 +1717,28 @@
    ],
    "date_limite": "2026-06-26",
    "date_epreuves": "2026-07-11",
-   "texte_fr": "100 places en 2026 : contrôleurs adjoints et brigadiers avec le BEPC ou le CAP, commis et préposés avec le CEP. Il faut avoir de 17 à 29 ans au 1er janvier. Dossier en ligne ou dans une délégation régionale du MINFOPRA. Frais : 20 000 FCFA.",
-   "texte_en": "100 places in 2026: assistant controllers and brigadiers with the BEPC or CAP, clerks and officers with the primary certificate. Candidates must be aged 17 to 29 on 1 January. Apply online or at a MINFOPRA regional office. Fee: 20,000 CFA francs.",
+   "texte_fr": "100 places en 2026 : contrôleurs adjoints et brigadiers avec le BEPC ou le CAP, commis et préposés avec le CEP.",
+   "texte_en": "100 places in 2026: assistant controllers and brigadiers with the BEPC or CAP, clerks and officers with the primary certificate.",
    "periode_fr": "Session 2026 : inscriptions jusqu'au 26 juin 2026, épreuves à partir du 11 juillet 2026",
    "periode_en": "2026 session: registration until 26 June 2026, exams from 11 July 2026",
    "annee_dates": 2026,
    "lien": "https://concoursonline.minfopra.gov.cm",
-   "lien_communique": "https://www.cameroondesks.com/2026/06/concours-douanes-et-impots-cameroun-20.html"
+   "lien_communique": "https://www.cameroondesks.com/2026/06/concours-douanes-et-impots-cameroun-20.html",
+   "fiche": {
+    "cond": [
+     "Il faut avoir de 17 à 29 ans au 1er janvier.",
+     "Candidates must be aged 17 to 29 on 1 January."
+    ],
+    "dos": [
+     "Dossier en ligne ou dans une délégation régionale du MINFOPRA.",
+     "Apply online or at a MINFOPRA regional office."
+    ],
+    "frais": [
+     "20 000 FCFA.",
+     "20,000 CFA francs."
+    ],
+    "court": true
+   }
   },
   {
    "nom": "Concours des ENIEG, instituteurs (Cameroun)",
@@ -1097,12 +1749,19 @@
    ],
    "date_limite": "2026-07-06",
    "date_epreuves": "2026-07-28",
-   "texte_fr": "Les écoles normales d'instituteurs de l'enseignement général ont ouvert 5 040 places en 2026, dans toutes les régions, pour les 17 à 32 ans. La formation dure deux ans.",
-   "texte_en": "The general education teacher training colleges opened 5,040 places in 2026, in every region, for people aged 17 to 32. Training lasts two years.",
+   "texte_fr": "Les écoles normales d'instituteurs de l'enseignement général ont ouvert 5 040 places en 2026, dans toutes les régions, pour les 17 à 32 ans.",
+   "texte_en": "The general education teacher training colleges opened 5,040 places in 2026, in every region, for people aged 17 to 32.",
    "periode_fr": "Session 2026 : inscriptions jusqu'au 6 juillet 2026, épreuves à partir du 28 juillet 2026",
    "periode_en": "2026 session: registration until 6 July 2026, exams from 28 July 2026",
    "annee_dates": 2026,
-   "lien": "https://kamerpower.com/fr/events/dates-enieg-concours-ecoles-normales-dinstituteurs-de-lenseignement-general/"
+   "lien": "https://kamerpower.com/fr/events/dates-enieg-concours-ecoles-normales-dinstituteurs-de-lenseignement-general/",
+   "fiche": {
+    "savoir": [
+     "La formation dure deux ans.",
+     "Training lasts two years."
+    ],
+    "court": true
+   }
   },
   {
    "nom": "Examen d'aptitude au stage d'avocat (Cameroun)",
@@ -1113,12 +1772,23 @@
    ],
    "date_limite": "2026-03-16",
    "date_epreuves": "2026-04-18",
-   "texte_fr": "La porte d'entrée du barreau pour les Camerounais titulaires d'une licence en droit et âgés d'au moins 21 ans. Le dossier se dépose à l'Ordre des avocats. Frais : 10 000 FCFA.",
-   "texte_en": "The gateway to the bar for Cameroonians holding a law bachelor's and aged at least 21. Files go to the Bar Association. Fee: 10,000 CFA francs.",
+   "texte_fr": "La porte d'entrée du barreau pour les Camerounais titulaires d'une licence en droit et âgés d'au moins 21 ans.",
+   "texte_en": "The gateway to the bar for Cameroonians holding a law bachelor's and aged at least 21.",
    "periode_fr": "Session 2026 : inscriptions jusqu'au 16 mars 2026, épreuves à partir du 18 avril 2026",
    "periode_en": "2026 session: registration until 16 March 2026, exams from 18 April 2026",
    "annee_dates": 2026,
-   "lien": "https://kamerpower.com/fr/events/examen-daptitude-au-stage-avocat-cameroun/"
+   "lien": "https://kamerpower.com/fr/events/examen-daptitude-au-stage-avocat-cameroun/",
+   "fiche": {
+    "dos": [
+     "Le dossier se dépose à l'Ordre des avocats.",
+     "Files go to the Bar Association."
+    ],
+    "frais": [
+     "10 000 FCFA.",
+     "10,000 CFA francs."
+    ],
+    "court": true
+   }
   },
   {
    "nom": "Concours de l'ESIGN, génie numérique (Sangmélima)",
@@ -1131,13 +1801,20 @@
    "ouverture": "2026-09-22",
    "date_limite": "2026-10-07",
    "date_epreuves": "2026-10-10",
-   "texte_fr": "L'École supérieure de génie numérique recrute en première année du cycle ingénieur avec un bac scientifique ou technique. L'avis pour les candidats congolais fixe l'âge maximum à 22 ans au 31 décembre et les frais à 25 000 FCFA.",
-   "texte_en": "The School of Digital Engineering recruits into the first year of its engineering degree with a science or technical baccalaureate. The notice for Congolese candidates sets a maximum age of 22 on 31 December and a fee of 25,000 CFA francs.",
+   "texte_fr": "L'École supérieure de génie numérique recrute en première année du cycle ingénieur avec un bac scientifique ou technique.",
+   "texte_en": "The School of Digital Engineering recruits into the first year of its engineering degree with a science or technical baccalaureate.",
    "periode_fr": "Session 2026 : inscriptions du 22 septembre 2026 au 7 octobre 2026, épreuves à partir du 10 octobre 2026",
    "periode_en": "2026 session: registration 22 September 2026 to 7 October 2026, exams from 10 October 2026",
    "annee_dates": 2026,
    "lien": "https://www.esign.cm",
-   "lien_communique": "https://www.guindima.sn/concours/detail/concours-dentree-en-1ere-annee-du-cycle-dingenieur-de-lecole-superieure-de-genie-numerique-esign-de-sangmelima-session-2026/"
+   "lien_communique": "https://www.guindima.sn/concours/detail/concours-dentree-en-1ere-annee-du-cycle-dingenieur-de-lecole-superieure-de-genie-numerique-esign-de-sangmelima-session-2026/",
+   "fiche": {
+    "cond": [
+     "L'avis pour les candidats congolais fixe l'âge maximum à 22 ans au 31 décembre et les frais à 25 000 FCFA.",
+     "The notice for Congolese candidates sets a maximum age of 22 on 31 December and a fee of 25,000 CFA francs."
+    ],
+    "court": true
+   }
   },
   {
    "nom": "Concours de l'Institut international des assurances (IIA, Yaoundé)",
@@ -1145,12 +1822,23 @@
    "type": "ecole",
    "date_limite": "2026-06-23",
    "date_epreuves": "2026-07-07",
-   "texte_fr": "Master professionnel en assurances, ouvert aux ressortissants des États membres de la CIMA, avec une licence et un an d'expérience, une maîtrise ou un master 1. La candidature est présentée par l'État d'origine. Frais : 15 000 FCFA.",
-   "texte_en": "Professional master's in insurance, open to nationals of CIMA member states with a bachelor's and one year of experience, or a four-year degree. Applications are put forward by the home country. Fee: 15,000 CFA francs.",
+   "texte_fr": "Master professionnel en assurances, ouvert aux ressortissants des États membres de la CIMA, avec une licence et un an d'expérience, une maîtrise ou un master 1.",
+   "texte_en": "Professional master's in insurance, open to nationals of CIMA member states with a bachelor's and one year of experience, or a four-year degree.",
    "periode_fr": "Session 2026 : inscriptions jusqu'au 23 juin 2026, épreuves à partir du 7 juillet 2026",
    "periode_en": "2026 session: registration until 23 June 2026, exams from 7 July 2026",
    "annee_dates": 2026,
-   "lien": "https://kamerpower.com/fr/events/date-concours-iia-cameroun-yaounde/"
+   "lien": "https://kamerpower.com/fr/events/date-concours-iia-cameroun-yaounde/",
+   "fiche": {
+    "savoir": [
+     "La candidature est présentée par l'État d'origine.",
+     "Applications are put forward by the home country."
+    ],
+    "frais": [
+     "15 000 FCFA.",
+     "15,000 CFA francs."
+    ],
+    "court": true
+   }
   },
   {
    "nom": "Concours de l'École nationale de police (Tchad)",
@@ -1160,12 +1848,19 @@
     "TD"
    ],
    "date_epreuves": "2026-02-14",
-   "texte_fr": "Recrutement d'élèves gardiens de la paix dans toutes les provinces, avec des épreuves de rédaction, de mathématiques et de dictée. Plus de 20 000 candidats rien qu'à N'Djamena en 2026.",
-   "texte_en": "Recruitment of trainee constables in every province, with essay, mathematics and dictation papers. More than 20,000 candidates in N'Djamena alone in 2026.",
+   "texte_fr": "Recrutement d'élèves gardiens de la paix dans toutes les provinces, avec des épreuves de rédaction, de mathématiques et de dictée.",
+   "texte_en": "Recruitment of trainee constables in every province, with essay, mathematics and dictation papers.",
    "periode_fr": "Session 2026 : épreuves à partir du 14 février 2026",
    "periode_en": "2026 session: exams from 14 February 2026",
    "annee_dates": 2026,
-   "lien": "https://tchadinfos.com/2026/02/14/securite-les-epreuves-ecrites-du-concours-de-recrutement-des-gardiens-de-la-paix-se-tiennent-sur-lensemble-du-territoire/"
+   "lien": "https://tchadinfos.com/2026/02/14/securite-les-epreuves-ecrites-du-concours-de-recrutement-des-gardiens-de-la-paix-se-tiennent-sur-lensemble-du-territoire/",
+   "fiche": {
+    "savoir": [
+     "Plus de 20 000 candidats rien qu'à N'Djamena en 2026.",
+     "More than 20,000 candidates in N'Djamena alone in 2026."
+    ],
+    "court": true
+   }
   },
   {
    "nom": "Concours du Prytanée militaire (Gabon)",
@@ -1192,12 +1887,23 @@
     "GA"
    ],
    "date_epreuves": "2026-11-21",
-   "texte_fr": "Entrée dans les centres publics de formation et d'enseignement professionnels. Questionnaires de mathématiques, de français et de culture générale. 5 880 candidats étaient attendus en 2026.",
-   "texte_en": "Entry to public vocational training centres. Multiple-choice papers in mathematics, French and general knowledge. 5,880 candidates were expected in 2026.",
+   "texte_fr": "Entrée dans les centres publics de formation et d'enseignement professionnels.",
+   "texte_en": "Entry to public vocational training centres.",
    "periode_fr": "Session 2026 : épreuves à partir du 21 novembre 2026",
    "periode_en": "2026 session: exams from 21 November 2026",
    "annee_dates": 2026,
-   "lien": "https://www.gabonreview.com/formation-professionnelle-5-880-candidats-attendus-au-concours-du-21-novembre/"
+   "lien": "https://www.gabonreview.com/formation-professionnelle-5-880-candidats-attendus-au-concours-du-21-novembre/",
+   "fiche": {
+    "epr": [
+     "Questionnaires de mathématiques, de français et de culture générale.",
+     "Multiple-choice papers in mathematics, French and general knowledge."
+    ],
+    "savoir": [
+     "5 880 candidats étaient attendus en 2026.",
+     "5,880 candidates were expected in 2026."
+    ],
+    "court": true
+   }
   },
   {
    "nom": "Concours de l'ENA (République démocratique du Congo)",
@@ -1209,12 +1915,23 @@
    "ouverture": "2026-09-15",
    "date_limite": "2026-09-29",
    "date_epreuves": "2026-12-06",
-   "texte_fr": "100 places pour la 11e promotion, avec un diplôme de niveau bac+5 et 35 ans au plus. Les candidatures se font en ligne et sans frais, puis viennent l'écrit et l'oral. 18 604 candidatures en 2026.",
-   "texte_en": "100 places for the 11th intake, with a five-year university degree and an age of 35 or under. Applications are online and free, followed by written and oral exams. 18,604 applications in 2026.",
+   "texte_fr": "100 places pour la 11e promotion, avec un diplôme de niveau bac+5 et 35 ans au plus.",
+   "texte_en": "100 places for the 11th intake, with a five-year university degree and an age of 35 or under.",
    "periode_fr": "Session 2026 : inscriptions du 15 septembre 2026 au 29 septembre 2026, épreuves à partir du 6 décembre 2026",
    "periode_en": "2026 session: registration 15 September 2026 to 29 September 2026, exams from 6 December 2026",
    "annee_dates": 2026,
-   "lien": "https://actualite.cd/2026/09/16/rdc-ena-le-recrutement-pour-la-11e-promotion-lance-le-vpm-de-la-fonction-publique-promet"
+   "lien": "https://actualite.cd/2026/09/16/rdc-ena-le-recrutement-pour-la-11e-promotion-lance-le-vpm-de-la-fonction-publique-promet",
+   "fiche": {
+    "epr": [
+     "Les candidatures se font en ligne et sans frais, puis viennent l'écrit et l'oral.",
+     "Applications are online and free, followed by written and oral exams."
+    ],
+    "savoir": [
+     "18 604 candidatures en 2026.",
+     "18,604 applications in 2026."
+    ],
+    "court": true
+   }
   },
   {
    "nom": "Concours de l'École nationale de la magistrature et des greffes (Madagascar)",
@@ -1224,12 +1941,19 @@
     "MG"
    ],
    "date_epreuves": "2026-09-01",
-   "texte_fr": "L'ENMG forme les magistrats et les greffiers malgaches. L'écrit de la 21e promotion de la filière judiciaire a eu lieu du 1er au 4 septembre 2026, et 133 candidats ont été déclarés admissibles.",
-   "texte_en": "ENMG trains Madagascar's magistrates and court clerks. Written papers for the 21st judicial intake ran from 1 to 4 September 2026, and 133 candidates were shortlisted.",
+   "texte_fr": "L'ENMG forme les magistrats et les greffiers malgaches.",
+   "texte_en": "ENMG trains Madagascar's magistrates and court clerks.",
    "periode_fr": "Session 2026 : épreuves à partir du 1er septembre 2026",
    "periode_en": "2026 session: exams from 1 September 2026",
    "annee_dates": 2026,
-   "lien": "https://fr.allafrica.com/stories/202610310062.html"
+   "lien": "https://fr.allafrica.com/stories/202610310062.html",
+   "fiche": {
+    "epr": [
+     "L'écrit de la 21e promotion de la filière judiciaire a eu lieu du 1er au 4 septembre 2026, et 133 candidats ont été déclarés admissibles.",
+     "Written papers for the 21st judicial intake ran from 1 to 4 September 2026, and 133 candidates were shortlisted."
+    ],
+    "court": true
+   }
   },
   {
    "nom": "Concours de la Police nationale (Madagascar)",
@@ -1238,12 +1962,19 @@
    "pays": [
     "MG"
    ],
-   "texte_fr": "1 000 places en 2026 : 850 agents, 100 inspecteurs, 30 officiers et 20 commissaires, pour 18 242 candidats. Les dates de la prochaine session ne sont pas connues.",
-   "texte_en": "1,000 places in 2026: 850 constables, 100 inspectors, 30 officers and 20 superintendents, for 18,242 candidates. The dates of the next session are not known.",
+   "texte_fr": "1 000 places en 2026 : 850 agents, 100 inspecteurs, 30 officiers et 20 commissaires, pour 18 242 candidats.",
+   "texte_en": "1,000 places in 2026: 850 constables, 100 inspectors, 30 officers and 20 superintendents, for 18,242 candidates.",
    "periode_fr": "Session 2026 en fin d'année",
    "periode_en": "2026 session late in the year",
    "annee_dates": 2026,
-   "lien": "https://fr.allafrica.com/stories/202610100041.html"
+   "lien": "https://fr.allafrica.com/stories/202610100041.html",
+   "fiche": {
+    "savoir": [
+     "Les dates de la prochaine session ne sont pas connues.",
+     "The dates of the next session are not known."
+    ],
+    "court": true
+   }
   },
   {
    "nom": "Concours de l'EAMAC, aviation civile et météorologie (Niamey)",
@@ -1252,25 +1983,39 @@
    "ouverture": "2026-03-09",
    "date_limite": "2026-03-27",
    "date_epreuves": "2026-05-20",
-   "texte_fr": "L'école de l'ASECNA forme des techniciens après le bac et des ingénieurs ou des contrôleurs après un bac+2 scientifique. Pour le cycle ingénieur 2026, les candidats externes devaient avoir moins de 27 ans au 31 décembre 2025.",
-   "texte_en": "ASECNA's school trains technicians after the baccalaureate and engineers or controllers after two years of science study. For the 2026 engineering cycle, external candidates had to be under 27 on 31 December 2025.",
+   "texte_fr": "L'école de l'ASECNA forme des techniciens après le bac et des ingénieurs ou des contrôleurs après un bac+2 scientifique.",
+   "texte_en": "ASECNA's school trains technicians after the baccalaureate and engineers or controllers after two years of science study.",
    "periode_fr": "Session 2026 : inscriptions du 9 mars 2026 au 27 mars 2026, épreuves à partir du 20 mai 2026",
    "periode_en": "2026 session: registration 9 March 2026 to 27 March 2026, exams from 20 May 2026",
    "annee_dates": 2026,
    "lien": "https://www.eamac.ne",
-   "lien_communique": "https://www.guindima.sn/concours/detail/eamac-2026-cycle-ingenieur-niveau-bac2/"
+   "lien_communique": "https://www.guindima.sn/concours/detail/eamac-2026-cycle-ingenieur-niveau-bac2/",
+   "fiche": {
+    "cond": [
+     "Pour le cycle ingénieur 2026, les candidats externes devaient avoir moins de 27 ans au 31 décembre 2025.",
+     "For the 2026 engineering cycle, external candidates had to be under 27 on 31 December 2025."
+    ],
+    "court": true
+   }
   },
   {
    "nom": "Concours de l'EAMAU, architecture et urbanisme (Lomé)",
    "nom_en": "EAMAU architecture and town planning exam (Lomé)",
    "type": "ecole",
    "date_epreuves": "2026-05-12",
-   "texte_fr": "L'École africaine des métiers de l'architecture et de l'urbanisme recrute dans ses États membres, avec des épreuves organisées dans chaque pays. En 2026, elles ont eu lieu à la mi-mai.",
-   "texte_en": "The African School of Architecture and Town Planning recruits in its member states, with exams held in each country. In 2026 they took place in mid-May.",
+   "texte_fr": "L'École africaine des métiers de l'architecture et de l'urbanisme recrute dans ses États membres, avec des épreuves organisées dans chaque pays.",
+   "texte_en": "The African School of Architecture and Town Planning recruits in its member states, with exams held in each country.",
    "periode_fr": "Session 2026 : épreuves à partir du 12 mai 2026",
    "periode_en": "2026 session: exams from 12 May 2026",
    "annee_dates": 2026,
-   "lien": "https://www.gabonreview.com/eamau-2026-les-12-et-13-mai-cap-sur-lome-pour-les-futurs-architectes-et-urbanistes/"
+   "lien": "https://www.gabonreview.com/eamau-2026-les-12-et-13-mai-cap-sur-lome-pour-les-futurs-architectes-et-urbanistes/",
+   "fiche": {
+    "savoir": [
+     "En 2026, elles ont eu lieu à la mi-mai.",
+     "In 2026 they took place in mid-May."
+    ],
+    "court": true
+   }
   },
   {
    "nom": "Concours de l'ESSAL, école du service de santé des armées de Lomé",
@@ -1281,12 +2026,23 @@
    ],
    "date_limite": "2026-02-12",
    "date_epreuves": "2026-02-14",
-   "texte_fr": "Études de médecine sous statut militaire à Lomé. L'avis camerounais de 2026 visait des candidats de 18 à 21 ans au 31 décembre, avec une présélection écrite puis des épreuves le 15 mai à Yaoundé. D'autres pays organisent leur propre présélection.",
-   "texte_en": "Medical studies under military status in Lomé. The 2026 Cameroonian notice was for candidates aged 18 to 21 on 31 December, with a written shortlisting test then exams on 15 May in Yaoundé. Other countries run their own shortlisting.",
+   "texte_fr": "Études de médecine sous statut militaire à Lomé.",
+   "texte_en": "Medical studies under military status in Lomé.",
    "periode_fr": "Session 2026 : inscriptions jusqu'au 12 février 2026, épreuves à partir du 14 février 2026",
    "periode_en": "2026 session: registration until 12 February 2026, exams from 14 February 2026",
    "annee_dates": 2026,
-   "lien": "https://kamerpower.com/fr/events/dates-essal-ecole-service-de-sante-des-armees-lome/"
+   "lien": "https://kamerpower.com/fr/events/dates-essal-ecole-service-de-sante-des-armees-lome/",
+   "fiche": {
+    "cond": [
+     "L'avis camerounais de 2026 visait des candidats de 18 à 21 ans au 31 décembre, avec une présélection écrite puis des épreuves le 15 mai à Yaoundé.",
+     "The 2026 Cameroonian notice was for candidates aged 18 to 21 on 31 December, with a written shortlisting test then exams on 15 May in Yaoundé."
+    ],
+    "savoir": [
+     "D'autres pays organisent leur propre présélection.",
+     "Other countries run their own shortlisting."
+    ],
+    "court": true
+   }
   },
   {
    "nom": "Nigerian Defence Academy (NDA), 79e promotion",
@@ -1297,13 +2053,42 @@
    ],
    "ouverture": "2026-11-23",
    "date_limite": "2027-04-30",
-   "texte_fr": "Diplôme universitaire et formation d'officier pour les Nigérians. Il faut choisir la NDA en premier vœu au JAMB et obtenir au moins 180 à l'UTME, ou 210 pour l'ingénierie. Un test de sélection suit. Frais : 7 100 nairas.",
-   "texte_en": "A university degree and officer training for Nigerians. Candidates must pick NDA as first choice at JAMB and score at least 180 in the UTME, or 210 for engineering. A screening test follows. Fee: 7,100 naira.",
+   "texte_fr": "Cinq ans de formation pour devenir officier des forces armées nigérianes, avec un diplôme universitaire à la clé. L'État prend en charge la formation des élèves.",
+   "texte_en": "Five years of training to become an officer in Nigeria's armed forces, with a university degree at the end. The state covers the cadets' training costs.",
    "periode_fr": "Session 2027 : inscriptions du 23 novembre 2026 au 30 avril 2027",
    "periode_en": "2027 session: registration 23 November 2026 to 30 April 2027",
    "annee_dates": 2027,
    "lien": "https://www.nda.edu.ng",
-   "lien_communique": "https://www.legit.ng/nigeria/1743026-nda-opens-20262027-admission-portal-79-regular-how-apply/"
+   "lien_communique": "https://www.legit.ng/nigeria/1743026-nda-opens-20262027-admission-portal-79-regular-how-apply/",
+   "fiche": {
+    "cond": [
+     "Être nigérian, choisir la NDA en premier vœu au JAMB et obtenir au moins 180 à l'UTME, ou 210 pour l'ingénierie. Les certificats du secondaire doivent avoir cinq ans au plus.",
+     "Be Nigerian, choose NDA as first choice in JAMB and score at least 180 in the UTME, or 210 for engineering. School certificates must be five years old at most."
+    ],
+    "epr": [
+     "Test de sélection annoncé pour juin 2027, puis passage devant la commission de sélection des forces armées.",
+     "Screening test announced for June 2027, then the Armed Forces Selection Board."
+    ],
+    "dos": [
+     "Formulaire de dépôt, carte du test, relevé du JAMB, résultats SSCE ou NECO, numéro NIN et deux photos format carte postale.",
+     "Acknowledgement form, screening card, JAMB result slip, SSCE or NECO results, NIN and two postcard-size photos."
+    ],
+    "frais": [
+     "7 100 nairas, à payer par Remita depuis le portail officiel.",
+     "7,100 naira, paid through Remita from the official portal."
+    ],
+    "src": [
+     [
+      "Nigerian Defence Academy",
+      "https://www.nda.edu.ng"
+     ],
+     [
+      "Legit.ng",
+      "https://www.legit.ng/nigeria/1743026-nda-opens-20262027-admission-portal-79-regular-how-apply/"
+     ]
+    ],
+    "le": "2026-12-28"
+   }
   },
   {
    "nom": "Examen d'entrée en droit de l'Université Makerere (Ouganda)",
@@ -1313,12 +2098,23 @@
     "UG"
    ],
    "date_epreuves": "2026-04-18",
-   "texte_fr": "Obligatoire pour entrer en licence de droit à Makerere, avec un A-level, un diplôme ou une licence. Les candidats internationaux sont acceptés. Frais : 110 000 shillings pour l'Afrique de l'Est, 75 dollars pour les autres.",
-   "texte_en": "Required to enter the Bachelor of Laws at Makerere, with A-levels, a diploma or a degree. International candidates are accepted. Fee: 110,000 shillings for East Africans, 75 dollars for others.",
+   "texte_fr": "Obligatoire pour entrer en licence de droit à Makerere, avec un A-level, un diplôme ou une licence.",
+   "texte_en": "Required to enter the Bachelor of Laws at Makerere, with A-levels, a diploma or a degree.",
    "periode_fr": "Session 2026 : épreuves à partir du 18 avril 2026",
    "periode_en": "2026 session: exams from 18 April 2026",
    "annee_dates": 2026,
-   "lien": "https://law.mak.ac.ug/pre-entry-examination-for-admission-to-the-bachelor-of-laws-for-2026-2027-ay/"
+   "lien": "https://law.mak.ac.ug/pre-entry-examination-for-admission-to-the-bachelor-of-laws-for-2026-2027-ay/",
+   "fiche": {
+    "cond": [
+     "Les candidats internationaux sont acceptés.",
+     "International candidates are accepted."
+    ],
+    "frais": [
+     "110 000 shillings pour l'Afrique de l'Est, 75 dollars pour les autres.",
+     "110,000 shillings for East Africans, 75 dollars for others."
+    ],
+    "court": true
+   }
   },
   {
    "nom": "Examen Mature Age de l'Université Makerere (Ouganda)",
@@ -1329,12 +2125,19 @@
    ],
    "date_limite": "2025-11-30",
    "date_epreuves": "2025-12-13",
-   "texte_fr": "Une seconde chance d'entrer à l'université sans le niveau scolaire habituel, pour les personnes d'au moins 25 ans, y compris les candidats internationaux. Frais : 210 000 shillings pour l'Afrique de l'Est, 75 dollars pour les autres.",
-   "texte_en": "A second chance to enter university without the usual school results, for people aged at least 25, including international candidates. Fee: 210,000 shillings for East Africans, 75 dollars for others.",
+   "texte_fr": "Une seconde chance d'entrer à l'université sans le niveau scolaire habituel, pour les personnes d'au moins 25 ans, y compris les candidats internationaux.",
+   "texte_en": "A second chance to enter university without the usual school results, for people aged at least 25, including international candidates.",
    "periode_fr": "Session 2025 : inscriptions jusqu'au 30 novembre 2025, épreuves à partir du 13 décembre 2025",
    "periode_en": "2025 session: registration until 30 November 2025, exams from 13 December 2025",
    "annee_dates": 2025,
-   "lien": "https://news.mak.ac.ug/2025/10/advert-mature-age-entry-scheme-examinations-2026-2027/"
+   "lien": "https://news.mak.ac.ug/2025/10/advert-mature-age-entry-scheme-examinations-2026-2027/",
+   "fiche": {
+    "frais": [
+     "210 000 shillings pour l'Afrique de l'Est, 75 dollars pour les autres.",
+     "210,000 shillings for East Africans, 75 dollars for others."
+    ],
+    "court": true
+   }
   },
   {
    "nom": "National Benchmark Tests (NBT, Afrique du Sud)",
@@ -1343,13 +2146,20 @@
    "pays": [
     "ZA"
    ],
-   "texte_fr": "Tests demandés par plusieurs universités sud-africaines, dont l'UCT, en plus des notes du secondaire. Plusieurs dates sont proposées chaque année, à réserver en ligne.",
-   "texte_en": "Tests required by several South African universities, including UCT, on top of school results. Several dates are offered each year, to be booked online.",
+   "texte_fr": "Tests demandés par plusieurs universités sud-africaines, dont l'UCT, en plus des notes du secondaire.",
+   "texte_en": "Tests required by several South African universities, including UCT, on top of school results.",
    "periode_fr": "Pour la rentrée 2027 : de mai 2026 au 9 janvier 2027",
    "periode_en": "For the 2027 intake: May 2026 to 9 January 2027",
    "annee_dates": 2027,
    "lien": "https://nbt.uct.ac.za/node/176",
-   "lien_communique": "https://nbt.uct.ac.za/sites/default/files/Updated%20test%20venues%2022052026_3.pdf"
+   "lien_communique": "https://nbt.uct.ac.za/sites/default/files/Updated%20test%20venues%2022052026_3.pdf",
+   "fiche": {
+    "savoir": [
+     "Plusieurs dates sont proposées chaque année, à réserver en ligne.",
+     "Several dates are offered each year, to be booked online."
+    ],
+    "court": true
+   }
   },
   {
    "nom": "Concours de dissertation de la SADC pour les lycées 2027",
@@ -1374,13 +2184,20 @@
     "ZW"
    ],
    "date_limite": "2027-03-31",
-   "texte_fr": "Pour les élèves du secondaire des pays de la SADC. Les trois premiers de la région gagnent 1 500, 1 000 et 750 dollars, et des prix nationaux de 500, 300 et 200 dollars sont aussi prévus.",
-   "texte_en": "For secondary school pupils in SADC countries. The top three in the region win US$1,500, 1,000 and 750, and there are national prizes of US$500, 300 and 200.",
+   "texte_fr": "Pour les élèves du secondaire des pays de la SADC.",
+   "texte_en": "For secondary school pupils in SADC countries.",
    "periode_fr": "Session 2027 : inscriptions jusqu'au 31 mars 2027",
    "periode_en": "2027 session: registration until 31 March 2027",
    "annee_dates": 2027,
    "lien": "https://www.sadc.int/latest-news/call-entries-2027-sadc-secondary-school-essay-competition",
-   "lien_communique": "https://www.sadc.int/latest-news/call-entries-2027-sadc-secondary-school-essay-competition"
+   "lien_communique": "https://www.sadc.int/latest-news/call-entries-2027-sadc-secondary-school-essay-competition",
+   "fiche": {
+    "savoir": [
+     "Les trois premiers de la région gagnent 1 500, 1 000 et 750 dollars, et des prix nationaux de 500, 300 et 200 dollars sont aussi prévus.",
+     "The top three in the region win US$1,500, 1,000 and 750, and there are national prizes of US$500, 300 and 200."
+    ],
+    "court": true
+   }
   },
   {
    "nom": "Concours d'essai PIN@20 de Paradigm Initiative",
@@ -1395,13 +2212,24 @@
     "ZW"
    ],
    "date_limite": "2027-01-08",
-   "texte_fr": "Pour les jeunes de 13 à 18 ans qui vivent au Nigeria, au Sénégal, au Cameroun, au Kenya, en Zambie ou au Zimbabwe. Texte en français ou en anglais, participation gratuite, accord des parents avant 18 ans. Une bourse d'études de 1 500 dollars par catégorie.",
-   "texte_en": "For young people aged 13 to 18 living in Nigeria, Senegal, Cameroon, Kenya, Zambia or Zimbabwe. Write in French or English, free entry, parental consent under 18. An education scholarship of US$1,500 per category.",
+   "texte_fr": "Pour les jeunes de 13 à 18 ans qui vivent au Nigeria, au Sénégal, au Cameroun, au Kenya, en Zambie ou au Zimbabwe.",
+   "texte_en": "For young people aged 13 to 18 living in Nigeria, Senegal, Cameroon, Kenya, Zambia or Zimbabwe.",
    "periode_fr": "Session 2027 : inscriptions jusqu'au 8 janvier 2027",
    "periode_en": "2027 session: registration until 8 January 2027",
    "annee_dates": 2027,
    "lien": "https://paradigmhq.org/pinat20/essay-competition/",
-   "lien_communique": "https://paradigmhq.org/pinat20/essay-competition/"
+   "lien_communique": "https://paradigmhq.org/pinat20/essay-competition/",
+   "fiche": {
+    "cond": [
+     "Texte en français ou en anglais, participation gratuite, accord des parents avant 18 ans.",
+     "Write in French or English, free entry, parental consent under 18."
+    ],
+    "savoir": [
+     "Une bourse d'études de 1 500 dollars par catégorie.",
+     "An education scholarship of US$1,500 per category."
+    ],
+    "court": true
+   }
   },
   {
    "nom": "Prix Caine de la nouvelle africaine 2027",

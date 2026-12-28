@@ -2040,7 +2040,9 @@
    "presentation_en": "The National Advanced School of Engineering trains design engineers in civil, electrical, computer, industrial, mechanical and telecom engineering.",
    "annee_dates": 2026,
    "lien_communique": "",
-   "logo": "/img/logos/enspy.webp"
+   "logo": "/img/logos/enspy.webp",
+   "debouches_fr": "Ingénieur en génie civil, électrique, informatique, industriel, mécanique ou en télécommunications.",
+   "debouches_en": "Civil, electrical, computer, industrial, mechanical or telecommunications engineer."
   },
   {
    "nom_fr": "ENS Yaoundé, École Normale Supérieure de Yaoundé",
@@ -2210,7 +2212,9 @@
    "intitule_a_verifier": false,
    "annee_dates": 2026,
    "lien_communique": "",
-   "logo": "/img/logos/uy2.webp"
+   "logo": "/img/logos/uy2.webp",
+   "debouches_fr": "Journaliste, chargé de communication, publicitaire, documentaliste, éditeur.",
+   "debouches_en": "Journalist, communications officer, advertising professional, information officer, publisher."
   },
   {
    "nom_fr": "ENSPD, École Nationale Supérieure Polytechnique de Douala",
@@ -4225,7 +4229,9 @@
    "date_repere": "2026-08-12",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": ""
+   "lien_communique": "",
+   "debouches_fr": "Technicien ou ingénieur des télécommunications, contrôleur ou inspecteur des postes.",
+   "debouches_en": "Telecommunications technician or engineer, postal controller or inspector."
   },
   {
    "nom_fr": "ENAM, École Nationale d'Administration et de Magistrature",
@@ -4235,8 +4241,8 @@
    "texte_fr": "Division administrative, régies financières, magistrature et greffes ; cycle A et cycle B.",
    "texte_en": "Public school training senior civil servants, magistrates and court clerks.",
    "lien": "https://www.enam.cm",
-   "acces_fr": "Concours d'entrée (décision MINESUP).",
-   "acces_en": "For Cameroonians only. Cycle B is usually open to bac holders and cycle A to bachelor's holders. In 2026 the orders were signed in April and exams held from August to September; registration on enam.cm.",
+   "acces_fr": "Concours d'entrée chaque année, avec inscription en ligne sur concours.enam.cm. En 2026, l'appel a été lancé le 4 juin et les dossiers se déposaient jusqu'au 14 août.",
+   "acces_en": "Entrance exam every year, with online registration at concours.enam.cm. In 2026 the call opened on 4 June and files were accepted until 14 August.",
    "liens": [],
    "pays": "CM",
    "type": "ge",
@@ -4284,7 +4290,11 @@
    "intitule_a_verifier": false,
    "annee_dates": 2026,
    "lien_communique": "",
-   "logo": "/img/logos/enam.webp"
+   "logo": "/img/logos/enam.webp",
+   "debouches_fr": "Administrateur civil ou du travail, cadre des impôts, des douanes ou du Trésor, magistrat, greffier.",
+   "debouches_en": "Civil or labour administrator, tax, customs or Treasury officer, magistrate, court clerk.",
+   "presentation_fr": "L'ENAM forme les cadres de l'État camerounais en trois divisions : l'administration, les régies financières (impôts, douanes, Trésor) et la magistrature avec les greffes. Le cycle A mène aux postes de cadre, le cycle B aux postes d'encadrement intermédiaire.",
+   "presentation_en": "ENAM trains Cameroon's civil servants in three divisions: administration, finance (tax, customs, Treasury) and the judiciary with court clerks. Cycle A leads to senior posts and cycle B to middle management."
   },
   {
    "nom_fr": "EMIA, École Militaire Interarmées",
@@ -4341,7 +4351,9 @@
    "date_repere": "",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": ""
+   "lien_communique": "",
+   "debouches_fr": "Officier de l'armée ou de la gendarmerie.",
+   "debouches_en": "Army or gendarmerie officer."
   },
   {
    "nom_fr": "IRIC, Institut des Relations Internationales du Cameroun",
@@ -4400,7 +4412,9 @@
    "intitule_a_verifier": false,
    "annee_dates": 2026,
    "lien_communique": "",
-   "logo": "/img/logos/uy2.webp"
+   "logo": "/img/logos/uy2.webp",
+   "debouches_fr": "Diplomate, cadre d'une organisation internationale ou régionale, spécialiste du commerce ou de la communication internationale.",
+   "debouches_en": "Diplomat, officer in an international or regional organisation, specialist in international trade or communication."
   },
   {
    "nom_fr": "IFORD, Institut de Formation et de Recherche Démographiques",
@@ -4452,7 +4466,9 @@
    "date_repere": "2026-02-24",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": ""
+   "lien_communique": "",
+   "debouches_fr": "Démographe, chargé d'études sur la population, le développement ou la santé.",
+   "debouches_en": "Demographer, research officer on population, development or health."
   },
   {
    "nom_fr": "ASTI, Advanced School of Translators and Interpreters",
@@ -4505,7 +4521,9 @@
    "intitule_a_verifier": false,
    "annee_dates": 2026,
    "lien_communique": "",
-   "logo": "/img/logos/univ-buea.webp"
+   "logo": "/img/logos/univ-buea.webp",
+   "debouches_fr": "Traducteur, interprète de conférence.",
+   "debouches_en": "Translator, conference interpreter."
   },
   {
    "nom_fr": "UdM, Université des Montagnes",
@@ -4960,7 +4978,9 @@
    "presentation_en": "A CEMAC school, ISSEA trains statistician-economist engineers (ISE) in three years after a bachelor's, or five years after a science baccalaureate, statistical analysts (AS) in three years and senior statistics technicians (TSS) in two years. Graduates work in statistics institutes, central banks, banks, insurers and international organisations.",
    "annee_dates": 2027,
    "lien_communique": "",
-   "logo": "/img/logos/issea.webp"
+   "logo": "/img/logos/issea.webp",
+   "debouches_fr": "Statisticien dans un institut national, une banque centrale, une banque, une assurance ou une organisation internationale.",
+   "debouches_en": "Statistician in a national statistics office, a central bank, a bank, an insurance company or an international organisation."
   },
   {
    "nom_fr": "ENSEA, École nationale supérieure de statistique et d'économie appliquée",
@@ -4996,7 +5016,9 @@
    "ville": "Abidjan",
    "fiabilite": "",
    "lien_communique": "",
-   "logo": "/img/logos/ensea.webp"
+   "logo": "/img/logos/ensea.webp",
+   "debouches_fr": "Statisticien, chargé d'études ou d'enquêtes, analyste dans une administration, une banque ou un projet de développement.",
+   "debouches_en": "Statistician, survey or research officer, analyst in a public body, a bank or a development project."
   },
   {
    "nom_fr": "ENSAE Sénégal",
@@ -5031,7 +5053,9 @@
    ],
    "ville": "Dakar",
    "fiabilite": "",
-   "lien_communique": ""
+   "lien_communique": "",
+   "debouches_fr": "Statisticien, économiste, chargé d'études ou d'enquêtes, analyste dans une administration, une banque ou une organisation internationale.",
+   "debouches_en": "Statistician, economist, survey or research officer, analyst in a public body, a bank or an international organisation."
   },
   {
    "nom_fr": "AIMS, Institut africain des sciences mathématiques",
@@ -5394,7 +5418,9 @@
    "ville": "Lomé",
    "fiabilite": "",
    "lien_communique": "",
-   "logo": "img/logos/eamau-org.webp"
+   "logo": "img/logos/eamau-org.webp",
+   "debouches_fr": "Architecte, urbaniste, gestionnaire urbain.",
+   "debouches_en": "Architect, town planner, urban manager."
   },
   {
    "nom_fr": "African Leadership University (ALU)",
@@ -8206,7 +8232,9 @@
    "intitule_a_verifier": false,
    "annee_dates": 2026,
    "lien_communique": "https://www.sencampus.com/concours-ept-thies-2026-conditions-dates-inscription/",
-   "logo": "/img/logos/ept-thies.webp"
+   "logo": "/img/logos/ept-thies.webp",
+   "debouches_fr": "Ingénieur en génie civil, électromécanique, informatique ou aéronautique.",
+   "debouches_en": "Civil, electromechanical, computer or aeronautical engineer."
   },
   {
    "nom_fr": "ENSA, École Nationale Supérieure d'Agriculture de Thiès",
@@ -8940,7 +8968,9 @@
    "intitule_a_verifier": false,
    "lien_communique": "",
    "a_savoir": "Épreuves 2027. ISE après une licence, option mathématiques : deux compositions de mathématiques, une dissertation d'ordre général, une contraction de texte et un test d'anglais. Option économie : deux compositions de mathématiques, une épreuve d'économie, une dissertation d'ordre général et un test d'anglais. Il faut au moins 5 sur 20 à la première composition de mathématiques pour que les autres copies soient corrigées.",
-   "a_savoir_en": "2027 papers. ISE after a bachelor's, mathematics track: two mathematics papers, a general essay, a text summary and an English test. Economics track: two mathematics papers, an economics paper, a general essay and an English test. You need at least 5 out of 20 in the first mathematics paper for the other papers to be marked."
+   "a_savoir_en": "2027 papers. ISE after a bachelor's, mathematics track: two mathematics papers, a general essay, a text summary and an English test. Economics track: two mathematics papers, an economics paper, a general essay and an English test. You need at least 5 out of 20 in the first mathematics paper for the other papers to be marked.",
+   "debouches_fr": "Statisticien, planificateur, gestionnaire ou économiste, dans le public comme dans le privé.",
+   "debouches_en": "Statistician, planner, manager or economist, in the public or private sector."
   },
   {
    "nom_fr": "UP, Université de Parakou",
@@ -11071,7 +11101,9 @@
    "date_repere": "",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": ""
+   "lien_communique": "",
+   "debouches_fr": "Contrôleur aérien, technicien ou ingénieur en météorologie, en électronique ou en exploitation de l'aviation civile.",
+   "debouches_en": "Air traffic controller, technician or engineer in meteorology, electronics or civil aviation operations."
   },
   {
    "nom_fr": "EMSP, École Multinationale Supérieure des Postes",
