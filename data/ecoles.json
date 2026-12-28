@@ -612,16 +612,16 @@
    "conditions_en": "Probably science series: check the ONECS notice.",
    "calendrier": "Concours ONECS 2026-2027 : dépôt à partir du 3 août 2026, épreuves entre le 27 août et le 10 septembre 2026 (dates exactes à vérifier).",
    "calendrier_en": "ONECS 2026-2027 exam: submission from 3 August 2026, exams between 27 August and 10 September 2026 (exact dates to be checked).",
-   "pieces": "Type ONECS : demande manuscrite, copie certifiée du bac, acte de naissance, photos, frais (à vérifier).",
-   "pieces_en": "ONECS standard: handwritten application, certified copy of the bac, birth certificate, photos, fees (to be checked).",
-   "frais": "5 000 à 10 000 FCFA selon les concours ONECS 2026 (montant exact à vérifier).",
-   "frais_en": "5,000 to 10,000 FCFA depending on the 2026 ONECS exam (exact amount to be checked).",
+   "pieces": "Demande manuscrite adressée au directeur général de l'ONECS, avec la filière choisie, copie authentifiée du bac, copie légalisée de l'acte de naissance et deux photos d'identité.",
+   "pieces_en": "Handwritten request to the Director General of ONECS stating the chosen programme, authenticated copy of the bac, certified copy of the birth certificate and two ID photos.",
+   "frais": "De 5 000 à 10 000 F CFA selon le concours.",
+   "frais_en": "From 5,000 to 10,000 CFA francs depending on the exam.",
    "places": "Non publié.",
    "places_en": "Not published.",
    "contact": "À compléter.",
    "contact_en": "To be completed.",
-   "a_savoir": "Ancien IUSTA. C'est un institut distinct de l'Université Polytechnique de Mongo.",
-   "a_savoir_en": "Formerly IUSTA. It is a separate institute from the Polytechnic University of Mongo.",
+   "a_savoir": "Ancien IUSTA. C'est un institut distinct de l'Université Polytechnique de Mongo. Le détail du concours est dans la rubrique Concours, fiche « Concours de l'INSTA d'Abéché et de l'Institut du pétrole de Mao (Tchad) ».",
+   "a_savoir_en": "Formerly IUSTA. It is a separate institute from the Polytechnic University of Mongo. Exam details are in the Exams section, under “Abéché INSTA and Mao Petroleum Institute exam (Chad)”.",
    "lien_admission": "",
    "sources": [
     {
@@ -666,15 +666,15 @@
    "conditions_en": "To be checked.",
    "calendrier": "Concours 2025-2026 lancé le 29 septembre 2025 (dernier concours de la série ONECS). 2026-2027 : à vérifier.",
    "calendrier_en": "2025-2026 exam launched on 29 September 2025 (last exam of the ONECS series). 2026-2027: to be checked.",
-   "pieces": "Type ONECS : à vérifier.",
-   "pieces_en": "ONECS standard: to be checked.",
-   "frais": "À vérifier.",
-   "frais_en": "To be checked.",
+   "pieces": "Demande manuscrite adressée au directeur général de l'ONECS, avec la filière choisie, copie authentifiée du bac, copie légalisée de l'acte de naissance et deux photos d'identité.",
+   "pieces_en": "Handwritten request to the Director General of ONECS stating the chosen programme, authenticated copy of the bac, certified copy of the birth certificate and two ID photos.",
+   "frais": "De 5 000 à 10 000 F CFA selon le concours.",
+   "frais_en": "From 5,000 to 10,000 CFA francs depending on the exam.",
    "places": "Non publié.",
    "places_en": "Not published.",
    "contact": "À compléter.",
    "contact_en": "To be completed.",
-   "a_savoir": "",
+   "a_savoir": "Le détail du concours est dans la rubrique Concours, fiche « Concours de l'INSTA d'Abéché et de l'Institut du pétrole de Mao (Tchad) ».",
    "lien_admission": "",
    "sources": [
     {
@@ -689,7 +689,8 @@
    "date_repere": "2025-09-29",
    "intitule_a_verifier": false,
    "annee_dates": 2025,
-   "lien_communique": ""
+   "lien_communique": "",
+   "a_savoir_en": "Exam details are in the Exams section, under “Abéché INSTA and Mao Petroleum Institute exam (Chad)”."
   },
   {
    "nom_fr": "INSSATA, Institut National Supérieur des Sciences Agronomiques et des Technologies Agro-alimentaires de Laï",
@@ -907,34 +908,93 @@
    "fiabilite": "v",
    "statut": "Public (double tutelle)",
    "tutelle": "MESRSFP et ministère des Télécommunications",
-   "conditions": "À vérifier dans l'avis de concours.",
-   "conditions_en": "Check the exam notice.",
-   "calendrier": "Avis du concours 2026-2027 publié le 30 juillet 2026 ; résultats publiés le 30 août 2026 par filière et par site.",
-   "calendrier_en": "2026-2027 exam notice published on 30 July 2026; results published on 30 August 2026 by programme and by centre.",
-   "pieces": "Détails dans l'avis officiel (images sur le site de l'école).",
-   "pieces_en": "Details in the official notice (images on the school's website).",
-   "frais": "5 000 à 10 000 FCFA selon les concours ONECS 2026 (à vérifier).",
-   "frais_en": "5,000 to 10,000 FCFA depending on the 2026 ONECS exam (to be checked).",
+   "conditions": "Avoir 23 ans au plus à la date du dépôt du dossier et un bac de la série demandée, ou un diplôme équivalent.",
+   "conditions_en": "Be aged 23 or under when you hand in the file, with a bac in the required series or an equivalent diploma.",
+   "calendrier": "3 août 2026 : ouverture des dossiers.\n24 août : clôture.\n27 août : épreuves.\n30 août : résultats en ligne.",
+   "calendrier_en": "3 August 2026: files open.\n24 August: deadline.\n27 August: exams.\n30 August: results online.",
+   "pieces": "Demande manuscrite adressée au directeur général de l'ONECS, avec la filière choisie, copie authentifiée du bac, copie légalisée de l'acte de naissance et deux photos d'identité.",
+   "pieces_en": "Handwritten request to the Director General of ONECS stating the chosen programme, authenticated copy of the bac, certified copy of the birth certificate and two ID photos.",
+   "frais_en": "5,000 CFA francs.",
    "places": "Non publié.",
    "places_en": "Not published.",
    "contact": "(+235) 22 52 16 66 ; contact@enastic.td",
    "contact_en": "(+235) 22 52 16 66 ; contact@enastic.td",
-   "a_savoir": "",
+   "a_savoir": "Le détail du concours est dans la rubrique Concours, fiche « Concours de l'ENASTIC (Tchad) ».",
    "lien_admission": "https://www.enastic.td/?p=12567",
    "sources": [
     {
-     "texte_fr": "Actualités ENASTIC",
-     "lien": "https://www.enastic.td/?page_id=125"
+     "texte_fr": "Avis officiel de l'ONECS, publié par l'ENASTIC (30 juillet 2026)",
+     "texte_en": "Avis officiel de l'ONECS, publié par l'ENASTIC (30 juillet 2026)",
+     "lien": "https://www.enastic.td/?p=12567"
     },
     {
-     "texte_fr": "Avis de concours 2026-2027, ENASTIC",
-     "lien": "https://www.enastic.td/?p=12567"
+     "texte_fr": "Tchad Éducation, anciennes épreuves",
+     "texte_en": "Tchad Éducation, anciennes épreuves",
+     "lien": "https://tchadeducation.com/ecole-nationale-superieure-des-technologies-de-linformation-et-de-la-communication-de-ndjamena-enastic-ndjamena/"
     }
    ],
-   "date_repere": "2026-07-30",
+   "date_repere": "2026-08-24",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": ""
+   "lien_communique": "",
+   "a_savoir_en": "Exam details are in the Exams section, under “ENASTIC exam (Chad)”.",
+   "frais": "5 000 F CFA.",
+   "formations": [
+    {
+     "n": [
+      "N'Djamena",
+      "N'Djamena"
+     ],
+     "r": [
+      [
+       "Informatique, télécommunications",
+       "Computing, telecommunications",
+       "Bac C, D ou E.",
+       "Bac C, D or E."
+      ],
+      [
+       "Management des TIC",
+       "ICT management",
+       "Bac de toute série.",
+       "Bac in any series."
+      ]
+     ]
+    },
+    {
+     "n": [
+      "Sarh",
+      "Sarh"
+     ],
+     "r": [
+      [
+       "Télécommunications",
+       "Telecommunications",
+       "Bac C, D ou E.",
+       "Bac C, D or E."
+      ]
+     ]
+    },
+    {
+     "n": [
+      "Amdjarass",
+      "Amdjarass"
+     ],
+     "r": [
+      [
+       "Filières",
+       "Programmes",
+       "Administration et sécurité des réseaux et systèmes. Développement d'applications web et mobiles.",
+       "Network and systems administration and security. Web and mobile app development."
+      ],
+      [
+       "Pour qui",
+       "Who",
+       "Bac C, D ou E.",
+       "Bac C, D or E."
+      ]
+     ]
+    }
+   ]
   },
   {
    "nom_fr": "ENSTP, École Nationale Supérieure des Travaux Publics",
@@ -961,8 +1021,8 @@
    "tutelle": "MESRSFP et ministère des Infrastructures",
    "conditions": "Externe : bac C, D ou E, 22 ans au plus (candidature spéciale possible au-delà). Interne : diplôme d'adjoint technique ou de technicien des TP, 3 ans de service.",
    "conditions_en": "External: bac C, D or E, aged 22 or under (special application possible above that). Internal: assistant technician or public works technician diploma, 3 years of service.",
-   "calendrier": "2026-2027 : dépôt du 3 au 27 août 2026 ; épreuves le 31 août 2026 (centres : N'Djamena, Adré, Abéché, Laï, Wérey).",
-   "calendrier_en": "2026-2027: submission from 3 to 27 August 2026; exam on 31 August 2026 (centres: N'Djamena, Adré, Abéché, Laï, Wérey).",
+   "calendrier": "Session 2026 : dossiers du 3 au 27 août, épreuves le 31 août 2026.",
+   "calendrier_en": "2026 session: files from 3 to 27 August, exams on 31 August 2026.",
    "pieces": "Demande manuscrite, copie certifiée du diplôme, photo d'identité, 5 000 FCFA.",
    "pieces_en": "Handwritten application, certified copy of the diploma, ID photo, 5,000 FCFA.",
    "frais": "5 000 FCFA (concours).",
@@ -971,7 +1031,7 @@
    "places_en": "Not published.",
    "contact": "À compléter.",
    "contact_en": "To be completed.",
-   "a_savoir": "",
+   "a_savoir": "Le détail du concours est dans la rubrique Concours, fiche « Concours de l'ENSTP, travaux publics (Tchad) ».",
    "lien_admission": "",
    "sources": [
     {
@@ -982,7 +1042,50 @@
    "date_repere": "2026-08-31",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": ""
+   "lien_communique": "",
+   "a_savoir_en": "Exam details are in the Exams section, under “ENSTP public works exam (Chad)”.",
+   "formations": [
+    {
+     "n": [
+      "Cycle externe",
+      "External route"
+     ],
+     "r": [
+      [
+       "Pour qui",
+       "Who",
+       "Bac C, D ou E, 22 ans au plus. Au-delà, une candidature spéciale est possible.",
+       "Bac C, D or E, aged 22 or under. Older candidates can make a special application."
+      ],
+      [
+       "Filières",
+       "Programmes",
+       "Cartographie et topographie. Génie civil. Génie électrique et énergétique.",
+       "Mapping and surveying. Civil engineering. Electrical and energy engineering."
+      ]
+     ]
+    },
+    {
+     "n": [
+      "Cycle interne",
+      "Internal route"
+     ],
+     "r": [
+      [
+       "Pour qui",
+       "Who",
+       "Adjoint technique ou technicien des travaux publics, avec trois ans de service et l'accord de sa hiérarchie.",
+       "Technical assistant or public works technician with three years of service and approval from superiors."
+      ],
+      [
+       "Filières",
+       "Programmes",
+       "Cartographie et topographie. Génie civil. Génie rural.",
+       "Mapping and surveying. Civil engineering. Rural engineering."
+      ]
+     ]
+    }
+   ]
   },
   {
    "nom_fr": "ENASS, École Nationale Supérieure des Agents Sanitaires et Sociaux",
@@ -1011,15 +1114,15 @@
    "conditions_en": "To be checked.",
    "calendrier": "Concours 2026-2027 annoncé par l'ONECS le 24 août 2026.",
    "calendrier_en": "2026-2027 exam announced by ONECS on 24 August 2026.",
-   "pieces": "À vérifier.",
-   "pieces_en": "To be checked.",
-   "frais": "À vérifier.",
-   "frais_en": "To be checked.",
+   "pieces": "Demande manuscrite adressée au directeur général de l'ONECS, avec la filière choisie, copie authentifiée du bac, copie légalisée de l'acte de naissance et deux photos d'identité.",
+   "pieces_en": "Handwritten request to the Director General of ONECS stating the chosen programme, authenticated copy of the bac, certified copy of the birth certificate and two ID photos.",
+   "frais": "5 000 F CFA à Faya. L'ONECS annonce de 5 000 à 10 000 F CFA selon le concours.",
+   "frais_en": "5,000 CFA francs for Faya. ONECS states 5,000 to 10,000 CFA francs depending on the exam.",
    "places": "Non publié.",
    "places_en": "Not published.",
    "contact": "À compléter.",
    "contact_en": "To be completed.",
-   "a_savoir": "",
+   "a_savoir": "Le détail du concours est dans la rubrique Concours, fiche « Concours des facultés de médecine et de santé (Tchad) ».",
    "lien_admission": "",
    "sources": [
     {
@@ -1030,7 +1133,8 @@
    "date_repere": "2026-08-24",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": ""
+   "lien_communique": "",
+   "a_savoir_en": "Exam details are in the Exams section, under “Medical and health faculties exam (Chad)”."
   },
   {
    "nom_fr": "ENTE, École Nationale des Techniques d'Élevage",
@@ -1148,35 +1252,95 @@
     "concours"
    ],
    "ville": "N'Djamena",
-   "fiabilite": "a",
+   "fiabilite": "v",
    "statut": "Public (double tutelle)",
    "tutelle": "MESRSFP et ministère de la Fonction publique",
-   "conditions": "Externe : licence ou équivalent, 40 ans au plus. Interne : fonctionnaire de catégorie B2 au moins, 5 ans d'ancienneté, 50 ans au plus.",
-   "conditions_en": "External: bachelor's degree or equivalent, aged 40 or under. Internal: civil servant of at least grade B2, 5 years of service, aged 50 or under.",
-   "calendrier": "2025-2026 : arrêté n°3895 du 20 juin 2025 ; centres : Abéché, Bongor, Faya, Mao, Mongo, Moundou, Sarh, N'Djamena. 2026-2027 : à vérifier.",
-   "calendrier_en": "2025-2026: order no. 3895 of 20 June 2025; centres: Abéché, Bongor, Faya, Mao, Mongo, Moundou, Sarh, N'Djamena. 2026-2027: to be checked.",
-   "pieces": "À vérifier.",
-   "pieces_en": "To be checked.",
-   "frais": "À vérifier.",
-   "frais_en": "To be checked.",
+   "conditions": "Externe : licence, 40 ans au plus. Interne : fonctionnaire de catégorie B avec cinq ans d'ancienneté, 50 ans au plus.",
+   "conditions_en": "External: bachelor's, aged 40 or under. Internal: category B civil servant with five years' seniority, aged 50 or under.",
+   "calendrier": "Nous n'avons pas trouvé d'avis pour 2026. En 2025, l'annonce est tombée fin juin et les écrits ont eu lieu en septembre.",
+   "calendrier_en": "We found no notice for 2026. In 2025, the announcement came in late June and papers were in September.",
+   "pieces": "La demande manuscrite précise la filière et le centre choisis. Le centre ne peut plus être changé ensuite.",
+   "pieces_en": "The handwritten request states the chosen programme and centre. The centre cannot be changed afterwards.",
+   "frais": "30 000 F CFA en 2025, non remboursables.",
+   "frais_en": "30,000 CFA francs in 2025, non-refundable.",
    "places": "Non publié.",
    "places_en": "Not published.",
    "contact": "À compléter.",
    "contact_en": "To be completed.",
-   "a_savoir": "À présenter aux bacheliers comme objectif après la licence.",
-   "a_savoir_en": "To be presented to bac holders as a goal after the bachelor's degree.",
+   "a_savoir": "Le détail du concours est dans la rubrique Concours, fiche « Concours de l'ENA (Tchad) ».",
+   "a_savoir_en": "Exam details are in the Exams section, under “ENA national administration school exam (Chad)”.",
    "lien_admission": "",
    "sources": [
     {
-     "texte_fr": "Critères ENA 2025-2026, Alwihda",
+     "texte_fr": "Alwihda, conditions 2025-2026",
+     "texte_en": "Alwihda, conditions 2025-2026",
      "lien": "https://www.alwihdainfo.com/tchad-l-ena-definit-les-criteres-d-eligibilite-au-concours-d-entree-2025-2026-a142026/"
+    },
+    {
+     "texte_fr": "Tchadinfos, réformes et filières",
+     "texte_en": "Tchadinfos, réformes et filières",
+     "lien": "https://tchadinfos.com/lena-devoile-les-reformes-et-criteres-dacces-pour-lannee-2025-2026/"
+    },
+    {
+     "texte_fr": "Tribune Échos, épreuves",
+     "texte_en": "Tribune Échos, épreuves",
+     "lien": "https://tribuneechos.com/tchad-lena-ouvre-ses-portes-aux-futurs-hauts-cadres-pour-lannee-2025-2026-2/"
+    },
+    {
+     "texte_fr": "Communiqué de l'ENA, juin 2025",
+     "texte_en": "Communiqué de l'ENA, juin 2025",
+     "lien": "https://www.scribd.com/document/888437077/ENA-TCHAD"
     }
    ],
-   "date_repere": "2025-06-20",
+   "date_repere": "2025-09-13",
    "intitule_a_verifier": false,
    "annee_dates": 2025,
    "lien_communique": "",
-   "logo": "img/logos/ena-tchad.webp"
+   "logo": "img/logos/ena-tchad.webp",
+   "formations": [
+    {
+     "n": [
+      "Concours externe",
+      "External exam"
+     ],
+     "r": [
+      [
+       "Pour qui",
+       "Who",
+       "Licence ou diplôme équivalent, 40 ans au plus.",
+       "Bachelor's or equivalent, aged 40 or under."
+      ]
+     ]
+    },
+    {
+     "n": [
+      "Concours interne",
+      "Internal exam"
+     ],
+     "r": [
+      [
+       "Pour qui",
+       "Who",
+       "Fonctionnaire de catégorie B, deuxième classe au moins, avec cinq ans d'ancienneté et 50 ans au plus.",
+       "Civil servant in category B, second class or above, with five years' seniority and aged 50 or under."
+      ]
+     ]
+    },
+    {
+     "n": [
+      "Quatre familles de métiers",
+      "Four career families"
+     ],
+     "r": [
+      [
+       "Filières",
+       "Programmes",
+       "Finances et économie. Administration et affaires sociales. Diplomatie et affaires consulaires. Études territoriales.",
+       "Finance and economics. Administration and social affairs. Diplomacy and consular affairs. Territorial studies."
+      ]
+     ]
+    }
+   ]
   },
   {
    "nom_fr": "ENFJ, École Nationale de Formation Judiciaire",
@@ -1256,14 +1420,14 @@
    "calendrier_en": "2026-2027 ENS exam included in the 34 ONECS exams (submission from 3 August 2026).",
    "pieces": "Type ONECS : à vérifier.",
    "pieces_en": "ONECS standard: to be checked.",
-   "frais": "5 000 à 10 000 FCFA (à vérifier).",
-   "frais_en": "5,000 to 10,000 FCFA (to be checked).",
+   "frais": "De 5 000 à 10 000 F CFA selon le concours.",
+   "frais_en": "From 5,000 to 10,000 CFA francs depending on the exam.",
    "places": "Non publié.",
    "places_en": "Not published.",
    "contact": "À compléter.",
    "contact_en": "To be completed.",
-   "a_savoir": "À vérifier pour l'ENSET de Sarh : la règle « licence » vise les ENS ; l'ENSET recrutait encore après le bac en 2024.",
-   "a_savoir_en": "To be checked for ENSET Sarh: the bachelor's rule applies to the ENS; ENSET was still recruiting after the bac in 2024.",
+   "a_savoir": "Le détail du concours est dans la rubrique Concours, fiche « Concours des écoles normales supérieures (Tchad) ».",
+   "a_savoir_en": "Exam details are in the Exams section, under “Teacher training colleges exam (Chad)”.",
    "lien_admission": "",
    "sources": [
     {
@@ -1278,7 +1442,43 @@
    "date_repere": "2026-08-03",
    "intitule_a_verifier": false,
    "annee_dates": 2026,
-   "lien_communique": ""
+   "lien_communique": "",
+   "formations": [
+    {
+     "n": [
+      "Master professionnel, deux ans",
+      "Professional master's, two years"
+     ],
+     "r": [
+      [
+       "Pour qui",
+       "Who",
+       "Titulaires d'une licence.",
+       "Holders of a bachelor's degree."
+      ],
+      [
+       "Contenu",
+       "Content",
+       "Didactique de la matière et pédagogie.",
+       "Subject teaching methods and pedagogy."
+      ]
+     ]
+    },
+    {
+     "n": [
+      "Conseiller pédagogique et inspecteur, trois ans",
+      "Education adviser and inspector, three years"
+     ],
+     "r": [
+      [
+       "Accès",
+       "Entry",
+       "Cycle distinct du master, ouvert par les mêmes concours. L'avis précise le diplôme demandé.",
+       "Separate from the master's, opened through the same exams. The notice states the diploma required."
+      ]
+     ]
+    }
+   ]
   },
   {
    "nom_fr": "UEK, Université Emi Koussi",

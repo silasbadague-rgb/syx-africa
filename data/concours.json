@@ -1680,11 +1680,11 @@
    ],
    "ouverture": "2026-11-20",
    "date_limite": "2027-01-03",
-   "date_epreuves": "2027-01-21",
+   "date_epreuves": "2027-01-20",
    "texte_fr": "L'administration pénitentiaire recrute 480 personnes, du certificat d'études au master, pour les métiers de surveillant, d'agent administratif, de contrôleur et d'inspecteur.",
    "texte_en": "The prison service is recruiting 480 people, from primary certificate to master's level, as guards, administrative officers, controllers and inspectors.",
-   "periode_fr": "Session 2027 : inscriptions du 20 novembre 2026 au 3 janvier 2027 au soir (fermeture à minuit), épreuves à partir du 21 janvier 2027",
-   "periode_en": "2027 session: registration 20 November 2026 to the evening of 3 January 2027 (closes at midnight), exams from 21 January 2027",
+   "periode_fr": "Session 2027 : inscriptions du 20 novembre 2026 au 3 janvier 2027 au soir (fermeture à minuit), épreuves à partir du 20 janvier 2027",
+   "periode_en": "2027 session: registration 20 November 2026 to the evening of 3 January 2027 (closes at midnight), exams from 20 January 2027",
    "annee_dates": 2027,
    "lien": "https://concours.administrationpenitentiaire.sn",
    "lien_communique": "https://www.guindima.sn/concours/detail/concours-directs-et-professionnels-dentree-a-lecole-nationale-dadministration-penitentiaire-enap-session-2026/",
@@ -1694,8 +1694,8 @@
      "Be Senegalese, aged 20 to 30 on 1 January 2026, at least 1.65 m tall (men) or 1.60 m (women), with uncorrected eyesight of at least 15/20. Men applying as guards must have completed military service."
     ],
     "places": [
-     "Surveillants : 345 (CFEE). Surveillantes : 50 (CFEE). Agents administratifs : 10 au concours direct (BFEM). Contrôleurs : 6 (bac). Inspecteurs : 2 (master ou maîtrise). Emplois réservés : 5. S'y ajoutent 62 places pour les agents déjà en poste.",
-     "Male guards: 345 (CFEE). Female guards: 50 (CFEE). Administrative officers: 10 by direct exam (BFEM). Controllers: 6 (bac). Inspectors: 2 (master's). Reserved posts: 5. Another 62 places are for staff already in service."
+     "480 : 418 pour les concours directs et les emplois réservés, 62 pour les concours professionnels.",
+     "480: 418 for direct exams and reserved posts, 62 for internal exams."
     ],
     "epr": [
      "Épreuves physiques à partir du 21 janvier 2027, puis écrits entre fin février et mi-mars selon le corps. Un entretien est prévu pour les inspecteurs, contrôleurs et agents administratifs.",
@@ -1717,9 +1717,127 @@
      [
       "GuindiMa",
       "https://www.guindima.sn/concours/detail/concours-directs-et-professionnels-dentree-a-lecole-nationale-dadministration-penitentiaire-enap-session-2026/"
+     ],
+     [
+      "Dakaractu, répartition des postes",
+      "https://www.dakaractu.com/Administration-penitentiaire-480-postes-ouverts-aux-concours-directs-et-professionnels-de-l-ENAP_a278484.html"
+     ],
+     [
+      "Journal universitaire, calendrier et pièces",
+      "https://journaluniversitaire.com/concours-penitentiaire-au-senegal-418-postes-a-lenap/"
      ]
     ],
-    "le": "2026-12-28"
+    "le": "2026-12-28",
+    "dates": [
+     "Clôture le 3 janvier 2027 à minuit : inscrivez-vous sans attendre le dernier soir.\n20 au 30 janvier : épreuves physiques, selon le corps.\n20 février au 14 mars : écrits.",
+     "Closes at midnight on 3 January 2027: register before the last evening.\n20 to 30 January: physical tests, depending on the corps.\n20 February to 14 March: written papers."
+    ],
+    "voies": [
+     {
+      "n": [
+       "Inspecteur",
+       "Inspector"
+      ],
+      "r": [
+       [
+        "Diplôme",
+        "Diploma",
+        "Maîtrise ou master 2.",
+        "Four-year degree or second-year master's."
+       ],
+       [
+        "Places",
+        "Places",
+        "2 en concours direct.",
+        "2 in the direct exam."
+       ],
+       [
+        "Frais",
+        "Fees",
+        "10 000 F CFA.",
+        "10,000 CFA francs."
+       ]
+      ]
+     },
+     {
+      "n": [
+       "Contrôleur",
+       "Controller"
+      ],
+      "r": [
+       [
+        "Diplôme",
+        "Diploma",
+        "Bac.",
+        "Bac."
+       ],
+       [
+        "Places",
+        "Places",
+        "6.",
+        "6."
+       ],
+       [
+        "Frais",
+        "Fees",
+        "10 000 F CFA.",
+        "10,000 CFA francs."
+       ]
+      ]
+     },
+     {
+      "n": [
+       "Agent administratif",
+       "Administrative officer"
+      ],
+      "r": [
+       [
+        "Diplôme",
+        "Diploma",
+        "BFEM.",
+        "BFEM."
+       ],
+       [
+        "Places",
+        "Places",
+        "10.",
+        "10."
+       ],
+       [
+        "Frais",
+        "Fees",
+        "10 000 F CFA.",
+        "10,000 CFA francs."
+       ]
+      ]
+     },
+     {
+      "n": [
+       "Surveillant et surveillante de prison",
+       "Prison guard"
+      ],
+      "r": [
+       [
+        "Diplôme",
+        "Diploma",
+        "CFEE.",
+        "CFEE."
+       ],
+       [
+        "Places",
+        "Places",
+        "345 surveillants et 50 surveillantes.",
+        "345 men and 50 women."
+       ],
+       [
+        "Frais",
+        "Fees",
+        "5 000 F CFA.",
+        "5,000 CFA francs."
+       ]
+      ]
+     }
+    ]
    }
   },
   {
@@ -1740,16 +1858,16 @@
    "lien_communique": "https://www.guindima.sn/concours/detail/concours-dadmission-a-lecole-des-sous-officiers-de-la-gendarmerie-nationale-esogn-58e-promotion-session-2027/",
    "fiche": {
     "cond": [
-     "Être sénégalais et mesurer au moins 1,65 m (garçons) ou 1,55 m (filles). Candidats directs : bac et de 18 à 28 ans au 31 décembre 2026. Spécialistes : diplôme d'État obtenu après le BFEM, même âge. Militaires : BFEM, 30 ans au plus.",
-     "Be Senegalese and at least 1.65 m tall (men) or 1.55 m (women). Direct candidates: bac, aged 18 to 28 on 31 December 2026. Specialists: a state diploma obtained after the BFEM, same age. Soldiers: BFEM, aged 30 at most."
+     "Être sénégalais et mesurer au moins 1,65 m pour les garçons ou 1,55 m pour les filles. Une enquête de moralité a lieu à la fin.",
+     "Be Senegalese and at least 1.65 m tall for men or 1.55 m for women. A character check takes place at the end."
     ],
     "epr": [
-     "Visite médicale, épreuves physiques et épreuves écrites à Dakar, Thiès, Saint-Louis, Fatick, Tambacounda et Ziguinchor. Les dates seront précisées par la gendarmerie.",
-     "Medical check, physical tests and written papers in Dakar, Thiès, Saint-Louis, Fatick, Tambacounda and Ziguinchor. The gendarmerie will announce the dates."
+     "Cinq étapes, toutes éliminatoires : dossier, épreuves physiques et écrites, tests psychotechniques et entretien, visite médicale, enquête de moralité.",
+     "Five stages, each eliminatory: file, physical and written tests, psychometric tests and interview, medical, character check."
     ],
     "dos": [
-     "En ligne : lettre au ministre des Forces armées, acte de naissance ou carte d'identité certifiée, certificat médical d'un médecin militaire et casier judiciaire de moins de trois mois, deux photos et reçu de paiement.",
-     "Online: letter to the Minister of the Armed Forces, birth certificate or certified ID card, certificate from a military doctor and criminal record under three months old, two photos and payment receipt."
+     "À l'inscription : photo récente, carte d'identité recto et verso, quittance, BFEM, puis bac, diplôme de spécialité ou document militaire selon la voie. À l'entretien : certificats de nationalité, de bonne vie et mœurs et de célibat.",
+     "To register: recent photo, both sides of the identity card, receipt, BFEM, then bac, specialist diploma or military document depending on the route. At the interview: nationality, good conduct and single status certificates."
     ],
     "frais": [
      "10 000 FCFA. Prenez le numéro de compte seulement sur le site de la gendarmerie.",
@@ -1763,9 +1881,57 @@
      [
       "GuindiMa",
       "https://www.guindima.sn/concours/detail/concours-dadmission-a-lecole-des-sous-officiers-de-la-gendarmerie-nationale-esogn-58e-promotion-session-2027/"
+     ],
+     [
+      "Sunugal24, conditions et étapes",
+      "https://www.sunugal24.net/concours-gendarmerie-2027-sous-officiers-esogn-conditions/"
      ]
     ],
-    "le": "2026-12-28"
+    "le": "2026-12-28",
+    "voies": [
+     {
+      "n": [
+       "Civils",
+       "Civilians"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "Bac ou diplôme supérieur, de 18 à 28 ans au 31 décembre 2026.",
+        "Bac or higher, aged 18 to 28 on 31 December 2026."
+       ]
+      ]
+     },
+     {
+      "n": [
+       "Spécialistes",
+       "Specialists"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "Diplôme d'État obtenu après le BFEM, de 18 à 28 ans au 31 décembre 2026.",
+        "State diploma obtained after the BFEM, aged 18 to 28 on 31 December 2026."
+       ]
+      ]
+     },
+     {
+      "n": [
+       "Militaires et anciens militaires",
+       "Soldiers and former soldiers"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "BFEM au moins, 30 ans au plus. En activité : 18 mois de service au 31 mars 2027.",
+        "At least the BFEM, aged 30 or under. If serving: 18 months of service by 31 March 2027."
+       ]
+      ]
+     }
+    ]
    }
   },
   {
@@ -4170,6 +4336,663 @@
    ]
   },
   {
+   "nom": "Concours de l'ENASTIC (Tchad)",
+   "nom_en": "ENASTIC exam (Chad)",
+   "type": "ecole",
+   "date_limite": "2026-08-24",
+   "date_epreuves": "2026-08-27",
+   "texte_fr": "L'école publique du numérique au Tchad recrute après le bac pour N'Djamena, Sarh et Amdjarass.",
+   "texte_en": "Chad's public digital school recruits after the bac for N'Djamena, Sarh and Amdjarass.",
+   "periode_fr": "Session 2026 : dossiers du 3 au 24 août, épreuves le 27 août 2026",
+   "periode_en": "2026 session: files from 3 to 24 August, exams on 27 August 2026",
+   "annee_dates": 2026,
+   "lien": "https://www.enastic.td/?p=12567",
+   "pays": [
+    "TD"
+   ],
+   "fiche": {
+    "cond": [
+     "Avoir 23 ans au plus à la date du dépôt du dossier et un bac de la série demandée, ou un diplôme équivalent.",
+     "Be aged 23 or under when you hand in the file, with a bac in the required series or an equivalent diploma."
+    ],
+    "dates": [
+     "3 août 2026 : ouverture des dossiers.\n24 août : clôture.\n27 août : épreuves.\n30 août : résultats en ligne.",
+     "3 August 2026: files open.\n24 August: deadline.\n27 August: exams.\n30 August: results online."
+    ],
+    "epr": [
+     "D'après les sujets des sessions 2018 à 2022 : mathématiques, physique-chimie et français. Vérifiez la liste de l'année.",
+     "Based on papers from 2018 to 2022: mathematics, physics-chemistry and French. Check the current year's list."
+    ],
+    "dos": [
+     "Demande manuscrite adressée au directeur général de l'ONECS, avec la filière choisie, copie authentifiée du bac, copie légalisée de l'acte de naissance et deux photos d'identité.",
+     "Handwritten request to the Director General of ONECS stating the chosen programme, authenticated copy of the bac, certified copy of the birth certificate and two ID photos."
+    ],
+    "frais": [
+     "5 000 F CFA.",
+     "5,000 CFA francs."
+    ],
+    "prep": [
+     "Travaillez sur les anciens sujets, gratuits sur le site Tchad Éducation : le lien est dans les sources.",
+     "Practise on past papers, free on the Tchad Éducation website: the link is in the sources."
+    ],
+    "savoir": [
+     "On dépose son dossier et on compose à N'Djamena (ONECS), Abéché (université Adam Barka), Sarh (antenne de l'ENASTIC) ou dans le Lac Wey (IDENPC).",
+     "You hand in the file and sit the exam in N'Djamena (ONECS), Abéché (Adam Barka University), Sarh (ENASTIC branch) or Lac Wey (IDENPC)."
+    ],
+    "voies": [
+     {
+      "n": [
+       "N'Djamena",
+       "N'Djamena"
+      ],
+      "r": [
+       [
+        "Informatique, télécommunications",
+        "Computing, telecommunications",
+        "Bac C, D ou E.",
+        "Bac C, D or E."
+       ],
+       [
+        "Management des TIC",
+        "ICT management",
+        "Bac de toute série.",
+        "Bac in any series."
+       ]
+      ]
+     },
+     {
+      "n": [
+       "Sarh",
+       "Sarh"
+      ],
+      "r": [
+       [
+        "Télécommunications",
+        "Telecommunications",
+        "Bac C, D ou E.",
+        "Bac C, D or E."
+       ]
+      ]
+     },
+     {
+      "n": [
+       "Amdjarass",
+       "Amdjarass"
+      ],
+      "r": [
+       [
+        "Filières",
+        "Programmes",
+        "Administration et sécurité des réseaux et systèmes. Développement d'applications web et mobiles.",
+        "Network and systems administration and security. Web and mobile app development."
+       ],
+       [
+        "Pour qui",
+        "Who",
+        "Bac C, D ou E.",
+        "Bac C, D or E."
+       ]
+      ]
+     }
+    ],
+    "src": [
+     [
+      "Avis officiel de l'ONECS, publié par l'ENASTIC (30 juillet 2026)",
+      "https://www.enastic.td/?p=12567"
+     ],
+     [
+      "Tchad Éducation, anciennes épreuves",
+      "https://tchadeducation.com/ecole-nationale-superieure-des-technologies-de-linformation-et-de-la-communication-de-ndjamena-enastic-ndjamena/"
+     ]
+    ],
+    "le": "2026-12-28"
+   }
+  },
+  {
+   "nom": "Concours de l'ENSTP, travaux publics (Tchad)",
+   "nom_en": "ENSTP public works exam (Chad)",
+   "type": "ecole",
+   "date_limite": "2026-08-27",
+   "date_epreuves": "2026-08-31",
+   "texte_fr": "L'école publique qui forme aux métiers des routes, du bâtiment, de la topographie et de l'énergie.",
+   "texte_en": "The public school for careers in roads, building, surveying and energy.",
+   "periode_fr": "Session 2026 : dossiers du 3 au 27 août, épreuves le 31 août 2026",
+   "periode_en": "2026 session: files from 3 to 27 August, exams on 31 August 2026",
+   "annee_dates": 2026,
+   "lien": "https://lesdepechesdutchad.com/enstp-six-filieres-ouvertes-au-concours-dentree/",
+   "pays": [
+    "TD"
+   ],
+   "fiche": {
+    "epr": [
+     "D'après les sujets des sessions 2017 à 2023 : mathématiques et physique-chimie.",
+     "Based on papers from 2017 to 2023: mathematics and physics-chemistry."
+    ],
+    "dos": [
+     "Demande manuscrite, copie légalisée du diplôme demandé et une photo d'identité.",
+     "Handwritten request, certified copy of the required diploma and one ID photo."
+    ],
+    "frais": [
+     "5 000 F CFA.",
+     "5,000 CFA francs."
+    ],
+    "prep": [
+     "Dix sujets de mathématiques et de physique-chimie sont en accès libre sur Tchad Éducation. Faites-les en temps limité.",
+     "Ten mathematics and physics-chemistry papers are freely available on Tchad Éducation. Do them against the clock."
+    ],
+    "savoir": [
+     "L'ONECS est l'office national qui organise ces concours et le bac. Tous ses concours paraissent dans un même avis, vers la fin du mois de juillet : préparez votre dossier avant.",
+     "ONECS is the national office that runs these exams and the bac. All its exams appear in a single notice around the end of July: prepare your file beforehand."
+    ],
+    "voies": [
+     {
+      "n": [
+       "Cycle externe",
+       "External route"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "Bac C, D ou E, 22 ans au plus. Au-delà, une candidature spéciale est possible.",
+        "Bac C, D or E, aged 22 or under. Older candidates can make a special application."
+       ],
+       [
+        "Filières",
+        "Programmes",
+        "Cartographie et topographie. Génie civil. Génie électrique et énergétique.",
+        "Mapping and surveying. Civil engineering. Electrical and energy engineering."
+       ]
+      ]
+     },
+     {
+      "n": [
+       "Cycle interne",
+       "Internal route"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "Adjoint technique ou technicien des travaux publics, avec trois ans de service et l'accord de sa hiérarchie.",
+        "Technical assistant or public works technician with three years of service and approval from superiors."
+       ],
+       [
+        "Filières",
+        "Programmes",
+        "Cartographie et topographie. Génie civil. Génie rural.",
+        "Mapping and surveying. Civil engineering. Rural engineering."
+       ]
+      ]
+     }
+    ],
+    "src": [
+     [
+      "Les Dépêches du Tchad, avis de l'ONECS",
+      "https://lesdepechesdutchad.com/enstp-six-filieres-ouvertes-au-concours-dentree/"
+     ],
+     [
+      "Tchad Éducation, anciennes épreuves",
+      "https://tchadeducation.com/ecole-nationale-superieure-des-travaux-publics-enstp/"
+     ]
+    ],
+    "le": "2026-12-28"
+   }
+  },
+  {
+   "nom": "Concours des facultés de médecine et de santé (Tchad)",
+   "nom_en": "Medical and health faculties exam (Chad)",
+   "type": "sante",
+   "date_limite": "2026-09-11",
+   "date_epreuves": "2026-09-17",
+   "texte_fr": "Médecine, pharmacie, soins infirmiers, biomédical : au Tchad, on entre dans les facultés de santé publiques par un concours de l'ONECS.",
+   "texte_en": "Medicine, pharmacy, nursing, biomedical sciences: in Chad, entry to public health faculties is through an ONECS exam.",
+   "periode_fr": "Chaque année, d'août à septembre. À Faya en 2026 : dossiers jusqu'au 11 septembre, épreuves le 17 septembre.",
+   "periode_en": "Every year, from August to September. For Faya in 2026: files until 11 September, exams on 17 September.",
+   "annee_dates": 2026,
+   "lien": "https://lesdepechesdutchad.com/4-filieres-de-sante-accessibles-par-concours-a-luniversite-du-sahara-de-faya/",
+   "pays": [
+    "TD"
+   ],
+   "fiche": {
+    "epr": [
+     "À N'Djamena, les anciens sujets de médecine et de pharmacie portent sur les mathématiques et les sciences de la vie et de la Terre.",
+     "In N'Djamena, past papers for medicine and pharmacy cover mathematics and life and earth sciences."
+    ],
+    "dos": [
+     "Demande manuscrite adressée au directeur général de l'ONECS, avec la filière choisie, copie authentifiée du bac, copie légalisée de l'acte de naissance et deux photos d'identité.",
+     "Handwritten request to the Director General of ONECS stating the chosen programme, authenticated copy of the bac, certified copy of the birth certificate and two ID photos."
+    ],
+    "frais": [
+     "5 000 F CFA à Faya. L'ONECS annonce de 5 000 à 10 000 F CFA selon le concours.",
+     "5,000 CFA francs for Faya. ONECS states 5,000 to 10,000 CFA francs depending on the exam."
+    ],
+    "prep": [
+     "Plus de vingt sujets de N'Djamena, de 2011 à 2024, sont sur Tchad Éducation. Commencez par ceux de médecine et pharmacie.",
+     "More than twenty N'Djamena papers, from 2011 to 2024, are on Tchad Éducation. Start with medicine and pharmacy."
+    ],
+    "savoir": [
+     "Chaque faculté a ses dates. L'ENASS et l'Université de Moundou ont ouvert leurs concours plus tard, dans un avis du 24 août 2026.",
+     "Each faculty has its own dates. ENASS and the University of Moundou opened their exams later, in a notice dated 24 August 2026."
+    ],
+    "voies": [
+     {
+      "n": [
+       "Médecine",
+       "Medicine"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "Bac C ou D. À Faya, 24 ans au plus.",
+        "Bac C or D. For Faya, aged 24 or under."
+       ],
+       [
+        "Où",
+        "Where",
+        "N'Djamena, Abéché (Adam Barka), Roi Fayçal, Moundou et Faya.",
+        "N'Djamena, Abéché (Adam Barka), King Faisal, Moundou and Faya."
+       ]
+      ]
+     },
+     {
+      "n": [
+       "Pharmacie, biomédical, soins infirmiers (Faya)",
+       "Pharmacy, biomedical, nursing (Faya)"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "Bac A4, C ou D.",
+        "Bac A4, C or D."
+       ],
+       [
+        "Centres",
+        "Centres",
+        "N'Djamena, Abéché, Lac Wey et Faya.",
+        "N'Djamena, Abéché, Lac Wey and Faya."
+       ]
+      ]
+     },
+     {
+      "n": [
+       "Cycle court à N'Djamena",
+       "Short programmes in N'Djamena"
+      ],
+      "r": [
+       [
+        "Filières",
+        "Programmes",
+        "Biomédical, nutrition, soins obstétricaux, ophtalmologie, soins infirmiers et anesthésie.",
+        "Biomedical, nutrition, obstetric care, ophthalmology, nursing and anaesthesia."
+       ]
+      ]
+     },
+     {
+      "n": [
+       "Régime spécial, sans passer par le rang au concours",
+       "Special route, outside the exam ranking"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "Tchadien de 18 à 22 ans, bac C ou D avec au moins 12 sur 20 de moyenne, et 10 sur 20 en biologie et en mathématiques. Une commission choisit.",
+        "Chadian aged 18 to 22, bac C or D with an average of at least 12 out of 20, and 10 out of 20 in biology and mathematics. A committee selects."
+       ]
+      ],
+      "no": [
+       "Limité à la moitié du nombre d'admis au concours. Il pourrait disparaître à la rentrée 2027.",
+       "Limited to half the number admitted through the exam. It may disappear from the 2027 intake."
+      ]
+     }
+    ],
+    "src": [
+     [
+      "Les Dépêches du Tchad, santé à Faya",
+      "https://lesdepechesdutchad.com/4-filieres-de-sante-accessibles-par-concours-a-luniversite-du-sahara-de-faya/"
+     ],
+     [
+      "Tchadinfos, régime spécial en médecine",
+      "https://tchadinfos.com/2026/09/11/regime-special-en-medecine-le-ministere-de-lenseignement-superieur-conditionne-les-admissions-pour-la-rentree-2026-2027/"
+     ],
+     [
+      "Tchadinfos, cycle court",
+      "https://tchadinfos.com/2026/09/14/moundou-280-candidats-au-concours-dentree-en-cycle-court-de-medecine/"
+     ],
+     [
+      "Tchad Éducation, anciennes épreuves",
+      "https://tchadeducation.com/faculte-des-sciences-de-la-sante-humaine-de-luniversite-de-ndjamena/"
+     ],
+     [
+      "Les Dépêches du Tchad, 34 concours ouverts",
+      "https://lesdepechesdutchad.com/34-concours-ouverts-pour-lacces-aux-etablissements-publics-denseignement-superieur/"
+     ]
+    ],
+    "le": "2026-12-28"
+   }
+  },
+  {
+   "nom": "Concours des écoles normales supérieures (Tchad)",
+   "nom_en": "Teacher training colleges exam (Chad)",
+   "type": "enseignement",
+   "texte_fr": "Pour devenir professeur au collège ou au lycée. Depuis la rentrée 2025, les ENS recrutent à partir de la licence, et non plus après le bac.",
+   "texte_en": "To become a secondary school teacher. Since the 2025 intake, the colleges recruit from bachelor's level, no longer straight after the bac.",
+   "periode_fr": "Chaque année, avec les concours de l'ONECS : dossiers en août, épreuves de fin août à mi-septembre",
+   "periode_en": "Every year, with the ONECS exams: files in August, papers from late August to mid-September",
+   "annee_dates": 2026,
+   "lien": "https://lesdepechesdutchad.com/34-concours-ouverts-pour-lacces-aux-etablissements-publics-denseignement-superieur/",
+   "pays": [
+    "TD"
+   ],
+   "fiche": {
+    "dates": [
+     "En 2025, les écrits ont commencé le 15 septembre. En 2026, les dossiers de l'ONECS ont ouvert le 3 août.",
+     "In 2025, papers began on 15 September. In 2026, ONECS files opened on 3 August."
+    ],
+    "frais": [
+     "De 5 000 à 10 000 F CFA selon le concours.",
+     "From 5,000 to 10,000 CFA francs depending on the exam."
+    ],
+    "savoir": [
+     "Écoles concernées : N'Djamena, Bongor et Abéché. L'école de Sarh, tournée vers l'enseignement technique, figure aussi dans l'avis de l'ONECS : vérifiez le niveau qu'elle demande.",
+     "Colleges covered: N'Djamena, Bongor and Abéché. The Sarh college, for technical teaching, is also in the ONECS notice: check the level it requires."
+    ],
+    "apres": [
+     "Professeur du secondaire, conseiller pédagogique ou inspecteur.",
+     "Secondary school teacher, education adviser or inspector."
+    ],
+    "voies": [
+     {
+      "n": [
+       "Master professionnel, deux ans",
+       "Professional master's, two years"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "Titulaires d'une licence.",
+        "Holders of a bachelor's degree."
+       ],
+       [
+        "Contenu",
+        "Content",
+        "Didactique de la matière et pédagogie.",
+        "Subject teaching methods and pedagogy."
+       ]
+      ]
+     },
+     {
+      "n": [
+       "Conseiller pédagogique et inspecteur, trois ans",
+       "Education adviser and inspector, three years"
+      ],
+      "r": [
+       [
+        "Accès",
+        "Entry",
+        "Cycle distinct du master, ouvert par les mêmes concours. L'avis précise le diplôme demandé.",
+        "Separate from the master's, opened through the same exams. The notice states the diploma required."
+       ]
+      ]
+     }
+    ],
+    "src": [
+     [
+      "Tchadinfos, recrutement à partir de la licence",
+      "https://tchadinfos.com/2025/01/03/a-partir-de-lannee-academique-2025-2026-les-ecoles-normales-superieures-ne-recruteront-qua-partir-de-la-licence/"
+     ],
+     [
+      "Alwihda, épreuves de 2025",
+      "https://www.alwihdainfo.com/Tchad-Lancement-des-epreuves-du-concours-de-l-ENS_a144286.html"
+     ],
+     [
+      "Les Dépêches du Tchad, 34 concours ouverts",
+      "https://lesdepechesdutchad.com/34-concours-ouverts-pour-lacces-aux-etablissements-publics-denseignement-superieur/"
+     ],
+     [
+      "Tchad Éducation, anciennes épreuves",
+      "https://tchadeducation.com/ecole-nationale-superieure-de-ndjamena-ens-de-ndjamena/"
+     ]
+    ],
+    "le": "2026-12-28"
+   }
+  },
+  {
+   "nom": "Concours de l'ENA (Tchad)",
+   "nom_en": "ENA national administration school exam (Chad)",
+   "type": "admin",
+   "date_epreuves": "2025-09-13",
+   "texte_fr": "L'école qui forme les cadres de l'État tchadien. Elle ne recrute plus après le bac : il faut une licence.",
+   "texte_en": "The school that trains Chad's State officials. It no longer recruits after the bac: you need a bachelor's.",
+   "periode_fr": "Dernière session retrouvée : arrêté du 20 juin 2025, écrits le 13 septembre 2025",
+   "periode_en": "Latest session found: order of 20 June 2025, written papers on 13 September 2025",
+   "annee_dates": 2025,
+   "lien": "https://www.alwihdainfo.com/tchad-l-ena-definit-les-criteres-d-eligibilite-au-concours-d-entree-2025-2026-a142026/",
+   "pays": [
+    "TD"
+   ],
+   "fiche": {
+    "dates": [
+     "Nous n'avons pas trouvé d'avis pour 2026. En 2025, l'annonce est tombée fin juin et les écrits ont eu lieu en septembre.",
+     "We found no notice for 2026. In 2025, the announcement came in late June and papers were in September."
+    ],
+    "epr": [
+     "Culture générale, analyse de documents administratifs ou d'actualité, et un sujet lié à la spécialité choisie. On compose en français ou en arabe.",
+     "General culture, analysis of administrative or current affairs documents, and a question on the chosen specialism. Papers are in French or Arabic."
+    ],
+    "frais": [
+     "30 000 F CFA en 2025, non remboursables.",
+     "30,000 CFA francs in 2025, non-refundable."
+    ],
+    "dos": [
+     "La demande manuscrite précise la filière et le centre choisis. Le centre ne peut plus être changé ensuite.",
+     "The handwritten request states the chosen programme and centre. The centre cannot be changed afterwards."
+    ],
+    "savoir": [
+     "Centres : N'Djamena, Abéché, Bongor, Faya, Mao, Mongo, Moundou et Sarh. Des étrangers peuvent être admis selon les accords entre pays.",
+     "Centres: N'Djamena, Abéché, Bongor, Faya, Mao, Mongo, Moundou and Sarh. Foreign candidates may be admitted under agreements between countries."
+    ],
+    "voies": [
+     {
+      "n": [
+       "Concours externe",
+       "External exam"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "Licence ou diplôme équivalent, 40 ans au plus.",
+        "Bachelor's or equivalent, aged 40 or under."
+       ]
+      ]
+     },
+     {
+      "n": [
+       "Concours interne",
+       "Internal exam"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "Fonctionnaire de catégorie B, deuxième classe au moins, avec cinq ans d'ancienneté et 50 ans au plus.",
+        "Civil servant in category B, second class or above, with five years' seniority and aged 50 or under."
+       ]
+      ]
+     },
+     {
+      "n": [
+       "Quatre familles de métiers",
+       "Four career families"
+      ],
+      "r": [
+       [
+        "Filières",
+        "Programmes",
+        "Finances et économie. Administration et affaires sociales. Diplomatie et affaires consulaires. Études territoriales.",
+        "Finance and economics. Administration and social affairs. Diplomacy and consular affairs. Territorial studies."
+       ]
+      ]
+     }
+    ],
+    "src": [
+     [
+      "Alwihda, conditions 2025-2026",
+      "https://www.alwihdainfo.com/tchad-l-ena-definit-les-criteres-d-eligibilite-au-concours-d-entree-2025-2026-a142026/"
+     ],
+     [
+      "Tchadinfos, réformes et filières",
+      "https://tchadinfos.com/lena-devoile-les-reformes-et-criteres-dacces-pour-lannee-2025-2026/"
+     ],
+     [
+      "Tribune Échos, épreuves",
+      "https://tribuneechos.com/tchad-lena-ouvre-ses-portes-aux-futurs-hauts-cadres-pour-lannee-2025-2026-2/"
+     ],
+     [
+      "Communiqué de l'ENA, juin 2025",
+      "https://www.scribd.com/document/888437077/ENA-TCHAD"
+     ]
+    ],
+    "le": "2026-12-28"
+   }
+  },
+  {
+   "nom": "Concours de l'INSTA d'Abéché et de l'Institut du pétrole de Mao (Tchad)",
+   "nom_en": "Abéché INSTA and Mao Petroleum Institute exam (Chad)",
+   "type": "ecole",
+   "texte_fr": "Deux instituts publics pour les bacheliers scientifiques : génie industriel, biomédical et élevage à Abéché, pétrole à Mao.",
+   "texte_en": "Two public institutes for science students: industrial engineering, biomedical and livestock in Abéché, petroleum in Mao.",
+   "periode_fr": "Chaque année, avec les concours de l'ONECS, d'août à septembre",
+   "periode_en": "Every year, with the ONECS exams, from August to September",
+   "annee_dates": 2026,
+   "lien": "https://lesdepechesdutchad.com/34-concours-ouverts-pour-lacces-aux-etablissements-publics-denseignement-superieur/",
+   "pays": [
+    "TD"
+   ],
+   "fiche": {
+    "epr": [
+     "Les sujets publiés, pour les deux instituts, sont des sujets de mathématiques. D'autres épreuves peuvent exister : vérifiez dans l'avis de l'année.",
+     "The published papers for both institutes are mathematics papers. There may be others: check the current notice."
+    ],
+    "frais": [
+     "De 5 000 à 10 000 F CFA selon le concours.",
+     "From 5,000 to 10,000 CFA francs depending on the exam."
+    ],
+    "dos": [
+     "Demande manuscrite adressée au directeur général de l'ONECS, avec la filière choisie, copie authentifiée du bac, copie légalisée de l'acte de naissance et deux photos d'identité.",
+     "Handwritten request to the Director General of ONECS stating the chosen programme, authenticated copy of the bac, certified copy of the birth certificate and two ID photos."
+    ],
+    "savoir": [
+     "L'ONECS est l'office national qui organise ces concours et le bac. Tous ses concours paraissent dans un même avis, vers la fin du mois de juillet : préparez votre dossier avant.",
+     "ONECS is the national office that runs these exams and the bac. All its exams appear in a single notice around the end of July: prepare your file beforehand."
+    ],
+    "voies": [
+     {
+      "n": [
+       "INSTA, Abéché",
+       "INSTA, Abéché"
+      ],
+      "r": [
+       [
+        "Filières des anciens sujets",
+        "Programmes in past papers",
+        "Génie électrique, mécanique et énergétique, informatique industrielle et télécommunications, sciences biomédicales et pharmaceutiques, élevage.",
+        "Electrical, mechanical and energy engineering, industrial computing and telecommunications, biomedical and pharmaceutical sciences, livestock."
+       ],
+       [
+        "Session 2026",
+        "2026 session",
+        "Dossiers à partir du 3 août, épreuves entre le 27 août et le 10 septembre.",
+        "Files from 3 August, exams between 27 August and 10 September."
+       ]
+      ]
+     },
+     {
+      "n": [
+       "INSPM, Mao",
+       "INSPM, Mao"
+      ],
+      "r": [
+       [
+        "Repère",
+        "Guide date",
+        "En 2025, les épreuves ont eu lieu le 29 septembre, après tous les autres concours.",
+        "In 2025, the exam was on 29 September, after all the others."
+       ]
+      ]
+     }
+    ],
+    "src": [
+     [
+      "Les Dépêches du Tchad, 34 concours ouverts",
+      "https://lesdepechesdutchad.com/34-concours-ouverts-pour-lacces-aux-etablissements-publics-denseignement-superieur/"
+     ],
+     [
+      "Alwihda, concours de Mao 2025",
+      "https://www.alwihdainfo.com/Tchad-Lancement-du-concours-d-entree-a-l-Institut-National-Superieur-de-Petrole-de-Mao_a144684.html"
+     ],
+     [
+      "Tchad Éducation, sujets de l'INSTA",
+      "https://tchadeducation.com/institut-national-superieur-des-sciences-et-techniques-dabeche-insta/"
+     ],
+     [
+      "Tchad Éducation, sujets de Mao",
+      "https://tchadeducation.com/institut-national-superieur-de-petrole-de-mao/"
+     ]
+    ],
+    "le": "2026-12-28"
+   }
+  },
+  {
+   "nom": "Concours de l'École des officiers interarmées (Tchad)",
+   "nom_en": "Combined Arms Officers' School exam (Chad)",
+   "type": "defense",
+   "date_limite": "2025-07-18",
+   "texte_fr": "L'armée tchadienne recrute par ce concours des bacheliers et des licenciés, femmes et hommes, pour devenir officiers.",
+   "texte_en": "Through this exam, Chad's army recruits women and men with a bac or a bachelor's to become officers.",
+   "periode_fr": "Pas de date fixe : appels en novembre 2023 et en juillet 2025",
+   "periode_en": "No fixed date: calls in November 2023 and July 2025",
+   "annee_dates": 2025,
+   "lien": "https://www.alwihdainfo.com/Tchad-concours-d-entree-a-l-Ecole-des-Officiers-Interarmees-EMGA_a142387.html",
+   "pays": [
+    "TD"
+   ],
+   "fiche": {
+    "cond": [
+     "Être Tchadien et apte. De 18 à 25 ans avec le bac, toutes séries, et jusqu'à 27 ans avec une licence. L'appel de 2023 demandait aussi d'être célibataire sans enfant à charge.",
+     "Be Chadian and fit. Aged 18 to 25 with a bac in any series, and up to 27 with a bachelor's. The 2023 call also required being single with no dependent children."
+    ],
+    "dates": [
+     "Le délai est court : deux semaines environ entre l'annonce et la clôture. Gardez un dossier prêt.",
+     "The window is short: about two weeks between the announcement and the deadline. Keep a file ready."
+    ],
+    "dos": [
+     "En 2023 : demande manuscrite au chef d'état-major général des armées, certificat de nationalité, acte de naissance légalisé, casier judiciaire et certificat médical de moins de trois mois, copie du bac authentifiée par l'ONECS. Dépôt au troisième bureau de l'état-major, à N'Djamena.",
+     "In 2023: handwritten request to the Chief of the General Staff, nationality certificate, certified birth certificate, criminal record and medical certificate under three months old, copy of the bac authenticated by ONECS. Hand in at the general staff's third bureau in N'Djamena."
+    ],
+    "savoir": [
+     "La formation se fait au Groupement des écoles militaires interarmées (GEMIA), à N'Djamena.",
+     "Training takes place at the Combined Arms Military Schools Group (GEMIA) in N'Djamena."
+    ],
+    "src": [
+     [
+      "Alwihda, appel de juillet 2025",
+      "https://www.alwihdainfo.com/Tchad-concours-d-entree-a-l-Ecole-des-Officiers-Interarmees-EMGA_a142387.html"
+     ],
+     [
+      "Alwihda, appel de novembre 2023",
+      "https://www.alwihdainfo.com/Recrutement-dans-l-armee-tchadienne-ouverture-des-inscriptions-pour-la-30eme-promotion-de-l-Ecole-des-Officiers_a128134.html"
+     ]
+    ],
+    "le": "2026-12-28"
+   }
+  },
+  {
    "nom": "Concours de l'École nationale de police (Tchad)",
    "nom_en": "National Police School exam (Chad)",
    "type": "defense",
@@ -4184,11 +5007,45 @@
    "annee_dates": 2026,
    "lien": "https://tchadinfos.com/2026/02/14/securite-les-epreuves-ecrites-du-concours-de-recrutement-des-gardiens-de-la-paix-se-tiennent-sur-lensemble-du-territoire/",
    "fiche": {
-    "savoir": [
-     "Plus de 20 000 candidats rien qu'à N'Djamena en 2026.",
-     "More than 20,000 candidates in N'Djamena alone in 2026."
+    "cond": [
+     "Être Tchadien, avoir de 18 à 33 ans au 1er janvier 2025 pour cette session, mesurer au moins 1,70 m et être reconnu apte à un service de jour et de nuit.",
+     "Be Chadian, aged 18 to 33 on 1 January 2025 for this session, at least 1.70 m tall and certified fit for day and night duty."
     ],
-    "court": true
+    "dates": [
+     "Dossiers du 19 septembre au 18 octobre 2025.\nÉcrits à partir du 14 février 2026.\nVisite médicale des admis du 28 septembre au 28 octobre 2026.",
+     "Files from 19 September to 18 October 2025.\nPapers from 14 February 2026.\nMedical checks for those admitted from 28 September to 28 October 2026."
+    ],
+    "epr": [
+     "Rédaction, mathématiques et dictée, en français ou en arabe.",
+     "Essay, mathematics and dictation, in French or Arabic."
+    ],
+    "dos": [
+     "Demande manuscrite au directeur général de la police, acte de naissance, certificat de nationalité, casier judiciaire et certificat médical de moins de trois mois avec l'acuité visuelle, copie authentifiée du BEF ou d'un diplôme équivalent, deux photos 4x4.",
+     "Handwritten request to the Director General of Police, birth certificate, nationality certificate, criminal record and medical certificate under three months old including eyesight, authenticated copy of the BEF or an equivalent diploma, two 4x4 photos."
+    ],
+    "frais": [
+     "5 000 F CFA, non remboursables, contre un reçu. Ne payez rien d'autre.",
+     "5,000 CFA francs, non-refundable, against a receipt. Pay nothing else."
+    ],
+    "savoir": [
+     "Plus de 52 000 candidats dans le pays en 2026, dont 20 708 à N'Djamena. En province, le dossier se dépose à la délégation de la police.",
+     "More than 52,000 candidates nationwide in 2026, including 20,708 in N'Djamena. Outside the capital, hand in the file at the police delegation."
+    ],
+    "src": [
+     [
+      "Journal du Tchad, conditions et dossier",
+      "https://journaldutchad.com/police-du-tchad-le-recrutement-des-gardiens-de-la-paix-de-nouveau-lance/"
+     ],
+     [
+      "Tchadinfos, épreuves du 14 février 2026",
+      "https://tchadinfos.com/2026/02/14/securite-les-epreuves-ecrites-du-concours-de-recrutement-des-gardiens-de-la-paix-se-tiennent-sur-lensemble-du-territoire/"
+     ],
+     [
+      "Alwihda, convocation des admis",
+      "https://www.alwihdainfo.com/tchad-convocation-a-la-police-nationale-pour-les-nouveaux-eleves-et-fonctionnaires-reclasses/"
+     ]
+    ],
+    "le": "2026-12-28"
    }
   },
   {
@@ -4591,7 +5448,8 @@
    "nom_en": "ESSAL, Lomé military health school exam",
    "type": "sante",
    "pays": [
-    "CM"
+    "CM",
+    "TD"
    ],
    "date_limite": "2026-02-12",
    "date_epreuves": "2026-02-14",
@@ -4610,8 +5468,37 @@
      "D'autres pays organisent leur propre présélection.",
      "Other countries run their own shortlisting."
     ],
-    "court": true
-   }
+    "le": "2026-12-28",
+    "src": [
+     [
+      "Réalités Info, avis du Tchad 2026",
+      "https://realitesinfo.com/2026/02/09/carrieres-militaires-un-concours-dacces-a-lecole-du-service-de-sante-de-lome-ouvert-aux-bacheliers-scientifiques-tchadiens/"
+     ]
+    ],
+    "voies": [
+     {
+      "n": [
+       "Au Tchad, session 2026",
+       "In Chad, 2026 session"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "Tchadien né en 2005 ou après, bac C ou D de moins de deux ans avec mention Assez bien, au moins 12 sur 20 en mathématiques, physique-chimie et SVT, et 10 sur 20 en français.",
+        "Chadian born in 2005 or later, bac C or D under two years old with an Assez bien grade, at least 12 out of 20 in mathematics, physics-chemistry and life sciences, and 10 out of 20 in French."
+       ],
+       [
+        "Dates",
+        "Dates",
+        "Dossiers jusqu'au 13 février 2026, au troisième bureau de l'état-major. Épreuves les 8 et 9 avril 2026 au GEMIA, à N'Djamena.",
+        "Files until 13 February 2026, at the general staff's third bureau. Exams on 8 and 9 April 2026 at GEMIA, N'Djamena."
+       ]
+      ]
+     }
+    ]
+   },
+   "commun": true
   },
   {
    "nom": "Nigerian Defence Academy (NDA), 79e promotion",
