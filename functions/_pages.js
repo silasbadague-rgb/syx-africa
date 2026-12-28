@@ -344,7 +344,7 @@ function article(o, en) {
 /* ---------- à propos : la mission et le fondateur ----------
    Quand on cherche le nom du fondateur sur Google, c'est cette page qui doit sortir : son nom est donc dans le titre.
    Pas d'adresse, de téléphone, d'e-mail personnel ni de date de naissance ici. */
-const LINKEDIN = 'https://www.linkedin.com/in/silas-badague-yingmon-231181331', COURRIEL = 'contact@syxafrica.com';
+const LINKEDIN = 'https://www.linkedin.com/in/silas-badague-yingmon-231181331', COURRIEL = 'contact@syxafrica.com', COURRIEL_FD = 'badague@syxafrica.com';
 const CSS_FD = `main>.fd-h,main>.fd-b{max-width:none}
 .fd-h{display:grid;grid-template-columns:1fr 1fr;background:#ffc8ae;border-radius:24px;overflow:hidden;color:var(--n)}
 .fd-t{padding:clamp(26px,3.6vw,46px);align-self:center}.fd-h h1{font-size:clamp(40px,5.4vw,66px);line-height:1;letter-spacing:-.02em}
@@ -381,11 +381,11 @@ function aPropos(en) {
       {'@type': 'AboutPage', '@id': url, url, name: en ? 'About SYX Africa' : 'À propos de SYX Africa', inLanguage: en ? 'en' : 'fr', about: [{'@id': org}, {'@id': moi}]},
       {'@type': 'Organization', '@id': org, name: 'SYX Africa', url: SITE + '/', logo: SITE + '/logo-syx-africa.png', foundingDate: '2026', description: intro, email: COURRIEL, founder: {'@id': moi}},
       {'@type': 'Person', '@id': moi, name: 'Silas Badagué Yingmon', alternateName: ['Silas Badague Yingmon', 'Badagué Yingmon Silas'], givenName: 'Silas', familyName: 'Badagué Yingmon',
-        jobTitle: en ? 'Founder of SYX Africa' : 'Fondateur de SYX Africa', worksFor: {'@id': org}, url: SITE + '/a-propos', image: SITE + PORTRAIT + '.jpg', sameAs: [LINKEDIN],
+        jobTitle: en ? 'Founder of SYX Africa' : 'Fondateur de SYX Africa', worksFor: {'@id': org}, url: SITE + '/a-propos', image: SITE + PORTRAIT + '.jpg', email: COURRIEL_FD, sameAs: [LINKEDIN],
         alumniOf: {'@type': 'CollegeOrUniversity', name: en ? 'University of Yaoundé I' : 'Université de Yaoundé I'}}]}],
     corps: `<style>${CSS_FD}</style><section class="fd-h" id="fondateur"><div class="fd-t"><h1>Silas Badagué Yingmon</h1><p class="fd-r">${en ? 'Founder of SYX Africa' : 'Fondateur de SYX Africa'}</p>
 <p class="fd-i">${t.intro}</p>
-<p class="fd-l"><a class="bt" href="${LINKEDIN}" target="_blank" rel="me noopener">${en ? 'See my LinkedIn profile' : 'Voir mon profil LinkedIn'}</a><a class="fd-m" href="mailto:${COURRIEL}">${COURRIEL}</a></p></div>${mosaique(en)}</section>
+<p class="fd-l"><a class="bt" href="${LINKEDIN}" target="_blank" rel="me noopener">${en ? 'See my LinkedIn profile' : 'Voir mon profil LinkedIn'}</a><a class="fd-m" href="mailto:${COURRIEL_FD}">${COURRIEL_FD}</a></p></div>${mosaique(en)}</section>
 <section class="fd-b"><h2>${t.h[0]}</h2><div>${paras(t.idee)}</div></section>
 <section class="fd-b fd-q"><h2>${t.h[1]}</h2><div>${paras(t.mission)}</div></section>
 <section class="fd-b"><h2>${t.h[2]}</h2><div>${paras(t.suite)}</div></section>
