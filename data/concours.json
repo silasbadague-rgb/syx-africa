@@ -116,44 +116,292 @@
    "lien": "https://capesa.ensai.fr/inscriptions/",
    "fiche": {
     "cond": [
-     "Après le bac (ISE en cinq ans ou AS en trois ans) : bac scientifique C, D, E ou S, ou élève de terminale, né après le 31 décembre 2004.\nAprès la licence (ISE en trois ans) : troisième année de licence de mathématiques ou d'économie, mathématiques spéciales, ou diplôme ITS ou AS, né après le 31 décembre 2000.\nLes fonctionnaires de la statistique suivent la limite d'âge de leur pays.\nTrois tentatives au plus pour l'ISE après la licence.",
-     "After the bac (five-year ISE or three-year AS): scientific bac C, D, E or S, or final-year pupil, born after 31 December 2004.\nAfter a bachelor's (three-year ISE): third year of a mathematics or economics degree, special mathematics class, or an ITS or AS diploma, born after 31 December 2000.\nCivil servants in statistics follow their own country's age limit.\nThree attempts at most for the ISE after a bachelor's."
-    ],
-    "epr": [
-     "Écrit seulement. Option mathématiques : deux compositions de mathématiques, une dissertation d'ordre général, une contraction de texte et un test d'anglais.\nOption économie : deux compositions de mathématiques, une épreuve d'économie, une dissertation et un test d'anglais.\nIl faut au moins 5 sur 20 à la première composition de mathématiques.\nAprès le bac : deux compositions de mathématiques (4 h et 3 h), une dissertation d'ordre général (3 h) et une contraction de texte (3 h), sans anglais.",
-     "Written papers only. Mathematics track: two mathematics papers, a general essay, a text summary and an English test.\nEconomics track: two mathematics papers, an economics paper, an essay and an English test.\nYou need at least 5 out of 20 in the first mathematics paper.\nAfter the bac: two mathematics papers (4 h and 3 h), a general essay (3 h) and a text summary (3 h), with no English."
+     "Quatre voies, deux après le bac et deux après la licence. Chacune est détaillée plus bas. Trois tentatives au plus pour l'ISE en trois ans, les deux options comptées ensemble. Pour cette voie, une limite d'âge différente existe pour les fonctionnaires de la statistique.",
+     "Four routes, two after the bac and two after a bachelor's. Each one is detailed below. Three attempts at most for the three-year ISE, both tracks counted together. On that route, civil servants in statistics have a different age limit."
     ],
     "dates": [
-     "Dossier au plus tard le 29 janvier 2027. Épreuves les 5 et 6 avril 2027 après le bac, à partir du 7 avril après la licence.",
-     "File by 29 January 2027. Papers on 5 and 6 April 2027 after the bac, and from 7 April after a bachelor's."
+     "29 janvier 2027 : dernier jour pour déposer le dossier.\n5 et 6 avril : épreuves après le bac.\n7 et 8 avril : épreuves après la licence.\nAu plus tard le 30 juin : jury. Les admis sont prévenus par e-mail dans la première moitié de juillet et la liste paraît sur le site du CAPESA.",
+     "29 January 2027: last day to hand in the file.\n5 and 6 April: papers after the bac.\n7 and 8 April: papers after a bachelor's.\n30 June at the latest: jury. Successful candidates are told by email in the first half of July and the list appears on the CAPESA website."
     ],
     "dos": [
      "Dossier du CAPESA rempli, acte de naissance, copies certifiées des diplômes et certificat de scolarité de l'année, selon la notice de la session 2026. Il se dépose au centre d'examen de votre pays de résidence, pas au CAPESA. Au Cameroun, ce centre est l'ISSEA.",
      "CAPESA form filled in, birth certificate, certified copies of diplomas and this year's enrolment certificate, according to the 2026 session notice. Hand it in at the exam centre of your country of residence, not to CAPESA. In Cameroon, that centre is ISSEA."
     ],
     "apres": [
-     "Instituts nationaux de statistique, banques centrales, banques, assurances, ministères et organisations internationales.",
-     "National statistics offices, central banks, banks, insurance companies, ministries and international organisations."
+     "L'ISE conçoit des enquêtes, analyse les données, prépare les comptes nationaux et peut diriger un service statistique. L'AS applique ces techniques sur le terrain. Employeurs : instituts de statistique, banques centrales, banques, assurances, ministères, bureaux d'études et organisations internationales.",
+     "An ISE designs surveys, analyses data, prepares national accounts and may run a statistics department. An AS applies these techniques in the field. Employers: statistics offices, central banks, banks, insurers, ministries, consultancies and international organisations."
     ],
     "savoir": [
-     "La bourse n'est pas automatique : les admis la demandent à leur gouvernement. Les sujets des années passées sont en ligne sur le site du CAPESA.",
-     "A scholarship is not automatic: successful candidates apply to their own government. Past papers are online on the CAPESA website."
+     "La bourse n'est pas automatique : chaque admis la demande à son gouvernement, par l'institut national de statistique. Les notes ne sont pas communiquées.",
+     "A scholarship is not automatic: each successful candidate applies to their own government through the national statistics office. Marks are not disclosed."
     ],
     "src": [
      [
-      "CAPESA, inscriptions 2027",
-      "https://capesa.ensai.fr/inscriptions/"
+      "Brochure 2027, ISE en cinq ans et AS",
+      "https://capesa.ensai.fr/app/uploads/2026/10/2027-brochure-ISE-CLAS.pdf"
      ],
      [
-      "CAPESA, programmes",
-      "https://capesa.ensai.fr/informations/"
+      "Brochure 2027, option mathématiques",
+      "https://capesa.ensai.fr/app/uploads/2026/10/2027-brochure-ISE-MATHS.pdf"
+     ],
+     [
+      "Brochure 2027, option économie",
+      "https://capesa.ensai.fr/app/uploads/2026/10/2027-brochure-ISE-ECO.pdf"
+     ],
+     [
+      "CAPESA, inscriptions",
+      "https://capesa.ensai.fr/inscriptions/"
      ],
      [
       "CAPESA, annales",
       "https://capesa.ensai.fr/annales/"
+     ],
+     [
+      "ISSEA, concours",
+      "https://issea-cemac.org/issea/fr/formations/formation-initiale/concours"
      ]
     ],
-    "le": "2026-12-28"
+    "le": "2026-12-28",
+    "places": [
+     "Environ 150 admis par an dans les quatre écoles, pour plus de 2 000 candidats. L'ISSEA annonce près de 30 places en ISE et 30 en AS. Après le bac, un pays présente 100 candidats au maximum, d'où des tests de présélection dans certains centres.",
+     "About 150 admitted each year across the four schools, out of more than 2,000 candidates. ISSEA announces some 30 places for the ISE and 30 for the AS. After the bac, each country may enter 100 candidates at most, which is why some centres hold a pre-selection test."
+    ],
+    "frais": [
+     "Ils changent selon le centre d'examen. En 2025, l'ENSAE demandait 5 000 F CFA pour l'ISE en cinq ans et l'AS. L'ENSEA demandait 15 000 F CFA pour l'AS et 10 000 F CFA pour l'ISE. Demandez le montant 2027 à votre centre.",
+     "They vary by exam centre. In 2025, ENSAE charged 5,000 CFA francs for the five-year ISE and the AS. ENSEA charged 15,000 CFA francs for the AS and 10,000 for the ISE. Ask your centre for the 2027 amount."
+    ],
+    "prep": [
+     "Commencez par les annales du CAPESA et faites-les en temps réel.\nMathématiques : elles pèsent de 50 à 65 points sur 100 selon la voie. Couvrez tout le programme avant de chercher les exercices difficiles.\nOrdre général : cernez le sujet, bâtissez un plan, appuyez chaque idée sur un exemple et gardez du temps pour relire.\nContraction : respectez le nombre de mots demandé, à 10 % près, avec vos propres phrases et des liens clairs entre les idées.",
+     "Start with the CAPESA past papers and do them against the clock.\nMathematics: worth 50 to 65 points out of 100 depending on the route. Cover the whole syllabus before looking for hard exercises.\nGeneral essay: pin down the question, build a plan, back each idea with an example and keep time to reread.\nText summary: stay within 10% of the word count, in your own words, with clear links between ideas."
+    ],
+    "voies": [
+     {
+      "n": [
+       "ISE en cinq ans, après le bac",
+       "Five-year ISE, after the bac"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "Bac S, C, D, E, SM ou SE, ou élève de terminale, admis alors sous réserve du bac. Né après le 31 décembre 2004.",
+        "Bac S, C, D, E, SM or SE, or final-year pupils, whose place then depends on passing the bac. Born after 31 December 2004."
+       ],
+       [
+        "Écoles",
+        "Schools",
+        "ISSEA (Yaoundé) et ENSAE (Dakar).",
+        "ISSEA (Yaoundé) and ENSAE (Dakar)."
+       ],
+       [
+        "Épreuves",
+        "Exams",
+        "Lundi 5 et mardi 6 avril 2027.",
+        "Monday 5 and Tuesday 6 April 2027."
+       ],
+       [
+        "Programme",
+        "Syllabus",
+        "Nombres complexes, fonctions d'une variable réelle, suites, intégration, fonctions usuelles, équations différentielles, géométrie dans l'espace, probabilités et statistique.",
+        "Complex numbers, functions of a real variable, sequences, integration, standard functions, differential equations, geometry in space, probability and statistics."
+       ]
+      ],
+      "ep": [
+       [
+        "Première composition de mathématiques",
+        "First mathematics paper",
+        "4 h",
+        30
+       ],
+       [
+        "Dissertation d'ordre général",
+        "General essay",
+        "3 h",
+        25
+       ],
+       [
+        "Deuxième composition de mathématiques",
+        "Second mathematics paper",
+        "3 h",
+        30
+       ],
+       [
+        "Contraction de texte",
+        "Text summary",
+        "3 h",
+        15
+       ]
+      ],
+      "no": [
+       "La première composition de mathématiques contient un exercice obligatoire et éliminatoire de 10 questions. Pas d'épreuve d'anglais.",
+       "The first mathematics paper includes a compulsory, eliminatory exercise of 10 questions. There is no English paper."
+      ]
+     },
+     {
+      "n": [
+       "AS en trois ans, après le bac",
+       "Three-year AS, after the bac"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "Les mêmes conditions que l'ISE en cinq ans : bac scientifique ou terminale, né après le 31 décembre 2004.",
+        "Same rules as the five-year ISE: science bac or final year, born after 31 December 2004."
+       ],
+       [
+        "Écoles",
+        "Schools",
+        "ISSEA (Yaoundé), ENSAE (Dakar) et ENSEA (Abidjan).",
+        "ISSEA (Yaoundé), ENSAE (Dakar) and ENSEA (Abidjan)."
+       ],
+       [
+        "Épreuves",
+        "Exams",
+        "Les mêmes épreuves, les mêmes jours et les mêmes coefficients que l'ISE en cinq ans.",
+        "Same papers, same days and same weightings as the five-year ISE."
+       ],
+       [
+        "Diplôme",
+        "Degree",
+        "Niveau licence, tourné vers la pratique de la statistique et de l'économie. Il permet ensuite de tenter l'ISE en trois ans.",
+        "Bachelor's level, focused on applied statistics and economics. It then lets you try for the three-year ISE."
+       ]
+      ]
+     },
+     {
+      "n": [
+       "ISE en trois ans, option mathématiques",
+       "Three-year ISE, mathematics track"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "Troisième année de licence de mathématiques, mathématiques spéciales, ou diplôme ITS ou AS (dernière année acceptée). Né après le 31 décembre 2000.",
+        "Third year of a mathematics degree, special mathematics class, or an ITS or AS diploma (final year accepted). Born after 31 December 2000."
+       ],
+       [
+        "Écoles",
+        "Schools",
+        "ISSEA (Yaoundé), ENSAE (Dakar), ENSEA (Abidjan) et ENEAM (Cotonou).",
+        "ISSEA (Yaoundé), ENSAE (Dakar), ENSEA (Abidjan) and ENEAM (Cotonou)."
+       ],
+       [
+        "Épreuves",
+        "Exams",
+        "Mercredi 7 et jeudi 8 avril 2027.",
+        "Wednesday 7 and Thursday 8 April 2027."
+       ],
+       [
+        "Programme",
+        "Syllabus",
+        "Celui des classes préparatoires MPSI (première année) et MP (deuxième année).",
+        "That of the French preparatory classes MPSI (first year) and MP (second year)."
+       ]
+      ],
+      "ep": [
+       [
+        "Dissertation d'ordre général",
+        "General essay",
+        "4 h",
+        15
+       ],
+       [
+        "Première composition de mathématiques",
+        "First mathematics paper",
+        "4 h",
+        35
+       ],
+       [
+        "Deuxième composition de mathématiques",
+        "Second mathematics paper",
+        "4 h",
+        30
+       ],
+       [
+        "Contraction de texte",
+        "Text summary",
+        "3 h",
+        15
+       ],
+       [
+        "Anglais, 75 questions à choix multiple",
+        "English, 75 multiple-choice questions",
+        "1 h",
+        5
+       ]
+      ]
+     },
+     {
+      "n": [
+       "ISE en trois ans, option économie",
+       "Three-year ISE, economics track"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "Troisième année de licence en sciences économiques, ou diplôme ITS ou AS (dernière année d'AS acceptée). Né après le 31 décembre 2000.",
+        "Third year of an economics degree, or an ITS or AS diploma (final year of the AS accepted). Born after 31 December 2000."
+       ],
+       [
+        "Écoles",
+        "Schools",
+        "ISSEA (Yaoundé), ENSAE (Dakar), ENSEA (Abidjan) et ENEAM (Cotonou).",
+        "ISSEA (Yaoundé), ENSAE (Dakar), ENSEA (Abidjan) and ENEAM (Cotonou)."
+       ],
+       [
+        "Épreuves",
+        "Exams",
+        "Mercredi 7 et jeudi 8 avril 2027.",
+        "Wednesday 7 and Thursday 8 April 2027."
+       ],
+       [
+        "Programme",
+        "Syllabus",
+        "Mathématiques : suites et séries, fonctions, intégration, matrices, espaces vectoriels, probabilités et statistique.\nÉconomie : microéconomie, macroéconomie, monnaie, finances publiques, comptabilité nationale, économie internationale, développement, histoire de la pensée.",
+        "Mathematics: sequences and series, functions, integration, matrices, vector spaces, probability and statistics.\nEconomics: microeconomics, macroeconomics, money, public finance, national accounts, international economics, development, history of economic thought."
+       ]
+      ],
+      "ep": [
+       [
+        "Dissertation d'ordre général",
+        "General essay",
+        "4 h",
+        15
+       ],
+       [
+        "Première composition de mathématiques",
+        "First mathematics paper",
+        "4 h",
+        30
+       ],
+       [
+        "Économie",
+        "Economics",
+        "4 h",
+        30
+       ],
+       [
+        "Deuxième composition de mathématiques",
+        "Second mathematics paper",
+        "3 h",
+        20
+       ],
+       [
+        "Anglais, 75 questions à choix multiple",
+        "English, 75 multiple-choice questions",
+        "1 h",
+        5
+       ]
+      ],
+      "no": [
+       "La première composition de mathématiques sert de filtre : en dessous de 5 sur 20, les autres copies ne sont pas corrigées.",
+       "The first mathematics paper acts as a filter: below 5 out of 20, the other papers are not marked."
+      ]
+     }
+    ]
    }
   },
   {

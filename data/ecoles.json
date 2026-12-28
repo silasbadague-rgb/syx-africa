@@ -4939,59 +4939,201 @@
    "fiabilite": "v",
    "statut": "Régional (CEMAC)",
    "tutelle": "CEMAC",
-   "conditions": "ISE cycle long / AS : bac scientifique (C, D, E) ou terminale scientifique, né après le 31 décembre 2004 (session 2027). ISE après licence : né après le 31 décembre 2000.",
-   "conditions_en": "ISE long cycle / AS: science bac (C, D, E) or science final year, born after 31 December 2004 (2027 session). ISE after a bachelor's: born after 31 December 2000.",
+   "conditions": "Après le bac (ISE en cinq ans, AS) : bac S, C, D, E, SM ou SE, ou terminale, né après le 31 décembre 2004. Après une licence de mathématiques ou d'économie (ISE en trois ans) : né après le 31 décembre 2000.",
+   "conditions_en": "After the bac (five-year ISE, AS): bac S, C, D, E, SM or SE, or final year, born after 31 December 2004. After a mathematics or economics degree (three-year ISE): born after 31 December 2000.",
    "calendrier": "Session 2027 : dossier jusqu'au 29 janvier 2027 au centre d'examen de votre pays de résidence (l'ISSEA pour le Cameroun) ; écrits ISE cycle long et AS les 5 et 6 avril 2027, ISE cycle court les 7 et 8 avril 2027.",
    "calendrier_en": "2027 session: file by 29 January 2027 at the exam centre of your country of residence (ISSEA for Cameroon); ISE long track and AS written exams on 5 and 6 April 2027, ISE short track on 7 and 8 April 2027.",
-   "pieces": "Dossier d'inscription CAPESA (formulaires PDF), à déposer au centre d'examen national, pas à CAPESA.",
-   "pieces_en": "CAPESA registration file (PDF forms), to be submitted to the national exam centre, not to CAPESA.",
-   "frais": "À vérifier auprès du centre national.",
-   "frais_en": "To be checked with the national centre.",
-   "places": "Non publié.",
-   "places_en": "Not published.",
-   "contact": "contact@issea-cemac.org ; (237) 678 27 92 49 ; BP 294 Yaoundé",
-   "contact_en": "contact@issea-cemac.org ; (237) 678 27 92 49 ; BP 294 Yaoundé",
-   "a_savoir": "Épreuves 2027. ISE après une licence, option mathématiques : deux compositions de mathématiques, une dissertation d'ordre général, une contraction de texte et un test d'anglais. Option économie : deux compositions de mathématiques, une épreuve d'économie, une dissertation d'ordre général et un test d'anglais. Il faut au moins 5 sur 20 à la première composition de mathématiques pour que les autres copies soient corrigées. ISE en cinq ans et AS, après le bac : deux compositions de mathématiques, une dissertation d'ordre général et une contraction de texte, sans anglais.",
-   "a_savoir_en": "2027 papers. ISE after a bachelor's, mathematics track: two mathematics papers, a general essay, a text summary and an English test. Economics track: two mathematics papers, an economics paper, a general essay and an English test. You need at least 5 out of 20 in the first mathematics paper for the other papers to be marked. Five-year ISE and AS, after the baccalaureate: two mathematics papers, a general essay and a text summary, with no English.",
+   "pieces": "Pour le concours : dossier du CAPESA, déposé au centre d'examen de votre pays et non au CAPESA.\nPour l'inscription, une fois admis : copie certifiée des diplômes, acte de naissance, pièce d'identité ou passeport, deux photos 4x4, certificat médical de moins de trois mois et récépissé du concours. Pour l'ISE, ajoutez un CV et le relevé de notes de troisième année.",
+   "pieces_en": "For the exam: CAPESA file, handed in at your country's exam centre and not to CAPESA.\nTo enrol once admitted: certified copies of diplomas, birth certificate, ID or passport, two 4x4 photos, a medical certificate less than three months old and the exam receipt. For the ISE, add a CV and your third-year transcript.",
+   "frais": "Les frais de scolarité ne sont pas affichés sur le site. L'école y indique 3 000 F CFA pour le comité des étudiants et 85 000 F CFA par an d'assurance maladie, sauf si vous êtes déjà couvert. Les étudiants venus d'un pays hors CEMAC présentent une prise en charge des frais de scolarité. Montants à confirmer auprès de l'école.",
+   "frais_en": "Tuition fees are not shown on the website. The school lists 3,000 CFA francs for the student committee and 85,000 CFA francs a year for health insurance, unless you are already covered. Students from outside CEMAC must show that their tuition is paid for. Check the amounts with the school.",
+   "places": "ISE : environ 30. AS : environ 30. TSS : environ 30.",
+   "places_en": "ISE: about 30. AS: about 30. TSS: about 30.",
+   "contact": "contact@issea-cemac.org ; (237) 678 27 92 49, aussi sur WhatsApp ; rue Pasteur, BP 294 Yaoundé",
+   "contact_en": "contact@issea-cemac.org ; (237) 678 27 92 49, also on WhatsApp ; rue Pasteur, BP 294 Yaoundé",
+   "a_savoir": "Le détail des épreuves, les coefficients et les conseils de préparation sont dans la rubrique Concours, fiche « Concours ISE et AS ».",
+   "a_savoir_en": "Papers, weightings and preparation advice are in the Exams section, under “ISE and AS exam”.",
    "lien_admission": "https://capesa.ensai.fr/inscriptions/",
    "sources": [
     {
-     "texte_fr": "Concours, session d'avril 2027, ISSEA",
+     "texte_fr": "Les filières, ISSEA",
+     "texte_en": "Programmes, ISSEA",
+     "lien": "https://issea-cemac.org/issea/fr/formations/formation-initiale/cycles-de-formation"
+    },
+    {
+     "texte_fr": "Les concours, ISSEA",
+     "texte_en": "Exams, ISSEA",
+     "lien": "https://issea-cemac.org/issea/fr/formations/formation-initiale/concours"
+    },
+    {
+     "texte_fr": "Services aux étudiants, ISSEA",
+     "texte_en": "Student services, ISSEA",
+     "lien": "https://issea-cemac.org/issea/fr/formations/formation-initiale/services-offerts-aux-etudiants"
+    },
+    {
+     "texte_fr": "Formalités d'inscription, ISSEA",
+     "texte_en": "Enrolment formalities, ISSEA",
+     "lien": "https://issea-cemac.org/issea/fr/formations/formation-initiale/formalites-dinscription"
+    },
+    {
+     "texte_fr": "Session d'avril 2027, ISSEA",
+     "texte_en": "April 2027 session, ISSEA",
      "lien": "https://issea-cemac.org/issea/fr/blog/post/concours-dentree-aux-ecoles-de-statistique-africaines-session-davril-2027"
     },
     {
-     "texte_fr": "Formation initiale, ISSEA",
-     "lien": "https://www.issea-cemac.org/issea/fr/formations/formation-initiale"
-    },
-    {
-     "texte_fr": "Inscriptions session 2027, CAPESA",
-     "lien": "https://capesa.ensai.fr/inscriptions/"
-    },
-    {
-     "texte_fr": "Licences et masters pro 2026-2027, ISSEA",
+     "texte_fr": "Licences et masters 2026-2027, ISSEA",
+     "texte_en": "2026-27 bachelor's and master's, ISSEA",
      "lien": "https://issea-cemac.org/issea/fr/blog/post/appel-candidature-2026-2027-des-licence-et-master-professionnels"
     }
    ],
    "date_repere": "2027-01-29",
    "intitule_a_verifier": false,
-   "presentation_fr": "École de la CEMAC, l'ISSEA forme les ingénieurs statisticiens économistes (ISE) en trois ans après une licence, ou en cinq ans après le baccalauréat scientifique, les analystes statisticiens (AS) en trois ans et les techniciens supérieurs de la statistique (TSS) en deux ans. Ses diplômés travaillent dans les instituts de statistique, les banques centrales, les banques, les assurances et les organisations internationales.",
-   "presentation_en": "A CEMAC school, ISSEA trains statistician-economist engineers (ISE) in three years after a bachelor's, or five years after a science baccalaureate, statistical analysts (AS) in three years and senior statistics technicians (TSS) in two years. Graduates work in statistics institutes, central banks, banks, insurers and international organisations.",
+   "presentation_fr": "École de la CEMAC installée à Yaoundé, l'ISSEA forme depuis plus de soixante ans les statisticiens d'Afrique centrale. On y entre après le bac ou après une licence, toujours par concours pour les trois filières initiales : ISE, AS et TSS. Près de 300 étudiants de plusieurs pays y suivent les cours.",
+   "presentation_en": "A CEMAC school based in Yaoundé, ISSEA has trained Central Africa's statisticians for more than sixty years. Students enter after the bac or after a bachelor's, always by competitive exam for the three initial programmes: ISE, AS and TSS. It has close to 300 students from several countries.",
    "annee_dates": 2027,
    "lien_communique": "",
    "logo": "/img/logos/issea.webp",
-   "debouches_fr": "Statisticien dans un institut national, une banque centrale, une banque, une assurance ou une organisation internationale.",
-   "debouches_en": "Statistician in a national statistics office, a central bank, a bank, an insurance company or an international organisation."
+   "debouches_fr": "Statisticien, économiste, chargé d'études, data scientist ou analyste dans un institut de statistique, une banque centrale, une banque, une assurance, un ministère ou une organisation internationale.",
+   "debouches_en": "Statistician, economist, research officer, data scientist or analyst in a statistics office, a central bank, a bank, an insurance company, a ministry or an international organisation.",
+   "formations": [
+    {
+     "n": [
+      "Ingénieur statisticien économiste (ISE), cinq ans",
+      "Statistician-economist engineer (ISE), five years"
+     ],
+     "r": [
+      [
+       "Pour y entrer",
+       "Getting in",
+       "Concours commun du CAPESA après un bac scientifique, les 5 et 6 avril 2027. Dossier avant le 29 janvier.",
+       "Joint CAPESA exam after a science bac, on 5 and 6 April 2027. File by 29 January."
+      ],
+      [
+       "Parcours",
+       "Course",
+       "Deux années propres au cycle long, puis les trois années communes avec ceux qui entrent après une licence.",
+       "Two years specific to the long track, then the three years shared with those who enter after a bachelor's."
+      ],
+      [
+       "Rôle",
+       "Role",
+       "Produire, gérer et exploiter la statistique qui sert aux décisions d'un pays, d'une région ou d'une entreprise.",
+       "Produce, manage and use the statistics behind the decisions of a country, a region or a company."
+      ]
+     ]
+    },
+    {
+     "n": [
+      "ISE, trois ans après une licence",
+      "ISE, three years after a bachelor's"
+     ],
+     "r": [
+      [
+       "Pour y entrer",
+       "Getting in",
+       "Concours commun du CAPESA, les 7 et 8 avril 2027, option mathématiques ou économie. Dossier avant le 29 janvier.",
+       "Joint CAPESA exam on 7 and 8 April 2027, mathematics or economics track. File by 29 January."
+      ],
+      [
+       "Parcours",
+       "Course",
+       "Première année séparée selon l'option, mathématiques ou économie. Les deux groupes se retrouvent en deuxième et en troisième année.",
+       "First year split by track, mathematics or economics. Both groups come together in the second and third years."
+      ],
+      [
+       "Diplôme",
+       "Degree",
+       "Le même que celui du cycle de cinq ans, niveau master.",
+       "The same as the five-year track, master's level."
+      ]
+     ]
+    },
+    {
+     "n": [
+      "Analyste statisticien (AS), trois ans",
+      "Statistical analyst (AS), three years"
+     ],
+     "r": [
+      [
+       "Pour y entrer",
+       "Getting in",
+       "Concours commun du CAPESA après un bac scientifique, les 5 et 6 avril 2027. Dossier avant le 29 janvier.",
+       "Joint CAPESA exam after a science bac, on 5 and 6 April 2027. File by 29 January."
+      ],
+      [
+       "Rôle",
+       "Role",
+       "Appliquer les techniques de la statistique et de l'économie : enquêtes, bases de données, tableaux de bord.",
+       "Apply statistical and economic techniques: surveys, databases, dashboards."
+      ],
+      [
+       "Et après",
+       "Next step",
+       "Emploi direct, ou concours ISE en trois ans.",
+       "Straight to work, or the three-year ISE exam."
+      ]
+     ]
+    },
+    {
+     "n": [
+      "Technicien supérieur de la statistique (TSS), deux ans",
+      "Senior statistics technician (TSS), two years"
+     ],
+     "r": [
+      [
+       "Pour y entrer",
+       "Getting in",
+       "Concours organisé par l'ISSEA elle-même, surtout pour les résidents de la CEMAC, avec un centre dans chaque pays. Jury en septembre. Dates 2027 pas encore annoncées.",
+       "Exam run by ISSEA itself, mainly for residents of CEMAC countries, with a centre in each one. Jury in September. 2027 dates not announced yet."
+      ],
+      [
+       "Places",
+       "Places",
+       "Environ 30, pour près de 600 candidats.",
+       "About 30, for some 600 candidates."
+      ]
+     ]
+    },
+    {
+     "n": [
+      "Licences et masters professionnels, sur dossier",
+      "Professional bachelor's and master's degrees, by application"
+     ],
+     "r": [
+      [
+       "Licences",
+       "Bachelor's",
+       "Base de données et big data. Gestion et traitement statistique des données. Deux semestres.",
+       "Databases and big data. Data management and statistical processing. Two semesters."
+      ],
+      [
+       "Masters",
+       "Master's",
+       "Data science et modélisation statistique. Analyse de la pauvreté, des inégalités et du développement. Quatre semestres.\nMaster 2 en statistiques agricoles : un an, avec au moins huit semaines de stage.",
+       "Data science and statistical modelling. Poverty, inequality and development analysis. Four semesters.\nSecond-year master's in agricultural statistics: one year, with at least eight weeks of internship."
+      ],
+      [
+       "Calendrier",
+       "Calendar",
+       "L'appel 2026-2027 est clos. Le dernier avait été lancé en juin 2026.",
+       "The 2026-27 call is closed. It had been launched in June 2026."
+      ]
+     ]
+    }
+   ],
+   "vie_fr": "Cours du lundi au vendredi de 7 h 30 à 15 h, présence obligatoire, examens à chaque semestre et rattrapage en septembre. Stages de 3 à 6 mois au total selon la filière.\nLogement : pas d'internat, mais 22 appartements dans deux quartiers de Yaoundé, réservés en priorité aux boursiers de l'école et aux étrangers, sur demande au directeur général.\nTransport : deux bus, 9 000 F CFA par trimestre.\nBibliothèque : caution de 10 000 F CFA, rendue à la fin des études.",
+   "vie_en": "Classes Monday to Friday from 7.30 am to 3 pm, attendance compulsory, exams every semester and resits in September. Internships of 3 to 6 months in total depending on the programme.\nHousing: no boarding, but 22 flats in two Yaoundé neighbourhoods, mainly for ISSEA scholarship holders and foreign students, on request to the director general.\nTransport: two buses, 9,000 CFA francs per term.\nLibrary: deposit of 10,000 CFA francs, returned at the end of your studies."
   },
   {
    "nom_fr": "ENSEA, École nationale supérieure de statistique et d'économie appliquée",
    "nom_en": "ENSEA, École nationale supérieure de statistique et d'économie appliquée",
    "lieu_fr": "Abidjan, Côte d'Ivoire",
    "lieu_en": "Abidjan, Côte d'Ivoire",
-   "texte_fr": "L'ENSEA forme des ingénieurs statisticiens économistes, des ingénieurs des travaux statistiques et des analystes, et accueille des étudiants de toute l'Afrique francophone. Elle propose aussi des masters professionnels en statistique, en finance et en évaluation de projets.",
-   "texte_en": "ENSEA trains statistician-economist engineers, statistical engineers and analysts, and welcomes students from across French-speaking Africa. It also offers professional master's degrees in statistics, finance and project evaluation.",
+   "texte_fr": "Analyste statisticien (AS) en trois ans après le bac, ingénieur statisticien économiste (ISE) en trois ans après une licence, masters en actuariat, data science, statistique agricole et gestion des infrastructures routières, doctorat.",
+   "texte_en": "Statistical analyst (AS) in three years after the bac, statistician-economist engineer (ISE) in three years after a bachelor's, master's degrees in actuarial science, data science, agricultural statistics and road infrastructure management, doctorate.",
    "lien": "https://ensea.ed.ci/",
-   "acces_fr": "L'accès se fait par le même concours commun ISE et AS que l'ISSEA, ainsi que par le concours ITS. En Côte d'Ivoire, la démarche officielle est décrite sur le portail du service public, et dans les autres pays l'inscription passe par l'institut national de la statistique.",
-   "acces_en": "Entry is through the same joint ISE and AS exam as ISSEA, and through the ITS exam. In Côte d'Ivoire, the official procedure is described on the public service portal, and in other countries you register through the national statistics institute.",
+   "acces_fr": "AS et ISE : concours commun du CAPESA, dossier avant le 29 janvier 2027. L'ISE en cinq ans n'existe pas ici. Masters : concours ou sélection propre à chaque formation.",
+   "acces_en": "AS and ISE: joint CAPESA exam, file by 29 January 2027. The five-year ISE is not offered here. Master's degrees: each has its own exam or selection.",
    "liens": [
     {
      "texte_fr": "Démarche officielle d'inscription (Côte d'Ivoire)",
@@ -5002,6 +5144,16 @@
      "texte_fr": "Présentation de l'ENSEA par l'ENSAI",
      "texte_en": "ENSEA profile by ENSAI",
      "lien": "https://ensai.fr/en/partenaire/ensea-abidjan/"
+    },
+    {
+     "texte_fr": "Annales de l'ISE, ENSEA",
+     "texte_en": "ISE past papers, ENSEA",
+     "lien": "https://ensea.ed.ci/document-category/annales-concours/annales-ise/"
+    },
+    {
+     "texte_fr": "Brochure 2027, ISE en cinq ans et AS",
+     "texte_en": "2027 brochure, five-year ISE and AS",
+     "lien": "https://capesa.ensai.fr/app/uploads/2026/10/2027-brochure-ISE-CLAS.pdf"
     }
    ],
    "pays": "CI",
@@ -5011,35 +5163,199 @@
     "eco"
    ],
    "admission": [
-    "concours"
+    "concours",
+    "dossier"
    ],
    "ville": "Abidjan",
-   "fiabilite": "",
+   "fiabilite": "v",
    "lien_communique": "",
    "logo": "/img/logos/ensea.webp",
-   "debouches_fr": "Statisticien, chargé d'études ou d'enquêtes, analyste dans une administration, une banque ou un projet de développement.",
-   "debouches_en": "Statistician, survey or research officer, analyst in a public body, a bank or a development project."
+   "debouches_fr": "Économiste, statisticien, actuaire, data scientist, chargé d'études ou de suivi et évaluation, dans l'administration, la banque, l'assurance ou les projets de développement.",
+   "debouches_en": "Economist, statistician, actuary, data scientist, research or monitoring and evaluation officer, in public bodies, banking, insurance or development projects.",
+   "date_repere": "2027-01-29",
+   "annee_dates": 2027,
+   "lien_admission": "https://ensea.ed.ci/formation-initiale/comment-etre-admis/",
+   "presentation_fr": "À Cocody, l'ENSEA forme des statisticiens venus de toute l'Afrique francophone. Elle propose l'AS après le bac, l'ISE après une licence, des masters spécialisés et un doctorat. Son diplôme ISE est reconnu par la commission française des titres d'ingénieur (CTI) et par le CAMES.",
+   "presentation_en": "Based in Cocody, ENSEA trains statisticians from all over French-speaking Africa. It offers the AS after the bac, the ISE after a bachelor's, specialised master's degrees and a doctorate. Its ISE degree is recognised by the French engineering accreditation body (CTI) and by CAMES.",
+   "conditions": "AS : bac S, C, D, E, SM ou SE, ou terminale, né après le 31 décembre 2004. ISE : licence de mathématiques ou d'économie, mathématiques spéciales, ITS ou AS, né après le 31 décembre 2000.",
+   "conditions_en": "AS: bac S, C, D, E, SM or SE, or final year, born after 31 December 2004. ISE: mathematics or economics degree, special mathematics class, ITS or AS, born after 31 December 2000.",
+   "calendrier": "Session 2027 : dossier jusqu'au 29 janvier ; épreuves de l'AS les 5 et 6 avril, de l'ISE les 7 et 8 avril. En 2025, les candidats à l'AS en Côte d'Ivoire passaient d'abord une présélection en mathématiques le 1er mars. La date 2027 est à demander à l'école.",
+   "calendrier_en": "2027 session: file by 29 January; AS papers on 5 and 6 April, ISE papers on 7 and 8 April. In 2025, AS candidates in Côte d'Ivoire first sat a mathematics pre-selection test on 1 March. Ask the school for the 2027 date.",
+   "pieces": "Pour les candidats de Côte d'Ivoire, liste de 2025 : demande au directeur de l'ENSEA, CV, acte de naissance, diplôme ou certificat de scolarité, certificat de nationalité et trois photos d'identité en couleur. Ailleurs, passez par le centre d'examen de votre pays.",
+   "pieces_en": "For candidates in Côte d'Ivoire, 2025 list: application to the ENSEA director, CV, birth certificate, diploma or enrolment certificate, nationality certificate and three colour ID photos. Elsewhere, go through your country's exam centre.",
+   "frais": "Inscription au concours en 2025 : 15 000 F CFA pour l'AS et 10 000 F CFA pour l'ISE. Montants 2027 et frais de scolarité à demander à l'école.",
+   "frais_en": "Exam registration in 2025: 15,000 CFA francs for the AS and 10,000 for the ISE. Ask the school for the 2027 amounts and tuition fees.",
+   "contact": "ensea@ensea.ed.ci ; +225 27 22 48 32 11 ; avenue des grandes écoles, Cocody, Abidjan",
+   "contact_en": "ensea@ensea.ed.ci ; +225 27 22 48 32 11 ; avenue des grandes écoles, Cocody, Abidjan",
+   "a_savoir": "Le détail des épreuves, les coefficients et les conseils de préparation sont dans la rubrique Concours, fiche « Concours ISE et AS ».",
+   "a_savoir_en": "Papers, weightings and preparation advice are in the Exams section, under “ISE and AS exam”.",
+   "formations": [
+    {
+     "n": [
+      "Analyste statisticien (AS), trois ans",
+      "Statistical analyst (AS), three years"
+     ],
+     "r": [
+      [
+       "Pour y entrer",
+       "Getting in",
+       "Concours commun du CAPESA après un bac scientifique, les 5 et 6 avril 2027. Dossier avant le 29 janvier. Un concours professionnel existe aussi pour les agents et adjoints techniques de la statistique.",
+       "Joint CAPESA exam after a science bac, on 5 and 6 April 2027. File by 29 January. There is also a professional exam for statistics technicians already in service."
+      ],
+      [
+       "On y apprend",
+       "What you learn",
+       "Statistique, sondages, économétrie, informatique, data science, sciences sociales, gestion de projet.",
+       "Statistics, survey methods, econometrics, computing, data science, social sciences, project management."
+      ],
+      [
+       "Stages",
+       "Internships",
+       "Deux : un stage d'immersion et un stage de fin d'études.",
+       "Two: a field immersion and a final-year internship."
+      ],
+      [
+       "Métiers",
+       "Careers",
+       "Analyste, chargé de suivi et évaluation, gestionnaire de bases de données, chargé d'études.",
+       "Analyst, monitoring and evaluation officer, database manager, research officer."
+      ]
+     ]
+    },
+    {
+     "n": [
+      "Ingénieur statisticien économiste (ISE), trois ans",
+      "Statistician-economist engineer (ISE), three years"
+     ],
+     "r": [
+      [
+       "Pour y entrer",
+       "Getting in",
+       "Concours commun du CAPESA, les 7 et 8 avril 2027, option mathématiques ou économie. Dossier avant le 29 janvier.",
+       "Joint CAPESA exam on 7 and 8 April 2027, mathematics or economics track. File by 29 January."
+      ],
+      [
+       "On y apprend",
+       "What you learn",
+       "Deux ans de tronc commun en économie, mathématiques, statistique, finance et informatique, puis une spécialité en dernière année.",
+       "Two shared years of economics, mathematics, statistics, finance and computing, then a specialism in the final year."
+      ],
+      [
+       "Spécialités",
+       "Specialisms",
+       "Actuariat, statistique et économétrie, économie d'entreprise, macroéconomie, finance.",
+       "Actuarial science, statistics and econometrics, business economics, macroeconomics, finance."
+      ],
+      [
+       "Double diplôme",
+       "Double degree",
+       "Possible avec l'ENSAI de Rennes et l'ENSAE Paris.",
+       "Possible with ENSAI in Rennes and ENSAE Paris."
+      ],
+      [
+       "Métiers",
+       "Careers",
+       "Économiste, comptable national, actuaire, data scientist, contrôleur de gestion, chargé d'études.",
+       "Economist, national accountant, actuary, data scientist, management controller, research officer."
+      ]
+     ]
+    },
+    {
+     "n": [
+      "Masters spécialisés",
+      "Specialised master's degrees"
+     ],
+     "r": [
+      [
+       "Actuariat",
+       "Actuarial science",
+       "Double diplôme avec l'ISFA de Lyon, ouvert aux élèves ISE de l'ENSEA et à la filière HEA de l'INP-HB.",
+       "Double degree with ISFA in Lyon, open to ENSEA's ISE students and to the HEA programme at INP-HB."
+      ],
+      [
+       "Data science",
+       "Data science",
+       "Deux ans, sur concours, à partir d'un bac+3 en statistique ou en informatique.",
+       "Two years, by competitive exam, after a three-year degree in statistics or computing."
+      ],
+      [
+       "Statistique agricole",
+       "Agricultural statistics",
+       "Pour les agents des services statistiques de six pays (Côte d'Ivoire, Bénin, Togo, Niger, Burkina Faso, RD Congo), avec un bac+4 et deux ans d'expérience.",
+       "For statistics staff in six countries (Côte d'Ivoire, Benin, Togo, Niger, Burkina Faso, DR Congo) with a four-year degree and two years' experience."
+      ],
+      [
+       "Infrastructures routières",
+       "Road infrastructure",
+       "Pour les ingénieurs des travaux publics, avec un niveau A2 en anglais.",
+       "For public works engineers, with A2-level English."
+      ]
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "texte_fr": "Conditions d'admission, ENSEA",
+     "texte_en": "Admission, ENSEA",
+     "lien": "https://ensea.ed.ci/formation-initiale/comment-etre-admis/"
+    },
+    {
+     "texte_fr": "Filière ISE, ENSEA",
+     "texte_en": "ISE programme, ENSEA",
+     "lien": "https://ensea.ed.ci/formation-initiale/ise/"
+    },
+    {
+     "texte_fr": "Filière AS, ENSEA",
+     "texte_en": "AS programme, ENSEA",
+     "lien": "https://ensea.ed.ci/formation-initiale/as/"
+    },
+    {
+     "texte_fr": "Brochure 2027, ISE en cinq ans et AS",
+     "texte_en": "2027 brochure, five-year ISE and AS",
+     "lien": "https://capesa.ensai.fr/app/uploads/2026/10/2027-brochure-ISE-CLAS.pdf"
+    },
+    {
+     "texte_fr": "Brochure 2027, ISE option mathématiques",
+     "texte_en": "2027 brochure, ISE mathematics track",
+     "lien": "https://capesa.ensai.fr/app/uploads/2026/10/2027-brochure-ISE-MATHS.pdf"
+    },
+    {
+     "texte_fr": "Brochure 2027, ISE option économie",
+     "texte_en": "2027 brochure, ISE economics track",
+     "lien": "https://capesa.ensai.fr/app/uploads/2026/10/2027-brochure-ISE-ECO.pdf"
+    }
+   ]
   },
   {
-   "nom_fr": "ENSAE Sénégal",
-   "nom_en": "ENSAE Sénégal",
+   "nom_fr": "ENSAE Sénégal, École nationale de la statistique et de l'analyse économique Pierre Ndiaye",
+   "nom_en": "ENSAE Senegal, Pierre Ndiaye National School of Statistics and Economic Analysis",
    "lieu_fr": "Dakar, Sénégal",
    "lieu_en": "Dakar, Senegal",
-   "texte_fr": "Rattachée à l'Agence nationale de la statistique et de la démographie, l'ENSAE de Dakar forme des ingénieurs statisticiens économistes en cycle long de cinq ans ou en cycle de trois ans, ainsi que des analystes statisticiens.",
-   "texte_en": "Attached to Senegal's national statistics agency, ENSAE Dakar trains statistician-economist engineers on a five-year or three-year track, as well as statistical analysts.",
-   "lien": "https://www.seneweb.com/en/news/Communique/ensae-entrance-exam-2026-train-for-statistical-excellence-in-the-service-of-development_n_479553.html",
-   "acces_fr": "L'entrée se fait par le concours ISE et AS, avec des inscriptions qui se clôturent en général fin janvier. Les listes d'admis sont publiées par l'ANSD.",
-   "acces_en": "Entry is through the ISE and AS exam, with registration usually closing at the end of January. Admission lists are published by ANSD.",
+   "texte_fr": "Ingénieur statisticien économiste (ISE) en cinq ans après le bac ou en trois ans après une licence, analyste statisticien (AS) en trois ans. Masters et certifications en formation continue.",
+   "texte_en": "Statistician-economist engineer (ISE) in five years after the bac or three years after a bachelor's, statistical analyst (AS) in three years. Master's degrees and certificates in continuing education.",
+   "lien": "https://www.ensae.sn/",
+   "acces_fr": "Concours commun du CAPESA, dossier avant le 29 janvier 2027. Au Sénégal, un test de présélection peut précéder l'ISE en cinq ans et l'AS. Masters sur dossier.",
+   "acces_en": "Joint CAPESA exam, file by 29 January 2027. In Senegal, a pre-selection test may come before the five-year ISE and the AS. Master's degrees by application.",
    "liens": [
-    {
-     "texte_fr": "Annonce du concours 2026",
-     "texte_en": "2026 exam announcement",
-     "lien": "https://www.seneweb.com/en/news/Communique/ensae-entrance-exam-2026-train-for-statistical-excellence-in-the-service-of-development_n_479553.html"
-    },
     {
      "texte_fr": "Procès-verbaux d'admission (ANSD)",
      "texte_en": "Admission results (ANSD)",
      "lien": "https://www.ansd.sn/actualite/proces-verbaux-dadmission-aux-concours"
+    },
+    {
+     "texte_fr": "Brochure 2027, ISE en cinq ans et AS",
+     "texte_en": "2027 brochure, five-year ISE and AS",
+     "lien": "https://capesa.ensai.fr/app/uploads/2026/10/2027-brochure-ISE-CLAS.pdf"
+    },
+    {
+     "texte_fr": "Brochure 2027, ISE option mathématiques",
+     "texte_en": "2027 brochure, ISE mathematics track",
+     "lien": "https://capesa.ensai.fr/app/uploads/2026/10/2027-brochure-ISE-MATHS.pdf"
+    },
+    {
+     "texte_fr": "Brochure 2027, ISE option économie",
+     "texte_en": "2027 brochure, ISE economics track",
+     "lien": "https://capesa.ensai.fr/app/uploads/2026/10/2027-brochure-ISE-ECO.pdf"
     }
    ],
    "pays": "SN",
@@ -5049,13 +5365,153 @@
     "eco"
    ],
    "admission": [
-    "concours"
+    "concours",
+    "dossier"
    ],
    "ville": "Dakar",
-   "fiabilite": "",
+   "fiabilite": "v",
    "lien_communique": "",
    "debouches_fr": "Statisticien, économiste, chargé d'études ou d'enquêtes, analyste dans une administration, une banque ou une organisation internationale.",
-   "debouches_en": "Statistician, economist, survey or research officer, analyst in a public body, a bank or an international organisation."
+   "debouches_en": "Statistician, economist, survey or research officer, analyst in a public body, a bank or an international organisation.",
+   "date_repere": "2027-01-29",
+   "annee_dates": 2027,
+   "lien_admission": "https://www.ensae.sn/admission/concours-ingenieur-statisticien-economiste-ise-cycle-long",
+   "presentation_fr": "École de statistique de Dakar, installée dans l'immeuble de l'Agence nationale de la statistique (ANSD). Comme l'ISSEA, elle propose l'ISE dès le bac, en cinq ans, ou après une licence, en trois ans, ainsi que l'AS. Depuis sa première promotion sortie en 2011, elle a formé 273 ingénieurs statisticiens économistes.",
+   "presentation_en": "Dakar's statistics school, housed in the building of the national statistics agency (ANSD). Like ISSEA, it offers the ISE straight after the bac, in five years, or after a bachelor's, in three years, as well as the AS. Since its first class graduated in 2011, it has trained 273 statistician-economist engineers.",
+   "conditions": "Après le bac (ISE en cinq ans, AS) : bac S, C, D, E, SM ou SE, ou terminale, né après le 31 décembre 2004. Après une licence de mathématiques ou d'économie (ISE en trois ans) : né après le 31 décembre 2000.",
+   "conditions_en": "After the bac (five-year ISE, AS): bac S, C, D, E, SM or SE, or final year, born after 31 December 2004. After a mathematics or economics degree (three-year ISE): born after 31 December 2000.",
+   "calendrier": "Session 2027 : dossier jusqu'au 29 janvier ; épreuves les 5 et 6 avril après le bac, les 7 et 8 avril après la licence. En 2025, la présélection avait lieu le 8 février. La date 2027 est à demander à l'école.",
+   "calendrier_en": "2027 session: file by 29 January; papers on 5 and 6 April after the bac, 7 and 8 April after a bachelor's. In 2025, pre-selection took place on 8 February. Ask the school for the 2027 date.",
+   "pieces": "Fiche d'inscription, extrait d'acte de naissance, copies certifiées des diplômes, et certificat de scolarité pour les élèves de terminale. Dépôt à l'ENSAE à Dakar ou dans les services régionaux de la statistique (liste de 2025).",
+   "pieces_en": "Registration form, birth certificate extract, certified copies of diplomas, and an enrolment certificate for final-year pupils. Hand in at ENSAE in Dakar or at the regional statistics offices (2025 list).",
+   "frais": "Inscription au concours ISE en cinq ans et AS : 5 000 F CFA en 2025, non remboursables. Frais de scolarité à demander à l'école.",
+   "frais_en": "Registration for the five-year ISE and AS exam: 5,000 CFA francs in 2025, non-refundable. Ask the school about tuition fees.",
+   "contact": "scolarite.ensae@ansd.sn ; +221 33 825 15 19 ; rocade Fann Bel-Air Cerf-Volant, BP 116, Dakar",
+   "contact_en": "scolarite.ensae@ansd.sn ; +221 33 825 15 19 ; rocade Fann Bel-Air Cerf-Volant, BP 116, Dakar",
+   "a_savoir": "Vous pouvez viser à la fois l'ISE en cinq ans et l'AS : classez alors vos choix par ordre de préférence. Le détail des épreuves, les coefficients et les conseils de préparation sont dans la rubrique Concours, fiche « Concours ISE et AS ».",
+   "a_savoir_en": "You can apply for both the five-year ISE and the AS: rank them in order of preference. Papers, weightings and preparation advice are in the Exams section, under “ISE and AS exam”.",
+   "formations": [
+    {
+     "n": [
+      "ISE en cinq ans",
+      "Five-year ISE"
+     ],
+     "r": [
+      [
+       "Pour y entrer",
+       "Getting in",
+       "Concours commun du CAPESA après un bac scientifique, les 5 et 6 avril 2027. Dossier avant le 29 janvier.",
+       "Joint CAPESA exam after a science bac, on 5 and 6 April 2027. File by 29 January."
+      ],
+      [
+       "Niveau",
+       "Level",
+       "Master. Les étudiants venus d'une licence rejoignent le cursus en troisième année.",
+       "Master's. Students coming from a bachelor's join in the third year."
+      ]
+     ]
+    },
+    {
+     "n": [
+      "ISE en trois ans, après une licence",
+      "Three-year ISE, after a bachelor's"
+     ],
+     "r": [
+      [
+       "Pour y entrer",
+       "Getting in",
+       "Concours commun du CAPESA, les 7 et 8 avril 2027, option mathématiques ou économie. Dossier avant le 29 janvier.",
+       "Joint CAPESA exam on 7 and 8 April 2027, mathematics or economics track. File by 29 January."
+      ],
+      [
+       "On y apprend",
+       "What you learn",
+       "Analyse des données, comptabilité nationale, économétrie, modélisation et prévision économique, avec un solide bagage théorique.",
+       "Data analysis, national accounts, econometrics, economic modelling and forecasting, with a solid theoretical base."
+      ],
+      [
+       "Métiers",
+       "Careers",
+       "Cadre à l'ANSD, dans un ministère, une organisation internationale, une banque ou un cabinet d'études.",
+       "Senior staff at ANSD, in a ministry, an international organisation, a bank or a consultancy."
+      ]
+     ]
+    },
+    {
+     "n": [
+      "Analyste statisticien (AS), trois ans",
+      "Statistical analyst (AS), three years"
+     ],
+     "r": [
+      [
+       "Pour y entrer",
+       "Getting in",
+       "Concours commun du CAPESA après un bac scientifique, les 5 et 6 avril 2027. Dossier avant le 29 janvier.",
+       "Joint CAPESA exam after a science bac, on 5 and 6 April 2027. File by 29 January."
+      ],
+      [
+       "On y apprend",
+       "What you learn",
+       "Traiter des bases de données, bâtir des tableaux de bord et des visualisations, trouver et juger les sources, comprendre les enjeux économiques et sociaux africains.",
+       "Process databases, build dashboards and visualisations, find and assess sources, understand Africa's economic and social issues."
+      ],
+      [
+       "Métiers",
+       "Careers",
+       "Analyste, consultant, chef de projet, statisticien en santé, éducation ou enquêtes.",
+       "Analyst, consultant, project manager, statistician in health, education or surveys."
+      ]
+     ]
+    },
+    {
+     "n": [
+      "Formation continue",
+      "Continuing education"
+     ],
+     "r": [
+      [
+       "Masters",
+       "Master's",
+       "Aide à la décision et évaluation des politiques publiques (ADEPP). Statistiques agricoles.",
+       "Decision support and public policy evaluation (ADEPP). Agricultural statistics."
+      ],
+      [
+       "Certifications",
+       "Certificates",
+       "Collecte de données (CTCD) et cartographie d'enquêtes (CTCE).",
+       "Data collection (CTCD) and survey mapping (CTCE)."
+      ],
+      [
+       "TSS et ITS",
+       "TSS and ITS",
+       "Ouverts seulement à la demande de pays partenaires.",
+       "Opened only at the request of partner countries."
+      ]
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "texte_fr": "Concours ISE en cinq ans et AS, ENSAE",
+     "texte_en": "Five-year ISE and AS exam, ENSAE",
+     "lien": "https://www.ensae.sn/admission/concours-ingenieur-statisticien-economiste-ise-cycle-long"
+    },
+    {
+     "texte_fr": "Cursus ISE, ENSAE",
+     "texte_en": "ISE course, ENSAE",
+     "lien": "https://www.ensae.sn/cursus/ingenieur-statisticien-economiste-ise"
+    },
+    {
+     "texte_fr": "Cursus AS, ENSAE",
+     "texte_en": "AS course, ENSAE",
+     "lien": "https://www.ensae.sn/cursus/analyste-statisticien"
+    },
+    {
+     "texte_fr": "Voies d'accès, ENSAE",
+     "texte_en": "Ways in, ENSAE",
+     "lien": "https://www.ensae.sn/par-quelles-voies-peut-integrer-lensae"
+    }
+   ]
   },
   {
    "nom_fr": "AIMS, Institut africain des sciences mathématiques",
@@ -8960,17 +9416,86 @@
    ],
    "ville": "Cotonou",
    "fiabilite": "v",
-   "contact": "contact@eneam.uac.bj ; +229 21 30 41 68 ; 03 BP 1079 Cotonou",
-   "contact_en": "contact@eneam.uac.bj ; +229 21 30 41 68 ; 03 BP 1079 Cotonou",
+   "contact": "eneam.uac@eneam.uac.bj ; contact@eneam.uac.bj ; 03 BP 1079 Cotonou",
+   "contact_en": "eneam.uac@eneam.uac.bj ; contact@eneam.uac.bj ; 03 BP 1079 Cotonou",
    "lien_admission": "https://capesa.ensai.fr/inscriptions/",
    "date_repere": "2027-01-29",
    "annee_dates": 2027,
    "intitule_a_verifier": false,
    "lien_communique": "",
-   "a_savoir": "Épreuves 2027. ISE après une licence, option mathématiques : deux compositions de mathématiques, une dissertation d'ordre général, une contraction de texte et un test d'anglais. Option économie : deux compositions de mathématiques, une épreuve d'économie, une dissertation d'ordre général et un test d'anglais. Il faut au moins 5 sur 20 à la première composition de mathématiques pour que les autres copies soient corrigées.",
-   "a_savoir_en": "2027 papers. ISE after a bachelor's, mathematics track: two mathematics papers, a general essay, a text summary and an English test. Economics track: two mathematics papers, an economics paper, a general essay and an English test. You need at least 5 out of 20 in the first mathematics paper for the other papers to be marked.",
+   "a_savoir": "Le détail des épreuves, les coefficients et les conseils de préparation sont dans la rubrique Concours, fiche « Concours ISE et AS ».",
+   "a_savoir_en": "Papers, weightings and preparation advice are in the Exams section, under “ISE and AS exam”.",
    "debouches_fr": "Statisticien, planificateur, gestionnaire ou économiste, dans le public comme dans le privé.",
-   "debouches_en": "Statistician, planner, manager or economist, in the public or private sector."
+   "debouches_en": "Statistician, planner, manager or economist, in the public or private sector.",
+   "conditions": "ISE : licence de mathématiques ou d'économie (troisième année acceptée), mathématiques spéciales, ITS ou AS, né après le 31 décembre 2000.",
+   "conditions_en": "ISE: mathematics or economics degree (third year accepted), special mathematics class, ITS or AS, born after 31 December 2000.",
+   "calendrier": "ISE, session 2027 : dossier jusqu'au 29 janvier, épreuves les 7 et 8 avril.",
+   "calendrier_en": "ISE, 2027 session: file by 29 January, papers on 7 and 8 April.",
+   "formations": [
+    {
+     "n": [
+      "ISE en trois ans, après une licence",
+      "Three-year ISE, after a bachelor's"
+     ],
+     "r": [
+      [
+       "Pour y entrer",
+       "Getting in",
+       "Concours commun du CAPESA, les 7 et 8 avril 2027, option mathématiques ou économie. Dossier avant le 29 janvier.",
+       "Joint CAPESA exam on 7 and 8 April 2027, mathematics or economics track. File by 29 January."
+      ],
+      [
+       "À noter",
+       "Note",
+       "C'est la seule voie du concours commun ouverte ici. L'ISE en cinq ans et l'AS se préparent à l'ISSEA et à l'ENSAE, l'AS aussi à l'ENSEA.",
+       "This is the only route of the joint exam offered here. The five-year ISE and the AS are taught at ISSEA and ENSAE, and the AS also at ENSEA."
+      ]
+     ]
+    },
+    {
+     "n": [
+      "Les cinq départements",
+      "The five departments"
+     ],
+     "r": [
+      [
+       "Domaines",
+       "Fields",
+       "Statistique, informatique, planification du développement, management des organisations, expertise comptable.",
+       "Statistics, computing, development planning, management, accountancy."
+      ],
+      [
+       "Niveaux",
+       "Levels",
+       "Licence et master, avec les diplômes comptables DECOGEF et DESCOGEF.",
+       "Bachelor's and master's, plus the DECOGEF and DESCOGEF accounting diplomas."
+      ],
+      [
+       "Pour y entrer",
+       "Getting in",
+       "Préinscription puis étude du dossier. Conditions de l'année à demander à l'école.",
+       "Pre-registration then file review. Ask the school for this year's requirements."
+      ]
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "texte_fr": "Départements, ENEAM",
+     "texte_en": "Departments, ENEAM",
+     "lien": "https://eneam.uac.bj/formations/d%C3%A9partements"
+    },
+    {
+     "texte_fr": "Brochure 2027, ISE option mathématiques",
+     "texte_en": "2027 brochure, ISE mathematics track",
+     "lien": "https://capesa.ensai.fr/app/uploads/2026/10/2027-brochure-ISE-MATHS.pdf"
+    },
+    {
+     "texte_fr": "Brochure 2027, ISE option économie",
+     "texte_en": "2027 brochure, ISE economics track",
+     "lien": "https://capesa.ensai.fr/app/uploads/2026/10/2027-brochure-ISE-ECO.pdf"
+    }
+   ]
   },
   {
    "nom_fr": "UP, Université de Parakou",

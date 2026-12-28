@@ -167,6 +167,8 @@ const ancre = x => slugOf(x.nom_fr || x.titre_fr).slice(0, 50) + '-' + slugOf(St
 const ligne = ({titre, url, sous, texte, tags = [], ext, id}) => `<li${id ? ` id="${id}"` : ''}><h3>${url ? `<a href="${esc(url)}"${ext ? ' target="_blank" rel="noopener"' : ''}>${esc(titre)}</a>` : esc(titre)}</h3>${sous ? `<p class="mu">${esc(sous)}</p>` : ''}${texte ? `<p>${esc(texte)}</p>` : ''}${etiquettes(tags)}</li>`;
 const bloc = (h, l) => l.length ? `<h2>${esc(h)} (${l.length})</h2><ul class="li">${l.join('')}</ul>` : '';
 const faits = l => `<dl>${l.filter(([, v]) => v).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`;
+/* Voies d'un concours, une par une, avec les épreuves et leurs coefficients */
+const voies = (V, en) => Array.isArray(V) ? V.map(v => `<h2>${esc(v.n[+en])}</h2><div class="box">${faits([...v.r.map(l => [l[+en], l[+en + 2]]), ...(v.ep || []).map(e => [e[+en], `${e[2]}, coefficient ${e[3]}`]), [en ? 'Note' : 'Attention', v.no && v.no[+en]]])}</div>`).join('') : '';
 const nomDe = (x, en) => (en && x.nom_en) || x.nom_fr || x.nom;
 const limite = (x, en) => iso(x.date_limite) ? (en ? 'Deadline: ' : 'Date limite : ') + fmt(iso(x.date_limite), en) : '';
 
@@ -245,7 +247,7 @@ function fiche(rub, o, toutes, en) {
   ];
   table.push([en ? 'Opens' : 'Ouverture', ouvre && fmt(ouvre, en)], [en ? 'Deadline' : 'Date limite', dl && fmt(dl, en) + (x.date_a_confirmer ? (en ? ' (to confirm)' : ' (à confirmer)') : '')],
     [en ? 'Exams' : 'Épreuves', iso(x.date_epreuves) && fmt(iso(x.date_epreuves), en)], [B ? (en ? 'Usual period' : 'Période habituelle') : (en ? 'Period' : 'Période'), champ(x, 'periode', en)]);
-  if (!B && x.fiche) table.push(...[['cond', 'Qui peut se présenter', 'Who can apply'], ['dates', 'Calendrier', 'Calendar'], ['places', 'Places', 'Places'], ['epr', 'Déroulement des épreuves', 'How the exams work'], ['dos', 'Dossier', 'Documents'], ['frais', 'Frais', 'Fees'], ['apres', 'Et après', 'Careers'], ['savoir', 'À savoir', 'Good to know']]
+  if (!B && x.fiche) table.push(...[['cond', 'Qui peut se présenter', 'Who can apply'], ['dates', 'Calendrier', 'Calendar'], ['places', 'Places', 'Places'], ['epr', 'Déroulement des épreuves', 'How the exams work'], ['dos', 'Dossier', 'Documents'], ['frais', 'Frais', 'Fees'], ['prep', 'Comment se préparer', 'How to prepare'], ['apres', 'Et après', 'Careers'], ['savoir', 'À savoir', 'Good to know']]
     .filter(([k]) => Array.isArray(x.fiche[k])).map(([k, a, b]) => [en ? b : a, String(x.fiche[k][+en] || x.fiche[k][0] || '')]));
   const dates = lien(B ? x.lien_date_limite : x.lien_communique), l2 = lien(x.lien2);
   const commun = p => B ? (p.x.niveaux || []).filter(n => (x.niveaux || []).includes(n)).length + ((p.x.domaines || []).some(k => k !== '*' && (x.domaines || []).includes(k)) ? 2 : 0)
@@ -258,7 +260,7 @@ function fiche(rub, o, toutes, en) {
   return {titre, desc: cut((vivant && dl ? limite(x, en) + '. ' : '') + texte, 158), corps: `<h1>${esc(nom)}</h1>${etiquettes([[e.l, e.c], [B && x.pays_a_verifier ? (en ? 'Country conditions to check' : 'Conditions de pays à vérifier') : '', 'off']])}
 <p class="dek">${esc(texte)}</p>
 <div class="ac">${off ? `<a class="bt" href="${esc(off)}" target="_blank" rel="noopener">${PRESSE.test(off) ? (en ? 'See the source page' : 'Voir la page source') : (en ? 'See the official page' : 'Voir la page officielle')} ↗</a>` : ''}<a class="bt g" href="${app(en, rub + '/' + o.slug)}">${en ? 'Save and track on SYX Africa' : 'Enregistrer et suivre sur SYX Africa'}</a><a class="bt g" href="${esc(partage)}" target="_blank" rel="noopener">${en ? 'Share on WhatsApp' : 'Partager sur WhatsApp'}</a></div>
-<h2>${en ? 'Key facts' : 'L’essentiel'}</h2><div class="box">${faits(table)}</div>
+<h2>${en ? 'Key facts' : 'L’essentiel'}</h2><div class="box">${faits(table)}</div>${voies(!B && x.fiche && x.fiche.voies, en)}
 ${dates || l2 ? `<p>${[dates && `<a href="${esc(dates)}" target="_blank" rel="noopener">${en ? 'Source of the dates' : 'Source des dates'}</a>`, l2 && `<a href="${esc(l2)}" target="_blank" rel="noopener">${esc(champ(x, 'lien2_texte', en) || (en ? 'Useful link' : 'Lien utile'))}</a>`].filter(Boolean).join(' · ')}</p>` : ''}
 <div class="note"><p>${avis}</p></div>
 ${proches.length ? `<h2>${B ? (en ? 'Similar scholarships' : 'Bourses proches') : (en ? 'Similar competitions' : 'Concours proches')}</h2><ul class="li">${proches.join('')}</ul>` : ''}
