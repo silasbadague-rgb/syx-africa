@@ -215,14 +215,14 @@ const SRC = {premium: ['Abonnements Premium', 'Premium subscriptions', 'les abon
 /* Du premier contact à la signature : une seule teinte, de plus en plus foncée */
 const ETAPES = [['a_contacter', 'À contacter', 'To contact', '#dfe9fb', '#102653'], ['contacte', 'Contactés', 'Contacted', '#b7cdf4', '#102653'], ['repondu', 'Ont répondu', 'Replied', '#83a6e8', '#0a1a3d'], ['discussion', 'En discussion', 'In discussion', '#2457c5', '#fff'], ['signe', 'Signés', 'Signed', '#102653', '#fff']];
 
-/* Mois proposés : les 12 derniers */
+/* Mois proposés : tous, de janvier 2026 (année du site) au mois en cours, rangés par année */
 const now = new Date(), months = [];
-for (let i = 0; i < 12; i++) { const d = new Date(now.getFullYear(), now.getMonth() - i, 1); months.push(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`); }
+for (let i = 0; i <= Math.max(0, (now.getFullYear() - 2026) * 12 + now.getMonth()); i++) { const d = new Date(now.getFullYear(), now.getMonth() - i, 1); months.push(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`); }
 const qm = new URLSearchParams(location.search).get('mois');
 let PARTIAL = false, DATA = null;
 const fmtJ = j => new Date(j + 'T00:00:00').toLocaleDateString(loc(), {day: 'numeric', month: 'long', year: 'numeric'});
 let M = months.includes(qm) ? qm : (now.getDate() <= 7 ? months[1] : months[0]);
-$('#mois').innerHTML = months.map(m => `<option value="${m}" ${m === M ? 'selected' : ''}>${cap(dM(m).toLocaleDateString('fr-FR', {month: 'long', year: 'numeric'}))}</option>`).join('');
+$('#mois').innerHTML = [...new Set(months.map(m => m.slice(0, 4)))].map(a => `<optgroup label="${a}">${months.filter(m => m.startsWith(a)).map(m => `<option value="${m}" ${m === M ? 'selected' : ''}>${cap(dM(m).toLocaleDateString('fr-FR', {month: 'long', year: 'numeric'}))}</option>`).join('')}</optgroup>`).join('');
 $('#mois').onchange = e => { M = e.target.value; history.replaceState(null, '', '?mois=' + M); load(); };
 $('#lang').value = L; $('#rev').checked = REV;
 $('#lang').onchange = e => { L = e.target.value; ecrire('syx-rapport-langue', L); if (DATA) draw(...DATA); };
