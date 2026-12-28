@@ -4108,6 +4108,7 @@ ECOLES.length = 0;
 /* Nombres affichés pendant le chargement, avant l'arrivée des listes à jour. Le navigateur garde ensuite les derniers nombres vus. */
 let CPT = {suivies: 119, bourses: 135, ecoles: 1156, concours: 140}, dataOk = false;
 try { const c = JSON.parse(localStorage.getItem('syx-compte') || 'null'); if (c && Date.now() - c.le < 2592e5) CPT = Object.assign(CPT, c.n); } catch (e) {}
+/* Nombre d'écoles : compté par le site dans les fichiers publiés (functions/data/compte.json.js), sans attendre tout l'annuaire. */
 let ECOLES_N = CPT.ecoles;
 const MINI = [], nbEcoles = () => ECOLES.length ? ECOLES.length + MINI.length : ECOLES_N;
 const mapMini = (c, d, [n, s, v, t, doms]) => ({mini: 1, n: [n + (s && s !== n ? ' (' + s + ')' : ''), n + (s && s !== n ? ' (' + s + ')' : '')], l: [v + ', ' + paysName(c)[0], v + ', ' + paysName(c)[1]], t: ['Établissement privé autorisé par le ministère', 'Private institution authorised by the ministry'], u: t === 'g' && d.g || d.u, pays: c, type: 'prive', doms, adm: ['dossier'], ville: v, vs: v.split(', '), ti: d.titre, le: d.le, f: {}});
@@ -4118,6 +4119,10 @@ let ecState = 0, ecTimer = 0;
 const sansPiege = x => typeof x === 'string' ? (/^[\s\u0000-\u001f]*(javascript|data|vbscript)[\s\u0000-\u001f]*:/i.test(x) ? '' : x) : Array.isArray(x) ? x.map(sansPiege) : x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, sansPiege(v)])) : x;
 const isHosted = () => /^https?:$/.test(location.protocol) && !window.claude && window.top === window && typeof fetch === 'function';
 const afterEcoles = () => { try { mkSECTIONS(); mkDATA(); mkALL(); } catch (e) {} try { render(); } catch (e) {} try { route(false); } catch (e) {} };
+const compteEcoles = () => fetch('data/compte.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).then(j => {
+  const n = j && j.ecoles; if (!Number.isInteger(n) || n < 1 || ecState === 2 || n === ECOLES_N) return;
+  ECOLES_N = CPT.ecoles = n; gardeCompte(); mkSECTIONS(); render();
+}).catch(() => {});
 const needEcoles = () => {
   if (ecState === 1 || ecState === 2) return; ecState = 1; clearTimeout(ecTimer);
   const done = list => { ECOLES.length = 0; ECOLES.push(...list.map(mapEcole)); ecState = 2; ECOLES_N = nbEcoles(); gardeCompte(); afterEcoles(); };
@@ -7077,6 +7082,7 @@ if (isHosted()) {
     applyImgs(L); }).catch(() => {});
 }
 { const sd = navigator.connection && navigator.connection.saveData; const later = () => { if (!sd) ecTimer = setTimeout(needEcoles, 1200); };
+  if (isHosted()) compteEcoles();
   window.addEventListener('load', () => setTimeout(() => { if (isHosted()) loadData().then(later, later); else { dataOk = true; try { render(); } catch (e) {} later(); } }, 300)); }
 document.addEventListener('click', e => { const a = e.target.closest('[data-etab]'); if (a) { eTab = a.dataset.etab; eType = 'Tous'; eVille = ''; drawEcoles(); } });
 { const t = $('#v-accueil').children[2]; if (t) t.insertAdjacentHTML('beforeend', '<p class="note" style="margin-top:18px"><span class="fr"><b>Nouveau bachelier ?</b> Le <a href="#bachelier">guide du bachelier</a> explique comment entrer à l’université ou dans une grande école au Tchad, au Cameroun et dans une quarantaine d’autres pays, et le <a href="#calendrier">calendrier des concours</a> donne les dates à retenir.</span><span class="en"><b>Just passed the bac?</b> The <a href="#bachelier">guide for new graduates</a> explains how to enter a university or grande école in Chad and Cameroon, and the <a href="#calendrier">exam calendar</a> gives the key dates.</span></p>'); }
