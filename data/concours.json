@@ -2823,14 +2823,1500 @@
    "lien_communique": "https://fr.allafrica.com/stories/202603310399.html",
    "fiche": {
     "cond": [
-     "Pour le cycle supérieur, il faut un diplôme de second cycle et 43 ans au plus.",
-     "The higher cycle requires a postgraduate-level degree and an age of 43 or under."
+     "Être ivoirien. Le bac reste obligatoire, même avec un diplôme supérieur.",
+     "Be Ivorian. The bac is still required, even with a higher degree."
     ],
     "frais": [
      "27 500 FCFA, dont 10 000 FCFA de droit de candidature.",
      "27,500 CFA francs, including a 10,000 CFA application charge."
     ],
-    "court": true
+    "le": "2026-12-28",
+    "places": [
+     "Environ 600, dont 450 au concours direct.",
+     "About 600, including 450 in the direct exam."
+    ],
+    "epr": [
+     "Une présélection commune d'abord : culture générale, anglais, logique et aptitude verbale. Puis les écrits du cycle et un oral.",
+     "First a common shortlisting test: general culture, English, logic and verbal aptitude. Then the cycle's papers and an oral."
+    ],
+    "savoir": [
+     "La session 2027 n'est pas annoncée. En 2026, elle a ouvert à la mi-mars.",
+     "The 2027 session has not been announced. In 2026, it opened in mid-March."
+    ],
+    "voies": [
+     {
+      "n": [
+       "Cycle moyen",
+       "Middle cycle"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "Bac ou brevet de technicien, de 18 à 35 ans.",
+        "Bac or technician certificate, aged 18 to 35."
+       ]
+      ],
+      "ep": [
+       [
+        "Sujet d'ordre général",
+        "General essay",
+        "",
+        4
+       ],
+       [
+        "Connaissance du monde contemporain",
+        "Contemporary world",
+        "",
+        3
+       ],
+       [
+        "Oral",
+        "Oral",
+        "",
+        3
+       ]
+      ]
+     },
+     {
+      "n": [
+       "Cycle moyen supérieur",
+       "Upper-middle cycle"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "Bac, plus une licence, un BTS ou un DUT, de 18 à 40 ans.",
+        "Bac, plus a bachelor's, BTS or DUT, aged 18 to 40."
+       ],
+       [
+        "Épreuves",
+        "Exams",
+        "Sujet d'ordre général, contraction de texte, problèmes économiques et sociaux, droit constitutionnel, puis un oral de coefficient 3.",
+        "General essay, text summary, economic and social issues, constitutional law, then an oral with a weighting of 3."
+       ]
+      ]
+     },
+     {
+      "n": [
+       "Cycle supérieur",
+       "Higher cycle"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "Bac, plus un diplôme de second cycle universitaire, de 18 à 43 ans.",
+        "Bac, plus a postgraduate-level degree, aged 18 to 43."
+       ],
+       [
+        "Épreuves",
+        "Exams",
+        "Sujet d'ordre général, note de synthèse, problèmes économiques et sociaux, droit administratif, puis un oral de coefficient 3.",
+        "General essay, briefing note, economic and social issues, administrative law, then an oral with a weighting of 3."
+       ]
+      ]
+     }
+    ],
+    "src": [
+     [
+      "Projobivoire, conditions et frais",
+      "https://projobivoire.net/concours/concours-ena-cote-divoire-conditions-cycles-epreuves-et-frais/"
+     ],
+     [
+      "Ablanian, matières et coefficients",
+      "https://ablanian.ci/concours_admin/matieresconcours.php"
+     ]
+    ]
+   }
+  },
+  {
+   "nom": "Concours de l'INFAS, agents de santé (Côte d'Ivoire)",
+   "nom_en": "INFAS health workers exam (Côte d'Ivoire)",
+   "type": "sante",
+   "ouverture": "2026-05-22",
+   "date_limite": "2026-07-15",
+   "texte_fr": "L'institut public qui forme les infirmiers, les sages-femmes et les techniciens de santé ivoiriens, à Abidjan et dans plusieurs villes.",
+   "texte_en": "The public institute that trains Ivorian nurses, midwives and health technicians, in Abidjan and several other towns.",
+   "periode_fr": "Session 2026 : préinscription dès le 22 mai, inscription jusqu'au 15 juillet",
+   "periode_en": "2026 session: pre-registration from 22 May, registration until 15 July",
+   "annee_dates": 2026,
+   "lien": "https://infas.ciconcours.com",
+   "lien_communique": "https://projobivoire.net/concours/concours-infas-2026-les-9-filieres-conditions-epreuves-et-frais/",
+   "pays": [
+    "CI"
+   ],
+   "fiche": {
+    "cond": [
+     "Être ivoirien, de 18 à 32 ans, avec un diplôme obtenu entre 2013 et 2025 pour la session 2026.",
+     "Be Ivorian, aged 18 to 32, with a diploma obtained between 2013 and 2025 for the 2026 session."
+    ],
+    "frais": [
+     "12 000 F CFA par filière, plus 28 000 F CFA de visite médicale, payée une seule fois. Une candidature qui ne correspond pas au diplôme demandé est annulée sans remboursement.",
+     "12,000 CFA francs per programme, plus 28,000 for the medical check, paid once. An application that does not match the required diploma is cancelled without refund."
+    ],
+    "savoir": [
+     "La session 2027 n'est pas annoncée.",
+     "The 2027 session has not been announced."
+    ],
+    "voies": [
+     {
+      "n": [
+       "Infirmier, sage-femme, technicien de santé",
+       "Nurse, midwife, health technician"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "Bac.",
+        "Bac."
+       ],
+       [
+        "Épreuves",
+        "Exams",
+        "Français, culture générale et biologie. Les filières techniques ajoutent la physique-chimie et les mathématiques.",
+        "French, general culture and biology. Technical programmes add physics-chemistry and mathematics."
+       ]
+      ]
+     },
+     {
+      "n": [
+       "Auxiliaire de santé",
+       "Health auxiliary"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "BEPC.",
+        "BEPC."
+       ]
+      ]
+     }
+    ],
+    "src": [
+     [
+      "Projobivoire, les neuf filières",
+      "https://projobivoire.net/concours/concours-infas-2026-les-9-filieres-conditions-epreuves-et-frais/"
+     ],
+     [
+      "Edomatch, concours ivoiriens",
+      "https://www.edomatch.com/campus/ci/bourses-concours"
+     ]
+    ],
+    "le": "2026-12-28"
+   }
+  },
+  {
+   "nom": "Concours de l'INFJ : magistrature, greffes, prisons (Côte d'Ivoire)",
+   "nom_en": "INFJ exams: judiciary, court clerks, prisons (Côte d'Ivoire)",
+   "type": "admin",
+   "ouverture": "2026-02-12",
+   "date_limite": "2026-04-30",
+   "texte_fr": "Onze concours directs mènent aux métiers de la justice, du BEPC au master en droit.",
+   "texte_en": "Eleven direct exams lead to careers in justice, from the BEPC to a master's in law.",
+   "periode_fr": "Session 2026 : ouverture le 12 février, clôture en mars, ou le 30 avril pour les agents pénitentiaires",
+   "periode_en": "2026 session: opened on 12 February, closed in March, or 30 April for prison officers",
+   "annee_dates": 2026,
+   "lien": "https://infj.ciconcours.com",
+   "lien_communique": "https://blog.ivoire-juriste.com/2026/02/infj-2026-2027-ouverture-de-11-concours-directs-2026-2027-dadmission-a-l-institut-national-de-la-formation-judiciaire.html",
+   "pays": [
+    "CI"
+   ],
+   "fiche": {
+    "savoir": [
+     "Certains de ces concours se jouent en trois temps : présélection, écrits et oral. Les formations ont lieu à Yamoussoukro et à Abidjan.",
+     "Some of these exams have three stages: shortlisting, papers and oral. Training takes place in Yamoussoukro and Abidjan."
+    ],
+    "voies": [
+     {
+      "n": [
+       "Magistrat",
+       "Judge or prosecutor"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "Maîtrise ou master en droit, de 18 à 45 ans.",
+        "Four-year degree or master's in law, aged 18 to 45."
+       ]
+      ],
+      "ep": [
+       [
+        "Sujet d'ordre général",
+        "General essay",
+        "4 h",
+        4
+       ],
+       [
+        "Droit civil",
+        "Civil law",
+        "4 h",
+        4
+       ],
+       [
+        "Droit commercial",
+        "Commercial law",
+        "4 h",
+        4
+       ],
+       [
+        "Droit pénal",
+        "Criminal law",
+        "4 h",
+        4
+       ],
+       [
+        "Droit administratif",
+        "Administrative law",
+        "4 h",
+        4
+       ]
+      ]
+     },
+     {
+      "n": [
+       "Administrateur des greffes",
+       "Senior court administrator"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "Master ou maîtrise.",
+        "Master's or four-year degree."
+       ]
+      ],
+      "ep": [
+       [
+        "Sujet d'ordre général",
+        "General essay",
+        "4 h",
+        4
+       ],
+       [
+        "Droit administratif",
+        "Administrative law",
+        "3 h",
+        3
+       ],
+       [
+        "Droit civil ou commercial",
+        "Civil or commercial law",
+        "3 h",
+        3
+       ],
+       [
+        "Organisation judiciaire",
+        "Judicial organisation",
+        "2 h",
+        2
+       ],
+       [
+        "Informatique",
+        "Computing",
+        "2 h",
+        2
+       ]
+      ]
+     },
+     {
+      "n": [
+       "Attaché des greffes",
+       "Court officer"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "DEUG, BTS ou licence.",
+        "DEUG, BTS or bachelor's."
+       ]
+      ],
+      "ep": [
+       [
+        "Sujet d'ordre général",
+        "General essay",
+        "4 h",
+        4
+       ],
+       [
+        "Droit administratif",
+        "Administrative law",
+        "3 h",
+        3
+       ],
+       [
+        "Organisation politique, administrative et judiciaire",
+        "Political, administrative and judicial organisation",
+        "3 h",
+        3
+       ],
+       [
+        "Informatique",
+        "Computing",
+        "2 h",
+        2
+       ]
+      ]
+     },
+     {
+      "n": [
+       "Secrétaire des greffes",
+       "Court secretary"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "Bac.",
+        "Bac."
+       ]
+      ],
+      "ep": [
+       [
+        "Dissertation",
+        "Essay",
+        "4 h",
+        4
+       ],
+       [
+        "Organisation judiciaire",
+        "Judicial organisation",
+        "3 h",
+        3
+       ],
+       [
+        "Organisation politique, économique et administrative",
+        "Political, economic and administrative organisation",
+        "3 h",
+        3
+       ],
+       [
+        "Informatique",
+        "Computing",
+        "2 h",
+        2
+       ]
+      ]
+     },
+     {
+      "n": [
+       "Administrateur ou attaché pénitentiaire",
+       "Prison administrator or officer"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "Master pour le cycle supérieur, bac+2 pour le cycle moyen supérieur.",
+        "Master's for the higher cycle, two years of higher education for the upper-middle cycle."
+       ],
+       [
+        "Épreuves",
+        "Exams",
+        "Sujet d'ordre général de coefficient 4, organisation judiciaire, organisation pénitentiaire, puis droit pénal ou administratif.",
+        "General essay with a weighting of 4, judicial organisation, prison organisation, then criminal or administrative law."
+       ]
+      ]
+     },
+     {
+      "n": [
+       "Contrôleur pénitentiaire",
+       "Prison controller"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "Bac.",
+        "Bac."
+       ]
+      ],
+      "ep": [
+       [
+        "Dissertation",
+        "Essay",
+        "4 h",
+        4
+       ],
+       [
+        "Organisation politique, administrative et judiciaire",
+        "Political, administrative and judicial organisation",
+        "3 h",
+        3
+       ],
+       [
+        "Organisation pénitentiaire",
+        "Prison organisation",
+        "3 h",
+        3
+       ]
+      ]
+     },
+     {
+      "n": [
+       "Agent d'encadrement pénitentiaire",
+       "Prison officer"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "BEPC, de 18 à 30 ans. Taille d'au moins 1,68 m pour les hommes et 1,65 m pour les femmes.",
+        "BEPC, aged 18 to 30. At least 1.68 m for men and 1.65 m for women."
+       ],
+       [
+        "Frais",
+        "Fees",
+        "Environ 90 000 F CFA avec la visite médicale.",
+        "About 90,000 CFA francs including the medical check."
+       ]
+      ],
+      "ep": [
+       [
+        "Étude de texte",
+        "Text study",
+        "3 h",
+        3
+       ],
+       [
+        "Éducation civique et morale",
+        "Civic education",
+        "2 h",
+        2
+       ],
+       [
+        "Organisation politique, administrative et judiciaire",
+        "Political, administrative and judicial organisation",
+        "2 h",
+        2
+       ]
+      ]
+     },
+     {
+      "n": [
+       "Protection judiciaire de l'enfance",
+       "Child protection services"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "Bac pour maître, bac+2 pour conseiller, master pour inspecteur.",
+        "Bac for instructor, two years of higher education for adviser, master's for inspector."
+       ],
+       [
+        "Épreuves",
+        "Exams",
+        "Sujet d'ordre général, droits de l'enfant et organisation judiciaire. Statut et déontologie en plus pour les conseillers et les inspecteurs.",
+        "General essay, children's rights and judicial organisation. Professional ethics too for advisers and inspectors."
+       ]
+      ]
+     }
+    ],
+    "src": [
+     [
+      "Ivoire-Juriste, les onze concours",
+      "https://blog.ivoire-juriste.com/2026/02/infj-2026-2027-ouverture-de-11-concours-directs-2026-2027-dadmission-a-l-institut-national-de-la-formation-judiciaire.html"
+     ],
+     [
+      "Ablanian, matières de l'INFJ",
+      "https://ablanian.ci/concours_admin/matieresconcours.php?diploma=&q=&structure=3&type="
+     ],
+     [
+      "Projobivoire, agents pénitentiaires",
+      "https://projobivoire.net/concours/concours-agents-penitentiaires-infj/"
+     ]
+    ],
+    "le": "2026-12-28"
+   }
+  },
+  {
+   "nom": "Concours de l'Académie des forces armées de Zambakro (Côte d'Ivoire)",
+   "nom_en": "Zambakro Armed Forces Academy exam (Côte d'Ivoire)",
+   "type": "defense",
+   "ouverture": "2026-03-11",
+   "date_limite": "2026-04-24",
+   "texte_fr": "Pour devenir officier de l'armée ivoirienne, avec une licence ou deux ans de classes préparatoires.",
+   "texte_en": "To become an officer in the Ivorian army, with a bachelor's or two years of preparatory classes.",
+   "periode_fr": "Session 2026 : inscriptions du 11 mars au 24 avril",
+   "periode_en": "2026 session: registration from 11 March to 24 April",
+   "annee_dates": 2026,
+   "lien": "https://defense.ciconcours.net",
+   "lien_communique": "https://projobivoire.net/concours/concours-afa-de-zambakro-devenir-officier-de-larmee-conditions-et-epreuves/",
+   "pays": [
+    "CI"
+   ],
+   "fiche": {
+    "cond": [
+     "Être ivoirien, avoir 25 ans au plus au 31 décembre de l'année, et mesurer au moins 1,70 m pour les hommes ou 1,65 m pour les femmes.",
+     "Be Ivorian, aged 25 or under on 31 December of the year, and at least 1.70 m tall for men or 1.65 m for women."
+    ],
+    "epr": [
+     "Culture générale de coefficient 1, anglais de coefficient 1,5, puis une matière au choix : français, mathématiques, économie, droit, logistique ou informatique.",
+     "General culture with a weighting of 1, English with 1.5, then one subject of your choice: French, mathematics, economics, law, logistics or computing."
+    ],
+    "frais": [
+     "30 000 F CFA, plus 2 000 F CFA pour la photo.",
+     "30,000 CFA francs, plus 2,000 for the photo."
+    ],
+    "dos": [
+     "Acte de naissance, copies légalisées du bac et du diplôme, CV détaillé et photos.",
+     "Birth certificate, certified copies of the bac and degree, detailed CV and photos."
+    ],
+    "src": [
+     [
+      "Projobivoire, conditions et épreuves",
+      "https://projobivoire.net/concours/concours-afa-de-zambakro-devenir-officier-de-larmee-conditions-et-epreuves/"
+     ],
+     [
+      "Ablanian, matières et coefficients",
+      "https://ablanian.ci/concours_admin/matieresconcours.php"
+     ]
+    ],
+    "le": "2026-12-28"
+   }
+  },
+  {
+   "nom": "Concours de l'ENSOA, sous-officiers de l'armée (Côte d'Ivoire)",
+   "nom_en": "ENSOA army NCO exam (Côte d'Ivoire)",
+   "type": "defense",
+   "ouverture": "2026-04-20",
+   "date_limite": "2026-05-29",
+   "date_epreuves": "2026-06-20",
+   "texte_fr": "L'armée ivoirienne recrute ses sous-officiers parmi les titulaires du BEPC qui ont fait la première, et parmi les techniciens.",
+   "texte_en": "The Ivorian army recruits NCOs among BEPC holders who completed the penultimate school year, and among technicians.",
+   "periode_fr": "Session 2026 : inscriptions du 20 avril au 29 mai, écrit le 20 juin",
+   "periode_en": "2026 session: registration from 20 April to 29 May, paper on 20 June",
+   "annee_dates": 2026,
+   "lien": "https://defense.ciconcours.net",
+   "lien_communique": "https://projobivoire.net/concours/concours-ensoa-devenir-sous-officier-de-larmee-conditions-et-epreuves/",
+   "pays": [
+    "CI"
+   ],
+   "fiche": {
+    "cond": [
+     "Être ivoirien, célibataire sans enfant, mesurer au moins 1,70 m et avoir de 18 à 24 ans.",
+     "Be Ivorian, single with no children, at least 1.70 m tall and aged 18 to 24."
+    ],
+    "epr": [
+     "Une composition en quatre parties : culture générale, français, mathématiques et anglais. Puis visite médicale et sport : corde, tractions, 50 m de natation et 8 km de course.",
+     "One paper in four parts: general culture, French, mathematics and English. Then a medical check and sport: rope, pull-ups, 50 m swim and 8 km run."
+    ],
+    "frais": [
+     "30 000 F CFA, plus 2 000 F CFA pour la photo. Non remboursables.",
+     "30,000 CFA francs, plus 2,000 for the photo. Non-refundable."
+    ],
+    "dos": [
+     "Carte d'identité, acte de naissance, casier judiciaire de moins de six mois, certificat de nationalité de moins d'un an, diplôme, preuve du niveau première, carte CMU et CV.",
+     "Identity card, birth certificate, criminal record under six months old, nationality certificate under one year old, diploma, proof of school level, CMU card and CV."
+    ],
+    "voies": [
+     {
+      "n": [
+       "Généraliste",
+       "Generalist"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "BEPC et niveau première.",
+        "BEPC and penultimate school year."
+       ]
+      ]
+     },
+     {
+      "n": [
+       "Spécialiste",
+       "Specialist"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "Brevet de technicien jusqu'à 24 ans, ou licence de l'ARSTM jusqu'à 26 ans.",
+        "Technician certificate up to age 24, or an ARSTM bachelor's up to age 26."
+       ]
+      ]
+     }
+    ],
+    "src": [
+     [
+      "Projobivoire, conditions et épreuves",
+      "https://projobivoire.net/concours/concours-ensoa-devenir-sous-officier-de-larmee-conditions-et-epreuves/"
+     ],
+     [
+      "Ablanian, matières et coefficients",
+      "https://ablanian.ci/concours_admin/matieresconcours.php"
+     ]
+    ],
+    "le": "2026-12-28"
+   }
+  },
+  {
+   "nom": "Recrutement des militaires du rang (Côte d'Ivoire)",
+   "nom_en": "Army private recruitment (Côte d'Ivoire)",
+   "type": "defense",
+   "ouverture": "2026-02-09",
+   "date_limite": "2026-03-08",
+   "texte_fr": "L'armée ivoirienne recrute des jeunes avec le CEPE et le niveau quatrième. L'inscription est gratuite.",
+   "texte_en": "The Ivorian army recruits young people with the CEPE and lower secondary level. Registration is free.",
+   "periode_fr": "Campagne 2026 : inscriptions du 9 février au 8 mars",
+   "periode_en": "2026 campaign: registration from 9 February to 8 March",
+   "annee_dates": 2026,
+   "lien": "https://projobivoire.net/concours/recrutement-militaire-faci-conditions-epreuves-et-villes-de-preselection/",
+   "pays": [
+    "CI"
+   ],
+   "fiche": {
+    "cond": [
+     "Être ivoirien, célibataire sans enfant, de 18 à 23 ans, et mesurer au moins 1,70 m.",
+     "Be Ivorian, single with no children, aged 18 to 23, and at least 1.70 m tall."
+    ],
+    "epr": [
+     "Dictée et test de logique. Course de 8 km pour les hommes et de 6 km pour les femmes, corde et abdominaux.",
+     "Dictation and logic test. An 8 km run for men and 6 km for women, rope climb and sit-ups."
+    ],
+    "frais": [
+     "Gratuit. Seule la photo coûte 2 000 F CFA. Quelqu'un qui demande plus d'argent est un escroc.",
+     "Free. Only the photo costs 2,000 CFA francs. Anyone asking for more money is a fraudster."
+    ],
+    "dos": [
+     "Acte de naissance, certificat de nationalité de moins d'un an, casier judiciaire de moins de trois mois, CEPE, preuve du niveau quatrième, carte d'identité, carte CMU et quatre photos.",
+     "Birth certificate, nationality certificate under one year old, criminal record under three months old, CEPE, proof of school level, identity card, CMU card and four photos."
+    ],
+    "savoir": [
+     "Présélection à Abidjan, Adzopé, Bondoukou, Bouaké, Daloa, Guiglo, Korhogo, Man, Odienné, San-Pédro et Yamoussoukro.",
+     "Pre-selection in Abidjan, Adzopé, Bondoukou, Bouaké, Daloa, Guiglo, Korhogo, Man, Odienné, San-Pédro and Yamoussoukro."
+    ],
+    "src": [
+     [
+      "Projobivoire, conditions et villes",
+      "https://projobivoire.net/concours/recrutement-militaire-faci-conditions-epreuves-et-villes-de-preselection/"
+     ]
+    ],
+    "le": "2026-12-28"
+   }
+  },
+  {
+   "nom": "Concours des Eaux et Forêts (Côte d'Ivoire)",
+   "nom_en": "Forestry service exam (Côte d'Ivoire)",
+   "type": "defense",
+   "ouverture": "2026-03-16",
+   "date_limite": "2026-04-30",
+   "texte_fr": "Pour protéger les forêts ivoiriennes, comme sous-officier avec le BEPC ou comme officier avec le bac.",
+   "texte_en": "To protect Ivorian forests, as an NCO with the BEPC or an officer with the bac.",
+   "periode_fr": "Session 2026 : inscriptions du 16 mars au 30 avril, résultats le 30 octobre",
+   "periode_en": "2026 session: registration from 16 March to 30 April, results on 30 October",
+   "annee_dates": 2026,
+   "lien": "https://minef.ciconcours.com",
+   "lien_communique": "https://projobivoire.net/concours/concours-des-eaux-et-forets-900-places-bepc-ou-bac-et-un-parcours-en-7-etapes/",
+   "pays": [
+    "CI"
+   ],
+   "fiche": {
+    "places": [
+     "900 en 2026.",
+     "900 in 2026."
+    ],
+    "epr": [
+     "Visite médicale, épreuves physiques, puis écrits. L'avis de l'année précise les matières.",
+     "Medical check, physical tests, then papers. The year's notice gives the subjects."
+    ],
+    "dos": [
+     "Acte de naissance, diplôme, carte d'identité, CV et lettre manuscrite.",
+     "Birth certificate, diploma, identity card, CV and handwritten letter."
+    ],
+    "savoir": [
+     "La formation a lieu à l'École nationale des Eaux et Forêts, à Abidjan.",
+     "Training takes place at the National Forestry School in Abidjan."
+    ],
+    "voies": [
+     {
+      "n": [
+       "Sous-officier",
+       "NCO"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "BEPC.",
+        "BEPC."
+       ],
+       [
+        "Places",
+        "Places",
+        "750.",
+        "750."
+       ]
+      ]
+     },
+     {
+      "n": [
+       "Officier",
+       "Officer"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "Bac.",
+        "Bac."
+       ],
+       [
+        "Places",
+        "Places",
+        "150.",
+        "150."
+       ]
+      ]
+     }
+    ],
+    "src": [
+     [
+      "Projobivoire, les sept étapes",
+      "https://projobivoire.net/concours/concours-des-eaux-et-forets-900-places-bepc-ou-bac-et-un-parcours-en-7-etapes/"
+     ]
+    ],
+    "le": "2026-12-28"
+   }
+  },
+  {
+   "nom": "Concours d'agent servant, pompier civil (Côte d'Ivoire)",
+   "nom_en": "Civil firefighter exam (Côte d'Ivoire)",
+   "type": "defense",
+   "ouverture": "2026-03-16",
+   "date_limite": "2026-05-08",
+   "texte_fr": "Un concours de la fonction publique ouvert avec le BEPC, pour les secours et la lutte contre les incendies.",
+   "texte_en": "A civil service exam open with the BEPC, for rescue and firefighting work.",
+   "periode_fr": "Session 2026 : inscriptions du 16 mars au 8 mai",
+   "periode_en": "2026 session: registration from 16 March to 8 May",
+   "annee_dates": 2026,
+   "lien": "https://www.fonctionpublique.gouv.ci",
+   "lien_communique": "https://projobivoire.net/concours/concours-agent-servant-pompier-civil/",
+   "pays": [
+    "CI"
+   ],
+   "fiche": {
+    "cond": [
+     "Être ivoirien, avoir le BEPC, de 18 à 25 ans, et être en bonne forme physique.",
+     "Be Ivorian, hold the BEPC, be aged 18 to 25 and physically fit."
+    ],
+    "places": [
+     "200 en 2026.",
+     "200 in 2026."
+    ],
+    "frais": [
+     "23 500 F CFA, plus 7 500 F CFA de kit numérique.",
+     "23,500 CFA francs, plus 7,500 for the digital kit."
+    ],
+    "voies": [
+     {
+      "n": [
+       "Les écrits",
+       "The papers"
+      ],
+      "r": [],
+      "ep": [
+       [
+        "Mathématiques",
+        "Mathematics",
+        "1 h",
+        2
+       ],
+       [
+        "Mise au net d'un texte",
+        "Clean copy of a text",
+        "1 h",
+        1
+       ],
+       [
+        "Sciences de la vie et de la Terre",
+        "Life and earth sciences",
+        "1 h",
+        2
+       ]
+      ],
+      "no": [
+       "Les admissibles passent ensuite une épreuve pratique ou sportive.",
+       "Shortlisted candidates then take a practical or sports test."
+      ]
+     }
+    ],
+    "src": [
+     [
+      "Projobivoire, conditions et épreuves",
+      "https://projobivoire.net/concours/concours-agent-servant-pompier-civil/"
+     ]
+    ],
+    "le": "2026-12-28"
+   }
+  },
+  {
+   "nom": "Concours de sous-officier de police (Côte d'Ivoire)",
+   "nom_en": "Police NCO exam (Côte d'Ivoire)",
+   "type": "defense",
+   "texte_fr": "Le concours direct le plus récent date de 2024. Voici de quoi vous préparer en attendant le prochain.",
+   "texte_en": "The latest direct exam was in 2024. Here is how to prepare while waiting for the next one.",
+   "periode_fr": "Aucune session directe annoncée pour 2027",
+   "periode_en": "No direct session announced for 2027",
+   "annee_dates": 2027,
+   "lien": "https://projobivoire.net/concours/concours-de-sous-officier-de-police-conditions-taille-epreuves-et-budget/",
+   "pays": [
+    "CI"
+   ],
+   "fiche": {
+    "cond": [
+     "Être ivoirien, avoir le BEPC, de 18 à 25 ans, mesurer au moins 1,65 m pour les hommes ou 1,60 m pour les femmes, et avoir 8/10 à chaque œil sans correction.",
+     "Be Ivorian, hold the BEPC, be aged 18 to 25, at least 1.65 m tall for men or 1.60 m for women, with 8/10 vision in each eye without glasses."
+    ],
+    "frais": [
+     "Environ 54 000 F CFA en tout, dont 30 000 F CFA de visite médicale.",
+     "About 54,000 CFA francs in total, including 30,000 for the medical check."
+    ],
+    "savoir": [
+     "En 2026, seuls des concours réservés aux policiers déjà en poste ont ouvert. Méfiez-vous des annonces de recrutement direct sur les réseaux sociaux.",
+     "In 2026, only exams for serving police officers opened. Beware of direct recruitment ads on social media."
+    ],
+    "src": [
+     [
+      "Projobivoire, conditions et budget",
+      "https://projobivoire.net/concours/concours-de-sous-officier-de-police-conditions-taille-epreuves-et-budget/"
+     ]
+    ],
+    "le": "2026-12-28"
+   }
+  },
+  {
+   "nom": "Concours des douanes ivoiriennes",
+   "nom_en": "Ivorian customs exam",
+   "type": "admin",
+   "texte_fr": "On entre dans les douanes par quatre portes, du BEPC au master. Trois d'entre elles passent par l'ENA.",
+   "texte_en": "There are four ways into customs, from the BEPC to a master's. Three of them go through the ENA.",
+   "periode_fr": "Aucune session annoncée pour 2027. La dernière pour les agents d'encadrement date de 2019.",
+   "periode_en": "No session announced for 2027. The last one for field officers was in 2019.",
+   "annee_dates": 2027,
+   "lien": "https://projobivoire.net/concours/concours-des-douanes-ivoiriennes-les-4-voies-dacces-du-bepc-au-master/",
+   "pays": [
+    "CI"
+   ],
+   "fiche": {
+    "voies": [
+     {
+      "n": [
+       "Agent d'encadrement",
+       "Field officer"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "BEPC, de 18 à 40 ans.",
+        "BEPC, aged 18 to 40."
+       ],
+       [
+        "Épreuves",
+        "Exams",
+        "Mathématiques, logique et organisation administrative et judiciaire.",
+        "Mathematics, logic, and administrative and judicial organisation."
+       ]
+      ]
+     },
+     {
+      "n": [
+       "Contrôleur, par l'ENA",
+       "Controller, through the ENA"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "Bac, cycle moyen.",
+        "Bac, middle cycle."
+       ]
+      ]
+     },
+     {
+      "n": [
+       "Inspecteur, par l'ENA",
+       "Inspector, through the ENA"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "Bac+2, cycle moyen supérieur.",
+        "Two years of higher education, upper-middle cycle."
+       ]
+      ]
+     },
+     {
+      "n": [
+       "Administrateur, par l'ENA",
+       "Administrator, through the ENA"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "Master, cycle supérieur.",
+        "Master's, higher cycle."
+       ]
+      ]
+     }
+    ],
+    "src": [
+     [
+      "Projobivoire, les quatre voies",
+      "https://projobivoire.net/concours/concours-des-douanes-ivoiriennes-les-4-voies-dacces-du-bepc-au-master/"
+     ]
+    ],
+    "le": "2026-12-28"
+   }
+  },
+  {
+   "nom": "Concours de l'ESATIC, numérique (Abidjan)",
+   "nom_en": "ESATIC digital school exam (Abidjan)",
+   "type": "ecole",
+   "ouverture": "2026-02-20",
+   "date_limite": "2026-05-08",
+   "date_epreuves": "2026-06-03",
+   "texte_fr": "La grande école publique du numérique recrute en licence, en master et en cycle ingénieur.",
+   "texte_en": "The public digital school recruits for bachelor's, master's and engineering programmes.",
+   "periode_fr": "Session 2026 : ingénieurs du 20 février au 8 mai, licence et master jusqu'au 26 juillet",
+   "periode_en": "2026 session: engineers from 20 February to 8 May, bachelor's and master's until 26 July",
+   "annee_dates": 2026,
+   "lien": "https://concours.esatic.ci",
+   "lien_communique": "https://esatic.ci/cycle-ingenieur/",
+   "pays": [
+    "CI"
+   ],
+   "fiche": {
+    "frais": [
+     "20 000 F CFA, plus 3 000 F CFA de dossier.",
+     "20,000 CFA francs, plus 3,000 for the file."
+    ],
+    "voies": [
+     {
+      "n": [
+       "Cycle ingénieur",
+       "Engineering cycle"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "Licence en informatique, réseaux, mathématiques, physique ou sciences de l'ingénieur, 25 ans au plus au 31 décembre.",
+        "Bachelor's in computing, networks, mathematics, physics or engineering science, aged 25 or under on 31 December."
+       ],
+       [
+        "Dates 2026",
+        "2026 dates",
+        "Dossiers jusqu'au 15 mai, écrits du 3 au 5 juin, résultats le 26 juin.",
+        "Files until 15 May, papers from 3 to 5 June, results on 26 June."
+       ]
+      ]
+     },
+     {
+      "n": [
+       "Licence et master",
+       "Bachelor's and master's"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "Bac scientifique ou technique pour la licence.",
+        "Science or technical bac for the bachelor's."
+       ],
+       [
+        "Dates 2026",
+        "2026 dates",
+        "Préinscription jusqu'au 26 juillet, écrits le 4 août, résultats le 12 août.",
+        "Pre-registration until 26 July, papers on 4 August, results on 12 August."
+       ]
+      ]
+     }
+    ],
+    "src": [
+     [
+      "ESATIC, cycle ingénieur",
+      "https://esatic.ci/cycle-ingenieur/"
+     ],
+     [
+      "Erooamba, licence et master",
+      "https://erooamba.com/posts/concours-esatic-2026-2027-dates-calendrier"
+     ]
+    ],
+    "le": "2026-12-28"
+   }
+  },
+  {
+   "nom": "Concours de l'ARSTM, métiers de la mer (Abidjan)",
+   "nom_en": "ARSTM maritime careers exam (Abidjan)",
+   "type": "ecole",
+   "ouverture": "2026-07-06",
+   "date_limite": "2026-09-07",
+   "texte_fr": "L'académie qui forme les officiers de marine marchande et les cadres des ports. Ce concours est réservé aux Ivoiriens.",
+   "texte_en": "The academy that trains merchant navy officers and port managers. This exam is for Ivorians only.",
+   "periode_fr": "Session 2026 : inscriptions du 6 juillet au 7 septembre, écrits entre le 28 août et le 11 septembre",
+   "periode_en": "2026 session: registration from 6 July to 7 September, papers between 28 August and 11 September",
+   "annee_dates": 2026,
+   "lien": "https://concours.arstm.net",
+   "lien_communique": "https://projobivoire.net/concours/concours-arstm-metiers-de-la-mer/",
+   "pays": [
+    "CI"
+   ],
+   "fiche": {
+    "frais": [
+     "25 000 F CFA par concours, plus 10 000 F CFA de visite médicale, payée une fois.",
+     "25,000 CFA francs per exam, plus 10,000 for the medical check, paid once."
+    ],
+    "prep": [
+     "Les filières de navigation demandent un bon niveau en mathématiques, en physique et en anglais.",
+     "Seafaring programmes require a good level in mathematics, physics and English."
+    ],
+    "savoir": [
+     "On compose à Abidjan, Bouaké ou San-Pédro. La clôture change selon la ville : Abidjan ferme la première.",
+     "Papers are held in Abidjan, Bouaké or San-Pédro. The deadline depends on the town: Abidjan closes first."
+    ],
+    "voies": [
+     {
+      "n": [
+       "Licence",
+       "Bachelor's"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "Bac de l'année, 24 ans au plus au 31 décembre.",
+        "This year's bac, aged 24 or under on 31 December."
+       ]
+      ]
+     },
+     {
+      "n": [
+       "Master",
+       "Master's"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "Licence, 26 ans au plus au 31 décembre.",
+        "Bachelor's, aged 26 or under on 31 December."
+       ]
+      ]
+     }
+    ],
+    "src": [
+     [
+      "Projobivoire, session 2026",
+      "https://projobivoire.net/concours/concours-arstm-metiers-de-la-mer/"
+     ]
+    ],
+    "le": "2026-12-28"
+   }
+  },
+  {
+   "nom": "Concours de l'INJS, sport et jeunesse (Abidjan)",
+   "nom_en": "INJS sport and youth exam (Abidjan)",
+   "type": "enseignement",
+   "ouverture": "2025-08-04",
+   "date_limite": "2025-10-10",
+   "date_epreuves": "2025-11-08",
+   "texte_fr": "Pour devenir professeur d'éducation physique ou travailler dans l'animation et l'encadrement des jeunes.",
+   "texte_en": "To become a physical education teacher or work in youth services.",
+   "periode_fr": "Dernière session complète trouvée : inscriptions du 4 août au 10 octobre 2025, écrit le 8 novembre",
+   "periode_en": "Latest full session found: registration from 4 August to 10 October 2025, paper on 8 November",
+   "annee_dates": 2025,
+   "lien": "https://concours.injsabidjan.com",
+   "lien_communique": "https://projobivoire.net/concours/concours-injs-professeur-eps/",
+   "pays": [
+    "CI"
+   ],
+   "fiche": {
+    "cond": [
+     "Être ivoirien, avoir le bac, de 18 à 30 ans au 31 décembre, et ne pas avoir de tatouage.",
+     "Be Ivorian, hold the bac, be aged 18 to 30 on 31 December, and have no tattoos."
+    ],
+    "frais": [
+     "35 000 F CFA. Une visite médicale s'ajoute.",
+     "35,000 CFA francs. A medical check is extra."
+    ],
+    "voies": [
+     {
+      "n": [
+       "Professeur d'EPS",
+       "PE teacher"
+      ],
+      "r": [
+       [
+        "Épreuves",
+        "Exams",
+        "Culture générale à choix multiples, puis gymnastique, athlétisme, sports collectifs et test d'endurance Luc Léger.",
+        "Multiple-choice general culture, then gymnastics, athletics, team sports and the Luc Léger endurance test."
+       ]
+      ]
+     },
+     {
+      "n": [
+       "Éducation permanente, entrepreneuriat, sport",
+       "Community education, entrepreneurship, sport"
+      ],
+      "r": [
+       [
+        "Épreuves",
+        "Exams",
+        "Dissertation et culture générale, puis comptabilité, culture entrepreneuriale ou épreuves sportives selon l'option.",
+        "Essay and general culture, then accounting, enterprise or sports tests depending on the option."
+       ]
+      ]
+     }
+    ],
+    "src": [
+     [
+      "Projobivoire, professeur d'EPS",
+      "https://projobivoire.net/concours/concours-injs-professeur-eps/"
+     ],
+     [
+      "Ablanian, matières et coefficients",
+      "https://ablanian.ci/concours_admin/matieresconcours.php"
+     ]
+    ],
+    "le": "2026-12-28"
+   }
+  },
+  {
+   "nom": "Concours de l'INSAAC, arts et culture (Abidjan)",
+   "nom_en": "INSAAC arts and culture exam (Abidjan)",
+   "type": "ecole",
+   "ouverture": "2026-07-16",
+   "date_limite": "2026-09-11",
+   "texte_fr": "L'institut public des arts : musique, danse, théâtre, cinéma, arts plastiques et action culturelle.",
+   "texte_en": "The public arts institute: music, dance, theatre, cinema, visual arts and cultural work.",
+   "periode_fr": "Session 2026 : inscriptions en ligne jusqu'au 11 septembre, dossiers jusqu'au 14 septembre",
+   "periode_en": "2026 session: online registration until 11 September, files until 14 September",
+   "annee_dates": 2026,
+   "lien": "https://concours.insaac.edu.ci/deja_inscrit/index.php",
+   "pays": [
+    "CI"
+   ],
+   "fiche": {
+    "epr": [
+     "Des épreuves écrites, orales et pratiques, selon la discipline.",
+     "Written, oral and practical tests, depending on the discipline."
+    ],
+    "voies": [
+     {
+      "n": [
+       "Licence",
+       "Bachelor's"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "Bac.",
+        "Bac."
+       ],
+       [
+        "Frais",
+        "Fees",
+        "25 000 F CFA.",
+        "25,000 CFA francs."
+       ]
+      ]
+     },
+     {
+      "n": [
+       "Master",
+       "Master's"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "Licence.",
+        "Bachelor's."
+       ],
+       [
+        "Frais",
+        "Fees",
+        "35 000 F CFA.",
+        "35,000 CFA francs."
+       ]
+      ]
+     }
+    ],
+    "src": [
+     [
+      "INSAAC, plateforme du concours",
+      "https://concours.insaac.edu.ci/deja_inscrit/index.php"
+     ],
+     [
+      "Edomatch, concours ivoiriens",
+      "https://www.edomatch.com/campus/ci/bourses-concours"
+     ]
+    ],
+    "le": "2026-12-28"
+   }
+  },
+  {
+   "nom": "Concours de l'ISTC Polytechnique, communication (Abidjan)",
+   "nom_en": "ISTC Polytechnique communication exam (Abidjan)",
+   "type": "ecole",
+   "ouverture": "2026-07-13",
+   "date_limite": "2026-08-13",
+   "texte_fr": "L'école publique du journalisme, de l'audiovisuel, de la publicité et des arts numériques, à Abidjan et à Bouaké.",
+   "texte_en": "The public school for journalism, broadcasting, advertising and digital arts, in Abidjan and Bouaké.",
+   "periode_fr": "Session 2026 : préinscription du 13 juillet au 13 août, dossiers jusqu'au 3 septembre",
+   "periode_en": "2026 session: pre-registration from 13 July to 13 August, files until 3 September",
+   "annee_dates": 2026,
+   "lien": "https://istcpolytechnique-ci.com",
+   "lien_communique": "https://educours.net/preinscriptions-concours-istc-2026-inscription-en-ligne-jusquau-13-aout/",
+   "pays": [
+    "CI"
+   ],
+   "fiche": {
+    "cond": [
+     "Avoir le bac.",
+     "Hold the bac."
+    ],
+    "epr": [
+     "Une première sélection sur dossier, puis des épreuves pour les admissibles.",
+     "A first selection on file, then tests for shortlisted candidates."
+    ],
+    "frais": [
+     "20 000 F CFA.",
+     "20,000 CFA francs."
+    ],
+    "src": [
+     [
+      "Educours, session 2026",
+      "https://educours.net/preinscriptions-concours-istc-2026-inscription-en-ligne-jusquau-13-aout/"
+     ]
+    ],
+    "le": "2026-12-28"
+   }
+  },
+  {
+   "nom": "Concours de l'IPNETP, enseignement technique (Côte d'Ivoire)",
+   "nom_en": "IPNETP technical teaching exam (Côte d'Ivoire)",
+   "type": "enseignement",
+   "ouverture": "2026-05-22",
+   "date_limite": "2026-07-10",
+   "texte_fr": "Pour enseigner dans les lycées techniques et les centres de formation professionnelle.",
+   "texte_en": "To teach in technical secondary schools and vocational training centres.",
+   "periode_fr": "Session 2026 : inscriptions du 22 mai au 10 juillet",
+   "periode_en": "2026 session: registration from 22 May to 10 July",
+   "annee_dates": 2026,
+   "lien": "https://www.ipnetp.ci",
+   "lien_communique": "https://lelivretdesconcours.com/exams/126",
+   "pays": [
+    "CI"
+   ],
+   "fiche": {
+    "cond": [
+     "Avoir de 18 à 42 ans et au moins un brevet de technicien. Le diplôme exact dépend de la fonction visée.",
+     "Be aged 18 to 42 with at least a technician certificate. The exact diploma depends on the post."
+    ],
+    "epr": [
+     "Français, puis une épreuve de spécialité et un oral.",
+     "French, then a specialist paper and an oral."
+    ],
+    "voies": [
+     {
+      "n": [
+       "Professeur de lycée technique",
+       "Technical secondary teacher"
+      ],
+      "r": [
+       [
+        "Disciplines",
+        "Subjects",
+        "Construction et fabrication mécaniques, électrotechnique, énergétique, mathématiques et physique appliquées, biologie, anglais de spécialité, techniques d'expression.",
+        "Mechanical design and manufacturing, electrical engineering, energy, applied mathematics and physics, biology, specialist English, communication skills."
+       ]
+      ]
+     },
+     {
+      "n": [
+       "Professeur de collège technique",
+       "Technical lower secondary teacher"
+      ],
+      "r": [
+       [
+        "Disciplines",
+        "Subjects",
+        "Mécanique, froid industriel, menuiserie, mathématiques, anglais, expression, vie familiale et sociale.",
+        "Mechanics, industrial refrigeration, joinery, mathematics, English, communication, family and social life."
+       ]
+      ]
+     },
+     {
+      "n": [
+       "Instructeur et instructeur adjoint",
+       "Instructor and assistant instructor"
+      ],
+      "r": [
+       [
+        "Disciplines",
+        "Subjects",
+        "Conduite d'engins, machinisme agricole, mécanique, menuiserie, revêtements, carrosserie, bijouterie, esthétique.",
+        "Heavy vehicle driving, farm machinery, mechanics, joinery, flooring, car bodywork, jewellery, beauty care."
+       ]
+      ]
+     }
+    ],
+    "src": [
+     [
+      "Le Livret des concours, session 2026",
+      "https://lelivretdesconcours.com/exams/126"
+     ],
+     [
+      "Ablanian, matières et coefficients",
+      "https://ablanian.ci/concours_admin/matieresconcours.php"
+     ]
+    ],
+    "le": "2026-12-28"
+   }
+  },
+  {
+   "nom": "Concours de l'INFPA, métiers agricoles (Côte d'Ivoire)",
+   "nom_en": "INFPA farming careers exam (Côte d'Ivoire)",
+   "type": "ecole",
+   "texte_fr": "L'institut public qui forme les techniciens agricoles recrute avec le BEPC ou le bac.",
+   "texte_en": "The public institute that trains farming technicians recruits with the BEPC or the bac.",
+   "periode_fr": "Chaque été. En 2025 : inscriptions du 16 juin au 15 août, écrits le 23 août.",
+   "periode_en": "Every summer. In 2025: registration from 16 June to 15 August, papers on 23 August.",
+   "annee_dates": 2026,
+   "lien": "https://concours.infpa.org/",
+   "lien_communique": "https://infpa.org/wp-content/uploads/2026/08/ARRETE-COMMUNIQUE-DU-CONCOURS-DE-LINFPA-2026-2027.pdf",
+   "pays": [
+    "CI"
+   ],
+   "fiche": {
+    "cond": [
+     "Être ivoirien et avoir de 17 à 35 ans au 31 décembre.",
+     "Be Ivorian and aged 17 to 35 on 31 December."
+    ],
+    "frais": [
+     "20 000 F CFA. Ensuite, la scolarité coûte 100 000 F CFA par an avec l'aide de l'État, ou 200 000 F CFA sans.",
+     "20,000 CFA francs. Tuition is then 100,000 a year with State aid, or 200,000 without."
+    ],
+    "dos": [
+     "Deux photos, fiche d'inscription, engagement légalisé, diplôme, acte de naissance, casier judiciaire de moins de trois mois, carte d'identité, carte CMU et reçus.",
+     "Two photos, registration form, certified commitment form, diploma, birth certificate, criminal record under three months old, identity card, CMU card and receipts."
+    ],
+    "savoir": [
+     "Le diplôme ne donne pas automatiquement un poste dans la fonction publique. Les 100 premiers de chaque cycle reçoivent une aide alimentaire.",
+     "The diploma does not automatically give a civil service job. The top 100 in each cycle receive food aid."
+    ],
+    "voies": [
+     {
+      "n": [
+       "Brevet de technicien agricole (BTA)",
+       "Farming technician certificate (BTA)"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "BEPC.",
+        "BEPC."
+       ],
+       [
+        "Places",
+        "Places",
+        "300.",
+        "300."
+       ],
+       [
+        "Spécialités",
+        "Specialisms",
+        "Élevage et viande, aquaculture et pêche, machinisme agricole, entre autres.",
+        "Livestock and meat, aquaculture and fishing, farm machinery, among others."
+       ]
+      ]
+     },
+     {
+      "n": [
+       "Brevet de technicien supérieur agricole (BTSA)",
+       "Higher farming technician certificate (BTSA)"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "Bac.",
+        "Bac."
+       ],
+       [
+        "Places",
+        "Places",
+        "350.",
+        "350."
+       ],
+       [
+        "En plus",
+        "Also",
+        "Transformation des produits agricoles et foncier rural.",
+        "Food processing and rural land management."
+       ]
+      ]
+     }
+    ],
+    "src": [
+     [
+      "INFPA, arrêté 2026-2027 (PDF)",
+      "https://infpa.org/wp-content/uploads/2026/08/ARRETE-COMMUNIQUE-DU-CONCOURS-DE-LINFPA-2026-2027.pdf"
+     ]
+    ],
+    "le": "2026-12-28"
+   }
+  },
+  {
+   "nom": "Concours de l'ENSAU, architecture et urbanisme (Bondoukou)",
+   "nom_en": "ENSAU architecture and planning exam (Bondoukou)",
+   "type": "ecole",
+   "texte_fr": "La jeune école publique d'architecture de Côte d'Ivoire, à l'Université de Bondoukou. Une trentaine d'étudiants par niveau.",
+   "texte_en": "Côte d'Ivoire's new public architecture school, at the University of Bondoukou. About thirty students per level.",
+   "periode_fr": "Après les résultats du bac, sur la plateforme du ministère",
+   "periode_en": "After the bac results, on the ministry's platform",
+   "annee_dates": 2026,
+   "lien": "https://bac.mesrs-ci.net/ensau",
+   "lien_communique": "https://ubkou.edu.ci/detail_choisir_sa_formation/6/",
+   "pays": [
+    "CI"
+   ],
+   "fiche": {
+    "cond": [
+     "Bac C, D, E, F4 ou H, et 21 ans au plus. L'école est réservée aux Ivoiriens pour le moment.",
+     "Bac C, D, E, F4 or H, aged 21 or under. The school is open to Ivorians only for now."
+    ],
+    "apres": [
+     "Licence puis master, en architecture ou en urbanisme.",
+     "Bachelor's then master's, in architecture or urban planning."
+    ],
+    "src": [
+     [
+      "Université de Bondoukou, architecture",
+      "https://ubkou.edu.ci/detail_choisir_sa_formation/6/"
+     ],
+     [
+      "Université de Bondoukou, ENSAU",
+      "https://www.ubkou.edu.ci/ensau"
+     ]
+    ],
+    "le": "2026-12-28"
    }
   },
   {
@@ -2864,26 +4350,60 @@
    "pays": [
     "CI"
    ],
-   "ouverture": "2025-12-08",
-   "date_limite": "2026-02-13",
-   "date_epreuves": "2026-04-11",
+   "ouverture": "2026-12-10",
+   "date_limite": "2027-03-15",
+   "date_epreuves": "2027-04-24",
    "texte_fr": "Pour devenir instituteur, avec le BEPC, entre 18 et 38 ans.",
    "texte_en": "To become a primary teacher, with the BEPC, aged 18 to 38.",
-   "periode_fr": "Session 2026 : inscriptions du 8 décembre 2025 au 13 février 2026, épreuves à partir du 11 avril 2026",
-   "periode_en": "2026 session: registration 8 December 2025 to 13 February 2026, exams from 11 April 2026",
-   "annee_dates": 2026,
+   "periode_fr": "Session 2027 : inscriptions du 10 décembre 2026 au 15 mars 2027, écrits le 24 avril 2027",
+   "periode_en": "2027 session: registration from 10 December 2026 to 15 March 2027, papers on 24 April 2027",
+   "annee_dates": 2027,
    "lien": "https://epedago.men-deco.org/cafop-ia",
-   "lien_communique": "https://www.afrique-sur7.fr/concours-cafop-cote-divoire",
+   "lien_communique": "https://afriksoir.net/cafop-2027-les-inscriptions-au-concours-des-instituteurs-adjoints-ouvertes-jusquau-15-mars/",
    "fiche": {
     "places": [
      "La session 2026 offrait 7 000 places pour près de 68 000 inscrits.",
      "The 2026 session offered 7,000 places for nearly 68,000 candidates."
     ],
     "frais": [
-     "10 000 FCFA.",
-     "10,000 CFA francs."
+     "10 000 F CFA d'inscription. En 2026, il fallait ajouter 3 000 F CFA pour l'authentification et 28 500 F CFA pour la visite médicale.",
+     "10,000 CFA francs to register. In 2026, add 3,000 for authentication and 28,500 for the medical check."
     ],
-    "court": true
+    "le": "2026-12-28",
+    "cond": [
+     "Être ivoirien, avoir le BEPC et de 18 à 38 ans au 31 décembre 2026. Les équivalences de l'enseignement technique ne sont pas acceptées.",
+     "Be Ivorian, hold the BEPC and be aged 18 to 38 on 31 December 2026. Technical education equivalents are not accepted."
+    ],
+    "dates": [
+     "14 février 2027 : fin de l'authentification du BEPC, en ligne puis à La Poste.\n19 février : fin de la préinscription en ligne.\n15 mars : fin de l'inscription et du paiement.\n18 mars : fin du dépôt des dossiers à la DRENA.\n24 avril : écrits.\n26 juin : test psychotechnique.\n30 juillet : résultats définitifs.",
+     "14 February 2027: last day to authenticate the BEPC, online then at the post office.\n19 February: online pre-registration ends.\n15 March: registration and payment end.\n18 March: last day to hand in files at the DRENA.\n24 April: papers.\n26 June: psychometric test.\n30 July: final results."
+    ],
+    "epr": [
+     "Étude de texte en français, mathématiques et culture générale, au niveau du collège. Les admissibles passent une visite médicale puis un test psychotechnique.",
+     "French text study, mathematics and general culture, at lower secondary level. Shortlisted candidates then have a medical check and a psychometric test."
+    ],
+    "savoir": [
+     "Le concours est régional : on compose et on est affecté dans la région choisie. Ne dépassez pas le 14 février pour le BEPC, sinon la suite est bloquée.",
+     "The exam is regional: you sit it and are posted in the region you choose. Do not miss 14 February for the BEPC, or you cannot continue."
+    ],
+    "prep": [
+     "Révisez les programmes de français et de mathématiques de la sixième à la troisième. Demandez l'authentification du BEPC dès maintenant.",
+     "Revise the lower secondary French and mathematics syllabus. Request the BEPC authentication now."
+    ],
+    "src": [
+     [
+      "Afrik Soir, communiqué du 23 décembre 2026",
+      "https://afriksoir.net/cafop-2027-les-inscriptions-au-concours-des-instituteurs-adjoints-ouvertes-jusquau-15-mars/"
+     ],
+     [
+      "Oricap, calendrier de la DECO",
+      "https://oricap.ci/concours/concours-cafop-instituteurs-adjoints"
+     ],
+     [
+      "Projobivoire, étapes 2027",
+      "https://projobivoire.net/concours/concours-cafop-2026-conditions-epreuves-frais-et-debouches/"
+     ]
+    ]
    }
   },
   {
@@ -2895,18 +4415,117 @@
    ],
    "texte_fr": "Pour devenir professeur de collège, professeur de lycée ou éducateur.",
    "texte_en": "To become a lower or upper secondary teacher or an educational supervisor.",
-   "periode_fr": "Ouverture en février en 2026",
-   "periode_en": "Opened in February in 2026",
+   "periode_fr": "Session 2026 : inscriptions du 18 février au 12 avril, écrits les 3 et 9 mai 2026",
+   "periode_en": "2026 session: registration from 18 February to 12 April, papers on 3 and 9 May 2026",
    "annee_dates": 2026,
-   "lien": "https://www.ens-abidjan.ci",
+   "lien": "https://ens.mesrs-ci.net/",
    "lien_communique": "https://www.koaci.com/article/2026/02/19/cote-divoire/societe/cote-divoire-ouverture-au-titre-de-lannee-2026-des-concours-directs-dentree-a-lens_194491.html",
    "fiche": {
     "savoir": [
-     "La préinscription se fait en ligne sur le site de l'école. La session 2026 a été ouverte en février 2026.",
-     "Pre-registration is online on the school's website. The 2026 session opened in February 2026."
+     "La session 2027 n'est pas encore annoncée. En 2026, elle a ouvert le 18 février.",
+     "The 2027 session has not been announced. In 2026, it opened on 18 February."
     ],
-    "court": true
-   }
+    "le": "2026-12-28",
+    "cond": [
+     "Être ivoirien. Le bac seul ne suffit pas.",
+     "Be Ivorian. The bac alone is not enough."
+    ],
+    "frais": [
+     "10 000 F CFA, plus 2 000 F CFA pour la pochette du dossier. La visite médicale coûtait 23 500 F CFA en 2026.",
+     "10,000 CFA francs, plus 2,000 for the file folder. The medical check cost 23,500 in 2026."
+    ],
+    "dos": [
+     "Fiche en ligne imprimée, acte de naissance, carte d'identité, bac et diplômes, carte CMU et certificat de visite médicale.",
+     "Printed online form, birth certificate, identity card, bac and diplomas, CMU card and medical certificate."
+    ],
+    "voies": [
+     {
+      "n": [
+       "Professeur de lycée",
+       "Upper secondary teacher"
+      ],
+      "r": [
+       [
+        "Disciplines",
+        "Subjects",
+        "Allemand, anglais, espagnol, histoire-géographie, lettres modernes, mathématiques, philosophie, physique-chimie et SVT.",
+        "German, English, Spanish, history-geography, French, mathematics, philosophy, physics-chemistry and life sciences."
+       ]
+      ]
+     },
+     {
+      "n": [
+       "Professeur de collège",
+       "Lower secondary teacher"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "Licence dans la discipline.",
+        "Bachelor's in the subject."
+       ],
+       [
+        "Disciplines",
+        "Subjects",
+        "Presque toujours deux matières : mathématiques et informatique, SVT et physique, lettres et histoire-géographie, anglais et sport, entre autres.",
+        "Almost always two subjects: mathematics and computing, life sciences and physics, French and history-geography, English and sport, among others."
+       ]
+      ]
+     },
+     {
+      "n": [
+       "Éducateur",
+       "Educational supervisor"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "DEUG, BTS ou licence de toute spécialité, de 18 à 37 ans.",
+        "DEUG, BTS or bachelor's in any field, aged 18 to 37."
+       ]
+      ],
+      "ep": [
+       [
+        "Culture générale",
+        "General culture",
+        "3 h",
+        2
+       ],
+       [
+        "Système éducatif ivoirien",
+        "Ivorian education system",
+        "3 h",
+        2
+       ],
+       [
+        "Oral sur le système éducatif",
+        "Oral on the education system",
+        "30 min",
+        1
+       ]
+      ]
+     }
+    ],
+    "src": [
+     [
+      "ENS, communiqué professeurs de lycée",
+      "https://ens.mesrs-ci.net/lycee"
+     ],
+     [
+      "ENS, communiqué professeurs de collège",
+      "https://ens.mesrs-ci.net/college"
+     ],
+     [
+      "Projobivoire, éducateurs",
+      "https://projobivoire.net/concours/concours-ens-abidjan-devenir-educateur-de-lycee-et-college/"
+     ]
+    ]
+   },
+   "ouverture": "2026-02-18",
+   "date_limite": "2026-04-12",
+   "date_epreuves": "2026-05-03"
   },
   {
    "nom": "Concours de l'INP-HB pour les bacheliers (Yamoussoukro)",
@@ -2973,7 +4592,17 @@
      "Les inscriptions se font en ligne.",
      "Registration is online."
     ],
-    "court": true
+    "le": "2026-12-28",
+    "epr": [
+     "Une dissertation, un résumé de texte et des questions socio-éducatives. Les niveaux adjoints ont une rédaction et une mise au net.",
+     "An essay, a text summary and socio-educational questions. Assistant levels have a composition and a clean-copy exercise."
+    ],
+    "src": [
+     [
+      "Ablanian, matières et coefficients",
+      "https://ablanian.ci/concours_admin/matieresconcours.php"
+     ]
+    ]
    }
   },
   {
@@ -2995,10 +4624,28 @@
    "lien_communique": "https://fr.allafrica.com/stories/202603290088.html",
    "fiche": {
     "epr": [
-     "Inscription uniquement en ligne, puis visite médicale et épreuves sportives pour les admissibles.",
-     "Online registration only, then a medical check and sports tests for shortlisted candidates."
+     "Une dictée de 2 h pour l'admissibilité, puis un écrit de français et de mathématiques, et des épreuves sportives. Chaque étape élimine.",
+     "A 2-hour dictation for shortlisting, then French and mathematics papers, and sports tests. Each stage is eliminatory."
     ],
-    "court": true
+    "le": "2026-12-28",
+    "cond": [
+     "Être ivoirien, avoir le BEPC, un CAP ou un BEP, de 18 à 25 ans au 31 décembre, et mesurer au moins 1,68 m pour les hommes ou 1,66 m pour les femmes.",
+     "Be Ivorian, hold the BEPC, a CAP or a BEP, be aged 18 to 25 on 31 December, and at least 1.68 m tall for men or 1.66 m for women."
+    ],
+    "frais": [
+     "30 000 F CFA à la préinscription, puis 70 000 F CFA après la visite médicale pour ceux qui sont retenus.",
+     "30,000 CFA francs to pre-register, then 70,000 after the medical check for those selected."
+    ],
+    "dos": [
+     "Acte de naissance, certificat de nationalité, casier judiciaire de moins de six mois et copie du diplôme.",
+     "Birth certificate, nationality certificate, criminal record under six months old and copy of the diploma."
+    ],
+    "src": [
+     [
+      "Projobivoire, conditions et budget",
+      "https://projobivoire.net/concours/concours-de-sous-officiers-de-la-gendarmerie-conditions-epreuves-et-budget/"
+     ]
+    ]
    }
   },
   {

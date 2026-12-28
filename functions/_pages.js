@@ -21,7 +21,7 @@ const RUB = {
   formations: {f: ['formations'], img: 'partage-formation',
     nom: ['Formations gratuites', 'Free courses'], h1: ['Formations gratuites en ligne', 'Free online courses'],
     dek: ['Des cours et des certificats gratuits, à suivre avec un simple téléphone.', 'Free courses and certificates you can follow with just a phone.']},
-  ecoles: {f: ['ecoles'], img: 'partage',
+  ecoles: {f: ['ecoles', 'ecoles-liste'], img: 'partage',
     nom: ['Écoles et universités', 'Schools and universities'], h1: ['Écoles et universités d’Afrique', 'Schools and universities in Africa'],
     dek: ['Un annuaire des universités, grandes écoles et instituts de toute l’Afrique, pays par pays, avec le lien officiel.', 'A directory of universities, specialised schools and institutes across Africa, country by country, with the official link.']},
   filieres: {f: ['filieres', 'filieres-en'], img: 'partage',
@@ -200,10 +200,11 @@ const LISTES = {
     return [...g].map(([c, l]) => bloc(c, l.map(x => ligne({titre: nomDe(x, en), url: lien(x.lien), ext: 1, texte: champ(x, 'texte', en), tags: [[x.langues], [champ(x, 'niveau', en)]]})))).join('');
   },
   ecoles(d, en) {
+    const P = d[1] || {};
     const g = {}; for (const x of liste(d[0])) { const c = PAYS[x.pays] ? x.pays : 'XX'; (g[c] = g[c] || []).push(x); }
     const cs = Object.keys(g).sort((a, b) => (a === 'XX') - (b === 'XX') || PAYS[a][+en].localeCompare(PAYS[b][+en], en ? 'en' : 'fr'));
     return `<div class="note" style="margin-top:26px"><p>${cs.map(c => `<a href="#${c}">${esc(PAYS[c][+en])}</a>`).join(' · ')}</p></div>`
-      + cs.map(c => `<h2 id="${c}">${esc(PAYS[c][+en])} (${g[c].length})</h2><ul class="cp">${g[c].map(x => { const n = esc(nomDe(x, en)), u = lien(x.lien); return `<li>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${n}</a>` : n}${x.ville ? ` <span class="mu">${esc(cut(x.ville, 50))}</span>` : ''}</li>`; }).join('')}</ul>`).join('');
+      + cs.map(c => `<h2 id="${c}">${esc(PAYS[c][+en])} (${g[c].length})</h2><ul class="cp">${g[c].map(x => { const n = esc(nomDe(x, en)), u = lien(x.lien); return `<li>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${n}</a>` : n}${x.ville ? ` <span class="mu">${esc(cut(x.ville, 50))}</span>` : ''}</li>`; }).join('')}</ul>${P[c] ? `<h3>${en ? 'Authorised private institutions' : 'Établissements privés autorisés'} (${P[c].liste.length})</h3><p class="mu">${en ? 'Source: ' : 'Source : '}<a href="${esc(lien(P[c].u))}" target="_blank" rel="noopener">${esc(P[c].titre[+en])}</a></p><ul class="cp">${P[c].liste.map(x => `<li>${esc(x[0])}${x[1] && x[1] !== x[0] ? ' (' + esc(x[1]) + ')' : ''} <span class="mu">${esc(x[2])}</span></li>`).join('')}</ul>` : ''}`).join('');
   },
   filieres(d, en) {
     const E = d[1].filieres || {};
