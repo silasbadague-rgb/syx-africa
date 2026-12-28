@@ -37,7 +37,7 @@ const RUB = {
     nom: ['Actualités', 'News'], h1: ['Actualités pour les jeunes d’Afrique', 'News for young Africans'],
     dek: ['Concours, bourses, résultats et économie africaine, expliqués simplement, avec la source de chaque article.', 'Exams, scholarships, results and the African economy, explained simply, with the source of every article.']}
 };
-const PLAN = 'plan-du-site';
+const PLAN = 'plan-du-site', APROPOS = 'a-propos';
 
 const PAYS = {ZA: ['Afrique du Sud', 'South Africa'], DZ: ['Algérie', 'Algeria'], AO: ['Angola', 'Angola'], BJ: ['Bénin', 'Benin'], BW: ['Botswana', 'Botswana'], BF: ['Burkina Faso', 'Burkina Faso'], BI: ['Burundi', 'Burundi'], CM: ['Cameroun', 'Cameroon'], CV: ['Cap-Vert', 'Cabo Verde'], CF: ['Centrafrique', 'Central African Republic'], KM: ['Comores', 'Comoros'], CG: ['Congo', 'Congo'], CI: ['Côte d’Ivoire', 'Côte d’Ivoire'], DJ: ['Djibouti', 'Djibouti'], EG: ['Égypte', 'Egypt'], ER: ['Érythrée', 'Eritrea'], SZ: ['Eswatini', 'Eswatini'], ET: ['Éthiopie', 'Ethiopia'], GA: ['Gabon', 'Gabon'], GM: ['Gambie', 'The Gambia'], GH: ['Ghana', 'Ghana'], GN: ['Guinée', 'Guinea'], GQ: ['Guinée équatoriale', 'Equatorial Guinea'], GW: ['Guinée-Bissau', 'Guinea-Bissau'], KE: ['Kenya', 'Kenya'], LS: ['Lesotho', 'Lesotho'], LR: ['Liberia', 'Liberia'], LY: ['Libye', 'Libya'], MG: ['Madagascar', 'Madagascar'], MW: ['Malawi', 'Malawi'], ML: ['Mali', 'Mali'], MA: ['Maroc', 'Morocco'], MU: ['Maurice', 'Mauritius'], MR: ['Mauritanie', 'Mauritania'], MZ: ['Mozambique', 'Mozambique'], NA: ['Namibie', 'Namibia'], NE: ['Niger', 'Niger'], NG: ['Nigeria', 'Nigeria'], UG: ['Ouganda', 'Uganda'], CD: ['RD Congo', 'DR Congo'], RW: ['Rwanda', 'Rwanda'], ST: ['Sao Tomé-et-Principe', 'São Tomé and Príncipe'], SN: ['Sénégal', 'Senegal'], SC: ['Seychelles', 'Seychelles'], SL: ['Sierra Leone', 'Sierra Leone'], SO: ['Somalie', 'Somalia'], SD: ['Soudan', 'Sudan'], SS: ['Soudan du Sud', 'South Sudan'], TZ: ['Tanzanie', 'Tanzania'], TD: ['Tchad', 'Chad'], TG: ['Togo', 'Togo'], TN: ['Tunisie', 'Tunisia'], ZM: ['Zambie', 'Zambia'], ZW: ['Zimbabwe', 'Zimbabwe'], XX: ['Autres pays d’Afrique', 'Other African countries']};
 const NIVEAUX = {Licence: ['Licence', 'Bachelor’s'], Master: ['Master', 'Master’s'], Doctorat: ['Doctorat', 'PhD'], Leadership: ['Leadership', 'Leadership'], 'Lycée': ['Lycée', 'Secondary school']};
@@ -164,8 +164,8 @@ function page({en, parts, rub, titre, desc, fil, corps, img, donnees = [], absen
 <nav class="m" aria-label="${en ? 'Sections' : 'Rubriques'}"><div class="w">${Object.keys(RUB).map(k => `<a href="${chemin(en, k)}"${k === rub ? ' aria-current="page"' : ''}>${esc(T(RUB[k].nom))}</a>`).join('')}</div></nav>
 <main class="w"><p class="fil">${pistes.map(([n, u], i) => i === pistes.length - 1 ? esc(n) : `<a href="${esc(u)}">${esc(n)}</a> › `).join('')}</p>
 ${corps}</main>
-<footer><div class="w"><p>${en ? 'SYX Africa lists scholarships, schools, jobs and courses for young Africans. All the information is free, with the link to its source.' : 'SYX Africa réunit bourses, écoles, emplois et formations pour les jeunes d’Afrique. Toutes les informations sont gratuites, avec le lien vers leur source.'}</p><p><a href="${app(en, 'alertes')}">${en ? 'Get alerts' : 'Recevoir les alertes'}</a> · <a href="${chemin(en, PLAN)}">${en ? 'Site map' : 'Plan du site'}</a> · <a href="${app(en, 'contact')}">Contact</a></p>${reseaux.length ? `<p>${en ? 'Follow us:' : 'Suivez-nous :'} ${reseaux.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${n}</a>`).join(' · ')}</p>` : ''}</div></footer>
-${absente ? '' : compteur(parts[0], en)}</body></html>`;
+<footer><div class="w"><p>${en ? 'SYX Africa lists scholarships, schools, jobs and courses for young Africans. All the information is free, with the link to its source.' : 'SYX Africa réunit bourses, écoles, emplois et formations pour les jeunes d’Afrique. Toutes les informations sont gratuites, avec le lien vers leur source.'}</p><p><a href="${app(en, 'alertes')}">${en ? 'Get alerts' : 'Recevoir les alertes'}</a> · <a href="${chemin(en, APROPOS)}">${en ? 'About' : 'À propos'}</a> · <a href="${chemin(en, PLAN)}">${en ? 'Site map' : 'Plan du site'}</a> · <a href="${app(en, 'contact')}">Contact</a></p>${reseaux.length ? `<p>${en ? 'Follow us:' : 'Suivez-nous :'} ${reseaux.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${n}</a>`).join(' · ')}</p>` : ''}</div></footer>
+${absente ? '' : compteur(parts[0] === APROPOS ? 'apropos' : parts[0], en)}</body></html>`;
 }
 
 /* ---------- briques ---------- */
@@ -341,6 +341,57 @@ function article(o, en) {
 <p style="margin-top:24px"><a href="${chemin(en, 'actualites')}">${en ? 'See all news' : 'Voir toutes les actualités'}</a></p>`};
 }
 
+/* ---------- à propos : la mission et le fondateur ----------
+   Quand on cherche le nom du fondateur sur Google, c'est cette page qui doit sortir : son nom est donc dans le titre.
+   Pas d'adresse, de téléphone, d'e-mail personnel ni de date de naissance ici. */
+const LINKEDIN = 'https://www.linkedin.com/in/silas-badague-yingmon-231181331', COURRIEL = 'contact@syxafrica.com';
+const CSS_FD = `main>.fd-h,main>.fd-b{max-width:none}
+.fd-h{display:grid;grid-template-columns:1fr 1fr;background:#ffc8ae;border-radius:24px;overflow:hidden;color:var(--n)}
+.fd-t{padding:clamp(26px,3.6vw,46px);align-self:center}.fd-h h1{font-size:clamp(40px,5.4vw,66px);line-height:1;letter-spacing:-.02em}
+.fd-r{font:800 clamp(20px,2.2vw,26px)/1.2 var(--d);font-stretch:85%;margin:16px 0 0;padding-top:16px;position:relative}.fd-r::before{content:"";position:absolute;top:0;left:0;width:72px;height:4px;border-radius:2px;background:var(--n)}
+.fd-i{font-size:18px;margin:12px 0 0;max-width:50ch}.fd-l{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:26px 0 0}.fd-m{color:var(--n);font-weight:600;padding:8px 0}
+.fd-g{display:grid;grid-template-columns:1fr 3fr;grid-template-rows:auto minmax(0,1fr);min-width:0}.fd-g svg{display:block;width:100%;height:100%}.fd-g svg:first-child{grid-column:1/-1;height:auto}.fd-g svg+svg{height:0;min-height:100%}.fd-g img{grid-column:2;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.fd-b{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px 48px;padding:clamp(34px,4.5vw,56px) clamp(0px,4.5vw,60px)}.fd-b h2{margin:0;font-size:clamp(28px,3.2vw,38px);line-height:1.08;color:var(--n);text-wrap:balance}
+.fd-b p{margin:0 0 18px;font-size:18px;line-height:1.65;max-width:62ch}.fd-b p:last-child{margin:0}.fd-b p:first-child{font-size:21px;line-height:1.5;font-weight:500}
+.fd-q{background:var(--n);color:#fff;border-radius:24px;padding:clamp(28px,4.5vw,60px)}.fd-q h2{color:#f0b430}
+@media(max-width:860px){.fd-h,.fd-b{grid-template-columns:1fr}.fd-g{order:-1}.fd-b p{font-size:17px}.fd-b p:first-child{font-size:19px}}`;
+/* Mosaïque de l'accueil autour du portrait. La photo est une vraie image, pour que Google puisse la lire.
+   Pour la changer : garder les mêmes noms de fichiers dans img/ (carré, 900 et 480 pixels, plus le JPEG) et l'image de partage. */
+const PORTRAIT = '/img/silas-badague-yingmon', PARTAGE_FD = '/img/partage-fondateur.jpg';
+const mosaique = en => `<div class="fd-g"><svg viewBox="0 0 400 100" aria-hidden="true"><path fill="#fff" d="M0 0h400v100H0z"/>
+<path fill="#102653" d="M0 100A100 100 0 0 0 100 0v100z"/><path fill="#f0b430" d="M100 0h100v100H100z"/><path fill="#d9572b" d="M100 0a50 50 0 0 1 0 100zM150 0a50 50 0 0 1 0 100z"/>
+<path fill="#cfdff8" d="M200 0h100v100H200z"/><g fill="none" stroke="#102653" stroke-width="13"><circle cx="300" cy="0" r="28"/><circle cx="300" cy="0" r="56"/><circle cx="300" cy="0" r="84"/></g>
+<path fill="#2d5bb5" d="M300 0h100v100H300z"/><path fill="#f0b430" d="M350 0l50 50-50 50-50-50z"/><path fill="#2d5bb5" d="M350 29l21 21-21 21-21-21z"/></svg>
+<svg viewBox="0 100 100 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#fff" d="M0 100h100v300H0z"/>
+<path fill="#2d5bb5" d="M0 100h100v100H0z"/><path fill="#cfdff8" d="M30 100h34l34 50-34 50H30l34-50z"/>
+<path fill="#d9572b" d="M12 212l12-12 26 26 26-26 24 24-26 26 26 26-24 24-26-26-26 26-24-24 26-26-26-26z"/>
+<path fill="#f0b430" d="M0 300h100v100H0z"/><path fill="#102653" d="M0 400a100 100 0 0 1 100-100v100z"/></svg>
+<img src="${PORTRAIT}-900.webp" srcset="${PORTRAIT}-480.webp 480w, ${PORTRAIT}-900.webp 900w" sizes="(max-width:860px) 70vw, 400px" width="900" height="900" alt="${en ? 'Portrait of Silas Badagué Yingmon, founder of SYX Africa' : 'Portrait de Silas Badagué Yingmon, fondateur de SYX Africa'}" fetchpriority="high"></div>`;
+function aPropos(en) {
+  const url = SITE + chemin(en, APROPOS), org = SITE + '/#organisation', moi = SITE + '/a-propos#fondateur';
+  const intro = en ? 'SYX Africa is a free information platform that helps young Africans choose their studies and find scholarships, schools, internships, jobs and courses, in French and English, with the link to the official source.'
+    : 'SYX Africa est une plateforme d’information gratuite qui aide les jeunes d’Afrique à choisir leurs études et à trouver bourses, écoles, stages, emplois et formations, en français et en anglais, avec le lien vers la source officielle.';
+  // Texte écrit par le fondateur : ne pas le reformuler. « @@ » est remplacé par l'adresse de contact.
+  const t = en ? {intro: "After a scientific baccalauréat (série C) in N’Djamena, Chad, and a degree in mathematics at the University of Yaoundé I, Cameroon, I am studying for the statistician-economist engineering degree at ISSEA in Yaoundé. I founded SYX Africa to help young Africans make better choices about their studies and their careers.", h: ["Where the idea came from", "Our mission", "What comes next"], idee: ["SYX Africa starts from a simple observation. After the baccalauréat, many students choose their path without the information they need.", "I saw it around me. Friends did not know what to do after the baccalauréat, and others, already at university, wondered why they were there. Yet they had talent. What they lacked was guidance, and someone to help them understand what they could do with it.", "This difficulty continues during their studies. Schools, internships and job offers exist, but they remain little known or poorly explained. Some therefore miss an opportunity, or make choices that reflect neither their ambition nor their talent."], mission: ["That is why SYX Africa brings together in one place guidance, schools, scholarships, entrance exams, courses, internships, jobs and entrepreneurship, then explains them simply. Access to information is free, in French and English, with a link to the source.", "We do not claim to have all the answers, and we do not choose for anyone. We simply want every young person to be able to decide while better informed."], suite: ["SYX Africa began with guidance, but the project already goes further. Companies and organisations can create an account here too, because helping young people also means bringing them closer to those who recruit, train and fund.", "What you see today is only a beginning. As for what comes next, we prefer to build it before announcing it.", "If you have a question, an idea or a mistake to report, write to our team at @@."]}
+    : {intro: "Après un bac C à N’Djamena, au Tchad, et une licence de mathématiques à l’Université de Yaoundé I, au Cameroun, je prépare le diplôme d’ingénieur statisticien économiste à l’ISSEA, à Yaoundé. J’ai fondé SYX Africa pour aider les jeunes d’Afrique à mieux choisir leurs études et leur métier.", h: ["D’où vient l’idée", "Notre mission", "Et la suite"], idee: ["SYX Africa part d’un constat simple. Après le bac, beaucoup d’élèves choisissent leur voie sans avoir les informations nécessaires.", "Je l’ai vu autour de moi. Des amis ne savaient pas quoi faire après le bac, et d’autres, déjà à l’université, se demandaient pourquoi ils étaient là. Ils avaient pourtant du talent, mais il leur manquait des repères, et quelqu’un pour les aider à comprendre ce qu’ils pouvaient en faire.", "Cette difficulté continue pendant les études. Les écoles, les stages et les offres d’emploi existent, mais ils restent mal connus ou mal expliqués. Certains passent ainsi à côté d’une opportunité, ou font des choix qui ne reflètent ni leur ambition ni leur talent."], mission: ["C’est pourquoi SYX Africa rassemble au même endroit l’orientation, les écoles, les bourses, les concours, les formations, les stages, les emplois et l’entrepreneuriat, puis les explique simplement. L’accès à l’information est gratuit, en français et en anglais, avec un lien vers la source.", "Nous ne prétendons pas avoir toutes les réponses, et nous ne choisissons à la place de personne. Nous souhaitons simplement que chaque jeune puisse décider en étant mieux informé."], suite: ["SYX Africa a commencé par l’orientation, mais le projet va déjà plus loin. Les entreprises et les organisations peuvent elles aussi y créer un compte, parce qu’aider les jeunes, c’est aussi les rapprocher de ceux qui recrutent, qui forment et qui financent.", "Ce que vous voyez aujourd’hui n’est qu’un début. La suite, nous préférons la construire avant de l’annoncer.", "Si vous avez une question, une idée ou une erreur à signaler, écrivez à notre équipe à @@."]};
+  const paras = l => l.map(x => `<p>${x.replace('@@', `<a href="mailto:${COURRIEL}">${COURRIEL}</a>`)}</p>`).join('');
+  return {titre: en ? 'Silas Badagué Yingmon, founder of SYX Africa · About' : 'Silas Badagué Yingmon, fondateur de SYX Africa · À propos',
+    desc: en ? 'SYX Africa helps young Africans find scholarships, schools, jobs and courses. Meet its founder, Silas Badagué Yingmon.' : 'SYX Africa aide les jeunes d’Afrique à trouver bourses, écoles, emplois et formations. Découvrez son fondateur, Silas Badagué Yingmon.',
+    donnees: [{'@context': 'https://schema.org', '@graph': [
+      {'@type': 'AboutPage', '@id': url, url, name: en ? 'About SYX Africa' : 'À propos de SYX Africa', inLanguage: en ? 'en' : 'fr', about: [{'@id': org}, {'@id': moi}]},
+      {'@type': 'Organization', '@id': org, name: 'SYX Africa', url: SITE + '/', logo: SITE + '/logo-syx-africa.png', foundingDate: '2026', description: intro, email: COURRIEL, founder: {'@id': moi}},
+      {'@type': 'Person', '@id': moi, name: 'Silas Badagué Yingmon', alternateName: ['Silas Badague Yingmon', 'Badagué Yingmon Silas'], givenName: 'Silas', familyName: 'Badagué Yingmon',
+        jobTitle: en ? 'Founder of SYX Africa' : 'Fondateur de SYX Africa', worksFor: {'@id': org}, url: SITE + '/a-propos', image: SITE + PORTRAIT + '.jpg', sameAs: [LINKEDIN],
+        alumniOf: {'@type': 'CollegeOrUniversity', name: en ? 'University of Yaoundé I' : 'Université de Yaoundé I'}}]}],
+    corps: `<style>${CSS_FD}</style><section class="fd-h" id="fondateur"><div class="fd-t"><h1>Silas Badagué Yingmon</h1><p class="fd-r">${en ? 'Founder of SYX Africa' : 'Fondateur de SYX Africa'}</p>
+<p class="fd-i">${t.intro}</p>
+<p class="fd-l"><a class="bt" href="${LINKEDIN}" target="_blank" rel="me noopener">${en ? 'See my LinkedIn profile' : 'Voir mon profil LinkedIn'}</a><a class="fd-m" href="mailto:${COURRIEL}">${COURRIEL}</a></p></div>${mosaique(en)}</section>
+<section class="fd-b"><h2>${t.h[0]}</h2><div>${paras(t.idee)}</div></section>
+<section class="fd-b fd-q"><h2>${t.h[1]}</h2><div>${paras(t.mission)}</div></section>
+<section class="fd-b"><h2>${t.h[2]}</h2><div>${paras(t.suite)}</div></section>
+<div class="ac"><a class="bt" href="/${en ? '?lang=en' : ''}">${en ? 'Discover SYX Africa' : 'Découvrir SYX Africa'}</a></div>`};
+}
+
 /* ---------- réponses ---------- */
 const reponse = (request, html, status) => {
   const h = {'content-type': 'text/html; charset=utf-8', 'cache-control': status === 200 ? 'public, max-age=300' : 'no-store', ...SECURITE};
@@ -360,12 +411,16 @@ async function rendre({request, env}, parts, en) {
   const absente = async () => reponse(request, pg({en, parts: R ? [rub] : [PLAN], rub, absente: true, titre: (en ? 'Page not found' : 'Page introuvable') + ' · SYX Africa', desc: '', fil: [[en ? 'Page not found' : 'Page introuvable', '']],
     corps: `<h1>${en ? 'This page no longer exists' : 'Cette page n’existe plus'}</h1><p class="dek">${en ? 'The listing may have been removed or renamed.' : 'L’annonce a peut-être été retirée ou renommée.'}</p><div class="ac"><a class="bt" href="${R ? chemin(en, rub) : chemin(en, PLAN)}">${R ? esc(T(R.h1)) : en ? 'See all sections' : 'Voir toutes les rubriques'}</a></div>`}), 404);
 
+  if (rub === APROPOS && parts.length === 1) {
+    const nom = en ? 'About' : 'À propos';
+    return reponse(request, pg({en, parts, ...aPropos(en), img: SITE + PARTAGE_FD, fil: [[nom, chemin(en, APROPOS)]]}), 200);
+  }
   if (rub === PLAN && parts.length === 1) {
     const bs = fiches('bourses', await lire(env, origin, 'bourses')), cs = fiches('concours', await lire(env, origin, 'concours'));
     const col = (k, l) => `<h2>${esc(T(RUB[k].nom))} (${l.length})</h2><ul class="cp">${l.map(o => `<li><a href="${chemin(en, k, o.slug)}">${esc(nomDe(o.x, en))}</a></li>`).join('')}</ul>`;
     const nom = en ? 'Site map' : 'Plan du site';
     return reponse(request, pg({en, parts, titre: nom + ' · SYX Africa', desc: en ? 'All the sections, scholarships and competitions on SYX Africa.' : 'Toutes les rubriques, les bourses et les concours de SYX Africa.', img: await image(env, origin, 'partage'), fil: [[nom, chemin(en, PLAN)]],
-      corps: `<h1>${nom}</h1><h2>${en ? 'Sections' : 'Rubriques'}</h2><ul class="cp">${Object.keys(RUB).map(k => `<li><a href="${chemin(en, k)}">${esc(T(RUB[k].nom))}</a></li>`).join('')}</ul>${col('bourses', bs)}${col('concours', cs)}`}), 200);
+      corps: `<h1>${nom}</h1><h2>${en ? 'Sections' : 'Rubriques'}</h2><ul class="cp">${Object.keys(RUB).map(k => `<li><a href="${chemin(en, k)}">${esc(T(RUB[k].nom))}</a></li>`).join('')}<li><a href="${chemin(en, APROPOS)}">${en ? 'About' : 'À propos'}</a></li></ul>${col('bourses', bs)}${col('concours', cs)}`}), 200);
   }
   if (!R || parts.length > 2 || (parts.length === 2 && !R.fiches && rub !== 'actualites')) return absente();
 
@@ -401,6 +456,7 @@ export async function plan({request, env}) {
   const origin = new URL(request.url).origin, l = [];
   const deux = (...p) => { const fr = SITE + chemin(false, ...p), en = SITE + chemin(true, ...p), alt = `<xhtml:link rel="alternate" hreflang="fr" href="${fr}"/><xhtml:link rel="alternate" hreflang="en" href="${en}"/>`; l.push(`<url><loc>${fr}</loc>${alt}</url>`, `<url><loc>${en}</loc>${alt}</url>`); };
   l.push(`<url><loc>${SITE}/</loc></url>`);
+  deux(APROPOS);
   for (const k of Object.keys(RUB)) {
     deux(k);
     if (RUB[k].fiches) for (const o of fiches(k, await lire(env, origin, k))) deux(k, o.slug);
