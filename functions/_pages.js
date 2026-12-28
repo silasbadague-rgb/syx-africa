@@ -47,6 +47,11 @@ const TYPES_CONCOURS = {ecole: ['Grandes écoles et universités', 'Schools and 
 const TYPES_OFFRES = {stage: ['Stage', 'Internship'], jeunes: ['Jeunes diplômés', 'Young graduates'], emploi: ['Emploi', 'Job']};
 const TYPES_AGRI = {finance: ['Financement', 'Funding'], subvention: ['Subvention', 'Grant'], pret: ['Prêt', 'Loan'], concours: ['Concours et prix', 'Prize'], incubateur: ['Incubateur', 'Incubator'], formation: ['Formation', 'Course'], bourse: ['Bourse', 'Scholarship'], stage: ['Stage', 'Internship']};
 
+/* Filtres de la page Écoles : mêmes libellés que ETYPES, EDOMS et EADM dans index.html. */
+const TYPES_ECOLES = {pub: ['Université publique', 'Public university'], ge: ['Grande école ou institut', 'Grande école or institute'], apres: ['École après la licence', 'After a bachelor’s degree'], prive: ['Établissement privé', 'Private institution'], nat: ['Concours national', 'National exam'], reg: ['École régionale (CEMAC)', 'Regional school (CEMAC)'], intl: ['École régionale ou internationale', 'Regional or international school']};
+const DOMAINES_ECOLES = {inge: ['Ingénierie', 'Engineering'], sante: ['Santé et social', 'Health and social work'], eco: ['Économie et gestion', 'Economics and business'], ens: ['Enseignement', 'Teaching'], agri: ['Agriculture et environnement', 'Agriculture and environment'], droit: ['Droit et administration', 'Law and administration'], num: ['Numérique', 'Digital'], lettres: ['Lettres, langues et arts', 'Humanities, languages and arts']};
+const ADMISSIONS = {concours: ['Concours', 'Competitive exam'], dossier: ['Sur dossier', 'On application']};
+
 /* ---------- petits outils ---------- */
 export const slugOf = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
@@ -117,7 +122,10 @@ dl{display:grid;grid-template-columns:minmax(120px,210px) 1fr;gap:0;margin:0}dt,
 .ac{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}.note{border-left:4px solid var(--n);background:#eaf0f8;padding:12px 16px;border-radius:0 10px 10px 0;margin:22px 0}.note p{margin:0}
 .cp{columns:2 300px;column-gap:32px;margin:0;padding-left:20px}.cp li{break-inside:avoid;margin:0 0 7px}
 footer{background:var(--n);color:#dfe7f3;padding:30px 0;font-size:15px}footer a{color:#fff}footer p{margin:0 0 10px}
-@media(max-width:560px){dl{grid-template-columns:1fr}dt{padding-bottom:0}dd{border:0;padding-top:2px}.bt{width:100%;text-align:center}}`;
+[hidden]{display:none!important}.fz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:26px 0 0}.fz label{font-size:14.5px;font-weight:700;min-width:0}.fz .q{grid-column:1/-1}
+.fz input,.fz select{display:block;width:100%;min-height:46px;margin-top:4px;padding:9px 11px;font:400 16px/1.3 inherit;font-family:inherit;color:inherit;background:#fff;border:1px solid #8a94a6;border-radius:8px}
+.fz .r{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}.fz .r p{margin:0;font-weight:700}.fz .r .mu{font-weight:400;flex-basis:100%}.fz button{font:700 15px/1.3 inherit;font-family:inherit;color:var(--l);background:none;border:0;padding:10px 0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+@media(max-width:700px){.fz{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){dl{grid-template-columns:1fr}dt{padding-bottom:0}dd{border:0;padding-top:2px}.bt{width:100%;text-align:center}}`;
 const LOGO = '<svg width="32" height="32" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#fff"/><g transform="translate(22 22) scale(.56)"><path d="M6 94 78 22" stroke="#102653" stroke-width="17"/><path d="M58 6h36v36z" fill="#102653"/><path d="M6 6l88 88" stroke="#102653" stroke-width="17"/></g></svg>';
 
 /* Compte la visite dans l'audience de l'espace fondateur, avec les mêmes règles que index.html (voir syxLog) :
@@ -180,6 +188,56 @@ const resume = (rub, o, en) => ligne({titre: nomDe(o.x, en), url: chemin(en, rub
   texte: cut(champ(o.x, 'texte', en), 170),
   tags: [[o.e.l, o.e.c], [o.e.k === 'ouvert' || o.e.k === 'avenir' ? limite(o.x, en) : ''], ...(rub === 'bourses' ? (o.x.niveaux || []).map(n => [(NIVEAUX[n] || [n, n])[+en]]) : [])]});
 
+/* ---------- filtres de la page Écoles ----------
+   La liste entière reste dans la page, pour Google et pour un téléphone sans JavaScript. Le script ne fait que masquer
+   les lignes qui ne correspondent pas. Les choix sont gardés dans l'adresse (?pays=TD&domaine=sante) : elle peut être partagée. */
+/* Ville principale d'une fiche. « Tous pays », « En ligne » ou un nom de pays ne sont pas des villes. */
+const villeDe = v => { const n = String(v || '').split(/[,(/]| et /)[0].trim(); return !n || /^(tous|tout|toutes?|plusieurs|en ligne|formation|à préciser)( |$)/i.test(n) || Object.entries(PAYS).some(([c, p]) => c !== 'DJ' && p[0] === n) ? [] : [n]; };
+const filtresEcoles = (cs, en) => {
+  const choix = (nom, titre, tout, l) => `<label>${titre}<select name="${nom}"><option value="">${tout}</option>${l.map(([v, t]) => `<option value="${v}">${esc(t)}</option>`).join('')}</select></label>`;
+  const de = o => Object.entries(o).map(([k, t]) => [k, t[+en]]);
+  return `<form class="fz" id="filtres" role="search" autocomplete="off" hidden><label class="q">${en ? 'Search' : 'Rechercher'}<input type="search" name="q" placeholder="${en ? 'School name, city or country' : 'Nom de l’école, ville ou pays'}"></label>
+${choix('pays', en ? 'Country' : 'Pays', en ? 'All countries' : 'Tous les pays', cs.map(c => [c, PAYS[c][+en]]))}${choix('ville', en ? 'City or region' : 'Ville ou région', en ? 'All cities' : 'Toutes les villes', [])}${choix('domaine', en ? 'Field' : 'Domaine', en ? 'All fields' : 'Tous les domaines', de(DOMAINES_ECOLES))}${choix('type', en ? 'Type of school' : 'Type d’école', en ? 'All types' : 'Tous les types', de(TYPES_ECOLES))}${choix('admission', en ? 'Admission' : 'Admission', en ? 'All routes' : 'Toutes les voies', de(ADMISSIONS))}
+<div class="r"><p id="nb" role="status"></p><button type="reset" hidden>${en ? 'Clear filters' : 'Effacer les filtres'}</button><p class="mu" id="sans" hidden></p></div></form>
+<div class="note" id="sommaire" style="margin-top:26px"><p>${cs.map(c => `<a href="#${c}">${esc(PAYS[c][+en])}</a>`).join(' · ')}</p></div>
+<script>document.getElementById('filtres').hidden=false;document.getElementById('sommaire').hidden=true</script>`;
+};
+const SCRIPT_ECOLES = en => String.raw`<script>(function(){
+var F=document.getElementById('filtres'),E=F.elements,nb=document.getElementById('nb'),sans=document.getElementById('sans'),efface=F.querySelector('button'),lg=document.querySelector('.lg'),lgUrl=lg.getAttribute('href');
+var NOMS=['pays','ville','domaine','type','admission'],EN=${en ? 'true' : 'false'};
+var plat=function(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()};
+var mots=function(s){return plat(s).replace(/[^a-z0-9]+/g,' ').trim()};
+var blocs=[].slice.call(document.querySelectorAll('#ecoles [data-p],#ecoles [data-g]')).map(function(b){return{b:b,n:b.querySelector('[data-n]'),lis:[].slice.call(b.querySelectorAll('li'))}});
+var L=[];blocs.forEach(function(o){var p=o.b.dataset.p;if(!p)return;var nom=E.pays.querySelector('option[value="'+p+'"]').textContent;
+o.lis.forEach(function(li){var d=li.dataset,t=li.textContent+' '+nom;L.push({li:li,q:' '+mots(t)+' '+mots(t.replace(/['’]/g,'')),pays:[p],ville:d.v?d.v.split('|'):[],domaine:d.d?d.d.split(' '):[],type:[d.t],admission:d.a?d.a.split(' '):[]})})});
+var villes=[];L.forEach(function(x){x.ville.forEach(function(v){if(villes.indexOf(v)<0)villes.push(v)})});
+villes.sort(function(a,b){return a.localeCompare(b,'fr')}).forEach(function(v){E.ville.add(new Option(EN?v.replace(/^Région (?:du |de la |de l'|des )(.+)$/,'$1 region'):v,v))});
+var OPT={};NOMS.forEach(function(k){OPT[k]=[].slice.call(E[k].options,1).map(function(o){return{o:o,t:o.textContent}})});
+var nombre=function(n){return n.toLocaleString(EN?'en-GB':'fr-FR')};
+function filtre(){
+var q=mots(E.q.value).split(' ').filter(Boolean),c={},n=0,muets=0,compte={};
+NOMS.forEach(function(k){c[k]=E[k].value;compte[k]={}});
+L.forEach(function(x){
+var rate=NOMS.filter(function(k){return c[k]&&x[k].indexOf(c[k])<0}),bon=q.every(function(m){return x.q.indexOf(m)>=0});
+x.li.hidden=!bon||rate.length>0;if(!bon)return;if(!rate.length)n++;
+if(rate.length===1&&rate[0]==='domaine'&&!x.domaine.length)muets++;
+NOMS.forEach(function(k){if(!rate.length||(rate.length===1&&rate[0]===k))x[k].forEach(function(v){compte[k][v]=(compte[k][v]||0)+1})})});
+NOMS.forEach(function(k){OPT[k].forEach(function(p){var m=compte[k][p.o.value]||0;p.o.textContent=p.t+' ('+nombre(m)+')';p.o.disabled=!m&&!p.o.selected;p.o.hidden=k==='ville'&&p.o.disabled})});
+blocs.forEach(function(o){var m=o.lis.filter(function(li){return!li.hidden}).length;o.b.hidden=!m;o.n.textContent=m});
+var actif=q.length>0||NOMS.some(function(k){return c[k]});
+nb.textContent=n?nombre(n)+(EN?(n>1?' schools':' school'):(n>1?' établissements':' établissement')):(EN?'No school matches these filters.':'Aucun établissement ne correspond à ces filtres.');
+efface.hidden=!actif;sans.hidden=!muets;
+sans.textContent=EN?nombre(muets)+(muets>1?' other schools match but do not state their field.':' other school matches but does not state its field.'):nombre(muets)+(muets>1?' autres établissements correspondent, mais leur domaine n’est pas précisé.':' autre établissement correspond, mais son domaine n’est pas précisé.');
+var u=new URLSearchParams(location.search);['q'].concat(NOMS).forEach(function(k){var v=E[k].value.trim();if(v)u.set(k,v);else u.delete(k)});
+var s=u.toString();s=s?'?'+s:'';lg.setAttribute('href',lgUrl+s);if(s!==location.search)try{history.replaceState(null,'',location.pathname+s+location.hash)}catch(e){}
+}
+var P=new URLSearchParams(location.search);E.q.value=P.get('q')||'';NOMS.forEach(function(k){var v=P.get(k)||'';E[k].value=v;if(E[k].selectedIndex<0)E[k].value=''});
+var attente;F.addEventListener('input',function(e){clearTimeout(attente);if(e.target.name==='q')attente=setTimeout(filtre,120);else filtre()});
+F.addEventListener('change',function(e){if(e.target.name==='pays'&&E.ville.value&&E.pays.value&&!L.some(function(x){return x.pays[0]===E.pays.value&&x.ville.indexOf(E.ville.value)>=0}))E.ville.value='';clearTimeout(attente);filtre()});
+F.addEventListener('submit',function(e){e.preventDefault();clearTimeout(attente);filtre();E.q.blur()});
+F.addEventListener('reset',function(){clearTimeout(attente);setTimeout(filtre)});
+filtre()})()</script>`;
+
 const LISTES = {
   bourses(d, en) {
     const l = trier('bourses', fiches('bourses', d[0]), en), g = (...k) => l.filter(o => k.includes(o.e.k)).map(o => resume('bourses', o, en));
@@ -200,11 +258,15 @@ const LISTES = {
     return [...g].map(([c, l]) => bloc(c, l.map(x => ligne({titre: nomDe(x, en), url: lien(x.lien), ext: 1, texte: champ(x, 'texte', en), tags: [[x.langues], [champ(x, 'niveau', en)]]})))).join('');
   },
   ecoles(d, en) {
-    const P = d[1] || {};
-    const g = {}; for (const x of liste(d[0])) { const c = PAYS[x.pays] ? x.pays : 'XX'; (g[c] = g[c] || []).push(x); }
-    const cs = Object.keys(g).sort((a, b) => (a === 'XX') - (b === 'XX') || PAYS[a][+en].localeCompare(PAYS[b][+en], en ? 'en' : 'fr'));
-    return `<div class="note" style="margin-top:26px"><p>${cs.map(c => `<a href="#${c}">${esc(PAYS[c][+en])}</a>`).join(' · ')}</p></div>`
-      + cs.map(c => `<h2 id="${c}">${esc(PAYS[c][+en])} (${g[c].length})</h2><ul class="cp">${g[c].map(x => { const n = esc(nomDe(x, en)), u = lien(x.lien); return `<li>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${n}</a>` : n}${x.ville ? ` <span class="mu">${esc(cut(x.ville, 50))}</span>` : ''}</li>`; }).join('')}</ul>${P[c] ? `<h3>${esc(P[c].h[+en])} (${P[c].liste.length})</h3><p class="mu">${en ? 'Source: ' : 'Source : '}<a href="${esc(lien(P[c].u))}" target="_blank" rel="noopener">${esc(P[c].titre[+en])}</a></p><ul class="cp">${P[c].liste.map(x => `<li>${esc(x[0])}${x[1] && x[1] !== x[0] ? ' (' + esc(x[1]) + ')' : ''} <span class="mu">${esc(x[2])}</span></li>`).join('')}</ul>` : ''}`).join('');
+    const P = d[1] || {}, g = {};
+    for (const x of liste(d[0])) { const c = PAYS[x.pays] ? x.pays : 'XX'; (g[c] = g[c] || []).push(x); }
+    const cs = [...new Set([...Object.keys(g), ...Object.keys(P).filter(c => PAYS[c])])].sort((a, b) => (a === 'XX') - (b === 'XX') || PAYS[a][+en].localeCompare(PAYS[b][+en], en ? 'en' : 'fr'));
+    const attr = (t, doms, adm, v) => ` data-t="${esc(t)}"${doms.length ? ` data-d="${esc(doms.join(' '))}"` : ''}${adm.length ? ` data-a="${esc(adm.join(' '))}"` : ''}${v.length ? ` data-v="${esc(v.join('|'))}"` : ''}`;
+    const complete = x => { const n = esc(nomDe(x, en)), u = lien(x.lien); return `<li${attr(x.type || 'intl', x.domaines || [], x.admission || [], villeDe(x.ville))}>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${n}</a>` : n}${x.ville ? ` <span class="mu">${esc(cut(x.ville, 50))}</span>` : ''}</li>`; };
+    const courte = x => `<li${attr('prive', x[4] || [], ['dossier'], [...new Set(String(x[2] || '').split(', ').flatMap(villeDe))])}>${esc(x[0])}${x[1] && x[1] !== x[0] ? ' (' + esc(x[1]) + ')' : ''}${x[2] ? ` <span class="mu">${esc(en ? x[2].replace(/Région (?:du |de la |de l'|des )([^(]+) \(chef-lieu ([^)]+)\)/g, '$1 region (main town $2)') : x[2])}</span>` : ''}</li>`;
+    const prives = c => P[c] ? `<div data-g><h3>${esc(P[c].h[+en])} (<span data-n>${P[c].liste.length}</span>)</h3><p class="mu">${en ? 'Source: ' : 'Source : '}<a href="${esc(lien(P[c].u))}" target="_blank" rel="noopener">${esc(P[c].titre[+en])}</a></p><ul class="cp">${P[c].liste.map(courte).join('')}</ul></div>` : '';
+    return filtresEcoles(cs, en) + `<div id="ecoles">` + cs.map(c => { const l = g[c] || [];
+      return `<section data-p="${c}"><h2 id="${c}">${esc(PAYS[c][+en])} (<span data-n>${l.length + (P[c] ? P[c].liste.length : 0)}</span>)</h2>${l.length ? `<ul class="cp">${l.map(complete).join('')}</ul>` : ''}${prives(c)}</section>`; }).join('') + `</div>${SCRIPT_ECOLES(en)}`;
   },
   filieres(d, en) {
     const E = d[1].filieres || {};
@@ -320,8 +382,10 @@ async function rendre({request, env}, parts, en) {
     return reponse(request, pg({en, parts, rub, img, titre: f.titre, desc: f.desc, corps: f.corps, fil: [piste, [nomDe(o.x, en), chemin(en, rub, o.slug)]]}), 200);
   }
   const donnees = R.fiches ? [{'@context': 'https://schema.org', '@type': 'ItemList', itemListElement: trier(rub, fiches(rub, d[0]), en).map((o, i) => ({'@type': 'ListItem', position: i + 1, url: SITE + chemin(en, rub, o.slug)}))}] : [];
+  // Écoles : les filtres sont dans la page, ils passent avant les boutons.
+  const boutons = `<div class="ac"><a class="bt" href="${app(en, rub)}">${rub === 'ecoles' ? (en ? 'See the full profiles' : 'Voir les fiches complètes') : en ? 'Search and filter on SYX Africa' : 'Chercher et filtrer sur SYX Africa'}</a><a class="bt g" href="${app(en, 'alertes')}">${en ? 'Get alerts' : 'Recevoir les alertes'}</a></div>`;
   return reponse(request, pg({en, parts, rub, img, donnees, titre: T(R.h1) + ' · SYX Africa', desc: cut(T(R.dek), 158), fil: [piste],
-    corps: `<h1>${esc(T(R.h1))}</h1><p class="dek">${esc(T(R.dek))}</p><div class="ac"><a class="bt" href="${app(en, rub)}">${en ? 'Search and filter on SYX Africa' : 'Chercher et filtrer sur SYX Africa'}</a><a class="bt g" href="${app(en, 'alertes')}">${en ? 'Get alerts' : 'Recevoir les alertes'}</a></div>${LISTES[rub](d, en)}`}), 200);
+    corps: `<h1>${esc(T(R.h1))}</h1><p class="dek">${esc(T(R.dek))}${rub === 'ecoles' ? ` <a href="${app(en, rub)}">${en ? 'See the full profiles' : 'Voir les fiches complètes'}</a>` : ''}</p>${rub === 'ecoles' ? '' : boutons}${LISTES[rub](d, en)}${rub === 'ecoles' ? boutons : ''}`}), 200);
 }
 
 /* Gestionnaire commun : functions/<rubrique>/[[path]].js et functions/en/[[path]].js l'utilisent. */
