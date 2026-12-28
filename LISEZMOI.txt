@@ -92,6 +92,7 @@ Fichiers propres à l'hébergement :
   functions/o/  les liens de partage (/o/bourses/nom-de-la-bourse) : ils donnent à WhatsApp le titre, la date limite et l'image de l'offre, puis ouvrent la fiche sur le site
   404.html  la page « introuvable », affichée quand une adresse n'existe pas
   functions/_pages.js  les pages lues par Google : une par rubrique (/bourses, /concours, /emplois, /formations, /ecoles, /filieres, /agriculture, /agenda, /actualites), une par bourse et par concours (/bourses/nom-de-la-bourse), les mêmes en anglais sous /en/, et le plan du site /sitemap.xml. Elles sont fabriquées à partir de data/ : rien à refaire quand un contenu change
+  data/ecoles-fiches.json  les informations envoyées par les écoles (bouton « C'est votre école ? ») et publiées après vérification depuis l'espace fondateur
   functions/data/compte.json.js  le nombre d'écoles affiché sur l'accueil : le site le compte tout seul dans data/ecoles.json et data/ecoles-liste.json, il n'y a rien à changer à la main
   functions/api/alertes/  les inscriptions aux alertes (base D1 liée sous le nom DB) et leur envoi depuis /admin/alertes.html
 

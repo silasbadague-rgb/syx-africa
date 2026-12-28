@@ -842,6 +842,7 @@ const TABS = [
     ['mentors', 'Mentors', 'membres', 'Les personnes qui proposent de guider un jeune. Vous vérifiez, puis vous décidez.'],
     ['temrecus', 'Témoignages reçus', 'membres', 'Les parcours de réussite envoyés par les visiteurs, à vérifier avant de les publier.'],
     ['opportunites', 'Opportunités proposées', 'membres', 'Les bourses, stages et concours signalés par les visiteurs.'],
+    ['fichesecoles', 'Fiches d\'écoles', 'membres', 'Les informations envoyées par les écoles pour compléter leur fiche. Vous vérifiez, puis vous publiez.'],
     ['avis', 'Avis sur le site', 'membres', 'Ce que les visiteurs pensent du site. Vous choisissez ce qui est publié.'],
     ['classement', 'Classement', 'membres', 'Les ambassadeurs, leurs points et leurs filleuls.'],
     ['comptes', 'Comptes', 'membres', 'Toutes les personnes et organisations inscrites.'],
@@ -1286,7 +1287,7 @@ function drawMem() {
   const attente = [['candidatures', 'i-star', cand.length, 'candidature à traiter', 'candidatures à traiter'], ['propositions', 'i-edit', props.length, 'proposition à valider', 'propositions à valider'],
     ['contributions', 'i-check', contr.length, 'action déclarée à vérifier', 'actions déclarées à vérifier'], ['signalements', 'i-alert', sigs.length, 'offre signalée', 'offres signalées'],
     ['avis', 'i-msg', (j.avis_site || []).filter(x => x.statut === 'nouveau').length, 'avis à lire', 'avis à lire'],
-    ['mentors', 'i-users', partNew('mentor'), 'mentor à examiner', 'mentors à examiner'], ['temrecus', 'i-msg', partNew('temoignage'), 'témoignage à vérifier', 'témoignages à vérifier'], ['opportunites', 'i-star', partNew('opportunite'), 'opportunité proposée', 'opportunités proposées']];
+    ['mentors', 'i-users', partNew('mentor'), 'mentor à examiner', 'mentors à examiner'], ['temrecus', 'i-msg', partNew('temoignage'), 'témoignage à vérifier', 'témoignages à vérifier'], ['opportunites', 'i-star', partNew('opportunite'), 'opportunité proposée', 'opportunités proposées'], ['fichesecoles', 'i-edit', partNew('ecole'), 'fiche d\'école à vérifier', 'fiches d\'écoles à vérifier']];
   attente.forEach(([k, , n]) => navCntSet(k, n));
   const warn = [!j.reglages.email && 'Les e-mails ne partent pas encore : ajoutez BREVO_API_KEY et MAIL_FROM dans Cloudflare. Sans eux, personne ne peut recevoir de code de connexion.',
     !j.reglages.publication && 'La publication automatique n\'est pas encore branchée : ajoutez GITHUB_TOKEN dans Cloudflare pour publier les propositions de l\'équipe en un clic.',
@@ -1295,7 +1296,7 @@ function drawMem() {
     <div class="akpis"><div class="card hl"><b>${nf(T.comptes || 0)}</b><span>comptes créés</span></div><div class="card"><b>${nf(T.nouveaux_7j || 0)}</b><span>nouveaux cette semaine</span></div><div class="card"><b>${nf(T.actifs_30j || 0)}</b><span>venus ces 30 jours</span></div><div class="card"><b>${nf(T.parraines || 0)}</b><span>inscrits par un ambassadeur</span></div><div class="card"><b>${nf(ambs.filter(a => a.statut === 'accepte').length)}</b><span>ambassadeurs actifs</span></div></div>
     <div class="jt" style="margin-top:14px">${attente.map(([k, ic, n, one, many]) => `<a href="${adresse(VUES[k])}" class="${n ? 'on' : ''}"><span class="ic">${ico(ic)}</span><b>${nf(n)}</b><span>${n === 1 ? one : many}</span></a>`).join('')}</div>`; };
   $('#mem').innerHTML = '<div id="mpane"></div>';
-  ({membres: accueil, candidatures: () => mCand(cand), classement: () => mAmb(ambs), propositions: () => mProps(j.propositions), contributions: () => mContr(j.contributions), signalements: mSig, avis: mAvis, mentors: mMentors, temrecus: mTemRecus, opportunites: mOppor, equipe: mEquipe, comptes: mComptes, attequipe: mAttEq, carteequipe: mCarteEq, attestations: mAtt})[MTAB]();
+  ({membres: accueil, candidatures: () => mCand(cand), classement: () => mAmb(ambs), propositions: () => mProps(j.propositions), contributions: () => mContr(j.contributions), signalements: mSig, avis: mAvis, mentors: mMentors, temrecus: mTemRecus, opportunites: mOppor, fichesecoles: mFichesEc, equipe: mEquipe, comptes: mComptes, attequipe: mAttEq, carteequipe: mCarteEq, attestations: mAtt})[MTAB]();
 }
 /* Seule la sous-rubrique choisie est dessinée dans « Membres et équipe » */
 surVue = v => { if (v.sections[0] === 'membres' && v.cle !== MTAB) { MTAB = v.cle; if (MEM) drawMem(); } };
@@ -1461,6 +1462,22 @@ function mOppor() {
     + partFin(all.filter(x => x.statut !== 'nouveau'), 'Déjà traitées', x => esc(x.donnees.titre));
   document.querySelectorAll('[data-opp]').forEach(box => { const x = pend.find(y => y.id === +box.dataset.opp), go = () => dessineOpp(box, x.donnees, x.langue === 'en'); box.querySelector('[data-rub]').onchange = go; go(); });
   partClic(box => { const s = box.querySelector('[data-rub]'); return s ? {rubrique: s.value, fiche: litOpp(box)} : {}; }, dec => { if (dec === 'publier') alert('Publiée. L\'offre apparaît sur le site dans une à deux minutes.'); });
+}
+/* Fiches envoyées par les écoles (bouton « C'est votre école ? ») : relues, corrigées si besoin, puis publiées dans data/ecoles-fiches.json */
+const FEC = [['site_web', 'Site web'], ['ville', 'Ville'], ['adresse', 'Adresse'], ['filieres', 'Filières', 7], ['diplomes', 'Diplômes délivrés'], ['conditions', 'Conditions d\'entrée', 4], ['frais', 'Frais', 3], ['inscriptions', 'Dates d\'inscription', 2], ['tel_public', 'Téléphone affiché'], ['email_public', 'E-mail affiché']];
+function mFichesEc() {
+  const all = parts('ecole'), pend = all.filter(x => x.statut === 'nouveau');
+  // Même domaine que le site de l'école : bon signe. Adresse Gmail, Yahoo… : il faut appeler l'école.
+  const signe = x => { let h = ''; try { h = new URL(x.donnees.site_web).hostname.replace(/^www\./, ''); } catch (e) {} const m = String(x.email || '').split('@')[1] || '';
+    return h && (m === h || m.endsWith('.' + h) || h.endsWith('.' + m)) ? '<span class="pill ok">e-mail au nom du site de l\'école</span>' : '<span class="pill">e-mail sans lien avec le site : appelez l\'école</span>'; };
+  $('#mpane').innerHTML = `<p class="muted sm" style="margin:0 0 12px">N'importe qui peut remplir ce formulaire. Avant de publier, cherchez vous-même le numéro ou le site officiel de l'école, puis demandez-lui si cette personne travaille bien pour elle. N'utilisez pas seulement le numéro donné ici.</p>`
+    + (pend.length ? pend.map(x => { const d = x.donnees; return `<div class="card mc"><h3>${esc(d.ecole)}</h3><div class="meta">${esc(country(d.pays))} · reçue le ${dd(x.cree_le)}${d.nouvelle ? ' · <span class="pill">école absente de l\'annuaire</span>' : ''} · ${signe(x)}</div>
+      ${qa([['Envoyée par', esc(d.nom + ', ' + d.fonction)], ['Son contact', contactHtml(x) + (d.telephone ? ' · ' + esc(d.telephone) : '')], ['Autorisation', esc(d.autorisation)], ['Site web', lienExt(d.site_web)]])}
+      ${x.langue === 'en' ? '<p class="warnb">Texte écrit en anglais.</p>' : ''}<div class="opg">${FEC.map(([k, l, r]) => r ? `<label class="opl opw"><span>${l}</span><textarea rows="${r}" data-f="${k}">${esc(d[k] || '')}</textarea></label>` : `<label class="opl"><span>${l}</span><input data-f="${k}" value="${esc(d[k] || '')}"></label>`).join('')}</div>
+      ${verif('J\'ai contacté l\'école par un moyen officiel et elle confirme cet envoi')}
+      <div class="dec"><button class="btn ok" data-pd="publier" data-id="${x.id}">Publier sur le site</button><button class="btn line" data-pd="classer" data-id="${x.id}">Classer sans suite</button><button class="btn no" data-pd="effacer" data-id="${x.id}">Effacer</button></div></div>`; }).join('') : '<div class="card empty" style="padding:22px">Aucune fiche d\'école en attente.</div>')
+    + partFin(all.filter(x => x.statut !== 'nouveau'), 'Déjà traitées', x => `${esc(x.donnees.ecole)} · ${esc(country(x.donnees.pays))}`);
+  partClic(box => ({fiche: litOpp(box)}), (dec, j) => { if (dec === 'publier') alert('Publiée. La fiche apparaît sur le site dans une à deux minutes.' + (j.envoye ? ' L\'école est prévenue par e-mail.' : ' Aucun e-mail n\'est parti : prévenez l\'école vous-même.')); });
 }
 /* Avis des visiteurs sur le site : publiés dans les témoignages seulement avec leur accord */
 function mAvis() {
@@ -1817,6 +1834,7 @@ function drawJour() {
     ['mentors', 'i-users', recu('mentor'), 'mentor à examiner', 'mentors à examiner'],
     ['temrecus', 'i-msg', recu('temoignage'), 'témoignage à vérifier', 'témoignages à vérifier'],
     ['opportunites', 'i-star', recu('opportunite'), 'opportunité proposée', 'opportunités proposées'],
+    ['fichesecoles', 'i-edit', recu('ecole'), 'fiche d\'école à vérifier', 'fiches d\'écoles à vérifier'],
     ['avis', 'i-msg', avis, 'avis à lire', 'avis à lire'],
     ['premium', 'i-coin', pre, 'préinscription Premium à confirmer', 'préinscriptions Premium à confirmer'],
     ['partenaires', 'i-msg', rel, 'partenaire à contacter ou relancer', 'partenaires à contacter ou relancer'],
