@@ -197,7 +197,7 @@ const filtresEcoles = (cs, en) => {
   const choix = (nom, titre, tout, l) => `<label>${titre}<select name="${nom}"><option value="">${tout}</option>${l.map(([v, t]) => `<option value="${v}">${esc(t)}</option>`).join('')}</select></label>`;
   const de = o => Object.entries(o).map(([k, t]) => [k, t[+en]]);
   return `<form class="fz" id="filtres" role="search" autocomplete="off" hidden><label class="q">${en ? 'Search' : 'Rechercher'}<input type="search" name="q" placeholder="${en ? 'School name, city or country' : 'Nom de l’école, ville ou pays'}"></label>
-${choix('pays', en ? 'Country' : 'Pays', en ? 'All countries' : 'Tous les pays', cs.map(c => [c, PAYS[c][+en]]))}${choix('ville', en ? 'City' : 'Ville', en ? 'All cities' : 'Toutes les villes', [])}${choix('domaine', en ? 'Field' : 'Domaine', en ? 'All fields' : 'Tous les domaines', de(DOMAINES_ECOLES))}${choix('type', en ? 'Type of school' : 'Type d’école', en ? 'All types' : 'Tous les types', de(TYPES_ECOLES))}${choix('admission', en ? 'Admission' : 'Admission', en ? 'All routes' : 'Toutes les voies', de(ADMISSIONS))}
+${choix('pays', en ? 'Country' : 'Pays', en ? 'All countries' : 'Tous les pays', cs.map(c => [c, PAYS[c][+en]]))}${choix('ville', en ? 'City or region' : 'Ville ou région', en ? 'All cities' : 'Toutes les villes', [])}${choix('domaine', en ? 'Field' : 'Domaine', en ? 'All fields' : 'Tous les domaines', de(DOMAINES_ECOLES))}${choix('type', en ? 'Type of school' : 'Type d’école', en ? 'All types' : 'Tous les types', de(TYPES_ECOLES))}${choix('admission', en ? 'Admission' : 'Admission', en ? 'All routes' : 'Toutes les voies', de(ADMISSIONS))}
 <div class="r"><p id="nb" role="status"></p><button type="reset" hidden>${en ? 'Clear filters' : 'Effacer les filtres'}</button><p class="mu" id="sans" hidden></p></div></form>
 <div class="note" id="sommaire" style="margin-top:26px"><p>${cs.map(c => `<a href="#${c}">${esc(PAYS[c][+en])}</a>`).join(' · ')}</p></div>
 <script>document.getElementById('filtres').hidden=false;document.getElementById('sommaire').hidden=true</script>`;
@@ -211,7 +211,7 @@ var blocs=[].slice.call(document.querySelectorAll('#ecoles [data-p],#ecoles [dat
 var L=[];blocs.forEach(function(o){var p=o.b.dataset.p;if(!p)return;var nom=E.pays.querySelector('option[value="'+p+'"]').textContent;
 o.lis.forEach(function(li){var d=li.dataset,t=li.textContent+' '+nom;L.push({li:li,q:' '+mots(t)+' '+mots(t.replace(/['’]/g,'')),pays:[p],ville:d.v?d.v.split('|'):[],domaine:d.d?d.d.split(' '):[],type:[d.t],admission:d.a?d.a.split(' '):[]})})});
 var villes=[];L.forEach(function(x){x.ville.forEach(function(v){if(villes.indexOf(v)<0)villes.push(v)})});
-villes.sort(function(a,b){return a.localeCompare(b,'fr')}).forEach(function(v){E.ville.add(new Option(v,v))});
+villes.sort(function(a,b){return a.localeCompare(b,'fr')}).forEach(function(v){E.ville.add(new Option(EN?v.replace(/^Région (?:du |de la |de l'|des )(.+)$/,'$1 region'):v,v))});
 var OPT={};NOMS.forEach(function(k){OPT[k]=[].slice.call(E[k].options,1).map(function(o){return{o:o,t:o.textContent}})});
 var nombre=function(n){return n.toLocaleString(EN?'en-GB':'fr-FR')};
 function filtre(){
@@ -263,8 +263,8 @@ const LISTES = {
     const cs = [...new Set([...Object.keys(g), ...Object.keys(P).filter(c => PAYS[c])])].sort((a, b) => (a === 'XX') - (b === 'XX') || PAYS[a][+en].localeCompare(PAYS[b][+en], en ? 'en' : 'fr'));
     const attr = (t, doms, adm, v) => ` data-t="${esc(t)}"${doms.length ? ` data-d="${esc(doms.join(' '))}"` : ''}${adm.length ? ` data-a="${esc(adm.join(' '))}"` : ''}${v.length ? ` data-v="${esc(v.join('|'))}"` : ''}`;
     const complete = x => { const n = esc(nomDe(x, en)), u = lien(x.lien); return `<li${attr(x.type || 'intl', x.domaines || [], x.admission || [], villeDe(x.ville))}>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${n}</a>` : n}${x.ville ? ` <span class="mu">${esc(cut(x.ville, 50))}</span>` : ''}</li>`; };
-    const courte = x => `<li${attr('prive', x[4] || [], ['dossier'], [...new Set(String(x[2] || '').split(', ').flatMap(villeDe))])}>${esc(x[0])}${x[1] && x[1] !== x[0] ? ' (' + esc(x[1]) + ')' : ''} <span class="mu">${esc(x[2])}</span></li>`;
-    const prives = c => P[c] ? `<div data-g><h3>${en ? 'Authorised private institutions' : 'Établissements privés autorisés'} (<span data-n>${P[c].liste.length}</span>)</h3><p class="mu">${en ? 'Source: ' : 'Source : '}<a href="${esc(lien(P[c].u))}" target="_blank" rel="noopener">${esc(P[c].titre[+en])}</a></p><ul class="cp">${P[c].liste.map(courte).join('')}</ul></div>` : '';
+    const courte = x => `<li${attr('prive', x[4] || [], ['dossier'], [...new Set(String(x[2] || '').split(', ').flatMap(villeDe))])}>${esc(x[0])}${x[1] && x[1] !== x[0] ? ' (' + esc(x[1]) + ')' : ''}${x[2] ? ` <span class="mu">${esc(en ? x[2].replace(/Région (?:du |de la |de l'|des )([^(]+) \(chef-lieu ([^)]+)\)/g, '$1 region (main town $2)') : x[2])}</span>` : ''}</li>`;
+    const prives = c => P[c] ? `<div data-g><h3>${esc(P[c].h[+en])} (<span data-n>${P[c].liste.length}</span>)</h3><p class="mu">${en ? 'Source: ' : 'Source : '}<a href="${esc(lien(P[c].u))}" target="_blank" rel="noopener">${esc(P[c].titre[+en])}</a></p><ul class="cp">${P[c].liste.map(courte).join('')}</ul></div>` : '';
     return filtresEcoles(cs, en) + `<div id="ecoles">` + cs.map(c => { const l = g[c] || [];
       return `<section data-p="${c}"><h2 id="${c}">${esc(PAYS[c][+en])} (<span data-n>${l.length + (P[c] ? P[c].liste.length : 0)}</span>)</h2>${l.length ? `<ul class="cp">${l.map(complete).join('')}</ul>` : ''}${prives(c)}</section>`; }).join('') + `</div>${SCRIPT_ECOLES(en)}`;
   },

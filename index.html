@@ -4106,12 +4106,12 @@ const mapEcole = x => {
 ECOLES.length = 0;
 /* Écoles : chargées à part (data/ecoles.json une fois hébergé, sinon data/ecoles-data.js), pour alléger la page. */
 /* Nombres affichés pendant le chargement, avant l'arrivée des listes à jour. Le navigateur garde ensuite les derniers nombres vus. */
-let CPT = {suivies: 119, bourses: 135, ecoles: 1156, concours: 140}, dataOk = false;
+let CPT = {suivies: 119, bourses: 135, ecoles: 2339, concours: 140}, dataOk = false;
 try { const c = JSON.parse(localStorage.getItem('syx-compte') || 'null'); if (c && Date.now() - c.le < 2592e5) CPT = Object.assign(CPT, c.n); } catch (e) {}
 /* Nombre d'écoles : compté par le site dans les fichiers publiés (functions/data/compte.json.js), sans attendre tout l'annuaire. */
 let ECOLES_N = CPT.ecoles;
 const MINI = [], nbEcoles = () => ECOLES.length ? ECOLES.length + MINI.length : ECOLES_N;
-const mapMini = (c, d, [n, s, v, t, doms]) => ({mini: 1, n: [n + (s && s !== n ? ' (' + s + ')' : ''), n + (s && s !== n ? ' (' + s + ')' : '')], l: [v + ', ' + paysName(c)[0], v + ', ' + paysName(c)[1]], t: ['Établissement privé autorisé par le ministère', 'Private institution authorised by the ministry'], u: t === 'g' && d.g || d.u, pays: c, type: 'prive', doms, adm: ['dossier'], ville: v, vs: v.split(', '), ti: d.titre, le: d.le, f: {}});
+const mapMini = (c, d, [n, s, v, t, doms]) => { const nom = n + (s && s !== n ? ' (' + s + ')' : ''), lieu = (x, i) => (x ? x + ', ' : '') + paysName(c)[i], ve = v.replace(/^Région (?:du |de la |de l'|des )(.+) \(chef-lieu (.+)\)$/, '$1 region (main town $2)'); return {mini: 1, n: [nom, nom], l: [lieu(v, 0), lieu(ve, 1)], t: d.t, u: t === 'g' && d.g || d.u, pays: c, type: 'prive', doms, adm: ['dossier'], ville: v, vs: v ? v.split(', ') : [], ti: d.titre, le: d.le, f: {}}; };
 const nbSuivies = () => dataOk ? BOURSES.filter(b => !b.closed).length : CPT.suivies, nbBourses = () => dataOk ? BOURSES.length : CPT.bourses, nbConcours = () => dataOk ? CONCOURS.length : CPT.concours;
 const gardeCompte = () => { try { if (dataOk) CPT = {suivies: nbSuivies(), bourses: BOURSES.length, ecoles: nbEcoles(), concours: CONCOURS.length}; localStorage.setItem('syx-compte', JSON.stringify({le: Date.now(), n: CPT})); } catch (e) {} };
 let ecState = 0, ecTimer = 0;
@@ -4866,7 +4866,7 @@ const ecRow = e => { const en = lang === 'en', n = T(e.n), u = e.ladm || e.u, h 
   const go = EC_SRC.test(h) ? (en ? 'See the source page' : 'Voir la page source') : EC_MIN.test(h) ? (en ? 'Ministry page' : 'Page du ministère') : e.ladm ? (en ? 'See admissions' : 'Voir les admissions') : (en ? 'Visit website' : 'Voir le site');
   return `<li class="row rb ec">${lgBox(e.logo, 'school')}<div><h3>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>` : esc(n)}</h3><div class="rb-l">${flagsIn(T(e.l))}<span>${esc(T(e.l))}</span></div><p>${esc(T(e.pres || e.t))}</p><div class="rb-t">${[T(ETYPES[e.type] || ETYPES.intl), ...e.adm.map(a => T(EADM[a]))].map(x => `<span>${esc(x)}</span>`).join('')}</div><div class="rb-f">${fiabTag(e)}${staleTag(e.dy, e.dr)}</div>${ecEntree(e)}${ficheHtml(e)}</div><div class="rb-a">${u ? `<a class="rb-go" href="${esc(u)}" target="_blank" rel="noopener">${go} <span aria-hidden="true">↗</span></a>` : ''}${wa}${favBtn(n, u, 'ecoles')}${appBtn(n, u, 'ecoles')}${menu}</div></li>`; };
 /* version courte : écoles privées des listes officielles */
-const miniRow = e => { const en = lang === 'en', n = T(e.n), q = 'https://www.google.com/search?q=' + encodeURIComponent(e.n[0] + ' ' + e.ville + ' ' + paysName(e.pays)[0]), [wa, menu] = shareLinks(n, 'ecoles');
+const miniRow = e => { const en = lang === 'en', n = T(e.n), q = 'https://www.google.com/search?q=' + encodeURIComponent(e.n[0] + ' ' + e.ville.replace(/^Région.*chef-lieu.*$/, '') + ' ' + paysName(e.pays)[0]), [wa, menu] = shareLinks(n, 'ecoles');
   return `<li class="row rb nolg ec mini"><div><h3>${esc(n)}</h3><div class="rb-l">${flagsIn(T(e.l))}<span>${esc(T(e.l))}</span></div><p>${esc(T(e.t))}</p><p class="fsrc"><b>${en ? 'Source' : 'Source'}</b> <a href="${esc(e.u)}" target="_blank" rel="noopener">${esc(T(e.ti))}</a></p></div><div class="rb-a"><a class="rb-go" href="${esc(q)}" target="_blank" rel="noopener">${en ? 'Find its website' : 'Chercher son site'} <span aria-hidden="true">↗</span></a>${wa}${menu}</div></li>`; };
 const sRow = e => e.mini ? miniRow(e) : ecRow(e);
 let eOnly = null;
