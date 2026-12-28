@@ -4249,6 +4249,32 @@
    "cloturee": false,
    "mois_ouverture": 0,
    "mois_cloture": 1
+  },
+  {
+   "nom": "Bourses de recherche ARUA pour jeunes chercheurs africains 2027",
+   "logo": "",
+   "destination_fr": "Centres d'excellence ARUA en Afrique, hors du pays d'origine",
+   "destination_en": "ARUA centres of excellence in Africa, outside the home country",
+   "niveaux": [
+    "Doctorat"
+   ],
+   "public_fr": "Titulaires d'un doctorat, de nationalité africaine, âgés de 35 ans au plus",
+   "public_en": "PhD holders of African nationality, aged 35 or under",
+   "texte_fr": "L'Alliance des universités de recherche africaines (ARUA), avec la Fondation Mastercard, offre 40 bourses de recherche de six mois de mai ou juin à octobre ou novembre 2027, dans un centre d'excellence situé hors du pays du candidat. Au moins 70 % des bourses iront à des femmes, et le dossier comprend une note de projet, deux écrits et deux référents. Le montant versé n'est pas précisé sur la page officielle.",
+   "texte_en": "The African Research Universities Alliance (ARUA), with the Mastercard Foundation, offers 40 six-month research fellowships from May or June to October or November 2027, at a centre of excellence outside the applicant's home country. At least 70% of the fellowships will go to women, and the application includes a concept note, two writing samples and two referees. The amount paid is not stated on the official page.",
+   "lien": "https://arua.org/early-career-research-fellowships/",
+   "periode_fr": "Jusqu'au 15 février 2027",
+   "periode_en": "Until 15 February 2027",
+   "domaines": [
+    "*"
+   ],
+   "financement": "v",
+   "pays_eligibles": [],
+   "date_limite": "2027-02-15",
+   "lien_date_limite": "https://arua.org/early-career-research-fellowships/",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 2
   }
  ]
 }
