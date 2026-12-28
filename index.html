@@ -1753,6 +1753,42 @@ mark.sx-m{background:#fbe3a8;color:inherit;border-radius:3px;padding:0 .14em;box
 .nvb{position:absolute;top:4px;left:0;z-index:2;width:38px;height:38px;border:0;border-radius:50%;background:#DDA52B;color:#12332a;font:700 24px/1 var(--disp);cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25)}
 .nvb.nvd{left:auto;right:0}.nvb[hidden]{display:none}
 .nvb:focus-visible{outline:3px solid #12332a;outline-offset:2px}
+
+/* Menu du haut rangé en groupes */
+#nav{overflow:visible;flex-wrap:wrap;gap:0 6px}
+.navw .nvb{display:none}
+.ng{position:relative;display:flex;align-items:stretch}
+.ng>a{padding-right:4px}
+.ngb{display:flex;align-items:center;gap:7px;min-width:30px;min-height:44px;padding:11px 9px 9px 5px;border:0;border-bottom:3px solid transparent;background:none;color:#33415a;font-family:inherit;font-size:15px;font-weight:600;line-height:1.5;cursor:pointer}
+.ngb svg{transition:transform .2s ease}
+.ngt{padding-left:10px}
+.ngb:hover{color:#102653}
+.ngb:focus-visible,#nav a:focus-visible{outline:3px solid #102653;outline-offset:-3px;border-radius:6px}
+.ng.ouv .ngb svg{transform:rotate(180deg)}
+.ng.ici>a,.ng.ici>.ngt{color:#102653;border-bottom-color:#102653}
+.ngp{position:absolute;top:100%;left:0;z-index:20;min-width:250px;padding:8px;background:#fff;border:1px solid #dfe6f0;border-radius:12px;box-shadow:0 18px 40px -16px rgba(16,38,83,.4);display:grid;visibility:hidden;opacity:0;transform:translateY(-4px);transition:opacity .15s ease,transform .15s ease,visibility .15s}
+.ng.ouv .ngp{visibility:visible;opacity:1;transform:none}
+#nav .ngp a{padding:10px 12px;min-height:42px;border:0;border-radius:8px;white-space:nowrap}
+#nav .ngp a:hover,#nav .ngp a[aria-current=page]{background:#eef3fb;color:#102653}
+.ng[data-ng=apropos] .ngp{grid-template-columns:auto auto;width:max-content}
+@media(max-width:1100px){#nav a,.ngb{font-size:14.5px}#nav>a,.ng>a,.ngt{padding-left:7px}#nav{gap:0 2px}}
+@media(prefers-reduced-motion:reduce){.ngp,.ngb svg{transition:none}}
+details.dr-g{border-bottom:1px solid #edf1f6}
+details.dr-g summary{display:flex;align-items:center;justify-content:space-between;min-height:50px;color:var(--navy);font-weight:700;font-size:17px;cursor:pointer;list-style:none}
+details.dr-g summary::-webkit-details-marker{display:none}
+details.dr-g summary::after{content:"";width:9px;height:9px;margin-right:4px;border:solid #5b6b85;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);transition:transform .2s}
+details.dr-g[open] summary::after{transform:rotate(-135deg)}
+details.dr-g a{padding-left:14px;min-height:44px;font-size:15.5px}
+details.dr-g a:last-child{border-bottom:0}
+div.dr-g>a{min-height:50px;font-weight:700;font-size:17px}
+/* Le test : ouvertes d'abord, à préparer ensuite */
+.el-d{margin:14px 0 6px;font-weight:650;color:#33415a}
+/* Première visite : une petite bande, qui ne cache pas la page */
+.tour-inv{z-index:150;display:flex;align-items:center;gap:10px;max-width:none;padding:8px 8px 8px 16px;border-top-width:3px}
+.tour-inv p{margin:0;font-size:15px;line-height:1.25}.tour-inv div{flex-wrap:nowrap;gap:4px}.tour-inv .ti-l,.tour-inv .lnk{display:none}
+.tour-inv .btn{min-height:42px;padding:0 14px;font-size:14.5px;white-space:nowrap}
+.tour-inv .ti-x{display:block;width:42px;height:42px;border:0;background:none;color:#102653;font-size:24px;line-height:1;cursor:pointer}
+@media(max-width:760px){.tour-inv p{flex:1}}
 .el-g{margin:26px 0 8px;font-size:1.15rem}
 
 /* À propos : problème, réponse et quatre publics */
@@ -2533,7 +2569,7 @@ body.lite .mos svg>*{animation:none!important}
 </section>
 <!-- ================= ELIGIBILITE ================= -->
 <section class="view" id="v-eligibilite">
- <div class="w pagehead haspic"><div class="phtxt"><p class="kick"><span class="fr">Outil</span><span class="en">Tool</span></p><h1><span class="fr">À quoi ai-je droit ?</span><span class="en">What can I apply for?</span></h1><p class="dek"><span class="fr">Répondez à cinq questions. Nous comparons votre profil à chaque bourse et à chaque programme du site, puis nous vous disons ce qui manque lorsqu'une opportunité n'est pas encore à votre portée. Rien n'est enregistré ni envoyé.</span><span class="en">Answer five questions. We compare your profile with every scholarship and programme on the site, then tell you what is missing when an opportunity is not yet within reach. Nothing is stored or sent.</span></p></div><figure class="pimg"><img data-img="eligibilite" src="img/groupe-ordinateur-720.webp" srcset="img/groupe-ordinateur-720.webp 720w, img/groupe-ordinateur-1200.webp 1200w" sizes="(max-width:820px) 100vw, 50vw" width="1200" height="675" alt="Un groupe d'étudiants consulte des opportunités sur un ordinateur portable" loading="lazy" decoding="async"></figure></div>
+ <div class="w pagehead haspic"><div class="phtxt"><p class="kick"><span class="fr">Outil</span><span class="en">Tool</span></p><h1><span class="fr">À quoi ai-je droit ?</span><span class="en">What can I apply for?</span></h1><p class="dek"><span class="fr">Répondez à cinq questions. Nous comparons votre profil à chaque bourse et à chaque programme du site, puis nous vous disons ce qui manque lorsqu'une opportunité n'est pas encore à votre portée. Vos réponses restent sur votre appareil. Si vous posez ensuite une question à l'assistant IA, votre résultat y est joint pour qu'il vous réponde mieux.</span><span class="en">Answer five questions. We compare your profile with every scholarship and programme on the site, then tell you what is missing when an opportunity is not yet within reach. Your answers stay on your device. If you then ask the AI assistant a question, your result is included so that it can answer you better.</span></p></div><figure class="pimg"><img data-img="eligibilite" src="img/groupe-ordinateur-720.webp" srcset="img/groupe-ordinateur-720.webp 720w, img/groupe-ordinateur-1200.webp 1200w" sizes="(max-width:820px) 100vw, 50vw" width="1200" height="675" alt="Un groupe d'étudiants consulte des opportunités sur un ordinateur portable" loading="lazy" decoding="async"></figure></div>
  <div class="w sec page">
   <aside class="tool">
    <form class="alf" id="elf">
@@ -2589,8 +2625,8 @@ body.lite .mos svg>*{animation:none!important}
   <ol class="en"><li><b>The source is official.</b> We open the organisation's own page, never a blog or messaging group that copies it.</li><li><b>The link goes to the right page.</b> Every button leads straight to the page holding the information, not to a homepage where you would still have to search.</li><li><b>Conditions and dates are re-read.</b> We only publish a deadline if it appears on the official page, and a past date is marked as such.</li><li><b>What could not be checked is stated clearly.</b> When a calendar is not yet published, we show the usual period and say so.</li></ol>
   <p class="fr">Le contenu est relu deux fois par semaine, le lundi et le jeudi, et la date de la dernière mise à jour figure en bas de chaque page.</p><p class="en">Content is reviewed twice a week, on Monday and Thursday, and the date of the last update appears at the bottom of every page.</p>
   <h2><span class="fr">Ce que nous ne ferons jamais</span><span class="en">What we will never do</span></h2>
-  <p class="fr">L'accès aux informations du site est gratuit. Certains services facultatifs, comme l'accompagnement Premium, sont payants. Nous ne promettons ni bourse ni visa. Aucune opportunité n'est mise en avant contre paiement.</p>
-  <p class="en">Access to the site's information is free. Some optional services, such as Premium support, are paid. We promise neither scholarships nor visas. No opportunity is promoted in exchange for payment.</p>
+  <p class="fr">L'accès aux informations du site est gratuit. Certains services facultatifs, comme l'accompagnement Premium, sont payants. Nous ne promettons ni bourse ni visa. Une organisation peut payer un encart : il porte toujours la mention « Sponsorisé » et ne change jamais l'ordre ni le contenu des fiches.</p>
+  <p class="en">Access to the site's information is free. Some optional services, such as Premium support, are paid. We promise neither scholarships nor visas. An organisation can pay for a featured slot: it is always marked “Sponsored” and never changes the order or content of the listings.</p>
   <h2><span class="fr">Ligne éditoriale</span><span class="en">Editorial policy</span></h2>
   <p class="fr">Nous retenons en priorité les programmes gratuits à la candidature, ouverts aux Africains et utiles aux jeunes qui ont peu accès à l'information, dans tous les pays d'Afrique, qu'ils soient anglophones, arabophones, francophones ou lusophones. Les textes sont écrits par nos soins, en français et en anglais, pour expliquer simplement à qui s'adresse chaque opportunité et ce qu'elle apporte. Nous corrigeons toute erreur dès qu'elle nous est signalée.</p>
   <p class="en">We prioritise programmes that are free to apply for, open to Africans and useful to young people with little access to information, in every African country, whether English-, Arabic-, French- or Portuguese-speaking. Texts are written by us, in French and English, to explain simply who each opportunity is for and what it offers. We correct any error as soon as it is reported.</p>
@@ -2602,10 +2638,10 @@ body.lite .mos svg>*{animation:none!important}
 <section class="view" id="v-confidentialite">
  <div class="w pagehead"><p class="kick"><span class="fr">Informations légales</span><span class="en">Legal information</span></p><h1><span class="fr">Confidentialité</span><span class="en">Privacy</span></h1></div>
  <div class="w sec prose">
-  <p class="fr">Le site se consulte sans compte et sans inscription. Sans compte, nous ne collectons aucune donnée personnelle, et la mesure de fréquentation décrite plus bas est anonyme. Nous ne vendons ni ne partageons jamais vos données.</p><p class="en">The site can be used without an account or registration. Without an account, we collect no personal data, and the visit measurement described below is anonymous. We never sell or share your data.</p>
+  <p class="fr">Le site se consulte sans compte et sans inscription. Sans compte, nous ne recevons que ce que vous écrivez vous-même dans un formulaire, comme les alertes ou Premium. La mesure de fréquentation décrite plus bas est anonyme. Nous ne vendons ni ne partageons jamais vos données.</p><p class="en">The site can be used without an account or registration. Without an account, we only receive what you write yourself in a form, such as alerts or Premium. The visit measurement described below is anonymous. We never sell or share your data.</p>
   <h2><span class="fr">Ce qui reste sur votre appareil</span><span class="en">What stays on your device</span></h2>
-  <p class="fr">Certaines informations sont gardées dans la mémoire de votre navigateur, et seulement là, pour vous éviter de les ressaisir. Il s'agit de votre langue et de votre pays, de vos favoris, de vos candidatures suivies et des étapes cochées, de votre plan d'action, du résultat du questionnaire « À quoi ai-je droit ? » et du profil que vous remplissez pour l'assistant. Rien de tout cela n'arrive chez nous, et vous pouvez tout effacer d'un clic avec le bouton ci-dessous.</p>
-  <p class="en">Some information is kept in your browser's storage, and only there, so you do not have to enter it again. This covers your language and country, your favourites, the applications you track and the steps you tick, your action plan, the result of the "What can I apply for?" questionnaire and the profile you fill in for the assistant. None of it reaches us, and you can erase it all in one click with the button below.</p>
+  <p class="fr">Certaines informations sont gardées dans la mémoire de votre navigateur, et seulement là, pour vous éviter de les ressaisir. Il s'agit de votre langue et de votre pays, de vos favoris, de vos candidatures suivies et des étapes cochées, de votre plan d'action, du résultat du questionnaire « À quoi ai-je droit ? » et du profil que vous remplissez pour l'assistant. Rien de tout cela n'arrive chez nous, sauf si vous vous connectez à « Mon espace », qui retrouve vos favoris, vos candidatures et vos alertes sur tous vos appareils, ou si vous interrogez l'assistant IA (voir plus bas). Vous pouvez tout effacer d'un clic avec le bouton ci-dessous.</p>
+  <p class="en">Some information is kept in your browser's storage, and only there, so you do not have to enter it again. This covers your language and country, your favourites, the applications you track and the steps you tick, your action plan, the result of the "What can I apply for?" questionnaire and the profile you fill in for the assistant. None of it reaches us, unless you sign in to “My space”, which keeps your favourites, applications and alerts on all your devices, or ask the AI assistant a question (see below). You can erase it all in one click with the button below.</p>
   <p><button type="button" class="cp" id="wipe"><span class="fr">Effacer toutes mes données sur cet appareil</span><span class="en">Erase all my data on this device</span></button> <span class="muted" id="wipe-st" aria-live="polite"></span></p>
   <h2><span class="fr">Votre compte</span><span class="en">Your account</span></h2>
   <p class="fr">Le compte est facultatif. Si vous en créez un, nous gardons seulement votre adresse e-mail, votre numéro de téléphone, votre prénom, votre nom, votre pays, votre ville, votre catégorie (élève, étudiant, jeune diplômé…), votre sexe si vous choisissez de l'indiquer, l'ambassadeur qui vous a invité, et les jours où vous êtes venu. Le sexe est facultatif : il sert seulement à vous écrire « Madame » ou « Monsieur » dans nos messages, et vous pouvez le retirer à tout moment dans Mon profil. Le numéro sert à vous connecter ; il n'est ni affiché ni partagé. Votre mot de passe n'est jamais gardé en clair : nous n'en conservons qu'une empreinte chiffrée, que personne ne peut relire, pas même nous. Un code vous est envoyé par e-mail à la création du compte, puis seulement si vous oubliez votre mot de passe. Un ambassadeur ne voit de vous que votre prénom, l'initiale de votre nom, votre catégorie et votre pays. Vous pouvez supprimer votre compte et toutes ces données à tout moment depuis « Mon espace ».</p>
@@ -2616,6 +2652,9 @@ body.lite .mos svg>*{animation:none!important}
   <h2><span class="fr">Formulaires et messages</span><span class="en">Forms and messages</span></h2>
   <p class="fr">Les autres formulaires, comme le contact, ouvrent simplement votre messagerie avec un message prérempli. Rien ne part sans que vous appuyiez vous-même sur « envoyer », et votre message n'est utilisé que pour vous répondre ou vous envoyer les alertes demandées. Les formulaires de la page Participer (avis, témoignage, opportunité, candidature de mentor) nous parviennent directement. Nous gardons ce que vous y écrivez pour l'étudier et vous répondre. Un avis ou un témoignage n'est publié qu'avec votre accord. Votre e-mail et votre numéro ne sont jamais publiés, et la candidature d'un mentor reste privée. Pour faire effacer un envoi, écrivez à contact@syxafrica.com.</p>
   <p class="en">The other forms, such as contact, simply open your email app with a pre-filled message. Nothing is sent until you press "send" yourself, and your message is used only to reply to you or send the alerts you asked for. The forms on the Get involved page (opinion, story, opportunity, mentor application) reach us directly. We keep what you write in order to study it and reply to you. An opinion or story is published only with your consent. Your email and phone number are never published, and a mentor's application stays private. To have something you sent erased, write to contact@syxafrica.com.</p>
+  <h2><span class="fr">Alertes et Premium</span><span class="en">Alerts and Premium</span></h2>
+  <p class="fr">Pour les alertes, nous gardons votre nom, votre adresse e-mail, votre pays, votre niveau et les sujets choisis. Ils servent seulement à choisir et à envoyer vos alertes, et chaque e-mail contient un lien pour vous désinscrire, ce qui efface votre inscription. Pour la préinscription Premium, nous gardons votre nom, votre numéro WhatsApp, votre adresse e-mail, votre pays, la formule choisie et votre message. Ils servent seulement à vous écrire à l'ouverture et à suivre votre abonnement. Ces données ne sont ni vendues ni publiées. Elles sont hébergées chez Cloudflare, et les e-mails partent par le service Brevo. Pour les faire effacer, écrivez à contact@syxafrica.com ; si vous supprimez votre compte, celles liées à la même adresse e-mail partent avec lui.</p>
+  <p class="en">For alerts, we keep your name, e-mail address, country, level and chosen topics. They are used only to select and send your alerts, and every e-mail contains an unsubscribe link, which erases your registration. For Premium pre-registration, we keep your name, WhatsApp number, e-mail address, country, chosen plan and message. They are used only to write to you when it opens and to manage your subscription. This data is neither sold nor published. It is hosted by Cloudflare, and e-mails are sent through the Brevo service. To have it erased, write to contact@syxafrica.com; if you delete your account, the data linked to the same e-mail address goes with it.</p>
   <h2><span class="fr">Assistant IA</span><span class="en">AI assistant</span></h2>
   <p class="fr">Quand vous posez une question à l'assistant, elle est transmise à un service d'intelligence artificielle pour produire la réponse, avec la conversation en cours. Pour personnaliser ses conseils, l'assistant y joint aussi votre profil, le résultat de votre questionnaire et le nom de vos favoris et candidatures suivies, s'ils existent. Il n'y joint jamais votre nom ni votre adresse e-mail. N'y écrivez pas d'informations sensibles comme un numéro de passeport ou un mot de passe. L'assistant peut se tromper : vérifiez toujours une date, un montant ou une condition sur le site officiel avant d'agir.</p>
   <p class="en">When you ask the assistant a question, it is sent to an artificial intelligence service to produce the answer, together with the current conversation. To tailor its advice, the assistant also includes your profile, your questionnaire result and the names of your favourites and tracked applications, if any. It never includes your name or e-mail address. Do not write sensitive information such as a passport number or password. The assistant can make mistakes: always check a date, an amount or a condition on the official website before acting.</p>
@@ -5294,8 +5333,12 @@ const elResult = () => {
   const cn = T(paysName(P.pays));
   const en = lang === 'en';
   const k = en ? 1 : 0;
-  const withDl = ok.filter(b => b.dl && daysLeft(b.dl) >= 0).sort((a, b) => a.dl.localeCompare(b.dl)), prio = [...ok.filter(cible), ...ok.filter(b => !cible(b))];
-  const top = [...withDl.filter(cible), ...withDl.filter(b => !cible(b)), ...prio.filter(b => !b.dl)].slice(0, 5);
+  // Ouvertes : l'appel a commencé et sa date limite est connue. Le reste est à préparer.
+  const ouv = ok.filter(bOuv), prep = ok.filter(b => !bOuv(b));
+  const parDom = l => { const a = l.filter(cible), b = l.filter(x => !cible(x)), ul = x => `<ul class="list">${x.map(bRow).join('')}</ul>`; if (P.dom === 'Tous' || !a.length) return ul(l);
+    return `<p class="el-d">${en ? `For your field: ${esc(T(DOMS[P.dom]))} (${a.length})` : `Pour votre domaine : ${esc(T(DOMS[P.dom]))} (${a.length})`}</p>${ul(a)}${b.length ? `<p class="el-d">${en ? `Open to all fields, including yours (${b.length})` : `Pour tous les domaines, dont le vôtre (${b.length})`}</p>${ul(b)}` : ''}`; };
+  const withDl = ok.filter(b => b.dl && daysLeft(b.dl) >= 0).sort((a, b) => a.dl.localeCompare(b.dl));
+  const top = [...withDl.filter(b => bOuv(b) && cible(b)), ...withDl.filter(b => bOuv(b) && !cible(b))].slice(0, 5);
   const cal = withDl.filter(b => daysLeft(b.dl) <= 180);
   const gtxt = near.map(([, g]) => g[0]);
   const grow = [];
@@ -5319,7 +5362,9 @@ const elResult = () => {
    <div class="ctas"><button type="button" class="btn" id="plan-pdf">${en ? 'Download my plan (PDF)' : 'Télécharger mon plan (PDF)'}</button><a class="btn ghost" href="#favoris">${en ? 'My saved items' : 'Mes favoris'}</a></div><p class="muted sm" id="plan-msg" aria-live="polite"></p>
    <p class="note sm">${en ? 'Your plan, ticks and saved items stay on this device and browser only. They are lost if you clear your browser data or change phone. Download the PDF to keep a copy; syncing will come with accounts.' : 'Votre plan, vos coches et vos favoris restent sur cet appareil et ce navigateur seulement. Ils disparaissent si vous effacez les données du navigateur ou changez de téléphone. Téléchargez le PDF pour en garder une copie ; la synchronisation viendra avec les comptes.'}</p></section>`;
   $('#el-out').innerHTML =
-    `<h2>${en ? `${ok.length} scholarships match your profile` : `${ok.length} bourses correspondent à votre profil`}</h2><p class="muted">${en ? 'Open scholarships whose country, level, field, age and experience conditions you meet, as far as we know them.' : 'Bourses ouvertes dont vous remplissez les conditions de pays, de niveau, de domaine, d’âge et d’expérience, telles que nous les connaissons.'}</p>${P.dom === 'Tous' || !ok.length ? `<ul class="list">${ok.map(bRow).join('') || `<li class="row"><p>${T(UI2.rnone)}</p></li>`}</ul>` : (() => { const a = ok.filter(cible), b = ok.filter(x => !cible(x)), dn = esc(T(DOMS[P.dom])); return `<h3 class="el-g">${en ? `For your field: ${dn} (${a.length})` : `Pour votre domaine : ${dn} (${a.length})`}</h3>${a.length ? `<ul class="list">${a.map(bRow).join('')}</ul>` : `<p class="muted">${en ? 'No scholarship reserved for this field is open to your profile right now. Those below accept every field, including yours.' : 'Aucune bourse réservée à ce domaine n’est ouverte à votre profil en ce moment. Celles qui suivent acceptent tous les domaines, dont le vôtre.'}</p>`}${b.length ? `<h3 class="el-g">${en ? `Open to all fields, including yours (${b.length})` : `Ouvertes à tous les domaines, dont le vôtre (${b.length})`}</h3><ul class="list">${b.map(bRow).join('')}</ul>` : ''}`; })()}` +
+    `<h2>${en ? `${ok.length} scholarship${ok.length === 1 ? '' : 's'} match${ok.length === 1 ? 'es' : ''} your profile` : `${ok.length} bourse${ok.length > 1 ? 's' : ''} correspond${ok.length > 1 ? 'ent' : ''} à votre profil`}</h2><p class="muted">${en ? `You meet the country, level, field, age and experience conditions, as far as we know them. <b>${ouv.length} can be applied for now</b>, ${prep.length} are to be prepared.` : `Vous remplissez les conditions de pays, de niveau, de domaine, d’âge et d’expérience, telles que nous les connaissons. <b>${ouv.length} ${ouv.length > 1 ? 'sont ouvertes' : 'est ouverte'} maintenant</b>, ${prep.length} ${prep.length > 1 ? 'sont' : 'est'} à préparer.`}</p>
+    <h3 class="el-g">${en ? `Open now (${ouv.length})` : `Ouvertes maintenant (${ouv.length})`}</h3>${ouv.length ? parDom(ouv) : `<p class="muted">${en ? 'None is open for your profile today. Use the time to prepare the ones below.' : 'Aucune n’est ouverte pour votre profil aujourd’hui. Profitez-en pour préparer celles qui suivent.'}</p>`}
+    ${prep.length ? `<h3 class="el-g">${en ? `To prepare (${prep.length})` : `À préparer (${prep.length})`}</h3><p class="muted">${en ? 'You cannot apply yet: the call has not opened, or its dates are not published. Get your documents ready now.' : 'Vous ne pouvez pas encore postuler : l’appel n’est pas ouvert, ou ses dates ne sont pas publiées. Préparez déjà vos documents.'}</p>${parDom(prep)}` : ''}` +
     (near.length ? `<h2 style="margin-top:40px">${en ? 'Almost within reach' : 'Presque à votre portée'}</h2><p class="muted">${en ? 'One condition is missing for each of these. Knowing it lets you prepare for next year.' : 'Il manque une seule condition pour chacune. La connaître permet de se préparer pour l’année suivante.'}</p><ul class="list">${near.map(([b, g]) => bRow(b).replace('<div><h3>', `<div><p class="gap"><b>${en ? 'What is missing.' : 'Ce qui manque.'}</b> ${esc(T(g))}</p>${closer(g)}<h3>`)).join('')}</ul>` : '') +
     `<h2 style="margin-top:40px">${en ? 'Fellowships, grants and challenges for your age' : 'Fellowships, subventions et défis pour votre âge'}</h2><ul class="list">${fel.map(([g, [n, l, t, u]]) => row({ic: g.ic, cat: T(l), title: T(n), fr: Array.isArray(n) ? n[0] : n, url: u && u[0] !== '#' ? u : '', desc: T(t), more: u && u[0] === '#' ? `<a class="go" href="${u}">${pname(u.slice(1))} →</a>` : ''})).join('')}</ul>` +
     planHtml + `<h2 style="margin-top:40px">${en ? 'Your next steps' : 'Vos prochaines étapes'}</h2><ul class="lk nx"><li><a href="#pays" data-cp="${P.pays}">${en ? 'Everything we have for ' + cn : 'Tout ce que nous avons pour ' + cn} →</a></li><li><a href="#formations">${en ? 'Free courses with a certificate' : 'Formations gratuites avec certificat'} →</a></li><li><a href="#emplois">${en ? 'Internships and jobs' : 'Stages et emplois'} →</a></li><li><a href="#etranger">${en ? 'Visa and study-abroad steps' : 'Les étapes du visa et du départ'} →</a></li><li><a href="#alertes">${en ? 'Get new opportunities by email' : 'Recevoir les nouvelles opportunités par e-mail'} →</a></li></ul>` +
@@ -5533,12 +5578,44 @@ const majAuto = () => {
   MAJ[0] = d.toLocaleDateString('fr-FR', o); MAJ[1] = d.toLocaleDateString('en-GB', o);
 };
 
+/* Menu du haut : [clé, nom, page ouverte par le nom, autres pages du groupe]. Toutes les rubriques y sont, rangées par besoin.
+   Sans quatrième élément, c'est un simple lien. Le menu du téléphone utilise les mêmes groupes. */
+const MENU = [
+  ['bourses', ['Bourses', 'Scholarships'], 'bourses', ['fellowships', 'pays', 'etranger', 'gagnants']],
+  ['ecoles', ['Écoles', 'Schools'], 'ecoles', ['filieres', 'concours', 'bachelier', 'calendrier', 'agenda']],
+  ['emplois', ['Emplois', 'Jobs'], 'emplois', ['entreprendre', 'agriculture', 'reseaux', 'organisations']],
+  ['formations', ['Formations', 'Courses'], 'formations', ['guides', 'ressources']],
+  ['outils', ['Outils', 'Tools'], '', ['eligibilite', 'parcours', 'preparer', 'assistant', 'alertes', 'favoris', 'candidatures']],
+  ['actualites', ['Actualités', 'News'], 'actualites'],
+  ['apropos', ['À propos', 'About'], 'apropos', ['verification', 'charte', 'resultats', 'participer', 'ambassadeurs', 'reglement', 'sponsors', 'devenir-sponsor', 'signaler', 'aide', 'contact']],
+  ['premium', ['Premium', 'Premium'], 'premium']
+];
+const drawNav = () => {
+  const lien = (id, nom) => `<a href="#${id}" data-p="${id}">${esc(nom || pname(id))}</a>`, fl = '<svg viewBox="0 0 12 8" width="11" height="8" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  $('#nav').innerHTML = lien('accueil') + MENU.map(([k, t, page, list]) => !list ? lien(page, T(t)) :
+    `<div class="ng" data-ng="${k}">${page ? `${lien(page, T(t))}<button type="button" class="ngb" aria-expanded="false" aria-controls="ng-${k}" aria-label="${esc((lang === 'en' ? 'More in: ' : 'Voir aussi : ') + T(t))}">${fl}</button>` : `<button type="button" class="ngb ngt" aria-expanded="false" aria-controls="ng-${k}">${esc(T(t))} ${fl}</button>`}<div class="ngp" id="ng-${k}">${list.filter(id => document.getElementById('v-' + id)).map(id => lien(id)).join('')}</div></div>`).join('');
+  navIci();
+};
+/* Page affichée : son lien est marqué, et le groupe qui la contient aussi */
+const navIci = () => { const h = (location.hash.slice(1) || 'accueil').split('?')[0];
+  document.querySelectorAll('#nav a').forEach(a => { if (a.dataset.p === h) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  document.querySelectorAll('#nav .ng').forEach(g => g.classList.toggle('ici', !!g.querySelector('.ngp a[aria-current]'))); };
+{ const n = $('#nav'), ferme = sauf => n.querySelectorAll('.ng.ouv').forEach(g => { if (g === sauf) return; g.classList.remove('ouv'); g.querySelector('.ngb').setAttribute('aria-expanded', 'false'); });
+  const ouvre = g => { ferme(g); g.classList.add('ouv'); g.querySelector('.ngb').setAttribute('aria-expanded', 'true'); const p = g.querySelector('.ngp'); p.style.left = ''; const d = p.getBoundingClientRect().right - document.documentElement.clientWidth + 12; if (d > 0) p.style.left = -d + 'px'; };
+  let tm;
+  n.addEventListener('click', e => { const b = e.target.closest('.ngb'); if (b) { const g = b.parentNode; if (g.classList.contains('ouv') && !(g.dataset.survol && Date.now() - g.dataset.survol < 400)) ferme(); else ouvre(g); return; } if (e.target.closest('a')) ferme(); });
+  // À la souris, le groupe s'ouvre au passage ; au doigt, il faut toucher la flèche
+  n.addEventListener('pointerover', e => { if (e.pointerType !== 'mouse') return; clearTimeout(tm); const g = e.target.closest('.ng'); if (g && !g.classList.contains('ouv')) { g.dataset.survol = Date.now(); ouvre(g); } else if (!g) ferme(); });
+  n.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') tm = setTimeout(() => ferme(), 250); });
+  n.addEventListener('focusout', e => { if (e.relatedTarget && !e.relatedTarget.closest('.ng.ouv')) ferme(); });
+  document.addEventListener('keydown', e => { const o = n.querySelector('.ng.ouv'); if (e.key === 'Escape' && o) { const b = o.querySelector('.ngb'), dedans = o.contains(document.activeElement); ferme(); if (dedans) b.focus(); } });
+  document.addEventListener('pointerdown', e => { if (!e.target.closest('#nav')) ferme(); }); }
 const render = () => {
   try { majAuto(); } catch (e) {}
   document.documentElement.lang = lang;
   try { sortPays(); } catch (e) {}
   document.body.classList.toggle('L-en', lang === 'en');
-  $('#nav').innerHTML = PAGES.map(([id, t]) => `<a href="#${id}" data-p="${id}">${esc(T(t))}</a>`).join('');
+  drawNav();
   drawFoot(); try { drawTiers(); } catch (e) {} try { drawAP(); } catch (e) {} if (typeof drawTick === 'function' && $('#tick-tr')) try { drawTick(); } catch (e) {} try { drawHero(); } catch (e) {} try { drawCarte(); } catch (e) {} try { drawFav(); } catch (e) {} try { drawPrep(); drawTraj(false); } catch (e) {} try { drawResults(); } catch (e) {} try { drawApps(); } catch (e) {} try { drawGagnants(); } catch (e) {}
   { const en = lang === 'en', nf = FORMATIONS.length, ne = (ECOLES.length || ECOLES_N); $('#ab-figs').innerHTML = [[nbSuivies(), en ? 'scholarships listed with their source' : 'bourses avec leur source'], [nf, en ? 'free courses' : 'formations gratuites'], [ne, en ? 'schools and universities' : 'écoles et universités'], [PAYS.length - 1, en ? 'African countries covered' : 'pays africains couverts'], ['100 %', en ? 'of the information open to all' : 'des informations ouvertes à tous']].map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join(''); }
   $('#maj').textContent = T(MAJ);
@@ -5560,7 +5637,7 @@ const render = () => {
   $('#nsec').innerHTML = secs.map(k => `<button type="button" class="fb" aria-pressed="${k === nsec}" data-ns="${esc(k)}">${esc(k === 'Tous' ? (lang === 'en' ? 'All' : 'Tout') : NRUB[k][lang === 'en' ? 1 : 0])}</button>`).join('');
   $('#news').innerHTML = newsHTML(); try { drawNewsX(); } catch (e) {}
   $('#cal').innerHTML = `<thead><tr><th>${lang === 'en' ? 'Exam' : 'Concours'}</th><th>${lang === 'en' ? 'Registration' : 'Inscriptions'}</th><th>${lang === 'en' ? 'Exams' : 'Épreuves'}</th><th>${lang === 'en' ? 'Official source' : 'Source officielle'}</th></tr></thead><tbody>${CAL.map(([n, p, ins, ep, u, l]) => `<tr><td><b>${esc(T(n))}</b><span class="muted">${esc(T(p))}</span></td><td>${esc(T(ins))}</td><td>${esc(T(ep))}</td><td><a href="${esc(u)}" target="_blank" rel="noopener">${esc(T(l))} →</a></td></tr>`).join('')}</tbody>`;
-  const soon = BOURSES.filter(b => b.dl && daysLeft(b.dl) >= 0).sort((a, b) => a.dl.localeCompare(b.dl));
+  const soon = BOURSES.filter(b => bOuv(b)).sort((a, b) => a.dl.localeCompare(b.dl));
   $('#soon').innerHTML = soon.map(bRow).join('') || `<li class="row"><p class="muted">${lang === 'en' ? 'No verified deadline in the coming weeks.' : 'Aucune date limite vérifiée dans les semaines à venir.'}</p></li>`; plie($('#soon'), 5, 's');
   $('#news-src').innerHTML = NEWS_SRC.map(g => grp(g, 'news')).join('');
   const keepA = {p: $('#al-pays').value, n: $('#al-niv').value, c: [...document.querySelectorAll('#al-int input:checked')].map(x => x.value)};
@@ -5780,7 +5857,7 @@ function route(top) {
     document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === 'v-ecoles')); document.title = pname('ecoles') + ' · ' + NOM; return; }
   if (!ids.includes(h) || (h === 'recherche' && !gquery)) h = 'accueil';
   document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + h));
-  document.querySelectorAll('#nav a').forEach(a => { if (a.dataset.p === h) { a.setAttribute('aria-current', 'page'); if (a.scrollIntoView) a.scrollIntoView({block: 'nearest', inline: 'center'}); } else a.removeAttribute('aria-current'); });
+  navIci();
   document.title = h === 'accueil' ? NOM : (h === 'recherche' ? T(UI2.rq) + gquery : pname(h)) + ' · ' + NOM;
   syxLog('vue', h);
   if (top !== false) window.scrollTo(0, 0);
@@ -6140,7 +6217,7 @@ const TS = {
   d: ['Tapez un ou deux mots, par exemple « master Canada », « médecine Douala » ou « stage banque », puis appuyez sur Chercher. Le site fouille en même temps les bourses, les écoles, les offres et les guides.', 'Type one or two words, for example "master Canada", "medicine Douala" or "bank internship", then press Search. The site looks through scholarships, schools, offers and guides all at once.'],
   m: ['Touchez « Rechercher » en bas de l’écran, tapez un ou deux mots (par exemple « master Canada » ou « stage banque ») et validez. Le site fouille en même temps les bourses, les écoles, les offres et les guides.', 'Tap "Search" at the bottom of the screen, type one or two words (for example "master Canada" or "bank internship") and confirm. The site looks through scholarships, schools, offers and guides all at once.']},
  menu: {s: ['#nav', '#burger'], t: ['Toutes les rubriques', 'All sections'],
-  d: ['Chaque onglet ouvre une rubrique : Bourses, Écoles, Stages et emplois, Choisir sa filière, Formations gratuites… Faites glisser la barre vers la gauche pour voir les autres.', 'Each tab opens a section: Scholarships, Schools, Internships and jobs, Choose your field, Free courses… Slide the bar to the left to see the others.'],
+  d: ['Chaque nom ouvre une rubrique : Bourses, Écoles, Emplois, Formations… La petite flèche à côté montre les pages qui vont avec. « Outils » réunit le test « À quoi ai-je droit ? », le simulateur et l’assistant.', 'Each name opens a section: Scholarships, Schools, Jobs, Courses… The small arrow next to it shows the related pages. “Tools” brings together “What can I apply for?”, the path simulator and the assistant.'],
   m: ['Touchez ce bouton ☰ pour ouvrir le menu. Vous y trouvez toutes les rubriques, le passage en anglais, le mode léger pour les petites connexions, l’Aide et la visite guidée.', 'Tap this ☰ button to open the menu. It holds every section, the language switch, lite mode for weak connections, Help and this guided tour.']},
  home: {p: 'accueil', s: ['#hs'], t: ['Le moteur de la page d’accueil', 'The home page search'],
   d: ['Écrivez ce que vous cherchez, choisissez votre pays dans la liste, puis touchez Rechercher. Juste en dessous, la page montre les dates limites les plus proches.', 'Write what you are looking for, pick your country in the list, then tap Search. Just below, the page shows the closest deadlines.']},
@@ -6184,7 +6261,7 @@ const TS = {
   d: ['Les entreprises, banques, ONG et organisations qui recrutent, avec leur page carrières. Envoyez une candidature spontanée, même sans offre publiée.', 'Companies, banks, NGOs and organisations that hire, with their careers page. Send an open application, even when no offer is posted.']},
  form: {p: 'formations', s: ['#v-formations aside', '#v-formations .fbtn', '#v-formations .pagehead h1'], t: ['Formations gratuites', 'Free courses'],
   d: ['Apprenez un métier en ligne, gratuitement, souvent avec un certificat. Choisissez un domaine et une langue. Astuce : téléchargez les vidéos en basse qualité sur Wi-Fi.', 'Learn a skill online for free, often with a certificate. Choose a field and a language. Tip: download videos in low quality over Wi-Fi.']},
- 'f-nav': {s: ['#nav a[data-p="filieres"]', '#burger'], t: ['Choisir sa filière', 'Choose your field'],
+ 'f-nav': {s: ['#nav .ng[data-ng="ecoles"]', '#burger'], t: ['Choisir sa filière', 'Choose your field'],
   d: ['Vous ne savez pas encore quoi étudier ? Cette rubrique vous aide à choisir, avec un test d’orientation et une fiche complète pour chaque filière. Nous allons l’ouvrir ensemble.', 'Not sure what to study yet? This section helps you choose, with a guidance test and a full profile for every field. Let’s open it together.'],
   m: ['Vous ne savez pas encore quoi étudier ? Dans le menu ☰, la rubrique « Choisir sa filière » vous aide à choisir, avec un test d’orientation et une fiche pour chaque filière. Nous allons l’ouvrir ensemble.', 'Not sure what to study yet? In the ☰ menu, "Choose your field" helps you choose, with a guidance test and a profile for every field. Let’s open it together.']},
  'f-test': {p: 'filieres', s: ['#or-guide'], t: ['Le test d’orientation', 'The guidance test'],
@@ -6323,7 +6400,7 @@ setTimeout(() => {
   const d = document.createElement('div'); d.className = 'tour-inv'; d.setAttribute('role', 'dialog');
   const ecrire = () => { const en = tourL(); d.setAttribute('aria-label', en ? 'Guided tour' : 'Visite guidée'); d.innerHTML = res
     ? `<p><b>${en ? 'Finish your guided tour?' : 'Terminer votre visite guidée ?'}</b> <span class="ti-l">${en ? `You stopped at step ${pos.i + 1} of "${esc(TOURS[pos.k].n[1])}".` : `Vous vous étiez arrêté à l’étape ${pos.i + 1} du parcours « ${esc(TOURS[pos.k].n[0])} ».`}</span></p><div><button type="button" class="btn" data-inv="res">${en ? 'Resume' : 'Reprendre'}</button><button type="button" class="lnk" data-inv="go">${en ? 'Other tour' : 'Autre parcours'}</button><button type="button" class="lnk" data-inv="no">${en ? 'No thanks' : 'Non merci'}</button><button type="button" class="ti-x" data-inv="later" aria-label="${en ? 'Close' : 'Fermer'}">×</button></div>`
-    : `<p><b>${en ? 'First time here?' : 'Première visite ?'}</b> <span class="ti-l">${en ? 'Tell us what you are looking for (a scholarship, a school, a job, or your field of study) and a guided tour shows you, step by step, where to tap.' : 'Dites-nous ce que vous cherchez (une bourse, une école, un emploi ou votre filière) et une visite guidée vous montre, pas à pas, où toucher.'}</span></p><div><button type="button" class="btn" data-inv="go">${en ? 'Start the tour' : 'Commencer la visite'}</button><button type="button" class="lnk" data-inv="later">${en ? 'Later' : 'Plus tard'}</button><button type="button" class="lnk" data-inv="no">${en ? 'No thanks' : 'Non merci'}</button><button type="button" class="ti-x" data-inv="later" aria-label="${en ? 'Close' : 'Fermer'}">×</button></div>`; };
+    : `<p><b>${en ? 'First time here?' : 'Première visite\u00a0?'}</b> <span class="ti-l">${en ? 'Tell us what you are looking for (a scholarship, a school, a job, or your field of study) and a guided tour shows you, step by step, where to tap.' : 'Dites-nous ce que vous cherchez (une bourse, une école, un emploi ou votre filière) et une visite guidée vous montre, pas à pas, où toucher.'}</span></p><div><button type="button" class="btn" data-inv="go">${en ? 'Start the tour' : 'Commencer la visite'}</button><button type="button" class="lnk" data-inv="later">${en ? 'Later' : 'Plus tard'}</button><button type="button" class="lnk" data-inv="no">${en ? 'No thanks' : 'Non merci'}</button><button type="button" class="ti-x" data-inv="later" aria-label="${en ? 'Close' : 'Fermer'}">×</button></div>`; };
   ecrire(); $('#lang').addEventListener('click', () => { if (d.isConnected) ecrire(); });
   d.addEventListener('click', e => { const b = e.target.closest('[data-inv]'); if (!b) return; d.remove(); const a = b.dataset.inv;
     if (a === 'go') tourPick(); else if (a === 'res') tourGo(pos.k, pos.i); else if (a === 'later') store.set('syx-tlater', later + 1); else { store.set('syx-tv', 'no'); store.set('syx-tpos', null); } });
@@ -6344,7 +6421,8 @@ const reveal = () => {
   });
 };
 const drawTick = () => {
-  const items = BOURSES.filter(b => b.dl && daysLeft(b.dl) >= 0).sort((a, b) => a.dl.localeCompare(b.dl));
+  // Seulement ce qui est déjà ouvert et qui ferme dans les 30 jours
+  const items = BOURSES.filter(b => bOuv(b) && daysLeft(b.dl) <= 30).sort((a, b) => a.dl.localeCompare(b.dl));
   $('#tick').hidden = !items.length;
   let one = items.map(b => { const n = daysLeft(b.dl); return `<a href="${esc(b.dlu || b.u)}" target="_blank" rel="noopener">${esc(b.n)}<i>${n === 0 ? (lang === 'en' ? 'today' : "aujourd'hui") : (lang === 'en' ? n + ' days' : n + ' jours')}</i></a>`; }).join('');
   const bt = $('#btick'); if (bt) { bt.hidden = !items.length; $('#btick-tr').innerHTML = `<span style="display:flex;gap:36px">${one}</span><span style="display:flex;gap:36px" aria-hidden="true">${one}</span>`; }
@@ -6972,17 +7050,11 @@ if (isHosted()) {
 document.addEventListener('click', e => { const a = e.target.closest('[data-etab]'); if (a) { eTab = a.dataset.etab; eType = 'Tous'; eVille = ''; drawEcoles(); } });
 { const t = $('#v-accueil').children[2]; if (t) t.insertAdjacentHTML('beforeend', '<p class="note" style="margin-top:18px"><span class="fr"><b>Nouveau bachelier ?</b> Le <a href="#bachelier">guide du bachelier</a> explique comment entrer à l’université ou dans une grande école au Tchad, au Cameroun et dans une quarantaine d’autres pays, et le <a href="#calendrier">calendrier des concours</a> donne les dates à retenir.</span><span class="en"><b>Just passed the bac?</b> The <a href="#bachelier">guide for new graduates</a> explains how to enter a university or grande école in Chad and Cameroon, and the <a href="#calendrier">exam calendar</a> gives the key dates.</span></p>'); }
 /* ===== Téléphone : menu, barre du bas, filtres, accueil allégé ===== */
-const MGROUPS = [
-  [['Trouver une opportunité', 'Find an opportunity'], ['bourses', 'fellowships', 'ecoles', 'emplois', 'formations', 'concours', 'pays', 'etranger', 'actualites']],
-  [['Préparer sa candidature', 'Prepare your application'], ['filieres', 'eligibilite', 'parcours', 'preparer', 'bachelier', 'calendrier', 'agenda', 'guides', 'gagnants', 'premium', 'assistant']],
-  [['Entreprendre', 'Start a business'], ['entreprendre', 'agriculture', 'reseaux']],
-  [['Mon espace', 'My space'], ['favoris', 'candidatures', 'alertes', 'compte', 'aide']],
-  [['SYX Africa', 'SYX Africa'], ['apropos', 'verification', 'charte', 'resultats', 'participer', 'ambassadeurs', 'reglement', 'organisations', 'sponsors', 'devenir-sponsor', 'ressources', 'contact']]
-];
 const drawDrawer = () => {
   const g = $('#dr-groups'); if (!g) return;
-  const cur = location.hash.slice(1) || 'accueil';
-  g.innerHTML = `<div class="dr-g"><a href="#accueil"${cur === 'accueil' ? ' aria-current="page"' : ''}>${esc(pname('accueil'))}</a><a href="#premium" class="dr-pm"${cur === 'premium' ? ' aria-current="page"' : ''}>★ SYX Premium</a></div>` + MGROUPS.map(([h, list]) => `<div class="dr-g"><h3>${esc(T(h))}</h3>${list.filter(id => ids.includes(id)).map(id => `<a href="#${id}"${cur === id ? ' aria-current="page"' : ''}>${esc(pname(id))}</a>`).join('')}</div>`).join('');
+  const cur = location.hash.slice(1) || 'accueil', lien = (id, cl) => `<a href="#${id}"${cl ? ` class="${cl}"` : ''}${cur === id ? ' aria-current="page"' : ''}>${id === 'premium' ? '★ SYX Premium' : esc(pname(id))}</a>`;
+  // Les mêmes groupes que le menu du haut ; celui de la page affichée est déjà ouvert
+  g.innerHTML = `<div class="dr-g">${lien('accueil')}</div>` + MENU.map(([k, t, page, list]) => list ? (l => `<details class="dr-g"${l.includes(cur) ? ' open' : ''}><summary>${esc(T(t))}</summary>${l.map(id => lien(id)).join('')}</details>`)([page, ...list].filter(id => id && ids.includes(id))) : `<div class="dr-g">${lien(page, page === 'premium' ? 'dr-pm' : '')}</div>`).join('') + `<div class="dr-g">${lien('compte')}</div>`;
   $('#gq2').placeholder = $('#gq').placeholder;
   const lb = document.querySelector('header .lite-btn'); $('#dr-lite').setAttribute('aria-pressed', lb ? lb.getAttribute('aria-pressed') : 'false');
 };
