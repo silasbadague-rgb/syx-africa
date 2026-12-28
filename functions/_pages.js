@@ -354,7 +354,8 @@ const CSS_FD = `main>.fd-h,main>.fd-b{max-width:none}
 .fd-b{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px 48px;padding:clamp(34px,4.5vw,56px) clamp(0px,4.5vw,60px)}.fd-b h2{margin:0;font-size:clamp(28px,3.2vw,38px);line-height:1.08;color:var(--n);text-wrap:balance}
 .fd-b p{margin:0 0 18px;font-size:18px;line-height:1.65;max-width:62ch}.fd-b p:last-child{margin:0}.fd-b p:first-child{font-size:21px;line-height:1.5;font-weight:500}
 .fd-q{background:var(--n);color:#fff;border-radius:24px;padding:clamp(28px,4.5vw,60px)}.fd-q h2{color:#f0b430}
-@media(max-width:860px){.fd-h,.fd-b{grid-template-columns:1fr}.fd-g{order:-1}.fd-b p{font-size:17px}.fd-b p:first-child{font-size:19px}}`;
+@media(max-width:860px){.fd-h,.fd-b{grid-template-columns:1fr}.fd-g{order:-1}.fd-b p{font-size:17px}.fd-b p:first-child{font-size:19px}}
+@media(min-width:861px){.fd-b:not(.fd-q){--p:clamp(28px,4.5vw,60px);padding-left:0;padding-right:var(--p);grid-template-columns:calc((100% - var(--p) - 48px)/3 + var(--p)) minmax(0,1fr)}}`;
 /* Mosaïque de l'accueil autour du portrait. La photo est une vraie image, pour que Google puisse la lire.
    Pour la changer : garder les mêmes noms de fichiers dans img/ (carré, 900 et 480 pixels, plus le JPEG) et l'image de partage. */
 const PORTRAIT = '/img/silas-badague-yingmon', PARTAGE_FD = '/img/partage-fondateur.jpg';
@@ -389,7 +390,7 @@ function aPropos(en) {
 <section class="fd-b"><h2>${t.h[0]}</h2><div>${paras(t.idee)}</div></section>
 <section class="fd-b fd-q"><h2>${t.h[1]}</h2><div>${paras(t.mission)}</div></section>
 <section class="fd-b"><h2>${t.h[2]}</h2><div>${paras(t.suite)}</div></section>
-<div class="ac"><a class="bt" href="/${en ? '?lang=en' : ''}">${en ? 'Discover SYX Africa' : 'Découvrir SYX Africa'}</a></div>`};
+<div class="ac"><a class="bt" href="/${en ? '?lang=en' : ''}">${en ? 'Discover SYX Africa' : 'Découvrir SYX Africa'}</a><a class="bt g" href="${app(en, 'compte')}">${en ? 'Create an account' : 'Créer un compte'}</a></div>`};
 }
 
 /* ---------- réponses ---------- */
