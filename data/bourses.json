@@ -4476,6 +4476,539 @@
    "cloturee": false,
    "mois_ouverture": 0,
    "mois_cloture": 2
+  },
+  {
+   "nom": "Bourse Ruth pour les lycéens du Cameroun",
+   "logo": "",
+   "destination_fr": "Cameroun",
+   "destination_en": "Cameroon",
+   "niveaux": [
+    "Lycée"
+   ],
+   "public_fr": "Élèves de seconde, première ou terminale, camerounais ou résidant au Cameroun",
+   "public_en": "Upper secondary pupils who are Cameroonian or live in Cameroon",
+   "texte_fr": "Jusqu'à dix bourses au mérite : trois prix de 100 000 F CFA au plus, et des bourses de 25 000 à 30 000 F qui paient les frais du probatoire ou du bac. L'argent va directement à l'établissement. La dissertation compte pour 70 % de la note, et aucune moyenne minimale n'est exigée. La candidature est gratuite.",
+   "texte_en": "Up to ten merit awards: three prizes of up to 100,000 CFA francs, and grants of 25,000 to 30,000 francs that pay the probatoire or bac fees. The money goes straight to the school. The essay counts for 70% of the mark and no minimum average is required. Applying is free.",
+   "lien": "https://bourseruth.com/",
+   "periode_fr": "Du 12 janvier au 12 mars 2027",
+   "periode_en": "From 12 January to 12 March 2027",
+   "domaines": [
+    "*"
+   ],
+   "financement": "p",
+   "pays_eligibles": [
+    "CM"
+   ],
+   "date_limite": "2027-03-12",
+   "lien_date_limite": "https://bourseruth.com/",
+   "cloturee": false,
+   "mois_ouverture": 1,
+   "mois_cloture": 3,
+   "pays_verifie_le": "2026-12-29",
+   "pays_source": "https://bourseruth.com/"
+  },
+  {
+   "nom": "Bourses de la fondation Pelle (Cameroun)",
+   "logo": "",
+   "destination_fr": "Cameroun",
+   "destination_en": "Cameroon",
+   "niveaux": [
+    "Licence",
+    "Master"
+   ],
+   "public_fr": "Étudiants camerounais au Cameroun jusqu'au master 1, en priorité en sciences biologiques",
+   "public_en": "Cameroonian students in Cameroon up to first-year master's, biological sciences first",
+   "texte_fr": "Une aide aux frais d'inscription et aux documents. Le montant varie et se publie avant le 15 septembre. Le dossier part par courriel : formulaire, CV de deux pages, lettre d'une page, relevé certifié et photo. Les étudiants en master 2 et en doctorat ont une aide à part pour finir leur mémoire ou leur thèse, ouverte toute l'année.",
+   "texte_en": "Help with registration fees and course materials. The amount varies and is published by 15 September. The file is sent by email: form, two-page CV, one-page letter, certified transcript and photo. Second-year master's and PhD students have a separate grant to finish their thesis, open all year.",
+   "lien": "https://www.pellefoundation.org/poster-bourse-the-pelle-foundation-2026-2027.pdf",
+   "periode_fr": "Clôture le 22 août en 2026",
+   "periode_en": "Closed on 22 August in 2026",
+   "domaines": [
+    "sci",
+    "sante",
+    "*"
+   ],
+   "financement": "p",
+   "pays_eligibles": [
+    "CM"
+   ],
+   "date_limite": "",
+   "lien_date_limite": "",
+   "cloturee": true,
+   "mois_ouverture": 7,
+   "mois_cloture": 8,
+   "pays_verifie_le": "2026-12-29",
+   "pays_source": "https://www.pellefoundation.org/poster-bourse-the-pelle-foundation-2026-2027.pdf"
+  },
+  {
+   "nom": "Bourses de l'Algérie pour les Camerounais (MINESUP)",
+   "logo": "",
+   "destination_fr": "Algérie",
+   "destination_en": "Algeria",
+   "niveaux": [
+    "Licence",
+    "Master"
+   ],
+   "public_fr": "Camerounais de 22 ans au plus avec un bac de l'année ou de l'année d'avant, ou de 28 ans au plus avec une licence récente",
+   "public_en": "Cameroonians aged at most 22 with a bac from this year or last, or at most 28 with a recent bachelor's",
+   "texte_fr": "205 bourses en 2026-2027, dont 200 en licence. La moyenne demandée au bac va de 10,5 en langues à 14 en médecine. Les deux places après la licence concernaient notamment l'actuariat et la finance. Le ministère prévient que les parents doivent payer la vie sur place la première année, car le complément de bourse arrive tard. Dépôt au MINESUP, 15e étage, porte 1504.",
+   "texte_en": "205 scholarships in 2026-2027, 200 of them for bachelor's degrees. The bac average required ranges from 10.5 in languages to 14 in medicine. The two places after a bachelor's included actuarial science and finance. The ministry warns that parents must cover living costs in the first year, because the top-up grant arrives late. Files go to MINESUP, 15th floor, door 1504.",
+   "lien": "https://www.minesup.gov.cm/index.php/2026/08/13/communique-radio-presse-48/",
+   "periode_fr": "Appel en août, clôture le 28 août en 2026",
+   "periode_en": "Call in August, closed on 28 August in 2026",
+   "domaines": [
+    "*"
+   ],
+   "financement": "p",
+   "pays_eligibles": [
+    "CM"
+   ],
+   "date_limite": "",
+   "lien_date_limite": "",
+   "cloturee": true,
+   "mois_ouverture": 8,
+   "mois_cloture": 8,
+   "pays_verifie_le": "2026-12-29",
+   "pays_source": "https://www.minesup.gov.cm/index.php/2026/08/13/communique-radio-presse-48/"
+  },
+  {
+   "nom": "Bourses du Maroc pour les Camerounais (MINESUP)",
+   "logo": "",
+   "destination_fr": "Maroc",
+   "destination_en": "Morocco",
+   "niveaux": [
+    "Licence",
+    "Master",
+    "Doctorat"
+   ],
+   "public_fr": "Camerounais de 17 à 20 ans avec un bac récent, ou de 20 à 27 ans avec un diplôme marocain",
+   "public_en": "Cameroonians aged 17 to 20 with a recent bac, or 20 to 27 with a Moroccan degree",
+   "texte_fr": "50 bourses en 2026-2027. Il faut la mention Très bien pour la médecine et les classes préparatoires, Bien pour l'ingénierie et la pharmacie, Assez bien pour le reste. Prévoyez l'argent de la première année : le complément de bourse arrive souvent la deuxième.",
+   "texte_en": "50 scholarships in 2026-2027. You need a Very Good grade for medicine and preparatory classes, Good for engineering and pharmacy, Fairly Good for the rest. Plan money for the first year: the top-up grant often comes in the second.",
+   "lien": "https://infosconcourseducation.com/bourses-detudes-maroc-2026-2027-pour-etudiants-camerounais/",
+   "periode_fr": "Appel fin mai, clôture le 5 juin en 2026",
+   "periode_en": "Call in late May, closed on 5 June in 2026",
+   "domaines": [
+    "*"
+   ],
+   "financement": "p",
+   "pays_eligibles": [
+    "CM"
+   ],
+   "date_limite": "",
+   "lien_date_limite": "",
+   "cloturee": true,
+   "mois_ouverture": 5,
+   "mois_cloture": 6,
+   "pays_verifie_le": "2026-12-29",
+   "pays_source": "https://infosconcourseducation.com/bourses-detudes-maroc-2026-2027-pour-etudiants-camerounais/"
+  },
+  {
+   "nom": "Bourses de la Chine pour les Camerounais (MINESUP)",
+   "logo": "",
+   "destination_fr": "Chine",
+   "destination_en": "China",
+   "niveaux": [
+    "Licence"
+   ],
+   "public_fr": "Camerounais de 22 ans au plus, bac de moins de deux ans avec mention Assez bien",
+   "public_en": "Cameroonians aged at most 22, with a bac under two years old and an Assez bien grade",
+   "texte_fr": "Six places en licence pour 2027-2028. Il faut réussir le test CSCA et obtenir une lettre de préadmission d'une université chinoise avant de déposer le dossier, en ligne puis au ministère. Le délai a été de deux semaines : préparez le test bien avant décembre.",
+   "texte_en": "Six bachelor's places for 2027-2028. You must pass the CSCA test and get a pre-admission letter from a Chinese university before applying, online and then at the ministry. The window lasted two weeks: prepare the test well before December.",
+   "lien": "https://infosconcourseducation.com/bourses-detudes-en-chine-2027-2028-aux-etudiants-camerounais/",
+   "periode_fr": "Appel en décembre, clôture le 22 décembre en 2026",
+   "periode_en": "Call in December, closed on 22 December in 2026",
+   "domaines": [
+    "*"
+   ],
+   "financement": "v",
+   "pays_eligibles": [
+    "CM"
+   ],
+   "date_limite": "",
+   "lien_date_limite": "",
+   "cloturee": true,
+   "mois_ouverture": 12,
+   "mois_cloture": 12,
+   "pays_verifie_le": "2026-12-29",
+   "pays_source": "https://infosconcourseducation.com/bourses-detudes-en-chine-2027-2028-aux-etudiants-camerounais/"
+  },
+  {
+   "nom": "Bourses partielles des universités indiennes (IAESTE, MINESUP)",
+   "logo": "",
+   "destination_fr": "Inde",
+   "destination_en": "India",
+   "niveaux": [
+    "Licence",
+    "Master"
+   ],
+   "public_fr": "Candidats camerounais",
+   "public_en": "Cameroonian candidates",
+   "texte_fr": "150 bourses en 2026-2027 qui paient seulement les frais de scolarité. Le ministère précise que le candidat verse une caution pour l'avion, le logement et la nourriture, d'un montant qui change selon l'école. Demandez ce montant par écrit avant de vous engager.",
+   "texte_en": "150 scholarships in 2026-2027 that pay tuition only. The ministry states that candidates pay a deposit for flights, housing and food, and the amount depends on the school. Ask for that amount in writing before you commit.",
+   "lien": "https://www.minesup.gov.cm/index.php/2026/06/05/communique-de-presse-press-release-3/",
+   "periode_fr": "Appel en juin, clôture le 15 octobre en 2026",
+   "periode_en": "Call in June, closed on 15 October in 2026",
+   "domaines": [
+    "*"
+   ],
+   "financement": "p",
+   "pays_eligibles": [
+    "CM"
+   ],
+   "date_limite": "",
+   "lien_date_limite": "",
+   "cloturee": true,
+   "mois_ouverture": 6,
+   "mois_cloture": 10,
+   "pays_verifie_le": "2026-12-29",
+   "pays_source": "https://www.minesup.gov.cm/index.php/2026/06/05/communique-de-presse-press-release-3/"
+  },
+  {
+   "nom": "Bourses KNB du gouvernement indonésien",
+   "logo": "",
+   "destination_fr": "Indonésie",
+   "destination_en": "Indonesia",
+   "niveaux": [
+    "Licence",
+    "Master",
+    "Doctorat"
+   ],
+   "public_fr": "Citoyens des pays en développement. En 2026, 35 ans au plus en master et 40 ans en doctorat à l'Université d'Indonésie",
+   "public_en": "Citizens of developing countries. In 2026, at most 35 for a master's and 40 for a PhD at Universitas Indonesia",
+   "texte_fr": "L'Indonésie finance des études complètes dans ses universités. Le Cameroun a relayé l'appel de 2026 par un communiqué officiel. Les dates de 2027 ne sont pas encore publiées : préparez passeport, diplômes traduits et certificat d'anglais.",
+   "texte_en": "Indonesia funds full degrees at its universities. Cameroon relayed the 2026 call through an official notice. The 2027 dates are not out yet: get your passport, translated diplomas and English certificate ready.",
+   "lien": "https://international.ui.ac.id/knb/",
+   "periode_fr": "Appel en janvier 2026 au Cameroun, dates de 2027 à venir",
+   "periode_en": "Call in January 2026 in Cameroon, 2027 dates to come",
+   "domaines": [
+    "*"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "",
+   "lien_date_limite": "",
+   "cloturee": false,
+   "mois_ouverture": 1,
+   "mois_cloture": 0
+  },
+  {
+   "nom": "Bourse KTH, école royale polytechnique de Stockholm",
+   "logo": "",
+   "destination_fr": "Suède",
+   "destination_en": "Sweden",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Étudiants hors Europe qui mettent un master de KTH en premier choix",
+   "public_en": "Students from outside Europe who rank a KTH master's first",
+   "texte_fr": "Elle paie tous les frais de scolarité d'un master d'un ou deux ans, pas la vie sur place. Postulez d'abord au master sur universityadmissions.se et payez les frais de dossier, puis remplissez le formulaire de bourse avant la même date. En 2026, 9 % des candidats admis l'ont obtenue.",
+   "texte_en": "It pays full tuition for a one or two-year master's, not living costs. First apply for the master's at universityadmissions.se and pay the application fee, then fill in the scholarship form by the same date. In 2026, 9% of admitted applicants received it.",
+   "lien": "https://www.kth.se/en/studies/master/kth-scholarship-1.72827",
+   "periode_fr": "Jusqu'au 15 janvier 2027",
+   "periode_en": "Until 15 January 2027",
+   "domaines": [
+    "sci"
+   ],
+   "financement": "p",
+   "pays_eligibles": [],
+   "date_limite": "2027-01-15",
+   "lien_date_limite": "https://www.kth.se/en/studies/master/kth-scholarship-1.72827",
+   "cloturee": false,
+   "mois_ouverture": 12,
+   "mois_cloture": 1
+  },
+  {
+   "nom": "Bourse mondiale de l'Université de Lund",
+   "logo": "",
+   "destination_fr": "Suède",
+   "destination_en": "Sweden",
+   "niveaux": [
+    "Licence",
+    "Master"
+   ],
+   "public_fr": "Excellents étudiants hors Europe qui mettent Lund en premier choix",
+   "public_en": "Outstanding students from outside Europe who rank Lund first",
+   "texte_fr": "Elle réduit ou paie entièrement les frais de scolarité, pas la vie sur place. Deux étapes : le master se demande sur universityadmissions.se avant le 15 janvier 2027, puis la bourse s'ouvre début février. Sans la première étape, pas de bourse.",
+   "texte_en": "It cuts or fully pays tuition, not living costs. Two steps: apply for the programme at universityadmissions.se by 15 January 2027, then the scholarship opens in early February. Without the first step, no scholarship.",
+   "lien": "https://www.lunduniversity.lu.se/study/admission-degree-studies/scholarships-and-awards/lund-university-global-scholarship",
+   "periode_fr": "Master à demander avant le 15 janvier 2027, bourse en février",
+   "periode_en": "Apply for the programme by 15 January 2027, scholarship in February",
+   "domaines": [
+    "*"
+   ],
+   "financement": "p",
+   "pays_eligibles": [],
+   "date_limite": "2027-01-15",
+   "lien_date_limite": "https://www.lunduniversity.lu.se/study/admission-degree-studies/scholarships-and-awards/lund-university-global-scholarship",
+   "cloturee": false,
+   "mois_ouverture": 2,
+   "mois_cloture": 2
+  },
+  {
+   "nom": "Bourse mondiale de l'Université d'Uppsala",
+   "logo": "",
+   "destination_fr": "Suède",
+   "destination_en": "Sweden",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Étudiants hors Europe qui mettent un master d'Uppsala en premier choix",
+   "public_en": "Students from outside Europe who rank an Uppsala master's first",
+   "texte_fr": "Elle paie tous les frais de scolarité, pas la vie sur place. Il faut avoir demandé le master sur universityadmissions.se avant le 15 janvier : le lien vers la bourse arrive ensuite par courriel. Environ 2 % des candidats l'obtiennent.",
+   "texte_en": "It pays full tuition, not living costs. You must have applied for the master's at universityadmissions.se by 15 January: the scholarship link then comes by email. About 2% of applicants get it.",
+   "lien": "https://www.uu.se/en/study/masters-studies/scholarships/uppsala-university-scholarships",
+   "periode_fr": "Du 16 janvier au 1er février 2027",
+   "periode_en": "From 16 January to 1 February 2027",
+   "domaines": [
+    "*"
+   ],
+   "financement": "p",
+   "pays_eligibles": [],
+   "date_limite": "2027-02-01",
+   "lien_date_limite": "https://www.uu.se/en/study/masters-studies/scholarships/uppsala-university-scholarships",
+   "cloturee": false,
+   "mois_ouverture": 1,
+   "mois_cloture": 2
+  },
+  {
+   "nom": "Bourse Anders Wall pour les étudiants africains (Uppsala)",
+   "logo": "",
+   "destination_fr": "Suède",
+   "destination_en": "Sweden",
+   "niveaux": [
+    "Licence",
+    "Master"
+   ],
+   "public_fr": "Citoyens d'un pays africain candidats à une licence ou à un master d'Uppsala",
+   "public_en": "Citizens of an African country applying for an Uppsala bachelor's or master's",
+   "texte_fr": "Une bourse réservée aux Africains, qui paie tous les frais de scolarité mais pas la vie sur place. Le programme se demande sur universityadmissions.se avant le 15 janvier, avec Uppsala en premier choix. Le lien de la bourse arrive ensuite par courriel.",
+   "texte_en": "A scholarship reserved for Africans, paying full tuition but not living costs. Apply for the programme at universityadmissions.se by 15 January, with Uppsala as first choice. The scholarship link then comes by email.",
+   "lien": "https://www.uu.se/en/study/masters-studies/scholarships/uppsala-university-scholarships",
+   "periode_fr": "Du 16 janvier au 1er février 2027",
+   "periode_en": "From 16 January to 1 February 2027",
+   "domaines": [
+    "*"
+   ],
+   "financement": "p",
+   "pays_eligibles": [],
+   "date_limite": "2027-02-01",
+   "lien_date_limite": "https://www.uu.se/en/study/masters-studies/scholarships/uppsala-university-scholarships",
+   "cloturee": false,
+   "mois_ouverture": 1,
+   "mois_cloture": 2
+  },
+  {
+   "nom": "Bourse Radboud, Université de Nimègue",
+   "logo": "",
+   "destination_fr": "Pays-Bas",
+   "destination_en": "Netherlands",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Diplômés hors Europe sans diplôme néerlandais, candidats à un master en anglais",
+   "public_en": "Graduates from outside Europe with no Dutch degree, applying for a master's in English",
+   "texte_fr": "32 bourses au plus pour 2027-2028. Les frais passent de 19 000 euros à environ 2 771 euros, et le visa, le titre de séjour et l'assurance sont payés. La vie sur place reste à votre charge. On coche la bourse dans la demande de master, avec deux lettres de référence et un CV. Le dossier doit être complet le 14 février.",
+   "texte_en": "At most 32 scholarships for 2027-2028. Tuition drops from 19,000 euros to about 2,771 euros, and the visa, residence permit and insurance are paid. Living costs are yours. You tick the scholarship in the master's application, with two reference letters and a CV. The file must be complete by 14 February.",
+   "lien": "https://www.ru.nl/en/education/scholarships/radboud-scholarship-programme",
+   "periode_fr": "Jusqu'au 31 janvier 2027",
+   "periode_en": "Until 31 January 2027",
+   "domaines": [
+    "*"
+   ],
+   "financement": "p",
+   "pays_eligibles": [],
+   "date_limite": "2027-01-31",
+   "lien_date_limite": "https://www.ru.nl/en/education/scholarships/radboud-scholarship-programme",
+   "cloturee": false,
+   "mois_ouverture": 10,
+   "mois_cloture": 1
+  },
+  {
+   "nom": "Bourse de l'Université de Twente (UTS)",
+   "logo": "",
+   "destination_fr": "Pays-Bas",
+   "destination_en": "Netherlands",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Diplômés hors Europe parmi les 5 à 10 % meilleurs de leur promotion",
+   "public_en": "Graduates from outside Europe in the top 5 to 10% of their class",
+   "texte_fr": "De 3 000 à 22 000 euros par an, versés à l'étudiant, qui paie lui-même ses frais. L'université le dit clairement : ce n'est pas une bourse complète. Il faut déjà avoir sa lettre d'admission, et la réponse peut prendre huit semaines, donc demandez le master dès janvier.",
+   "texte_en": "From 3,000 to 22,000 euros a year, paid to the student, who then pays the fees. The university says plainly that it is not a full scholarship. You must already hold an admission letter, which can take eight weeks, so apply for the master's in January.",
+   "lien": "https://www.utwente.nl/en/education/scholarship-finder/university-of-twente-scholarship",
+   "periode_fr": "Jusqu'au 1er avril 2027",
+   "periode_en": "Until 1 April 2027",
+   "domaines": [
+    "sci",
+    "eco",
+    "sante"
+   ],
+   "financement": "p",
+   "pays_eligibles": [],
+   "date_limite": "2027-04-01",
+   "lien_date_limite": "https://www.utwente.nl/en/education/scholarship-finder/university-of-twente-scholarship",
+   "cloturee": false,
+   "mois_ouverture": 10,
+   "mois_cloture": 4
+  },
+  {
+   "nom": "Bourse NL-High Potential, Université de Maastricht",
+   "logo": "",
+   "destination_fr": "Pays-Bas",
+   "destination_en": "Netherlands",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Étudiants hors Europe candidats à un master de la liste officielle",
+   "public_en": "Students from outside Europe applying for a master's on the official list",
+   "texte_fr": "Une des rares bourses complètes du pays : frais de scolarité et allocation mensuelle, pour 13 ou 25 mois. Le formulaire est ouvert jusqu'au 1er février 2027, mais seulement pour ceux dont la demande de master était complète le 10 décembre 2026. Pour les autres, rendez-vous en octobre 2027.",
+   "texte_en": "One of the country's few full scholarships: tuition and a monthly allowance, for 13 or 25 months. The form is open until 1 February 2027, but only for those whose master's application was complete on 10 December 2026. For everyone else, come back in October 2027.",
+   "lien": "https://www.maastrichtuniversity.nl/support/your-studies-begin/coming-maastricht-university-abroad/scholarships/maastricht-university",
+   "periode_fr": "D'octobre au 10 décembre pour le master",
+   "periode_en": "From October to 10 December for the master's",
+   "domaines": [
+    "*"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "",
+   "lien_date_limite": "",
+   "cloturee": true,
+   "mois_ouverture": 10,
+   "mois_cloture": 12
+  },
+  {
+   "nom": "Bourse d'excellence de l'Université de Leyde (LExS)",
+   "logo": "",
+   "destination_fr": "Pays-Bas",
+   "destination_en": "Netherlands",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Excellents diplômés hors Europe",
+   "public_en": "Outstanding graduates from outside Europe",
+   "texte_fr": "De 10 000 à 19 000 euros de réduction sur les frais de scolarité. Environ 25 bourses par an pour plus de mille candidats. Pour la rentrée 2027, la date était le 1er décembre 2026, plus tôt que les années d'avant.",
+   "texte_en": "A tuition cut of 10,000 to 19,000 euros. About 25 scholarships a year for over a thousand applicants. For the 2027 intake the deadline was 1 December 2026, earlier than in previous years.",
+   "lien": "https://www.universiteitleiden.nl/en/scholarships/sea/leiden-university-excellence-scholarship-lexs",
+   "periode_fr": "D'octobre au 1er décembre",
+   "periode_en": "From October to 1 December",
+   "domaines": [
+    "*"
+   ],
+   "financement": "p",
+   "pays_eligibles": [],
+   "date_limite": "",
+   "lien_date_limite": "",
+   "cloturee": true,
+   "mois_ouverture": 10,
+   "mois_cloture": 12
+  },
+  {
+   "nom": "Bourses Master d'excellence, Université de Genève (sciences)",
+   "logo": "",
+   "destination_fr": "Suisse",
+   "destination_en": "Switzerland",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Très bons diplômés du monde entier qui entrent en master à la Faculté des sciences",
+   "public_en": "Top graduates from anywhere entering a master's at the Faculty of Science",
+   "texte_fr": "De 10 000 à 15 000 francs suisses par an, sans heures de cours à donner, en mathématiques, informatique, physique, chimie, biologie, pharmacie ou sciences de la Terre. Genève coûte cher : prévoyez un complément. Commencez d'abord la demande d'admission.",
+   "texte_en": "From 10,000 to 15,000 Swiss francs a year, with no teaching duties, in mathematics, computing, physics, chemistry, biology, pharmacy or earth sciences. Geneva is expensive: plan extra money. Start with the admission application.",
+   "lien": "https://www.unige.ch/sciences/enseignements/formations/masters/excellencemasterfellowships",
+   "periode_fr": "Clôture le 28 février chaque année",
+   "periode_en": "Closes on 28 February every year",
+   "domaines": [
+    "sci"
+   ],
+   "financement": "p",
+   "pays_eligibles": [],
+   "date_limite": "2027-02-28",
+   "lien_date_limite": "https://www.unige.ch/sciences/enseignements/formations/masters/excellencemasterfellowships",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 2
+  },
+  {
+   "nom": "Bourses Weidenfeld-Hoffmann, Université d'Oxford",
+   "logo": "",
+   "destination_fr": "Royaume-Uni",
+   "destination_en": "United Kingdom",
+   "niveaux": [
+    "Master",
+    "Leadership"
+   ],
+   "public_fr": "Diplômés et professionnels qui veulent rentrer travailler dans leur pays. Le Cameroun est dans la liste officielle",
+   "public_en": "Graduates and professionals who plan to return to work in their country. Cameroon is on the official list",
+   "texte_fr": "Bourse complète : tous les frais d'études et au moins 21 805 livres pour vivre, avec une formation au leadership. On coche la bourse dans la demande de master et on joint une lettre à part. La date est celle du master choisi, en décembre ou en janvier : vérifiez la page de votre cours dès maintenant.",
+   "texte_en": "Full scholarship: all course fees and at least £21,805 for living costs, with leadership training. You tick the scholarship in the master's application and attach a separate statement. The deadline is that of your course, in December or January: check your course page now.",
+   "lien": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/weidenfeld-hoffmann-scholarships-and-leadership-programme",
+   "periode_fr": "En janvier 2027, à la date du master choisi",
+   "periode_en": "In January 2027, on your course's own deadline",
+   "domaines": [
+    "*"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "",
+   "lien_date_limite": "",
+   "cloturee": false,
+   "mois_ouverture": 9,
+   "mois_cloture": 1
+  },
+  {
+   "nom": "Bourse Reach Oxford, première année d'université",
+   "logo": "",
+   "destination_fr": "Royaume-Uni",
+   "destination_en": "United Kingdom",
+   "niveaux": [
+    "Licence"
+   ],
+   "public_fr": "Jeunes de pays à faible revenu qui ne peuvent pas suivre ces études chez eux",
+   "public_en": "Young people from lower-income countries who cannot do this degree at home",
+   "texte_fr": "Deux ou trois bourses par an : frais d'études, vie sur place et un billet d'avion aller-retour par an, sauf en médecine. La bourse ouvre en janvier, mais seulement pour ceux qui ont demandé une place à Oxford avant le 15 octobre. Pour 2028, préparez-vous dès l'été 2027.",
+   "texte_en": "Two or three scholarships a year: course fees, living costs and one return flight a year, except in medicine. It opens in January, but only for those who applied to Oxford by 15 October. For 2028, start preparing in summer 2027.",
+   "lien": "https://www.ox.ac.uk/admissions/undergraduate/fees-and-funding/oxford-bursaries-and-scholarships/reach-oxford",
+   "periode_fr": "Jusqu'au 26 janvier 2027, si vous avez postulé à Oxford avant le 15 octobre",
+   "periode_en": "Until 26 January 2027, if you applied to Oxford by 15 October",
+   "domaines": [
+    "*"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "2027-01-26",
+   "lien_date_limite": "https://www.ox.ac.uk/admissions/undergraduate/fees-and-funding/oxford-bursaries-and-scholarships/reach-oxford",
+   "cloturee": false,
+   "mois_ouverture": 1,
+   "mois_cloture": 1
+  },
+  {
+   "nom": "Réduction Afrique de l'Université de Dundee",
+   "logo": "",
+   "destination_fr": "Royaume-Uni",
+   "destination_en": "United Kingdom",
+   "niveaux": [
+    "Licence",
+    "Master"
+   ],
+   "public_fr": "Étudiants africains admis à Dundee à plein temps",
+   "public_en": "African students admitted full-time to Dundee",
+   "texte_fr": "Une petite aide de 2 000 livres sur les frais, chaque année en licence et une seule fois en master. Elle est automatique, sans dossier. Les frais restent d'au moins 19 450 livres par an : ce n'est utile que si vous avez déjà un autre financement.",
+   "texte_en": "A small £2,000 cut in fees, every year for a bachelor's and once for a master's. It is automatic, with no form. Fees still start at £19,450 a year, so it only helps if you already have other funding.",
+   "lien": "https://www.dundee.ac.uk/scholarships/vice-chancellors-africa-undergraduate-scholarship-september-2027",
+   "periode_fr": "Rentrée de septembre 2027, avant le 11 octobre 2027",
+   "periode_en": "September 2027 intake, before 11 October 2027",
+   "domaines": [
+    "*"
+   ],
+   "financement": "p",
+   "pays_eligibles": [],
+   "date_limite": "2027-10-11",
+   "lien_date_limite": "https://www.dundee.ac.uk/scholarships/vice-chancellors-africa-undergraduate-scholarship-september-2027",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 10
   }
  ]
 }
