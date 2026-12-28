@@ -2,13 +2,6 @@
  "note": "Liens et fiches mis de côté parce qu'ils ne sont pas vérifiés. Rien n'est supprimé : retirer une ligne ici remet l'élément sur le site.",
  "liste": [
   {
-   "lien": "https://enam.cm",
-   "prefixe": false,
-   "nom": "ENAM Cameroun (site principal)",
-   "raison": "Lien mort, aucun site officiel de remplacement trouvé. La fiche de l'école reste, sans ce lien.",
-   "depuis": "2026-12-28"
-  },
-  {
    "lien": "https://univ-segou.ml",
    "prefixe": true,
    "nom": "Université de Ségou (site)",
@@ -41,41 +34,6 @@
    "prefixe": false,
    "nom": "Formations agricoles du Centre Songhaï",
    "raison": "Page introuvable, pas de remplaçant officiel.",
-   "depuis": "2026-12-28"
-  },
-  {
-   "lien": "https://www.ohchr.org/en/special-procedures/sr-sale-of-children/third-youth-human-rights-challenge",
-   "prefixe": false,
-   "nom": "Défi de la jeunesse pour les droits humains (ONU)",
-   "raison": "Date limite non confirmée par la page officielle.",
-   "depuis": "2026-12-28"
-  },
-  {
-   "lien": "https://www.insead.edu/phd/academics-and-research/finance",
-   "prefixe": false,
-   "nom": "Doctorat en finance à l'INSEAD",
-   "raison": "Date limite non confirmée par la page officielle.",
-   "depuis": "2026-12-28"
-  },
-  {
-   "lien": "https://www.isdb.org/scholarships",
-   "prefixe": false,
-   "nom": "IsDB Scholarship Programmes",
-   "raison": "Date limite non confirmée par la page officielle.",
-   "depuis": "2026-12-28"
-  },
-  {
-   "lien": "https://www.bceao.int/fr/content/candidature-au-programme-de-stages-2027",
-   "prefixe": false,
-   "nom": "Programme de stages 2027 de la BCEAO",
-   "raison": "Date limite non confirmée par la page officielle.",
-   "depuis": "2026-12-28"
-  },
-  {
-   "lien": "https://concours.administrationpenitentiaire.sn",
-   "prefixe": true,
-   "nom": "Concours de l'administration pénitentiaire du Sénégal",
-   "raison": "Site officiel illisible, date non revérifiée.",
    "depuis": "2026-12-28"
   }
  ]
