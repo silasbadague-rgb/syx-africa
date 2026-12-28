@@ -5324,16 +5324,16 @@
      "2026 session: files from 7 to 25 September, results on 9 October."
     ],
     "dos": [
-     "Demande manuscrite, acte de naissance et certificat de nationalité légalisés, relevés du BAC I et du BAC II, reçu original des frais. Un dossier incomplet est refusé. Dépôt à l'école, sur le campus sud de Lomé.",
-     "Handwritten application, certified birth and nationality certificates, BAC I and BAC II transcripts, original payment receipt. Incomplete files are refused. Hand it in at the school, on the south campus in Lomé."
+     "Demande manuscrite avec la filière, acte de naissance et certificat de nationalité légalisés, relevés du BEPC, du BAC I et du BAC II, CV et reçu original. Un dossier incomplet est refusé.",
+     "Handwritten application naming the course, certified birth and nationality certificates, BEPC, BAC I and BAC II transcripts, CV and original receipt. Incomplete files are refused."
     ],
     "frais": [
      "10 000 F CFA pour les Togolais et les pays de l'UEMOA, 15 000 F pour les autres, à verser sur le compte de l'Université chez IB Bank ou Ecobank.",
      "10,000 CFA francs for Togolese and UEMOA citizens, 15,000 for others, paid into the University's account at IB Bank or Ecobank."
     ],
     "prep": [
-     "Les notes comptent depuis le BEPC : français, mathématiques, physique et SVT.",
-     "Marks count from the BEPC onwards: French, mathematics, physics and life sciences."
+     "Les notes du BEPC, du BAC I et du BAC II comptent toutes.",
+     "Your BEPC, BAC I and BAC II marks all count."
     ],
     "apres": [
      "Licence en analyses médicales, nutrition et diététique, industries agroalimentaires, ou eau et environnement.",
@@ -5349,7 +5349,42 @@
       "https://24heureinfo.com/education/universite-de-lome-le-guide-complet-des-concours-et-appels-a-candidatures-pour-lannee-2026-2027/"
      ]
     ],
-    "le": "2026-12-29"
+    "le": "2026-12-29",
+    "voies": [
+     {
+      "n": [
+       "Notes prises en compte",
+       "Marks taken into account"
+      ],
+      "r": [],
+      "ep": [
+       [
+        "SVT",
+        "Life sciences",
+        "",
+        4
+       ],
+       [
+        "Mathématiques",
+        "Mathematics",
+        "",
+        3
+       ],
+       [
+        "Sciences physiques",
+        "Physical science",
+        "",
+        3
+       ],
+       [
+        "Français",
+        "French",
+        "",
+        2
+       ]
+      ]
+     }
+    ]
    }
   },
   {
@@ -5585,7 +5620,11 @@
       "https://24heureinfo.com/education/universite-de-lome-le-guide-complet-des-concours-et-appels-a-candidatures-pour-lannee-2026-2027/"
      ]
     ],
-    "le": "2026-12-29"
+    "le": "2026-12-29",
+    "prep": [
+     "Le tri se fait sur les notes de français, de mathématiques et de SVT aux deux bacs.",
+     "Selection uses your marks in French, mathematics and life sciences in both bacs."
+    ]
    }
   },
   {
@@ -5894,7 +5933,7 @@
    "lien": "https://gnatepe.com/togo-les-concours-dentree-a-lenam-lensf-et-lenas-2026-sont-ouverts-940-places-disponibles/",
    "fiche": {
     "cond": [
-     "Être togolaise, avoir le BAC II et 30 ans au plus. Pour les agents du ministère de la Santé, 40 ans au plus et cinq ans de service.",
+     "Avoir la nationalité togolaise, le BAC II et 30 ans au plus. Pour les agents du ministère de la Santé, 40 ans au plus et cinq ans de service.",
      "Be Togolese, hold the BAC II and be at most 30. For Health Ministry staff, at most 40 with five years of service."
     ],
     "dates": [
@@ -5976,8 +6015,8 @@
    "lien": "https://gnatepe.com/togo-les-concours-dentree-a-lenam-lensf-et-lenas-2026-sont-ouverts-940-places-disponibles/",
    "fiche": {
     "cond": [
-     "Être togolais, avoir le BEPC et entre 18 et 30 ans.",
-     "Be Togolese, hold the BEPC and be aged 18 to 30."
+     "Être togolais, avoir le BEPC et entre 18 et 30 ans. Des conditions à part existent pour les fonctionnaires.",
+     "Be Togolese, hold the BEPC and be aged 18 to 30. Separate conditions apply to civil servants."
     ],
     "dates": [
      "Session 2026 : dossiers du 27 juillet au 28 août à 17 h, écrit le 10 septembre avec appel à 6 h. Centres de Lomé, Tsévié, Atakpamé, Sokodé, Kara et Dapaong.",
@@ -6028,8 +6067,8 @@
    "lien": "https://www.emploitogo.info/concours-cfpj-2026/",
    "fiche": {
     "cond": [
-     "Être togolais, avoir une licence en droit et entre 18 et 40 ans au 31 décembre. Pour les fonctionnaires, 45 ans au plus et cinq ans de service. On ne peut se présenter que deux fois.",
-     "Be Togolese, hold a law bachelor's and be aged 18 to 40 on 31 December. For civil servants, at most 45 with five years of service. You may sit it only twice."
+     "Être togolais, avoir une licence en droit et entre 18 et 40 ans au 31 décembre. Pour les fonctionnaires, 45 ans au plus et cinq ans de service. Trois essais au plus.",
+     "Be Togolese, hold a law bachelor's and be aged 18 to 40 on 31 December. For civil servants, at most 45 with five years of service. Three attempts at most."
     ],
     "dates": [
      "Session 2026 : dossiers du 11 mai au 10 juillet, pour les promotions 2027-2028 et 2028-2029. Un arrêté séparé fixe les dates d'écrit et le nombre de places.",
@@ -6121,8 +6160,8 @@
      "5,000 CFA francs for external candidates, 10,000 for civil servants."
     ],
     "prep": [
-     "À l'écrit, le droit civil, pénal, administratif, social et commercial, avec les procédures. À l'admission, le droit international et les textes de l'Union africaine, de l'OHADA, de la CEDEAO et de l'UEMOA.",
-     "The written stage covers civil, criminal, administrative, social and commercial law, with procedure. The final stage covers international law and the texts of the African Union, OHADA, ECOWAS and UEMOA."
+     "Une note sous 5 sur 20 à l'écrit élimine. L'admission ajoute deux oraux, dont un sur le droit international et les textes de l'Union africaine, de l'OHADA, de la CEDEAO et de l'UEMOA, puis un test d'informatique.",
+     "A mark below 5 out of 20 in the written exam eliminates you. The final stage adds two orals, one on international law and the texts of the African Union, OHADA, ECOWAS and UEMOA, then a computer test."
     ],
     "apres": [
      "Magistrat, après 24 mois de formation.",
@@ -6138,7 +6177,42 @@
       "https://togobreakingnews.info/togo-nouveau-concours-de-la-magistrature/"
      ]
     ],
-    "le": "2026-12-29"
+    "le": "2026-12-29",
+    "voies": [
+     {
+      "n": [
+       "Écrit",
+       "Written exam"
+      ],
+      "r": [],
+      "ep": [
+       [
+        "Droit civil et procédure civile",
+        "Civil law and procedure",
+        "4 h",
+        ""
+       ],
+       [
+        "Droit pénal et procédure pénale",
+        "Criminal law and procedure",
+        "4 h",
+        ""
+       ],
+       [
+        "Droit administratif",
+        "Administrative law",
+        "4 h",
+        ""
+       ],
+       [
+        "Culture générale",
+        "General knowledge",
+        "3 h",
+        ""
+       ]
+      ]
+     }
+    ]
    }
   },
   {
@@ -6248,8 +6322,8 @@
      "Be Togolese, single with no children, hold a bachelor's and be aged 21 to 26 on 31 December of the previous year. Open to women and men."
     ],
     "dates": [
-     "Session 2026 : communiqué le 9 janvier, dossiers du 12 janvier au 13 février, écrit le 28 mars à Lomé et à Kara. Les dates de 2027 ne sont pas publiées : surveillez janvier.",
-     "2026 session: notice on 9 January, files from 12 January to 13 February, written exam on 28 March in Lomé and Kara. The 2027 dates are not out: watch January."
+     "Session 2026 : dossiers du 12 janvier au 13 février, écrit le 28 mars à Lomé et à Kara. Les dates de 2027 ne sont pas publiées : surveillez janvier.",
+     "2026 session: files from 12 January to 13 February, written exam on 28 March in Lomé and Kara. The 2027 dates are not out: watch January."
     ],
     "dos": [
      "Demande manuscrite avec l'option (sciences, lettres ou gestion) et le centre, acte de naissance, certificat de nationalité, carte d'identité, casier judiciaire de moins de trois mois, diplôme, certificat médical et deux photos. Dépôt dans les groupements de gendarmerie.",
@@ -6267,10 +6341,6 @@
      [
       "La Voix de la Nation, communiqué du ministère de la Défense",
       "https://lavoixdelanation.tg/index.php/2026/01/11/togo-concours-de-recrutement-direct-deleves-officiers-a-lefofat/"
-     ],
-     [
-      "Site officiel du Togo, 11 janvier 2026",
-      "https://www.republiquetogolaise.com/formation/1101-11486-l-ecole-de-formation-des-officiers-des-forces-armees-togolaises-recrute"
      ]
     ],
     "le": "2026-12-29"
@@ -6561,25 +6631,81 @@
     "TG"
    ],
    "date_limite": "2026-08-21",
-   "texte_fr": "Les Écoles normales de formation des professeurs d'école recrutent sur dossier. La formation dure deux ans.",
-   "texte_en": "The primary teacher training colleges recruit on files. Training lasts two years.",
+   "texte_fr": "Les Écoles normales de formation des professeurs d'école recrutent sur dossier, puis après un entretien. La formation dure deux ans.",
+   "texte_en": "The primary teacher training colleges select on files, then after an interview. Training lasts two years.",
    "periode_fr": "Session 2026 : dossiers du 27 juillet au 21 août 2026",
    "periode_en": "2026 session: files from 27 July to 21 August 2026",
    "annee_dates": 2026,
-   "lien": "https://yop.l-frii.com/formations/togo-enfpe-recrutement-deleves-professeurs-2026-2028/",
+   "lien": "https://www.emploitogo.info/togo-recrutement-deleves-professeurs-2026-2028-les-candidatures-sont-ouvertes/",
    "fiche": {
     "cond": [
-     "Être togolais. Les autres conditions sont dans le communiqué.",
-     "Be Togolese. The other requirements are in the notice."
+     "Être togolais, avoir entre 18 et 35 ans, et le BAC II ou un CAP.",
+     "Be Togolese, aged 18 to 35, and hold the BAC II or a CAP."
     ],
     "dates": [
-     "Session 2026 : dossiers du 27 juillet au 21 août, dans les directions régionales de l'éducation ou dans les écoles normales.",
-     "2026 session: files from 27 July to 21 August, at regional education offices or at the colleges."
+     "Session 2026 : dossiers du 27 juillet au 21 août, dans les directions régionales de l'éducation ou dans les écoles normales. Entretien le 5 octobre pour les présélectionnés.",
+     "2026 session: files from 27 July to 21 August, at regional education offices or at the colleges. Interview on 5 October for shortlisted candidates."
     ],
     "src": [
      [
-      "YOP L-FRII, communiqué pour la promotion 2026-2028",
-      "https://yop.l-frii.com/formations/togo-enfpe-recrutement-deleves-professeurs-2026-2028/"
+      "Emploi Togo, communiqué du ministre du 21 juillet 2026",
+      "https://www.emploitogo.info/togo-recrutement-deleves-professeurs-2026-2028-les-candidatures-sont-ouvertes/"
+     ],
+     [
+      "Emploi Togo, convocation à l'entretien",
+      "https://www.emploitogo.info/concours-enfpe-2026-2028-les-candidats-preselectionnes-convoques-pour-lentretien/"
+     ]
+    ],
+    "le": "2026-12-29",
+    "dos": [
+     "Demande manuscrite, acte de naissance, certificat de nationalité, casier judiciaire et certificat médical de moins de trois mois, diplômes et relevés, reçu.",
+     "Handwritten application, birth certificate, nationality certificate, criminal record extract and medical certificate under three months old, diplomas and transcripts, receipt."
+    ],
+    "frais": [
+     "5 000 F CFA pour l'étude du dossier.",
+     "5,000 CFA francs for the file review."
+    ]
+   }
+  },
+  {
+   "nom": "Entrée à l'ENS d'Atakpamé, professeurs de collège (Togo)",
+   "nom_en": "Entry to ENS Atakpamé, lower secondary teachers (Togo)",
+   "type": "enseignement",
+   "pays": [
+    "TG"
+   ],
+   "date_limite": "2026-09-29",
+   "texte_fr": "L'École normale supérieure d'Atakpamé prépare en trois ans à la licence professionnelle d'enseignement, en français, mathématiques ou physique-chimie et technologie. L'entrée se fait sur dossier.",
+   "texte_en": "The Atakpamé teacher training college offers a three-year professional teaching bachelor's in French, mathematics or physics-chemistry and technology. Entry is on your record.",
+   "periode_fr": "Session 2026 : dossiers du 14 au 29 septembre 2026",
+   "periode_en": "2026 session: files from 14 to 29 September 2026",
+   "annee_dates": 2026,
+   "lien": "https://www.emploitogo.info/ens-datakpame-appel-a-candidatures-pour-la-promotion-2026-2029/",
+   "fiche": {
+    "cond": [
+     "Bac A, C, D ou E, avec au moins 10 sur 20 dans la matière choisie.",
+     "Bac A, C, D or E, with at least 10 out of 20 in your chosen subject."
+    ],
+    "dates": [
+     "Session 2026 : dossiers du 14 au 29 septembre.",
+     "2026 session: files from 14 to 29 September."
+    ],
+    "dos": [
+     "Demande manuscrite, acte de naissance, certificat de nationalité, bulletins de seconde à terminale, relevés du BAC I et du BAC II, reçu.",
+     "Handwritten application, birth certificate, nationality certificate, upper secondary school reports, BAC I and BAC II transcripts, receipt."
+    ],
+    "frais": [
+     "Dossier : 5 000 F CFA. Chaque année : 15 000 F d'inscriptions et de mutuelle, plus 1 500 F par crédit.",
+     "File: 5,000 CFA francs. Each year: 15,000 for registration and health cover, plus 1,500 per credit."
+    ],
+    "savoir": [
+     "Cette voie recrute des élèves non fonctionnaires : le diplôme ne donne pas un poste automatique.",
+     "This route takes students who are not civil servants: the diploma does not bring an automatic post."
+    ],
+    "src": [
+     [
+      "Emploi Togo, communiqué du 7 septembre 2026",
+      "https://www.emploitogo.info/ens-datakpame-appel-a-candidatures-pour-la-promotion-2026-2029/"
      ]
     ],
     "le": "2026-12-29"
