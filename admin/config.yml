@@ -418,6 +418,26 @@ collections:
         fields:
           - {name: seuil, label: "Seuil du lexique (nombre d'articles minimum)", widget: number, value_type: int, default: 3, min: 1, max: 50, hint: "Un terme s'affiche dès qu'il apparaît dans au moins ce nombre d'articles. Montez-le quand il y aura beaucoup d'articles."}
           - {name: ignores, label: "Mots à ne jamais afficher", widget: list, required: false, hint: "Des mots courants que le site aurait repérés à tort, par exemple « entreprises ».", field: {name: mot, label: "Mot", widget: string}}
+  - name: masques
+    label: "Liens mis de côté"
+    description: "Liens et fiches cachés du site tant qu'ils ne sont pas vérifiés. Rien n'est supprimé : retirez une ligne pour remettre l'élément en ligne."
+    files:
+      - name: masques
+        label: "Liens mis de côté"
+        file: data/masques.json
+        fields:
+          - {name: note, label: "Note", widget: hidden, required: false}
+          - name: liste
+            label: "Liens mis de côté"
+            widget: list
+            summary: "{{fields.nom}}"
+            label_singular: "lien"
+            fields:
+              - {name: lien, label: "Lien caché", widget: string}
+              - {name: prefixe, label: "Cacher aussi toutes les pages de ce site", widget: boolean, default: false, required: false}
+              - {name: nom, label: "Élément concerné", widget: string}
+              - {name: raison, label: "Pourquoi il est mis de côté", widget: string, required: false}
+              - {name: depuis, label: "Depuis le", widget: string, required: false}
   - name: citations
     label: "Citations du jour"
     description: "Une citation différente s'affiche chaque jour."
