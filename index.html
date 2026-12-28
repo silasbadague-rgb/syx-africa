@@ -4106,11 +4106,13 @@ const mapEcole = x => {
 ECOLES.length = 0;
 /* Écoles : chargées à part (data/ecoles.json une fois hébergé, sinon data/ecoles-data.js), pour alléger la page. */
 /* Nombres affichés pendant le chargement, avant l'arrivée des listes à jour. Le navigateur garde ensuite les derniers nombres vus. */
-let CPT = {suivies: 119, bourses: 135, ecoles: 398, concours: 119}, dataOk = false;
+let CPT = {suivies: 119, bourses: 135, ecoles: 1175, concours: 140}, dataOk = false;
 try { const c = JSON.parse(localStorage.getItem('syx-compte') || 'null'); if (c && Date.now() - c.le < 2592e5) CPT = Object.assign(CPT, c.n); } catch (e) {}
 let ECOLES_N = CPT.ecoles;
+const MINI = [], nbEcoles = () => ECOLES.length ? ECOLES.length + MINI.length : ECOLES_N;
+const mapMini = (c, d, [n, s, v, t, doms]) => ({mini: 1, n: [n + (s && s !== n ? ' (' + s + ')' : ''), n + (s && s !== n ? ' (' + s + ')' : '')], l: [v + ', ' + paysName(c)[0], v + ', ' + paysName(c)[1]], t: ['Établissement privé autorisé par le ministère', 'Private institution authorised by the ministry'], u: t === 'g' && d.g || d.u, pays: c, type: 'prive', doms, adm: ['dossier'], ville: v, vs: v.split(', '), ti: d.titre, le: d.le, f: {}});
 const nbSuivies = () => dataOk ? BOURSES.filter(b => !b.closed).length : CPT.suivies, nbBourses = () => dataOk ? BOURSES.length : CPT.bourses, nbConcours = () => dataOk ? CONCOURS.length : CPT.concours;
-const gardeCompte = () => { try { if (dataOk) CPT = {suivies: nbSuivies(), bourses: BOURSES.length, ecoles: ECOLES.length || ECOLES_N, concours: CONCOURS.length}; localStorage.setItem('syx-compte', JSON.stringify({le: Date.now(), n: CPT})); } catch (e) {} };
+const gardeCompte = () => { try { if (dataOk) CPT = {suivies: nbSuivies(), bourses: BOURSES.length, ecoles: nbEcoles(), concours: CONCOURS.length}; localStorage.setItem('syx-compte', JSON.stringify({le: Date.now(), n: CPT})); } catch (e) {} };
 let ecState = 0, ecTimer = 0;
 /* Dernière barrière : un contenu lu dans data/ ne peut jamais contenir de lien piégé (« javascript: », « data: »), même publié par erreur. */
 const sansPiege = x => typeof x === 'string' ? (/^[\s\u0000-\u001f]*(javascript|data|vbscript)[\s\u0000-\u001f]*:/i.test(x) ? '' : x) : Array.isArray(x) ? x.map(sansPiege) : x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, sansPiege(v)])) : x;
@@ -4118,10 +4120,12 @@ const isHosted = () => /^https?:$/.test(location.protocol) && !window.claude && 
 const afterEcoles = () => { try { mkSECTIONS(); mkDATA(); mkALL(); } catch (e) {} try { render(); } catch (e) {} try { route(false); } catch (e) {} };
 const needEcoles = () => {
   if (ecState === 1 || ecState === 2) return; ecState = 1; clearTimeout(ecTimer);
-  const done = list => { ECOLES.length = 0; ECOLES.push(...list.map(mapEcole)); ecState = 2; ECOLES_N = ECOLES.length; gardeCompte(); afterEcoles(); };
+  const done = list => { ECOLES.length = 0; ECOLES.push(...list.map(mapEcole)); ecState = 2; ECOLES_N = nbEcoles(); gardeCompte(); afterEcoles(); };
   const fail = () => { ecState = 3; try { drawEcoles(); } catch (e) {} };
   const viaScript = () => { if (window.SYX_ECOLES) return void setTimeout(() => done(window.SYX_ECOLES)); const sc = document.createElement('script'); sc.src = 'data/ecoles-data.js'; sc.onload = () => window.SYX_ECOLES ? done(window.SYX_ECOLES) : fail(); sc.onerror = fail; document.head.appendChild(sc); };
-  if (isHosted()) fetch('data/ecoles.json', {cache: 'no-cache'}).then(r => r.ok ? r.json().then(sansPiege) : Promise.reject()).then(j => { const l = j && (j.liste || j); if (Array.isArray(l) && l.length) done(l); else viaScript(); }).catch(viaScript);
+  /* Écoles privées autorisées (data/ecoles-liste.json) : listes officielles des ministères, affichées en version courte. */
+  const liste = isHosted() && !MINI.length ? fetch('data/ecoles-liste.json', {cache: 'no-cache'}).then(r => r.ok ? r.json().then(sansPiege) : {}).then(o => { MINI.length = 0; Object.entries(o).forEach(([c, d]) => d.liste.forEach(x => MINI.push(mapMini(c, d, x)))); }).catch(() => {}) : Promise.resolve();
+  if (isHosted()) fetch('data/ecoles.json', {cache: 'no-cache'}).then(r => liste.then(() => r)).then(r => r.ok ? r.json().then(sansPiege) : Promise.reject()).then(j => { const l = j && (j.liste || j); if (Array.isArray(l) && l.length) done(l); else viaScript(); }).catch(viaScript);
   else viaScript();
 };
 document.addEventListener('focusin', e => { if (ecState !== 2 && e.target.matches && e.target.matches('input[type=search], #hq, #q, #gq, #eq, #ask-q')) needEcoles(); });
@@ -4749,7 +4753,7 @@ const UI2 = {
  rq:["Recherche : ","Search: "], rnone:["Aucun résultat. Essayez un mot plus simple, ou posez la question à l'assistant.","No results. Try a simpler word, or ask the assistant."],
  regs:{Tous:["Toutes","All"],Afrique:["Afrique","Africa"],Europe:["Europe","Europe"],Asie:["Asie","Asia"],Ameriques:["Amériques","Americas"],Monde:["Monde entier","Worldwide"]}
 };
-const SECTIONS = {}; const mkSECTIONS = () => Object.assign(SECTIONS, {bourses:nbBourses(), fellowships:FELLOWS.reduce((n, g) => n + g.items.length, 0), formations:FORMATIONS.length, emplois:EMPLOIS.length, concours:nbConcours(), ecoles:(ECOLES.length || ECOLES_N), guides:GUIDES.length, reseaux:RESEAUX.reduce((n, g) => n + (g.items || []).length, 0)}); mkSECTIONS();
+const SECTIONS = {}; const mkSECTIONS = () => Object.assign(SECTIONS, {bourses:nbBourses(), fellowships:FELLOWS.reduce((n, g) => n + g.items.length, 0), formations:FORMATIONS.length, emplois:EMPLOIS.length, concours:nbConcours(), ecoles:nbEcoles(), guides:GUIDES.length, reseaux:RESEAUX.reduce((n, g) => n + (g.items || []).length, 0)}); mkSECTIONS();
 const IDXD = {fellowships:["Leadership, subventions, hackathons","Leadership, grants, hackathons"],bourses:["Licence, master, doctorat, leadership","Bachelor's, master's, PhD, leadership"],formations:["Cours et certificats gratuits","Free courses and certificates"],emplois:["Agences, ONU, ONG, réseaux","Agencies, UN, NGOs, networks"],concours:["Prix, financement, réseau","Prizes, funding, networks"],ecoles:["Universités et écoles reconnues","Recognised universities and schools"],guides:["CV, lettre, visa, entretien","CV, letter, visa, interview"],reseaux:["LinkedIn, Banque mondiale, FMI, ONU, ONG","LinkedIn, World Bank, IMF, UN, NGOs"]};
 
 let lang = 'fr';
@@ -4856,29 +4860,33 @@ const EC_MIN = /(^|\.)(minesup\.gov\.cm|mesrsfp\.gouv\.td|dg-enseignementsup\.ml
 const ecRow = e => { const en = lang === 'en', n = T(e.n), u = e.ladm || e.u, h = u ? logoHost(u) : '', [wa, menu] = shareLinks(n, 'ecoles');
   const go = EC_SRC.test(h) ? (en ? 'See the source page' : 'Voir la page source') : EC_MIN.test(h) ? (en ? 'Ministry page' : 'Page du ministère') : e.ladm ? (en ? 'See admissions' : 'Voir les admissions') : (en ? 'Visit website' : 'Voir le site');
   return `<li class="row rb ec">${lgBox(e.logo, 'school')}<div><h3>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>` : esc(n)}</h3><div class="rb-l">${flagsIn(T(e.l))}<span>${esc(T(e.l))}</span></div><p>${esc(T(e.pres || e.t))}</p><div class="rb-t">${[T(ETYPES[e.type] || ETYPES.intl), ...e.adm.map(a => T(EADM[a]))].map(x => `<span>${esc(x)}</span>`).join('')}</div><div class="rb-f">${fiabTag(e)}${staleTag(e.dy, e.dr)}</div>${ecEntree(e)}${ficheHtml(e)}</div><div class="rb-a">${u ? `<a class="rb-go" href="${esc(u)}" target="_blank" rel="noopener">${go} <span aria-hidden="true">↗</span></a>` : ''}${wa}${favBtn(n, u, 'ecoles')}${appBtn(n, u, 'ecoles')}${menu}</div></li>`; };
-const sRow = ecRow;
+/* version courte : écoles privées des listes officielles */
+const miniRow = e => { const en = lang === 'en', n = T(e.n), q = 'https://www.google.com/search?q=' + encodeURIComponent(e.n[0] + ' ' + e.ville + ' ' + paysName(e.pays)[0]), [wa, menu] = shareLinks(n, 'ecoles');
+  return `<li class="row rb nolg ec mini"><div><h3>${esc(n)}</h3><div class="rb-l">${flagsIn(T(e.l))}<span>${esc(T(e.l))}</span></div><p>${esc(T(e.t))}</p><p class="fsrc"><b>${en ? 'Source' : 'Source'}</b> <a href="${esc(e.u)}" target="_blank" rel="noopener">${esc(T(e.ti))}</a></p></div><div class="rb-a"><a class="rb-go" href="${esc(q)}" target="_blank" rel="noopener">${en ? 'Find its website' : 'Chercher son site'} <span aria-hidden="true">↗</span></a>${wa}${menu}</div></li>`; };
+const sRow = e => e.mini ? miniRow(e) : ecRow(e);
 let eOnly = null;
 const drawEcoles = () => {
   const box = $('#list-ecoles'); if (!box) return;
   if (ecState !== 2) { const en0 = lang === 'en'; box.innerHTML = ecState === 3 ? `<li class="row"><p class="muted">${en0 ? 'The list of schools could not be loaded. Check your connection.' : 'La liste des écoles n\'a pas pu être chargée. Vérifiez votre connexion.'} <button type="button" class="btn" data-ecretry>${en0 ? 'Try again' : 'Réessayer'}</button></p></li>` : `<li class="row"><p class="muted">${en0 ? 'Loading schools…' : 'Chargement des écoles…'}</p></li>`; if (ecState === 0) needEcoles(); return; }
   const en = lang === 'en', k = en ? 1 : 0;
-  mkETABS();
+  mkETABS(); const TOUT = [...ECOLES, ...MINI];
   if (!eTab || !ETABS.some(t => t[0] === eTab)) eTab = (pays && ETABS.some(t => t[0] === pays)) ? pays : (ETABS.some(t => t[0] === 'TD') ? 'TD' : ETABS[0][0]);
-  $('#etabs').innerHTML = ETABS.map(([c, l]) => `<button type="button" role="tab" aria-selected="${eTab === c}" data-et="${c}">${c !== 'autres' && c !== 'tous' ? flag(c) : ''}${esc(l[k] || c)}<small>${ECOLES.filter(e => inTab(e, c)).length}</small></button>`).join('');
-  const inT = ECOLES.filter(e => inTab(e, eTab));
+  $('#etabs').innerHTML = ETABS.map(([c, l]) => `<button type="button" role="tab" aria-selected="${eTab === c}" data-et="${c}">${c !== 'autres' && c !== 'tous' ? flag(c) : ''}${esc(l[k] || c)}<small>${TOUT.filter(e => inTab(e, c)).length}</small></button>`).join('');
+  const inT = TOUT.filter(e => inTab(e, eTab));
   const types = Object.keys(ETYPES).filter(t => inT.some(e => e.type === t));
   $('#etype').innerHTML = `<option value="Tous">${en ? 'All types' : 'Tous les types'}</option>` + types.map(t => `<option value="${t}"${t === eType ? ' selected' : ''}>${esc(ETYPES[t][k])}</option>`).join('');
-  const villes = [...new Set(inT.map(e => e.ville.split(/[,(]| et /)[0].trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'fr'));
+  const villes = [...new Set(inT.flatMap(e => e.vs || [e.ville.split(/[,(]| et /)[0].trim()]).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'fr'));
   if (eVille && !villes.includes(eVille)) eVille = '';
   $('#eville').innerHTML = `<option value="">${en ? 'All cities' : 'Toutes les villes'}</option>` + villes.map(v => `<option${v === eVille ? ' selected' : ''}>${esc(v)}</option>`).join('');
   $('#edom').innerHTML = [['Tous', ['Tous', 'All']], ...Object.entries(EDOMS)].map(([c, l]) => `<button type="button" class="fb" aria-pressed="${eDom === c}" data-ed="${c}">${esc(l[k])} <small>${c === 'Tous' ? inT.length : inT.filter(e => e.doms.includes(c)).length}</small></button>`).join('');
   $('#eadm').innerHTML = [['Tous', ['Tous', 'All']], ...Object.entries(EADM)].map(([c, l]) => `<button type="button" class="fb" aria-pressed="${eAdm === c}" data-ea="${c}">${esc(l[k])}</button>`).join('');
   const sx = eOnly ? null : sxFiltre(eQ, 'ecole');
-  const L = inT.filter(e => (eType === 'Tous' || e.type === eType) && (eDom === 'Tous' || e.doms.includes(eDom)) && (eAdm === 'Tous' || e.adm.includes(eAdm)) && (!eVille || e.ville.startsWith(eVille)) && (!sx || sx.has(e))); if (sx) L.sort((a, b) => sx.get(a) - sx.get(b));
+  const L = inT.filter(e => (eType === 'Tous' || e.type === eType) && (eDom === 'Tous' || e.doms.includes(eDom)) && (eAdm === 'Tous' || e.adm.includes(eAdm)) && (!eVille || (e.vs ? e.vs.includes(eVille) : e.ville.startsWith(eVille))) && (!sx || sx.has(e))); if (sx) L.sort((a, b) => sx.get(a) - sx.get(b));
   if (eOnly) { L.length = 0; L.push(eOnly); }
   $('#enb').textContent = L.length + (en ? (L.length > 1 ? ' schools' : ' school') : (L.length > 1 ? ' établissements' : ' établissement'));
-  if (sx) setTimeout(() => { if (sx.size < ECOLES.length) sxMarque(box, sxLire(eQ, 'ecole')); });
+  if (sx) setTimeout(() => { if (sx.size < ECOLES.length + MINI.length) sxMarque(box, sxLire(eQ, 'ecole')); });
   box.innerHTML = L.length ? L.map(sRow).join('') : `<li class="row"><div></div><div><p>${en ? 'No school matches these filters.' : 'Aucun établissement ne correspond à ces filtres.'}</p></div></li>`;
+  plie(box, 30, [eTab, eType, eDom, eAdm, eVille, eQ, eOnly ? 1 : 0].join('|'));
 };
 $('#etabs').addEventListener('click', e => { const b = e.target.closest('[data-et]'); if (!b) return; eOnly = null; eTab = b.dataset.et; eType = 'Tous'; eVille = ''; drawEcoles(); });
 $('#edom').addEventListener('click', e => { const b = e.target.closest('[data-ed]'); if (!b) return; eOnly = null; eDom = b.dataset.ed; drawEcoles(); });
@@ -5172,14 +5180,14 @@ const sxLire = (q, seul) => {
 };
 /* toutes les fiches du site, préparées une fois */
 const sxIndex = () => {
-  const cle = [lang, BOURSES.length, ecState, ECOLES.length, OFFRES.length, FORMATIONS.length, NEWS.length, EMPLOYEURS.length, AGRIOPP.length, CONCOURS.length, dataOk, ORFIL ? 1 : 0, SXEV ? 1 : 0, SXFE ? 1 : 0].join('|');
+  const cle = [lang, BOURSES.length, ecState, ECOLES.length, MINI.length, OFFRES.length, FORMATIONS.length, NEWS.length, EMPLOYEURS.length, AGRIOPP.length, CONCOURS.length, dataOk, ORFIL ? 1 : 0, SXEV ? 1 : 0, SXFE ? 1 : 0].join('|');
   if (SXC && SXC.cle === cle) return SXC;
   const en = lang === 'en', D = [], two = v => [v].flat().join(' ');
   const sans = t => en ? t : t.replace(/ ai(?= )/g, ''), add = (k, o, h, ti, tx, x) => { const T0 = sans(sxNet(sxN(two(ti)))), X0 = sans(sxNet(sxN(two(tx)))); D.push(Object.assign({k, o, h, T: T0, X: X0, br: sxN(two(ti) + ' ' + two(tx))}, x)); };
   const lien = (t, c, d, href, ic, at) => `<li class="row rb ec">${lgBox('', ic)}<div><h3><a href="${esc(href)}"${at || ''}>${esc(t)}</a></h3><div class="rb-l"><span>${esc(c)}</span></div><p>${esc(d)}</p></div></li>`;
   const court = t => { t = String(t || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(); return t.length > 190 ? t.slice(0, 190).replace(/\s\S*$/, '') + '…' : t; };
   BOURSES.forEach(b => { add('bourse', b, () => bRow(b), b.n, [b.d, b.p, T(b.t)].flat(), {dom: b.dom || ['*'], niv: b.niv, pays: b.pays || null, px: b.px, de: sxN(two(b.d)), cl: !!b.closed}); });
-  ECOLES.forEach(e => add('ecole', e, () => sRow(e), e.n, [e.l, T(e.t), e.ville, (e.f && e.f.tutelle) || ''].flat(), {ec: e.doms || [], li: sxN(two(e.l) + ' ' + e.ville), pays: [e.pays], conc: (e.adm || []).includes('concours')}));
+  [...ECOLES, ...MINI].forEach(e => add('ecole', e, () => sRow(e), e.n, [e.l, T(e.t), e.ville, (e.f && e.f.tutelle) || ''].flat(), {ec: e.doms || [], li: sxN(two(e.l) + ' ' + e.ville), pays: [e.pays], conc: (e.adm || []).includes('concours')}));
   OFFRES.forEach(o => { if (!o.dl || daysTo(o.dl) >= 0) add('offre', o, () => oCard(o), o.n, [o.org, T(o.c)], {pays: (o.pays || []).length ? o.pays : null, st: o.ty === 'stage'}); });
   EMPLOYEURS.forEach(e => add('emploi', e, () => empRow(e), [e.n, two(ESECT[e.s] || '')], T(e.t), {pays: (e.pays || []).length ? e.pays : null}));
   EMPLOIS.forEach(e => add('emploi', e, () => eRow(e), e.n, [T(e.t), two(e.tag)], {pays: null}));
@@ -5640,7 +5648,7 @@ const render = () => {
   document.body.classList.toggle('L-en', lang === 'en');
   drawNav();
   drawFoot(); try { drawTiers(); } catch (e) {} try { drawAP(); } catch (e) {} if (typeof drawTick === 'function' && $('#tick-tr')) try { drawTick(); } catch (e) {} try { drawHero(); } catch (e) {} try { drawCarte(); } catch (e) {} try { drawFav(); } catch (e) {} try { drawPrep(); drawTraj(false); } catch (e) {} try { drawResults(); } catch (e) {} try { drawApps(); } catch (e) {} try { drawGagnants(); } catch (e) {}
-  { const en = lang === 'en', nf = FORMATIONS.length, ne = (ECOLES.length || ECOLES_N); $('#ab-figs').innerHTML = [[nbSuivies(), en ? 'scholarships listed with their source' : 'bourses avec leur source'], [nf, en ? 'free courses' : 'formations gratuites'], [ne, en ? 'schools and universities' : 'écoles et universités'], [PAYS.length - 1, en ? 'African countries covered' : 'pays africains couverts'], ['100 %', en ? 'of the information open to all' : 'des informations ouvertes à tous']].map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join(''); }
+  { const en = lang === 'en', nf = FORMATIONS.length, ne = nbEcoles(); $('#ab-figs').innerHTML = [[nbSuivies(), en ? 'scholarships listed with their source' : 'bourses avec leur source'], [nf, en ? 'free courses' : 'formations gratuites'], [ne, en ? 'schools and universities' : 'écoles et universités'], [PAYS.length - 1, en ? 'African countries covered' : 'pays africains couverts'], ['100 %', en ? 'of the information open to all' : 'des informations ouvertes à tous']].map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join(''); }
   $('#maj').textContent = T(MAJ);
   $('#fpays').innerHTML = `<option value="">${lang === 'en' ? 'All countries' : 'Tous les pays'}</option>` + PAYS.map(([c, n]) => `<option value="${c}"${c === pays ? ' selected' : ''}>${esc(T(n))}</option>`).join('');
   $('#gq').placeholder = T(UI2.gq); $('#q').placeholder = T(UI2.q); $('#qf').placeholder = T(UI2.qf); $('#ask-q').placeholder = T(UI.ph);
@@ -5714,7 +5722,7 @@ document.addEventListener('click', async e => { const b = e.target.closest('.cpy
 
 const drawResults = () => {
   const en = lang === 'en', box = $('#rs-figs'); if (!box) return;
-  const nf = FORMATIONS.length, ne = (ECOLES.length || ECOLES_N);
+  const nf = FORMATIONS.length, ne = nbEcoles();
   box.innerHTML = [[nbBourses(), en ? 'scholarships, each with its official page' : 'bourses, chacune avec sa page officielle'], [nf, en ? 'free courses' : 'formations gratuites'], [ne, en ? 'schools and universities' : 'écoles et universités'], [nbConcours(), en ? 'competitive exams' : 'concours'], [EMPLOIS.length, en ? 'job and internship sources' : 'sources d’emplois et de stages']].map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('');
   const NM = en ? 'Not measured yet' : 'Pas encore mesuré';
   $('#rs-kpi').innerHTML = [[NM, en ? 'young people helped' : 'jeunes accompagnés'], [NM, en ? 'applications submitted with our help' : 'candidatures déposées avec notre aide'], [NM, en ? 'applications accepted, confirmed by the person' : 'candidatures acceptées, confirmées par la personne'], ['0', en ? 'reports received and handled' : 'signalements reçus et traités'], ['0', en ? 'corrections published' : 'corrections publiées']].map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('');
@@ -6526,7 +6534,7 @@ const drawHero = () => {
   $('#hq').placeholder = en ? 'Scholarship, internship, course, keyword…' : 'Bourse, stage, formation, mot-clé…';
   const c = $('#hp').value;
   $('#hp').innerHTML = `<option value="">${en ? 'All countries' : 'Tous les pays'}</option>` + PAYS.filter(p => p[0] !== 'XX').map(([k, n]) => `<option value="${k}"${k === c ? ' selected' : ''}>${esc(T(n))}</option>`).join('');
-  $('#h-figs').innerHTML = [[nbSuivies(), en ? 'scholarships listed with their source' : 'bourses avec leur source'], [FORMATIONS.length, en ? 'free courses' : 'formations gratuites'], [(ECOLES.length || ECOLES_N), en ? 'schools and universities' : 'écoles et universités'], [PAYS.length - 1, en ? 'African countries covered' : 'pays africains couverts']].map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('');
+  $('#h-figs').innerHTML = [[nbSuivies(), en ? 'scholarships listed with their source' : 'bourses avec leur source'], [FORMATIONS.length, en ? 'free courses' : 'formations gratuites'], [nbEcoles(), en ? 'schools and universities' : 'écoles et universités'], [PAYS.length - 1, en ? 'African countries covered' : 'pays africains couverts']].map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('');
   drawQuote();
 };
 $('#hs').addEventListener('submit', e => {
@@ -7758,7 +7766,7 @@ try { drawLex(); } catch (e) {}
     const off = $('#sp-offers');
     if (off) off.innerHTML = (SP.offres || []).map(o => `<article class="pm-plan${o.id === 'partenaire' ? ' best' : ''}"><h3>${esc(two(o, 'nom'))}</h3><p class="pm-price"><b>${esc(two(o, 'prix'))}</b></p><ul>${(o[en_ ? 'avantages_en' : 'avantages_fr'] || o.avantages_fr || []).map(a => `<li>${esc(a)}</li>`).join('')}</ul><a class="btn ghost" href="#sp-form" data-spo="${esc(o.id)}">${L('Choisir', 'Choose')}</a></article>`).join('');
     const sel = $('#sp-sel'); if (sel) { const c = sel.value; sel.innerHTML = (SP.offres || []).map(o => `<option>${esc(two(o, 'nom'))}</option>`).join('') + `<option>${L('Je ne sais pas encore', 'Not sure yet')}</option>`; if (c) sel.value = c; }
-    const n1 = $('#sp-n1'); if (n1) { n1.textContent = fmt(nbBourses() + FORMATIONS.length + nbConcours() + EMPLOIS.length); $('#sp-n2').textContent = fmt(ECOLES.length || ECOLES_N); }
+    const n1 = $('#sp-n1'); if (n1) { n1.textContent = fmt(nbBourses() + FORMATIONS.length + nbConcours() + EMPLOIS.length); $('#sp-n2').textContent = fmt(nbEcoles()); }
     /* bandeau de la page d'accueil */
     const home = $('#v-accueil'); let band = $('#sp-band');
     if (home && !band) { band = document.createElement('div'); band.id = 'sp-band'; band.className = 'w sp-band'; home.appendChild(band); }
