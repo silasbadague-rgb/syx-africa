@@ -101,57 +101,59 @@ function etat(rub, x, en) {
 }
 
 /* ---------- mise en page ---------- */
-/* Fond blanc, encre presque noire, filets fins. Les couleurs de la marque (or, terre cuite, pêche) viennent du motif et du bouton ;
-   le bleu nuit reste pour le logo et le bas de page. */
-const CSS = `:root{--n:#102653;--i:#1b1a18;--s:#625c54;--r:#e4e0d9;--o:#f0b430;--t:#b5401a;--d:"Archivo","Arial Narrow",system-ui,sans-serif}
+/* Style « blocs de couleurs » choisi par silas : fond blanc, titres bleu nuit, chaque élément dans un bloc rose, jaune, vert, violet ou sable.
+   Les éléments dont la date est passée restent tous en sable (.off). */
+const CSS = `:root{--n:#102653;--i:#141210;--s:#4b4842;--r:#e6e8ed;--c1:#ffd3bf;--c2:#fde9ac;--c3:#d3ecd9;--c4:#e9dff7;--c5:#f3ebe0;--d:"Archivo","Arial Narrow",system-ui,sans-serif}
 *{box-sizing:border-box}body{margin:0;background:#fff;color:var(--i);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,"Noto Sans",sans-serif;overflow-wrap:break-word}
-a{color:inherit;text-decoration-color:#d9805f;text-decoration-thickness:1.5px;text-underline-offset:4px}a:hover{color:var(--t);text-decoration-color:currentColor}:focus-visible{outline:3px solid var(--i);outline-offset:2px}
-.w{max-width:1140px;margin:0 auto;padding:0 max(4vw,18px)}main>*{max-width:860px}
-h1,h2,h3{font-family:var(--d);font-stretch:88%;font-weight:750;line-height:1.12;letter-spacing:-.01em;margin:0}
-h1{font-size:clamp(32px,5vw,52px);line-height:1.05;letter-spacing:-.018em;text-wrap:balance}h2{font-size:27px;margin:52px 0 16px}h3{font-size:20px;line-height:1.28}
-header .w{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:66px}
-.brand{display:flex;align-items:center;gap:10px;color:var(--n)!important;text-decoration:none;font:800 24px var(--d);font-stretch:90%}
-.lg{font-weight:600;font-size:15px;padding:10px 0}
-nav.m{border-bottom:1px solid var(--r)}nav.m .w{display:flex;gap:17px;overflow-x:auto;scrollbar-width:none}
-nav.m a{flex:none;color:var(--s);text-decoration:none;font-weight:500;font-size:15px;padding:10px 0 11px;border-bottom:3px solid transparent}nav.m a:hover{color:var(--i)}nav.m a[aria-current]{color:var(--i);font-weight:650;border-color:var(--o)}
-.fil{font-size:14.5px;color:var(--s);padding:24px 0 16px;margin:0}.dek{font-size:19px;line-height:1.55;max-width:56ch;margin:16px 0 0}
-main.w{padding-bottom:72px}
-.tt{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) 312px;gap:56px;align-items:start}.mo{display:grid;grid-template-columns:repeat(3,1fr)}.mo svg{display:block;width:100%;height:auto}
-ul.li{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--r)}.li>li{position:relative;border-top:1px solid var(--r);padding:22px 0}.li>li:target{background:#fdf3d9;box-shadow:0 0 0 12px #fdf3d9;scroll-margin-top:24px}
-.li p{margin:6px 0 0}.li h3 a{text-decoration:none}.li h3 a:hover{text-decoration:underline}.li h3 a[target]::after{content:" ↗";font-weight:400;color:var(--s)}
-.li .q{display:grid;grid-template-columns:104px minmax(0,1fr);column-gap:28px}.li .g{display:grid;grid-template-columns:minmax(0,1fr) 56px;column-gap:28px}.li .q.g{grid-template-columns:104px minmax(0,1fr) 56px}
-.da{font-size:14.5px;line-height:1.35;color:var(--s)}.da b{display:block;font:750 38px/1 var(--d);font-stretch:88%;color:var(--i);margin-bottom:4px}.da i{display:block;font-style:normal;font-weight:650;margin-top:6px}.da .hot{color:var(--t)}.da .open{color:#1e6b3c}
-.lo{width:56px;height:56px;object-fit:contain}.mu{color:var(--s);font-size:15.5px}.ht{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.tg{display:flex;flex-wrap:wrap;gap:2px 18px;margin:8px 0 0;font-size:15px;color:var(--s)}.tg .hot,.tg .open{font-weight:650;color:#1e6b3c}.tg .hot{color:var(--t)}
-dl{display:grid;grid-template-columns:minmax(120px,200px) 1fr;margin:0;border-bottom:1px solid var(--r)}dt,dd{padding:13px 0;margin:0;border-top:1px solid var(--r)}dt{color:var(--s);padding-right:20px}
-.bt{display:inline-block;background:var(--o);color:var(--i);border-radius:6px;padding:12px 20px;font-weight:650;text-decoration:none}.bt:hover{background:#e3a31b;color:var(--i)}.bt.g{background:#f3f0ea}.bt.g:hover{background:#e8e3d9}
-.ac{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 0}.note{color:var(--s);font-size:16px;margin:26px 0}.note p{margin:0}
-.fi{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:auto 1fr;gap:0 72px}.fi .dek{margin:0;max-width:62ch}.fi .cote{grid-column:2;grid-row:1/3;align-self:start;position:sticky;top:20px}.fi h2:first-child{margin-top:44px}
-.th{max-width:none;display:flex;align-items:flex-start;justify-content:space-between;gap:32px;margin-bottom:28px}.th h1{max-width:20ch;font-size:clamp(30px,4.4vw,46px)}.th .lo{flex:none;width:80px;height:80px}
-.cote{background:#fdf3d9;padding:24px}.cote p{margin:0}.cote .j{font:750 29px/1.12 var(--d);font-stretch:88%;margin:4px 0 6px}.cote .hot,.cote .open{font-weight:650;color:#1e6b3c}.cote .hot{color:var(--t)}.cote .bt{display:block;text-align:center;margin-top:20px}.cote .l{margin-top:14px}
-.cp{columns:2 300px;column-gap:40px;margin:0;padding:0;list-style:none}.cp li{break-inside:avoid;margin:0 0 9px}
-footer{background:var(--n);color:#dfe7f3;padding:30px 0;font-size:15px}footer a,footer a:hover{color:#fff;text-decoration-color:#8da0c4}footer p{margin:0 0 10px}
-[hidden]{display:none!important}.fz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:34px 0 0}.fz label{font-size:14.5px;font-weight:600;min-width:0}.fz .q{grid-column:1/-1}
-.fz input,.fz select{display:block;width:100%;min-height:48px;margin-top:4px;padding:9px 12px;font:400 16px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:inherit;background:#fff;border:1px solid #8b8579;border-radius:6px}
-.fz .r{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}.fz .r p{margin:0;font-weight:650}.fz .r .mu{font-weight:400;flex-basis:100%}.fz button{font:600 15px/1.3 system-ui,sans-serif;color:inherit;background:none;border:0;padding:10px 0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-@media(max-width:860px){.tt{display:flex;flex-direction:column;align-items:stretch;gap:0}.mo{order:-1;grid-template-columns:repeat(6,1fr);margin:0 calc(-1*max(4vw,18px)) 26px}.tt .fil{padding-top:0}.fi{display:block}.fi .cote{position:static;margin-top:26px}}
-@media(max-width:700px){.fz{grid-template-columns:repeat(2,minmax(0,1fr))}.li .q,.li .q.g{grid-template-columns:72px minmax(0,1fr);column-gap:16px}.li .q .lo{display:none}.li .g{grid-template-columns:minmax(0,1fr) 48px;column-gap:16px}.li .g .lo{width:48px;height:48px}.da{font-size:13.5px}.da b{font-size:32px}.th .lo{width:68px;height:68px}.th{gap:16px}h2{margin-top:44px}}
-@media(max-width:560px){dl{grid-template-columns:1fr}dt{padding-bottom:0;font-size:15px}dd{border:0;padding-top:0}.ac .bt{width:100%;text-align:center}}`;
+a{color:var(--n);text-underline-offset:3px}:focus-visible{outline:3px solid var(--n);outline-offset:2px}
+.w{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+h1,h2,h3{font-family:var(--d);font-stretch:85%;font-weight:800;line-height:1.12;letter-spacing:-.01em;margin:0;color:var(--n)}
+h1{font-size:clamp(34px,5.4vw,60px);line-height:1.04;text-wrap:balance}h2{font-size:27px;margin:48px 0 16px}h3{font-size:22px;line-height:1.2}
+header .w{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--n);text-decoration:none;font:800 24px var(--d);font-stretch:90%}
+.lg{color:var(--n);border:1px solid #d5dae4;border-radius:10px;padding:8px 12px;font-weight:700;font-size:15px;text-decoration:none}
+nav.m{border-top:1px solid var(--r);border-bottom:1px solid var(--r)}nav.m .w{display:flex;overflow-x:auto;scrollbar-width:none}
+nav.m a{flex:none;color:#33405c;text-decoration:none;font-weight:600;font-size:15px;padding:11px 10px 9px;border-bottom:3px solid transparent}nav.m a[aria-current]{color:#8a5a00;border-color:#dda52b}
+.fil{font-size:14.5px;color:var(--s);padding:24px 0 14px;margin:0}.dek{font-size:19px;line-height:1.55;color:var(--s);max-width:60ch;margin:16px 0 0}main.w{padding-bottom:64px}
+.tt{text-align:center;padding-top:10px}.tt+.pa{margin-top:36px}.tt h1{max-width:20ch;margin:0 auto}.tt .dek{margin-left:auto;margin-right:auto}.tt .ac{justify-content:center}
+ul.li{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}ul.li.lg2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.li>li{border-radius:26px;padding:24px;display:flex;flex-direction:column;background:var(--c5)}.li>li:nth-child(5n+1){background:var(--c1)}.li>li:nth-child(5n+2){background:var(--c2)}.li>li:nth-child(5n+3){background:var(--c3)}.li>li:nth-child(5n+4){background:var(--c4)}.li.off>li{background:var(--c5)}
+.li>li:target{outline:3px solid var(--n);scroll-margin-top:20px}.li h3 a{text-decoration:none}.li h3 a:hover{text-decoration:underline}.li h3 a[target]::after{content:" ↗"}.li p{margin:8px 0 0}.mu{color:var(--s);font-size:15.5px}
+.lo{flex:none;width:58px;height:58px;border-radius:16px;background:#fff;padding:6px;object-fit:contain;margin-bottom:18px;color:var(--n)}span.lo{display:grid;place-items:center}span.lo svg{width:34px;height:34px}
+.li .da{margin-top:auto;padding-top:18px}.da b{display:block;font:800 28px/1.12 var(--d);font-stretch:85%;color:var(--n)}.da span{display:block;font-size:15.5px;margin-top:3px}.hot,.open{font-weight:700}.hot{color:#9c2f0b}.open{color:#14562c}.off span{color:var(--s)}
+.ht{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.pa,#ecoles section{border-radius:26px;padding:clamp(22px,3vw,36px);margin-top:16px;background:var(--c5)}.pa:nth-of-type(5n+1),#ecoles section:nth-of-type(5n+1){background:var(--c1)}.pa:nth-of-type(5n+2),#ecoles section:nth-of-type(5n+2){background:var(--c2)}.pa:nth-of-type(5n+3),#ecoles section:nth-of-type(5n+3){background:var(--c3)}.pa:nth-of-type(5n+4),#ecoles section:nth-of-type(5n+4){background:var(--c4)}.pa h2,#ecoles h2{margin:0 0 14px}.pa p{margin:0 0 14px;max-width:75ch}.pa>:last-child{margin-bottom:0}#ecoles h3{margin:22px 0 4px}#ecoles .mu{margin:0 0 12px}#ecoles li .mu{margin:0}#ecoles{margin-top:28px}
+dl{display:grid;grid-template-columns:minmax(120px,210px) 1fr;margin:0}dt,dd{padding:12px 0;margin:0;border-top:1px solid rgba(16,38,83,.14)}dt{font-weight:700;color:var(--n);padding-right:18px}dl>dt:first-child,dl>dt:first-child+dd{border:0}.pa p+dl>dt:first-child,.pa p+dl>dt:first-child+dd{border-top:1px solid rgba(16,38,83,.14)}.pa dl+p{margin-top:14px}
+.bt{display:inline-block;background:var(--n);color:#fff;border:2px solid var(--n);border-radius:14px;padding:11px 20px;font-weight:700;text-decoration:none}.bt.g{background:#fdeec6;color:var(--n);border-color:#fdeec6}
+.ac{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 0}.note{color:var(--s);margin:20px 0 0}.note p{margin:0}
+.fi{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:16px;align-items:start}.fi .bl{border-radius:26px;padding:clamp(22px,3vw,34px)}.fi .tx{background:var(--c1);align-self:stretch}.fi .tx h1{font-size:clamp(32px,4.6vw,50px)}.fi .tx p{margin:18px 0 0;font-size:20px;line-height:1.55;max-width:52ch}.fi .tx .lo{width:80px;height:80px;border-radius:20px;padding:9px;margin-bottom:22px}.cote{background:var(--c2)}.cote p{margin:0}.cote .j{font:800 31px/1.12 var(--d);font-stretch:85%;color:var(--n);margin:4px 0 6px}.cote .bt{display:block;text-align:center;margin:20px 0 4px}.cote .l{margin-top:12px}
+.tu{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:16px 0 0}.tu div{border-radius:26px;padding:22px 24px;background:var(--c3)}.tu div:nth-child(2){background:var(--c4)}.tu div:nth-child(3){background:var(--c5)}.tu span{display:block;font-size:15.5px;color:var(--s)}.tu b{display:block;font:800 22px/1.2 var(--d);font-stretch:85%;color:var(--n);margin-top:4px}
+.fa{border:1px solid var(--r);border-radius:26px;padding:12px clamp(20px,3vw,34px)}
+.ar{max-width:860px;margin:0 auto}.ar h1{font-size:clamp(32px,4.8vw,52px)}.tg{display:flex;flex-wrap:wrap;gap:2px 18px;margin:0 0 14px;font-size:15.5px;color:var(--s)}.ar .dek{color:var(--i);margin-bottom:28px}
+.cp{columns:2 300px;column-gap:32px;margin:0;padding:0;list-style:none}.cp li{break-inside:avoid;margin:0 0 8px}
+footer{background:var(--n);color:#dfe7f3;padding:30px 0;font-size:15px}footer a{color:#fff}footer p{margin:0 0 10px}
+[hidden]{display:none!important}.fz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:30px 0 0;background:var(--c5);border-radius:26px;padding:clamp(18px,3vw,30px);text-align:left}.fz label{font-size:14.5px;font-weight:700;color:var(--n);min-width:0}.fz .q{grid-column:1/-1}
+.fz input,.fz select{display:block;width:100%;min-height:48px;margin-top:4px;padding:9px 12px;font:400 16px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--i);background:#fff;border:1px solid #8b8579;border-radius:12px}
+.fz .r{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}.fz .r p{margin:0;font-weight:700}.fz .r .mu{font-weight:400;flex-basis:100%}.fz button{font:700 15px/1.3 system-ui,sans-serif;color:var(--n);background:none;border:0;padding:10px 0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+@media(max-width:960px){ul.li{grid-template-columns:repeat(2,minmax(0,1fr))}.fi{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.fz{grid-template-columns:repeat(2,minmax(0,1fr))}ul.li,ul.li.lg2{grid-template-columns:minmax(0,1fr);gap:12px}.li>li{padding:20px;border-radius:22px}.lo{margin-bottom:14px}.fi .tx p{font-size:18px}.fi .tx .lo{width:64px;height:64px;border-radius:18px;margin-bottom:16px}h2{margin-top:40px}}
+@media(max-width:560px){dl{grid-template-columns:1fr}dt{padding-bottom:0}dd{border:0!important;padding-top:2px}.ac .bt{width:100%;text-align:center}}`;
 const LOGO = '<svg width="34" height="34" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#102653"/><g transform="translate(24 24) scale(.52)"><path d="M6 94 78 22M6 6l88 88" stroke="#fff" stroke-width="17"/><path d="M58 6h36v36z" fill="#f0b430"/></g></svg>';
 
-/* Le motif de l'accueil, en couleurs chaudes. Une lettre = un carreau ; chaque rubrique a sa suite de six. */
-const CARREAUX = {
-  a: '<path fill="#ffc8ae" d="M0 0h100v100H0z"/><path fill="#d9572b" d="M0 100A100 100 0 0 0 100 0v100z"/>',
-  b: '<path fill="#f0b430" d="M0 0h100v100H0z"/><path fill="#d9572b" d="M0 0a50 50 0 0 1 0 100zM50 0a50 50 0 0 1 0 100z"/>',
-  c: '<path fill="#fdf3d9" d="M0 0h100v100H0z"/><g fill="none" stroke="#d9572b" stroke-width="13"><circle cx="100" r="28"/><circle cx="100" r="56"/><circle cx="100" r="84"/></g>',
-  d: '<path fill="#d9572b" d="M0 0h100v100H0z"/><path fill="#f0b430" d="M50 0l50 50-50 50L0 50z"/><path fill="#d9572b" d="M50 29l21 21-21 21-21-21z"/>',
-  e: '<path fill="#fdf3d9" d="M0 0h100v100H0z"/><path fill="#d9572b" d="M12 24l12-12 26 26 26-26 12 12-26 26 26 26-12 12-26-26-26 26-12-12 26-26z"/>',
-  f: '<path fill="#f0b430" d="M0 0h100v100H0z"/><path fill="#102653" d="M36 10h54v54L72 46 26 92 8 74l46-46z"/>',
-  g: '<path fill="#ffc8ae" d="M0 0h100v100H0z"/><path fill="#fff" d="M22 0h36l34 50-34 50H22l34-50z"/>',
-  h: '<path fill="#fdf3d9" d="M0 0h100v100H0z"/><path fill="#f0b430" d="M0 0h100A100 100 0 0 1 0 100z"/>'
+/* Icône du bloc quand l'organisme n'a pas de logo */
+const TRAITS = {
+  toque: '<path d="M2 9l10-4.5L22 9l-10 4.5zM6.5 11v4.2c0 1.5 2.5 2.6 5.5 2.6s5.5-1.1 5.5-2.6V11M22 9v5.4"/>',
+  coeur: '<path d="M12 20S3.5 15 3.5 9A4.6 4.6 0 0 1 12 6.6 4.6 4.6 0 0 1 20.500 9C20.500 15 12 20 12 20z"/>',
+  livre: '<path d="M12 6.500C10 5 7 4.500 3.500 4.500v13.500c3.500 0 6.500.5 8.500 2 2-1.500 5-2 8.500-2V4.500C17 4.500 14 5 12 6.500zM12 6.500V20"/>',
+  palais: '<path d="M3.500 9.500 12 4.500l8.500 5zM5.500 9.500v8M10 9.500v8M14 9.500v8M18.500 9.500v8M3.500 19.500h17"/>',
+  bouclier: '<path d="M12 3.500l7.500 2.700v5.300c0 4.300-3 7.300-7.500 9-4.500-1.700-7.500-4.700-7.500-9V6.200z"/>',
+  coupe: '<path d="M7.500 4.500h9v5a4.500 4.500 0 0 1-9 0zM7.500 6H4.500c0 3 1 4.500 3.300 4.800M16.500 6h3c0 3-1 4.500-3.300 4.800M12 14v3.500M8.500 19.500h7"/>',
+  plume: '<path d="M4.500 19.500l1-4.200L16 4.800l3.200 3.200L8.700 18.500zM13.800 7l3.200 3.200"/>',
+  sac: '<path d="M3.500 8.500h17v10.500h-17zM8.500 8.500V6a1.500 1.500 0 0 1 1.500-1.500h4A1.500 1.500 0 0 1 15.500 6v2.500M3.500 13h17"/>',
+  feuille: '<path d="M5 19c0-9 5-14 15-14 0 10-5 14.500-12 13.500M5 19c1.500-4 4-7 8-9"/>'
 };
-const MOTIFS = {bourses: 'fbcadh', concours: 'dhfgeb', emplois: 'gfbhca', formations: 'chdfab', ecoles: 'bafcgd', filieres: 'gefdhc', agriculture: 'habfdc', agenda: 'ecbhfa', actualites: 'hdgbfe'};
-const motif = rub => MOTIFS[rub] ? `<div class="mo" aria-hidden="true">${[...MOTIFS[rub]].map(k => `<svg viewBox="0 0 100 100">${CARREAUX[k]}</svg>`).join('')}</div>` : '';
+const icone = k => `<span class="lo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${TRAITS[k]}</svg></span>`;
+const ICONE_CONCOURS = {ecole: 'toque', sante: 'coeur', enseignement: 'livre', admin: 'palais', defense: 'bouclier', prix: 'coupe', savoir: 'plume'};
 
 /* Compte la visite dans l'audience de l'espace fondateur, avec les mêmes règles que index.html (voir syxLog) :
    code du jour tiré au hasard, premier vrai geste, et rien du tout si le visiteur ou le fondateur l'a refusé.
@@ -188,7 +190,7 @@ function page({en, parts, rub, titre, desc, fil, corps, tete, img, donnees = [],
 <style>${CSS}</style>${ld.map(o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`).join('')}</head><body>
 <header><div class="w"><a class="brand" href="/${en ? '?lang=en' : ''}">${LOGO}<span>SYX Africa</span></a><a class="lg" href="${esc(chemin(!en, ...parts))}" hreflang="${en ? 'fr' : 'en'}" lang="${en ? 'fr' : 'en'}">${en ? 'Français' : 'English'}</a></div></header>
 <nav class="m" aria-label="${en ? 'Sections' : 'Rubriques'}"><div class="w">${Object.keys(RUB).map(k => `<a href="${chemin(en, k)}"${k === rub ? ' aria-current="page"' : ''}>${esc(T(RUB[k].nom))}</a>`).join('')}</div></nav>
-<main class="w">${tete ? `<div class="tt"><div>${ariane}${tete}</div>${motif(rub)}</div>` : ariane}
+<main class="w">${tete ? `<div class="tt"><div>${ariane}${tete}</div></div>` : ariane}
 ${corps}</main>
 <footer><div class="w"><p>${en ? 'SYX Africa lists scholarships, schools, jobs and courses for young Africans. All the information is free, with the link to its source.' : 'SYX Africa réunit bourses, écoles, emplois et formations pour les jeunes d’Afrique. Toutes les informations sont gratuites, avec le lien vers leur source.'}</p><p><a href="${app(en, 'alertes')}">${en ? 'Get alerts' : 'Recevoir les alertes'}</a> · <a href="${chemin(en, APROPOS)}">${en ? 'About' : 'À propos'}</a> · <a href="${chemin(en, PLAN)}">${en ? 'Site map' : 'Plan du site'}</a> · <a href="${app(en, 'contact')}">Contact</a></p>${reseaux.length ? `<p>${en ? 'Follow us:' : 'Suivez-nous :'} ${reseaux.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${n}</a>`).join(' · ')}</p>` : ''}</div></footer>
 ${absente ? '' : compteur(parts[0] === APROPOS ? 'apropos' : parts[0], en)}</body></html>`;
@@ -198,29 +200,30 @@ ${absente ? '' : compteur(parts[0] === APROPOS ? 'apropos' : parts[0], en)}</bod
 const etiquettes = l => { l = l.filter(t => t && t[0]); return l.length ? `<div class="tg">${l.map(([t, c]) => `<span${c ? ` class="${c}"` : ''}>${esc(t)}</span>`).join('')}</div>` : ''; };
 /* Repère d'un élément dans la page de sa rubrique : l'espace fondateur (lienFiche, admin/index.html) y mène quand l'élément n'a pas d'adresse à lui. */
 const ancre = x => slugOf(x.nom_fr || x.titre_fr).slice(0, 50) + '-' + slugOf(String(x.lien || x.date_limite || '').slice(-28));
-/* La colonne de gauche d'une liste : le jour en grand, puis le mois. `q` : {d: date, avant: mot lu par les lecteurs d'écran, l: état, c: couleur}, ou {t: texte} sans date. */
-const jourMois = (d, en) => { const x = new Date(d + 'T12:00:00Z'); return [x.getUTCDate(), x.toLocaleDateString(en ? 'en-GB' : 'fr-FR', {month: 'short', year: 'numeric', timeZone: 'UTC'})]; };
-const colonne = (q, en) => { if (!q.d) return `<div class="da">${esc(q.t || '')}</div>`; const [j, m] = jourMois(q.d, en); return `<div class="da">${q.avant ? `<span class="ht">${esc(q.avant)} </span>` : ''}<time datetime="${q.d}"><b>${j}</b> ${esc(m)}</time>${q.l ? ` <i${q.c ? ` class="${q.c}"` : ''}>${esc(q.l)}</i>` : ''}</div>`; };
+/* La date en bas d'un bloc. `q` : {d: date, avant: mot lu par les lecteurs d'écran (affiché si `vu`), l: état, c: couleur}, ou {t: texte} sans date.
+   L'année n'est écrite que si la date est à plus de six mois. */
+const jourMois = (d, en) => { const x = fmt(d, en); return Math.abs(jours(d)) < 180 ? x.replace(/ \d{4}$/, '') : x; };
+const pied = (q, en) => `<p class="da">${q.d ? `${q.avant ? `<span${q.vu ? '' : ' class="ht"'}>${esc(q.vu ? q.avant.replace(/ ?:$/, '') : q.avant)}</span>` : ''}<time datetime="${q.d}"><b>${esc(jourMois(q.d, en))}</b></time>` : `<b>${esc(q.t || '')}</b>`}${q.l ? `<span${q.c ? ` class="${q.c}"` : ''}>${esc(q.l)}</span>` : ''}</p>`;
 const logoDe = (x, eager) => /^\/img\/[\w./-]+$/.test(x.logo || '') ? `<img class="lo" src="${esc(x.logo)}" alt="" width="64" height="64"${eager ? '' : ' loading="lazy"'}>` : '';
-const ligne = ({titre, url, sous, texte, tags = [], ext, id, q, logo, large, en}) => `<li${id ? ` id="${id}"` : ''}><div class="${[q && 'q', (logo || large) && 'g'].filter(Boolean).join(' ')}">${q ? colonne(q, en) : ''}<div><h3>${url ? `<a href="${esc(url)}"${ext ? ' target="_blank" rel="noopener"' : ''}>${esc(titre)}</a>` : esc(titre)}</h3>${sous ? `<p class="mu">${esc(sous)}</p>` : ''}${texte ? `<p>${esc(texte)}</p>` : ''}${etiquettes(tags)}</div>${logo || ''}</div></li>`;
+const ligne = ({titre, url, sous, texte, ext, id, q, logo, en}) => `<li${id ? ` id="${id}"` : ''}>${logo || ''}<h3>${url ? `<a href="${esc(url)}"${ext ? ' target="_blank" rel="noopener"' : ''}>${esc(titre)}</a>` : esc(titre)}</h3>${sous ? `<p class="mu">${esc(sous)}</p>` : ''}${texte ? `<p>${esc(texte)}</p>` : ''}${q ? pied(q, en) : ''}</li>`;
 /* Date limite d'une offre dans la colonne de gauche */
 const echeance = (x, en) => iso(x.date_limite) ? {d: iso(x.date_limite), avant: en ? 'Deadline:' : 'Date limite :', ...(([l, c]) => ({l, c}))(reste(iso(x.date_limite), en))} : {t: x.en_continu ? (en ? 'Open all year' : 'Toute l’année') : (en ? 'No date given' : 'Date non précisée')};
-const bloc = (h, l) => l.length ? `<h2>${esc(h)} (${l.length})</h2><ul class="li">${l.join('')}</ul>` : '';
+/* `forme` : « lg2 » pour les blocs avec un texte (deux par ligne), « off » pour les dates passées. */
+const bloc = (h, l, forme) => l.length ? `<h2>${esc(h)} (${l.length})</h2><ul class="li${forme ? ' ' + forme : ''}">${l.join('')}</ul>` : '';
 const faits = l => `<dl>${l.filter(([, v]) => v).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`;
 /* Voies d'un concours, une par une, avec les épreuves et leurs coefficients */
-const voies = (V, en) => Array.isArray(V) ? V.map(v => `<h2>${esc(v.n[+en])}</h2><div>${faits([...v.r.map(l => [l[+en], l[+en + 2]]), ...(v.ep || []).map(e => [e[+en], `${e[2] ? e[2] + ', ' : ''}coefficient ${e[3]}`]), [en ? 'Note' : 'Attention', v.no && v.no[+en]]])}</div>`).join('') : '';
+const voies = (V, en) => Array.isArray(V) ? V.map(v => `<h2>${esc(v.n[+en])}</h2><div class="fa">${faits([...v.r.map(l => [l[+en], l[+en + 2]]), ...(v.ep || []).map(e => [e[+en], `${e[2] ? e[2] + ', ' : ''}coefficient ${e[3]}`]), [en ? 'Note' : 'Attention', v.no && v.no[+en]]])}</div>`).join('') : '';
 const nomDe = (x, en) => (en && x.nom_en) || x.nom_fr || x.nom;
 const limite = (x, en) => iso(x.date_limite) ? (en ? 'Deadline: ' : 'Date limite : ') + fmt(iso(x.date_limite), en) : '';
 
 /* ---------- listes des rubriques ---------- */
 const RANG = {ouvert: 0, avenir: 1, clos: 3, periode: 2, passe: 4};
 const trier = (rub, l, en) => l.map(o => ({...o, e: etat(rub, o.x, en)})).sort((a, b) => RANG[a.e.k] - RANG[b.e.k] || (a.e.k === 'ouvert' || a.e.k === 'avenir' ? parDate(iso(a.x.date_limite) || '9', iso(b.x.date_limite) || '9') : 0));
-const resume = (rub, o, en) => { const vif = o.e.k === 'ouvert' || o.e.k === 'avenir', dl = iso(o.x.date_limite), d = vif && (dl || iso(o.x.date_epreuves)), niv = rub === 'bourses' ? (o.x.niveaux || []).map(n => (NIVEAUX[n] || [n, n])[+en]).join(', ') : '';
-  return ligne({en, titre: nomDe(o.x, en), url: chemin(en, rub, o.slug), logo: logoDe(o.x), large: rub === 'bourses',
-    sous: (rub === 'bourses' ? [champ(o.x, 'destination', en), niv] : [(TYPES_CONCOURS[o.x.type] || TYPES_CONCOURS.prix)[+en], ...pays(o.x.pays, en)]).filter(Boolean).join(' · '),
-    texte: cut(champ(o.x, 'texte', en), 170),
-    q: d ? {d, avant: dl ? (en ? 'Deadline:' : 'Date limite :') : (en ? 'Exams:' : 'Épreuves :'), l: o.e.l, c: o.e.c} : null,
-    tags: d ? [] : [[o.e.l, o.e.c]]}); };
+const resume = (rub, o, en) => { const vif = o.e.k === 'ouvert' || o.e.k === 'avenir', dl = iso(o.x.date_limite), d = vif && (dl || iso(o.x.date_epreuves)), B = rub === 'bourses', niv = B ? (o.x.niveaux || []).map(n => (NIVEAUX[n] || [n, n])[+en]).join(', ') : '';
+  return ligne({en, titre: nomDe(o.x, en), url: chemin(en, rub, o.slug), logo: logoDe(o.x) || icone(B ? 'toque' : ICONE_CONCOURS[o.x.type] || 'coupe'),
+    sous: (B ? [champ(o.x, 'destination', en), niv] : [(TYPES_CONCOURS[o.x.type] || TYPES_CONCOURS.prix)[+en], ...pays(o.x.pays, en)]).filter(Boolean).join(' · '),
+    texte: d ? '' : cut(champ(o.x, 'periode', en), 110),
+    q: d ? {d, avant: dl ? (en ? 'Deadline:' : 'Date limite :') : (en ? 'Exams:' : 'Épreuves :'), l: o.e.l, c: o.e.c, vu: o.e.k === 'avenir'} : null}); };
 
 /* ---------- filtres de la page Écoles ----------
    La liste entière reste dans la page, pour Google et pour un téléphone sans JavaScript. Le script ne fait que masquer
@@ -275,21 +278,21 @@ filtre()})()</script>`;
 const LISTES = {
   bourses(d, en) {
     const l = trier('bourses', fiches('bourses', d[0]), en), g = (...k) => l.filter(o => k.includes(o.e.k)).map(o => resume('bourses', o, en));
-    return bloc(en ? 'Open or opening soon' : 'Ouvertes ou bientôt ouvertes', g('ouvert', 'avenir')) + bloc(en ? 'Next call to prepare for' : 'Prochain appel à préparer', g('periode')) + bloc(en ? 'Closed for now' : 'Appels clos pour le moment', g('clos'));
+    return bloc(en ? 'Open or opening soon' : 'Ouvertes ou bientôt ouvertes', g('ouvert', 'avenir')) + bloc(en ? 'Next call to prepare for' : 'Prochain appel à préparer', g('periode')) + bloc(en ? 'Closed for now' : 'Appels clos pour le moment', g('clos'), 'off');
   },
   concours(d, en) {
     const l = trier('concours', fiches('concours', d[0]), en), g = (...k) => l.filter(o => k.includes(o.e.k)).map(o => resume('concours', o, en));
     return bloc(en ? 'Open or opening soon' : 'Ouverts ou bientôt ouverts', g('ouvert', 'avenir')) + bloc(en ? 'No date published yet' : 'Sans date publiée', g('periode'))
-      + bloc(en ? 'Registration closed, exams to come' : 'Inscriptions closes, épreuves à venir', g('clos')) + bloc(en ? 'Date passed: prepare for the next session' : 'Date passée : préparer la prochaine session', g('passe'));
+      + bloc(en ? 'Registration closed, exams to come' : 'Inscriptions closes, épreuves à venir', g('clos')) + bloc(en ? 'Date passed: prepare for the next session' : 'Date passée : préparer la prochaine session', g('passe'), 'off');
   },
   emplois(d, en) {
     const t = auj(), l = liste(d[0]).filter(x => !iso(x.date_limite) || iso(x.date_limite) >= t).sort((a, b) => parDate(iso(a.date_limite) || '9', iso(b.date_limite) || '9'));
-    return bloc(en ? 'Current offers' : 'Offres en cours', l.map(x => ligne({id: ancre(x), titre: nomDe(x, en), url: lien(x.lien), ext: 1, sous: [(TYPES_OFFRES[x.type] || TYPES_OFFRES.emploi)[+en], x.organisme, ...pays(x.pays, en)].filter(Boolean).join(' · '), texte: cut(champ(x, 'conditions', en), 260), en, q: echeance(x, en)})))
-      + bloc(en ? 'Where to look' : 'Où chercher', liste(d[1]).map(x => ligne({titre: nomDe(x, en), url: lien(x.lien), ext: 1, sous: champ(x, 'categorie', en), texte: champ(x, 'texte', en)})));
+    return bloc(en ? 'Current offers' : 'Offres en cours', l.map(x => ligne({id: ancre(x), titre: nomDe(x, en), url: lien(x.lien), ext: 1, sous: [(TYPES_OFFRES[x.type] || TYPES_OFFRES.emploi)[+en], x.organisme, ...pays(x.pays, en)].filter(Boolean).join(' · '), texte: cut(champ(x, 'conditions', en), 260), en, logo: icone(x.type === 'emploi' || !x.type ? 'sac' : 'toque'), q: echeance(x, en)})), 'lg2')
+      + bloc(en ? 'Where to look' : 'Où chercher', liste(d[1]).map(x => ligne({titre: nomDe(x, en), url: lien(x.lien), ext: 1, sous: champ(x, 'categorie', en), texte: champ(x, 'texte', en)})), 'lg2');
   },
   formations(d, en) {
     const g = new Map(); for (const x of liste(d[0])) { const c = champ(x, 'categorie', en); g.set(c, [...(g.get(c) || []), x]); }
-    return [...g].map(([c, l]) => bloc(c, l.map(x => ligne({titre: nomDe(x, en), url: lien(x.lien), ext: 1, texte: champ(x, 'texte', en), tags: [[x.langues], [champ(x, 'niveau', en)]]})))).join('');
+    return [...g].map(([c, l]) => bloc(c, l.map(x => ligne({titre: nomDe(x, en), url: lien(x.lien), ext: 1, sous: [x.langues, champ(x, 'niveau', en)].filter(Boolean).join(' · '), texte: champ(x, 'texte', en)})), 'lg2')).join('');
   },
   ecoles(d, en) {
     const P = d[1] || {}, g = {};
@@ -305,23 +308,23 @@ const LISTES = {
   filieres(d, en) {
     const E = d[1].filieres || {};
     return (d[0].filieres || []).map(f => { const x = {...f, ...(en ? E[f.id] : {})};
-      return `<h2>${esc(x.nom)}</h2><div><p style="margin-top:0">${esc(x.acc)}</p>${faits([[en ? 'Who it suits' : 'Pour qui', x.pour], [en ? 'What you need' : 'Quel bac', x.bac], [en ? 'Paths' : 'Parcours', (x.sous || []).map(s => s.n).filter(Boolean).join(', ')]])}<p style="margin-bottom:0"><a href="${app(en, 'filiere-' + encodeURIComponent(f.id))}">${en ? 'Jobs, pay and limits of this field' : 'Métiers, salaires et limites de cette filière'}</a></p></div>`; }).join('');
+      return `<section class="pa"><h2>${esc(x.nom)}</h2><p>${esc(x.acc)}</p>${faits([[en ? 'Who it suits' : 'Pour qui', x.pour], [en ? 'What you need' : 'Quel bac', x.bac], [en ? 'Paths' : 'Parcours', (x.sous || []).map(s => s.n).filter(Boolean).join(', ')]])}<p><a href="${app(en, 'filiere-' + encodeURIComponent(f.id))}">${en ? 'Jobs, pay and limits of this field' : 'Métiers, salaires et limites de cette filière'}</a></p></section>`; }).join('');
   },
   agriculture(d, en) {
     const t = auj(), fini = x => iso(x.date_limite) && iso(x.date_limite) < t, tri = (a, b) => parDate(iso(a.date_limite) || '9', iso(b.date_limite) || '9');
-    const l = x => ligne({titre: nomDe(x, en), url: lien(x.lien), ext: 1, sous: [(TYPES_AGRI[x.type] || TYPES_AGRI.formation)[+en], x.organisme, ...pays(x.pays, en)].filter(Boolean).join(' · '), texte: champ(x, 'conditions', en), en, q: fini(x) ? null : echeance(x, en), tags: [[fini(x) ? (en ? 'Date passed' : 'Date déjà passée') : '', 'off']]});
+    const l = x => ligne({titre: nomDe(x, en), url: lien(x.lien), ext: 1, sous: [(TYPES_AGRI[x.type] || TYPES_AGRI.formation)[+en], x.organisme, ...pays(x.pays, en)].filter(Boolean).join(' · '), texte: champ(x, 'conditions', en), en, q: fini(x) ? {t: en ? 'Date passed' : 'Date déjà passée', l: limite(x, en)} : echeance(x, en), logo: icone(x.type === 'bourse' || x.type === 'formation' ? 'toque' : x.type === 'concours' ? 'coupe' : 'feuille')});
     const L = liste(d[0]);
-    return bloc(en ? 'Opportunities to seize' : 'Opportunités à saisir', L.filter(x => !fini(x)).sort(tri).map(l)) + bloc(en ? 'Prepare for the next edition' : 'À préparer pour la prochaine édition', L.filter(x => fini(x) && x.recurrent).map(l));
+    return bloc(en ? 'Opportunities to seize' : 'Opportunités à saisir', L.filter(x => !fini(x)).sort(tri).map(l), 'lg2') + bloc(en ? 'Prepare for the next edition' : 'À préparer pour la prochaine édition', L.filter(x => fini(x) && x.recurrent).map(l), 'lg2 off');
   },
   agenda(d, en) {
     const t = auj(), an = +t.slice(0, 4);
     const quand = x => { if (iso(x.date)) return iso(x.date); if (!/^\d\d-\d\d$/.test(x.jour || '')) return ''; const c = an + '-' + x.jour; return c >= t ? c : (an + 1) + '-' + x.jour; };
     const l = liste(d[0]).map(x => ({x, d: quand(x)})).filter(o => o.d && (iso(o.x.date_fin) || o.d) >= t).sort((a, b) => parDate(a.d, b.d));
-    return bloc(en ? 'Coming up' : 'À venir', l.map(({x, d: j}) => ligne({titre: nomDe(x, en), url: lien(x.lien), ext: 1, sous: [x.lieu, PAYS[x.pays] && PAYS[x.pays][+en]].filter(Boolean).join(' · '), texte: champ(x, 'texte', en), en, q: {d: j, l: iso(x.date_fin) && iso(x.date_fin) !== j ? (en ? 'to ' : 'au ') + fmt(iso(x.date_fin), en) : ''}})));
+    return bloc(en ? 'Coming up' : 'À venir', l.map(({x, d: j}) => ligne({titre: nomDe(x, en), url: lien(x.lien), ext: 1, sous: [x.lieu, PAYS[x.pays] && PAYS[x.pays][+en]].filter(Boolean).join(' · '), texte: champ(x, 'texte', en), en, q: {d: j, l: iso(x.date_fin) && iso(x.date_fin) !== j ? (en ? 'to ' : 'au ') + fmt(iso(x.date_fin), en) : ''}})), 'lg2');
   },
   actualites(d, en) {
     const t = auj(); // les 50 derniers articles, et les plus anciens dont la date limite n'est pas passée
-    return bloc(en ? 'Latest articles' : 'Derniers articles', liste(d[0]).slice().sort((a, b) => parDate(b.date_iso || '', a.date_iso || '')).filter((x, i) => i < 50 || iso(x.date_limite) >= t).map(x => ligne({id: ancre(x), titre: champ(x, 'titre', en), url: lien(x.lien), ext: 1, sous: [champ(x, 'date', en), champ(x, 'secteur', en), x.source].filter(Boolean).join(' · '), texte: champ(x, 'texte', en)})));
+    return bloc(en ? 'Latest articles' : 'Derniers articles', liste(d[0]).slice().sort((a, b) => parDate(b.date_iso || '', a.date_iso || '')).filter((x, i) => i < 50 || iso(x.date_limite) >= t).map(x => ligne({id: ancre(x), titre: champ(x, 'titre', en), url: lien(x.lien), ext: 1, sous: [champ(x, 'date', en), champ(x, 'secteur', en), x.source].filter(Boolean).join(' · '), texte: champ(x, 'texte', en)})), 'lg2');
   }
 };
 
@@ -349,21 +352,22 @@ function fiche(rub, o, toutes, en) {
   const dates = lien(B ? x.lien_date_limite : x.lien_communique), l2 = lien(x.lien2);
   const commun = p => B ? (p.x.niveaux || []).filter(n => (x.niveaux || []).includes(n)).length + ((p.x.domaines || []).some(k => k !== '*' && (x.domaines || []).includes(k)) ? 2 : 0)
     : (p.x.type === x.type ? 2 : 0) + ((p.x.pays || []).some(c => (x.pays || []).includes(c)) ? 3 : 0);
-  const proches = trier(rub, toutes.filter(p => p.slug !== o.slug), en).map(p => ({p, n: commun(p)})).filter(q => q.n).sort((a, b) => b.n - a.n).slice(0, 5).map(q => resume(rub, q.p, en));
+  const proches = trier(rub, toutes.filter(p => p.slug !== o.slug), en).map(p => ({p, n: commun(p)})).filter(q => q.n).sort((a, b) => b.n - a.n).slice(0, 6).map(q => resume(rub, q.p, en));
   const avis = !vivant && e.k !== 'periode' ? (en ? 'The dates shown are those of the last session. Wait for the new official notice before preparing your file.' : 'Les dates indiquées sont celles de la dernière session. Attendez le nouvel avis officiel avant de préparer votre dossier.')
     : (en ? 'Conditions and dates can change. Always read the official call before applying.' : 'Les conditions et les dates peuvent changer. Lisez toujours l’appel officiel avant de postuler.');
+  // Les trois premières lignes courtes deviennent des blocs de couleur, le reste va dans le tableau.
+  const pleins = table.filter(([, v]) => v), tuiles = pleins.slice(0, 3).filter(([, v]) => v.length <= 60), reste2 = pleins.filter(l => !tuiles.includes(l));
   // L'encart : la date à retenir quand il y en a une à venir, sinon l'état de l'appel et la période habituelle.
   const cle = vivant ? dl || iso(x.date_epreuves) : '', verifier = B && x.pays_a_verifier ? `<p>${en ? 'Country conditions to check' : 'Conditions de pays à vérifier'}</p>` : '', per = champ(x, 'periode', en);
   const quand = (cle ? `<p>${dl ? (en ? 'Deadline' : 'Date limite') : (en ? 'Exams' : 'Épreuves')}</p><p class="j">${esc(fmt(cle, en))}</p><p class="${e.c}">${esc(e.l)}${x.date_a_confirmer ? (en ? ' (to confirm)' : ' (à confirmer)') : ''}</p>`
     : `<p class="j" style="margin-top:0">${esc(e.l || (en ? 'No date published yet' : 'Pas encore de date publiée'))}</p>${per ? `<p>${esc(per)}</p>` : ''}`) + verifier;
   const partage = 'https://wa.me/?text=' + encodeURIComponent(nom + '\n' + SITE + chemin(en, rub, o.slug));
   const titre = nom + (vivant && dl && nom.length < 45 ? (en ? ': deadline ' : ' : date limite ') + fmt(dl, en) : nom.length < 45 ? (en ? ': conditions and dates' : ' : conditions et dates') : '') + ' · SYX Africa';
-  return {titre, desc: cut((vivant && dl ? limite(x, en) + '. ' : '') + texte, 158), corps: `<div class="th"><h1>${esc(nom)}</h1>${logoDe(x, 1)}</div>
-<div class="fi"><p class="dek">${esc(texte)}</p>
-<aside class="cote" aria-label="${en ? 'Deadline and links' : 'Date limite et liens'}">${quand}${off ? `<a class="bt" href="${esc(off)}" target="_blank" rel="noopener">${PRESSE.test(off) ? (en ? 'See the source page' : 'Voir la page source') : (en ? 'See the official page' : 'Voir la page officielle')} ↗</a>` : ''}<p class="l"><a href="${app(en, rub + '/' + o.slug)}">${en ? 'Save and track on SYX Africa' : 'Enregistrer et suivre sur SYX Africa'}</a></p><p class="l"><a href="${esc(partage)}" target="_blank" rel="noopener">${en ? 'Share on WhatsApp' : 'Partager sur WhatsApp'}</a></p></aside>
-<div><h2>${en ? 'Key facts' : 'L’essentiel'}</h2>${faits(table)}${voies(!B && x.fiche && x.fiche.voies, en)}
-${dates || l2 ? `<p>${[dates && `<a href="${esc(dates)}" target="_blank" rel="noopener">${en ? 'Source of the dates' : 'Source des dates'}</a>`, l2 && `<a href="${esc(l2)}" target="_blank" rel="noopener">${esc(champ(x, 'lien2_texte', en) || (en ? 'Useful link' : 'Lien utile'))}</a>`].filter(Boolean).join(' · ')}</p>` : ''}
-<div class="note"><p>${avis}</p></div></div></div>
+  return {titre, desc: cut((vivant && dl ? limite(x, en) + '. ' : '') + texte, 158), corps: `<div class="fi"><div class="bl tx">${logoDe(x, 1)}<h1>${esc(nom)}</h1><p>${esc(texte)}</p></div>
+<aside class="bl cote" aria-label="${en ? 'Deadline and links' : 'Date limite et liens'}">${quand}${off ? `<a class="bt" href="${esc(off)}" target="_blank" rel="noopener">${PRESSE.test(off) ? (en ? 'See the source page' : 'Voir la page source') : (en ? 'See the official page' : 'Voir la page officielle')} ↗</a>` : ''}<p class="l"><a href="${app(en, rub + '/' + o.slug)}">${en ? 'Save and track on SYX Africa' : 'Enregistrer et suivre sur SYX Africa'}</a></p><p class="l"><a href="${esc(partage)}" target="_blank" rel="noopener">${en ? 'Share on WhatsApp' : 'Partager sur WhatsApp'}</a></p></aside></div>
+${tuiles.length ? `<div class="tu">${tuiles.map(([k, v]) => `<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}</div>` : ''}
+${reste2.length ? `<h2>${en ? 'Key facts' : 'L’essentiel'}</h2><div class="fa">${faits(reste2)}</div>` : ''}${voies(!B && x.fiche && x.fiche.voies, en)}
+<div class="note"><p>${avis}${dates || l2 ? ' ' + [dates && `<a href="${esc(dates)}" target="_blank" rel="noopener">${en ? 'Source of the dates' : 'Source des dates'}</a>`, l2 && `<a href="${esc(l2)}" target="_blank" rel="noopener">${esc(champ(x, 'lien2_texte', en) || (en ? 'Useful link' : 'Lien utile'))}</a>`].filter(Boolean).join(' · ') : ''}</p></div>
 ${proches.length ? `<h2>${B ? (en ? 'Similar scholarships' : 'Bourses proches') : (en ? 'Similar competitions' : 'Concours proches')}</h2><ul class="li">${proches.join('')}</ul>` : ''}
 <p style="margin-top:24px"><a href="${chemin(en, rub)}">${B ? (en ? 'See all scholarships' : 'Voir toutes les bourses') : (en ? 'See all competitions' : 'Voir tous les concours')}</a></p>`};
 }
@@ -373,10 +377,10 @@ const actus = j => { const vus = new Set(); return liste(j).filter(x => x && x.t
 function article(o, en) {
   const x = o.x, titre = champ(x, 'titre', en), txt = champ(x, 'texte', en), src = lien(x.lien), dl = iso(x.date_limite);
   const partage = 'https://wa.me/?text=' + encodeURIComponent(titre + '\n' + SITE + chemin(en, 'actualites', o.slug));
-  return {titre: titre + ' · SYX Africa', desc: cut(txt, 190), corps: `<h1>${esc(titre)}</h1>${etiquettes([[champ(x, 'date', en)], [champ(x, 'secteur', en)], [dl && limite(x, en), dl && dl < auj() ? 'off' : 'open']])}
-<p class="dek">${esc(txt)}</p>${(x.dossier || []).map(d => `<h2>${esc(champ(d, 'titre', en))}</h2><p>${esc(champ(d, 'texte', en))}</p>`).join('')}
+  return {titre: titre + ' · SYX Africa', desc: cut(txt, 190), corps: `<article class="ar">${etiquettes([[champ(x, 'date', en)], [champ(x, 'secteur', en)], [dl && limite(x, en), dl && dl < auj() ? '' : 'open']])}<h1>${esc(titre)}</h1>
+<p class="dek">${esc(txt)}</p>${(x.dossier || []).map(d => `<section class="pa"><h2>${esc(champ(d, 'titre', en))}</h2><p>${esc(champ(d, 'texte', en))}</p></section>`).join('')}
 <div class="ac">${src ? `<a class="bt" href="${esc(src)}" target="_blank" rel="noopener">${en ? 'Read the source' : 'Lire la source'}${x.source ? (en ? ': ' : ' : ') + esc(x.source) : ''} ↗</a>` : ''}<a class="bt g" href="${esc(partage)}" target="_blank" rel="noopener">${en ? 'Share on WhatsApp' : 'Partager sur WhatsApp'}</a></div>
-<p style="margin-top:24px"><a href="${chemin(en, 'actualites')}">${en ? 'See all news' : 'Voir toutes les actualités'}</a></p>`};
+<p style="margin-top:24px"><a href="${chemin(en, 'actualites')}">${en ? 'See all news' : 'Voir toutes les actualités'}</a></p></article>`};
 }
 
 /* ---------- à propos : la mission et le fondateur ----------
@@ -384,23 +388,32 @@ function article(o, en) {
    Pas d'adresse, de téléphone, d'e-mail personnel ni de date de naissance ici. */
 const LINKEDIN = 'https://www.linkedin.com/in/silas-badague-yingmon-231181331', COURRIEL = 'contact@syxafrica.com', COURRIEL_FD = 'badague@syxafrica.com';
 const CSS_FD = `main>.fd-h,main>.fd-b,main>.fd-c{max-width:none}
-.fd-h{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,72px);align-items:center}
-.fd-h h1{font-size:clamp(42px,5.8vw,70px);line-height:.98}.fd-r{color:var(--s);font-size:19px;margin:14px 0 0}
-.fd-i{font-size:22px;line-height:1.48;margin:26px 0 0;max-width:32ch}.fd-l{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin:30px 0 0}.fd-m{padding:8px 0}
+.fd-h{display:grid;grid-template-columns:1fr 1fr;background:#ffc8ae;border-radius:24px;overflow:hidden;color:var(--n)}
+.fd-t{padding:clamp(26px,3.6vw,46px);align-self:center}.fd-h h1{font-size:clamp(40px,5.4vw,66px);line-height:1;letter-spacing:-.02em}
+.fd-r{font:800 clamp(20px,2.2vw,26px)/1.2 var(--d);font-stretch:85%;margin:16px 0 0;padding-top:16px;position:relative}.fd-r::before{content:"";position:absolute;top:0;left:0;width:72px;height:4px;border-radius:2px;background:var(--n)}
+.fd-i{font-size:21px;line-height:1.5;margin:12px 0 0;max-width:50ch}.fd-l{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:26px 0 0}.fd-m{color:var(--n);font-weight:600;padding:8px 0}
 .fd-g{display:grid;grid-template-columns:1fr 3fr;grid-template-rows:auto minmax(0,1fr);min-width:0}.fd-g svg{display:block;width:100%;height:100%}.fd-g svg:first-child{grid-column:1/-1;height:auto}.fd-g svg+svg{height:0;min-height:100%}.fd-g img{grid-column:2;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
-.fd-c,.fd-b{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:16px 48px;margin-top:clamp(52px,6.5vw,88px)}.fd-c h2,.fd-b h2{margin:0;font-size:clamp(28px,3vw,36px);text-wrap:balance}
-.fd-c ol{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--r)}.fd-c li{border-top:1px solid var(--r);padding:16px 0 18px;display:grid;grid-template-columns:190px minmax(0,1fr);gap:2px 24px}.fd-c li>*{grid-column:2}.fd-c span{grid-column:1;grid-row:1;color:var(--s);font-size:16px;line-height:26px}.fd-c h3{font-size:21px}.fd-c p{margin:0;font-size:16.5px;line-height:1.5}
-.fd-c li b{color:var(--t);font-weight:650;font-size:15.5px}
-.fd-b p{margin:0 0 18px;font-size:18px;line-height:1.7;max-width:62ch}.fd-b p:last-child{margin:0}.fd-b p:first-child{font-size:22px;line-height:1.48}
-.fd-b+.ac{margin-top:clamp(44px,5vw,64px)}
-.fd-q{background:#fdf3d9;padding:clamp(30px,4.5vw,60px) max(4vw,18px);margin-left:calc(-1*max(4vw,18px));margin-right:calc(-1*max(4vw,18px))}
-@media(max-width:860px){.fd-h,.fd-b,.fd-c{grid-template-columns:minmax(0,1fr)}.fd-g{order:-1;margin:0 calc(-1*max(4vw,18px))}.fd-i{font-size:20px}.fd-b p{font-size:17px}.fd-b p:first-child{font-size:20px}.fd-c li{grid-template-columns:minmax(0,1fr)}.fd-c li>*{grid-column:1}}`;
+.fd-c{padding:clamp(34px,4.5vw,56px) 0 0}.fd-c h2{margin:0;font-size:clamp(28px,3.2vw,38px);color:var(--n)}.fd-c ol{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.fd-c li{position:relative;padding:36px 28px 0 0}.fd-c li::before{content:"";position:absolute;top:9px;left:0;right:0;height:4px;background:var(--n)}.fd-c li::after{content:"";box-sizing:border-box;position:absolute;top:0;left:0;width:22px;height:22px;border-radius:50%;background:var(--n)}
+.fd-c .on::before{background:linear-gradient(90deg,#f0b430 55%,rgba(240,180,48,0))}.fd-c .on::after{background:#f0b430;border:4px solid var(--n)}.fd-c span{font-weight:600;font-size:15.5px;color:var(--s)}.fd-c h3{margin:4px 0 6px;font-size:23px;line-height:1.2;color:var(--n)}.fd-c p{margin:0;font-size:16.5px;line-height:1.5}
+.fd-c li b{display:inline-block;margin:10px 0 0;font-size:14px;background:#fdeec6;color:#5c3d00;border-radius:999px;padding:3px 12px}
+.fd-b{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px 48px;padding:clamp(34px,4.5vw,56px) clamp(0px,4.5vw,60px)}.fd-b h2{margin:0;font-size:clamp(28px,3.2vw,38px);line-height:1.08;color:var(--n);text-wrap:balance}
+.fd-b p{margin:0 0 18px;font-size:18px;line-height:1.65;max-width:62ch}.fd-b p:last-child{margin:0}.fd-b p:first-child{font-size:21px;line-height:1.5;font-weight:500}
+.fd-q{background:var(--n);color:#fff;border-radius:24px;padding:clamp(28px,4.5vw,60px)}.fd-q h2{color:#f0b430}
+@media(max-width:860px){.fd-h,.fd-b,.fd-c ol{grid-template-columns:1fr}.fd-c{padding-left:4.5vw;padding-right:4.5vw}.fd-c li{padding:0 0 28px 40px}.fd-c li:last-child{padding-bottom:0}.fd-c li::before{top:9px;bottom:-9px;left:9px;right:auto;width:4px;height:auto}.fd-c .on::before{bottom:0;background:linear-gradient(#f0b430 55%,rgba(240,180,48,0))}.fd-g{order:-1}.fd-b p{font-size:17px}.fd-b p:first-child{font-size:19px}}
+.fd-c{padding-left:0!important;padding-right:0!important}.fd-c ol{gap:16px;margin-top:22px}.fd-c li{border-radius:26px;padding:24px!important;background:var(--c2)}.fd-c li:nth-child(2){background:var(--c3)}.fd-c li:nth-child(3){background:var(--c4)}.fd-c li::before,.fd-c li::after{display:none}.fd-c li b{background:#fff}
+.fd-b{border-radius:26px;padding:clamp(24px,4vw,48px);margin-top:16px}.fd-c+.fd-b{margin-top:44px;background:var(--c5)}.fd-q{background:var(--c2);color:var(--i)}.fd-q h2{color:var(--n)}.fd-q+.fd-b{background:var(--c1)}.fd-b+.ac{margin-top:32px}`;
 /* Mosaïque de l'accueil autour du portrait. La photo est une vraie image, pour que Google puisse la lire.
    Pour la changer : garder les mêmes noms de fichiers dans img/ (carré, 900 et 480 pixels, plus le JPEG) et l'image de partage. */
 const PORTRAIT = '/img/silas-badague-yingmon', PARTAGE_FD = '/img/partage-fondateur.jpg';
-const carreaux = l => l.map(([k, x, y]) => `<svg x="${x}" y="${y}" width="100" height="100" viewBox="0 0 100 100">${CARREAUX[k]}</svg>`).join('');
-const mosaique = en => `<div class="fd-g"><svg viewBox="0 0 400 100" aria-hidden="true">${carreaux([['f', 0, 0], ['b', 100, 0], ['c', 200, 0], ['d', 300, 0]])}</svg>
-<svg viewBox="0 0 100 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${carreaux([['g', 0, 0], ['e', 0, 100], ['a', 0, 200]])}</svg>
+const mosaique = en => `<div class="fd-g"><svg viewBox="0 0 400 100" aria-hidden="true"><path fill="#fff" d="M0 0h400v100H0z"/>
+<path fill="#102653" d="M0 100A100 100 0 0 0 100 0v100z"/><path fill="#f0b430" d="M100 0h100v100H100z"/><path fill="#d9572b" d="M100 0a50 50 0 0 1 0 100zM150 0a50 50 0 0 1 0 100z"/>
+<path fill="#cfdff8" d="M200 0h100v100H200z"/><g fill="none" stroke="#102653" stroke-width="13"><circle cx="300" cy="0" r="28"/><circle cx="300" cy="0" r="56"/><circle cx="300" cy="0" r="84"/></g>
+<path fill="#2d5bb5" d="M300 0h100v100H300z"/><path fill="#f0b430" d="M350 0l50 50-50 50-50-50z"/><path fill="#2d5bb5" d="M350 29l21 21-21 21-21-21z"/></svg>
+<svg viewBox="0 100 100 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#fff" d="M0 100h100v300H0z"/>
+<path fill="#2d5bb5" d="M0 100h100v100H0z"/><path fill="#cfdff8" d="M30 100h34l34 50-34 50H30l34-50z"/>
+<path fill="#d9572b" d="M12 212l12-12 26 26 26-26 24 24-26 26 26 26-24 24-26-26-26 26-24-24 26-26-26-26z"/>
+<path fill="#f0b430" d="M0 300h100v100H0z"/><path fill="#102653" d="M0 400a100 100 0 0 1 100-100v100z"/></svg>
 <img src="${PORTRAIT}-900.webp" srcset="${PORTRAIT}-480.webp 480w, ${PORTRAIT}-900.webp 900w" sizes="(max-width:860px) 70vw, 400px" width="900" height="900" alt="${en ? 'Portrait of Silas Badagué Yingmon, founder of SYX Africa' : 'Portrait de Silas Badagué Yingmon, fondateur de SYX Africa'}" fetchpriority="high"></div>`;
 function aPropos(en) {
   const url = SITE + chemin(en, APROPOS), org = SITE + '/#organisation', moi = SITE + '/a-propos#fondateur';
@@ -456,10 +469,10 @@ async function rendre({request, env}, parts, en) {
   }
   if (rub === PLAN && parts.length === 1) {
     const bs = fiches('bourses', await lire(env, origin, 'bourses')), cs = fiches('concours', await lire(env, origin, 'concours'));
-    const col = (k, l) => `<h2>${esc(T(RUB[k].nom))} (${l.length})</h2><ul class="cp">${l.map(o => `<li><a href="${chemin(en, k, o.slug)}">${esc(nomDe(o.x, en))}</a></li>`).join('')}</ul>`;
+    const col = (k, l) => `<section class="pa"><h2>${esc(T(RUB[k].nom))} (${l.length})</h2><ul class="cp">${l.map(o => `<li><a href="${chemin(en, k, o.slug)}">${esc(nomDe(o.x, en))}</a></li>`).join('')}</ul></section>`;
     const nom = en ? 'Site map' : 'Plan du site';
     return reponse(request, pg({en, parts, titre: nom + ' · SYX Africa', desc: en ? 'All the sections, scholarships and competitions on SYX Africa.' : 'Toutes les rubriques, les bourses et les concours de SYX Africa.', img: await image(env, origin, 'partage'), fil: [[nom, chemin(en, PLAN)]],
-      corps: `<h1>${nom}</h1><h2>${en ? 'Sections' : 'Rubriques'}</h2><ul class="cp">${Object.keys(RUB).map(k => `<li><a href="${chemin(en, k)}">${esc(T(RUB[k].nom))}</a></li>`).join('')}<li><a href="${chemin(en, APROPOS)}">${en ? 'About' : 'À propos'}</a></li></ul>${col('bourses', bs)}${col('concours', cs)}`}), 200);
+      corps: `<h1 style="margin-bottom:28px">${nom}</h1><section class="pa"><h2>${en ? 'Sections' : 'Rubriques'}</h2><ul class="cp">${Object.keys(RUB).map(k => `<li><a href="${chemin(en, k)}">${esc(T(RUB[k].nom))}</a></li>`).join('')}<li><a href="${chemin(en, APROPOS)}">${en ? 'About' : 'À propos'}</a></li></ul></section>${col('bourses', bs)}${col('concours', cs)}`}), 200);
   }
   if (!R || parts.length > 2 || (parts.length === 2 && !R.fiches && rub !== 'actualites')) return absente();
 
