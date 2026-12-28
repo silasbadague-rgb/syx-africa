@@ -257,6 +257,7 @@ const SOLS = {nuit: '#12306a', ocean: '#0d5a7c', ivoire: '#f4e6c9', emeraude: '#
 const DOMAINE = {Bourse: 'bourses', Concours: 'concours', Prix: 'concours', Agriculture: 'agri', Stage: 'emplois', Emploi: 'emplois', 'Jeunes diplômés': 'emplois', Offre: 'emplois'};
 const rubDe = x => SCENES[x.r] ? x.r : DOMAINE[x.k] || null;
 const MODELES = {
+  p1: {photo: 1}, p2: {photo: 2}, p3: {photo: 3},
   s1: {scene: 1}, s2: {scene: 2}, s3: {scene: 3},
   kente: {nom: 'Kente', th: 'kente'},
   photo: {nom: 'Photo bleu nuit', th: 'nuit', forme: 'photo'},
@@ -280,10 +281,31 @@ const PHOTOS = {Bourse: ['etudier', .42], Concours: ['groupe-ordinateur', .42], 
 const photos = {};
 const charger = n => photos[n] = photos[n] || new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => { delete photos[n]; r(null); }; i.src = `../img/${n}.webp`; });
 const photoDe = type => charger((PHOTOS[type] || ['forum-emploi', .5])[0] + '-1200');
-const nomModele = (k, rub) => MODELES[k].scene ? SCENES[rub][MODELES[k].scene - 1][0] : MODELES[k].nom;
+/* Vraies photos : fichier img/photos/<nom>.webp, point à garder au centre (0 à 1, en largeur et en hauteur), crédit à afficher, mise en page.
+   La licence, l'auteur et la page d'origine de chaque photo sont dans img/photos/credits.json. */
+const PHOTOS_RUB = {
+/*PHOTOS*/
+};
+const STYLES = {plein: ['Plein cadre', 'nuit'], ivoire: ['Ivoire et kente', 'ivoire'], biais: ['Coupe en biais', 'emeraude']};
+const photosDe = rub => PHOTOS_RUB[rub] || [];
+/* Le modèle existe-t-il pour cette rubrique ? */
+const dispo = (k, rub) => MODELES[k].photo ? !!photosDe(rub)[MODELES[k].photo - 1] : MODELES[k].scene ? !!SCENES[rub] : true;
+function corpsPhoto(c, u, e, W, H, im, [, fx, fy, credit, style]) {
+  const haut = H > W * 1.4, th = THEMES[STYLES[style][1]], sol = {plein: '#0c1f47', ivoire: '#fbf4e2', biais: '#0f4a34'}[style], hi = H * (haut ? .52 : .53), hp = style === 'plein' ? H : hi + (style === 'biais' ? 40 * u : 0);
+  c.fillStyle = sol; c.fillRect(0, 0, W, H);
+  if (im) { const k = Math.max(W / im.width, hp / im.height), sw = W / k, sh = hp / k, borne = (v, m) => Math.min(m, Math.max(0, v));
+    c.imageSmoothingQuality = 'high'; c.drawImage(im, borne(im.width * fx - sw / 2, im.width - sw), borne(im.height * fy - sh / 2, im.height - sh), sw, sh, 0, 0, W, hp); }
+  const v = c.createLinearGradient(0, 0, 0, 190 * u); v.addColorStop(0, 'rgba(6,15,36,.45)'); v.addColorStop(1, 'rgba(6,15,36,0)'); c.fillStyle = v; c.fillRect(0, 0, W, 190 * u);
+  if (style === 'plein') { const f = c.createLinearGradient(0, H * .28, 0, H); [[0, '00'], [.3, '8c'], [.48, 'd9'], [1, 'fa']].forEach(([p, a]) => f.addColorStop(p, sol + a)); c.fillStyle = f; c.fillRect(0, H * .28, W, H); }
+  if (style === 'ivoire') { const h = 26 * u; c.save(); c.beginPath(); c.rect(0, hi - h, W, h); c.clip(); kenteBand(c, 0, hi - h, W, h, u * .55, ['#DDA52B', '#1f8a4c', '#c0532b', '#0a1a3d']); c.restore(); }
+  if (style === 'biais') { c.fillStyle = th.rule; c.beginPath(); c.moveTo(0, hi - 64 * u); c.lineTo(W, hi + 18 * u); c.lineTo(W, hi + 60 * u); c.lineTo(0, hi + 60 * u); c.fill(); c.fillStyle = sol; c.beginPath(); c.moveTo(0, hi - 52 * u); c.lineTo(W, hi + 30 * u); c.lineTo(W, H); c.lineTo(0, H); c.fill(); }
+  if (credit) { c.save(); c.translate(W - 14 * u, (style === 'plein' ? H * .42 : hi - 70 * u)); c.rotate(-Math.PI / 2); c.font = `600 ${17 * u}px ${SANS}`; c.fillStyle = 'rgba(255,255,255,.92)'; c.shadowColor = 'rgba(0,0,0,.75)'; c.shadowBlur = 6 * u; c.fillText('Photo : ' + credit, 0, 0); c.restore(); }
+  textes(c, u, e, {...th, ...(style === 'plein' ? {pillBg: '#DDA52B', pillInk: '#102653'} : {})}, W, H, hi + (style === 'biais' ? 40 * u : style === 'ivoire' ? 34 * u : 0), sol, true);
+}
+const nomModele = (k, rub) => MODELES[k].photo ? STYLES[photosDe(rub)[MODELES[k].photo - 1][4]][0] : MODELES[k].scene ? SCENES[rub][MODELES[k].scene - 1][0] : MODELES[k].nom;
 /* Une scène de rubrique : l'illustration en haut, fondue dans un aplat qui porte le titre */
 function corpsScene(c, u, e, th, W, H, im, sol, miroir) {
-  const haut = H > W * 1.4, hi = H * (haut ? .47 : .54), y0 = (haut ? 92 : 0) * u, l = 72 * u, r = W - l;
+  const haut = H > W * 1.4, hi = H * (haut ? .47 : .54), y0 = (haut ? 92 : 0) * u;
   c.fillStyle = sol; c.fillRect(0, 0, W, H);
   if (im) { const hv = hi - y0, k = Math.max(W / im.width, hv / im.height), sw = W / k, sh = hv / k, sx = (im.width - sw) / 2, sy = (im.height - sh) * .35;
     /* En statut, le décor est prolongé vers le haut pour laisser l'étiquette au-dessus des objets : en miroir s'il a des étoiles ou un fil, sinon par la couleur du bord */
@@ -291,11 +313,15 @@ function corpsScene(c, u, e, th, W, H, im, sol, miroir) {
     else if (y0) { const b = document.createElement('canvas'); b.width = 16; b.height = 1; b.getContext('2d').drawImage(im, sx, sy, sw, 2, 0, 0, 16, 1); c.imageSmoothingQuality = 'high'; c.drawImage(b, .5, 0, 15, 1, 0, 0, W, y0 + 1); }
     c.drawImage(im, sx, sy, sw, sh, 0, y0, W, hv); }
   const f = c.createLinearGradient(0, hi * .74, 0, hi); f.addColorStop(0, sol + '00'); f.addColorStop(.75, sol + 'e6'); f.addColorStop(1, sol); c.fillStyle = f; c.fillRect(0, hi * .74, W, hi * .26 + 2);
-  /* Étiquette, sur l'image */
+  textes(c, u, e, th, W, H, hi, sol);
+}
+/* Étiquette sur l'image, puis titre, date ou source et pied dans la partie basse, à partir de `hi` */
+function textes(c, u, e, th, W, H, hi, sol, surPhoto) {
+  const haut = H > W * 1.4, l = 72 * u, r = W - l;
   const top = (haut ? 84 : 44) * u, ph = 58 * u, etiq = (e.rub === 'env' ? 'Environnement' : e.type).toUpperCase(), sp = 3 * u;
   c.textBaseline = 'alphabetic'; c.textAlign = 'left'; c.font = `800 ${27 * u}px ${SANS}`; const tw = spacedW(c, etiq, sp);
   c.fillStyle = th.pillBg; rrect(c, l, top, tw + 52 * u, ph, ph / 2); c.fill(); c.fillStyle = th.pillInk; spaced(c, etiq, l + 26 * u, top + ph / 2 + 9.5 * u, sp);
-  if (e.actu && haut) { c.fillStyle = th.ink; c.font = `700 ${28 * u}px ${SANS}`; c.textAlign = 'right'; c.fillText(e.court, r, top + ph / 2 + 10 * u); c.textAlign = 'left'; }
+  if (e.actu && haut) { c.fillStyle = surPhoto ? '#ffffff' : th.ink; c.font = `700 ${28 * u}px ${SANS}`; c.textAlign = 'right'; c.fillText(e.court, r, top + ph / 2 + 10 * u); c.textAlign = 'left'; }
   /* Pied, posé sur une frise dorée */
   const n = Math.round(W / (30 * u)), pas = W / n; c.fillStyle = th.rule;
   for (let i = 0; i < n; i++) { c.beginPath(); c.moveTo(i * pas, H); c.lineTo((i + .5) * pas, H - 20 * u); c.lineTo((i + 1) * pas, H); c.fill(); }
@@ -375,6 +401,15 @@ function corpsEcheance(c, u, e, th, z, mode) {
 /* e : {titre, sous, type, date, jour, mois, semaine, note}, et pour une actualité {actu, resumes, source}. echelle : 1 pour l'image, moins pour une vignette. `encore` : faux si un autre dessin a été demandé entre-temps. */
 async function drawEcheance(cv, e, fmt, modele, echelle = 1, encore = () => true) {
   let M = MODELES[modele] || MODELES.kente; const [W, H] = FMTS[fmt] || FMTS.carre;
+  if (M.photo) {
+    const P = photosDe(e.rub)[M.photo - 1];
+    if (!P) M = SCENES[e.rub] ? MODELES['s' + M.photo] : MODELES.kente;
+    else {
+      const im = await charger('photos/' + P[0]); await fontsReady; if (!encore()) return;
+      cv.width = Math.round(W * echelle); cv.height = Math.round(H * echelle); const c = cv.getContext('2d'); c.scale(echelle, echelle);
+      return corpsPhoto(c, Math.sqrt(W * H) / 1080, e, W, H, im, P);
+    }
+  }
   if (M.scene) {
     const S = SCENES[e.rub];
     if (!S) M = MODELES.kente;
@@ -527,13 +562,13 @@ function ouvrir(x, site) {
     <div><h4>L'image, si vous en voulez une</h4><div class="px-seg"><button type="button" data-f="carre" class="on">Carré</button><button type="button" data-f="story">Statut WhatsApp</button></div>
       <canvas id="pxd-c" role="img" aria-label="Image à partager"></canvas>
       <p style="margin-bottom:8px">Choisissez un modèle : <b class="mn"></b></p>
-      ${rub ? `<h5>Pour ce thème</h5><div class="mo th">${bouton('s1')}${bouton('s2')}${bouton('s3')}</div><h5>Pour tous les sujets</h5>` : ''}
-      <div class="mo">${Object.keys(MODELES).filter(k => !MODELES[k].scene).map(bouton).join('')}</div>
+      ${['p1', 's1'].map(k => { const L = [k, k[0] + 2, k[0] + 3].filter(m => dispo(m, rub)); return L.length ? `<h5>${k === 'p1' ? 'Vraies photos' : 'Illustrations du thème'}</h5><div class="mo th">${L.map(bouton).join('')}</div>` : ''; }).join('')}<h5>Pour tous les sujets</h5>
+      <div class="mo">${Object.keys(MODELES).filter(k => !MODELES[k].scene && !MODELES[k].photo).map(bouton).join('')}</div>
       <div class="bt"><button class="btn line" type="button" data-a="image">Télécharger l'image</button><button class="btn line" type="button" data-a="envoyer" hidden>${ICO}Partager l'image et le texte</button></div>
       <p class="ms" role="status"></p></div></div>`;
   document.body.appendChild(d);
-  const q = s => d.querySelector(s), zone = q('#pxd-x'), cv = q('#pxd-c'); let fmt = 'carre', modele = rub ? 's1' : 'kente', tour = 0, pret = Promise.resolve();
-  try { const m = localStorage.getItem('syx-partage-modele'); if (MODELES[m] && (rub || !MODELES[m].scene)) modele = m; } catch (e) {} // le dernier modèle choisi revient
+  const q = s => d.querySelector(s), zone = q('#pxd-x'), cv = q('#pxd-c'); let fmt = 'carre', modele = ['p1', 's1', 'kente'].find(k => dispo(k, rub)), tour = 0, pret = Promise.resolve();
+  try { const m = localStorage.getItem('syx-partage-modele'); if (MODELES[m] && dispo(m, rub)) modele = m; } catch (e) {} // le dernier modèle choisi revient
   zone.value = texte(x);
   const dire = (t, bad) => { q('.ms').textContent = t; q('.ms').classList.toggle('bad', !!bad); };
   const pourWa = () => zone.value.replace(x.t, () => `*${x.t}*`); // le titre en gras, à la façon de WhatsApp
@@ -548,7 +583,7 @@ function ouvrir(x, site) {
     pret = drawEcheance(cv, infos, fmt, modele, 1, () => t === tour); };
   /* Vignettes : une par une, pour que la fenêtre s'ouvre sans attendre */
   const vignettes = async () => { for (const b of d.querySelectorAll('[data-mo]')) { if (!d.open) return; await drawEcheance(b.firstChild, infos, 'carre', b.dataset.mo, .2); await new Promise(z => setTimeout(z)); } };
-  const nom = () => `SYX-${x.actu ? 'actualite' : 'echeance'}-${slugOf(x.t).slice(0, 50)}-${MODELES[modele].scene ? slugOf(nomModele(modele, rub)) : modele}-${fmt}.png`;
+  const nom = () => `SYX-${x.actu ? 'actualite' : 'echeance'}-${slugOf(x.t).slice(0, 50)}-${MODELES[modele].scene || MODELES[modele].photo ? slugOf(nomModele(modele, rub)) : modele}-${fmt}.png`;
   const fichier = () => pret.then(() => new Promise(r => cv.toBlob(b => r(new File([b], nom(), {type: 'image/png'})), 'image/png')));
   const essai = window.File && new File(['x'], 'x.png', {type: 'image/png'});
   if (essai && navigator.canShare && navigator.canShare({files: [essai]})) q('[data-a="envoyer"]').hidden = false;
