@@ -5009,6 +5009,68 @@
    "cloturee": false,
    "mois_ouverture": 0,
    "mois_cloture": 10
+  },
+  {
+   "nom": "Bourses du Maroc pour les Togolais (DBS)",
+   "logo": "",
+   "pays_eligibles": [
+    "TG"
+   ],
+   "date_limite": "",
+   "lien_date_limite": "",
+   "cloturee": true,
+   "pays_verifie_le": "2026-12-29",
+   "destination_fr": "Maroc",
+   "destination_en": "Morocco",
+   "niveaux": [
+    "Licence"
+   ],
+   "public_fr": "Élèves togolais de terminale, 23 ans au plus, avec au moins la mention Bien au BAC I",
+   "public_en": "Togolese final-year pupils aged at most 23, with at least a Bien grade in the BAC I",
+   "texte_fr": "On postule pendant la terminale, avant même le bac : pour l'université, toutes séries, ou pour une formation professionnelle de deux ans avec un bac G2, F1 à F4 ou TI. Le dossier se dépose à la Direction des bourses et stages, à Lomé.",
+   "texte_en": "You apply during your final year, before the bac: for university, any series, or for a two-year vocational course with a G2, F1 to F4 or TI bac. Hand the file in at the Scholarships and Internships Office in Lomé.",
+   "lien": "https://www.republiquetogolaise.tg/education/2605-11934-enseignement-superieur-postulez-pour-des-bourses-detudes-au-maroc",
+   "periode_fr": "Appel vers le 20 mai, clôture le 29 mai en 2026",
+   "periode_en": "Call around 20 May, closed on 29 May in 2026",
+   "domaines": [
+    "*"
+   ],
+   "financement": "p",
+   "mois_ouverture": 5,
+   "mois_cloture": 5,
+   "pays_source": "https://www.republiquetogolaise.tg/education/2605-11934-enseignement-superieur-postulez-pour-des-bourses-detudes-au-maroc"
+  },
+  {
+   "nom": "Bourses France Excellence pour les doctorants togolais",
+   "logo": "",
+   "pays_eligibles": [
+    "TG"
+   ],
+   "date_limite": "",
+   "lien_date_limite": "",
+   "cloturee": true,
+   "pays_verifie_le": "2026-12-29",
+   "destination_fr": "France",
+   "destination_en": "France",
+   "niveaux": [
+    "Doctorat"
+   ],
+   "public_fr": "Étudiants togolais déjà inscrits en doctorat",
+   "public_en": "Togolese students already enrolled in a PhD",
+   "texte_fr": "L'ambassade de France au Togo a offert deux bourses de mobilité en 2026-2027, dans la santé, l'agronomie et l'alimentation, ou le numérique, le quantique et les biotechnologies.",
+   "texte_en": "The French embassy in Togo offered two mobility grants in 2026-2027, in health, agronomy and food, or digital, quantum and biotechnology.",
+   "lien": "https://tg.diplomatie.gouv.fr/files/tg/files/appel-a-candidature-bourses-france-excellence_2026-27.pdf",
+   "periode_fr": "Clôture le 24 mai en 2026",
+   "periode_en": "Closed on 24 May in 2026",
+   "domaines": [
+    "sante",
+    "agri",
+    "sci"
+   ],
+   "financement": "v",
+   "mois_ouverture": 4,
+   "mois_cloture": 5,
+   "pays_source": "https://tg.diplomatie.gouv.fr/files/tg/files/appel-a-candidature-bourses-france-excellence_2026-27.pdf"
   }
  ]
 }
