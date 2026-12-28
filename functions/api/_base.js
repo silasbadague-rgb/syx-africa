@@ -396,6 +396,13 @@ export const missingFields = (fields, item) => fields.filter(f => !f.opt && f.w 
    Cloudflare remet le site en ligne tout seul en une à deux minutes. */
 const b64enc = s => { const b = new TextEncoder().encode(s); let r = ''; for (let i = 0; i < b.length; i += 0x8000) r += String.fromCharCode(...b.subarray(i, i + 0x8000)); return btoa(r); };
 const b64dec = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g, '')), c => c.charCodeAt(0)));
+// Informations publiques d'une école, envoyées par elle et relues par le fondateur (data/ecoles-fiches.json)
+export const ficheEcole = b => {
+  const lien = String(b.site_web || '').trim();
+  return {ecole: clean(b.ecole, 220), pays: /^[A-Z]{2}$/.test(String(b.pays || '')) ? b.pays : '', ville: clean(b.ville, 80), adresse: clean(b.adresse, 200),
+    site_web: /^https?:\/\/[^\s"'<>]+$/i.test(lien) ? lien.slice(0, 300) : '', filieres: cleanLong(b.filieres, 2500), diplomes: clean(b.diplomes, 300), conditions: cleanLong(b.conditions, 1200),
+    frais: cleanLong(b.frais, 600), inscriptions: cleanLong(b.inscriptions, 400), tel_public: /^[+\d][\d\s().\/-]{5,60}$/.test(String(b.tel_public || '').trim()) ? clean(b.tel_public, 60) : '', email_public: validEmail(clean(b.email_public, 254)) ? clean(b.email_public, 254).toLowerCase() : ''};
+};
 export const canPublish = env => !!env.GITHUB_TOKEN;
 export const publishChange = async (env, file, mutate, message) => {
   const repo = env.GITHUB_REPO || 'silasbadague-rgb/syx-africa', branch = env.GITHUB_BRANCH || 'main';

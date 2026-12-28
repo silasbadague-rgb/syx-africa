@@ -9,11 +9,11 @@
 //  proposition   publier ou refuser une proposition de modification
 //  signalement   clore un signalement d'offre (traité : l'offre a été corrigée ou retirée ; classé : sans suite)
 //  avis_site     publier l'avis d'un visiteur dans les témoignages (seulement avec son accord), le garder sans le publier, ou l'effacer
-//  participation accepter ou refuser un mentor, publier un témoignage, classer une opportunité proposée, ou effacer l'envoi
+//  participation accepter ou refuser un mentor, publier un témoignage, publier la fiche envoyée par une école, classer une opportunité proposée, ou effacer l'envoi
 //  supprimer     supprimer définitivement un ou plusieurs comptes (membre, organisation, ambassadeur) et tout ce qui s'y rattache
 
 import {ensureOrg} from '../organisation/_org.js';
-import {json, ensure, adminCheck, readBody, now, clean, randCode, sendMail, rubriques, CORRECTIONS, canPublish, publishChange, applyProposal, logJ, POSTES, siteUrl, salut, nomComplet, cleanLong, cleanItem, missingFields, effacerTraces} from '../_base.js';
+import {json, ensure, adminCheck, readBody, now, clean, randCode, sendMail, rubriques, CORRECTIONS, canPublish, publishChange, applyProposal, logJ, POSTES, siteUrl, salut, nomComplet, cleanLong, cleanItem, missingFields, effacerTraces, ficheEcole} from '../_base.js';
 import {lettre} from '../_mail.js';
 
 // Rubriques où le fondateur peut publier une opportunité proposée par un visiteur
@@ -333,7 +333,7 @@ export async function onRequestPost({request, env}) {
     case 'participation': {
       const p = await DB.prepare('SELECT * FROM participations WHERE id = ?').bind(b.id).first();
       if (!p) return json({erreur: 'introuvable'}, 404);
-      const d = JSON.parse(p.donnees), nom = d.nom && p.type === 'mentor' ? d.nom : d.prenom || d.titre;
+      const d = JSON.parse(p.donnees), nom = d.nom && p.type === 'mentor' ? d.nom : p.type === 'ecole' ? d.ecole : d.prenom || d.titre;
       const statut = (st, m = msg) => DB.prepare('UPDATE participations SET statut = ?, message = ?, decide_le = ? WHERE id = ?').bind(st, m || null, t, p.id).run();
       if (b.decision === 'effacer') {
         await DB.prepare('DELETE FROM participations WHERE id = ?').bind(p.id).run();
@@ -386,6 +386,24 @@ export async function onRequestPost({request, env}) {
           const url = await publishChange(env, R.file, x => { if (!Array.isArray(x.liste)) throw new Error('liste absente'); if (fiche.lien && x.liste.some(y => y.lien === fiche.lien)) throw new Error('une offre avec ce lien existe déjà dans cette rubrique'); x.liste.unshift(fiche); }, `${R.label} : opportunité proposée par un visiteur, validée par le fondateur`);
           await statut('publie'); await J('Opportunité publiée', `${R.label} · ${nom}`);
           return json({ok: true, url});
+        } catch (e) { return json({erreur: 'publication', detail: e.message}, 502); }
+      }
+      if (p.type === 'ecole' && b.decision === 'publier') {
+        // Rien ne paraît sans vérification déclarée : n'importe qui peut remplir le formulaire au nom d'une école
+        if (b.verifie !== true) return json({erreur: 'a-verifier', detail: 'cochez d\'abord la vérification auprès de l\'école'}, 400);
+        const f = {...ficheEcole({...(b.fiche || {}), ecole: d.ecole, pays: d.pays}), le: new Date(t).toISOString().slice(0, 10)};
+        if (!f.filieres) return json({erreur: 'champs', detail: 'les filières sont à remplir'}, 400);
+        if (!canPublish(env)) return json({erreur: 'sans-github'}, 503);
+        Object.keys(f).forEach(k => { if (!f[k]) delete f[k]; });
+        if (d.nouvelle) f.nouvelle = true;
+        try {
+          const url = await publishChange(env, 'data/ecoles-fiches.json', x => { const L = Array.isArray(x.liste) ? x.liste : [], meme = y => y.pays === f.pays && y.ecole === f.ecole; if (L.some(y => meme(y) && y.nouvelle)) f.nouvelle = true; x.liste = [f, ...L.filter(y => !meme(y))]; }, 'Écoles : fiche complétée par une école, vérifiée par le fondateur');
+          await statut('publie'); await J('Fiche d\'école publiée', nom);
+          const c = {email: p.email, langue: p.langue, prenom: d.nom};
+          const envoye = p.email ? await ecrire(c,
+            {sujet: 'La fiche de votre école est en ligne', titre: 'Votre fiche est en ligne', blocs: [`Merci. Les informations que vous avez envoyées pour ${d.ecole} ont été vérifiées. Elles apparaîtront sur SYX Africa dans quelques minutes.`, {bouton: ['Voir l’annuaire', `${site}/#ecoles`]}, 'Pour les mettre à jour, remplissez de nouveau le formulaire depuis la fiche de votre école.']},
+            {sujet: 'Your school’s page is online', titre: 'Your page is online', blocs: [`Thank you. The information you sent for ${d.ecole} has been checked. It will appear on SYX Africa in a few minutes.`, {bouton: ['See the directory', `${site}/#ecoles`]}, 'To update it, fill in the form again from your school’s page.']}).catch(() => false) : false;
+          return json({ok: true, url, envoye: !!envoye});
         } catch (e) { return json({erreur: 'publication', detail: e.message}, 502); }
       }
       if (p.type !== 'mentor' && (b.decision === 'traiter' || b.decision === 'classer')) {
