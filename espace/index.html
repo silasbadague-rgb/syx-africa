@@ -227,6 +227,7 @@ fieldset{border:0;padding:0;margin:16px 0 0}legend{font-weight:600;font-size:14p
 .ck input:checked+span{color:var(--soft);text-decoration:line-through}
 .emptybox{text-align:center;padding:40px 20px}.emptybox .ico{color:var(--gold);margin-bottom:8px}.emptybox p{max-width:460px;margin:8px auto 16px}
 /* Candidatures */
+.dout{border:0;border-radius:18px;max-width:480px;width:calc(100% - 28px);box-sizing:border-box}.dout::backdrop{background:rgba(10,24,56,.55)}.dout h2{margin-top:0}.dout-b{display:grid;gap:10px;margin-top:14px}.dout-b .btn{justify-content:center;width:100%}.dout-b .lnk{justify-self:center;padding:8px}
 .stages{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-bottom:14px}
 .stages button{border:1px solid var(--rule);background:#fff;border-radius:14px;padding:12px 8px;cursor:pointer;text-align:center;font:inherit;color:inherit;border-bottom:4px solid var(--sc,var(--navy))}
 .stages button b{display:block;font-family:var(--disp);font-size:24px;color:var(--sc,var(--navy))}.stages button span{font-size:12px;color:var(--soft);line-height:1.2;display:block}
@@ -352,7 +353,27 @@ function chrome() {
   $('#out').textContent = t('Se déconnecter', 'Sign out');
 }
 $('#lang').onclick = () => { SYXConnexion.retenir(); lang = lang === 'en' ? 'fr' : 'en'; CAT = null; catP = null; try { localStorage.setItem('lang', lang); } catch (e) {} try { regionNames = new Intl.DisplayNames([lang], {type: 'region'}); } catch (e) {} chrome(); render(); };
-$('#out').onclick = async () => { await api('compte/sortir', {}); ME = null; STATE = 'out'; render(); };
+/* Déconnexion : sur un appareil partagé, la personne suivante verrait les favoris et candidatures gardés ici. On propose de les effacer, après les avoir enregistrés dans le compte. */
+const LOCAL = ['syx-fav', 'syx-apps', 'syx-steps', 'syx-alerte-profil', 'syx-sync-base', 'syx-aiprof', 'syx-elig', 'syx-plan', 'syx-amb-form', 'syx-amb-photo'];
+const sortir = async () => { await api('compte/sortir', {}); ME = null; STATE = 'out'; render(); };
+$('#out').onclick = () => {
+  const old = $('#dlg-out'); if (old) old.remove();
+  const d = document.createElement('dialog'); d.id = 'dlg-out'; d.className = 'card pad dout'; d.setAttribute('aria-labelledby', 'dlg-out-t');
+  d.innerHTML = `<h2 class="s" id="dlg-out-t">${t('Effacer aussi vos informations de cet appareil ?', 'Also erase your information from this device?')}</h2>
+    <p>${t('Au cybercafé ou sur le téléphone d’une autre personne, choisissez « Effacer ». Vos favoris et vos candidatures restent dans votre compte.', 'In a cybercafé or on someone else’s phone, choose “Erase”. Your favourites and applications stay in your account.')}</p>
+    <p class="muted sm">${t('Votre plan d’action et vos réponses au questionnaire, gardés seulement sur cet appareil, seront perdus.', 'Your action plan and questionnaire answers, kept only on this device, will be lost.')}</p>
+    <div class="dout-b"><button type="button" class="btn gold" data-o="effacer">${t('Effacer et me déconnecter', 'Erase and sign out')}</button><button type="button" class="btn line" data-o="garder">${t('Garder et me déconnecter', 'Keep and sign out')}</button><button type="button" class="lnk" data-o="">${t('Annuler', 'Cancel')}</button></div><p class="alert hide" id="dlg-out-m" role="status"></p>`;
+  document.body.appendChild(d);
+  d.onclick = async e => { const b = e.target.closest('[data-o]'); if (!b) return; if (!b.dataset.o) return d.close();
+    d.querySelectorAll('button').forEach(x => { x.disabled = true; });
+    clearTimeout(pushT); try { await push(); } catch (x) { SYNC.ok = false; }
+    if (b.dataset.o === 'effacer') {
+      if (!SYNC.ok) { d.querySelectorAll('button').forEach(x => { x.disabled = false; }); const m = $('#dlg-out-m'); m.classList.remove('hide'); m.textContent = t('Connexion trop faible : vos candidatures n’ont pas pu être enregistrées dans votre compte. Réessayez avant d’effacer.', 'Weak connection: your applications could not be saved to your account. Try again before erasing.'); return; }
+      LOCAL.forEach(k => { try { localStorage.removeItem(k); } catch (x) {} });
+    }
+    d.close(); await sortir(); };
+  d.showModal();
+};
 
 let ME = null, TAB = location.hash.slice(1) || '', STATE = 'load';
 async function load() {
@@ -693,7 +714,7 @@ let CF = '';
 function paneCand() {
   const A = apps(), td = isoToday();
   const L = A.map((a, i) => [a, i]).filter(([a]) => !CF || a.s === CF).sort(([x], [y]) => (['acc', 'ref'].includes(x.s) - ['acc', 'ref'].includes(y.s)) || (x.dl || '9999').localeCompare(y.dl || '9999'));
-  $('#pane').innerHTML = head(t('Mes candidatures', 'My applications'), t('Suivez chaque candidature de l’offre à la réponse. Tout est enregistré dès que vous modifiez un champ.', 'Follow each application from the offer to the answer. Everything is saved as soon as you change a field.')) +
+  $('#pane').innerHTML = head(t('Mes candidatures', 'My applications'), t('Suivez chaque candidature de l’offre à la réponse. Tout est enregistré dès que vous modifiez un champ. Vous seul voyez ce suivi : n’y mettez ni mot de passe, ni numéro de pièce d’identité.', 'Follow each application from the offer to the answer. Everything is saved as soon as you change a field. Only you can see this tracker. Do not write any password or ID number in it.')) +
     `<div class="stages"><button type="button" data-cf="" class="${!CF ? 'on' : ''}"><b>${A.length}</b><span>${t('Toutes', 'All')}</span></button>${STAGES.map(([k]) => `<button type="button" data-cf="${k}" class="st-${k} ${CF === k ? 'on' : ''}"><b>${A.filter(a => a.s === k).length}</b><span>${esc(stageL(k))}</span></button>`).join('')}</div>
     <form class="card pad addf" id="add-app"><b>${t('Ajouter une candidature', 'Add an application')}</b><input class="i" id="aa-n" required maxlength="160" placeholder="${t('Nom de la bourse, du stage ou de l’emploi', 'Name of the scholarship, internship or job')}"><input class="i" id="aa-u" type="url" placeholder="${t('Lien (facultatif)', 'Link (optional)')}"><button class="btn gold">${ico('plus', 16)} ${t('Ajouter', 'Add')}</button></form>
     ${L.length ? `<ul class="apps">${L.map(([a, i]) => { const late = a.rl && a.rl <= td && !['acc', 'ref'].includes(a.s), dlp = a.dl && a.dl < td && ['rep', 'prep'].includes(a.s);
@@ -702,7 +723,7 @@ function paneCand() {
         <div class="af"><label>${t('Étape', 'Stage')}<select class="i" data-f="s">${STAGES.map(([k]) => `<option value="${k}" ${a.s === k ? 'selected' : ''}>${esc(stageL(k))}</option>`).join('')}</select></label>
           <label>${t('Date limite', 'Deadline')}<input class="i" type="date" data-f="dl" value="${esc(a.dl || '')}"></label>
           <label>${t('Relance le', 'Follow up on')}<input class="i" type="date" data-f="rl" value="${esc(a.rl || '')}"></label></div>
-        <label class="an">${t('Notes (pièces, contacts, questions d’entretien…)', 'Notes (documents, contacts, interview questions…)')}<textarea class="i" rows="2" data-f="note">${esc(a.note || '')}</textarea></label>
+        <label class="an">${t('Mes notes personnelles (facultatif)', 'My personal notes (optional)')}<textarea class="i" rows="2" data-f="note" placeholder="${t('Ex. : il me manque le relevé de notes', 'E.g. I still need my transcript')}">${esc(a.note || '')}</textarea></label>
         <p class="sm" style="margin:8px 0 0"><button type="button" class="lnk red" data-adel="${i}">${t('Retirer de mon suivi', 'Remove from my tracker')}</button></p></li>`; }).join('')}</ul>`
       : `<div class="card pad emptybox">${ico('clip', 34)}<h2 class="s">${CF ? t('Aucune candidature à cette étape', 'No application at this stage') : t('Aucune candidature suivie', 'No application tracked')}</h2><p class="muted">${t('Ajoutez-en une ci-dessus, ou touchez « Suivre » sur une opportunité.', 'Add one above, or tap “Track” on an opportunity.')}</p><button class="btn line" data-go="pour-vous">${t('Voir les opportunités pour moi', 'See opportunities for me')}</button></div>`}`;
   document.querySelectorAll('[data-cf]').forEach(b => b.onclick = () => { CF = b.dataset.cf; paneCand(); });
