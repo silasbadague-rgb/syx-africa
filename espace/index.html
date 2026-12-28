@@ -133,7 +133,7 @@ nav button em{font-style:normal;font-size:12px;font-weight:800;min-width:22px;he
 nav button em.dot{min-width:9px;width:9px;height:9px;padding:0;background:var(--rose)}
 .side hr,.sheet hr{border:0;border-top:1px solid var(--rule);margin:10px 6px}
 .logout{margin-top:auto;color:var(--soft)}.logout:hover{color:var(--bad)}
-.main{padding:26px 30px 70px;max-width:1180px;width:100%}
+.main{padding:26px 30px 70px;max-width:1180px;width:100%;min-width:0;box-sizing:border-box}
 .phead{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:18px}
 .phead h1{font-size:30px;color:var(--navy)}.phead p{margin:4px 0 0;max-width:680px}
 .pact{display:flex;gap:8px;flex-wrap:wrap}
@@ -257,7 +257,7 @@ fieldset{border:0;padding:0;margin:16px 0 0}legend{font-weight:600;font-size:14p
 .bnav,.sheet{display:none}
 @media (max-width:980px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.stages{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (max-width:860px){
-  .shell{grid-template-columns:1fr;background:none}.side{display:none}
+  .shell{grid-template-columns:minmax(0,1fr);background:none}.side{display:none}
   .main{padding:18px 14px calc(96px + env(safe-area-inset-bottom))}
   .top .in{padding:10px 14px}#t-back,body.in #out{display:none}
   .dgrid{grid-template-columns:1fr}
@@ -268,7 +268,7 @@ fieldset{border:0;padding:0;margin:16px 0 0}legend{font-weight:600;font-size:14p
   .af{grid-template-columns:1fr 1fr}.af label:first-child{grid-column:span 2}
   .pcard dl div{grid-template-columns:1fr;gap:2px}
   .favs,.opps{grid-template-columns:1fr}
-  .stages{grid-template-columns:repeat(7,minmax(86px,1fr));overflow-x:auto;padding-bottom:4px}
+  .stages{grid-template-columns:repeat(auto-fit,minmax(78px,1fr))}.stages button{padding:10px 4px;overflow-wrap:break-word}.addf .i{min-width:100%}.addf .btn{width:100%;justify-content:center}
   .bnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border-top:1px solid var(--rule);padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(16,38,83,.06)}
   .bnav button{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:none;color:var(--soft);font:650 11px system-ui,sans-serif;padding:6px 2px;border-radius:12px;cursor:pointer}
   .bnav button.on{color:var(--blue)}.bnav button.on .ico{stroke:var(--blue)}
