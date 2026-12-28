@@ -1903,6 +1903,719 @@
    }
   },
   {
+   "nom": "Écoles militaires françaises : présélection au Cameroun",
+   "nom_en": "French military schools: pre-selection in Cameroon",
+   "type": "defense",
+   "pays": [
+    "CM"
+   ],
+   "date_limite": "2027-01-06",
+   "date_epreuves": "2027-01-09",
+   "texte_fr": "Le ministère camerounais de la Défense présélectionne des candidats pour Saint-Cyr, l'École navale, l'École de l'air et l'École des commissaires des armées.",
+   "texte_en": "Cameroon's Ministry of Defence pre-selects candidates for Saint-Cyr, the Naval Academy, the Air Force Academy and the military commissaries' school.",
+   "periode_fr": "Session 2027 : dossier jusqu'au 6 janvier 2027 à 16 h, épreuves les 9 et 10 janvier 2027 à Yaoundé",
+   "periode_en": "2027 session: file by 6 January 2027 at 4 pm, exams on 9 and 10 January 2027 in Yaoundé",
+   "annee_dates": 2027,
+   "lien": "https://infospratiques.cm/concours-ecoles-militaires-francaises-2027-cameroun/",
+   "fiche": {
+    "cond": [
+     "Être camerounais, célibataire sans enfant à charge, médicalement apte, jouir de ses droits civiques et bien maîtriser le français.",
+     "Be Cameroonian, single with no dependent children, medically fit, with full civil rights and good French."
+    ],
+    "dates": [
+     "Dossier au plus tard le mercredi 6 janvier 2027 à 16 h. Épreuves les 9 et 10 janvier au lycée Général Leclerc de Yaoundé, appel de 7 h à 7 h 30.",
+     "File by Wednesday 6 January 2027 at 4 pm. Exams on 9 and 10 January at Lycée Général Leclerc in Yaoundé, roll call from 7 to 7.30 am."
+    ],
+    "dos": [
+     "À déposer à la Direction des ressources humaines du ministère de la Défense, à Yaoundé : demande manuscrite timbrée à 1 500 F CFA, acte de naissance et diplôme certifiés, demi-carte photo couleur 4x4, chemise cartonnée, enveloppe A4 timbrée à 1 500 F CFA avec vos coordonnées. Pour Saint-Cyr et l'École navale, ajoutez l'attestation de réussite en deuxième année. La fiche de renseignements se retire sur place.",
+     "Hand in at the Ministry of Defence human resources department in Yaoundé: handwritten request with a 1,500 franc stamp, certified birth certificate and diploma, a 4x4 colour photo, a cardboard folder, an A4 envelope with a 1,500 franc stamp and your contact details. For Saint-Cyr and the Naval Academy, add proof that you passed your second year. The information form is collected on site."
+    ],
+    "frais": [
+     "20 000 F CFA, payés sur place contre un reçu, plus les timbres.",
+     "20,000 CFA francs, paid on site against a receipt, plus stamps."
+    ],
+    "savoir": [
+     "Les matières et leurs coefficients ne figurent pas dans les pages consultées : demandez-les au moment du dépôt.",
+     "Subjects and weightings are not given in the pages we read: ask when you hand in your file."
+    ],
+    "voies": [
+     {
+      "n": [
+       "École spéciale militaire de Saint-Cyr",
+       "Saint-Cyr Military Academy"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "Bac de toute série et deux années d'études supérieures réussies. Né entre le 1er janvier 2004 et le 1er janvier 2009.",
+        "Bac in any series and two successful years of higher education. Born between 1 January 2004 and 1 January 2009."
+       ]
+      ]
+     },
+     {
+      "n": [
+       "École navale",
+       "Naval Academy"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "Bac scientifique et deux années d'études supérieures réussies. Né entre le 1er janvier 2004 et le 1er janvier 2009.",
+        "Science bac and two successful years of higher education. Born between 1 January 2004 and 1 January 2009."
+       ]
+      ]
+     },
+     {
+      "n": [
+       "École de l'air, cours de licence",
+       "Air Force Academy, bachelor's course"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "Bac scientifique, une année d'études supérieures réussie et un classement de niveau 1 ou 2 aux tests psychotechniques 2025 de l'armée de l'air. Mêmes dates de naissance.",
+        "Science bac, one successful year of higher education and level 1 or 2 in the air force's 2025 psychometric tests. Same birth dates."
+       ]
+      ]
+     },
+     {
+      "n": [
+       "École des commissaires des armées",
+       "Military commissaries' school"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "Licence en droit, gestion, économie ou sciences politiques. Né entre le 31 décembre 2001 et le 1er janvier 2009.",
+        "Bachelor's in law, management, economics or political science. Born between 31 December 2001 and 1 January 2009."
+       ]
+      ]
+     }
+    ],
+    "src": [
+     [
+      "Infos Pratiques, communiqué du MINDEF du 3 décembre 2026",
+      "https://infospratiques.cm/concours-ecoles-militaires-francaises-2027-cameroun/"
+     ],
+     [
+      "Minajobs, concours ouverts",
+      "https://education.minajobs.net/fr/concours"
+     ]
+    ],
+    "le": "2026-12-28"
+   }
+  },
+  {
+   "nom": "Concours de l'ENAM (Cameroun)",
+   "nom_en": "ENAM exam (Cameroon)",
+   "type": "admin",
+   "pays": [
+    "CM"
+   ],
+   "date_limite": "2026-08-21",
+   "date_epreuves": "2026-08-01",
+   "texte_fr": "Pour entrer dans la haute administration, les régies financières, la magistrature ou les greffes : 220 places en 2026.",
+   "texte_en": "The way into senior administration, public finance, the judiciary or court registries: 220 places in 2026.",
+   "periode_fr": "Session 2026 : dossiers du 17 juillet au 21 août selon la section, écrits du 1er août au 20 septembre 2026",
+   "periode_en": "2026 session: deadlines from 17 July to 21 August depending on the section, written papers from 1 August to 20 September 2026",
+   "annee_dates": 2026,
+   "lien": "https://concours.enam.cm",
+   "lien_communique": "https://www.cameroondesks.com/2026/06/concours-enam-2026-2027.html",
+   "fiche": {
+    "cond": [
+     "Être camerounais, avec un casier judiciaire vierge et une bonne aptitude physique. Le cycle A demande une licence, le cycle B un bac. Les âges donnés plus bas viennent de la session 2025.",
+     "Be Cameroonian, with a clean criminal record and good physical fitness. Cycle A requires a bachelor's, cycle B a bac. The ages below come from the 2025 session."
+    ],
+    "dos": [
+     "Inscription en ligne sur concours.enam.cm, puis dossier : fiche imprimée, acte de naissance, certificat de nationalité, casier judiciaire de moins de trois mois, certificat médical, diplômes et relevés certifiés, attestation de présentation de l'original, quatre photos, reçu et enveloppe timbrée.",
+     "Register online at concours.enam.cm, then the file: printed form, birth certificate, nationality certificate, criminal record under three months old, medical certificate, certified diplomas and transcripts, certificate that the original was shown, four photos, receipt and stamped envelope."
+    ],
+    "frais": [
+     "De 15 000 à 25 000 F CFA selon la section et le cycle.",
+     "From 15,000 to 25,000 CFA francs depending on the section and cycle."
+    ],
+    "savoir": [
+     "La liste des épreuves et les coefficients changent d'une section à l'autre et se trouvent dans chaque arrêté. Lisez celui de votre section avant de réviser.",
+     "Papers and weightings differ from one section to another and are set out in each official order. Read the one for your section before revising."
+    ],
+    "voies": [
+     {
+      "n": [
+       "Administration",
+       "Administration"
+      ],
+      "r": [
+       [
+        "Cycle A",
+        "Cycle A",
+        "Licence ou master, 32 ans au plus. 70 places : administration générale 40, travail 20, affaires sociales 10. Écrits les 12 et 13 septembre 2026.",
+        "Bachelor's or master's, aged 32 or under. 70 places: general administration 40, labour 20, social affairs 10. Papers on 12 and 13 September 2026."
+       ],
+       [
+        "Cycle B",
+        "Cycle B",
+        "Bac, 27 ans au plus. 50 places : administration générale 30, travail 10, affaires sociales 10. Écrits les 5 et 6 septembre 2026.",
+        "Bac, aged 27 or under. 50 places: general administration 30, labour 10, social affairs 10. Papers on 5 and 6 September 2026."
+       ]
+      ]
+     },
+     {
+      "n": [
+       "Régies financières",
+       "Public finance"
+      ],
+      "r": [
+       [
+        "Cycle A",
+        "Cycle A",
+        "Licence ou master, 32 ans au plus. 20 places : comptabilité-matières 10, prix, poids et mesures 10. Écrits les 19 et 20 septembre 2026.",
+        "Bachelor's or master's, aged 32 or under. 20 places: stores accounting 10, prices, weights and measures 10. Papers on 19 and 20 September 2026."
+       ],
+       [
+        "Cycle B",
+        "Cycle B",
+        "Bac, 27 ans au plus. 20 places, mêmes sections. Écrits les 29 et 30 août 2026.",
+        "Bac, aged 27 or under. 20 places, same sections. Papers on 29 and 30 August 2026."
+       ]
+      ]
+     },
+     {
+      "n": [
+       "Magistrature et greffes",
+       "Judiciary and court registries"
+      ],
+      "r": [
+       [
+        "Auditeurs de justice",
+        "Trainee magistrates",
+        "Maîtrise en droit, 35 ans au plus. 40 places : 20 en justice judiciaire, 20 en justice administrative. Écrits les 1er et 2 août 2026.",
+        "Four-year law degree, aged 35 or under. 40 places: 20 for ordinary courts, 20 for administrative courts. Papers on 1 and 2 August 2026."
+       ],
+       [
+        "Administrateurs des greffes",
+        "Registry administrators",
+        "Licence en droit, 32 ans au plus. 10 places. Écrits les 22 et 23 août 2026.",
+        "Law degree, aged 32 or under. 10 places. Papers on 22 and 23 August 2026."
+       ],
+       [
+        "Greffiers, cycle B",
+        "Court clerks, cycle B",
+        "Bac, 27 ans au plus. 10 places. Écrits les 8 et 9 août 2026.",
+        "Bac, aged 27 or under. 10 places. Papers on 8 and 9 August 2026."
+       ]
+      ]
+     }
+    ],
+    "src": [
+     [
+      "Cameroon Desks, arrêtés 2026",
+      "https://www.cameroondesks.com/2026/06/concours-enam-2026-2027.html"
+     ],
+     [
+      "Infos Pratiques, conditions",
+      "https://infospratiques.cm/concours-enam-cameroun/"
+     ],
+     [
+      "Infos Pratiques, dossier",
+      "https://infospratiques.cm/inscription-enam-cameroun/"
+     ],
+     [
+      "Plateforme officielle",
+      "https://concours.enam.cm"
+     ]
+    ],
+    "le": "2026-12-28"
+   }
+  },
+  {
+   "nom": "Examen national d'entrée en médecine (Cameroun)",
+   "nom_en": "National medical school entrance exam (Cameroon)",
+   "type": "sante",
+   "pays": [
+    "CM"
+   ],
+   "date_limite": "2026-08-21",
+   "date_epreuves": "2026-09-04",
+   "texte_fr": "La seule porte d'entrée en première année de médecine, de pharmacie et d'odontostomatologie, dans le public comme dans le privé agréé : 1 140 places en 2026.",
+   "texte_en": "The only way into the first year of medicine, pharmacy and dentistry, in public and approved private faculties: 1,140 places in 2026.",
+   "periode_fr": "Session 2026 : inscription en ligne jusqu'au 21 août 2026, épreuves le 4 septembre 2026",
+   "periode_en": "2026 session: online registration until 21 August 2026, exams on 4 September 2026",
+   "annee_dates": 2026,
+   "lien": "https://www.minesup.gov.cm/index.php/category/concours/",
+   "lien_communique": "https://infospratiques.cm/examen-national-aptitude-formation-medicale-2026/",
+   "fiche": {
+    "cond": [
+     "Avoir 23 ans au plus dans l'année, et un bac C ou D, ou le GCE A/L avec la biologie et la chimie obtenues la même session. Les étrangers peuvent se présenter dans la limite des places. Une seule faculté et une seule filière par candidat.",
+     "Be aged 23 or under in the year, with a bac C or D, or GCE A/L including biology and chemistry in one sitting. Foreign candidates may apply within the places available. One faculty and one course per candidate."
+    ],
+    "places": [
+     "1 140 en 2026, dans l'ordre médecine, pharmacie, odontostomatologie :\nYaoundé I : 170, 30, 60\nDouala : 100, 60, 0\nUniversité des Montagnes : 100, 65, 60\nBuea : 80, 20, 0\nBamenda : 70, 20, 0\nSangmélima : 70, 30, 0\nGaroua : 70, 0, 0\nDschang : 60, 25, 0\nCATUC Kumbo : 50, 0, 0",
+     "1,140 in 2026, in the order medicine, pharmacy, dentistry:\nYaoundé I: 170, 30, 60\nDouala: 100, 60, 0\nUniversité des Montagnes: 100, 65, 60\nBuea: 80, 20, 0\nBamenda: 70, 20, 0\nSangmélima: 70, 30, 0\nGaroua: 70, 0, 0\nDschang: 60, 25, 0\nCATUC Kumbo: 50, 0, 0"
+    ],
+    "dos": [
+     "Tout se fait en ligne sur concoursdauq.com, en PDF : fiche générée avec photo, acte de naissance de moins de six mois, certificat médical de moins de trois mois, relevés certifiés du bac et du probatoire. Une photo de document ou un scan illisible fait rejeter le dossier. Apportez votre carte d'identité le jour de l'épreuve.",
+     "Everything is done online at concoursdauq.com, in PDF: generated form with photo, birth certificate under six months old, medical certificate under three months old, certified bac and probatoire transcripts. Photographed or unreadable documents lead to rejection. Bring your ID card on exam day."
+    ],
+    "frais": [
+     "20 000 F CFA par Orange Money ou MTN Mobile Money.",
+     "20,000 CFA francs by Orange Money or MTN Mobile Money."
+    ],
+    "savoir": [
+     "Le dossier scolaire compte pour 1, l'épreuve de sciences pour 4 et la culture générale pour 1. Aucun report d'admission d'une année sur l'autre.",
+     "The school record counts for 1, the science paper for 4 and general culture for 1. Admission cannot be deferred to the next year."
+    ],
+    "prep": [
+     "Le programme est celui du bac C ou D. Donnez la priorité à la biologie pour la médecine et l'odontostomatologie, à la chimie pour la pharmacie.",
+     "The syllabus is that of the bac C or D. Put biology first for medicine and dentistry, chemistry first for pharmacy."
+    ],
+    "voies": [
+     {
+      "n": [
+       "Médecine et odontostomatologie",
+       "Medicine and dentistry"
+      ],
+      "r": [
+       [
+        "Sciences",
+        "Science",
+        "Une épreuve de 3 h pour les trois matières.",
+        "One 3-hour paper covering all three subjects."
+       ]
+      ],
+      "ep": [
+       [
+        "Biologie",
+        "Biology",
+        "",
+        2
+       ],
+       [
+        "Physique",
+        "Physics",
+        "",
+        1
+       ],
+       [
+        "Chimie",
+        "Chemistry",
+        "",
+        1
+       ]
+      ],
+      "no": [
+       "Une note sous 20 sur 100 à une épreuve écrite élimine.",
+       "Any written mark below 20 out of 100 eliminates you."
+      ]
+     },
+     {
+      "n": [
+       "Pharmacie",
+       "Pharmacy"
+      ],
+      "r": [
+       [
+        "Sciences",
+        "Science",
+        "Une épreuve de 3 h pour les trois matières.",
+        "One 3-hour paper covering all three subjects."
+       ]
+      ],
+      "ep": [
+       [
+        "Biologie",
+        "Biology",
+        "",
+        1
+       ],
+       [
+        "Physique",
+        "Physics",
+        "",
+        1
+       ],
+       [
+        "Chimie",
+        "Chemistry",
+        "",
+        2
+       ]
+      ],
+      "no": [
+       "Même note éliminatoire.",
+       "Same eliminatory mark."
+      ]
+     }
+    ],
+    "src": [
+     [
+      "Infos Pratiques, arrêté 2026",
+      "https://infospratiques.cm/examen-national-aptitude-formation-medicale-2026/"
+     ],
+     [
+      "Cameroon Desks, arrêté à télécharger",
+      "https://www.cameroondesks.com/2026/07/concours-national-medecine-pharmacie-odontostomatologie.html"
+     ],
+     [
+      "MINESUP, concours",
+      "https://www.minesup.gov.cm/index.php/category/concours/"
+     ]
+    ],
+    "le": "2026-12-28"
+   }
+  },
+  {
+   "nom": "Concours de Polytechnique Yaoundé (ENSPY)",
+   "nom_en": "Yaoundé Polytechnic exam (ENSPY)",
+   "type": "ecole",
+   "pays": [
+    "CM"
+   ],
+   "date_epreuves": "2026-07-16",
+   "texte_fr": "Le concours d'entrée de la grande école d'ingénieurs de l'Université de Yaoundé I, avec des centres d'examen au Cameroun et dans les autres capitales de la CEMAC.",
+   "texte_en": "The entrance exam of the University of Yaoundé I engineering school, with exam centres in Cameroon and in the other CEMAC capitals.",
+   "periode_fr": "Session 2026 : ouverture le 13 mai, épreuves les 16 et 17 juillet 2026",
+   "periode_en": "2026 session: opened on 13 May, exams on 16 and 17 July 2026",
+   "annee_dates": 2026,
+   "lien": "https://polytechnique.cm/concours-dentree-a-lenspy-2026-2027",
+   "lien_communique": "https://www.cameroondesks.com/2026/07/liste-provisoire-concours-enspy.html",
+   "fiche": {
+    "cond": [
+     "La limite d'âge diffère selon les sources (moins de 23 ans ou 25 ans au plus au 1er janvier). Vérifiez-la dans la décision de l'année.",
+     "The age limit differs between sources (under 23, or 25 at most on 1 January). Check it in this year's official decision."
+    ],
+    "dates": [
+     "Session 2026 : épreuves les 16 et 17 juillet pour Yaoundé, les 20 et 21 août pour le site d'Éséka, le 18 septembre pour le génie minier à Meyomessala.",
+     "2026 session: exams on 16 and 17 July for Yaoundé, 20 and 21 August for the Éséka site, 18 September for mining engineering at Meyomessala."
+    ],
+    "places": [
+     "Environ 200 en première année à Yaoundé selon Infos Pratiques, et 150 en génie minier à Meyomessala.",
+     "About 200 in first year in Yaoundé according to Infos Pratiques, and 150 in mining engineering at Meyomessala."
+    ],
+    "dos": [
+     "Entièrement en ligne sur concours.enspy-uy1.org : fiche, carte d'identité, récépissé ou carte d'élève, photo numérique et reçu de paiement.",
+     "Entirely online at concours.enspy-uy1.org: form, ID card, receipt or student card, digital photo and payment receipt."
+    ],
+    "frais": [
+     "20 000 F CFA, par Express Union seulement.",
+     "20,000 CFA francs, by Express Union only."
+    ],
+    "prep": [
+     "Le niveau est celui d'une classe préparatoire : le programme de terminale ne suffit pas. Mathématiques et physique comptent autant l'une que l'autre.",
+     "The level is that of a preparatory class: the final-year syllabus is not enough. Mathematics and physics count equally."
+    ],
+    "apres": [
+     "Ingénieur de conception en génie civil, électrique, informatique, industriel, mécanique, télécommunications, procédés et environnement, arts et humanités numériques, ou mines. La filière se choisit après le tronc commun.",
+     "Design engineer in civil, electrical, computer, industrial, mechanical, telecommunications, process and environmental engineering, digital arts and humanities, or mining. You choose your field after the shared years."
+    ],
+    "savoir": [
+     "Centres hors du Cameroun : N'Djamena, Bangui, Brazzaville, Libreville et Malabo.",
+     "Centres outside Cameroon: N'Djamena, Bangui, Brazzaville, Libreville and Malabo."
+    ],
+    "voies": [
+     {
+      "n": [
+       "Première année, après le bac",
+       "First year, after the bac"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "Bac C, D ou E, ou GCE A/L avec mathématiques et physique.",
+        "Bac C, D or E, or GCE A/L with mathematics and physics."
+       ],
+       [
+        "Épreuves",
+        "Exams",
+        "Deux compositions de mathématiques et deux de physique, de 3 h chacune et de même poids. Pas d'oral.",
+        "Two mathematics papers and two physics papers, 3 hours each and equally weighted. No oral."
+       ]
+      ]
+     },
+     {
+      "n": [
+       "Troisième année, après une licence",
+       "Third year, after a bachelor's"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "Licence en sciences ou en sciences de l'ingénieur, avec un très bon dossier.",
+        "Bachelor's in science or engineering science, with a very good record."
+       ]
+      ]
+     }
+    ],
+    "src": [
+     [
+      "École polytechnique, concours 2026-2027",
+      "https://polytechnique.cm/concours-dentree-a-lenspy-2026-2027"
+     ],
+     [
+      "Infos Pratiques, conditions et dossier",
+      "https://infospratiques.cm/concours-ensp-yaounde-2026/"
+     ],
+     [
+      "Cameroon Desks, dates et centres",
+      "https://www.cameroondesks.com/2026/07/liste-provisoire-concours-enspy.html"
+     ],
+     [
+      "Cameroon Desks, site de Meyomessala",
+      "https://www.cameroondesks.com/2026/08/concours-polytechnique-yaounde-site-meyomessala-con.html"
+     ]
+    ],
+    "le": "2026-12-28"
+   }
+  },
+  {
+   "nom": "Concours de l'ENS de Yaoundé",
+   "nom_en": "Yaoundé teacher training college exam (ENS)",
+   "type": "enseignement",
+   "pays": [
+    "CM"
+   ],
+   "date_limite": "2026-02-13",
+   "date_epreuves": "2026-03-14",
+   "texte_fr": "Pour devenir professeur de l'enseignement secondaire général, après le bac ou après la licence. Ce concours se passe très tôt dans l'année.",
+   "texte_en": "To become a secondary school teacher, after the bac or after a bachelor's. This exam takes place very early in the year.",
+   "periode_fr": "Session 2026 : dossiers jusqu'au 13 février, écrits les 14 et 15 mars 2026. Prochain arrêté attendu vers janvier 2027.",
+   "periode_en": "2026 session: files until 13 February, papers on 14 and 15 March 2026. Next official order expected around January 2027.",
+   "annee_dates": 2026,
+   "lien": "https://www.minesup.gov.cm/index.php/category/concours/",
+   "lien_communique": "https://kamerpower.com/fr/events/ouverture-ens-de-yaounde-concours-dentree/",
+   "fiche": {
+    "cond": [
+     "Ouvert aux Camerounais, et aux étrangers dans la limite des places. Une note sous 5 sur 20 à un écrit du premier cycle élimine.",
+     "Open to Cameroonians, and to foreigners within the places available. In the first cycle, any written mark below 5 out of 20 eliminates you."
+    ],
+    "dates": [
+     "En 2026, l'arrêté est sorti le 13 janvier, un mois seulement avant la clôture. Préparez vos papiers dès maintenant. Centres : Bafoussam, Douala, Ebolowa, Yaoundé.",
+     "In 2026 the official order came out on 13 January, only one month before the deadline. Get your papers ready now. Centres: Bafoussam, Douala, Ebolowa, Yaoundé."
+    ],
+    "dos": [
+     "Demande d'inscription, acte de naissance et diplôme certifiés depuis moins de six mois, relevés du probatoire et du bac, casier judiciaire de moins de trois mois, certificat médical d'un médecin public, deux photos 4x4, reçu et enveloppe A4 timbrée. Les élèves de terminale peuvent composer et présentent le bac ensuite.",
+     "Registration request, birth certificate and diploma certified less than six months ago, probatoire and bac transcripts, criminal record under three months old, medical certificate from a public doctor, two 4x4 photos, receipt and stamped A4 envelope. Final-year pupils may sit the exam and show the bac afterwards."
+    ],
+    "frais": [
+     "20 000 F CFA, non remboursables.",
+     "20,000 CFA francs, non-refundable."
+    ],
+    "voies": [
+     {
+      "n": [
+       "Premier cycle, après le bac",
+       "First cycle, after the bac"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "Bac de la série demandée, 29 ans au plus au 1er janvier.",
+        "Bac in the required series, aged 29 or under on 1 January."
+       ],
+       [
+        "175 places",
+        "175 places",
+        "Mathématiques et informatique 60, physique, chimie et technologie 40, biologie, chimie, géologie et environnement 25, et 10 dans chacune des cinq séries de lettres, langues, philosophie et histoire-géographie.",
+        "Mathematics and computing 60, physics, chemistry and technology 40, biology, chemistry, geology and environment 25, and 10 in each of the five series in letters, languages, philosophy and history-geography."
+       ],
+       [
+        "Note finale",
+        "Final mark",
+        "Les écrits comptent pour 75 %, le dossier scolaire pour 25 %. Un oral à Yaoundé évalue la culture générale et le bilinguisme.",
+        "Written papers count for 75%, the school record for 25%. An oral in Yaoundé tests general culture and bilingualism."
+       ]
+      ],
+      "ep": [
+       [
+        "Matière de la série",
+        "Subject of the series",
+        "3 h",
+        4
+       ],
+       [
+        "Culture générale",
+        "General culture",
+        "2 h",
+        2
+       ]
+      ]
+     },
+     {
+      "n": [
+       "Second cycle, après la licence",
+       "Second cycle, after a bachelor's"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "Licence dans la matière, 32 ans au plus au 1er janvier.",
+        "Bachelor's in the subject, aged 32 or under on 1 January."
+       ],
+       [
+        "Séries",
+        "Series",
+        "Matières du secondaire, sciences de l'éducation, informatique et conseiller d'orientation.",
+        "Secondary school subjects, education science, computing and guidance counselling."
+       ],
+       [
+        "Note finale",
+        "Final mark",
+        "Écrits 60 %, dossier 30 %, oral 10 %.",
+        "Written papers 60%, record 30%, oral 10%."
+       ]
+      ],
+      "ep": [
+       [
+        "Première épreuve de spécialité",
+        "First specialist paper",
+        "3 h",
+        3
+       ],
+       [
+        "Deuxième épreuve de spécialité",
+        "Second specialist paper",
+        "3 h",
+        3
+       ]
+      ]
+     }
+    ],
+    "src": [
+     [
+      "Kamerpower, arrêté du premier cycle",
+      "https://kamerpower.com/fr/concours-ens-de-yaounde-2015-2016-1ere-annee-du-1er-cycle-ens-ecole-normale-superieure-de-luniversite-de-yaounde-l/5"
+     ],
+     [
+      "Kamerpower, premier et second cycles",
+      "https://kamerpower.com/fr/events/ouverture-ens-de-yaounde-concours-dentree/"
+     ],
+     [
+      "Infos Pratiques, calendrier",
+      "https://infospratiques.cm/concours-ens-cameroun/"
+     ],
+     [
+      "MINESUP, concours",
+      "https://www.minesup.gov.cm/index.php/category/concours/"
+     ]
+    ],
+    "le": "2026-12-28"
+   }
+  },
+  {
+   "nom": "Concours de l'EMIA (Cameroun)",
+   "nom_en": "EMIA military academy exam (Cameroon)",
+   "type": "defense",
+   "pays": [
+    "CM"
+   ],
+   "date_limite": "2025-12-27",
+   "date_epreuves": "2026-01-17",
+   "texte_fr": "Pour devenir officier des forces de défense camerounaises, dès la première année d'université réussie.",
+   "texte_en": "To become an officer in Cameroon's defence forces, from a successful first year at university.",
+   "periode_fr": "Session 2026 : dossiers jusqu'au 27 décembre 2025, écrits les 17 et 18 janvier 2026 à Yaoundé",
+   "periode_en": "2026 session: files until 27 December 2025, papers on 17 and 18 January 2026 in Yaoundé",
+   "annee_dates": 2026,
+   "lien": "https://kamerpower.com/fr/events/concours-emia-cameroun-yaounde-forces-de-defense/",
+   "fiche": {
+    "cond": [
+     "Être camerounais, en bonne santé et de bonne moralité. Les civils sont célibataires, sans enfant à charge. Taille minimale citée par Infos Pratiques : 1,68 m pour les hommes, 1,60 m pour les femmes.",
+     "Be Cameroonian, in good health and of good character. Civilians must be single with no dependent children. Minimum height given by Infos Pratiques: 1.68 m for men, 1.60 m for women."
+    ],
+    "epr": [
+     "Culture générale, mathématiques, français et anglais, puis sport et visite médicale, selon Infos Pratiques.",
+     "General culture, mathematics, French and English, then physical tests and a medical check, according to Infos Pratiques."
+    ],
+    "dos": [
+     "Demande manuscrite timbrée, acte de naissance et casier judiciaire de moins de trois mois, diplôme certifié, attestation de réussite en première année pour la voie du bac, CV, certificats de nationalité, de célibat et médical, enveloppe A4 timbrée et reçu.",
+     "Stamped handwritten request, birth certificate and criminal record under three months old, certified diploma, proof of a successful first year for the bac route, CV, nationality, celibacy and medical certificates, stamped A4 envelope and receipt."
+    ],
+    "frais": [
+     "20 000 F CFA.",
+     "20,000 CFA francs."
+    ],
+    "savoir": [
+     "Aucun avis pour 2027 trouvé au 28 décembre 2026. Renseignez-vous à la Direction des ressources humaines du ministère de la Défense.",
+     "No 2027 notice found as of 28 December 2026. Ask the Ministry of Defence human resources department."
+    ],
+    "voies": [
+     {
+      "n": [
+       "Bac et une année d'études, 125 places",
+       "Bac plus one year, 125 places"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "Bac de toute série ou GCE A/L en trois matières, première année du supérieur réussie, de 18 à 23 ans.",
+        "Bac in any series or GCE A/L in three subjects, a successful first year of higher education, aged 18 to 23."
+       ]
+      ]
+     },
+     {
+      "n": [
+       "Diplômés du supérieur, 40 places",
+       "Graduates, 40 places"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "Diplôme supérieur ou d'ingénieur en droit, économie, gestion, informatique, génie civil, télécommunications, mathématiques, psychologie, diplomatie, lettres, histoire ou géographie. De 18 à 26 ans.",
+        "Higher education or engineering degree in law, economics, management, computing, civil engineering, telecommunications, mathematics, psychology, diplomacy, letters, history or geography. Aged 18 to 26."
+       ]
+      ]
+     },
+     {
+      "n": [
+       "Médecins, pharmaciens, dentistes et vétérinaires, 10 places",
+       "Doctors, pharmacists, dentists and vets, 10 places"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "Doctorat dans l'une de ces professions, 30 ans au plus.",
+        "Doctorate in one of these professions, aged 30 or under."
+       ]
+      ]
+     },
+     {
+      "n": [
+       "Sous-officiers, 20 places",
+       "Serving NCOs, 20 places"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "Cinq ans de service au moins. Avec le bac, 30 ans au plus (15 places). Avec un diplôme supérieur, 32 ans au plus (5 places).",
+        "At least five years of service. With the bac, aged 30 or under (15 places). With a higher degree, aged 32 or under (5 places)."
+       ]
+      ]
+     }
+    ],
+    "src": [
+     [
+      "Kamerpower, communiqué du MINDEF",
+      "https://kamerpower.com/fr/cameroun-le-gouvernement-lance-le-concours-dentree-en-emia-yaounde/3"
+     ],
+     [
+      "Infos Pratiques, épreuves et aptitude",
+      "https://infospratiques.cm/concours-emia-cameroun/"
+     ]
+    ],
+    "le": "2026-12-28"
+   }
+  },
+  {
    "nom": "Concours de la Police nationale (Cameroun)",
    "nom_en": "National Police exam (Cameroon)",
    "type": "defense",
@@ -1920,8 +2633,8 @@
    "lien_communique": "https://infospratiques.cm/?p=465",
    "fiche": {
     "cond": [
-     "Être camerounais.\nGardien de la paix : CEP, de 17 à 27 ans.\nInspecteur : BEPC, de 17 à 28 ans.\nOfficier : bac, de 17 à 30 ans.\nCommissaire : licence, de 17 à 30 ans.\nÂges au 1er janvier 2026.\nTaille minimale de 1,68 m (hommes) et 1,60 m (femmes) pour les gardiens et inspecteurs, 1,65 m et 1,58 m pour les officiers et commissaires.",
-     "Be Cameroonian.\nConstable: CEP, aged 17 to 27.\nInspector: BEPC, aged 17 to 28.\nOfficer: bac, aged 17 to 30.\nSuperintendent: bachelor's, aged 17 to 30.\nAges on 1 January 2026.\nMinimum height 1.68 m (men) and 1.60 m (women) for constables and inspectors, 1.65 m and 1.58 m for officers and superintendents."
+     "Être camerounais. Le diplôme fixe le grade visé. Les âges se comptent au 1er janvier 2026.",
+     "Be Cameroonian. Your diploma decides the rank you can apply for. Ages are counted on 1 January 2026."
     ],
     "epr": [
      "Écrit d'abord : à Yaoundé pour les commissaires et officiers, dans les chefs-lieux de région pour les autres. Puis visite médicale, épreuves physiques et enquête de moralité.",
@@ -1930,10 +2643,6 @@
     "dos": [
      "Demande manuscrite timbrée, fiche d'inscription, photos, actes de naissance et diplôme certifiés, casier judiciaire de moins de trois mois, certificat médical, certificat de toise et reçu de paiement. Un dossier incomplet est rejeté.",
      "Stamped handwritten request, registration form, photos, certified birth certificate and diploma, criminal record under three months old, medical certificate, height certificate and payment receipt. Incomplete files are rejected."
-    ],
-    "frais": [
-     "16 000 FCFA pour gardien et inspecteur, 21 000 FCFA pour officier et commissaire en 2026.",
-     "16,000 CFA francs for constable and inspector, 21,000 CFA francs for officer and superintendent in 2026."
     ],
     "src": [
      [
@@ -1953,7 +2662,113 @@
       "https://www.cameroondesks.com/2024/12/concours-police-cameroun-10-choses-a-savoir-avant-de-composer-sty.html"
      ]
     ],
-    "le": "2026-12-28"
+    "le": "2026-12-28",
+    "voies": [
+     {
+      "n": [
+       "Gardien de la paix",
+       "Constable"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "CEP, de 17 à 27 ans.",
+        "CEP, aged 17 to 27."
+       ],
+       [
+        "Taille",
+        "Height",
+        "1,68 m pour les hommes, 1,60 m pour les femmes.",
+        "1.68 m for men, 1.60 m for women."
+       ],
+       [
+        "Frais",
+        "Fees",
+        "16 000 F CFA.",
+        "16,000 CFA francs."
+       ]
+      ]
+     },
+     {
+      "n": [
+       "Inspecteur",
+       "Inspector"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "BEPC, de 17 à 28 ans.",
+        "BEPC, aged 17 to 28."
+       ],
+       [
+        "Taille",
+        "Height",
+        "1,68 m pour les hommes, 1,60 m pour les femmes.",
+        "1.68 m for men, 1.60 m for women."
+       ],
+       [
+        "Frais",
+        "Fees",
+        "16 000 F CFA.",
+        "16,000 CFA francs."
+       ]
+      ]
+     },
+     {
+      "n": [
+       "Officier",
+       "Officer"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "Bac, de 17 à 30 ans.",
+        "Bac, aged 17 to 30."
+       ],
+       [
+        "Taille",
+        "Height",
+        "1,65 m pour les hommes, 1,58 m pour les femmes.",
+        "1.65 m for men, 1.58 m for women."
+       ],
+       [
+        "Frais",
+        "Fees",
+        "21 000 F CFA.",
+        "21,000 CFA francs."
+       ]
+      ]
+     },
+     {
+      "n": [
+       "Commissaire",
+       "Superintendent"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "Licence, de 17 à 30 ans.",
+        "Bachelor's, aged 17 to 30."
+       ],
+       [
+        "Taille",
+        "Height",
+        "1,65 m pour les hommes, 1,58 m pour les femmes.",
+        "1.65 m for men, 1.58 m for women."
+       ],
+       [
+        "Frais",
+        "Fees",
+        "21 000 F CFA.",
+        "21,000 CFA francs."
+       ]
+      ]
+     }
+    ]
    }
   },
   {
@@ -1974,18 +2789,130 @@
    "lien_communique": "https://www.cameroondesks.com/2026/06/concours-douanes-et-impots-cameroun-20.html",
    "fiche": {
     "cond": [
-     "Il faut avoir de 17 à 29 ans au 1er janvier.",
-     "Candidates must be aged 17 to 29 on 1 January."
+     "Avoir de 17 à 29 ans au 1er janvier 2026. Jusqu'à cinq ans de plus pour les titulaires de la carte nationale d'invalidité.",
+     "Be aged 17 to 29 on 1 January 2026. Up to five extra years for holders of the national disability card."
+    ],
+    "dates": [
+     "Session 2026 : arrêtés du 4 juin, dossiers jusqu'au 26 juin, épreuves les 11 et 12 juillet, dans tous les chefs-lieux de région.",
+     "2026 session: orders of 4 June, files until 26 June, exams on 11 and 12 July, in every regional capital."
+    ],
+    "places": [
+     "100 en 2026 : 25 contrôleurs adjoints des impôts, 25 commis des douanes, 25 brigadiers et 25 préposés des douanes.",
+     "100 in 2026: 25 assistant tax controllers, 25 customs clerks, 25 customs brigadiers and 25 customs officers."
     ],
     "dos": [
-     "Dossier en ligne ou dans une délégation régionale du MINFOPRA.",
-     "Apply online or at a MINFOPRA regional office."
+     "Fiche d'inscription timbrée à 1 500 F CFA, acte de naissance, casier judiciaire, diplôme et attestation de présentation de l'original, certificat médical d'un médecin public, deux photos 4x4, enveloppe timbrée et reçu de paiement. Les copies certifiées datent de moins de trois mois et ne sont pas signées au commissariat. Dépôt en ligne ou dans une délégation régionale du MINFOPRA.",
+     "Registration form with a 1,500 CFA franc stamp, birth certificate, criminal record, diploma and certificate that the original was shown, medical certificate from a public doctor, two 4x4 photos, stamped envelope and payment receipt. Certified copies must be under three months old and not signed at a police station. Apply online or at a MINFOPRA regional office."
     ],
     "frais": [
-     "20 000 FCFA.",
-     "20,000 CFA francs."
+     "20 000 F CFA, plus deux timbres de 1 500 F CFA.",
+     "20,000 CFA francs, plus two 1,500 franc stamps."
     ],
-    "court": true
+    "prep": [
+     "La dictée pèse le plus lourd : travaillez-la chaque jour. Le programme va jusqu'à la troisième pour la catégorie C et jusqu'au CM2 pour la catégorie D. Arrivez très tôt, les portes ferment à 7 h.",
+     "Dictation counts most: practise it every day. The syllabus goes up to the third year of secondary school for category C and the last year of primary school for category D. Arrive very early, doors close at 7 am."
+    ],
+    "voies": [
+     {
+      "n": [
+       "Avec le BEPC ou le CAP (catégorie C)",
+       "With the BEPC or CAP (category C)"
+      ],
+      "r": [
+       [
+        "Postes",
+        "Posts",
+        "Contrôleur adjoint des impôts, brigadier des douanes.",
+        "Assistant tax controller, customs brigadier."
+       ],
+       [
+        "Pour qui",
+        "Who",
+        "BEPC, CAP ou GCE O/L en quatre matières, sans la religion.",
+        "BEPC, CAP or GCE O/L in four subjects, religious knowledge excluded."
+       ]
+      ],
+      "ep": [
+       [
+        "Dictée et questions",
+        "Dictation and questions",
+        "2 h",
+        5
+       ],
+       [
+        "Mathématiques",
+        "Mathematics",
+        "3 h",
+        4
+       ],
+       [
+        "Rédaction",
+        "Composition",
+        "2 h",
+        3
+       ]
+      ],
+      "no": [
+       "Une note sous 5 sur 20 élimine.",
+       "Any mark below 5 out of 20 eliminates you."
+      ]
+     },
+     {
+      "n": [
+       "Avec le CEP (catégorie D)",
+       "With the CEP (category D)"
+      ],
+      "r": [
+       [
+        "Postes",
+        "Posts",
+        "Commis des douanes, préposé des douanes.",
+        "Customs clerk, customs officer."
+       ],
+       [
+        "Pour qui",
+        "Who",
+        "CEP ou FSLC.",
+        "CEP or FSLC."
+       ]
+      ],
+      "ep": [
+       [
+        "Dictée et questions",
+        "Dictation and questions",
+        "2 h",
+        5
+       ],
+       [
+        "Mathématiques",
+        "Mathematics",
+        "3 h",
+        4
+       ],
+       [
+        "Rédaction",
+        "Composition",
+        "2 h",
+        3
+       ]
+      ],
+      "no": [
+       "Une note sous 5 sur 20 élimine.",
+       "Any mark below 5 out of 20 eliminates you."
+      ]
+     }
+    ],
+    "src": [
+     [
+      "Cameroon Desks, arrêtés du 4 juin 2026",
+      "https://www.cameroondesks.com/2026/06/concours-douanes-et-impots-cameroun-20.html"
+     ],
+     [
+      "Plateforme officielle du MINFOPRA",
+      "https://concoursonline.minfopra.gov.cm"
+     ]
+    ],
+    "le": "2026-12-28"
    }
   },
   {
@@ -2004,11 +2931,149 @@
    "annee_dates": 2026,
    "lien": "https://kamerpower.com/fr/events/dates-enieg-concours-ecoles-normales-dinstituteurs-de-lenseignement-general/",
    "fiche": {
-    "savoir": [
-     "La formation dure deux ans.",
-     "Training lasts two years."
+    "cond": [
+     "Être camerounais et avoir de 17 à 32 ans au 1er janvier 2026. Le diplôme fixe votre année d'entrée, donc la durée des études. Vous pouvez composer avant d'avoir le diplôme, mais il est exigé pour l'admission définitive.",
+     "Be Cameroonian and aged 17 to 32 on 1 January 2026. Your diploma decides your year of entry, and so the length of training. You may sit the exam before getting the diploma, but it is required for final admission."
     ],
-    "court": true
+    "places": [
+     "5 040 en 2026 : 2 380 en ENIEG classiques, 1 827 en ENIEG bilingues et 833 en ENIEG spécialisées.",
+     "5,040 in 2026: 2,380 in standard ENIEG, 1,827 in bilingual ENIEG and 833 in specialised ENIEG."
+    ],
+    "dates": [
+     "Session 2026 : dossiers jusqu'au 6 juillet, épreuves le 28 juillet.",
+     "2026 session: files until 6 July, exams on 28 July."
+    ],
+    "dos": [
+     "Fiche timbrée, acte de naissance, casier judiciaire et certificat médical de moins de trois mois, diplôme certifié ou certificat de scolarité, photos 4x4, certificat de nationalité, reçu et enveloppe timbrée. On compose dans la région où l'on a déposé son dossier.",
+     "Stamped form, birth certificate, criminal record and medical certificate under three months old, certified diploma or enrolment certificate, 4x4 photos, nationality certificate, receipt and stamped envelope. You sit the exam in the region where you filed."
+    ],
+    "frais": [
+     "10 000 F CFA en 2025. Montant 2026 à lire dans l'arrêté.",
+     "10,000 CFA francs in 2025. See the order for the 2026 amount."
+    ],
+    "apres": [
+     "Instituteur de l'enseignement général, dans les écoles maternelles et primaires.",
+     "Teacher in nursery and primary schools."
+    ],
+    "savoir": [
+     "L'admission se fait par ordre de mérite, école par école, avec une liste d'attente. On ne change pas d'ENIEG ensuite, sauf cas de force majeure.",
+     "Admission is by merit, school by school, with a waiting list. You cannot change ENIEG afterwards except in exceptional cases."
+    ],
+    "voies": [
+     {
+      "n": [
+       "Avec le BEPC, trois ans",
+       "With the BEPC, three years"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "BEPC ou GCE O/L en quatre matières obtenues la même session, sans la religion.",
+        "BEPC or GCE O/L in four subjects in one sitting, religious knowledge excluded."
+       ]
+      ],
+      "ep": [
+       [
+        "Étude de texte",
+        "Reading comprehension",
+        "2 h",
+        4
+       ],
+       [
+        "Mathématiques",
+        "Mathematics",
+        "3 h",
+        4
+       ],
+       [
+        "Deuxième langue officielle",
+        "Second official language",
+        "2 h",
+        2
+       ]
+      ]
+     },
+     {
+      "n": [
+       "Avec le probatoire, deux ans",
+       "With the probatoire, two years"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "Probatoire de toute série, ou GCE O/L en cinq matières avec une matière au GCE A/L.",
+        "Probatoire in any series, or GCE O/L in five subjects plus one GCE A/L subject."
+       ]
+      ],
+      "ep": [
+       [
+        "Exploitation de texte",
+        "Text analysis",
+        "3 h",
+        4
+       ],
+       [
+        "Mathématiques",
+        "Mathematics",
+        "3 h",
+        4
+       ],
+       [
+        "Deuxième langue officielle",
+        "Second official language",
+        "2 h",
+        2
+       ]
+      ]
+     },
+     {
+      "n": [
+       "Avec le bac, un an",
+       "With the bac, one year"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "Bac de toute série, ou GCE A/L en deux matières obtenues la même session.",
+        "Bac in any series, or GCE A/L in two subjects in one sitting."
+       ]
+      ],
+      "ep": [
+       [
+        "Culture générale",
+        "General knowledge",
+        "3 h",
+        4
+       ],
+       [
+        "Mathématiques",
+        "Mathematics",
+        "3 h",
+        4
+       ],
+       [
+        "Deuxième langue officielle",
+        "Second official language",
+        "2 h",
+        2
+       ]
+      ]
+     }
+    ],
+    "src": [
+     [
+      "Kamerpower, session 2026",
+      "https://kamerpower.com/fr/events/dates-enieg-concours-ecoles-normales-dinstituteurs-de-lenseignement-general/"
+     ],
+     [
+      "Kamerpower, règlement du concours",
+      "https://kamerpower.com/fr/concours-enieg-au-cameroun-epreuves-resultats"
+     ]
+    ],
+    "le": "2026-12-28"
    }
   },
   {
@@ -2019,23 +3084,101 @@
     "CM"
    ],
    "date_limite": "2026-03-16",
-   "date_epreuves": "2026-04-18",
+   "date_epreuves": "2026-05-09",
    "texte_fr": "La porte d'entrée du barreau pour les Camerounais titulaires d'une licence en droit et âgés d'au moins 21 ans.",
    "texte_en": "The gateway to the bar for Cameroonians holding a law bachelor's and aged at least 21.",
-   "periode_fr": "Session 2026 : inscriptions jusqu'au 16 mars 2026, épreuves à partir du 18 avril 2026",
-   "periode_en": "2026 session: registration until 16 March 2026, exams from 18 April 2026",
+   "periode_fr": "Session 2026 : inscriptions jusqu'au 16 mars 2026, écrits reportés aux 9 et 10 mai 2026",
+   "periode_en": "2026 session: registration until 16 March 2026, written papers moved to 9 and 10 May 2026",
    "annee_dates": 2026,
    "lien": "https://kamerpower.com/fr/events/examen-daptitude-au-stage-avocat-cameroun/",
    "fiche": {
+    "cond": [
+     "Être camerounais, avoir au moins 21 ans le jour de l'examen, une licence en droit ou un diplôme équivalent, et jouir de ses droits civiques. Un avocat inscrit depuis cinq ans au moins doit vous parrainer par écrit.",
+     "Be Cameroonian, at least 21 on exam day, hold a law degree or equivalent, and have full civil rights. A lawyer registered for at least five years must sponsor you in writing."
+    ],
+    "dates": [
+     "Session 2026 : dossiers jusqu'au 16 mars, écrits les 9 et 10 mai à Yaoundé, oraux les 23 et 24 juin, résultats le 2 juillet. L'examen n'a pas lieu chaque année.",
+     "2026 session: files until 16 March, written papers on 9 and 10 May in Yaoundé, orals on 23 and 24 June, results on 2 July. The exam is not held every year."
+    ],
+    "places": [
+     "Pas de quota annoncé. 1 008 candidats ont été admis en 2026.",
+     "No announced quota. 1,008 candidates were admitted in 2026."
+    ],
     "dos": [
-     "Le dossier se dépose à l'Ordre des avocats.",
-     "Files go to the Bar Association."
+     "Demande timbrée, certificat de nationalité, acte de naissance, casier judiciaire de moins de trois mois, lettre de parrainage, diplôme certifié et quittance. Dépôt à l'Ordre des avocats.",
+     "Stamped request, nationality certificate, birth certificate, criminal record under three months old, sponsorship letter, certified diploma and receipt. Hand in at the Bar Association."
     ],
     "frais": [
-     "10 000 FCFA.",
+     "10 000 F CFA.",
      "10,000 CFA francs."
     ],
-    "court": true
+    "apres": [
+     "Deux ans de stage chez un avocat, puis le certificat d'aptitude à la profession d'avocat (CAPA), la prestation de serment et l'inscription au barreau.",
+     "Two years of pupillage with a lawyer, then the bar certificate (CAPA), the oath and registration with the Bar."
+    ],
+    "prep": [
+     "Trouvez votre parrain tôt : sans sa lettre, le dossier est incomplet. Entraînez-vous au commentaire de jugement en quatre heures, et suivez l'actualité pour la culture générale.",
+     "Find your sponsor early. Practise four-hour case commentaries and follow the news for the general culture paper."
+    ],
+    "voies": [
+     {
+      "n": [
+       "Les épreuves",
+       "The papers"
+      ],
+      "r": [
+       [
+        "Pour être admis",
+        "To pass",
+        "Une moyenne d'au moins 12 sur 20, coefficients compris. L'oral est réservé aux admissibles.",
+        "A weighted average of at least 12 out of 20. Only those who pass the written papers go to the oral."
+       ]
+      ],
+      "ep": [
+       [
+        "Commentaire de jugement ou étude de cas",
+        "Case commentary or case study",
+        "4 h",
+        4
+       ],
+       [
+        "Culture générale",
+        "General culture",
+        "4 h",
+        3
+       ],
+       [
+        "Oral, entretien avec le jury",
+        "Oral interview with the jury",
+        "15 min",
+        2
+       ]
+      ]
+     }
+    ],
+    "src": [
+     [
+      "Barreau du Cameroun, communiqué 2026",
+      "https://barreaucameroun.org/fr/wp-content/uploads/2026/02/COMMUNIQUE-EASA-2026-FRE.pdf"
+     ],
+     [
+      "Journal du Cameroun, conditions",
+      "https://fr.journalducameroun.com/cameroun-examen-daptitude-au-stage-davocat-session-2026-organisation-conditions-et-modalites/"
+     ],
+     [
+      "237online, report des dates",
+      "https://www.237online.com/?p=187956"
+     ],
+     [
+      "Cameroon Desks, déroulement",
+      "https://www.cameroondesks.com/2026/03/examen-d-aptitude-stage-avocat-sty.html"
+     ],
+     [
+      "Journal du Cameroun, résultats",
+      "https://fr.journalducameroun.com/cameroun-les-resultats-definitifs-des-examens-daptitude-au-stage-davocat-sont-disponibles-plus-de-1000-admis/"
+     ]
+    ],
+    "le": "2026-12-28"
    }
   },
   {
@@ -2058,10 +3201,82 @@
    "lien_communique": "https://www.guindima.sn/concours/detail/concours-dentree-en-1ere-annee-du-cycle-dingenieur-de-lecole-superieure-de-genie-numerique-esign-de-sangmelima-session-2026/",
    "fiche": {
     "cond": [
-     "L'avis pour les candidats congolais fixe l'âge maximum à 22 ans au 31 décembre et les frais à 25 000 FCFA.",
-     "The notice for Congolese candidates sets a maximum age of 22 on 31 December and a fee of 25,000 CFA francs."
+     "Bac, GCE A/L, brevet de technicien ou équivalent, avec un bon niveau en mathématiques ou en informatique. Avoir 22 ans au plus au 31 décembre 2026.",
+     "Bac, GCE A/L, technician's certificate or equivalent, with a good level in mathematics or computing. Aged 22 or under on 31 December 2026."
     ],
-    "court": true
+    "dates": [
+     "Session 2026 : dossiers jusqu'au 7 octobre, écrit le 10 octobre.",
+     "2026 session: files until 7 October, written test on 10 October."
+    ],
+    "frais": [
+     "25 000 F CFA, non remboursables.",
+     "25,000 CFA francs, non-refundable."
+    ],
+    "apres": [
+     "Diplôme d'ingénieur de conception en génie numérique, en cinq ans, grade de master.",
+     "Engineering degree in digital engineering, five years, master's level."
+    ],
+    "savoir": [
+     "Centres au Cameroun : Bafoussam, Douala, Garoua, Sangmélima, Yaoundé. Au Congo : Brazzaville, Ouesso, Owando, Pointe-Noire. L'école dépend de l'Université Inter-États Congo-Cameroun.",
+     "Centres in Cameroon: Bafoussam, Douala, Garoua, Sangmélima, Yaoundé. In Congo: Brazzaville, Ouesso, Owando, Pointe-Noire. The school belongs to the Congo-Cameroon Inter-State University."
+    ],
+    "voies": [
+     {
+      "n": [
+       "Par l'écrit, 280 places",
+       "By written test, 280 places"
+      ],
+      "r": [
+       [
+        "Parcours",
+        "Programmes",
+        "Création et design numérique (80), ingénierie numérique sociotechnique (80), ingénierie des systèmes numériques (120).",
+        "Digital creation and design (80), sociotechnical digital engineering (80), digital systems engineering (120)."
+       ],
+       [
+        "Épreuves",
+        "Exams",
+        "Raisonnement logique noté sur 50, raisonnement numérique noté sur 30.",
+        "Logical reasoning marked out of 50, numerical reasoning out of 30."
+       ]
+      ]
+     },
+     {
+      "n": [
+       "Sur titre, sans l'écrit",
+       "On your results, no written test"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "Mention très bien en série scientifique générale, mention bien en série littéraire ou technique, ou quatre A sur cinq matières au GCE A/L.",
+        "Highest honours in a general science series, second-highest in an arts or technical series, or four A grades in five GCE A/L papers."
+       ],
+       [
+        "Places",
+        "Places",
+        "Pas de limite annoncée, le dossier reste obligatoire.",
+        "No announced limit, a file is still required."
+       ]
+      ]
+     }
+    ],
+    "src": [
+     [
+      "Infos Pratiques, décision 2026",
+      "https://infospratiques.cm/concours-esign-sangmelima-2026/"
+     ],
+     [
+      "Guindima, avis congolais",
+      "https://guindima.sn/concours/detail/concours-dentree-en-1ere-annee-du-cycle-dingenieur-de-lecole-superieure-de-genie-numerique-esign-de-sangmelima-session-2026/"
+     ],
+     [
+      "Site de l'école",
+      "https://www.esign.cm"
+     ]
+    ],
+    "le": "2026-12-28"
    }
   },
   {
@@ -2077,15 +3292,45 @@
    "annee_dates": 2026,
    "lien": "https://kamerpower.com/fr/events/date-concours-iia-cameroun-yaounde/",
    "fiche": {
-    "savoir": [
-     "La candidature est présentée par l'État d'origine.",
-     "Applications are put forward by the home country."
+    "cond": [
+     "Être ressortissant d'un pays membre de la CIMA, avoir de 18 à 45 ans à la date du concours et être présenté par son État.\nDiplôme : MST-A de l'institut ou équivalent, licence professionnelle en assurances avec un an d'expérience, maîtrise ou master 1.",
+     "Be a national of a CIMA member country, aged 18 to 45 on the exam date, and put forward by your State.\nDiploma: the institute's MST-A or equivalent, professional bachelor's in insurance with one year of experience, or a four-year degree."
+    ],
+    "dates": [
+     "Quatrième promotion, 2026-2028 : dossiers jusqu'au 23 juin 2026, épreuves les 7 et 8 juillet 2026.",
+     "Fourth class, 2026-28: files until 23 June 2026, exams on 7 and 8 July 2026."
+    ],
+    "dos": [
+     "Il ne s'envoie pas à l'institut : il passe par la direction des assurances de votre pays.",
+     "It is not sent to the institute: it goes through your country's insurance directorate."
     ],
     "frais": [
-     "15 000 FCFA.",
+     "15 000 F CFA.",
      "15,000 CFA francs."
     ],
-    "court": true
+    "apres": [
+     "Master professionnel en assurances, en deux ans, puis des postes dans les compagnies d'assurance, chez les courtiers ou au contrôle des assurances.",
+     "Two-year professional master's in insurance, then posts with insurers, brokers or insurance supervisors."
+    ],
+    "savoir": [
+     "Créé en 1972, l'institut a son siège à Yaoundé. Pour commencer plus tôt, le diplôme de technicien d'assurance se prépare dans le centre national de votre pays (CPFA). Certains États, comme le Togo, financent leurs admis.",
+     "Founded in 1972, the institute is based in Yaoundé. To start earlier, the insurance technician diploma is taught at your country's national centre (CPFA). Some States, such as Togo, fund their successful candidates."
+    ],
+    "src": [
+     [
+      "Kamerpower, session 2026",
+      "https://kamerpower.com/fr/events/date-concours-iia-cameroun-yaounde/"
+     ],
+     [
+      "Cameroon Desks, conditions",
+      "https://www.cameroondesks.com/2024/05/concours-iia-2024.html"
+     ],
+     [
+      "Atlas Magazine, présentation de l'institut",
+      "https://atlas-mag.net/fr/articles/linstitut-international-des-assurances-de-yaounde-iia"
+     ]
+    ],
+    "le": "2026-12-28"
    }
   },
   {
