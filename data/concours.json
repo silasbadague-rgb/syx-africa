@@ -402,6 +402,817 @@
       ]
      }
     ]
+   },
+   "commun": true
+  },
+  {
+   "nom": "Concours de l'IFORD, démographie (Yaoundé)",
+   "nom_en": "IFORD demography exam (Yaoundé)",
+   "type": "ecole",
+   "date_limite": "2026-12-31",
+   "date_epreuves": "2027-02-23",
+   "texte_fr": "L'institut africain de démographie forme en master des spécialistes de la population, pour les instituts de statistique, les ministères et les agences des Nations unies.",
+   "texte_en": "Africa's demography institute trains population specialists at master's level, for statistics offices, ministries and United Nations agencies.",
+   "periode_fr": "Session 2027 : inscription jusqu'au 31 décembre 2026, épreuves les 23 et 24 février 2027",
+   "periode_en": "2027 session: registration until 31 December 2026, exams on 23 and 24 February 2027",
+   "annee_dates": 2027,
+   "lien": "https://iford-cm.org/",
+   "lien_communique": "https://infosconcourseducation.com/arrete-concours-iford-2026/",
+   "commun": true,
+   "fiche": {
+    "membres": [
+     "L'IFORD compte 23 pays membres en Afrique francophone, mais chacun décide s'il ouvre le concours dans l'année. Renseignez-vous auprès de votre institut national de statistique.",
+     "IFORD has 23 member countries in French-speaking Africa, but each decides whether to hold the exam that year. Ask your national statistics office."
+    ],
+    "dates": [
+     "31 décembre 2026 : dernier jour d'inscription.\n23 et 24 février 2027 : épreuves.\nCes dates viennent de l'avis camerounais. Vérifiez la clôture dans votre pays.",
+     "31 December 2026: last day to register.\n23 and 24 February 2027: exams.\nThese dates come from the Cameroonian notice. Check the deadline in your country."
+    ],
+    "dos": [
+     "Au Cameroun, le dossier spécial se retire au ministère de la Fonction publique (MINFOPRA), à la direction du développement des ressources humaines de l'État. Ailleurs, à la direction de la statistique ou à l'institution choisie par le pays. On compose dans son pays de résidence.",
+     "In Cameroon, the special file is collected at the Ministry of Public Service (MINFOPRA), State human resources development department. Elsewhere, at the statistics directorate or the institution chosen by the country. You sit the exam in your country of residence."
+    ],
+    "savoir": [
+     "L'âge limite dépend de chaque pays. Contact : iford@iford-cm.org, (237) 222 23 29 47.",
+     "The age limit depends on each country. Contact: iford@iford-cm.org, (237) 222 23 29 47."
+    ],
+    "voies": [
+     {
+      "n": [
+       "Concours de type A",
+       "Type A exam"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "Licence en démographie, géographie, sociologie ou anthropologie.",
+        "Bachelor's in demography, geography, sociology or anthropology."
+       ],
+       [
+        "Épreuves",
+        "Exams",
+        "Culture générale, mathématiques, probabilités et statistique : 4 h chacune, même poids.",
+        "General culture, mathematics, probability and statistics: 4 hours each, equal weight."
+       ]
+      ]
+     },
+     {
+      "n": [
+       "Concours de type B",
+       "Type B exam"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "Licence en sciences économiques, statistique, mathématiques ou informatique, ou diplôme d'ingénieur des travaux statistiques.",
+        "Bachelor's in economics, statistics, mathematics or computing, or a statistical works engineer diploma."
+       ],
+       [
+        "Épreuves",
+        "Exams",
+        "Les mêmes trois matières, avec un programme de mathématiques et de statistique propre au type B.",
+        "The same three subjects, with a mathematics and statistics syllabus specific to type B."
+       ]
+      ]
+     }
+    ],
+    "src": [
+     [
+      "IFORD, master professionnel",
+      "https://iford-cm.org/index.php?Itemid=1098&id=207&option=com_content&view=article"
+     ],
+     [
+      "Communiqué du 19 novembre 2026",
+      "https://infosconcourseducation.com/arrete-concours-iford-2026/"
+     ],
+     [
+      "Kamerpower, organisation du concours",
+      "https://kamerpower.com/fr/concours-iford-2015-lancement-du-concours-dentree-en-iford/"
+     ]
+    ],
+    "le": "2026-12-28"
+   }
+  },
+  {
+   "nom": "Concours de l'IEF, finances publiques (Libreville)",
+   "nom_en": "IEF public finance exam (Libreville)",
+   "type": "ecole",
+   "pays": [
+    "CM",
+    "CF",
+    "CG",
+    "GA",
+    "GQ",
+    "TD"
+   ],
+   "date_limite": "2026-05-29",
+   "date_epreuves": "2026-06-20",
+   "texte_fr": "Le pôle régional de l'Institut de l'économie et des finances forme les cadres des douanes, des impôts et du Trésor de toute l'Afrique centrale.",
+   "texte_en": "The regional arm of the Institute of Economics and Finance trains customs, tax and Treasury officers for the whole of Central Africa.",
+   "periode_fr": "Neuvième promotion : dossiers jusqu'au 29 mai 2026, épreuves en juin et juillet 2026 selon le pays",
+   "periode_en": "Ninth class: files until 29 May 2026, exams in June and July 2026 depending on the country",
+   "annee_dates": 2026,
+   "lien": "https://www.minfopra.gov.cm/images/2026/DDRHE/40_Auditeurs_IEF_PR_2026_Fr.pdf",
+   "lien_communique": "https://gabonmediatime.com/libreville-lancement-officiel-du-concours-de-la-9e-promotion-de-lief-pr/",
+   "commun": true,
+   "fiche": {
+    "membres": [
+     "Les six pays de la CEMAC : Cameroun, Centrafrique, Congo, Gabon, Guinée équatoriale et Tchad.",
+     "The six CEMAC countries: Cameroon, Central African Republic, Congo, Gabon, Equatorial Guinea and Chad."
+    ],
+    "cond": [
+     "Être ressortissant d'un pays de la CEMAC et avoir au moins un bac+4 validé : économie, finances, gestion, administration, statistique, commerce, droit, sciences politiques, mathématiques ou grande école scientifique. Les avis du Congo et du Gabon fixent 32 ans au plus.",
+     "Be a national of a CEMAC country with at least a completed four-year degree: economics, finance, management, administration, statistics, business, law, political science, mathematics or a scientific grande école. The notices for Congo and Gabon set 32 as the maximum age."
+    ],
+    "dates": [
+     "En 2026 : épreuves le 20 juin à Brazzaville, Malabo et Yaoundé, le 4 juillet à Libreville. Chaque pays publie son propre avis.",
+     "In 2026: exams on 20 June in Brazzaville, Malabo and Yaoundé, 4 July in Libreville. Each country publishes its own notice."
+    ],
+    "places": [
+     "Fixées pays par pays. Le Cameroun en a ouvert 40 en 2026.",
+     "Set country by country. Cameroon opened 40 in 2026."
+    ],
+    "dos": [
+     "Fiche de candidature gratuite avec photo, acte de naissance, bac et diplôme de bac+4 certifiés depuis moins de trois mois, reçu de paiement. Dépôt auprès du correspondant de l'institut dans votre pays.",
+     "Free application form with photo, birth certificate, bac and four-year degree certified less than three months ago, payment receipt. Hand in to the institute's correspondent in your country."
+    ],
+    "frais": [
+     "50 000 F CFA par filière choisie au Congo en 2026, non remboursables.",
+     "50,000 CFA francs per chosen field in Congo in 2026, non-refundable."
+    ],
+    "prep": [
+     "La culture générale compte double : entraînez-vous au résumé et à la dissertation. Révisez les finances publiques, le droit administratif et communautaire et les marchés publics pour les questions thématiques.",
+     "General culture counts double: practise summaries and essays. Revise public finance, administrative and community law and public procurement for the thematic questions."
+    ],
+    "apres": [
+     "Cadre des douanes, des impôts, du Trésor, de la dette ou de la commande publique.",
+     "Officer in customs, tax, the Treasury, public debt or procurement."
+    ],
+    "voies": [
+     {
+      "n": [
+       "Les épreuves, d'après l'avis du Congo",
+       "The papers, from the Congo notice"
+      ],
+      "r": [
+       [
+        "Filières",
+        "Fields",
+        "Douane, impôts, Trésor, administration économique et financière, dette, commande publique.",
+        "Customs, tax, Treasury, economic and financial administration, debt, public procurement."
+       ]
+      ],
+      "ep": [
+       [
+        "Culture générale : résumé et dissertation",
+        "General culture: summary and essay",
+        "3 h",
+        4
+       ],
+       [
+        "Mathématiques et statistique, choix multiple",
+        "Mathematics and statistics, multiple choice",
+        "1 h 30",
+        2
+       ],
+       [
+        "Économie, choix multiple",
+        "Economics, multiple choice",
+        "1 h 30",
+        2
+       ],
+       [
+        "Questions thématiques",
+        "Thematic questions",
+        "1 h 30",
+        2
+       ]
+      ]
+     }
+    ],
+    "src": [
+     [
+      "MINFOPRA, arrêté pour le Cameroun (PDF)",
+      "https://www.minfopra.gov.cm/images/2026/DDRHE/40_Auditeurs_IEF_PR_2026_Fr.pdf"
+     ],
+     [
+      "Écoles au Congo, avis complet",
+      "https://ecolesaucongo.com/article-98-concours-pour-le-recrutement-des-auditeurs-originaires-du-congo-au-titre-de-la-9eme-promotion-de-l-ief-pr.html"
+     ],
+     [
+      "Gabon Media Time, déroulement",
+      "https://gabonmediatime.com/libreville-lancement-officiel-du-concours-de-la-9e-promotion-de-lief-pr/"
+     ]
+    ],
+    "le": "2026-12-28"
+   }
+  },
+  {
+   "nom": "Concours de l'IAI, informatique (Libreville)",
+   "nom_en": "IAI computing exam (Libreville)",
+   "type": "ecole",
+   "pays": [
+    "BJ",
+    "BF",
+    "CM",
+    "CF",
+    "CG",
+    "CI",
+    "GA",
+    "NE",
+    "SN",
+    "TD",
+    "TG"
+   ],
+   "date_limite": "2026-08-26",
+   "texte_fr": "Créé en 1971 par onze États, l'Institut africain d'informatique forme des ingénieurs à Libreville et dans ses représentations du Cameroun, du Niger et du Togo.",
+   "texte_en": "Founded in 1971 by eleven States, the African Institute of Computer Science trains engineers in Libreville and at its branches in Cameroon, Niger and Togo.",
+   "periode_fr": "Session 2026 à l'IAI Cameroun : dossiers jusqu'au 26 août 2026. À Libreville, le concours a lieu vers la fin de juillet.",
+   "periode_en": "2026 session at IAI Cameroon: files until 26 August 2026. In Libreville, the exam is held around late July.",
+   "annee_dates": 2026,
+   "lien": "https://www.iai-siege.com/apply",
+   "lien_communique": "https://iaicameroun.com/",
+   "commun": true,
+   "fiche": {
+    "membres": [
+     "Bénin, Burkina Faso, Cameroun, Centrafrique, Congo, Côte d'Ivoire, Gabon, Niger, Sénégal, Tchad et Togo.",
+     "Benin, Burkina Faso, Cameroon, Central African Republic, Congo, Côte d'Ivoire, Gabon, Niger, Senegal, Chad and Togo."
+    ],
+    "epr": [
+     "Français, anglais et mathématiques, selon l'avis de Libreville de 2025.",
+     "French, English and mathematics, according to the 2025 Libreville notice."
+    ],
+    "frais": [
+     "25 000 F CFA de dossier à Libreville en 2025. L'institut conseille de prévoir aussi environ 100 000 F CFA par mois pour vivre sur place.",
+     "25,000 CFA francs for the file in Libreville in 2025. The institute also advises planning about 100,000 CFA francs a month for living costs."
+    ],
+    "voies": [
+     {
+      "n": [
+       "Ingénieur des travaux informatiques, trois ans",
+       "Computing works engineer, three years"
+      ],
+      "r": [
+       [
+        "Où",
+        "Where",
+        "À Libreville et à l'IAI Cameroun, à Yaoundé.",
+        "In Libreville and at IAI Cameroon in Yaoundé."
+       ],
+       [
+        "Spécialités au Cameroun",
+        "Specialisms in Cameroon",
+        "Génie logiciel et systèmes et réseaux, entre autres.",
+        "Software engineering and systems and networks, among others."
+       ]
+      ]
+     },
+     {
+      "n": [
+       "Ingénieur de conception",
+       "Design engineer"
+      ],
+      "r": [
+       [
+        "Où",
+        "Where",
+        "À Libreville. Les diplômés de l'IAI Cameroun peuvent y poursuivre.",
+        "In Libreville. IAI Cameroon graduates can continue there."
+       ]
+      ]
+     }
+    ],
+    "src": [
+     [
+      "IAI, siège de Libreville",
+      "https://www.iai-siege.com/about"
+     ],
+     [
+      "IAI Cameroun",
+      "https://iaicameroun.com/"
+     ],
+     [
+      "Gabon Media Time, concours 2025",
+      "https://gabonmediatime.com/gabon-le-concours-dentree-a-linstitut-africain-dinformatique-fixe-au-29-juillet-prochain/"
+     ]
+    ],
+    "le": "2026-12-28"
+   }
+  },
+  {
+   "nom": "Concours de l'École inter-États des douanes (EIED, Bangui)",
+   "nom_en": "Inter-State Customs School exam (EIED, Bangui)",
+   "type": "admin",
+   "pays": [
+    "CM",
+    "CF",
+    "CG",
+    "GA",
+    "GQ",
+    "TD"
+   ],
+   "texte_fr": "L'école de la CEMAC qui forme les douaniers d'Afrique centrale, du préposé à l'inspecteur. Le concours prévu en novembre 2026 a été reporté, sans nouvelle date pour le moment.",
+   "texte_en": "The CEMAC school that trains Central Africa's customs officers, from junior officer to inspector. The exam planned for November 2026 has been postponed, with no new date yet.",
+   "periode_fr": "Session 2026-2027 reportée : nouvelle date attendue",
+   "periode_en": "2026-27 session postponed: new date awaited",
+   "annee_dates": 2027,
+   "lien": "https://www.cemac-eied.net/",
+   "lien_communique": "https://www.cemac-eied.net/index.php?query=article&id=MTEx",
+   "commun": true,
+   "fiche": {
+    "membres": [
+     "Les six pays de la CEMAC : Cameroun, Centrafrique, Congo, Gabon, Guinée équatoriale et Tchad.",
+     "The six CEMAC countries: Cameroon, Central African Republic, Congo, Gabon, Equatorial Guinea and Chad."
+    ],
+    "cond": [
+     "Être ressortissant de la CEMAC et figurer sur la liste officielle de la direction générale des douanes de son pays. L'école ne reçoit aucun dossier directement.",
+     "Be a CEMAC national and be on the official list of your country's customs directorate. The school takes no direct applications."
+    ],
+    "dates": [
+     "Les épreuves étaient prévues les 21 et 22 novembre 2026. L'école a annoncé leur report le 15 novembre. Surveillez son site, vous pouvez déjà préparer votre dossier.",
+     "The exams were planned for 21 and 22 November 2026. The school announced the postponement on 15 November. Watch its website, you can already prepare your file."
+    ],
+    "places": [
+     "Quatre par pays et par niveau, avec une moyenne d'au moins 10 sur 20.",
+     "Four per country and per level, with an average of at least 10 out of 20."
+    ],
+    "dos": [
+     "Demande manuscrite, fiche avec photo, acte de naissance, certificat médical et casier judiciaire de moins de trois mois, certificat de nationalité, diplôme certifié et reçu.",
+     "Handwritten request, form with photo, birth certificate, medical certificate and criminal record under three months old, nationality certificate, certified diploma and receipt."
+    ],
+    "frais": [
+     "10 000 F CFA d'inscription.",
+     "10,000 CFA francs to register."
+    ],
+    "savoir": [
+     "Une voie privée existe, par test de sélection, avec une formation à la charge du candidat.",
+     "There is also a private route, by selection test, with training paid for by the candidate."
+    ],
+    "voies": [
+     {
+      "n": [
+       "Agent de constatation, dix mois",
+       "Customs assessment officer, ten months"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "BEPC ou équivalent.",
+        "BEPC or equivalent."
+       ]
+      ],
+      "ep": [
+       [
+        "Culture générale",
+        "General culture",
+        "",
+        1
+       ],
+       [
+        "Intégration régionale de la CEMAC",
+        "CEMAC regional integration",
+        "",
+        4
+       ]
+      ]
+     },
+     {
+      "n": [
+       "Contrôleur, onze mois",
+       "Controller, eleven months"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "Bac ou équivalent.",
+        "Bac or equivalent."
+       ],
+       [
+        "Épreuves",
+        "Exams",
+        "Les mêmes, avec les mêmes coefficients.",
+        "The same, with the same weightings."
+       ]
+      ]
+     },
+     {
+      "n": [
+       "Inspecteur, dix-huit mois",
+       "Inspector, eighteen months"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "Licence ou équivalent. Ce niveau n'était pas ouvert dans l'avis 2026-2027.",
+        "Bachelor's or equivalent. This level was not open in the 2026-27 notice."
+       ]
+      ]
+     }
+    ],
+    "src": [
+     [
+      "EIED, avis et report",
+      "https://www.cemac-eied.net/index.php?query=article&id=MTEx"
+     ],
+     [
+      "EIED, niveaux de formation",
+      "https://www.cemac-eied.net/"
+     ]
+    ],
+    "le": "2026-12-28"
+   }
+  },
+  {
+   "nom": "Concours de l'ISTA-CEMAC, gestion de projets (Libreville)",
+   "nom_en": "ISTA-CEMAC project management exam (Libreville)",
+   "type": "ecole",
+   "texte_fr": "Une école de la CEMAC, ouverte aux candidats de toutes les nationalités en licence, qui forme à la gestion de projets et à la logistique.",
+   "texte_en": "A CEMAC school, open to all nationalities at bachelor's level, teaching project management and logistics.",
+   "periode_fr": "Chaque année vers août. L'avis 2026-2027 est paru le 5 juin 2026.",
+   "periode_en": "Every year around August. The 2026-27 notice was published on 5 June 2026.",
+   "annee_dates": 2026,
+   "lien": "https://www.istacemac.org/avis-de-concours-dentree-en-licence-professionelle-2026-2027/",
+   "commun": true,
+   "fiche": {
+    "frais": [
+     "15 000 F CFA de dossier en licence.",
+     "15,000 CFA francs for the bachelor's file."
+    ],
+    "dos": [
+     "La fiche de candidature se télécharge sur istacemac.org. Contact : direction@ista-cemac.org, +241 77 29 84 58.",
+     "The application form is downloaded from istacemac.org. Contact: direction@ista-cemac.org, +241 77 29 84 58."
+    ],
+    "savoir": [
+     "En master, l'avis de 2025 promettait une bourse de l'ISTA aux huit premiers admis de chaque pays de la CEMAC.",
+     "For the master's, the 2025 notice promised an ISTA scholarship to the top eight candidates from each CEMAC country."
+    ],
+    "voies": [
+     {
+      "n": [
+       "Licence professionnelle",
+       "Professional bachelor's"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "Bac de toute série, toutes nationalités.",
+        "Bac in any series, all nationalities."
+       ],
+       [
+        "Parcours",
+        "Programmes",
+        "Entrepreneuriat et gestion des projets. Management de la chaîne logistique globale.",
+        "Entrepreneurship and project management. Global supply chain management."
+       ]
+      ]
+     },
+     {
+      "n": [
+       "Master professionnel, deux ans",
+       "Professional master's, two years"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "Bac+3 au moins, ressortissant de la CEMAC.",
+        "At least a three-year degree, CEMAC national."
+       ],
+       [
+        "Épreuves",
+        "Exams",
+        "Mathématiques financières, statistique, puis macroéconomie ou microéconomie, 3 h chacune.",
+        "Financial mathematics, statistics, then macroeconomics or microeconomics, 3 hours each."
+       ]
+      ]
+     }
+    ],
+    "src": [
+     [
+      "ISTA-CEMAC, avis licence 2026-2027",
+      "https://www.istacemac.org/avis-de-concours-dentree-en-licence-professionelle-2026-2027/"
+     ],
+     [
+      "ISTA, admission en master",
+      "https://www.ista-cemac.org/formalite-dinscription-lista"
+     ],
+     [
+      "Ekolo 242, avis master 2025",
+      "https://ekolo242.cg/education/concours/concours-ista-cemac-2025-2026/"
+     ]
+    ],
+    "le": "2026-12-28"
+   }
+  },
+  {
+   "nom": "Concours de l'EHT-CEMAC, hôtellerie et tourisme (Ngaoundéré)",
+   "nom_en": "EHT-CEMAC hotel and tourism exam (Ngaoundéré)",
+   "type": "ecole",
+   "pays": [
+    "CM",
+    "CF",
+    "CG",
+    "GA",
+    "GQ",
+    "TD"
+   ],
+   "texte_fr": "L'école d'hôtellerie et de tourisme de la CEMAC, accessible dès le BEPC. Les États prennent en charge le voyage de leurs admis.",
+   "texte_en": "CEMAC's hotel and tourism school, open from the BEPC. States pay for the travel of their successful candidates.",
+   "periode_fr": "Chaque année, avec des écrits vers le mois de juillet",
+   "periode_en": "Every year, with written papers around July",
+   "annee_dates": 2025,
+   "lien": "https://ehtcemac.com/dg/formation/formation-init.html",
+   "commun": true,
+   "fiche": {
+    "membres": [
+     "Les six pays de la CEMAC : Cameroun, Centrafrique, Congo, Gabon, Guinée équatoriale et Tchad.",
+     "The six CEMAC countries: Cameroon, Central African Republic, Congo, Gabon, Equatorial Guinea and Chad."
+    ],
+    "dates": [
+     "Repère de 2024 : clôture le 23 juin, écrits le 15 juillet, oraux en août, rentrée en octobre.",
+     "2024 as a guide: deadline 23 June, written papers 15 July, orals in August, classes in October."
+    ],
+    "places": [
+     "Dix-huit par pays, six à chaque niveau.",
+     "Eighteen per country, six at each level."
+    ],
+    "dos": [
+     "Fiche retirée au ministère du Tourisme de votre pays, diplôme, acte de naissance, certificat de nationalité et casier judiciaire de moins de trois mois, certificats médicaux, dernier relevé de notes, parcours scolaire et enveloppe timbrée.",
+     "Form from your country's tourism ministry, diploma, birth certificate, nationality certificate and criminal record under three months old, medical certificates, latest transcript, school history and stamped envelope."
+    ],
+    "savoir": [
+     "Centres : Yaoundé, Bangui, Brazzaville, Libreville et N'Djamena. Les candidats d'autres pays peuvent entrer avec une prise en charge publique ou privée.",
+     "Centres: Yaoundé, Bangui, Brazzaville, Libreville and N'Djamena. Candidates from other countries may enter with public or private funding."
+    ],
+    "voies": [
+     {
+      "n": [
+       "BEP et brevet de technicien",
+       "BEP and technician's certificate"
+      ],
+      "r": [
+       [
+        "Âge",
+        "Age",
+        "De 17 à 21 ans.",
+        "17 to 21."
+       ],
+       [
+        "Épreuves",
+        "Exams",
+        "Français, mathématiques et culture générale, 2 h chacune.",
+        "French, mathematics and general culture, 2 hours each."
+       ]
+      ]
+     },
+     {
+      "n": [
+       "BTS",
+       "BTS"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "Bac de toute série, de 17 à 26 ans.",
+        "Bac in any series, aged 17 to 26."
+       ],
+       [
+        "Épreuves",
+        "Exams",
+        "Français 3 h, mathématiques 2 h, culture générale 2 h.",
+        "French 3 h, mathematics 2 h, general culture 2 h."
+       ]
+      ]
+     }
+    ],
+    "src": [
+     [
+      "EHT-CEMAC, formation initiale",
+      "https://ehtcemac.com/dg/formation/formation-init.html"
+     ],
+     [
+      "Kamerpower, règlement du concours",
+      "https://kamerpower.com/fr/concours-eht-cemac-de-ngaoundere-2015-2016-concours-dentree-a-lecole-dhotellerie-et-du-tourisme-de-la-cemac/"
+     ]
+    ],
+    "le": "2026-12-28"
+   }
+  },
+  {
+   "nom": "Concours de l'ESMT, télécommunications (Dakar)",
+   "nom_en": "ESMT telecommunications exam (Dakar)",
+   "type": "ecole",
+   "date_limite": "2026-05-09",
+   "date_epreuves": "2026-05-16",
+   "texte_fr": "Fondée par sept États d'Afrique de l'Ouest, l'École supérieure multinationale des télécommunications recrute en licence, en master et en cycle ingénieur.",
+   "texte_en": "Founded by seven West African States, the multinational telecommunications school recruits for bachelor's, master's and engineering programmes.",
+   "periode_fr": "Session 2026 : inscriptions jusqu'au 9 ou au 13 mai selon le pays, tests le 16 mai 2026",
+   "periode_en": "2026 session: registration until 9 or 13 May depending on the country, tests on 16 May 2026",
+   "annee_dates": 2026,
+   "lien": "https://www.esmt.sn",
+   "lien_communique": "https://enseignementsuperieur.gouv.bj/uploads/document_actualite/e23969b7827d49658fc9d090927b51cc.pdf",
+   "commun": true,
+   "fiche": {
+    "membres": [
+     "Fondateurs : Bénin, Burkina Faso, Mali, Mauritanie, Niger, Sénégal et Togo, rejoints par la Guinée. Chaque pays publie son avis. Ailleurs, demandez à l'école.",
+     "Founders: Benin, Burkina Faso, Mali, Mauritania, Niger, Senegal and Togo, later joined by Guinea. Each country publishes its notice. Elsewhere, ask the school."
+    ],
+    "dos": [
+     "Inscription en ligne obligatoire, puis dépôt du dossier à l'antenne de l'ESMT ou au ministère de votre pays.",
+     "Online registration is compulsory, then hand in the file to the ESMT office or the ministry in your country."
+    ],
+    "savoir": [
+     "Les dates de naissance ci-dessous sont celles de l'avis béninois de 2026.",
+     "The birth dates below come from Benin's 2026 notice."
+    ],
+    "voies": [
+     {
+      "n": [
+       "Licence, trois ans",
+       "Bachelor's, three years"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "Bac scientifique ou terminale, né après le 31 décembre 2004.",
+        "Science bac or final year, born after 31 December 2004."
+       ],
+       [
+        "Filières",
+        "Programmes",
+        "Télécommunications et informatique, management et économie du numérique, systèmes embarqués et électronique.",
+        "Telecommunications and computing, digital management and economics, embedded systems and electronics."
+       ],
+       [
+        "Épreuves",
+        "Exams",
+        "Mathématiques 2 h, puis physique ou culture générale 2 h selon la filière.",
+        "Mathematics 2 h, then physics or general culture 2 h depending on the programme."
+       ]
+      ]
+     },
+     {
+      "n": [
+       "Ingénieur de conception, niveau bac+5",
+       "Design engineer, master's level"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "Bac+2 scientifique ou technique (DUT, BTS, DTS, DUES), né après le 31 décembre 1999.",
+        "Two-year scientific or technical diploma (DUT, BTS, DTS, DUES), born after 31 December 1999."
+       ]
+      ]
+     },
+     {
+      "n": [
+       "Master",
+       "Master's"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "Licence scientifique, né après le 31 décembre 1999.",
+        "Science bachelor's, born after 31 December 1999."
+       ],
+       [
+        "Épreuves",
+        "Exams",
+        "Une épreuve de spécialité de 2 h et une seconde de 2 h 30, selon la filière.",
+        "A 2-hour specialist paper and a second one of 2 h 30, depending on the programme."
+       ]
+      ]
+     }
+    ],
+    "src": [
+     [
+      "Ministère béninois, avis 2026 (PDF)",
+      "https://enseignementsuperieur.gouv.bj/uploads/document_actualite/e23969b7827d49658fc9d090927b51cc.pdf"
+     ],
+     [
+      "Lefaso.net, avis pour le Burkina Faso",
+      "https://lefaso.net/?id_article=145445&page=impression"
+     ],
+     [
+      "Setondji, conditions et épreuves",
+      "https://www.setondji.org/blog/bourses/concours-esmt-dakar-2026-recrutement-licence-master-et-ingenieur-ouvert-au-benin"
+     ]
+    ],
+    "le": "2026-12-28"
+   }
+  },
+  {
+   "nom": "Concours du CESAG, gestion et finance (Dakar)",
+   "nom_en": "CESAG management and finance exam (Dakar)",
+   "type": "ecole",
+   "date_limite": "2026-07-22",
+   "date_epreuves": "2026-07-25",
+   "texte_fr": "Placé sous la tutelle de la BCEAO, le CESAG forme en gestion, banque, finance, audit et santé, de la licence au MBA.",
+   "texte_en": "Overseen by the central bank BCEAO, CESAG teaches management, banking, finance, audit and health management, from bachelor's to MBA.",
+   "periode_fr": "Session 2026 : deux dates, le 23 mai et le 25 juillet 2026",
+   "periode_en": "2026 session: two dates, 23 May and 25 July 2026",
+   "annee_dates": 2026,
+   "lien": "https://www.cesag.sn/index.php/fr/concours-dentree/concours-dentree-au-cesag",
+   "commun": true,
+   "fiche": {
+    "cond": [
+     "Entrée en première ou troisième année de licence, en master ou en MBA, par concours ou sur étude de dossier. Un diplôme d'une école privée doit être reconnu.",
+     "Entry in the first or third year of the bachelor's, the master's or the MBA, by exam or by file review. A diploma from a private school must be recognised."
+    ],
+    "dos": [
+     "En ligne : formulaire, photo, acte de naissance, copies certifiées de tous les diplômes depuis le bac, et relevés selon le niveau. Une attestation de travail est demandée pour les MBA.",
+     "Online: form, photo, birth certificate, certified copies of all diplomas since the bac, and transcripts depending on the level. MBAs require a work certificate."
+    ],
+    "frais": [
+     "25 000 F CFA de dossier.",
+     "25,000 CFA francs for the file."
+    ],
+    "savoir": [
+     "Si vous manquez la première session, une seconde suit en général avant la rentrée.",
+     "If you miss the first session, a second one usually follows before the start of term."
+    ],
+    "src": [
+     [
+      "CESAG, concours d'entrée",
+      "https://www.cesag.sn/index.php/fr/concours-dentree/concours-dentree-au-cesag"
+     ],
+     [
+      "Gnatepe, dossier et dates 2026",
+      "https://gnatepe.com/concours-cesag-2026-2027-conditions-dadmission-dossier-et-dates-a-connaitre/"
+     ]
+    ],
+    "le": "2026-12-28"
+   }
+  },
+  {
+   "nom": "Entrée à l'EISMV, médecine vétérinaire (Dakar)",
+   "nom_en": "Entry to EISMV veterinary school (Dakar)",
+   "type": "sante",
+   "pays": [
+    "BJ",
+    "BF",
+    "BI",
+    "CM",
+    "CF",
+    "CG",
+    "CI",
+    "GA",
+    "ML",
+    "MR",
+    "NE",
+    "SN",
+    "TD",
+    "TG"
+   ],
+   "texte_fr": "L'école commune à quatorze pays qui forme les docteurs vétérinaires. Chaque État choisit et présente ses candidats.",
+   "texte_en": "The school shared by fourteen countries that trains veterinary doctors. Each State selects and puts forward its candidates.",
+   "periode_fr": "Chaque année après le bac, d'août à octobre selon le pays",
+   "periode_en": "Every year after the bac, from August to October depending on the country",
+   "annee_dates": 2026,
+   "lien": "https://www.eismv.org/wp-content/uploads/2023/04/Formation-Initiale.pdf",
+   "commun": true,
+   "fiche": {
+    "membres": [
+     "Bénin, Burkina Faso, Burundi, Cameroun, Centrafrique, Congo, Côte d'Ivoire, Gabon, Mali, Mauritanie, Niger, Sénégal, Tchad et Togo.",
+     "Benin, Burkina Faso, Burundi, Cameroon, Central African Republic, Congo, Côte d'Ivoire, Gabon, Mali, Mauritania, Niger, Senegal, Chad and Togo."
+    ],
+    "cond": [
+     "Un bac scientifique, puis les critères de chaque pays. Exemple, le Togo en 2026 : 23 ans au plus et au moins 15 sur 20 au bac C ou D de l'année.",
+     "A science bac, then each country's criteria. For example, Togo in 2026: aged 23 or under with at least 15 out of 20 in that year's bac C or D."
+    ],
+    "dos": [
+     "Il se dépose auprès du ministère de l'Enseignement supérieur ou de la direction des bourses de votre pays, pas à l'école.",
+     "It goes to your country's higher education ministry or scholarships directorate, not to the school."
+    ],
+    "apres": [
+     "Docteur vétérinaire : santé animale, élevage, sécurité des aliments, services de l'État, laboratoires.",
+     "Veterinary doctor: animal health, livestock, food safety, public services, laboratories."
+    ],
+    "src": [
+     [
+      "EISMV, formation initiale (PDF)",
+      "https://www.eismv.org/wp-content/uploads/2023/04/Formation-Initiale.pdf"
+     ],
+     [
+      "Campus Togo, sélection 2026",
+      "https://www.campus-togo.com/2026/10/05/bourses-detudes-eismv-dakar-appel-a-candidatures-pour-les-nouveaux-bacheliers/"
+     ],
+     [
+      "L-FRII, pays membres",
+      "https://l-frii.com/appel-a-candidatures-de-lecole-inter-etats-des-sciences-et-medecine-veterinaires-de-dakar-eismv-pour-1-poste/"
+     ]
+    ],
+    "le": "2026-12-28"
    }
   },
   {
@@ -3328,10 +4139,35 @@
      [
       "Atlas Magazine, présentation de l'institut",
       "https://atlas-mag.net/fr/articles/linstitut-international-des-assurances-de-yaounde-iia"
+     ],
+     [
+      "Atlas Magazine, la CIMA",
+      "https://atlas-mag.net/fr/articles/la-conference-interafricaine-des-marches-dassurances-cima"
      ]
     ],
-    "le": "2026-12-28"
-   }
+    "le": "2026-12-28",
+    "membres": [
+     "La CIMA est l'organisation qui fixe les règles de l'assurance pour quatorze pays africains, avec un code unique. Son siège est à Libreville et l'IIA est son école. Membres : Bénin, Burkina Faso, Cameroun, Centrafrique, Congo, Côte d'Ivoire, Gabon, Guinée-Bissau, Guinée équatoriale, Mali, Niger, Sénégal, Tchad et Togo.",
+     "CIMA is the organisation that sets insurance rules for fourteen African countries, with a single code. It is based in Libreville and the IIA is its school. Members: Benin, Burkina Faso, Cameroon, Central African Republic, Congo, Côte d'Ivoire, Gabon, Guinea-Bissau, Equatorial Guinea, Mali, Niger, Senegal, Chad and Togo."
+    ]
+   },
+   "commun": true,
+   "pays": [
+    "BJ",
+    "BF",
+    "CM",
+    "CF",
+    "CG",
+    "CI",
+    "GA",
+    "GW",
+    "GQ",
+    "ML",
+    "NE",
+    "SN",
+    "TD",
+    "TG"
+   ]
   },
   {
    "nom": "Concours de l'École nationale de police (Tchad)",
@@ -3484,12 +4320,149 @@
    "lien": "https://www.eamac.ne",
    "lien_communique": "https://www.guindima.sn/concours/detail/eamac-2026-cycle-ingenieur-niveau-bac2/",
    "fiche": {
-    "cond": [
-     "Pour le cycle ingénieur 2026, les candidats externes devaient avoir moins de 27 ans au 31 décembre 2025.",
-     "For the 2026 engineering cycle, external candidates had to be under 27 on 31 December 2025."
+    "membres": [
+     "Les pays membres de l'ASECNA : Bénin, Burkina Faso, Cameroun, Centrafrique, Comores, Congo, Côte d'Ivoire, Gabon, Guinée-Bissau, Guinée équatoriale, Madagascar, Mali, Mauritanie, Niger, Rwanda, Sénégal, Tchad et Togo.",
+     "ASECNA member countries: Benin, Burkina Faso, Cameroon, Central African Republic, Comoros, Congo, Côte d'Ivoire, Gabon, Guinea-Bissau, Equatorial Guinea, Madagascar, Mali, Mauritania, Niger, Rwanda, Senegal, Chad and Togo."
     ],
-    "court": true
-   }
+    "dates": [
+     "Session 2026 : inscription en ligne du 9 au 27 mars, dépôt du dossier en avril, épreuves du 20 au 22 mai.",
+     "2026 session: online registration from 9 to 27 March, file handed in during April, exams from 20 to 22 May."
+    ],
+    "dos": [
+     "Inscription en ligne sur eamac.ne, puis dossier au comité local, auprès de l'autorité de l'aviation civile : diplôme et relevé certifiés, acte de naissance, deux photos sur fond blanc et fiche de renseignements. Les élèves en cours d'année fournissent un certificat de scolarité.",
+     "Register online at eamac.ne, then hand in the file to the local committee at the civil aviation authority: certified diploma and transcript, birth certificate, two photos on a white background and information form. Current students provide an enrolment certificate."
+    ],
+    "prep": [
+     "Mathématiques et physique décident du classement. Ne négligez pas l'anglais : une note sous 5 sur 20 élimine dans toutes les matières.",
+     "Mathematics and physics decide the ranking. Do not neglect English: a mark below 5 out of 20 eliminates you in every subject."
+    ],
+    "apres": [
+     "Contrôle aérien, météorologie, information aéronautique, électronique et informatique de la navigation aérienne, transport aérien.",
+     "Air traffic control, meteorology, aeronautical information, air navigation electronics and computing, air transport."
+    ],
+    "voies": [
+     {
+      "n": [
+       "Technicien, neuf mois",
+       "Technician, nine months"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "Bac scientifique ou technique (C, D, S, E ou F), moins de 25 ans.",
+        "Science or technical bac (C, D, S, E or F), under 25."
+       ]
+      ],
+      "ep": [
+       [
+        "Français",
+        "French",
+        "4 h",
+        3
+       ],
+       [
+        "Physique",
+        "Physics",
+        "3 h",
+        4
+       ],
+       [
+        "Mathématiques",
+        "Mathematics",
+        "3 h",
+        4
+       ],
+       [
+        "Anglais",
+        "English",
+        "2 h",
+        2
+       ]
+      ]
+     },
+     {
+      "n": [
+       "Ingénieur en trois ans, ou exploitation aéronautique en deux ans",
+       "Three-year engineer, or two-year aeronautical operations"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "Bac+2 scientifique ou technique avec beaucoup de mathématiques et de physique (licence 2, classes préparatoires, DUT, BTS), moins de 27 ans.",
+        "Two years of scientific or technical study with strong mathematics and physics (second-year bachelor's, preparatory classes, DUT, BTS), under 27."
+       ]
+      ],
+      "ep": [
+       [
+        "Français",
+        "French",
+        "4 h",
+        3
+       ],
+       [
+        "Physique",
+        "Physics",
+        "4 h",
+        5
+       ],
+       [
+        "Mathématiques",
+        "Mathematics",
+        "4 h",
+        5
+       ],
+       [
+        "Anglais",
+        "English",
+        "2 h",
+        2
+       ]
+      ],
+      "no": [
+       "Mathématiques et physique : une note sous 7 sur 20 élimine.",
+       "Mathematics and physics: a mark below 7 out of 20 eliminates you."
+      ]
+     }
+    ],
+    "src": [
+     [
+      "EAMAC, avis du cycle ingénieur (PDF)",
+      "https://www.eamac.ne/media/attachments/2026/03/03/avis_concours_ingenieur_2026.pdf"
+     ],
+     [
+      "EAMAC, avis du cycle technicien (PDF)",
+      "http://www.eamac.ne/media/attachments/2026/03/03/avis_concours_technicien_2026.pdf"
+     ],
+     [
+      "Écoles au Sénégal, texte des avis",
+      "https://senegalecoles.com/article.php?id=11-concours-eamac-2026-ouvert"
+     ]
+    ],
+    "le": "2026-12-28"
+   },
+   "commun": true,
+   "pays": [
+    "BJ",
+    "BF",
+    "CM",
+    "CF",
+    "CG",
+    "CI",
+    "KM",
+    "GA",
+    "GQ",
+    "GW",
+    "MG",
+    "ML",
+    "MR",
+    "NE",
+    "RW",
+    "SN",
+    "TD",
+    "TG"
+   ]
   },
   {
    "nom": "Concours de l'EAMAU, architecture et urbanisme (Lomé)",
@@ -3498,17 +4471,120 @@
    "date_epreuves": "2026-05-12",
    "texte_fr": "L'École africaine des métiers de l'architecture et de l'urbanisme recrute dans ses États membres, avec des épreuves organisées dans chaque pays.",
    "texte_en": "The African School of Architecture and Town Planning recruits in its member states, with exams held in each country.",
-   "periode_fr": "Session 2026 : épreuves à partir du 12 mai 2026",
-   "periode_en": "2026 session: exams from 12 May 2026",
+   "periode_fr": "Session 2026 : inscriptions jusqu'au 30 avril, épreuves les 12 et 13 mai 2026",
+   "periode_en": "2026 session: registration until 30 April, exams on 12 and 13 May 2026",
    "annee_dates": 2026,
-   "lien": "https://www.gabonreview.com/eamau-2026-les-12-et-13-mai-cap-sur-lome-pour-les-futurs-architectes-et-urbanistes/",
+   "lien": "https://www.eamau.org/?page_id=641",
    "fiche": {
-    "savoir": [
-     "En 2026, elles ont eu lieu à la mi-mai.",
-     "In 2026 they took place in mid-May."
+    "membres": [
+     "École inter-États fondée en 1975. Le concours se tient dans chaque pays membre, organisé par le ministère de tutelle.",
+     "Inter-State school founded in 1975. The exam is held in each member country, run by the ministry in charge."
     ],
-    "court": true
-   }
+    "cond": [
+     "Bac de toute série obtenu dans les deux dernières années, ou élève de terminale, et 22 ans au plus. Un bon niveau en mathématiques, en dessin et en physique aide beaucoup.",
+     "Bac in any series obtained in the last two years, or final-year pupil, aged 22 or under. A good level in mathematics, drawing and physics helps a lot."
+    ],
+    "dos": [
+     "Certificat médical, acte de naissance, certificat de nationalité, trois photos, copie du bac ou certificat de scolarité.",
+     "Medical certificate, birth certificate, nationality certificate, three photos, copy of the bac or enrolment certificate."
+    ],
+    "frais": [
+     "Scolarité de 2 500 000 F CFA par an, plus 12 500 F CFA d'inscription. L'école ne donne pas de bourse : demandez-la à votre pays avant de vous engager.",
+     "Tuition of 2,500,000 CFA francs a year, plus 12,500 CFA francs to enrol. The school gives no scholarships: apply to your own country before you commit."
+    ],
+    "savoir": [
+     "Avec 10 de moyenne au concours, on peut aussi s'inscrire à titre privé, à ses frais, dans la limite des places. Apportez règle, équerre, compas et crayons.",
+     "With an average of 10 in the exam, you can also enrol privately at your own cost, within the places available. Bring ruler, set square, compass and pencils."
+    ],
+    "apres": [
+     "Architecte, urbaniste ou gestionnaire urbain, avec une licence en trois ans puis un master en deux ans.",
+     "Architect, town planner or urban manager, with a three-year bachelor's then a two-year master's."
+    ],
+    "voies": [
+     {
+      "n": [
+       "Gestion urbaine",
+       "Urban management"
+      ],
+      "r": [
+       [
+        "Épreuves",
+        "Exams",
+        "Cinq épreuves de 2 h sur deux jours.",
+        "Five 2-hour papers over two days."
+       ]
+      ],
+      "ep": [
+       [
+        "Mathématiques",
+        "Mathematics",
+        "2 h",
+        3
+       ],
+       [
+        "Dessin",
+        "Drawing",
+        "2 h",
+        2
+       ],
+       [
+        "Culture générale",
+        "General culture",
+        "2 h",
+        2
+       ],
+       [
+        "Français",
+        "French",
+        "2 h",
+        2
+       ],
+       [
+        "Physique",
+        "Physics",
+        "2 h",
+        1
+       ]
+      ]
+     },
+     {
+      "n": [
+       "Architecture et urbanisme",
+       "Architecture and town planning"
+      ],
+      "r": [
+       [
+        "Épreuves",
+        "Exams",
+        "Les mêmes cinq matières. Selon Orni Preparation, le dessin y pèse le plus lourd (coefficient 3). Vérifiez sur la fiche de la filière.",
+        "The same five subjects. According to Orni Preparation, drawing counts most (weight 3). Check the programme sheet."
+       ]
+      ]
+     }
+    ],
+    "src": [
+     [
+      "EAMAU, admission",
+      "https://www.eamau.org/?page_id=641"
+     ],
+     [
+      "EAMAU, fiche gestion urbaine 2026 (PDF)",
+      "https://www.eamau.org/wp-content/uploads/2026/03/GU_Fiche-de-renseignements-sur-la-filiere-Gestion-Urbaine_2026.pdf"
+     ],
+     [
+      "Kamerpower, session 2026",
+      "https://kamerpower.com/fr/concours-eamau-eamau-lome-togo-cameroun/"
+     ],
+     [
+      "Orni Preparation, épreuves",
+      "https://ornipreparation.com/ecole-africaine-des-metiers-de-larchitecture-et-de-lurbanisme-eamau"
+     ]
+    ],
+    "le": "2026-12-28"
+   },
+   "commun": true,
+   "date_limite": "2026-04-30",
+   "lien_communique": "https://www.gabonreview.com/eamau-2026-les-12-et-13-mai-cap-sur-lome-pour-les-futurs-architectes-et-urbanistes/"
   },
   {
    "nom": "Concours de l'ESSAL, école du service de santé des armées de Lomé",

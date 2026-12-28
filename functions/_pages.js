@@ -247,7 +247,7 @@ function fiche(rub, o, toutes, en) {
   ];
   table.push([en ? 'Opens' : 'Ouverture', ouvre && fmt(ouvre, en)], [en ? 'Deadline' : 'Date limite', dl && fmt(dl, en) + (x.date_a_confirmer ? (en ? ' (to confirm)' : ' (à confirmer)') : '')],
     [en ? 'Exams' : 'Épreuves', iso(x.date_epreuves) && fmt(iso(x.date_epreuves), en)], [B ? (en ? 'Usual period' : 'Période habituelle') : (en ? 'Period' : 'Période'), champ(x, 'periode', en)]);
-  if (!B && x.fiche) table.push(...[['cond', 'Qui peut se présenter', 'Who can apply'], ['dates', 'Calendrier', 'Calendar'], ['places', 'Places', 'Places'], ['epr', 'Déroulement des épreuves', 'How the exams work'], ['dos', 'Dossier', 'Documents'], ['frais', 'Frais', 'Fees'], ['prep', 'Comment se préparer', 'How to prepare'], ['apres', 'Et après', 'Careers'], ['savoir', 'À savoir', 'Good to know']]
+  if (!B && x.fiche) table.push(...[['membres', 'Pays concernés', 'Countries covered'], ['cond', 'Qui peut se présenter', 'Who can apply'], ['dates', 'Calendrier', 'Calendar'], ['places', 'Places', 'Places'], ['epr', 'Déroulement des épreuves', 'How the exams work'], ['dos', 'Dossier', 'Documents'], ['frais', 'Frais', 'Fees'], ['prep', 'Comment se préparer', 'How to prepare'], ['apres', 'Et après', 'Careers'], ['savoir', 'À savoir', 'Good to know']]
     .filter(([k]) => Array.isArray(x.fiche[k])).map(([k, a, b]) => [en ? b : a, String(x.fiche[k][+en] || x.fiche[k][0] || '')]));
   const dates = lien(B ? x.lien_date_limite : x.lien_communique), l2 = lien(x.lien2);
   const commun = p => B ? (p.x.niveaux || []).filter(n => (x.niveaux || []).includes(n)).length + ((p.x.domaines || []).some(k => k !== '*' && (x.domaines || []).includes(k)) ? 2 : 0)

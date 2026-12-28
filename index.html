@@ -4106,7 +4106,7 @@ const mapEcole = x => {
 ECOLES.length = 0;
 /* Écoles : chargées à part (data/ecoles.json une fois hébergé, sinon data/ecoles-data.js), pour alléger la page. */
 /* Nombres affichés pendant le chargement, avant l'arrivée des listes à jour. Le navigateur garde ensuite les derniers nombres vus. */
-let CPT = {suivies: 119, bourses: 135, ecoles: 393, concours: 103}, dataOk = false;
+let CPT = {suivies: 119, bourses: 135, ecoles: 398, concours: 112}, dataOk = false;
 try { const c = JSON.parse(localStorage.getItem('syx-compte') || 'null'); if (c && Date.now() - c.le < 2592e5) CPT = Object.assign(CPT, c.n); } catch (e) {}
 let ECOLES_N = CPT.ecoles;
 const nbSuivies = () => dataOk ? BOURSES.filter(b => !b.closed).length : CPT.suivies, nbBourses = () => dataOk ? BOURSES.length : CPT.bourses, nbConcours = () => dataOk ? CONCOURS.length : CPT.concours;
@@ -4790,13 +4790,13 @@ document.addEventListener('click', e => { document.querySelectorAll('.shm[open]'
 document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.shm[open]').forEach(d => { d.open = false; d.firstElementChild.focus(); }); });
 const fRow = f => row({rel: relOf(f), share: 'formations', lv: f.lg ? [f.lg, T(f.lvl), T(CERTL[f.cert])] : [], ic: f.tag[0] === 'Agriculture' ? 'leaf' : /Entrepreneuriat/.test(f.tag[0]) ? 'chart' : 'book', cat: T(f.tag), title: f.n, logo: f.logo, url: f.u, desc: T(f.t)});
 /* Concours : l'état se calcule tout seul à partir des dates (ouverture, date limite, épreuves) */
-const CTYPES = {tous: ['Tous', 'All'], ecole: ['Grandes écoles et universités', 'Schools and universities'], sante: ['Santé et social', 'Health and social work'], enseignement: ['Enseignement', 'Teaching'], admin: ['Administration et justice', 'Administration and justice'], defense: ['Armée, police, gendarmerie', 'Armed forces and police'], prix: ['Prix et entrepreneuriat', 'Prizes and business'], savoir: ['Écriture, sciences, olympiades', 'Writing, science, olympiads']};
+const CTYPES = {tous: ['Tous', 'All'], commun: ['Communs à plusieurs pays', 'Shared by several countries'], ecole: ['Grandes écoles et universités', 'Schools and universities'], sante: ['Santé et social', 'Health and social work'], enseignement: ['Enseignement', 'Teaching'], admin: ['Administration et justice', 'Administration and justice'], defense: ['Armée, police, gendarmerie', 'Armed forces and police'], prix: ['Prix et entrepreneuriat', 'Prizes and business'], savoir: ['Écriture, sciences, olympiades', 'Writing, science, olympiads']};
 const cEtat = c => { const t = jourIso(), dl = c.dl, ep = c.ep; if (!dl && !ep) return 'periode'; if (dl ? dl >= t : ep >= t) return c.op && c.op > t ? 'avenir' : 'ouvert'; return ep && ep >= t ? 'clos' : 'passe'; };
 const cAn = c => +(c.dl || c.ep || '').slice(0, 4) || c.dy;
 const cBadge = c => { const en = lang === 'en', e = cEtat(c); if (e === 'periode') return ''; const n = e === 'ouvert' ? daysTo(c.dl || c.ep) : 0;
   const [k, l] = e === 'passe' ? ['off', en ? `Date passed (${cAn(c)} session)` : `Date passée (session ${cAn(c)})`] : e === 'clos' ? ['off', en ? 'Registration closed, exams to come' : 'Inscriptions closes, épreuves à venir'] : e === 'avenir' ? ['open', en ? `Opens on ${fmtDate(c.op)}` : `Ouvre le ${fmtDate(c.op)}`] : [n <= 14 ? 'hot' : 'open', n === 0 ? (en ? 'Last day' : 'Dernier jour') : en ? `${n} day${n > 1 ? 's' : ''} left` : `Plus que ${n} jour${n > 1 ? 's' : ''}`];
   return `<div class="rb-t"><span class="${k}">${esc(l)}</span></div>`; };
-const CF = [['cond', 'Qui peut se présenter', 'Who can apply'], ['dates', 'Dates', 'Dates'], ['places', 'Places', 'Places'], ['epr', 'Épreuves', 'Exams'], ['dos', 'Dossier', 'Documents'], ['frais', 'Frais', 'Fees'], ['prep', 'Comment se préparer', 'How to prepare'], ['apres', 'Et après', 'Careers'], ['savoir', 'À savoir', 'Good to know']];
+const CF = [['membres', 'Pays concernés', 'Countries covered'], ['cond', 'Qui peut se présenter', 'Who can apply'], ['dates', 'Dates', 'Dates'], ['places', 'Places', 'Places'], ['epr', 'Épreuves', 'Exams'], ['dos', 'Dossier', 'Documents'], ['frais', 'Frais', 'Fees'], ['prep', 'Comment se préparer', 'How to prepare'], ['apres', 'Et après', 'Careers'], ['savoir', 'À savoir', 'Good to know']];
 /* Voies d'un concours ou formations d'une école, présentées une par une : n = titre, r = lignes, ep = épreuves (nom, durée, coefficient), no = remarque */
 const voies = (V, h) => { const en = lang === 'en', k = en ? 1 : 0; return V && V.length ? `<div class="voies"><p class="voies-h">${esc(T(h))}</p>${V.map(v => `<section class="voie"><h4>${esc(v.n[k])}</h4><dl>${v.r.map(l => `<dt>${esc(l[k])}</dt><dd>${esc(l[k + 2])}</dd>`).join('')}</dl>${v.ep ? `<table${v.ep.some(e => e[2]) ? '' : ' class="sansH"'}><thead><tr><th scope="col">${en ? 'Paper' : 'Épreuve'}</th><th scope="col">${en ? 'Time' : 'Durée'}</th><th scope="col">${en ? 'Weight' : 'Coef.'}</th></tr></thead><tbody>${v.ep.map(e => `<tr><td>${esc(e[k])}</td><td>${esc(e[2])}</td><td>${esc(String(e[3]))}</td></tr>`).join('')}</tbody></table>` : ''}${v.no ? `<p class="voie-no">${esc(v.no[k])}</p>` : ''}</section>`).join('')}</div>` : ''; };
 const voiesTxt = (V, k) => (V || []).map(v => [v.n[k], ...v.r.map(l => l[k] + ' : ' + l[k + 2]), ...(v.ep || []).map(e => `${e[k]} (${e[2] ? e[2] + ', ' : ''}coef. ${e[3]})`), v.no ? v.no[k] : ''].join(' ')).join(' ');
@@ -4807,15 +4807,15 @@ const cFiche = c => { const f = c.f, en = lang === 'en'; if (!f) return '';
 /* Texte complet d'un concours, fiche comprise, pour la recherche et l'assistant */
 const cTout = (c, k) => [c.t[k], ...CF.map(([x]) => c.f && c.f[x] ? c.f[x][k] : ''), voiesTxt(c.f && c.f.voies, k)].filter(Boolean).join(' ');
 const cRow = c => { const en = lang === 'en', ps = (c.pays || []).map(p => T(paysName(p))).filter(Boolean), e = cEtat(c);
-  return row({share: 'concours', ic: 'star', cat: T(CTYPES[c.ty] || CTYPES.prix) + (ps.length ? ' · ' + ps.join(', ') : ''), title: en && c.nen ? c.nen : c.n, fr: c.n, logo: c.logo, url: c.u, desc: T(c.t),
+  return row({share: 'concours', ic: 'star', cat: T(CTYPES[c.ty] || CTYPES.prix) + (c.com ? (en ? ' · Shared by several countries' : ' · Commun à plusieurs pays') : ps.length ? ' · ' + ps.join(', ') : ''), title: en && c.nen ? c.nen : c.n, fr: c.n, logo: c.logo, url: c.u, desc: T(c.t),
     more: cBadge(c) + cFiche(c) + (e === 'passe' ? `<p class="muted">${en ? 'To discover for the next session: wait for the new official notice before preparing your file.' : 'À découvrir pour la prochaine session : attendez le nouvel avis officiel avant de préparer votre dossier.'}</p>` : e === 'periode' ? staleTag(c.dy, '') : '') + (c.lcom ? `<ul class="lk"><li><a href="${esc(c.lcom)}" target="_blank" rel="noopener">${en ? 'Source of the dates' : 'Source des dates'} →</a></li></ul>` : ''),
     side: [...(c.dl ? [[en ? 'Deadline' : 'Date limite', fmtDate(c.dl)]] : []), ...(c.ep ? [[en ? 'Exams' : 'Épreuves', fmtDate(c.ep)]] : []), ...(c.dl || c.ep ? [] : [[T(UI2.per), T(c.per)]])]}); };
 let ccTy = 'tous', ccPays = '';
 const drawConcours = () => {
   const box = $('#cclist'); if (!box) return; const en = lang === 'en', k = en ? 1 : 0;
   const cs = [...new Set(CONCOURS.flatMap(c => c.pays || []))].filter(c => paysName(c)[0]).sort((a, b) => paysName(a)[k].localeCompare(paysName(b)[k]));
-  $('#ccfil').innerHTML = Object.keys(CTYPES).filter(t => t === 'tous' || CONCOURS.some(c => c.ty === t)).map(t => `<button type="button" class="chip${ccTy === t ? ' on' : ''}" aria-pressed="${ccTy === t}" data-cty="${t}">${esc(T(CTYPES[t]))}</button>`).join('') + `<select id="ccpays" aria-label="${en ? 'Country' : 'Pays'}"><option value="">${en ? 'All countries' : 'Tous les pays'}</option>${cs.map(c => `<option value="${c}"${c === ccPays ? ' selected' : ''}>${esc(paysName(c)[k])}</option>`).join('')}</select>`;
-  const L = CONCOURS.filter(c => (ccTy === 'tous' || c.ty === ccTy) && (!ccPays || !(c.pays || []).length || c.pays.includes(ccPays)));
+  $('#ccfil').innerHTML = Object.keys(CTYPES).filter(t => t === 'tous' || CONCOURS.some(c => t === 'commun' ? c.com : c.ty === t)).map(t => `<button type="button" class="chip${ccTy === t ? ' on' : ''}" aria-pressed="${ccTy === t}" data-cty="${t}">${esc(T(CTYPES[t]))}</button>`).join('') + `<select id="ccpays" aria-label="${en ? 'Country' : 'Pays'}"><option value="">${en ? 'All countries' : 'Tous les pays'}</option>${cs.map(c => `<option value="${c}"${c === ccPays ? ' selected' : ''}>${esc(paysName(c)[k])}</option>`).join('')}</select>`;
+  const L = CONCOURS.filter(c => (ccTy === 'tous' || (ccTy === 'commun' ? c.com : c.ty === ccTy)) && (!ccPays || !(c.pays || []).length || c.pays.includes(ccPays)));
   /* pays choisi : ses propres concours avant ceux ouverts à tout le continent */
   const loc = c => ccPays && !(c.pays || []).length ? 1 : 0, by = (f, s = 1) => (a, b) => loc(a) - loc(b) || s * f(a).localeCompare(f(b));
   const G = [['ouvert', ['Inscriptions ouvertes ou à venir', 'Open or opening soon'], '', L.filter(c => /ouvert|avenir/.test(cEtat(c))).sort(by(c => c.dl || c.ep))],
@@ -4877,7 +4877,7 @@ const drawEcoles = () => {
   const L = inT.filter(e => (eType === 'Tous' || e.type === eType) && (eDom === 'Tous' || e.doms.includes(eDom)) && (eAdm === 'Tous' || e.adm.includes(eAdm)) && (!eVille || e.ville.startsWith(eVille)) && (!sx || sx.has(e))); if (sx) L.sort((a, b) => sx.get(a) - sx.get(b));
   if (eOnly) { L.length = 0; L.push(eOnly); }
   $('#enb').textContent = L.length + (en ? (L.length > 1 ? ' schools' : ' school') : (L.length > 1 ? ' établissements' : ' établissement'));
-  if (sx) setTimeout(() => { if (sx.size < 393) sxMarque(box, sxLire(eQ, 'ecole')); });
+  if (sx) setTimeout(() => { if (sx.size < ECOLES.length) sxMarque(box, sxLire(eQ, 'ecole')); });
   box.innerHTML = L.length ? L.map(sRow).join('') : `<li class="row"><div></div><div><p>${en ? 'No school matches these filters.' : 'Aucun établissement ne correspond à ces filtres.'}</p></div></li>`;
 };
 $('#etabs').addEventListener('click', e => { const b = e.target.closest('[data-et]'); if (!b) return; eOnly = null; eTab = b.dataset.et; eType = 'Tous'; eVille = ''; drawEcoles(); });
@@ -7012,7 +7012,7 @@ const applyData = d => {
   }
   if (d.formations) fill(FORMATIONS, d.formations.map(x => ({n: x.nom, tag: two(x, 'categorie'), t: two(x, 'texte'), u: x.lien, lg: x.langues || '', lvl: two(x, 'niveau'), cert: x.certificat || ''})));
   if (d.ecoles) fill(ECOLES, d.ecoles.map(mapEcole));
-  if (d.concours) fill(CONCOURS, d.concours.map(x => ({n: x.nom, nen: x.nom_en || '', ty: x.type || 'prix', pays: x.pays || [], op: String(x.ouverture || '').slice(0, 10), dl: String(x.date_limite || '').slice(0, 10), ep: String(x.date_epreuves || '').slice(0, 10), t: two(x, 'texte'), per: two(x, 'periode'), u: x.lien, dy: +x.annee_dates || 0, lcom: x.lien_communique || '', f: x.fiche || null})));
+  if (d.concours) fill(CONCOURS, d.concours.map(x => ({n: x.nom, nen: x.nom_en || '', ty: x.type || 'prix', pays: x.pays || [], op: String(x.ouverture || '').slice(0, 10), dl: String(x.date_limite || '').slice(0, 10), ep: String(x.date_epreuves || '').slice(0, 10), t: two(x, 'texte'), per: two(x, 'periode'), u: x.lien, dy: +x.annee_dates || 0, lcom: x.lien_communique || '', f: x.fiche || null, com: !!x.commun})));
   if (d.agriculture && d.agriculture.length) fill(AGRIOPP, d.agriculture.filter(x => x.nom_fr && x.lien).map(x => ({n: two(x, 'nom'), org: x.organisme || '', ty: x.type || 'formation', pays: x.pays || [], fil: x.filiere || 'toutes', niv: 'tous', prof: x.profils || ['etu', 'porteur', 'ent'], fem: !!x.femmes, rec: !!x.recurrent, c: two(x, 'conditions'), dl: x.date_limite || '', op: x.ouverture || '', u: x.lien, cont: !!x.en_continu, v: x.verifie_le || '', add: x.ajoute_le || ''})));
   if (d.offres) fill(OFFRES, d.offres.filter(x => x.nom_fr && x.lien).map(x => ({n: two(x, 'nom'), org: x.organisme || '', ty: x.type || 'emploi', pays: x.pays || [], c: two(x, 'conditions'), dl: x.date_limite || '', u: x.lien, src: x.source || 'officielle', cont: !!x.en_continu, add: x.ajoute_le || x.verifie_le || '', v: x.verifie_le || ''})));
   if (d.emplois) fill(EMPLOIS, d.emplois.map(x => ({n: two(x, 'nom'), tag: two(x, 'categorie'), t: two(x, 'texte'), u: x.lien || ''})));
