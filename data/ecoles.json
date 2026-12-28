@@ -12748,19 +12748,19 @@
    "places_en": "Not published: to be checked.",
    "contact": "",
    "a_savoir": "",
-   "lien_admission": "https://um6p.ma/fr/inscription/candidature",
+   "lien_admission": "https://um6p.ma/en/apply",
    "sources": [
     {
      "texte_fr": "Candidature, UM6P",
-     "lien": "https://um6p.ma/fr/inscription/candidature"
+     "lien": "https://um6p.ma/en/apply"
     },
     {
      "texte_fr": "Bourses d'études, UM6P",
-     "lien": "https://um6p.ma/fr/education/bourses-d-etudes"
+     "lien": "https://um6p.ma/en/scholarships-admissions"
     },
     {
      "texte_fr": "Programme Mastercard Foundation à l'UM6P",
-     "lien": "https://www.um6p.ma/fr/programme-mastercard-foundation-lum6p"
+     "lien": "https://um6p.ma/en/mastercard-foundation-scholars-program-um6p"
     }
    ],
    "date_repere": "",

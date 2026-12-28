@@ -298,6 +298,18 @@
    "definition_en": "The gap when a state spends more than it earns from taxes and revenue in a year. It is measured as a share of GDP and usually covered by new borrowing.",
    "origine": "claude",
    "masquer": false
+  },
+  {
+   "terme_fr": "Intelligence artificielle (IA)",
+   "terme_en": "Artificial intelligence (AI)",
+   "variantes": [
+    "intelligence artificielle",
+    "ia"
+   ],
+   "definition_fr": "L'intelligence artificielle désigne des programmes informatiques capables d'accomplir des tâches qui demandent d'habitude un raisonnement humain, comme comprendre un texte, reconnaître une image ou faire une prévision. Ils apprennent à partir de grandes quantités de données plutôt que de suivre seulement des règles écrites à la main. On l'utilise par exemple pour traduire, diagnostiquer des maladies des plantes ou évaluer des risques d'assurance.",
+   "definition_en": "Artificial intelligence refers to computer programs that can carry out tasks that usually need human reasoning, such as understanding text, recognising an image or making a forecast. They learn from large amounts of data rather than only following hand-written rules. It is used, for example, to translate, detect plant diseases or assess insurance risks.",
+   "origine": "claude",
+   "masquer": false
   }
  ]
 }
