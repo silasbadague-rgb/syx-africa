@@ -212,7 +212,7 @@ const echeance = (x, en) => iso(x.date_limite) ? {d: iso(x.date_limite), avant: 
 const bloc = (h, l, forme) => l.length ? `<h2>${esc(h)} (${l.length})</h2><ul class="li${forme ? ' ' + forme : ''}">${l.join('')}</ul>` : '';
 const faits = l => `<dl>${l.filter(([, v]) => v).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`;
 /* Voies d'un concours, une par une, avec les épreuves et leurs coefficients */
-const voies = (V, en) => Array.isArray(V) ? V.map(v => `<h2>${esc(v.n[+en])}</h2><div class="fa">${faits([...v.r.map(l => [l[+en], l[+en + 2]]), ...(v.ep || []).map(e => [e[+en], `${e[2] ? e[2] + ', ' : ''}coefficient ${e[3]}`]), [en ? 'Note' : 'Attention', v.no && v.no[+en]]])}</div>`).join('') : '';
+const voies = (V, en) => Array.isArray(V) ? V.map(v => `<h2>${esc(v.n[+en])}</h2><div class="fa">${faits([...v.r.map(l => [l[+en], l[+en + 2]]), ...(v.ep || []).map(e => [e[+en], [e[2], e[3] ? `coefficient ${e[3]}` : ''].filter(Boolean).join(', ')]), [en ? 'Note' : 'Attention', v.no && v.no[+en]]])}</div>`).join('') : '';
 const nomDe = (x, en) => (en && x.nom_en) || x.nom_fr || x.nom;
 const limite = (x, en) => iso(x.date_limite) ? (en ? 'Deadline: ' : 'Date limite : ') + fmt(iso(x.date_limite), en) : '';
 

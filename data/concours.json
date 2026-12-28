@@ -5700,6 +5700,46 @@
         "Bachelor's in science or engineering science, with a very good record."
        ]
       ]
+     },
+     {
+      "n": [
+       "Génie minier, site de Meyomessala",
+       "Mining engineering, Meyomessala site"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "Bac scientifique, ou tout bac pour la spécialité hygiène, qualité, sécurité et environnement. 29 ans au plus au 1er janvier.",
+        "Science bac, or any bac for the health, quality, safety and environment speciality. At most 29 on 1 January."
+       ],
+       [
+        "Dates",
+        "Dates",
+        "Dossiers jusqu'au 11 septembre, épreuves le 18 septembre 2026 dans les dix chefs-lieux de région.",
+        "Files until 11 September, exams on 18 September 2026 in the ten regional capitals."
+       ],
+       [
+        "Places",
+        "Places",
+        "150 : 30 en hygiène, qualité, sécurité et environnement, le reste réparti entre exploration, exploitation, gemmologie, pédochimie, géotechnique, pétrochimie et ressources en eau.",
+        "150: 30 in health, quality, safety and environment, the rest split between exploration, mining, gemmology, soil chemistry, geotechnics, petrochemistry and water resources."
+       ]
+      ],
+      "ep": [
+       [
+        "Matières scientifiques et technologiques",
+        "Science and technology",
+        "3 h",
+        ""
+       ],
+       [
+        "Culture générale et langue",
+        "General knowledge and language",
+        "2 h",
+        ""
+       ]
+      ]
      }
     ],
     "src": [
@@ -5718,6 +5758,10 @@
      [
       "Cameroon Desks, site de Meyomessala",
       "https://www.cameroondesks.com/2026/08/concours-polytechnique-yaounde-site-meyomessala-con.html"
+     ],
+     [
+      "Ministère de l'Enseignement supérieur, génie minier, décision du 12 août 2026",
+      "https://www.minesup.gov.cm/wp-content/uploads/2026/08/CONCOURS-DENTREE-EN-1ERE-ANNEE-DE-LA-FILIERE-GENIE-MINIER-A-LENSPY-SITE-DE-MEYOMESSALA.pdf"
      ]
     ],
     "le": "2026-12-28"
@@ -6527,6 +6571,2186 @@
      [
       "Journal du Cameroun, résultats",
       "https://fr.journalducameroun.com/cameroun-les-resultats-definitifs-des-examens-daptitude-au-stage-davocat-sont-disponibles-plus-de-1000-admis/"
+     ]
+    ],
+    "le": "2026-12-28"
+   }
+  },
+  {
+   "nom": "Concours de l'ESSTIC, journalisme et communication (Yaoundé)",
+   "nom_en": "ESSTIC exam, journalism and communication (Yaoundé)",
+   "type": "ecole",
+   "pays": [
+    "CM"
+   ],
+   "date_limite": "2026-08-28",
+   "date_epreuves": "2026-09-01",
+   "texte_fr": "L'école de journalisme, communication, publicité, documentation et édition de l'Université de Yaoundé II. L'entrée se fait en première année de licence.",
+   "texte_en": "The University of Yaoundé II school of journalism, communication, advertising, information science and publishing. Entry is into the first year of the bachelor's degree.",
+   "periode_fr": "Session 2026 : dossiers jusqu'au 28 août, écrit le 1er septembre 2026",
+   "periode_en": "2026 session: files until 28 August, written exam on 1 September 2026",
+   "annee_dates": 2026,
+   "lien": "https://www.minesup.gov.cm/wp-content/uploads/2026/04/esstic.pdf",
+   "fiche": {
+    "cond": [
+     "N'importe quel baccalauréat, ou deux matières au GCE A/L et quatre au GCE O/L.",
+     "Any baccalauréat, or two GCE A/L subjects and four at GCE O/L."
+    ],
+    "dates": [
+     "Session 2026 : dossiers jusqu'au 28 août à 15 h 30, écrit le 1er septembre, oraux du 2 au 4 septembre. Tout se passe à Yaoundé.",
+     "2026 session: files until 28 August at 3:30 pm, written exam on 1 September, orals from 2 to 4 September. Everything takes place in Yaoundé."
+    ],
+    "places": [
+     "175 places pour les Camerounais et 30 pour les étrangers. Journalisme 50, information documentaire 40, communication des organisations 35, publicité 25, édition et arts graphiques 25.",
+     "175 places for Cameroonians and 30 for foreigners. Journalism 50, information science 40, corporate communication 35, advertising 25, publishing and graphic arts 25."
+    ],
+    "dos": [
+     "Le dossier se dépose à l'ESSTIC, avec la fiche d'inscription timbrée à 1 500 F.",
+     "Files are handed in at ESSTIC, with the registration form bearing a 1,500 franc stamp."
+    ],
+    "frais": [
+     "20 000 F CFA, non remboursables.",
+     "20,000 CFA francs, non-refundable."
+    ],
+    "prep": [
+     "Lisez la presse chaque jour et entraînez-vous à résumer plusieurs textes en un seul : la synthèse de dossier est l'épreuve la moins travaillée au lycée. Il faut au moins 10 sur 20 de moyenne.",
+     "Read the press every day and practise merging several texts into one summary: the document synthesis is the paper least practised in secondary school. You need an average of at least 10 out of 20."
+    ],
+    "apres": [
+     "Journaliste, chargé de communication, publicitaire, documentaliste ou éditeur.",
+     "Journalist, communications officer, advertiser, information officer or publisher."
+    ],
+    "savoir": [
+     "Les étudiants étrangers paient 1 million de F CFA par an, et 500 000 F pour ceux de la CEMAC.",
+     "Foreign students pay 1 million CFA francs a year, and 500,000 for those from CEMAC."
+    ],
+    "voies": [
+     {
+      "n": [
+       "Première année de licence",
+       "First year of the bachelor's"
+      ],
+      "r": [],
+      "ep": [
+       [
+        "Culture générale",
+        "General knowledge",
+        "3 h",
+        6
+       ],
+       [
+        "Synthèse de dossier",
+        "Document synthesis",
+        "3 h",
+        4
+       ],
+       [
+        "Étude du dossier scolaire",
+        "School record",
+        "",
+        4
+       ],
+       [
+        "Oral",
+        "Oral",
+        "",
+        4
+       ]
+      ]
+     }
+    ],
+    "src": [
+     [
+      "Ministère de l'Enseignement supérieur, décision du 21 avril 2026",
+      "https://www.minesup.gov.cm/wp-content/uploads/2026/04/esstic.pdf"
+     ]
+    ],
+    "le": "2026-12-28"
+   }
+  },
+  {
+   "nom": "Concours de l'ESMV, médecine vétérinaire (Ngaoundéré)",
+   "nom_en": "ESMV veterinary school exam (Ngaoundéré)",
+   "type": "ecole",
+   "pays": [
+    "CM"
+   ],
+   "date_limite": "2026-10-09",
+   "date_epreuves": "2026-10-10",
+   "texte_fr": "L'École des sciences et de médecine vétérinaires de l'Université de Ngaoundéré recrute des docteurs vétérinaires et des ingénieurs en productions animales.",
+   "texte_en": "The University of Ngaoundéré School of Veterinary Medicine and Sciences recruits future veterinary doctors and animal production engineers.",
+   "periode_fr": "Session 2026 : épreuves les 9 et 10 octobre 2026",
+   "periode_en": "2026 session: exams on 9 and 10 October 2026",
+   "annee_dates": 2026,
+   "lien": "https://www.minesup.gov.cm/wp-content/uploads/2026/04/ESMV.pdf",
+   "fiche": {
+    "cond": [
+     "Bac C ou D, ou GCE A/L avec trois matières scientifiques dont la biologie. 26 ans au plus au 31 décembre 2026. Les candidats de la CEMAC sont admis dans les mêmes conditions que les Camerounais.",
+     "Bac C or D, or GCE A/L with three science subjects including biology. At most 26 on 31 December 2026. CEMAC candidates are admitted on the same terms as Cameroonians."
+    ],
+    "dates": [
+     "Session 2026 : ingénieurs, dossiers jusqu'au 8 octobre et épreuves le 9. Vétérinaires, dossiers jusqu'au 9 octobre et épreuves le 10. Centres de Ngaoundéré, Dschang, Maroua, Yaoundé et Buea.",
+     "2026 session: engineers, files until 8 October and exams on the 9th. Vets, files until 9 October and exams on the 10th. Centres in Ngaoundéré, Dschang, Maroua, Yaoundé and Buea."
+    ],
+    "places": [
+     "100 en médecine vétérinaire et 100 en productions animales.",
+     "100 in veterinary medicine and 100 in animal production."
+    ],
+    "dos": [
+     "La fiche se remplit sur concours.esmv.univndere.cm, puis se timbre à 1 500 F.",
+     "The form is filled in at concours.esmv.univndere.cm, then stamped at 1,500 francs."
+    ],
+    "frais": [
+     "20 000 F CFA, non remboursables.",
+     "20,000 CFA francs, non-refundable."
+    ],
+    "prep": [
+     "Une note sous 4 sur 20 élimine. L'écrit compte pour 80 % et le dossier scolaire pour 20 %.",
+     "A mark below 4 out of 20 eliminates you. The written exam counts for 80% and the school record for 20%."
+    ],
+    "apres": [
+     "Docteur vétérinaire, ou ingénieur en productions animales.",
+     "Veterinary doctor, or animal production engineer."
+    ],
+    "voies": [
+     {
+      "n": [
+       "Vétérinaires et ingénieurs",
+       "Vets and engineers"
+      ],
+      "r": [],
+      "ep": [
+       [
+        "Biologie et chimie",
+        "Biology and chemistry",
+        "2 h",
+        4
+       ],
+       [
+        "Mathématiques et physique",
+        "Mathematics and physics",
+        "2 h",
+        3
+       ],
+       [
+        "Culture générale",
+        "General knowledge",
+        "2 h",
+        2
+       ]
+      ]
+     }
+    ],
+    "src": [
+     [
+      "Ministère de l'Enseignement supérieur, décision du 20 avril 2026",
+      "https://www.minesup.gov.cm/wp-content/uploads/2026/04/ESMV.pdf"
+     ]
+    ],
+    "le": "2026-12-28"
+   }
+  },
+  {
+   "nom": "Concours de SUP'PTIC, postes et télécommunications (Yaoundé et Buea)",
+   "nom_en": "SUP'PTIC exam, posts and telecommunications (Yaoundé and Buea)",
+   "type": "ecole",
+   "pays": [
+    "CM"
+   ],
+   "date_limite": "2026-08-07",
+   "date_epreuves": "2026-08-11",
+   "texte_fr": "L'école nationale des postes, des télécommunications et du numérique, avec une annexe à Buea. Elle forme des ingénieurs des travaux, des inspecteurs, des techniciens et des contrôleurs.",
+   "texte_en": "The national school of posts, telecommunications and digital technology, with a branch in Buea. It trains works engineers, inspectors, technicians and controllers.",
+   "periode_fr": "Session 2026 : dossiers jusqu'au 7 août, épreuves du 11 au 13 août 2026",
+   "periode_en": "2026 session: files until 7 August, exams from 11 to 13 August 2026",
+   "annee_dates": 2026,
+   "lien": "https://www.minesup.gov.cm/wp-content/uploads/2026/05/SUPPTIC_L1_L2_Yaounde_Buea.pdf",
+   "fiche": {
+    "cond": [
+     "Avoir au moins 15 ans au 1er janvier 2026. Bac scientifique ou technique pour les ingénieurs des travaux, tout bac pour les inspecteurs.",
+     "Be at least 15 on 1 January 2026. Science or technical bac for works engineers, any bac for inspectors."
+    ],
+    "dates": [
+     "Session 2026 : ingénieurs des travaux le 11 août, inspecteurs le 12, techniciens et contrôleurs le 13. Épreuves dans les dix chefs-lieux de région.",
+     "2026 session: works engineers on 11 August, inspectors on the 12th, technicians and controllers on the 13th. Exams in the ten regional capitals."
+    ],
+    "places": [
+     "À Yaoundé, 120 ingénieurs des travaux et 60 inspecteurs. À Buea, 50 techniciens et 45 contrôleurs. Des places sont aussi prévues pour l'entrée en deuxième année et pour les étrangers.",
+     "In Yaoundé, 120 works engineers and 60 inspectors. In Buea, 50 technicians and 45 controllers. Places are also set aside for second-year entry and for foreigners."
+    ],
+    "dos": [
+     "La demande se fait à partir du site e-supptic.cm.",
+     "Applications start from the e-supptic.cm website."
+    ],
+    "frais": [
+     "15 000 F CFA, à payer au bureau de poste, non remboursables.",
+     "15,000 CFA francs, paid at the post office, non-refundable."
+    ],
+    "prep": [
+     "Toute note sous 5 sur 20 élimine, langues comprises : préparez aussi le français et l'anglais.",
+     "Any mark below 5 out of 20 eliminates you, languages included: prepare French and English too."
+    ],
+    "apres": [
+     "Ingénieur des travaux des télécommunications ou inspecteur des postes. Les meilleurs de la licence entrent directement en master.",
+     "Telecommunications works engineer or posts inspector. The best bachelor's students go straight into the master's."
+    ],
+    "savoir": [
+     "Avec un BTS, un DUT ou un DEUG de la spécialité, on peut demander la deuxième année sur dossier.",
+     "With a BTS, DUT or DEUG in the field, you can apply for second-year entry on your record."
+    ],
+    "voies": [
+     {
+      "n": [
+       "Ingénieurs des travaux et techniciens",
+       "Works engineers and technicians"
+      ],
+      "r": [],
+      "ep": [
+       [
+        "Mathématiques",
+        "Mathematics",
+        "3 h",
+        3
+       ],
+       [
+        "Physique ou technologies de l'information",
+        "Physics or information technology",
+        "3 h",
+        3
+       ],
+       [
+        "Langues",
+        "Languages",
+        "2 h",
+        2
+       ]
+      ]
+     },
+     {
+      "n": [
+       "Inspecteurs et contrôleurs",
+       "Inspectors and controllers"
+      ],
+      "r": [],
+      "ep": [
+       [
+        "Culture générale",
+        "General knowledge",
+        "3 h",
+        3
+       ],
+       [
+        "Mathématiques",
+        "Mathematics",
+        "3 h",
+        3
+       ],
+       [
+        "Langues",
+        "Languages",
+        "2 h",
+        2
+       ]
+      ]
+     }
+    ],
+    "src": [
+     [
+      "Ministère de l'Enseignement supérieur, décision du 18 mai 2026",
+      "https://www.minesup.gov.cm/wp-content/uploads/2026/05/SUPPTIC_L1_L2_Yaounde_Buea.pdf"
+     ]
+    ],
+    "le": "2026-12-28"
+   }
+  },
+  {
+   "nom": "Concours de la FASA, agronomie et foresterie (Dschang et Bafia)",
+   "nom_en": "FASA exam, agronomy and forestry (Dschang and Bafia)",
+   "type": "ecole",
+   "pays": [
+    "CM"
+   ],
+   "date_limite": "2026-08-25",
+   "date_epreuves": "2026-08-28",
+   "texte_fr": "La Faculté d'agronomie et des sciences agricoles de l'Université de Dschang forme des ingénieurs, à Dschang et à l'antenne de Bafia.",
+   "texte_en": "The University of Dschang Faculty of Agronomy and Agricultural Sciences trains engineers in Dschang and at its Bafia branch.",
+   "periode_fr": "Session 2026 : dossiers jusqu'au 25 août, épreuves le 28 août 2026",
+   "periode_en": "2026 session: files until 25 August, exams on 28 August 2026",
+   "annee_dates": 2026,
+   "lien": "https://www.minesup.gov.cm/wp-content/uploads/2026/06/FASA_L1_Dschang_Bafia.pdf",
+   "fiche": {
+    "cond": [
+     "Bac A, C, D ou agricole, ou GCE A/L avec deux matières scientifiques. Ouvert aux Camerounais et aux candidats de la CEMAC.",
+     "Bac A, C, D or agricultural, or GCE A/L with two science subjects. Open to Cameroonians and CEMAC candidates."
+    ],
+    "dates": [
+     "Session 2026 : dossiers jusqu'au 25 août à 15 h 30, épreuves le 28 août à Bafia, Bamenda, Douala, Dschang, Maroua, Ngaoundéré et Yaoundé.",
+     "2026 session: files until 25 August at 3:30 pm, exams on 28 August in Bafia, Bamenda, Douala, Dschang, Maroua, Ngaoundéré and Yaoundé."
+    ],
+    "places": [
+     "230 à Dschang et 100 à Bafia.",
+     "230 in Dschang and 100 in Bafia."
+    ],
+    "dos": [
+     "Préinscription sur sigesonline.univ-dschang.org, puis dépôt du dossier papier.",
+     "Pre-registration at sigesonline.univ-dschang.org, then the paper file is handed in."
+    ],
+    "frais": [
+     "20 000 F CFA, non remboursables.",
+     "20,000 CFA francs, non-refundable."
+    ],
+    "prep": [
+     "Quatre épreuves d'une heure seulement : la vitesse compte. Entraînez-vous montre en main.",
+     "Four papers of just one hour: speed matters. Practise against the clock."
+    ],
+    "apres": [
+     "Ingénieur agronome ou ingénieur des eaux et forêts.",
+     "Agronomy engineer or water and forestry engineer."
+    ],
+    "voies": [
+     {
+      "n": [
+       "Première année",
+       "First year"
+      ],
+      "r": [
+       [
+        "Oral",
+        "Oral",
+        "Il n'y en a pas.",
+        "There is none."
+       ]
+      ],
+      "ep": [
+       [
+        "Sciences naturelles",
+        "Life sciences",
+        "1 h",
+        ""
+       ],
+       [
+        "Mathématiques",
+        "Mathematics",
+        "1 h",
+        ""
+       ],
+       [
+        "Chimie",
+        "Chemistry",
+        "1 h",
+        ""
+       ],
+       [
+        "Culture générale",
+        "General knowledge",
+        "1 h",
+        ""
+       ]
+      ]
+     }
+    ],
+    "src": [
+     [
+      "Ministère de l'Enseignement supérieur, décision du 9 juin 2026",
+      "https://www.minesup.gov.cm/wp-content/uploads/2026/06/FASA_L1_Dschang_Bafia.pdf"
+     ]
+    ],
+    "le": "2026-12-28"
+   }
+  },
+  {
+   "nom": "Concours de l'ESSEC de Douala",
+   "nom_en": "ESSEC Douala exam",
+   "type": "ecole",
+   "pays": [
+    "CM"
+   ],
+   "date_limite": "2026-08-24",
+   "date_epreuves": "2026-08-25",
+   "texte_fr": "L'école de commerce de l'Université de Douala. La filière « études supérieures commerciales » recrute après le bac.",
+   "texte_en": "The University of Douala business school. Its « higher business studies » track recruits after the bac.",
+   "periode_fr": "Session 2026 : dossiers jusqu'au 24 août, épreuves le 25 août 2026",
+   "periode_en": "2026 session: files until 24 August, exams on 25 August 2026",
+   "annee_dates": 2026,
+   "lien": "https://www.minesup.gov.cm/wp-content/uploads/2026/06/ESC_L1_ESSEC_Douala.pdf",
+   "fiche": {
+    "cond": [
+     "Bac A, B, C, D, TI ou G, ou GCE A/L avec mathématiques ou économie. La formation est à plein temps et ne se cumule pas avec un emploi.",
+     "Bac A, B, C, D, TI or G, or GCE A/L with mathematics or economics. The course is full-time and cannot be combined with a job."
+    ],
+    "dates": [
+     "Session 2026 : dossiers jusqu'au 24 août, épreuves le 25 août à Douala, Yaoundé, Bafoussam, Garoua et Buea.",
+     "2026 session: files until 24 August, exams on 25 August in Douala, Yaoundé, Bafoussam, Garoua and Buea."
+    ],
+    "places": [
+     "450. Une part de 10 % va aux candidats de la CEMAC, sur dossier.",
+     "450. A 10% share goes to CEMAC candidates, on their record."
+    ],
+    "dos": [
+     "Informations et inscription sur essec-dla.com.",
+     "Information and registration at essec-dla.com."
+    ],
+    "frais": [
+     "20 000 F CFA, non remboursables.",
+     "20,000 CFA francs, non-refundable."
+    ],
+    "prep": [
+     "Les trois épreuves ont le même poids, dont deux de mathématiques : c'est là que tout se joue, même après un bac A ou G.",
+     "The three papers carry equal weight and two are mathematics: that is where it is decided, even after a bac A or G."
+    ],
+    "apres": [
+     "Commerce, marketing, finance et gestion d'entreprise.",
+     "Business, marketing, finance and management."
+    ],
+    "savoir": [
+     "L'Université de Garoua a aussi son ESSEC, avec un concours séparé prévu les 12 et 13 septembre 2026.",
+     "The University of Garoua also has an ESSEC, with a separate exam scheduled for 12 and 13 September 2026."
+    ],
+    "voies": [
+     {
+      "n": [
+       "Première année",
+       "First year"
+      ],
+      "r": [],
+      "ep": [
+       [
+        "Mathématiques générales",
+        "General mathematics",
+        "2 h",
+        ""
+       ],
+       [
+        "Mathématiques spécialisées",
+        "Specialised mathematics",
+        "2 h",
+        ""
+       ],
+       [
+        "Dissertation économique",
+        "Economics essay",
+        "2 h",
+        ""
+       ]
+      ]
+     }
+    ],
+    "src": [
+     [
+      "Ministère de l'Enseignement supérieur, décision du 3 juin 2026",
+      "https://www.minesup.gov.cm/wp-content/uploads/2026/06/ESC_L1_ESSEC_Douala.pdf"
+     ],
+     [
+      "Calendrier officiel des concours 2026-2027 (décision du 17 février 2026)",
+      "https://education.minajobs.net/fr/concours/calendrier-2026-2027-des-concours-grandes-ecoles-et-etablissements-des"
+     ]
+    ],
+    "le": "2026-12-28"
+   }
+  },
+  {
+   "nom": "Concours de Polytechnique Maroua (ENSPM)",
+   "nom_en": "Maroua Polytechnic exam (ENSPM)",
+   "type": "ecole",
+   "pays": [
+    "CM"
+   ],
+   "date_limite": "2026-10-01",
+   "date_epreuves": "2026-10-04",
+   "texte_fr": "L'École nationale supérieure polytechnique de l'Université de Maroua forme des ingénieurs et des architectes, avec des spécialités utiles au Sahel : eau, énergie solaire, textile, météorologie.",
+   "texte_en": "The University of Maroua national polytechnic trains engineers and architects, with specialities that serve the Sahel: water, solar energy, textiles, meteorology.",
+   "periode_fr": "Session 2026 : dossiers jusqu'au 1er octobre, épreuves le 4 octobre 2026",
+   "periode_en": "2026 session: files until 1 October, exams on 4 October 2026",
+   "annee_dates": 2026,
+   "lien": "https://www.minesup.gov.cm/wp-content/uploads/2026/08/ENSP-de-Maroua-2026-2027-1ere-annee-du-cursus-de-formation-dIngenieur-.pdf",
+   "fiche": {
+    "cond": [
+     "Bac C, D, E, F, BT ou TI. Certaines filières acceptent aussi les bacs agricole, IH ou A.",
+     "Bac C, D, E, F, BT or TI. Some fields also accept agricultural, IH or A bacs."
+    ],
+    "dates": [
+     "Session 2026 : dossiers jusqu'au 1er octobre à 15 h 30, épreuves le 4 octobre à Douala, Dschang, Garoua, Kousseri, Maroua, Ngaoundéré et Yaoundé.",
+     "2026 session: files until 1 October at 3:30 pm, exams on 4 October in Douala, Dschang, Garoua, Kousseri, Maroua, Ngaoundéré and Yaoundé."
+    ],
+    "places": [
+     "250 élèves ingénieurs et 15 élèves architectes.",
+     "250 engineering students and 15 architecture students."
+    ],
+    "dos": [
+     "Les pièces à fournir sont listées dans la décision du ministère.",
+     "The documents to provide are listed in the ministry's decision."
+    ],
+    "frais": [
+     "20 000 F CFA, non remboursables.",
+     "20,000 CFA francs, non-refundable."
+    ],
+    "prep": [
+     "L'écrit compte pour 70 % et le dossier scolaire pour 30 % : vos notes de première et de terminale pèsent déjà.",
+     "The written exam counts for 70% and the school record for 30%: your last two years of school already matter."
+    ],
+    "apres": [
+     "Ingénieur ou architecte.",
+     "Engineer or architect."
+    ],
+    "savoir": [
+     "Kousseri est le centre le plus proche pour les candidats de N'Djamena.",
+     "Kousseri is the closest centre for candidates from N'Djamena."
+    ],
+    "voies": [
+     {
+      "n": [
+       "Première année",
+       "First year"
+      ],
+      "r": [
+       [
+        "Épreuves",
+        "Exams",
+        "Mathématiques ou SVT, physique-chimie, physique ou informatique selon la filière, puis culture générale et bilinguisme. Pas d'oral.",
+        "Mathematics or life sciences, physics-chemistry, physics or computing depending on the field, then general knowledge and bilingualism. No oral."
+       ]
+      ]
+     }
+    ],
+    "src": [
+     [
+      "Ministère de l'Enseignement supérieur, décision du 18 août 2026",
+      "https://www.minesup.gov.cm/wp-content/uploads/2026/08/ENSP-de-Maroua-2026-2027-1ere-annee-du-cursus-de-formation-dIngenieur-.pdf"
+     ]
+    ],
+    "le": "2026-12-28"
+   }
+  },
+  {
+   "nom": "Concours de Polytechnique Douala (ENSPD)",
+   "nom_en": "Douala Polytechnic exam (ENSPD)",
+   "type": "ecole",
+   "pays": [
+    "CM"
+   ],
+   "date_limite": "2026-07-30",
+   "date_epreuves": "2026-08-02",
+   "texte_fr": "L'École nationale supérieure polytechnique de l'Université de Douala recrute 600 élèves ingénieurs en première année.",
+   "texte_en": "The University of Douala national polytechnic recruits 600 first-year engineering students.",
+   "periode_fr": "Session 2026 : dossiers jusqu'au 30 juillet, épreuves le 2 août 2026",
+   "periode_en": "2026 session: files until 30 July, exams on 2 August 2026",
+   "annee_dates": 2026,
+   "lien": "https://www.minesup.gov.cm/index.php/2026/05/12/decisions-portant-ouverture-des-concours-a-l-ensp-de-douala/",
+   "fiche": {
+    "cond": [
+     "Bac C, D, E, F, TI ou BT, ou GCE A/L scientifique. Les élèves de terminale peuvent s'inscrire. 29 ans au plus au 1er janvier 2026.",
+     "Bac C, D, E, F, TI or BT, or science GCE A/L. Final-year pupils may register. At most 29 on 1 January 2026."
+    ],
+    "dates": [
+     "Session 2026 : dossiers jusqu'au 30 juillet à 15 h 30, épreuves le 2 août à Bamenda, Bandjoun, Bertoua, Buea, Douala, Ebolowa, Garoua, Maroua, Ngaoundéré et Yaoundé.",
+     "2026 session: files until 30 July at 3:30 pm, exams on 2 August in Bamenda, Bandjoun, Bertoua, Buea, Douala, Ebolowa, Garoua, Maroua, Ngaoundéré and Yaoundé."
+    ],
+    "places": [
+     "600 en première année.",
+     "600 in first year."
+    ],
+    "dos": [
+     "Inscription sur enspd-udo.cm. Fiche timbrée à 1 500 F, acte de naissance de moins de trois mois, bac ou attestation, relevé du probatoire, certificat médical, enveloppe A4 timbrée à 1 000 F et deux photos.",
+     "Registration at enspd-udo.cm. Form with a 1,500 franc stamp, birth certificate under three months old, bac or certificate, probatoire transcript, medical certificate, A4 envelope with 1,000 francs of stamps and two photos."
+    ],
+    "frais": [
+     "20 000 F CFA, non remboursables.",
+     "20,000 CFA francs, non-refundable."
+    ],
+    "prep": [
+     "Deux épreuves seulement, de même poids, sur les programmes de première et de terminale. Pas d'oral pour se rattraper.",
+     "Only two papers, equally weighted, on the syllabus of the last two years of school. No oral to make up for them."
+    ],
+    "apres": [
+     "Ingénieur.",
+     "Engineer."
+    ],
+    "savoir": [
+     "L'école ouvre aussi des concours en troisième année, en sciences de l'ingénieur et en régime spécial. Leurs décisions sont sur la même page du ministère.",
+     "The school also opens exams for third-year entry, engineering science and a special scheme. Their decisions are on the same ministry page."
+    ],
+    "voies": [
+     {
+      "n": [
+       "Première année, formation initiale",
+       "First year, initial training"
+      ],
+      "r": [],
+      "ep": [
+       [
+        "Physique",
+        "Physics",
+        "3 h",
+        ""
+       ],
+       [
+        "Mathématiques",
+        "Mathematics",
+        "3 h",
+        ""
+       ]
+      ]
+     }
+    ],
+    "src": [
+     [
+      "Ministère de l'Enseignement supérieur, décisions du 12 mai 2026",
+      "https://www.minesup.gov.cm/index.php/2026/05/12/decisions-portant-ouverture-des-concours-a-l-ensp-de-douala/"
+     ]
+    ],
+    "le": "2026-12-28"
+   }
+  },
+  {
+   "nom": "Concours de Polytechnique Bamenda (NAHPI)",
+   "nom_en": "Bamenda Polytechnic exam (NAHPI)",
+   "type": "ecole",
+   "pays": [
+    "CM"
+   ],
+   "date_limite": "2026-09-11",
+   "date_epreuves": "2026-09-20",
+   "texte_fr": "L'École nationale supérieure polytechnique de l'Université de Bamenda, à Bambili. Les études se font surtout en anglais.",
+   "texte_en": "The National Higher Polytechnic Institute of the University of Bamenda, in Bambili. Teaching is mostly in English.",
+   "periode_fr": "Session 2026 : inscriptions jusqu'au 11 septembre, épreuves le 20 septembre 2026",
+   "periode_en": "2026 session: registration until 11 September, exams on 20 September 2026",
+   "annee_dates": 2026,
+   "lien": "https://www.minesup.gov.cm/wp-content/uploads/2026/06/ENSPB-BAMENDA-premiere-annee.pdf",
+   "fiche": {
+    "cond": [
+     "Bac C, D, E, F ou équivalent avec la moyenne en mathématiques et dans deux matières scientifiques, ou GCE A/L avec deux matières scientifiques. Il faut la moyenne en anglais ou réussir un test. Ouvert aux étrangers, qui paient plus cher.",
+     "Bac C, D, E, F or equivalent with a pass in mathematics and two science subjects, or GCE A/L with two science subjects. You need a pass in English or an aptitude test. Open to foreigners, who pay more."
+    ],
+    "dates": [
+     "Session 2026 : inscriptions en ligne jusqu'au 11 septembre, épreuves le 20 septembre à Bafoussam, Bambili, Buea, Douala et Yaoundé.",
+     "2026 session: online registration until 11 September, exams on 20 September in Bafoussam, Bambili, Buea, Douala and Yaoundé."
+    ],
+    "places": [
+     "500 : informatique 100, génie civil 70, électrique 50, biomédical 50, mécanique 50, procédés alimentaires 50, chimie industrielle 30, architecture 30, mines 30, pétrole 25, météorologie 15.",
+     "500: computing 100, civil 70, electrical 50, biomedical 50, mechanical 50, food processing 50, industrial chemistry 30, architecture 30, mining 30, petroleum 25, meteorology 15."
+    ],
+    "dos": [
+     "On paie d'abord les frais à la banque, puis on s'inscrit sur nahpi.cm. Le dossier papier se remet le jour de l'examen, avec le reçu et le récépissé d'inscription.",
+     "You first pay the fee at the bank, then register at nahpi.cm. The paper file is handed in on exam day, with the receipt and the acceptance slip."
+    ],
+    "frais": [
+     "20 000 F CFA, non remboursables.",
+     "20,000 CFA francs, non-refundable."
+    ],
+    "prep": [
+     "Attendez vos résultats du bac avant de remplir le formulaire : une fausse déclaration disqualifie.",
+     "Wait for your exam results before filling in the form: a false statement disqualifies you."
+    ],
+    "apres": [
+     "Ingénieur des travaux, puis ingénieur de conception.",
+     "Works engineer (B.Eng), then design engineer (M.Eng)."
+    ],
+    "voies": [
+     {
+      "n": [
+       "Première année",
+       "First year"
+      ],
+      "r": [],
+      "ep": [
+       [
+        "Mathématiques",
+        "Mathematics",
+        "1 h 30",
+        ""
+       ],
+       [
+        "Matière de la filière : physique, chimie, biologie ou technique",
+        "Field subject: physics, chemistry, biology or technical",
+        "1 h 30",
+        ""
+       ],
+       [
+        "Culture générale",
+        "General knowledge",
+        "1 h",
+        ""
+       ]
+      ]
+     }
+    ],
+    "src": [
+     [
+      "Ministère de l'Enseignement supérieur, décision du 28 mai 2026",
+      "https://www.minesup.gov.cm/wp-content/uploads/2026/06/ENSPB-BAMENDA-premiere-annee.pdf"
+     ]
+    ],
+    "le": "2026-12-28"
+   }
+  },
+  {
+   "nom": "Concours de la FET, ingénierie et technologie (Buea)",
+   "nom_en": "FET exam, engineering and technology (Buea)",
+   "type": "ecole",
+   "pays": [
+    "CM"
+   ],
+   "date_limite": "2026-09-20",
+   "date_epreuves": "2026-09-23",
+   "texte_fr": "La Faculté d'ingénierie et de technologie de l'Université de Buea, de tradition anglophone.",
+   "texte_en": "The Faculty of Engineering and Technology of the University of Buea, in the English-speaking tradition.",
+   "periode_fr": "Session 2026 : inscriptions jusqu'au 20 septembre, épreuves le 23 septembre 2026",
+   "periode_en": "2026 session: registration until 20 September, exams on 23 September 2026",
+   "annee_dates": 2026,
+   "lien": "https://www.minesup.gov.cm/wp-content/uploads/2026/05/FET_L1_Buea.pdf",
+   "fiche": {
+    "cond": [
+     "Bac C, D, F2 ou F3, ou GCE O/L avec cinq matières et A/L avec deux matières dont les mathématiques. Ouvert aux Camerounais et aux étrangers.",
+     "Bac C, D, F2 or F3, or five GCE O/L subjects and two at A/L including mathematics. Open to Cameroonians and foreigners."
+    ],
+    "dates": [
+     "Session 2026 : inscriptions en ligne jusqu'au 20 septembre à minuit, épreuves le 23 septembre à Buea, Bamenda, Bafoussam, Douala et Yaoundé.",
+     "2026 session: online registration until midnight on 20 September, exams on 23 September in Buea, Bamenda, Bafoussam, Douala and Yaoundé."
+    ],
+    "places": [
+     "490 en première année : informatique 150, génie civil 100, électrique et électronique 100, chimie et pétrole 80, mécanique 60.",
+     "490 in first year: computer 150, civil 100, electrical and electronic 100, chemical and petroleum 80, mechanical 60."
+    ],
+    "dos": [
+     "Tout se fait en ligne sur ubuea.cm, paiement compris.",
+     "Everything is done online at ubuea.cm, payment included."
+    ],
+    "frais": [
+     "20 000 F CFA, non remboursables.",
+     "20,000 CFA francs, non-refundable."
+    ],
+    "prep": [
+     "Mathématiques et physique, trois heures chacune et même coefficient.",
+     "Mathematics and physics, three hours each with the same weight."
+    ],
+    "apres": [
+     "Bachelor of Engineering, puis Master of Engineering.",
+     "Bachelor of Engineering, then Master of Engineering."
+    ],
+    "voies": [
+     {
+      "n": [
+       "Première année, sur épreuves",
+       "First year, by exam"
+      ],
+      "r": [],
+      "ep": [
+       [
+        "Mathématiques",
+        "Mathematics",
+        "3 h",
+        3
+       ],
+       [
+        "Physique",
+        "Physics",
+        "3 h",
+        3
+       ]
+      ]
+     },
+     {
+      "n": [
+       "Quatrième et cinquième années, sur dossier",
+       "Fourth and fifth years, on your record"
+      ],
+      "r": [
+       [
+        "Pour qui",
+        "Who",
+        "Licence de technologie ou B.Tech pour la quatrième année (45 places), B.Eng en génie civil pour la cinquième (80 places).",
+        "B.Tech or licence de technologie for the fourth year (45 places), B.Eng in civil engineering for the fifth (80 places)."
+       ]
+      ]
+     }
+    ],
+    "src": [
+     [
+      "Ministère de l'Enseignement supérieur, décision du 18 mai 2026",
+      "https://www.minesup.gov.cm/wp-content/uploads/2026/05/FET_L1_Buea.pdf"
+     ]
+    ],
+    "le": "2026-12-28"
+   }
+  },
+  {
+   "nom": "Concours de l'ASTI, traducteurs et interprètes (Buea)",
+   "nom_en": "ASTI exam, translators and interpreters (Buea)",
+   "type": "ecole",
+   "pays": [
+    "CM"
+   ],
+   "date_limite": "2026-10-09",
+   "date_epreuves": "2026-10-14",
+   "texte_fr": "L'École supérieure de traducteurs et interprètes de l'Université de Buea recrute pour son master de traduction.",
+   "texte_en": "The University of Buea Advanced School of Translators and Interpreters recruits for its master's in translation.",
+   "periode_fr": "Session 2026 : dossiers jusqu'au 9 octobre, épreuves les 14 et 15 octobre 2026",
+   "periode_en": "2026 session: files until 9 October, exams on 14 and 15 October 2026",
+   "annee_dates": 2026,
+   "lien": "https://www.minesup.gov.cm/wp-content/uploads/2026/04/ASTI-BUEA.pdf",
+   "fiche": {
+    "cond": [
+     "Être camerounais et avoir une licence, quelle que soit la filière. Les étrangers sont choisis sur dossier.",
+     "Be Cameroonian and hold a bachelor's degree in any field. Foreigners are selected on their record."
+    ],
+    "dates": [
+     "Session 2026 : dossiers jusqu'au 9 octobre à 15 h, épreuves les 14 et 15 octobre à Buea, Yaoundé et Garoua.",
+     "2026 session: files until 9 October at 3 pm, exams on 14 and 15 October in Buea, Yaoundé and Garoua."
+    ],
+    "places": [
+     "120 : anglais vers français 40, français vers anglais 30, puis 10 pour chaque combinaison avec le kiswahili, l'allemand, l'espagnol, l'arabe ou le chinois.",
+     "120: English with French 40, French with English 30, then 10 for each combination with Kiswahili, German, Spanish, Arabic or Chinese."
+    ],
+    "dos": [
+     "Demande manuscrite timbrée à 1 500 F, acte de naissance de moins de six mois, casier judiciaire de moins de trois mois, quatre photos, licence et relevés, reçu de paiement, enveloppe timbrée à 500 F. Une autorisation est demandée aux fonctionnaires.",
+     "Handwritten application with a 1,500 franc stamp, birth certificate under six months old, criminal record extract under three months old, four photos, degree and transcripts, payment receipt, envelope with a 500 franc stamp. Civil servants need an authorisation."
+    ],
+    "frais": [
+     "20 000 F CFA, non remboursables.",
+     "20,000 CFA francs, non-refundable."
+    ],
+    "prep": [
+     "Traduisez chaque jour dans les deux sens. Le concours compte pour 80 % et vos notes de licence pour 20 %.",
+     "Translate every day in both directions. The exam counts for 80% and your degree marks for 20%."
+    ],
+    "apres": [
+     "Traducteur, avec un Master of Arts en traduction.",
+     "Translator, with a Master of Arts in translation."
+    ],
+    "savoir": [
+     "Le calendrier de février annonçait la mi-septembre. La décision du ministère, publiée ensuite, a fixé octobre.",
+     "The February calendar announced mid-September. The ministry's later decision set October."
+    ],
+    "voies": [
+     {
+      "n": [
+       "Master, première année",
+       "Master's, first year"
+      ],
+      "r": [],
+      "ep": [
+       [
+        "Traduction dans les deux sens",
+        "Translation both ways",
+        "2 h",
+        4
+       ],
+       [
+        "Utilisation des langues A et B",
+        "Use of languages A and B",
+        "2 h",
+        4
+       ],
+       [
+        "Troisième langue, pour ceux qui en ont une",
+        "Third language, for those who have one",
+        "2 h",
+        2
+       ]
+      ]
+     }
+    ],
+    "src": [
+     [
+      "Ministère de l'Enseignement supérieur, décision du 16 avril 2026",
+      "https://www.minesup.gov.cm/wp-content/uploads/2026/04/ASTI-BUEA.pdf"
+     ]
+    ],
+    "le": "2026-12-28"
+   }
+  },
+  {
+   "nom": "Concours de l'ISABEE, agriculture, bois, eau et environnement (Bélabo)",
+   "nom_en": "ISABEE exam, agriculture, wood, water and environment (Bélabo)",
+   "type": "ecole",
+   "pays": [
+    "CM"
+   ],
+   "date_limite": "2026-09-11",
+   "date_epreuves": "2026-09-19",
+   "texte_fr": "L'institut de l'Université de Bertoua pour l'agriculture, la forêt, l'eau et l'environnement, avec deux campus : Bélabo et Yokadouma.",
+   "texte_en": "The University of Bertoua institute for agriculture, forestry, water and the environment, with two campuses: Bélabo and Yokadouma.",
+   "periode_fr": "Session 2026 : dossiers jusqu'au 11 septembre, épreuves le 19 septembre 2026",
+   "periode_en": "2026 session: files until 11 September, exams on 19 September 2026",
+   "annee_dates": 2026,
+   "lien": "https://www.minesup.gov.cm/wp-content/uploads/2026/06/ISABEE_L1_Bertoua.pdf",
+   "fiche": {
+    "cond": [
+     "Aucune limite d'âge. Bac C, D, E ou BT pour les filières techniques, n'importe quel bac pour l'agroéconomie, la politique forestière et les études d'impact. Ouvert aux Camerounais et aux étrangers.",
+     "No age limit. Bac C, D, E or BT for technical fields, any bac for agricultural economics, forest policy and impact studies. Open to Cameroonians and foreigners."
+    ],
+    "dates": [
+     "Session 2026 : dossiers jusqu'au 11 septembre à 15 h 30, épreuves le 19 septembre à Bafoussam, Bamenda, Bertoua, Buea, Douala, Garoua, Maroua, Ngaoundéré et Yaoundé.",
+     "2026 session: files until 11 September at 3:30 pm, exams on 19 September in Bafoussam, Bamenda, Bertoua, Buea, Douala, Garoua, Maroua, Ngaoundéré and Yaoundé."
+    ],
+    "places": [
+     "250 : 200 à Bélabo et 50 à Yokadouma.",
+     "250: 200 in Bélabo and 50 in Yokadouma."
+    ],
+    "dos": [
+     "Fiche à remplir sur isabeeb.cm, carte d'identité, acte de naissance et casier judiciaire de moins de trois mois, relevés, bac, certificat médical, enveloppe timbrée à 1 000 F et reçu de paiement. Les candidats de la CEMAC peuvent déposer dans une ambassade du Cameroun.",
+     "Form to fill in at isabeeb.cm, ID card, birth certificate and criminal record extract under three months old, transcripts, bac, medical certificate, envelope with 1,000 francs of stamps and payment receipt. CEMAC candidates may hand in their file at a Cameroonian embassy."
+    ],
+    "frais": [
+     "20 000 F CFA, non remboursables.",
+     "20,000 CFA francs, non-refundable."
+    ],
+    "prep": [
+     "Les épreuves comptent pour 75 % et le dossier scolaire pour 25 %.",
+     "The papers count for 75% and the school record for 25%."
+    ],
+    "apres": [
+     "Ingénieur ou expert en production végétale ou animale, forêt, bois, eau, énergie, faune ou environnement. La filière se choisit après la deuxième année.",
+     "Engineer or expert in crop or animal production, forestry, wood, water, energy, wildlife or the environment. You choose your field after the second year."
+    ],
+    "savoir": [
+     "L'Université d'Ebolowa a aussi un ISABEE, avec un concours séparé prévu le 25 octobre 2026.",
+     "The University of Ebolowa also has an ISABEE, with a separate exam scheduled for 25 October 2026."
+    ],
+    "voies": [
+     {
+      "n": [
+       "Groupe 1, filières techniques",
+       "Group 1, technical fields"
+      ],
+      "r": [],
+      "ep": [
+       [
+        "SVT",
+        "Life sciences",
+        "2 h",
+        ""
+       ],
+       [
+        "Physique-chimie",
+        "Physics-chemistry",
+        "2 h",
+        ""
+       ],
+       [
+        "Mathématiques",
+        "Mathematics",
+        "2 h",
+        ""
+       ]
+      ]
+     },
+     {
+      "n": [
+       "Groupe 2, économie, politique et impact",
+       "Group 2, economics, policy and impact"
+      ],
+      "r": [],
+      "ep": [
+       [
+        "SVT et mathématiques",
+        "Life sciences and mathematics",
+        "2 h",
+        ""
+       ],
+       [
+        "Français ou anglais",
+        "French or English",
+        "2 h",
+        ""
+       ],
+       [
+        "Culture générale",
+        "General knowledge",
+        "1 h",
+        ""
+       ]
+      ]
+     }
+    ],
+    "src": [
+     [
+      "Ministère de l'Enseignement supérieur, décision du 9 juin 2026",
+      "https://www.minesup.gov.cm/wp-content/uploads/2026/06/ISABEE_L1_Bertoua.pdf"
+     ],
+     [
+      "Calendrier officiel des concours 2026-2027 (décision du 17 février 2026)",
+      "https://education.minajobs.net/fr/concours/calendrier-2026-2027-des-concours-grandes-ecoles-et-etablissements-des"
+     ]
+    ],
+    "le": "2026-12-28"
+   }
+  },
+  {
+   "nom": "Concours de l'ENSTMO, métiers de la mer (Kribi)",
+   "nom_en": "ENSTMO exam, maritime careers (Kribi)",
+   "type": "ecole",
+   "pays": [
+    "CM"
+   ],
+   "date_limite": "2026-09-11",
+   "date_epreuves": "2026-09-20",
+   "texte_fr": "L'École nationale supérieure des sciences et techniques maritimes et océaniques, rattachée à l'Université d'Ebolowa, forme aux métiers de la mer et des ports.",
+   "texte_en": "The national school of maritime and ocean science and technology, part of the University of Ebolowa, trains for careers at sea and in ports.",
+   "periode_fr": "Session 2026 : dossiers jusqu'au 11 septembre, épreuves le 20 septembre 2026",
+   "periode_en": "2026 session: files until 11 September, exams on 20 September 2026",
+   "annee_dates": 2026,
+   "lien": "https://www.minesup.gov.cm/wp-content/uploads/2026/06/ENSTMO-EBOLOWA-premier-annee.pdf",
+   "fiche": {
+    "cond": [
+     "29 ans au plus au 1er janvier 2026. Bac C, D, E, F, BT ou TI pour les technologies maritimes, n'importe quel bac pour la gestion maritime et portuaire.",
+     "At most 29 on 1 January 2026. Bac C, D, E, F, BT or TI for maritime technology, any bac for maritime and port management."
+    ],
+    "dates": [
+     "Session 2026 : dossiers jusqu'au 11 septembre à 15 h 30, épreuves le 20 septembre à Kribi, Bafoussam, Bertoua, Buea, Douala, Ebolowa, Garoua et Yaoundé.",
+     "2026 session: files until 11 September at 3:30 pm, exams on 20 September in Kribi, Bafoussam, Bertoua, Buea, Douala, Ebolowa, Garoua and Yaoundé."
+    ],
+    "places": [
+     "350 : 200 en technologies maritimes et océaniques, 150 en gestion maritime et portuaire.",
+     "350: 200 in maritime and ocean technology, 150 in maritime and port management."
+    ],
+    "dos": [
+     "Fiche remplie sur enstmo-ueb.cm et timbrée à 1 500 F, carte d'identité, acte de naissance, relevés et bac certifiés depuis moins de trois mois, certificat médical, enveloppe A4 timbrée à 1 000 F et quatre photos.",
+     "Form filled in at enstmo-ueb.cm with a 1,500 franc stamp, ID card, birth certificate, transcripts and bac certified within three months, medical certificate, A4 envelope with 1,000 francs of stamps and four photos."
+    ],
+    "frais": [
+     "20 000 F CFA, non remboursables.",
+     "20,000 CFA francs, non-refundable."
+    ],
+    "prep": [
+     "L'écrit compte pour 75 %. Le reste dépend de l'âge, des notes et du nombre d'années passées pour avoir le bac. Pas d'oral.",
+     "The written exam counts for 75%. The rest depends on age, marks and how many years you took to get the bac. No oral."
+    ],
+    "apres": [
+     "Ingénieur dans les technologies maritimes ou la gestion des ports.",
+     "Engineer in maritime technology or port management."
+    ],
+    "voies": [
+     {
+      "n": [
+       "Technologies maritimes et océaniques",
+       "Maritime and ocean technology"
+      ],
+      "r": [],
+      "ep": [
+       [
+        "Mathématiques",
+        "Mathematics",
+        "3 h",
+        3
+       ],
+       [
+        "Physique",
+        "Physics",
+        "3 h",
+        3
+       ]
+      ]
+     },
+     {
+      "n": [
+       "Gestion maritime et portuaire",
+       "Maritime and port management"
+      ],
+      "r": [],
+      "ep": [
+       [
+        "Mathématiques",
+        "Mathematics",
+        "3 h",
+        3
+       ],
+       [
+        "Culture générale et bilinguisme",
+        "General knowledge and bilingualism",
+        "3 h",
+        3
+       ]
+      ]
+     }
+    ],
+    "src": [
+     [
+      "Ministère de l'Enseignement supérieur, décision du 28 mai 2026",
+      "https://www.minesup.gov.cm/wp-content/uploads/2026/06/ENSTMO-EBOLOWA-premier-annee.pdf"
+     ]
+    ],
+    "le": "2026-12-28"
+   }
+  },
+  {
+   "nom": "Concours de l'ESTLC, transport et logistique (Ambam)",
+   "nom_en": "ESTLC exam, transport and logistics (Ambam)",
+   "type": "ecole",
+   "pays": [
+    "CM"
+   ],
+   "date_limite": "2026-09-25",
+   "date_epreuves": "2026-09-26",
+   "texte_fr": "L'École supérieure de transport, de logistique et de commerce de l'Université d'Ebolowa, installée à Ambam, près des frontières du Gabon et de la Guinée équatoriale.",
+   "texte_en": "The University of Ebolowa Higher Institute of Transport, Logistics and Commerce, in Ambam, close to the borders with Gabon and Equatorial Guinea.",
+   "periode_fr": "Session 2026 : dossiers jusqu'au 25 septembre, épreuves le 26 septembre 2026",
+   "periode_en": "2026 session: files until 25 September, exams on 26 September 2026",
+   "annee_dates": 2026,
+   "lien": "https://www.minesup.gov.cm/wp-content/uploads/2026/04/ESTLC_HITLC_1.pdf",
+   "fiche": {
+    "cond": [
+     "29 ans au plus au 1er janvier 2026. Presque tous les bacs pour la gestion et le commerce, bacs scientifiques et techniques pour les technologies de transport. Ouvert aux Camerounais et aux étrangers.",
+     "At most 29 on 1 January 2026. Almost any bac for management and commerce, science and technical bacs for transport technology. Open to Cameroonians and foreigners."
+    ],
+    "dates": [
+     "Session 2026 : dossiers jusqu'au 25 septembre à 15 h 30, épreuves le 26 septembre à Ambam, Bafia, Bafoussam, Bertoua, Douala, Ebolowa, Garoua, Buea et Yaoundé.",
+     "2026 session: files until 25 September at 3:30 pm, exams on 26 September in Ambam, Bafia, Bafoussam, Bertoua, Douala, Ebolowa, Garoua, Buea and Yaoundé."
+    ],
+    "places": [
+     "400 : 250 en gestion logistique, transport et commerce, 150 en technologies de transport et de logistique.",
+     "400: 250 in logistics, transport and commercial management, 150 in transport and logistics technology."
+    ],
+    "dos": [
+     "Fiche remplie sur le site de l'ESTLC et timbrée à 1 500 F, acte de naissance de moins de trois mois, bac, certificat médical, quatre photos, reçu bancaire et enveloppe A4 timbrée.",
+     "Form filled in on the ESTLC website with a 1,500 franc stamp, birth certificate under three months old, bac, medical certificate, four photos, bank receipt and stamped A4 envelope."
+    ],
+    "frais": [
+     "20 000 F CFA, non remboursables.",
+     "20,000 CFA francs, non-refundable."
+    ],
+    "prep": [
+     "Les épreuves suivent le programme de terminale. Les mathématiques comptent pour la moitié dans les deux filières.",
+     "Papers follow the final-year syllabus. Mathematics counts for half in both tracks."
+    ],
+    "apres": [
+     "Ingénieur en transport, logistique ou commerce.",
+     "Engineer in transport, logistics or commerce."
+    ],
+    "voies": [
+     {
+      "n": [
+       "Gestion logistique, transport et commerce",
+       "Logistics, transport and commercial management"
+      ],
+      "r": [],
+      "ep": [
+       [
+        "Mathématiques",
+        "Mathematics",
+        "3 h",
+        3
+       ],
+       [
+        "Culture générale",
+        "General knowledge",
+        "3 h",
+        3
+       ]
+      ]
+     },
+     {
+      "n": [
+       "Technologies de transport et de logistique",
+       "Transport and logistics technology"
+      ],
+      "r": [],
+      "ep": [
+       [
+        "Mathématiques",
+        "Mathematics",
+        "3 h",
+        3
+       ],
+       [
+        "Épreuve de spécialité",
+        "Specialist paper",
+        "3 h",
+        3
+       ]
+      ]
+     }
+    ],
+    "src": [
+     [
+      "Ministère de l'Enseignement supérieur, décision du 16 avril 2026",
+      "https://www.minesup.gov.cm/wp-content/uploads/2026/04/ESTLC_HITLC_1.pdf"
+     ]
+    ],
+    "le": "2026-12-28"
+   }
+  },
+  {
+   "nom": "Concours de l'EGEM, mines, géologie et pétrole (Meiganga)",
+   "nom_en": "EGEM exam, mining, geology and petroleum (Meiganga)",
+   "type": "ecole",
+   "pays": [
+    "CM"
+   ],
+   "date_limite": "2026-10-21",
+   "date_epreuves": "2026-10-25",
+   "texte_fr": "L'École de géologie et d'exploitation minière de l'Université de Ngaoundéré, à Meiganga.",
+   "texte_en": "The University of Ngaoundéré School of Geology and Mining Engineering, in Meiganga.",
+   "periode_fr": "Session 2026 : dossiers jusqu'au 21 octobre, épreuves le 25 octobre 2026",
+   "periode_en": "2026 session: files until 21 October, exams on 25 October 2026",
+   "annee_dates": 2026,
+   "lien": "https://www.minesup.gov.cm/wp-content/uploads/2026/05/EGEM_L1_Ngaoundere.pdf",
+   "fiche": {
+    "cond": [
+     "Bac C, D, E, F ou TI, et 28 ans au plus au 1er janvier 2026. Ouvert aux Camerounais et aux candidats de la CEMAC.",
+     "Bac C, D, E, F or TI, and at most 28 on 1 January 2026. Open to Cameroonians and CEMAC candidates."
+    ],
+    "dates": [
+     "Session 2026 : dossiers jusqu'au 21 octobre, épreuves le 25 octobre dans les dix chefs-lieux de région.",
+     "2026 session: files until 21 October, exams on 25 October in the ten regional capitals."
+    ],
+    "places": [
+     "350, soit 50 par spécialité : géologie minière, géomatique, exploitation minière, géotechnique, pétrole et gaz, raffinage et pétrochimie, qualité et sécurité.",
+     "350, or 50 per speciality: mining geology, geomatics, mining, geotechnics, oil and gas, refining and petrochemistry, quality and safety."
+    ],
+    "dos": [
+     "Informations sur egem-ndere.com.",
+     "Information at egem-ndere.com."
+    ],
+    "frais": [
+     "20 000 F CFA, non remboursables.",
+     "20,000 CFA francs, non-refundable."
+    ],
+    "prep": [
+     "Une seule épreuve de cinq heures réunit toutes les matières : partagez bien votre temps. Un mauvais âge ou un faux diplôme entraîne l'exclusion, même après l'admission.",
+     "A single five-hour paper covers every subject: split your time well. A wrong age or false diploma leads to exclusion, even after admission."
+    ],
+    "apres": [
+     "Ingénieur des mines, de la géologie ou du pétrole.",
+     "Mining, geology or petroleum engineer."
+    ],
+    "voies": [
+     {
+      "n": [
+       "Première année",
+       "First year"
+      ],
+      "r": [],
+      "ep": [
+       [
+        "Mathématiques, physique, chimie, sciences de la Terre, test psychotechnique, culture générale et langue",
+        "Mathematics, physics, chemistry, earth science, aptitude test, general knowledge and language",
+        "5 h",
+        ""
+       ]
+      ]
+     }
+    ],
+    "src": [
+     [
+      "Ministère de l'Enseignement supérieur, décision du 13 mai 2026",
+      "https://www.minesup.gov.cm/wp-content/uploads/2026/05/EGEM_L1_Ngaoundere.pdf"
+     ]
+    ],
+    "le": "2026-12-28"
+   }
+  },
+  {
+   "nom": "Concours de l'IRIC, relations internationales (Yaoundé)",
+   "nom_en": "IRIC exam, international relations (Yaoundé)",
+   "type": "ecole",
+   "pays": [
+    "CM"
+   ],
+   "date_limite": "2026-10-02",
+   "date_epreuves": "2026-10-06",
+   "texte_fr": "L'Institut des relations internationales du Cameroun recrute après la licence pour ses masters : diplomatie, contentieux, intégration régionale, banque et finance internationales, communication, marketing.",
+   "texte_en": "The International Relations Institute of Cameroon recruits after a bachelor's degree for its master's programmes: diplomacy, litigation, regional integration, international banking and finance, communication, marketing.",
+   "periode_fr": "Session 2026 : dossiers jusqu'au 2 octobre pour la filière banque, épreuves du 6 au 8 octobre 2026",
+   "periode_en": "2026 session: files until 2 October for the banking track, exams from 6 to 8 October 2026",
+   "annee_dates": 2026,
+   "lien": "https://www.minesup.gov.cm/wp-content/uploads/2026/07/IRIC-UY-II-2026-2027-Cycle-Master-professionnel-filiere-Banque-Monnaie-Finance-Internationales.pdf",
+   "fiche": {
+    "cond": [
+     "Avoir une licence. La filière banque et finance demande une licence en sciences économiques ou en gestion et 32 ans au plus au 30 août 2026. Chaque filière a ses conditions.",
+     "Hold a bachelor's degree. Banking and finance requires one in economics or management and an age of at most 32 on 30 August 2026. Each track has its own rules."
+    ],
+    "dates": [
+     "Session 2026 : banque et contentieux le 6 octobre, communication, intégration, management et marketing le 7, diplomatie le 8. Tout se passe à Yaoundé.",
+     "2026 session: banking and litigation on 6 October, communication, integration, management and marketing on the 7th, diplomacy on the 8th. Everything takes place in Yaoundé."
+    ],
+    "places": [
+     "35 en banque, monnaie et finance internationales. Les autres filières publient leur propre nombre.",
+     "35 in international banking, money and finance. Other tracks publish their own number."
+    ],
+    "dos": [
+     "Inscription sur concours.iricuy2.com jusqu'à la veille de la clôture, 18 h, puis dépôt du dossier.",
+     "Registration at concours.iricuy2.com until 6 pm on the day before closing, then the file is handed in."
+    ],
+    "frais": [
+     "20 000 F CFA, et 30 000 F pour les candidats qui travaillent.",
+     "20,000 CFA francs, and 30,000 for candidates in work."
+    ],
+    "prep": [
+     "Suivez l'actualité internationale toute l'année et travaillez votre deuxième langue : elle a son épreuve à part.",
+     "Follow international news all year and work on your second language: it has its own paper."
+    ],
+    "apres": [
+     "Diplomate, cadre d'organisation internationale, ou cadre de banque selon la filière.",
+     "Diplomat, international organisation officer, or bank executive depending on the track."
+    ],
+    "voies": [
+     {
+      "n": [
+       "Banque, monnaie et finance internationales",
+       "International banking, money and finance"
+      ],
+      "r": [
+       [
+        "Oral",
+        "Oral",
+        "Après l'écrit, pour les candidats retenus.",
+        "After the written exam, for shortlisted candidates."
+       ]
+      ],
+      "ep": [
+       [
+        "Relations économiques et financières internationales",
+        "International economic and financial relations",
+        "3 h",
+        ""
+       ],
+       [
+        "Langue",
+        "Language",
+        "2 h",
+        ""
+       ]
+      ]
+     }
+    ],
+    "src": [
+     [
+      "Ministère de l'Enseignement supérieur, décision du 24 juillet 2026 (banque et finance)",
+      "https://www.minesup.gov.cm/wp-content/uploads/2026/07/IRIC-UY-II-2026-2027-Cycle-Master-professionnel-filiere-Banque-Monnaie-Finance-Internationales.pdf"
+     ],
+     [
+      "Ministère de l'Enseignement supérieur, les autres filières de l'IRIC",
+      "https://www.minesup.gov.cm/index.php/2026/07/27/decisions-portant-ouverture-des-concours-a-la-falsh-de-luniversite-de-yaounde-1-et-a-liric-de-luniversite-de-yaounde-2/"
+     ],
+     [
+      "Calendrier officiel des concours 2026-2027 (décision du 17 février 2026)",
+      "https://education.minajobs.net/fr/concours/calendrier-2026-2027-des-concours-grandes-ecoles-et-etablissements-des"
+     ]
+    ],
+    "le": "2026-12-28"
+   }
+  },
+  {
+   "nom": "Concours du CESSI, infirmiers et techniciens spécialisés (Yaoundé)",
+   "nom_en": "CESSI exam, specialist nurses and technicians (Yaoundé)",
+   "type": "sante",
+   "pays": [
+    "CM"
+   ],
+   "date_limite": "2026-10-02",
+   "date_epreuves": "2026-10-08",
+   "texte_fr": "Le Centre d'enseignement supérieur en soins infirmiers de l'Université de Yaoundé I spécialise les infirmiers et techniciens déjà diplômés.",
+   "texte_en": "The University of Yaoundé I nursing education centre gives specialist training to nurses and technicians who are already qualified.",
+   "periode_fr": "Session 2026 : dossiers jusqu'au 2 octobre, écrit le 8 octobre 2026",
+   "periode_en": "2026 session: files until 2 October, written exam on 8 October 2026",
+   "annee_dates": 2026,
+   "lien": "https://www.minesup.gov.cm/wp-content/uploads/2026/08/FMSB-UY1-2026-2027-concours-dentree-au-Centre-dEnseignement-Superieur-en-Soins-Infirmiers-CESSI.pdf",
+   "fiche": {
+    "cond": [
+     "Être camerounais, avoir 40 ans au plus, le bac, et un diplôme d'État d'infirmier ou de technicien, ou une licence. Les fonctionnaires doivent avoir deux ans de service.",
+     "Be Cameroonian, aged at most 40, with the bac and a State nursing or technician diploma, or a bachelor's degree. Civil servants need two years of service."
+    ],
+    "dates": [
+     "Session 2026 : dossiers jusqu'au 2 octobre, écrit le 8 octobre, oral le 9 octobre.",
+     "2026 session: files until 2 October, written exam on 8 October, oral on 9 October."
+    ],
+    "places": [
+     "Infirmiers : anesthésie, urgences, obstétrique, management, ORL et ophtalmologie 20 chacun, bloc opératoire, santé mentale et puériculture 15, néphrologie et oncologie 10. Techniciens : explorations 20, kinésithérapie 15, analyses, prothèses, pharmacie et imagerie 10 chacun.",
+     "Nurses: anaesthesia, emergency care, obstetrics, management, ENT and ophthalmology 20 each, operating theatre, mental health and child care 15, nephrology and oncology 10. Technicians: functional tests 20, physiotherapy 15, laboratory, prosthetics, pharmacy and imaging 10 each."
+    ],
+    "dos": [
+     "Les pièces à fournir sont listées dans la décision du ministère.",
+     "The documents to provide are listed in the ministry's decision."
+    ],
+    "frais": [
+     "25 000 F CFA.",
+     "25,000 CFA francs."
+    ],
+    "apres": [
+     "Infirmier ou technicien spécialisé.",
+     "Specialist nurse or technician."
+    ],
+    "src": [
+     [
+      "Ministère de l'Enseignement supérieur, décision du 18 août 2026",
+      "https://www.minesup.gov.cm/wp-content/uploads/2026/08/FMSB-UY1-2026-2027-concours-dentree-au-Centre-dEnseignement-Superieur-en-Soins-Infirmiers-CESSI.pdf"
+     ]
+    ],
+    "le": "2026-12-28"
+   }
+  },
+  {
+   "nom": "Concours de la FMSB de Garoua, filières biomédicales",
+   "nom_en": "Garoua FMSB exam, biomedical courses",
+   "type": "sante",
+   "pays": [
+    "CM"
+   ],
+   "date_limite": "2026-09-25",
+   "date_epreuves": "2026-09-29",
+   "texte_fr": "La Faculté de médecine et des sciences biomédicales de l'Université de Garoua recrute en licence : sciences biomédicales, soins infirmiers, radiologie. La médecine générale passe par un autre examen, national.",
+   "texte_en": "The University of Garoua Faculty of Medicine and Biomedical Sciences recruits for bachelor's degrees: biomedical sciences, nursing, radiology. General medicine has a separate national exam.",
+   "periode_fr": "Session 2026 : dossiers jusqu'au 25 septembre, épreuves le 29 septembre 2026",
+   "periode_en": "2026 session: files until 25 September, exams on 29 September 2026",
+   "annee_dates": 2026,
+   "lien": "https://www.minesup.gov.cm/wp-content/uploads/2026/07/Universite_Garoua_FMSB_L1.pdf",
+   "fiche": {
+    "cond": [
+     "Bac C ou D, ou GCE A/L avec deux matières scientifiques. Les candidats de la CEMAC sont admis dans les mêmes conditions que les Camerounais.",
+     "Bac C or D, or GCE A/L with two science subjects. CEMAC candidates are admitted on the same terms as Cameroonians."
+    ],
+    "dates": [
+     "Session 2026 : dossiers jusqu'au 25 septembre à 15 h 30, épreuves le 29 septembre à Garoua, Maroua, Ngaoundéré et Yaoundé.",
+     "2026 session: files until 25 September at 3:30 pm, exams on 29 September in Garoua, Maroua, Ngaoundéré and Yaoundé."
+    ],
+    "places": [
+     "50 : sciences infirmières 20, sciences biomédicales 15, radiologie et imagerie 15.",
+     "50: nursing 20, biomedical sciences 15, radiology and imaging 15."
+    ],
+    "dos": [
+     "Formulaire, reçu bancaire, bac, relevés du probatoire et du bac, acte de naissance et certificat médical de moins de trois mois, quatre photos et enveloppe A4 timbrée.",
+     "Form, bank receipt, bac, probatoire and bac transcripts, birth certificate and medical certificate under three months old, four photos and stamped A4 envelope."
+    ],
+    "frais": [
+     "20 000 F CFA, non remboursables.",
+     "20,000 CFA francs, non-refundable."
+    ],
+    "prep": [
+     "Tout est en questions à choix multiples. Une note sous 20 sur 100 élimine. Le dossier scolaire compte pour 30 %, et le nombre de redoublements y entre.",
+     "Everything is multiple choice. A mark below 20 out of 100 eliminates you. The school record counts for 30%, and repeated years are taken into account."
+    ],
+    "apres": [
+     "Infirmier, technicien biomédical ou technicien de radiologie, niveau licence.",
+     "Nurse, biomedical or radiology technician, at bachelor's level."
+    ],
+    "voies": [
+     {
+      "n": [
+       "Selon la filière",
+       "Depending on the course"
+      ],
+      "r": [],
+      "ep": [
+       [
+        "Mathématiques (biomédical), biologie (infirmier) ou chimie (radiologie)",
+        "Mathematics (biomedical), biology (nursing) or chemistry (radiology)",
+        "",
+        3
+       ],
+       [
+        "Culture générale",
+        "General knowledge",
+        "",
+        2
+       ]
+      ]
+     }
+    ],
+    "src": [
+     [
+      "Ministère de l'Enseignement supérieur, décision du 3 juillet 2026",
+      "https://www.minesup.gov.cm/wp-content/uploads/2026/07/Universite_Garoua_FMSB_L1.pdf"
+     ]
+    ],
+    "le": "2026-12-28"
+   }
+  },
+  {
+   "nom": "Concours de la Faculté de santé de Buea, sciences biomédicales",
+   "nom_en": "Buea health faculty exam, biomedical sciences",
+   "type": "sante",
+   "pays": [
+    "CM"
+   ],
+   "date_limite": "2026-09-11",
+   "date_epreuves": "2026-09-16",
+   "texte_fr": "La Faculté des sciences de la santé de l'Université de Buea recrute 60 étudiants en licence de sciences biomédicales.",
+   "texte_en": "The University of Buea Faculty of Health Sciences recruits 60 students for its bachelor's in biomedical sciences.",
+   "periode_fr": "Session 2026 : dossiers jusqu'au 11 septembre, épreuves le 16 septembre 2026",
+   "periode_en": "2026 session: files until 11 September, exams on 16 September 2026",
+   "annee_dates": 2026,
+   "lien": "https://www.minesup.gov.cm/wp-content/uploads/2026/08/Fss-UB-2026-2027-1ere-annee-du-programme-de-Licence-en-Sciences-Biomedicales-.pdf",
+   "fiche": {
+    "cond": [
+     "Bac et probatoire C ou D, ou GCE A/L avec biologie et chimie et cinq matières au O/L, ou diplôme de technicien de laboratoire avec le GCE. Ouvert aux Camerounais et aux étrangers.",
+     "Bac and probatoire C or D, or GCE A/L with biology and chemistry plus five O/L subjects, or a laboratory technician diploma with the GCE. Open to Cameroonians and foreigners."
+    ],
+    "dates": [
+     "Session 2026 : dossiers jusqu'au 11 septembre, écrit et oral le 16 septembre sur le campus de Buea.",
+     "2026 session: files until 11 September, written and oral exams on 16 September on the Buea campus."
+    ],
+    "places": [
+     "60.",
+     "60."
+    ],
+    "dos": [
+     "On s'inscrit et on paie en ligne depuis ubuea.cm, puis on dépose une copie papier à la faculté : acte de naissance de moins de six mois, deux photos, diplômes et relevés certifiés.",
+     "You register and pay online from ubuea.cm, then hand in a paper copy at the faculty: birth certificate under six months old, two photos, certified diplomas and transcripts."
+    ],
+    "frais": [
+     "20 000 F CFA, non remboursables.",
+     "20,000 CFA francs, non-refundable."
+    ],
+    "prep": [
+     "Le dossier scolaire compte pour 40 %, l'écrit et l'oral pour 60 %. L'anglais a sa propre épreuve.",
+     "The school record counts for 40%, the written and oral exams for 60%. English has its own paper."
+    ],
+    "apres": [
+     "Licence professionnelle en sciences biomédicales.",
+     "Professional bachelor's in biomedical sciences."
+    ],
+    "savoir": [
+     "La même faculté organise d'autres concours en septembre : soins infirmiers et laboratoire le 9, sages-femmes le 11, santé publique le 18.",
+     "The same faculty runs other exams in September: nursing and laboratory on the 9th, midwifery on the 11th, public health on the 18th."
+    ],
+    "voies": [
+     {
+      "n": [
+       "Première année",
+       "First year"
+      ],
+      "r": [],
+      "ep": [
+       [
+        "Biologie",
+        "Biology",
+        "",
+        3
+       ],
+       [
+        "Chimie",
+        "Chemistry",
+        "",
+        2
+       ],
+       [
+        "Physique",
+        "Physics",
+        "",
+        2
+       ],
+       [
+        "Utilisation de l'anglais",
+        "Use of English",
+        "",
+        2
+       ],
+       [
+        "Oral",
+        "Oral",
+        "",
+        1
+       ]
+      ]
+     }
+    ],
+    "src": [
+     [
+      "Ministère de l'Enseignement supérieur, décision du 3 août 2026",
+      "https://www.minesup.gov.cm/wp-content/uploads/2026/08/Fss-UB-2026-2027-1ere-annee-du-programme-de-Licence-en-Sciences-Biomedicales-.pdf"
+     ],
+     [
+      "Calendrier officiel des concours 2026-2027 (décision du 17 février 2026)",
+      "https://education.minajobs.net/fr/concours/calendrier-2026-2027-des-concours-grandes-ecoles-et-etablissements-des"
+     ]
+    ],
+    "le": "2026-12-28"
+   }
+  },
+  {
+   "nom": "Concours de l'Institut des beaux-arts de Foumban",
+   "nom_en": "Foumban Institute of Fine Arts exam",
+   "type": "ecole",
+   "pays": [
+    "CM"
+   ],
+   "date_limite": "2026-09-04",
+   "date_epreuves": "2026-09-08",
+   "texte_fr": "L'Institut des beaux-arts de l'Université de Dschang, à Foumban : arts plastiques, mode, spectacle, patrimoine et architecture.",
+   "texte_en": "The University of Dschang Institute of Fine Arts, in Foumban: visual arts, fashion, performing arts, heritage and architecture.",
+   "periode_fr": "Session 2026 : dossiers jusqu'au 4 septembre, épreuves les 8 et 9 septembre 2026",
+   "periode_en": "2026 session: files until 4 September, exams on 8 and 9 September 2026",
+   "annee_dates": 2026,
+   "lien": "https://www.minesup.gov.cm/wp-content/uploads/2026/07/Universite_Dschang_IBA_UDs_Foumban_L1.pdf",
+   "fiche": {
+    "cond": [
+     "Tout bac, un brevet de technicien ou professionnel, ou le GCE A/L avec deux matières. Les élèves de terminale peuvent s'inscrire. Les candidats de la CEMAC sont admis dans les mêmes conditions que les Camerounais.",
+     "Any bac, a technician or professional certificate, or GCE A/L with two subjects. Final-year pupils may register. CEMAC candidates are admitted on the same terms as Cameroonians."
+    ],
+    "dates": [
+     "Session 2026 : dossiers jusqu'au 4 septembre, épreuves les 8 et 9 septembre à Foumban, Bamenda, Yaoundé, Dschang et Douala.",
+     "2026 session: files until 4 September, exams on 8 and 9 September in Foumban, Bamenda, Yaoundé, Dschang and Douala."
+    ],
+    "places": [
+     "260 : arts décoratifs 80, architecture et art de l'ingénieur 80, arts et patrimoine 50, arts plastiques 25, arts du spectacle 25.",
+     "260: decorative arts 80, architecture and engineering art 80, arts and heritage 50, visual arts 25, performing arts 25."
+    ],
+    "dos": [
+     "Préinscription sur sigesonline.univ-dschang.org, reçu de paiement, bac et relevés, acte de naissance de moins de trois mois, certificat médical, quatre photos et enveloppe A4 timbrée.",
+     "Pre-registration at sigesonline.univ-dschang.org, payment receipt, bac and transcripts, birth certificate under three months old, medical certificate, four photos and stamped A4 envelope."
+    ],
+    "frais": [
+     "20 000 F CFA, non remboursables.",
+     "20,000 CFA francs, non-refundable."
+    ],
+    "prep": [
+     "L'écrit compte pour 60 %, la pratique pour 20 % et le dossier pour 20 %. L'épreuve pratique dure trois heures : dessinez ou répétez régulièrement avant.",
+     "The written exam counts for 60%, the practical for 20% and the record for 20%. The practical lasts three hours: draw or rehearse regularly beforehand."
+    ],
+    "apres": [
+     "Artiste, styliste, comédien, musicien, conservateur du patrimoine ou architecte.",
+     "Artist, fashion designer, actor, musician, heritage curator or architect."
+    ],
+    "savoir": [
+     "Les universités de Douala et de Garoua ont aussi leur institut des beaux-arts, avec des concours séparés.",
+     "The universities of Douala and Garoua also have fine arts institutes, with separate exams."
+    ],
+    "voies": [
+     {
+      "n": [
+       "Arts plastiques, décoratifs et du spectacle",
+       "Visual, decorative and performing arts"
+      ],
+      "r": [],
+      "ep": [
+       [
+        "Culture générale",
+        "General knowledge",
+        "2 h",
+        3
+       ],
+       [
+        "Langue",
+        "Language",
+        "2 h",
+        2
+       ],
+       [
+        "Dessin ou épreuve pratique",
+        "Drawing or practical",
+        "3 h",
+        2
+       ]
+      ]
+     },
+     {
+      "n": [
+       "Arts, technologie et patrimoine",
+       "Arts, technology and heritage"
+      ],
+      "r": [],
+      "ep": [
+       [
+        "Culture générale",
+        "General knowledge",
+        "2 h",
+        2
+       ],
+       [
+        "Langue",
+        "Language",
+        "2 h",
+        2
+       ],
+       [
+        "Mathématiques ou physique",
+        "Mathematics or physics",
+        "2 h",
+        1
+       ],
+       [
+        "Dessin",
+        "Drawing",
+        "3 h",
+        2
+       ]
+      ]
+     },
+     {
+      "n": [
+       "Architecture et art de l'ingénieur",
+       "Architecture and engineering art"
+      ],
+      "r": [],
+      "ep": [
+       [
+        "Culture générale",
+        "General knowledge",
+        "2 h",
+        2
+       ],
+       [
+        "Langue",
+        "Language",
+        "2 h",
+        1
+       ],
+       [
+        "Mathématiques",
+        "Mathematics",
+        "2 h",
+        1
+       ],
+       [
+        "Physique",
+        "Physics",
+        "2 h",
+        2
+       ],
+       [
+        "Dessin",
+        "Drawing",
+        "3 h",
+        2
+       ]
+      ]
+     }
+    ],
+    "src": [
+     [
+      "Ministère de l'Enseignement supérieur, décision du 3 juillet 2026",
+      "https://www.minesup.gov.cm/wp-content/uploads/2026/07/Universite_Dschang_IBA_UDs_Foumban_L1.pdf"
+     ],
+     [
+      "Calendrier officiel des concours 2026-2027 (décision du 17 février 2026)",
+      "https://education.minajobs.net/fr/concours/calendrier-2026-2027-des-concours-grandes-ecoles-et-etablissements-des"
+     ]
+    ],
+    "le": "2026-12-28"
+   }
+  },
+  {
+   "nom": "Concours de l'IUT de Douala, en alternance",
+   "nom_en": "Douala IUT exam, work-study",
+   "type": "ecole",
+   "pays": [
+    "CM"
+   ],
+   "date_limite": "2026-10-05",
+   "date_epreuves": "2026-10-07",
+   "texte_fr": "L'Institut universitaire de technologie de Douala recrute 2 170 étudiants en alternance, entre l'école et l'entreprise, à Douala et à Edéa.",
+   "texte_en": "The Douala University Institute of Technology recruits 2,170 work-study students, split between school and company, in Douala and Edéa.",
+   "periode_fr": "Session 2026 : dossiers jusqu'au 5 octobre, épreuves le 7 octobre 2026",
+   "periode_en": "2026 session: files until 5 October, exams on 7 October 2026",
+   "annee_dates": 2026,
+   "lien": "https://www.minesup.gov.cm/wp-content/uploads/2026/04/IUT_UIT_1.pdf",
+   "fiche": {
+    "cond": [
+     "Ouvert aux Camerounais et aux étrangers. Le bac demandé dépend de la filière.",
+     "Open to Cameroonians and foreigners. The bac required depends on the course."
+    ],
+    "dates": [
+     "Session 2026 : dossiers jusqu'au 5 octobre, épreuves le 7 octobre à Douala. La formation initiale a son propre concours, prévu le 7 juillet.",
+     "2026 session: files until 5 October, exams on 7 October in Douala. Full-time courses have their own exam, scheduled for 7 July."
+    ],
+    "places": [
+     "2 170, à Douala et Edéa.",
+     "2,170, in Douala and Edéa."
+    ],
+    "dos": [
+     "Informations sur iut-douala.cm.",
+     "Information at iut-douala.cm."
+    ],
+    "frais": [
+     "20 000 F CFA, non remboursables.",
+     "20,000 CFA francs, non-refundable."
+    ],
+    "apres": [
+     "Technicien supérieur, avec une première expérience en entreprise.",
+     "Senior technician, with a first experience in a company."
+    ],
+    "voies": [
+     {
+      "n": [
+       "Première année en alternance",
+       "First year, work-study"
+      ],
+      "r": [],
+      "ep": [
+       [
+        "Culture générale",
+        "General knowledge",
+        "2 h",
+        2
+       ],
+       [
+        "Mathématiques",
+        "Mathematics",
+        "2 h",
+        3
+       ],
+       [
+        "Spécialité",
+        "Specialist subject",
+        "2 h",
+        3
+       ]
+      ]
+     }
+    ],
+    "src": [
+     [
+      "Ministère de l'Enseignement supérieur, décision du 16 avril 2026",
+      "https://www.minesup.gov.cm/wp-content/uploads/2026/04/IUT_UIT_1.pdf"
+     ],
+     [
+      "Calendrier officiel des concours 2026-2027 (décision du 17 février 2026)",
+      "https://education.minajobs.net/fr/concours/calendrier-2026-2027-des-concours-grandes-ecoles-et-etablissements-des"
+     ]
+    ],
+    "le": "2026-12-28"
+   }
+  },
+  {
+   "nom": "Concours de l'IUT du bois (Mbalmayo)",
+   "nom_en": "Wood technology IUT exam (Mbalmayo)",
+   "type": "ecole",
+   "pays": [
+    "CM"
+   ],
+   "date_limite": "2026-09-10",
+   "date_epreuves": "2026-09-12",
+   "texte_fr": "L'Institut universitaire de technologie du bois de l'Université de Yaoundé I prépare au DUT en construction bois et en ameublement.",
+   "texte_en": "The University of Yaoundé I Institute of Wood Technology prepares for a two-year diploma in wood construction and furniture.",
+   "periode_fr": "Session 2026 : dossiers jusqu'au 10 septembre, épreuves le 12 septembre 2026",
+   "periode_en": "2026 session: files until 10 September, exams on 12 September 2026",
+   "annee_dates": 2026,
+   "lien": "https://www.minesup.gov.cm/wp-content/uploads/2026/06/DUT-IUT-Bois-yde-1-Mbalmayo-premier-Anne.pdf",
+   "fiche": {
+    "cond": [
+     "25 ans au plus le jour du concours. Bac C, D, E ou F4, GCE A/L scientifique ou technique, ou BT des métiers du bois. Ouvert aux Camerounais et aux étrangers qui vivent au Cameroun.",
+     "At most 25 on exam day. Bac C, D, E or F4, science or technical GCE A/L, or a technician's certificate in woodwork. Open to Cameroonians and to foreigners living in Cameroon."
+    ],
+    "dates": [
+     "Session 2026 : dossiers jusqu'au 10 septembre à 15 h 30, épreuves le 12 septembre à Mbalmayo, Douala, Buea, Bamenda, Bertoua, Ngaoundéré et Bafoussam.",
+     "2026 session: files until 10 September at 3:30 pm, exams on 12 September in Mbalmayo, Douala, Buea, Bamenda, Bertoua, Ngaoundéré and Bafoussam."
+    ],
+    "places": [
+     "90 : construction bois 60, bois et ameublement 30.",
+     "90: wood construction 60, wood and furniture 30."
+    ],
+    "dos": [
+     "Fiche de candidature, acte de naissance et certificat médical de moins de trois mois, diplôme certifié, casier judiciaire, quatre photos, reçu bancaire et enveloppe timbrée.",
+     "Application form, birth certificate and medical certificate under three months old, certified diploma, criminal record extract, four photos, bank receipt and stamped envelope."
+    ],
+    "frais": [
+     "20 000 F CFA, non remboursables.",
+     "20,000 CFA francs, non-refundable."
+    ],
+    "apres": [
+     "Technicien supérieur de la construction bois ou de l'ameublement.",
+     "Senior technician in wood construction or furniture."
+    ],
+    "voies": [
+     {
+      "n": [
+       "Première année de DUT",
+       "First year of the DUT"
+      ],
+      "r": [],
+      "ep": [
+       [
+        "Culture générale",
+        "General knowledge",
+        "3 h",
+        4
+       ],
+       [
+        "Mathématiques et physique",
+        "Mathematics and physics",
+        "3 h",
+        4
+       ]
+      ]
+     }
+    ],
+    "src": [
+     [
+      "Ministère de l'Enseignement supérieur, décision du 29 mai 2026",
+      "https://www.minesup.gov.cm/wp-content/uploads/2026/06/DUT-IUT-Bois-yde-1-Mbalmayo-premier-Anne.pdf"
+     ]
+    ],
+    "le": "2026-12-28"
+   }
+  },
+  {
+   "nom": "Concours de l'ISAGO, agro-industrie (Obala)",
+   "nom_en": "ISAGO exam, agro-industry (Obala)",
+   "type": "ecole",
+   "pays": [
+    "CM"
+   ],
+   "date_limite": "2026-12-21",
+   "date_epreuves": "2026-12-22",
+   "texte_fr": "L'institut d'agro-industrie d'Obala, sous la tutelle académique de l'ENSAI de Ngaoundéré, forme des ingénieurs de la transformation alimentaire.",
+   "texte_en": "The Obala agro-industry institute, under the academic supervision of ENSAI in Ngaoundéré, trains food-processing engineers.",
+   "periode_fr": "Session 2026 : dossiers jusqu'au 21 décembre, épreuves le 22 décembre 2026",
+   "periode_en": "2026 session: files until 21 December, exams on 22 December 2026",
+   "annee_dates": 2026,
+   "lien": "https://www.minesup.gov.cm/index.php/category/concours/",
+   "fiche": {
+    "cond": [
+     "Avoir un bac scientifique.",
+     "Hold a science bac."
+    ],
+    "dates": [
+     "Session 2026 : la décision est sortie le 17 décembre pour une clôture le 21 et des épreuves le 22. Surveillez la page du ministère dès novembre.",
+     "2026 session: the decision came out on 17 December, closing on the 21st with exams on the 22nd. Watch the ministry's page from November."
+    ],
+    "places": [
+     "100.",
+     "100."
+    ],
+    "dos": [
+     "Les pièces à fournir sont listées dans la décision du ministère.",
+     "The documents to provide are listed in the ministry's decision."
+    ],
+    "frais": [
+     "20 000 F CFA.",
+     "20,000 CFA francs."
+    ],
+    "prep": [
+     "Le délai est très court : gardez votre dossier prêt d'avance.",
+     "The window is very short: keep your file ready in advance."
+    ],
+    "apres": [
+     "Ingénieur agro-industriel.",
+     "Agro-industrial engineer."
+    ],
+    "voies": [
+     {
+      "n": [
+       "Première année",
+       "First year"
+      ],
+      "r": [],
+      "ep": [
+       [
+        "Mathématiques",
+        "Mathematics",
+        "",
+        3
+       ],
+       [
+        "Chimie et physique",
+        "Chemistry and physics",
+        "",
+        4
+       ],
+       [
+        "Biologie",
+        "Biology",
+        "",
+        4
+       ],
+       [
+        "Langue",
+        "Language",
+        "",
+        2
+       ]
+      ]
+     }
+    ],
+    "src": [
+     [
+      "Ministère de l'Enseignement supérieur, décision du 17 décembre 2026",
+      "https://www.minesup.gov.cm/index.php/category/concours/"
+     ]
+    ],
+    "le": "2026-12-28"
+   }
+  },
+  {
+   "nom": "Concours de l'ENSTP, travaux publics (Yaoundé et Buea)",
+   "nom_en": "ENSTP exam, public works (Yaoundé and Buea)",
+   "type": "ecole",
+   "pays": [
+    "CM"
+   ],
+   "date_limite": "2026-08-14",
+   "date_epreuves": "2026-09-06",
+   "texte_fr": "L'École nationale supérieure des travaux publics forme des ingénieurs, des architectes, des urbanistes et des techniciens supérieurs, en partenariat avec l'Université de Padoue pour les cycles longs.",
+   "texte_en": "The national school of public works trains engineers, architects, urban planners and senior technicians, in partnership with the University of Padua for the long programmes.",
+   "periode_fr": "Session 2026 : dossiers jusqu'au 14 août pour les ingénieurs, épreuves le 6 septembre 2026",
+   "periode_en": "2026 session: files until 14 August for engineers, exams on 6 September 2026",
+   "annee_dates": 2026,
+   "lien": "https://infospratiques.cm/?p=486",
+   "fiche": {
+    "cond": [
+     "Bac C, D, E, F ou TI, ou GCE A/L équivalent.",
+     "Bac C, D, E, F or TI, or an equivalent GCE A/L."
+    ],
+    "dates": [
+     "Session 2026 : techniciens supérieurs le 1er août, ingénieurs le 6 septembre, architectes et urbanistes le 13 septembre.",
+     "2026 session: senior technicians on 1 August, engineers on 6 September, architects and planners on 13 September."
+    ],
+    "places": [
+     "500 ingénieurs, 90 architectes, 35 urbanistes et 290 techniciens supérieurs.",
+     "500 engineers, 90 architects, 35 urban planners and 290 senior technicians."
+    ],
+    "dos": [
+     "Vérifiez la liste des pièces dans le communiqué de l'école.",
+     "Check the list of documents in the school's notice."
+    ],
+    "frais": [
+     "20 000 F CFA pour les ingénieurs et les techniciens supérieurs.",
+     "20,000 CFA francs for engineers and senior technicians."
+    ],
+    "prep": [
+     "Architecture et urbanisme ont lieu le même jour : il faut choisir l'un des deux dès le dossier.",
+     "Architecture and urban planning take place on the same day: you must choose one when you apply."
+    ],
+    "apres": [
+     "Génie civil, génie rural, environnement, topographie et cadastre, architecture ou urbanisme.",
+     "Civil engineering, rural engineering, environment, surveying, architecture or urban planning."
+    ],
+    "voies": [
+     {
+      "n": [
+       "Ingénieurs, cycle de cinq ans",
+       "Engineers, five-year programme"
+      ],
+      "r": [
+       [
+        "Dates",
+        "Dates",
+        "Dossiers jusqu'au 14 août, écrit le 6 septembre 2026 à Bafoussam, Buea, Garoua et Yaoundé.",
+        "Files until 14 August, written exam on 6 September 2026 in Bafoussam, Buea, Garoua and Yaoundé."
+       ]
+      ],
+      "ep": [
+       [
+        "Mathématiques, physique, chimie, culture générale, français et anglais, en une seule épreuve",
+        "Mathematics, physics, chemistry, general knowledge, French and English, in a single paper",
+        "4 h",
+        ""
+       ]
+      ]
+     },
+     {
+      "n": [
+       "Architecture et urbanisme",
+       "Architecture and urban planning"
+      ],
+      "r": [
+       [
+        "Dates",
+        "Dates",
+        "Dossiers jusqu'au 21 août, écrit le 13 septembre 2026.",
+        "Files until 21 August, written exam on 13 September 2026."
+       ]
+      ]
+     },
+     {
+      "n": [
+       "Techniciens supérieurs, à Buea",
+       "Senior technicians, in Buea"
+      ],
+      "r": [
+       [
+        "Dates",
+        "Dates",
+        "Dossiers jusqu'au 10 juillet, écrit le 1er août 2026.",
+        "Files until 10 July, written exam on 1 August 2026."
+       ],
+       [
+        "Places",
+        "Places",
+        "Génie civil 95, topographie 75, génie rural 65, urbanisme 55.",
+        "Civil engineering 95, surveying 75, rural engineering 65, urban planning 55."
+       ]
+      ]
+     }
+    ],
+    "src": [
+     [
+      "Infos Pratiques, cycle ingénieur 2026",
+      "https://infospratiques.cm/?p=486"
+     ],
+     [
+      "Infos Pratiques, architecture et urbanisme 2026",
+      "https://infospratiques.cm/?p=487"
+     ],
+     [
+      "Infos Pratiques, techniciens supérieurs 2026",
+      "https://infospratiques.cm/?p=478"
+     ],
+     [
+      "Calendrier officiel des concours 2026-2027 (décision du 17 février 2026)",
+      "https://education.minajobs.net/fr/concours/calendrier-2026-2027-des-concours-grandes-ecoles-et-etablissements-des"
+     ]
+    ],
+    "le": "2026-12-28"
+   }
+  },
+  {
+   "nom": "Concours des ENSET et des autres ENS (Cameroun)",
+   "nom_en": "ENSET and other teacher college exams (Cameroon)",
+   "type": "enseignement",
+   "pays": [
+    "CM"
+   ],
+   "date_limite": "2026-02-13",
+   "date_epreuves": "2026-03-12",
+   "texte_fr": "Les écoles qui forment les professeurs de lycée et de collège en dehors de Yaoundé : ENS de Bertoua, Maroua et Bambili, ENSET de Douala, Ebolowa, Bambili et Kumba.",
+   "texte_en": "The colleges that train secondary school teachers outside Yaoundé: ENS in Bertoua, Maroua and Bambili, ENSET in Douala, Ebolowa, Bambili and Kumba.",
+   "periode_fr": "Session 2026 : dossiers jusqu'à la mi-février, épreuves du 12 au 15 mars 2026",
+   "periode_en": "2026 session: files until mid-February, exams from 12 to 15 March 2026",
+   "annee_dates": 2026,
+   "lien": "https://education.minajobs.net/fr/concours/calendrier-2026-2027-des-concours-grandes-ecoles-et-etablissements-des",
+   "fiche": {
+    "cond": [
+     "Le diplôme demandé dépend du cycle et de la filière. Lisez l'arrêté de l'école visée.",
+     "The diploma required depends on the cycle and subject. Read the order for the college you are aiming for."
+    ],
+    "dates": [
+     "Session 2026 : dossiers jusqu'aux 12 et 13 février, avec des reports dans plusieurs écoles, puis épreuves du 12 au 15 mars. Les arrêtés avaient été signés le 13 janvier.",
+     "2026 session: files until 12 and 13 February, extended at several colleges, then exams from 12 to 15 March. The orders had been signed on 13 January."
+    ],
+    "places": [
+     "Fixées école par école dans les arrêtés.",
+     "Set college by college in the orders."
+    ],
+    "prep": [
+     "Préparez acte de naissance, diplôme et certificat médical dès janvier : en 2026, il n'y a eu qu'un mois entre la signature et la clôture.",
+     "Get your birth certificate, diploma and medical certificate ready in January: in 2026 there was only a month between signing and closing."
+    ],
+    "apres": [
+     "Professeur de l'enseignement secondaire général ou technique.",
+     "Teacher in general or technical secondary schools."
+    ],
+    "savoir": [
+     "Les dates de 2027 ne sont pas encore publiées. L'ENS de Yaoundé a sa propre fiche.",
+     "The 2027 dates are not out yet. ENS Yaoundé has its own entry."
+    ],
+    "voies": [
+     {
+      "n": [
+       "Calendrier 2026 par école",
+       "2026 calendar by college"
+      ],
+      "r": [
+       [
+        "ENS",
+        "ENS",
+        "Bertoua 12 et 13 mars, Maroua 13 et 14 mars, Bambili 13 et 14 mars.",
+        "Bertoua 12 and 13 March, Maroua 13 and 14 March, Bambili 13 and 14 March."
+       ],
+       [
+        "ENSET",
+        "ENSET",
+        "Ebolowa et Bambili 12 et 13 mars, Douala et Kumba 14 et 15 mars.",
+        "Ebolowa and Bambili 12 and 13 March, Douala and Kumba 14 and 15 March."
+       ]
+      ]
+     }
+    ],
+    "src": [
+     [
+      "Calendrier officiel des concours 2026-2027 (décision du 17 février 2026)",
+      "https://education.minajobs.net/fr/concours/calendrier-2026-2027-des-concours-grandes-ecoles-et-etablissements-des"
      ]
     ],
     "le": "2026-12-28"
