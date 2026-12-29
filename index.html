@@ -4215,7 +4215,7 @@ const DEEP = {
  "Université Senghor": "https://usenghor-francophonie.org/en/formations/masters/20-appels-a-candidature-pour-les-masters-des-campus-senghor-septembre-2026"
 };
 [...EMPLOIS, ...CONCOURS, ...BOURSES].forEach(x => { const k = Array.isArray(x.n) ? x.n[0] : x.n; if (DEEP[k]) x.u = DEEP[k]; });
-const AIMSB = BOURSES.find(b => b.n === 'AIMS'); if (AIMSB) { AIMSB.u2 = [["Les 4 centres et leurs liens","All 4 centres and their links"], "#ecoles"]; }
+const AIMSB = BOURSES.find(b => b.n === 'AIMS'); if (AIMSB) { AIMSB.u2 = [["Les centres et leurs liens","Centres and their links"], "#ecoles"]; }
 
 /* ===== Compléments inspirés des grands sites (décembre 2026) ===== */
 /* Adresse du site : celle de la page une fois hébergée, sinon la version de démonstration. */
