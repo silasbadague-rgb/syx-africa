@@ -8,6 +8,7 @@
 //  equipe        donner, modifier ou retirer un accès à des rubriques
 //  consultant    confier une mission à un consultant, lui répondre, lui proposer un rendez-vous (voir equipe/_consultant.js)
 //  bureau        confier une tâche ou un cahier des charges à un membre, répondre à ses rapports (voir equipe/_bureau.js)
+//  fil           discussions, calendrier, documents et annuaire de l'équipe et des ambassadeurs (voir equipe/_fil.js)
 //  proposition   publier ou refuser une proposition de modification
 //  signalement   clore un signalement d'offre (traité : l'offre a été corrigée ou retirée ; classé : sans suite)
 //  avis_site     publier l'avis d'un visiteur dans les témoignages (seulement avec son accord), le garder sans le publier, ou l'effacer
@@ -19,6 +20,7 @@ import {json, ensure, adminCheck, readBody, now, clean, randCode, sendMail, rubr
 import {lettre} from '../_mail.js';
 import {actionFondateur} from '../equipe/_consultant.js';
 import {bureauFondateur} from '../equipe/_bureau.js';
+import {actionFil, FONDATEUR} from '../equipe/_fil.js';
 
 // Rubriques où le fondateur peut publier une opportunité proposée par un visiteur
 const RUB_OPP = ['bourses', 'offres', 'concours', 'formations', 'evenements'];
@@ -267,6 +269,7 @@ export async function onRequestPost({request, env}) {
     }
     case 'consultant': return actionFondateur({env, b, compte, ecrire, J});
     case 'bureau': return bureauFondateur({env, b, compte, ecrire, J});
+    case 'fil': return actionFil({env, moi: FONDATEUR, droits: {groupes: {}, equipe: true}, b, ecrire, prevenir: async () => {}});
     case 'proposition': {
       const p = await DB.prepare('SELECT * FROM propositions WHERE id = ?').bind(b.id).first();
       if (!p || p.statut !== 'en_attente') return json({erreur: 'introuvable'}, 404);

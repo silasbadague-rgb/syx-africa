@@ -309,10 +309,12 @@ table.kv td:first-child{color:var(--soft);font-size:13px;width:34%;vertical-alig
 @media (max-width:860px){.ctabs{flex-wrap:nowrap;overflow-x:auto;margin-right:-14px;padding-right:14px;scrollbar-width:none}.ctabs button{white-space:nowrap;flex:none}.ch .btn.gold{width:100%}.it{flex-wrap:wrap}.ctabs~#c-vue .it .itx{flex:1 1 100%}.cact .btn{flex:1 1 45%}}
 </style>
 <link rel="stylesheet" href="bureau.css">
+<link rel="stylesheet" href="commun.css">
 <script>try { if (localStorage.getItem('syx-espace-theme') === 'sombre') document.documentElement.classList.add('sombre'); } catch (e) {}</script>
 <script src="attestation-equipe.js" defer></script>
 <script src="consultant.js" defer></script>
 <script src="document.js" defer></script>
+<script src="commun.js" defer></script>
 <script src="bureau.js" defer></script>
 <script src="partage.js" defer></script>
 <script src="connexion.js"></script>
@@ -408,7 +410,7 @@ let ME = null, TAB = location.hash.slice(1) || '', STATE = 'load';
 async function load() {
   if (document.readyState === 'loading') await new Promise(ok => document.addEventListener('DOMContentLoaded', ok, {once: true})); // les fichiers de l'espace d'abord
   const r = await api('compte/moi');
-  if (r.s === 200) { ME = r.j; STATE = 'in'; if (aBureau() && window.SYXBureau) await SYXBureau.charger(); try { localStorage.setItem('syx-deja', '1'); } catch (e) {} render(); syncPull().then(() => { const f = document.activeElement; if (STATE === 'in' && !(f && /INPUT|TEXTAREA|SELECT/.test(f.tagName)) && ['accueil', 'favoris', 'candidatures', 'pour-vous', 'alertes'].includes(TAB)) refresh(); }); return; }
+  if (r.s === 200) { ME = r.j; STATE = 'in'; if (_commun) _commun.vider(); if (aBureau() && window.SYXBureau) await SYXBureau.charger(); try { localStorage.setItem('syx-deja', '1'); } catch (e) {} render(); syncPull().then(() => { const f = document.activeElement; if (STATE === 'in' && !(f && /INPUT|TEXTAREA|SELECT/.test(f.tagName)) && ['accueil', 'favoris', 'candidatures', 'pour-vous', 'alertes'].includes(TAB)) refresh(); }); return; }
   else if (r.s === 401) { ME = null; STATE = 'out'; }
   else { STATE = 'closed'; }
   render();
@@ -478,6 +480,8 @@ const IC = {
   plus: 'M12 5v14M5 12h14',
   cert: 'M6 3h8l4 4v6M6 3v18h6M9 9h6M9 13h4M17 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
   arrow: 'M5 12h14M13 6l6 6-6 6',
+  bulle: 'M4 5h16v11H9l-5 4z',
+  cible: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16.5a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zM12 12h.01',
   x: 'M6 6l12 12M18 6L6 18',
   tasks: 'M4 6l2 2 3-4M4 14l2 2 3-4M12 7h8M12 15h8M4 20h16',
   note: 'M5 3h14v12l-6 6H5zM19 15h-6v6M9 8h6M9 12h4',
@@ -571,19 +575,27 @@ const NAV = () => {
     ['profil', 'user', t('Mon profil', 'My profile')],
     ['ambassadeur', 'award', t('Ambassadeur', 'Ambassador')]
   ];
+  if (!aBureau() && (ME.fil || []).length) L.push(['discussions', 'bulle', t('Discussions', 'Discussions'), nbFil()]);
   if ((ME.attestations_equipe || []).length || (ME.cartes_equipe || []).length) L.push(['attestation', 'cert', t('Mes documents', 'My documents')]);
   if (ME.equipe && ME.equipe.rubriques.length && !aBureau()) L.push(['equipe', 'edit', t('Mettre à jour le site', 'Update the site')]);
   L.push(['parametres', 'gear', t('Paramètres', 'Settings')]);
   return L;
 };
 const aBureau = () => !!ME.equipe && !!(ME.equipe.poste || ME.equipe.taches.length);
+const nbFil = () => (ME.fil || []).reduce((n, g) => n + g.nouveaux, 0);
 /* L'espace de travail des membres de l'équipe (voir bureau.js) */
 const bureauNav = () => { if (!aBureau()) return []; const n = window.SYXBureau ? SYXBureau.compteurs() : {};
-  return [['-', t('Mon travail', 'My work')], ...(ME.equipe.taches.length ? [['poste', 'team', t('Mon poste', 'My role')]] : []), ['taches', 'tasks', t('Tâches', 'Tasks'), n.taches], ['notes', 'note', t('Notes', 'Notes')], ['rapports', 'doc', t('Rapports', 'Reports'), n.rapports], ['cahier', 'book', t('Cahier des charges', 'Specifications'), n.cahier],
-    ...(ME.equipe.rubriques.length ? [['equipe', 'edit', t('Mettre à jour le site', 'Update the site')]] : []), ['-', t('Mes opportunités', 'My opportunities')]]; };
+  return [['-', t('Mon travail', 'My work')], ...(ME.equipe.taches.length ? [['poste', 'team', t('Mon poste', 'My role')]] : []), ['taches', 'tasks', t('Tâches', 'Tasks'), n.taches], ['objectifs', 'cible', t('Objectifs', 'Goals')], ['notes', 'note', t('Notes', 'Notes')], ['rapports', 'doc', t('Rapports', 'Reports'), n.rapports], ['cahier', 'book', t('Cahier des charges', 'Specifications'), n.cahier],
+    ...(ME.equipe.rubriques.length ? [['equipe', 'edit', t('Mettre à jour le site', 'Update the site')]] : []),
+    ['-', t('L’équipe', 'The team')], ...((ME.fil || []).length ? [['discussions', 'bulle', t('Discussions', 'Discussions'), nbFil()]] : []), ['calendrier', 'cal', t('Calendrier', 'Calendar')], ['annuaire', 'team', t('Annuaire et documents', 'Directory and documents')], ['-', t('Mes opportunités', 'My opportunities')]]; };
+/* Discussions, calendrier, annuaire et documents : le code est dans commun.js, partagé avec l'espace du fondateur */
+let _commun = null;
+const commun = () => _commun || (_commun = SYXCommun({t, esc, api: b => api('equipe/fil', b), poste: k => tacheL(k) && ({contenus: t('Responsable contenus', 'Content manager'), communication: t('Chargé de communication', 'Communications officer'), community: 'Community manager', partenariats: t('Responsable partenariats', 'Partnerships manager'), ambassadeurs: t('Coordinateur des ambassadeurs', 'Ambassador coordinator'), moderation: t('Modérateur des offres', 'Offer moderator'), consultant: 'Consultant'})[k] || k,
+  taches: () => window.SYXBureau ? SYXBureau.echeances() : [], lu: g => { const x = (ME.fil || []).find(z => z.cle === g); if (x) x.nouveaux = 0; document.querySelectorAll('[data-go="discussions"] em').forEach(e => { const n = nbFil(); if (n) e.textContent = n; else e.remove(); }); }}));
+const paneCommun = (quoi, titre, sous) => { $('#pane').innerHTML = head(titre, sous) + '<div id="cm"></div>'; quoi($('#cm')); };
 const OLD = {compte: 'profil'};
 const initials = c => ((c.prenom || '?')[0] + ((c.nom || '')[0] || '')).toUpperCase();
-const TON = {'pour-vous': 'ciel', favoris: 'or', candidatures: 'lilas', alertes: 'rose', profil: 'ciel', ambassadeur: 'menthe', poste: 'ciel', taches: 'menthe', notes: 'or', rapports: 'lilas', cahier: 'terre', attestation: 'or', equipe: 'ciel', parametres: 'gris'};
+const TON = {discussions: 'rose', calendrier: 'ciel', annuaire: 'menthe', objectifs: 'or', 'pour-vous': 'ciel', favoris: 'or', candidatures: 'lilas', alertes: 'rose', profil: 'ciel', ambassadeur: 'menthe', poste: 'ciel', taches: 'menthe', notes: 'or', rapports: 'lilas', cahier: 'terre', attestation: 'or', equipe: 'ciel', parametres: 'gris'};
 const head = (title, sub, act = '') => `<div class="phead ph-${TON[TAB] || 'ciel'}"><i class="phm" aria-hidden="true"></i><div><h1>${title}</h1>${sub ? `<p class="muted">${sub}</p>` : ''}</div>${act ? `<div class="pact">${act}</div>` : ''}</div>`;
 const go = k => { if (window.SYXBureau) SYXBureau.quitter(); TAB = k; history.replaceState(null, '', '#' + k); render(); window.scrollTo(0, 0); };
 
@@ -607,7 +619,7 @@ function render() {
   const nav = NAV(); if (!nav.some(x => x[0] === TAB)) TAB = 'accueil';
   const c = ME.compte;
   const item = ([k, ic, l, n]) => k === '-' ? (ic && aBureau() ? `<h6>${ic}</h6>` : '<hr>') : `<button type="button" data-go="${k}" class="${k === TAB ? 'on' : ''}" ${k === TAB ? 'aria-current="page"' : ''}>${ico(ic)}<span>${l}</span>${n ? `<em class="${n === '!' ? 'dot' : ''}">${n === '!' ? '' : n}</em>` : ''}</button>`;
-  const MOB = aBureau() ? ['accueil', ...(ME.equipe.taches.length ? ['poste'] : ['notes']), 'taches', 'rapports'] : ['accueil', 'pour-vous', 'favoris', 'candidatures'];
+  const MOB = aBureau() ? ['accueil', 'taches', ...((ME.fil || []).length ? ['discussions'] : ['notes']), 'rapports'] : ['accueil', 'pour-vous', 'favoris', 'candidatures'];
   $('#app').innerHTML = `<div class="shell">
     <aside class="side"><div class="me"><i class="av">${esc(initials(c))}</i><div><b>${esc(c.prenom)} ${esc(c.nom || '')}</b><span>${esc(cat(c.categorie))}</span></div></div>
       <nav>${nav.map(item).join('')}</nav>
@@ -622,7 +634,11 @@ function render() {
   $('#more').onclick = () => menuTel($('#sheet').classList.contains('hide'));
   $('#mx').onclick = () => { menuTel(false); $('#more').focus(); };
   $('#sheet').onclick = e => { if (e.target.id === 'sheet') menuTel(false); };
-  ({accueil: paneAccueil, 'pour-vous': panePourVous, favoris: paneFavoris, candidatures: paneCand, alertes: paneAlertes, profil: paneProfil, ambassadeur: paneAmbWrap, poste: panePoste, taches: () => SYXBureau.taches(), notes: () => SYXBureau.notes(), rapports: () => SYXBureau.documents('rapport'), cahier: () => SYXBureau.documents('cahier'), attestation: paneAttestation, equipe: paneEquipe, parametres: paneParam})[TAB]();
+  ({accueil: paneAccueil, 'pour-vous': panePourVous, favoris: paneFavoris, candidatures: paneCand, alertes: paneAlertes, profil: paneProfil, ambassadeur: paneAmbWrap, poste: panePoste, taches: () => SYXBureau.taches(), notes: () => SYXBureau.notes(), objectifs: () => SYXBureau.objectifs(),
+    discussions: () => paneCommun(el => commun().discussions(el, ME.fil), t('Discussions', 'Discussions'), ME.fil.some(g => g.cle === 'equipe') ? t('Échangez avec l’équipe, posez une question, signalez un souci.', 'Talk with the team, ask a question, report an issue.') : t('Échangez avec les autres ambassadeurs de SYX Africa.', 'Talk with the other SYX Africa ambassadors.')),
+    calendrier: () => paneCommun(el => commun().calendrier(el), t('Calendrier', 'Calendar'), t('Les réunions, les dates limites et les absences de l’équipe.', 'The team’s meetings, deadlines and absences.')),
+    annuaire: () => paneCommun(el => commun().equipe(el), t('Annuaire et documents', 'Directory and documents'), t('Qui fait quoi, les documents utiles et nos engagements.', 'Who does what, useful documents and our commitments.')),
+     rapports: () => SYXBureau.documents('rapport'), cahier: () => SYXBureau.documents('cahier'), attestation: paneAttestation, equipe: paneEquipe, parametres: paneParam})[TAB]();
   // Les clics sur les liens internes (data-go) restent dans l'espace
   $('#pane').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b && $('#pane').contains(b)) { e.preventDefault(); go(b.dataset.go); } });
 }

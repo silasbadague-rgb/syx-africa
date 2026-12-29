@@ -632,6 +632,9 @@ html.dark .nav a.on{background:#18243d}
 <script src="consultants.js" defer></script>
 <script src="../espace/document.js" defer></script>
 <script src="bureau.js" defer></script>
+<link rel="stylesheet" href="../espace/commun.css">
+<script src="../espace/commun.js" defer></script>
+<script src="equipe.js" defer></script>
 <script src="../espace/partage.js"></script>
 </head>
 <body>
@@ -864,11 +867,15 @@ const TABS = [
     ['comptes', 'Comptes', 'membres', 'Toutes les personnes et organisations inscrites.'],
     ['equipe', 'Équipe et accès', 'membres', 'Qui peut faire quoi sur le site.'],
     ['consultants', 'Consultants', 'membres', 'Vos consultants : missions, recommandations, rendez-vous et temps passé.'],
-    ['bureau', 'Rapports et tâches', 'membres', 'Les rapports et les cahiers des charges de votre équipe, et les tâches que vous confiez.'],
     ['attequipe', 'Attestations d\'équipe', 'membres', 'Les attestations de fonction de votre équipe.'],
     ['carteequipe', 'Cartes d\'équipe', 'membres', 'Les cartes de membre de votre équipe.'],
     ['attestations', 'Attestations ambassadeurs', 'membres', 'Les attestations délivrées aux ambassadeurs.'],
     ['regles', 'Règles du programme', 'ambassadeurs', 'Le barème et les niveaux du programme Ambassadeurs, tels qu\'ils sont publiés sur le site.']]],
+  ['discussions', 'Vie de l\'équipe', 'i-msg', [
+    ['discussions', 'Discussions', 'membres', 'Les échanges de l\'équipe et des ambassadeurs : vos annonces, leurs questions, leurs soucis.'],
+    ['bureau', 'Rapports et tâches', 'membres', 'Les rapports et les cahiers des charges de votre équipe, les tâches et les objectifs.'],
+    ['calendrier', 'Calendrier', 'membres', 'Les réunions, les dates limites et les absences de l\'équipe.'],
+    ['annuaire', 'Annuaire et documents', 'membres', 'Qui fait quoi, les documents partagés et l\'engagement de confidentialité.']]],
   ['revenus', 'Revenus', 'i-coin', [
     ['revenus', 'Vue d\'ensemble', 'revenus', 'L\'argent encaissé, les abonnés Premium et les sponsors, en un coup d\'œil.'],
     ['encaissements', 'Encaissements', 'revenus', 'Notez chaque encaissement ici : il apparaît dans les graphiques et dans le rapport du mois.'],
@@ -1318,7 +1325,8 @@ function drawMem() {
     ['avis', 'i-msg', (j.avis_site || []).filter(x => x.statut === 'nouveau').length, 'avis à lire', 'avis à lire'],
     ['mentors', 'i-users', partNew('mentor'), 'mentor à examiner', 'mentors à examiner'], ['temrecus', 'i-msg', partNew('temoignage'), 'témoignage à vérifier', 'témoignages à vérifier'], ['msgrecus', 'i-msg', partNew('message'), 'message à lire', 'messages à lire'], ['opportunites', 'i-star', partNew('opportunite'), 'opportunité proposée', 'opportunités proposées'], ['fichesecoles', 'i-edit', partNew('ecole'), 'fiche d\'école à vérifier', 'fiches d\'écoles à vérifier'],
     ['consultants', 'i-brief', typeof consultantsAttente === 'function' ? consultantsAttente() : 0, 'envoi de consultant à lire', 'envois de consultants à lire'],
-    ['bureau', 'i-files', typeof bureauAttente === 'function' ? bureauAttente() : 0, 'document de l\'équipe à lire', 'documents de l\'équipe à lire']];
+    ['bureau', 'i-files', typeof bureauAttente === 'function' ? bureauAttente() : 0, 'document de l\'équipe à lire', 'documents de l\'équipe à lire'],
+    ['discussions', 'i-msg', typeof filAttente === 'function' ? filAttente() : 0, 'nouvelle publication dans les discussions', 'nouvelles publications dans les discussions']];
   attente.forEach(([k, , n]) => navCntSet(k, n));
   const warn = [!j.reglages.email && 'Les e-mails ne partent pas encore : ajoutez BREVO_API_KEY et MAIL_FROM dans Cloudflare. Sans eux, personne ne peut recevoir de code de connexion.',
     !j.reglages.publication && 'La publication automatique n\'est pas encore branchée : ajoutez GITHUB_TOKEN dans Cloudflare pour publier les propositions de l\'équipe en un clic.',
@@ -1327,7 +1335,7 @@ function drawMem() {
     <div class="akpis"><div class="card hl"><b>${nf(T.comptes || 0)}</b><span>comptes créés</span></div><div class="card"><b>${nf(T.nouveaux_7j || 0)}</b><span>nouveaux cette semaine</span></div><div class="card"><b>${nf(T.actifs_30j || 0)}</b><span>venus ces 30 jours</span></div><div class="card"><b>${nf(T.parraines || 0)}</b><span>inscrits par un ambassadeur</span></div><div class="card"><b>${nf(ambs.filter(a => a.statut === 'accepte').length)}</b><span>ambassadeurs actifs</span></div></div>
     <div class="jt" style="margin-top:14px">${attente.map(([k, ic, n, one, many]) => `<a href="${adresse(VUES[k])}" class="${n ? 'on' : ''}"><span class="ic">${ico(ic)}</span><b>${nf(n)}</b><span>${n === 1 ? one : many}</span></a>`).join('')}</div>`; };
   $('#mem').innerHTML = '<div id="mpane"></div>';
-  ({membres: accueil, candidatures: () => mCand(cand), classement: () => mAmb(ambs), propositions: () => mProps(j.propositions), contributions: () => mContr(j.contributions), signalements: mSig, avis: mAvis, mentors: mMentors, temrecus: mTemRecus, msgrecus: mMsgRecus, opportunites: mOppor, fichesecoles: mFichesEc, equipe: mEquipe, consultants: () => mConsultants(), bureau: () => mBureau(), comptes: mComptes, attequipe: mAttEq, carteequipe: mCarteEq, attestations: mAtt})[MTAB]();
+  ({membres: accueil, candidatures: () => mCand(cand), classement: () => mAmb(ambs), propositions: () => mProps(j.propositions), contributions: () => mContr(j.contributions), signalements: mSig, avis: mAvis, mentors: mMentors, temrecus: mTemRecus, msgrecus: mMsgRecus, opportunites: mOppor, fichesecoles: mFichesEc, equipe: mEquipe, consultants: () => mConsultants(), bureau: () => mBureau(), discussions: () => mDiscussions(), calendrier: () => mVie('calendrier'), annuaire: () => mVie('equipe'), comptes: mComptes, attequipe: mAttEq, carteequipe: mCarteEq, attestations: mAtt})[MTAB]();
 }
 /* Seule la sous-rubrique choisie est dessinée dans « Membres et équipe » */
 surVue = v => { if (v.sections[0] === 'membres' && v.cle !== MTAB) { MTAB = v.cle; if (MEM) drawMem(); } };
