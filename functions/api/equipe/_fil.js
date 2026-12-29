@@ -9,6 +9,8 @@ import {json, now, clean, cleanLong, lienSur, logJ, siteUrl, tachesDe, POSTES, s
 import {lettre} from '../_mail.js';
 
 export const GROUPES = ['equipe', 'ambassadeurs'];
+// Réactions : une seule par personne sur chaque publication ou réponse (une réponse est notée avec son numéro en négatif). 0 = le fondateur
+export const REACTIONS = ['merci', 'pouce', 'rire', 'bravo', 'feu', 'oh', 'triste', 'prie'];
 const GENRES = ['message', 'annonce', 'souci', 'idee'], PAR_PAGE = 15, MAX_MAILS = 40;
 export const FONDATEUR = {id: null, fondateur: true};
 const jour = v => { const s = String(v || ''); return /^\d{4}-\d{2}-\d{2}$/.test(s) && !isNaN(Date.parse(s)) ? s : null; };
@@ -53,6 +55,12 @@ export const actionFil = async ({env, moi, droits, b, prevenir, ecrire}) => {
   const G = g => F ? {anime: true} : droits.groupes[g] || null, equipe = F || droits.equipe, animeEquipe = F || !!(droits.groupes.equipe && droits.groupes.equipe.anime);
   const qui = F ? 'Fondateur' : moi.prenom || 'Membre', J = (a, d) => logJ(env, qui, a, d);
   const post = async id => { const p = Number.isInteger(id) ? await DB.prepare('SELECT * FROM fil WHERE id = ?').bind(id).first() : null; return p && G(p.groupe) ? p : null; };
+  const moiId = F ? 0 : moi.id;
+  /* {numéro: {t: {rire: 3}, m: 'rire'}} : le total de chaque réaction, et celle de la personne */
+  const reactions = async ids => { const out = {}; if (!ids.length) return out;
+    (await DB.prepare(`SELECT fil_id, quoi, COUNT(*) AS n, MAX(compte_id = ?) AS mienne FROM fil_marques WHERE quoi != 'lu' AND fil_id IN (${ids.map(Number).join(',')}) GROUP BY fil_id, quoi`).bind(moiId).all()).results.forEach(z => { const x = out[z.fil_id] = out[z.fil_id] || {t: {}, m: ''}; x.t[z.quoi] = z.n; if (z.mienne) x.m = z.quoi; }); return out; };
+  // Un élément du bureau dont on peut parler avec le fondateur : jamais une note, un brouillon ni une tâche personnelle
+  const duBureau = async id => { const x = Number.isInteger(id) ? await DB.prepare('SELECT * FROM bureau WHERE id = ?').bind(id).first() : null; return x && (x.par === 'fondateur' || x.genre === 'objectif' || (['rapport', 'cahier'].includes(x.genre) && x.statut !== 'brouillon')) && (F || (droits.equipe && x.compte_id === moi.id)) ? x : null; };
   const aMoi = x => F ? x.compte_id == null : x.compte_id === moi.id;
 
   switch (op) {
@@ -64,16 +72,16 @@ export const actionFil = async ({env, moi, droits, b, prevenir, ecrire}) => {
       if (avant) ou.push(`p.epingle = 0 AND p.id < ${avant}`);
       const L = (await DB.prepare(`SELECT p.*, c.prenom, c.nom, e.poste,
           (SELECT COUNT(*) FROM fil_reponses r WHERE r.cible = 'fil' AND r.cible_id = p.id) AS reponses,
-          (SELECT COUNT(*) FROM fil_marques k WHERE k.fil_id = p.id AND k.quoi = 'merci') AS mercis,
           (SELECT COUNT(*) FROM fil_marques k WHERE k.fil_id = p.id AND k.quoi = 'lu') AS lus,
-          (SELECT GROUP_CONCAT(k.quoi) FROM fil_marques k WHERE k.fil_id = p.id AND k.compte_id = ?1) AS miennes
+          EXISTS (SELECT 1 FROM fil_marques k WHERE k.fil_id = p.id AND k.quoi = 'lu' AND k.compte_id = ?1) AS lu
         FROM fil p LEFT JOIN comptes c ON c.id = p.compte_id LEFT JOIN equipe e ON e.compte_id = p.compte_id
-        WHERE ${ou.join(' AND ')} ORDER BY p.epingle DESC, p.id DESC LIMIT ${PAR_PAGE + 1}`).bind(F ? 0 : moi.id, g).all()).results;
+        WHERE ${ou.join(' AND ')} ORDER BY p.epingle DESC, p.id DESC LIMIT ${PAR_PAGE + 1}`).bind(moiId, g).all()).results;
       const suite = L.length > PAR_PAGE; if (suite) L.pop();
       if (!avant && !v) { if (F) await DB.prepare("INSERT INTO reglages (cle, valeur) VALUES (?1, ?2) ON CONFLICT (cle) DO UPDATE SET valeur = ?2").bind('fil_vu_' + g, String(t)).run(); else await DB.prepare("INSERT INTO fil_membres (groupe, compte_id, acces, anime, vu_le) VALUES (?1, ?2, '', 0, ?3) ON CONFLICT (groupe, compte_id) DO UPDATE SET vu_le = ?3").bind(g, moi.id, t).run(); }
       const nb = await DB.prepare("SELECT SUM(genre = 'souci' AND statut = 'ouvert') AS soucis, SUM(signale) AS signales FROM fil WHERE groupe = ?").bind(g).first();
+      const RX = await reactions(L.map(p => p.id));
       return ok({suite: suite ? L[L.length - 1].id : null, soucis: nb.soucis || 0, signales: G(g).anime ? nb.signales || 0 : 0, anime: G(g).anime,
-        posts: L.map(p => { const M = String(p.miennes || '').split(','); return {id: p.id, genre: p.genre, statut: p.statut, epingle: !!p.epingle, ferme: !!p.ferme, titre: p.titre, texte: p.texte, cree_le: p.cree_le, modifie: p.maj > p.cree_le, reponses: p.reponses, mercis: p.mercis, lus: G(g).anime ? p.lus : undefined, merci: M.includes('merci'), lu: M.includes('lu'), moi: aMoi(p), signale: G(g).anime && !!p.signale, auteur: auteur(p, g)}; })});
+        posts: L.map(p => ({id: p.id, genre: p.genre, statut: p.statut, epingle: !!p.epingle, ferme: !!p.ferme, titre: p.titre, texte: p.texte, cree_le: p.cree_le, modifie: p.maj > p.cree_le, reponses: p.reponses, rx: RX[p.id] || {t: {}, m: ''}, lus: G(g).anime ? p.lus : undefined, lu: !!p.lu, moi: aMoi(p), signale: G(g).anime && !!p.signale, auteur: auteur(p, g)}))});
     }
     /* Écrire ou corriger sa publication */
     case 'publier': {
@@ -99,14 +107,22 @@ export const actionFil = async ({env, moi, droits, b, prevenir, ecrire}) => {
       const x = await post(b.id); if (!x) return non('introuvable', 404);
       // L'animateur peut retirer la publication d'un membre, jamais celle du fondateur
       if (!aMoi(x) && !(G(x.groupe).anime && (F || x.compte_id != null))) return non('acces', 403);
-      await DB.batch([DB.prepare("DELETE FROM fil_reponses WHERE cible = 'fil' AND cible_id = ?").bind(x.id), DB.prepare('DELETE FROM fil_marques WHERE fil_id = ?').bind(x.id), DB.prepare('DELETE FROM fil WHERE id = ?').bind(x.id)]);
+      await DB.batch([DB.prepare("DELETE FROM fil_marques WHERE fil_id IN (SELECT -id FROM fil_reponses WHERE cible = 'fil' AND cible_id = ?)").bind(x.id), DB.prepare("DELETE FROM fil_reponses WHERE cible = 'fil' AND cible_id = ?").bind(x.id), DB.prepare('DELETE FROM fil_marques WHERE fil_id = ?').bind(x.id), DB.prepare('DELETE FROM fil WHERE id = ?').bind(x.id)]);
       if (!aMoi(x)) await J('Publication retirée', x.titre || x.texte.slice(0, 80)); return ok();
     }
-    /* Merci, J'ai lu, signaler ; épingler, fermer les réponses, souci réglé */
+    /* Réagir par un emoji : le même emoji une deuxième fois retire la réaction, un autre la remplace */
+    case 'reagir': {
+      let cle = null;
+      if (b.reponse) { const r = Number.isInteger(b.reponse) ? await DB.prepare('SELECT * FROM fil_reponses WHERE id = ?').bind(b.reponse).first() : null; if (r && (r.cible === 'fil' ? await post(r.cible_id) : await duBureau(r.cible_id))) cle = -r.id; }
+      else { const x = await post(b.id); if (x) cle = x.id; }
+      if (!cle) return non('introuvable', 404); if (b.champ && !REACTIONS.includes(b.champ)) return non('champs');
+      await DB.batch([DB.prepare("DELETE FROM fil_marques WHERE fil_id = ? AND compte_id = ? AND quoi != 'lu'").bind(cle, moiId), ...(b.champ ? [DB.prepare('INSERT OR IGNORE INTO fil_marques (fil_id, compte_id, quoi, cree_le) VALUES (?, ?, ?, ?)').bind(cle, moiId, b.champ, t)] : [])]);
+      return ok({rx: (await reactions([cle]))[cle] || {t: {}, m: ''}});
+    }
+    /* J'ai lu, signaler ; épingler, fermer les réponses, souci réglé */
     case 'marque': {
-      const x = await post(b.id); if (!x || F || !['merci', 'lu'].includes(b.champ)) return non('introuvable', 404);
-      if (b.champ === 'merci' && b.non === true) await DB.prepare("DELETE FROM fil_marques WHERE fil_id = ? AND compte_id = ? AND quoi = 'merci'").bind(x.id, moi.id).run();
-      else await DB.prepare('INSERT OR IGNORE INTO fil_marques (fil_id, compte_id, quoi, cree_le) VALUES (?, ?, ?, ?)').bind(x.id, moi.id, b.champ, t).run();
+      const x = await post(b.id); if (!x || F || b.champ !== 'lu') return non('introuvable', 404);
+      await DB.prepare('INSERT OR IGNORE INTO fil_marques (fil_id, compte_id, quoi, cree_le) VALUES (?, ?, ?, ?)').bind(x.id, moi.id, 'lu', t).run();
       return ok();
     }
     case 'signaler': {
@@ -131,14 +147,12 @@ export const actionFil = async ({env, moi, droits, b, prevenir, ecrire}) => {
       const c = b.cible === 'bureau' ? 'bureau' : 'fil', id = b.id; let x, g = null;
       if (c === 'fil') { x = await post(id); if (!x) return non('introuvable', 404); g = x.groupe; }
       else {
-        x = Number.isInteger(id) ? await DB.prepare('SELECT * FROM bureau WHERE id = ?').bind(id).first() : null;
-        const partage = x && (x.par === 'fondateur' || x.genre === 'objectif' || (['rapport', 'cahier'].includes(x.genre) && x.statut !== 'brouillon'));
-        if (!partage || !(F || (droits.equipe && x.compte_id === moi.id))) return non('introuvable', 404);
+        x = await duBureau(id); if (!x) return non('introuvable', 404);
       }
       if (op === 'effacer_reponse') {
         const r = Number.isInteger(b.reponse) ? await DB.prepare('SELECT * FROM fil_reponses WHERE id = ? AND cible = ? AND cible_id = ?').bind(b.reponse, c, x.id).first() : null;
         if (!r) return non('introuvable', 404); if (!aMoi(r) && !(c === 'fil' && G(g).anime && (F || r.compte_id != null))) return non('acces', 403);
-        await DB.prepare('DELETE FROM fil_reponses WHERE id = ?').bind(r.id).run();
+        await DB.batch([DB.prepare('DELETE FROM fil_marques WHERE fil_id = ?').bind(-r.id), DB.prepare('DELETE FROM fil_reponses WHERE id = ?').bind(r.id)]);
       }
       if (op === 'repondre') {
         const texte = cleanLong(b.texte, 3000); if (!texte) return non('champs');
@@ -151,8 +165,8 @@ export const actionFil = async ({env, moi, droits, b, prevenir, ecrire}) => {
           else { const m = await DB.prepare('SELECT * FROM comptes WHERE id = ?').bind(x.compte_id).first(), u = `${siteUrl(env)}/espace/#${h}`; if (m) await ecrire(m, {sujet: `Commentaire du fondateur : ${T}`, titre: 'Un commentaire du fondateur', blocs: [`À propos de « ${T} » :`, {avis: texte}, {bouton: ['Ouvrir mon espace', u]}]}, {sujet: `Comment from the founder: ${T}`, titre: 'A comment from the founder', blocs: [`About "${T}":`, {avis: texte}, {bouton: ['Open my space', u]}]}); }
         }
       }
-      const R = (await DB.prepare('SELECT r.*, c.prenom, c.nom, e.poste FROM fil_reponses r LEFT JOIN comptes c ON c.id = r.compte_id LEFT JOIN equipe e ON e.compte_id = r.compte_id WHERE r.cible = ? AND r.cible_id = ? ORDER BY r.id LIMIT 500').bind(c, x.id).all()).results;
-      return ok({reponses: R.map(r => ({id: r.id, texte: r.texte, cree_le: r.cree_le, moi: aMoi(r), auteur: auteur(r, g || 'equipe')}))});
+      const R = (await DB.prepare('SELECT r.*, c.prenom, c.nom, e.poste FROM fil_reponses r LEFT JOIN comptes c ON c.id = r.compte_id LEFT JOIN equipe e ON e.compte_id = r.compte_id WHERE r.cible = ? AND r.cible_id = ? ORDER BY r.id LIMIT 500').bind(c, x.id).all()).results, RX = await reactions(R.map(r => -r.id));
+      return ok({reponses: R.map(r => ({id: r.id, texte: r.texte, cree_le: r.cree_le, rx: RX[-r.id] || {t: {}, m: ''}, moi: aMoi(r), auteur: auteur(r, g || 'equipe')}))});
     }
 
     /* ----- La vie de l'équipe : réservée à l'équipe ----- */

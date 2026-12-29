@@ -297,6 +297,7 @@ export const effacerTraces = async (DB, c) => {
   for (const [sql, ...v] of [
     ['DELETE FROM espace_donnees WHERE compte_id = ?', c.id],
     ['DELETE FROM consultants WHERE compte_id = ?', c.id],
+    ["DELETE FROM fil_marques WHERE fil_id IN (SELECT -id FROM fil_reponses WHERE compte_id = ?1 OR (cible = 'fil' AND cible_id IN (SELECT id FROM fil WHERE compte_id = ?1)) OR (cible = 'bureau' AND cible_id IN (SELECT id FROM bureau WHERE compte_id = ?1)))", c.id],
     ["DELETE FROM fil_reponses WHERE cible = 'bureau' AND cible_id IN (SELECT id FROM bureau WHERE compte_id = ?)", c.id],
     ['DELETE FROM bureau WHERE compte_id = ?', c.id],
     ["DELETE FROM fil_reponses WHERE compte_id = ?1 OR (cible = 'fil' AND cible_id IN (SELECT id FROM fil WHERE compte_id = ?1))", c.id],
