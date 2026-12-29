@@ -222,6 +222,13 @@ fieldset{border:0;padding:0;margin:16px 0 0}legend{font-weight:600;font-size:14p
 .steps{margin-top:8px;border:1px solid var(--rule);border-radius:12px;padding:10px 12px;background:var(--tint)}
 .steps summary{display:flex;justify-content:space-between;color:var(--ink)!important;margin:0!important}
 .steps summary b{color:var(--gold-ink)}
+/* Même petite flèche partout où un bloc s'ouvre et se referme : à droite fermé, vers le bas ouvert */
+#pane summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:9px;width:fit-content;padding:4px 0}
+#pane summary::-webkit-details-marker{display:none}
+#pane summary::before{content:"";flex:none;width:6px;height:6px;margin:0 1px 0 2px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .2s}
+#pane details[open]>summary::before{transform:translateY(-2px) rotate(45deg)}
+#pane .steps summary{width:auto}#pane .steps summary span{flex:1}
+@media (prefers-reduced-motion:reduce){#pane summary::before{transition:none}}
 .ck{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px;font-size:13.5px}
 .ck label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}.ck input{margin-top:3px;accent-color:var(--green);width:16px;height:16px;flex:none}
 .ck input:checked+span{color:var(--soft);text-decoration:line-through}
@@ -278,7 +285,10 @@ fieldset{border:0;padding:0;margin:16px 0 0}legend{font-weight:600;font-size:14p
   .bnav em.dot{min-width:8px;width:8px;height:8px;padding:0;background:var(--rose)}
   .sheet{display:flex;position:fixed;inset:0;z-index:50;background:rgba(10,20,40,.45);align-items:flex-end}
   .sheet.hide{display:none!important}
-  .sheet>div{background:var(--card);width:100%;border-radius:20px 20px 0 0;padding:16px 14px calc(16px + env(safe-area-inset-bottom));max-height:85vh;overflow:auto;box-shadow:0 -10px 40px rgba(0,0,0,.2)}
+  .sheet>div{background:var(--card);width:100%;border-radius:20px 20px 0 0;padding:16px 14px calc(16px + env(safe-area-inset-bottom));max-height:85vh;overflow:auto;box-shadow:0 -10px 40px rgba(0,0,0,.2);box-sizing:border-box;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+  body.mopen{overflow:hidden}body.mopen .bnav{z-index:60}body.mopen #more em{display:none}
+  .sheet .me>div{flex:1;min-width:0}
+  .mx{flex:none;display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:50%;background:var(--tint);color:var(--ink);cursor:pointer}
 }
 @media (max-width:420px){.opps .oa .ob,.fav .oa .ob{padding:6px 10px}}
 .avb{border-top:1px solid var(--rule);margin-top:12px;padding-top:10px}
@@ -468,6 +478,7 @@ const IC = {
   plus: 'M12 5v14M5 12h14',
   cert: 'M6 3h8l4 4v6M6 3v18h6M9 9h6M9 13h4M17 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
   arrow: 'M5 12h14M13 6l6 6-6 6',
+  x: 'M6 6l12 12M18 6L6 18',
   tasks: 'M4 6l2 2 3-4M4 14l2 2 3-4M12 7h8M12 15h8M4 20h16',
   note: 'M5 3h14v12l-6 6H5zM19 15h-6v6M9 8h6M9 12h4',
   doc: 'M6 3h8l5 5v13H6zM14 3v5h5M9 13h7M9 17h5',
@@ -576,7 +587,16 @@ const TON = {'pour-vous': 'ciel', favoris: 'or', candidatures: 'lilas', alertes:
 const head = (title, sub, act = '') => `<div class="phead ph-${TON[TAB] || 'ciel'}"><i class="phm" aria-hidden="true"></i><div><h1>${title}</h1>${sub ? `<p class="muted">${sub}</p>` : ''}</div>${act ? `<div class="pact">${act}</div>` : ''}</div>`;
 const go = k => { if (window.SYXBureau) SYXBureau.quitter(); TAB = k; history.replaceState(null, '', '#' + k); render(); window.scrollTo(0, 0); };
 
+/* Menu du téléphone : le bouton « Menu » l'ouvre et le referme ; la croix, un appui à côté ou la touche Échap le referment aussi */
+const menuTel = on => {
+  $('#sheet').classList.toggle('hide', !on); document.body.classList.toggle('mopen', on);
+  const b = $('#more'); b.setAttribute('aria-expanded', on);
+  b.querySelector('path').setAttribute('d', IC[on ? 'x' : 'menu']); b.querySelector('span').textContent = on ? t('Fermer', 'Close') : t('Menu', 'Menu');
+};
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('mopen')) { menuTel(false); $('#more').focus(); } });
+
 function render() {
+  document.body.classList.remove('mopen');
   chrome();
   $('#out').classList.toggle('hide', STATE !== 'in');
   document.body.classList.toggle('in', STATE === 'in');
@@ -594,12 +614,14 @@ function render() {
       <button type="button" class="logout" id="out2">${ico('out')}<span>${t('Se déconnecter', 'Sign out')}</span></button></aside>
     <main class="main" id="pane"></main></div>
     <nav class="bnav">${nav.filter(x => MOB.includes(x[0])).map(([k, ic, l, n]) => `<button type="button" data-go="${k}" class="${k === TAB ? 'on' : ''}">${ico(ic, 22)}<span>${k === 'accueil' ? t('Accueil', 'Home') : k === 'favoris' ? t('Favoris', 'Saved') : k === 'candidatures' ? t('Candidatures', 'Applications') : l}</span>${n && n !== '!' ? `<em>${n}</em>` : ''}</button>`).join('')}
-      <button type="button" id="more" class="${MOB.includes(TAB) ? '' : 'on'}">${ico('menu', 22)}<span>${t('Menu', 'Menu')}</span>${alerte() ? '' : '<em class="dot"></em>'}</button></nav>
-    <div class="sheet hide" id="sheet"><div><div class="me"><i class="av">${esc(initials(c))}</i><div><b>${esc(c.prenom)} ${esc(c.nom || '')}</b><span>${esc(c.email)}</span></div></div><nav>${nav.map(item).join('')}</nav><button type="button" class="logout" id="out3">${ico('out')}<span>${t('Se déconnecter', 'Sign out')}</span></button></div></div>`;
+      <button type="button" id="more" aria-expanded="false" aria-controls="sheet" class="${MOB.includes(TAB) ? '' : 'on'}">${ico('menu', 22)}<span>${t('Menu', 'Menu')}</span>${alerte() ? '' : '<em class="dot"></em>'}</button></nav>
+    <div class="sheet hide" id="sheet"><div><div class="me"><i class="av">${esc(initials(c))}</i><div><b>${esc(c.prenom)} ${esc(c.nom || '')}</b><span>${esc(c.email)}</span></div><button type="button" class="mx" id="mx" aria-label="${t('Fermer le menu', 'Close the menu')}">${ico('x')}</button></div><nav>${nav.map(item).join('')}</nav><button type="button" class="logout" id="out3">${ico('out')}<span>${t('Se déconnecter', 'Sign out')}</span></button></div></div>`;
   document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => go(b.dataset.go));
   $('#out2').onclick = $('#out3').onclick = () => $('#out').click();
-  $('#more').onclick = () => $('#sheet').classList.remove('hide');
-  $('#sheet').onclick = e => { if (e.target.id === 'sheet') $('#sheet').classList.add('hide'); };
+  menuTel(false);
+  $('#more').onclick = () => menuTel($('#sheet').classList.contains('hide'));
+  $('#mx').onclick = () => { menuTel(false); $('#more').focus(); };
+  $('#sheet').onclick = e => { if (e.target.id === 'sheet') menuTel(false); };
   ({accueil: paneAccueil, 'pour-vous': panePourVous, favoris: paneFavoris, candidatures: paneCand, alertes: paneAlertes, profil: paneProfil, ambassadeur: paneAmbWrap, poste: panePoste, taches: () => SYXBureau.taches(), notes: () => SYXBureau.notes(), rapports: () => SYXBureau.documents('rapport'), cahier: () => SYXBureau.documents('cahier'), attestation: paneAttestation, equipe: paneEquipe, parametres: paneParam})[TAB]();
   // Les clics sur les liens internes (data-go) restent dans l'espace
   $('#pane').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b && $('#pane').contains(b)) { e.preventDefault(); go(b.dataset.go); } });
