@@ -3,7 +3,7 @@
 // contributions et propositions à valider, attestations, équipe.
 
 import {ensureOrg} from '../organisation/_org.js';
-import {json, adminCheck, now, ambRules, FILLEULS_SQL, PENDING_SQL, summarize, canMail, canPublish, tachesDe, TACHES_PERSO, POSTES, MAX_CONSULTANTS} from '../_base.js';
+import {json, adminCheck, now, ambRules, FILLEULS_SQL, PENDING_SQL, summarize, canMail, canPublish, expediteur, ADR_FONDATEUR, CONTACT, tachesDe, TACHES_PERSO, POSTES, MAX_CONSULTANTS} from '../_base.js';
 import {tousElements} from '../equipe/_consultant.js';
 import {tousBureau, POUR_FONDATEUR} from '../equipe/_bureau.js';
 
@@ -32,7 +32,7 @@ export async function onRequestGet({request, env}) {
     // Avis des visiteurs sur le site
     DB.prepare("SELECT id, prenom, pays, texte, langue, accord, statut, cree_le, decide_le FROM avis_site ORDER BY (statut = 'nouveau') DESC, cree_le DESC LIMIT 200"),
     // Page Participer : mentors, témoignages, opportunités proposées
-    DB.prepare("SELECT id, type, donnees, email, telephone, langue, statut, message, cree_le, decide_le FROM participations ORDER BY (statut = 'nouveau') DESC, cree_le DESC LIMIT 500"),
+    DB.prepare("SELECT id, type, donnees, email, telephone, langue, statut, message, repondu_par, repondu_via, cree_le, decide_le FROM participations ORDER BY (statut = 'nouveau') DESC, cree_le DESC LIMIT 500"),
     // Espace des consultants : missions, recommandations, temps, rendez-vous, documents, messages
     DB.prepare('SELECT k.*, c.prenom, c.nom FROM consultants k JOIN comptes c ON c.id = k.compte_id ORDER BY k.cree_le DESC LIMIT 4000'),
     // Bureau de l'équipe : ce que les membres envoient et ce que le fondateur leur confie, jamais leurs notes ni leurs brouillons. Le texte des documents se lit à l'ouverture (action bureau, op lire)
@@ -56,7 +56,8 @@ export async function onRequestGet({request, env}) {
     }
     ambassadeurs.push(x);
   }
-  return json({etat: 'ok', reglages: {email: canMail(env), expediteur: env.MAIL_FROM || '', publication: canPublish(env), admin_email: !!env.ADMIN_EMAIL},
+  const [exp, expEq] = [await expediteur(env, ADR_FONDATEUR), await expediteur(env, CONTACT)];
+  return json({etat: 'ok', reglages: {email: canMail(env), expediteur: exp.adresse, expediteur_fondateur: exp.confirmee, expediteur_equipe: expEq.adresse, retour: exp.repondreA, publication: canPublish(env), admin_email: !!env.ADMIN_EMAIL},
     total: tot.results[0] || {}, categories: cats.results, pays: pays.results, comptes: recents.results, ambassadeurs,
     contributions: contribs.results, attestations: atts.results, attestations_equipe: atteq.results, cartes_equipe: carteq.results, niveaux: rules.niveaux || [],
     equipe: equipe.results.map(e => ({...e, rubriques: JSON.parse(e.rubriques || '[]'), taches: tachesDe(e)})), propositions: props.results,

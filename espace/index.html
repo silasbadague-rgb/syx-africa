@@ -596,7 +596,7 @@ const bureauNav = () => { if (!aBureau()) return []; const n = window.SYXBureau 
     ['-', t('L’équipe', 'The team')], ...((ME.fil || []).length ? [['discussions', 'bulle', t('Discussions', 'Discussions'), nbFil()], ['messages', 'envoi', t('Messages', 'Messages'), ME.courrier || 0]] : []), ['calendrier', 'cal', t('Calendrier', 'Calendar')], ['annuaire', 'team', t('Annuaire et documents', 'Directory and documents')], ['-', t('Mes opportunités', 'My opportunities')]]; };
 /* Discussions, calendrier, annuaire et documents : le code est dans commun.js, partagé avec l'espace du fondateur */
 let _commun = null;
-const commun = () => _commun || (_commun = SYXCommun({t, esc, api: b => api('equipe/fil', b), poste: k => tacheL(k) && ({contenus: t('Responsable contenus', 'Content manager'), communication: t('Chargé de communication', 'Communications officer'), community: 'Community manager', partenariats: t('Responsable partenariats', 'Partnerships manager'), ambassadeurs: t('Coordinateur des ambassadeurs', 'Ambassador coordinator'), moderation: t('Modérateur des offres', 'Offer moderator'), consultant: 'Consultant'})[k] || k,
+const commun = () => _commun || (_commun = SYXCommun({t, esc, api: b => api('equipe/fil', b), poste: k => tacheL(k) && ({contenus: t('Responsable contenus', 'Content manager'), communication: t('Chargé de communication', 'Communications officer'), community: 'Community manager', partenariats: t('Responsable partenariats', 'Partnerships manager'), ambassadeurs: t('Coordinateur des ambassadeurs', 'Ambassador coordinator'), moderation: t('Modérateur des offres', 'Offer moderator'), messages: t('Réponses aux messages', 'Message replies'), consultant: 'Consultant'})[k] || k,
   taches: () => aBureau() && window.SYXBureau ? SYXBureau.echeances() : [],
   fichier: (id, n, corps) => fetch(`../api/equipe/fichier?id=${id}&n=${n}`, corps === undefined ? {credentials: 'same-origin'} : {method: 'POST', credentials: 'same-origin', headers: {'content-type': 'text/plain'}, body: corps}),
   photo: async image => { const r = await api('compte/photo', {image}); if (r.s !== 200) return null; ME.compte.photo = r.j.photo; document.querySelectorAll('.me .av').forEach(z => z.outerHTML = maPhoto()); return r.j; },
@@ -1104,6 +1104,7 @@ let PST = null, PTAB = '', PEDIT = null;
 const AV = {favorable: ['ok', 'Favorable', 'In favour'], reserve: ['warn', 'À revoir', 'Needs work'], defavorable: ['bad', 'Défavorable', 'Against'], arnaque: ['bad', 'Arnaque probable', 'Likely scam']};
 const MOTIF = {arnaque: ['Arnaque ou faux recruteur', 'Scam or fake recruiter'], argent: ['On demande de l’argent', 'Money is requested'], lien: ['Lien cassé ou faux', 'Broken or fake link'], expiree: ['Offre expirée', 'Expired offer'], erreur: ['Information fausse', 'Wrong information'], autre: ['Autre', 'Other']};
 const POSTE_TXT = {
+  messages: ['Répondez aux personnes qui écrivent depuis la page Contact. Le fondateur voit chaque réponse envoyée.', 'Reply to people who write from the Contact page. The founder sees every reply sent.'],
   communication: ['Faites vivre la chaîne WhatsApp et la page Facebook : échéances et actualités, avec le texte, le lien et l’image déjà prêts.', 'Keep the WhatsApp channel and the Facebook page alive: deadlines and news, with the text, link and image ready.'],
   contenus: ['Gardez le site juste et à jour : dates dépassées, fiches à revérifier, propositions reçues à relire.', 'Keep the site accurate: past deadlines, entries to re-check, proposals to review.'],
   community: ['Faites connaître les opportunités : textes prêts à partager, chiffres de la communauté, signalements des visiteurs.', 'Spread the opportunities: ready-to-share posts, community figures, visitor reports.'],
@@ -1126,14 +1127,14 @@ const canEdit = rub => ME.equipe.rubriques.includes('*') || ME.equipe.rubriques.
 const editBtn = (rub, i, label) => canEdit(rub) ? `<button class="btn line" data-ed="${rub}:${i}">${label || t('Mettre à jour', 'Update')}</button>` : '';
 
 // Les tâches permises par le fondateur : une seule s'affiche telle quelle, plusieurs donnent des boutons pour passer de l'une à l'autre
-const TACHE_L = {contenus: ['Contenus du site', 'Site content'], communication: ['Partage sur les réseaux', 'Social media sharing'], community: ['Communauté', 'Community'], partenariats: ['Partenariats', 'Partnerships'], ambassadeurs: ['Ambassadeurs', 'Ambassadors'], moderation: ['Modération des offres', 'Offer moderation'], consultant: ['Conseil', 'Advisory']};
+const TACHE_L = {messages: ['Messages reçus', 'Messages received'], contenus: ['Contenus du site', 'Site content'], communication: ['Partage sur les réseaux', 'Social media sharing'], community: ['Communauté', 'Community'], partenariats: ['Partenariats', 'Partnerships'], ambassadeurs: ['Ambassadeurs', 'Ambassadors'], moderation: ['Modération des offres', 'Offer moderation'], consultant: ['Conseil', 'Advisory']};
 const tacheL = k => t(...(TACHE_L[k] || [k, k]));
 let TACHE = null;
 async function panePoste() {
   const E = ME.equipe, cles = E.taches.map(x => x.cle);
   if (!cles.includes(TACHE)) { TACHE = cles.includes(E.poste) ? E.poste : cles[0]; PST = null; }
   const vue = TACHE;
-  $('#pane').innerHTML = head(esc(E.poste_label || t('Mes tâches', 'My tasks')), esc(t(...(POSTE_TXT[vue] || ['', '']))) + ' ' + (vue === 'communication' ? '' : t('Vous préparez et donnez votre avis ; le fondateur garde la décision finale.', 'You prepare and give your opinion; the founder keeps the final decision.')), `<button class="btn line" id="p-rl">${t('Actualiser', 'Refresh')}</button>`) + attBanner() + (cles.length > 1 ? `<div class="tch" role="group" aria-label="${t('Mes tâches', 'My tasks')}">${cles.map(k => `<button type="button" class="${k === vue ? 'on' : ''}" aria-pressed="${k === vue}" data-tache="${k}">${esc(tacheL(k))}</button>`).join('')}</div>` : '') + `<div id="pp"><div class="card pad empty">${t('Chargement…', 'Loading…')}</div></div>`;
+  $('#pane').innerHTML = head(esc(E.poste_label || t('Mes tâches', 'My tasks')), esc(t(...(POSTE_TXT[vue] || ['', '']))) + ' ' + (vue === 'communication' || vue === 'messages' ? '' : t('Vous préparez et donnez votre avis ; le fondateur garde la décision finale.', 'You prepare and give your opinion; the founder keeps the final decision.')), `<button class="btn line" id="p-rl">${t('Actualiser', 'Refresh')}</button>`) + attBanner() + (cles.length > 1 ? `<div class="tch" role="group" aria-label="${t('Mes tâches', 'My tasks')}">${cles.map(k => `<button type="button" class="${k === vue ? 'on' : ''}" aria-pressed="${k === vue}" data-tache="${k}">${esc(tacheL(k))}</button>`).join('')}</div>` : '') + `<div id="pp"><div class="card pad empty">${t('Chargement…', 'Loading…')}</div></div>`;
   $('#p-rl').onclick = () => { PST = null; Object.keys(DATAF).forEach(k => delete DATAF[k]); panePoste(); };
   await loadRubs();
   if (!PST) {
@@ -1142,7 +1143,7 @@ async function panePoste() {
     if (r.s !== 200) { $('#pp').innerHTML = `<div class="card pad empty">${errText(r.j)}</div>`; return; }
     PST = r.j;
   }
-  ({communication: pComm, contenus: pContenus, community: pCommunity, partenariats: pPart, ambassadeurs: pAmbas, moderation: pModo, consultant: pConsultant})[PST.poste]();
+  ({communication: pComm, contenus: pContenus, community: pCommunity, partenariats: pPart, ambassadeurs: pAmbas, moderation: pModo, messages: pMessages, consultant: pConsultant})[PST.poste]();
 }
 const redraw = async () => { PST = null; await panePoste(); };
 // Clics communs : onglets, avis, ouverture d'une fiche à mettre à jour
@@ -1327,6 +1328,36 @@ async function pModo() {
       : PTAB === 'sig' ? (G.length ? G.map(sigCard).join('') : `<div class="card pad empty">${t('Aucun signalement.', 'No reports.')}</div>`)
       : `<div class="card pad"><p class="sm muted" style="margin:0">${t('Repérage automatique de signes d’alerte dans les offres publiées. Un signe n’est pas une preuve : ouvrez la page officielle, puis corrigez la fiche ou proposez de la retirer.', 'Automatic detection of warning signs in published offers. A sign is not proof: open the official page, then fix the entry or propose removing it.')}</p>
         <div class="items">${Rk.map(c => `<div class="it"><div class="itx"><b>${esc(nameOf(c.x))}</b> <span class="sm muted">· ${esc(rubL(c.rub))}</span><br>${c.why.map(w => `<span class="pill warn">${esc(w)}</span>`).join(' ')}</div><div class="acts">${c.x.lien ? `<a class="btn line" href="${esc(c.x.lien)}" target="_blank" rel="noopener noreferrer">${t('Ouvrir', 'Open')}</a>` : ''}${editBtn(c.rub, c.i, t('Corriger ou retirer', 'Fix or remove'))}</div></div>`).join('') || `<p class="empty">${t('Aucun signe d’alerte dans les offres en ligne.', 'No warning sign in live offers.')}</p>`}</div></div>`}`;
+}
+
+/* --- Réponses aux messages de la page Contact --- */
+function pMessages() {
+  const L = PST.messages || [], N = L.filter(x => x.statut === 'nouveau'), F = L.filter(x => x.statut !== 'nouveau'), exp = PST.expediteur;
+  const quand = v => `${fmtD(v)} ${t('à', 'at')} ${new Date(v).toLocaleTimeString(lang === 'en' ? 'en-GB' : 'fr-FR', {hour: '2-digit', minute: '2-digit'})}`;
+  const tete = x => `<div class="sm muted"><span class="pill ${x.statut === 'nouveau' ? 'warn' : 'ok'}">${x.statut === 'nouveau' ? t('Pas encore répondu', 'Not answered yet') : t('Répondu', 'Answered')}</span> · ${t('reçu le', 'received')} ${fmtD(x.cree_le)}</div><h3>${esc(x.nom || t('Visiteur', 'Visitor'))}</h3><p class="sm muted" style="margin:2px 0 8px">${esc(x.email || '')}</p><p style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(x.texte || '')}</p>`;
+  $('#pp').innerHTML = `<p class="sm muted">${exp ? `${t('Vos réponses partent avec', 'Your replies are sent from')} <b>${esc(exp)}</b>. ${t('Votre adresse personnelle n’apparaît pas.', 'Your personal address is not shown.')}` : t('L’envoi d’e-mails n’est pas encore réglé : prévenez le fondateur.', 'E-mail sending is not set up yet: tell the founder.')}</p>
+    ${N.map(x => `<div class="card pad pc" data-msg="${x.id}">${tete(x)}
+      ${exp ? `<textarea class="i" maxlength="5000" aria-label="${t('Votre réponse', 'Your reply')}" placeholder="${x.langue === 'en' ? t('Votre réponse, en anglais de préférence', 'Your reply, preferably in English') : t('Votre réponse, en français de préférence', 'Your reply, preferably in French')}"></textarea><p class="sm muted" style="margin:6px 0 0">${t('La formule de salutation et la signature de l’équipe s’ajoutent toutes seules.', 'The greeting and the team signature are added automatically.')}</p>` : ''}
+      <div class="avr">${exp ? `<button class="btn gold" data-mr="repondre">${t('Envoyer la réponse', 'Send the reply')}</button>` : ''}<button class="btn line" data-mr="deja_repondu">${t('J’ai déjà répondu par e-mail', 'I already replied by e-mail')}</button></div></div>`).join('') || `<div class="card pad empty">${t('Aucun message en attente.', 'No message waiting.')}</div>`}
+    ${F.length ? `<h2 class="s" style="margin-top:22px">${t('Déjà répondus', 'Already answered')}</h2>${F.map(x => `<div class="card pad pc">${tete(x)}<p class="sm"><b>${t('Répondu par', 'Answered by')} ${esc(x.repondu_par === 'Fondateur' || !x.repondu_par ? t('le fondateur', 'the founder') : x.repondu_par)}, ${x.repondu_via === 'mail' ? t('par e-mail', 'by e-mail') + ', ' : ''}${quand(x.decide_le)}</b></p>${x.reponse ? `<p class="sm muted" style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(x.reponse)}</p>` : ''}</div>`).join('')}` : ''}`;
+  $('#pp').onclick = async e => {
+    const b = e.target.closest('[data-mr]'); if (!b) return;
+    const box = b.closest('[data-msg]'), dec = b.dataset.mr, txt = (box.querySelector('textarea') || {}).value || '';
+    if (dec === 'repondre' && !txt.trim()) return alert(t('Écrivez d’abord votre réponse.', 'Write your reply first.'));
+    if (dec === 'deja_repondu' && !confirm(t('Noter que vous avez déjà répondu à cette personne par e-mail ?', 'Record that you already replied to this person by e-mail?'))) return;
+    b.disabled = true;
+    const r = await api('equipe/poste', {quoi: 'message', id: +box.dataset.msg, decision: dec, reponse: txt});
+    if (r.s !== 200) {
+      b.disabled = false;
+      alert(r.j.erreur === 'mail' ? t('L’e-mail n’est pas parti. Votre texte est toujours là : réessayez dans un moment.', 'The e-mail was not sent. Your text is still here: try again in a moment.') : r.j.erreur === 'deja' ? t('Quelqu’un a déjà traité ce message. Touchez « Actualiser ».', 'Someone has already handled this message. Tap “Refresh”.') : errText(r.j));
+      return;
+    }
+    fait(dec === 'repondre' ? t('Réponse envoyée', 'Reply sent') : t('C’est noté', 'Recorded'));
+    // Les réponses commencées dans les autres cases ne doivent pas se perdre
+    const gardes = [...document.querySelectorAll('#pp [data-msg] textarea')].filter(a => a.value.trim() && a.closest('[data-msg]') !== box).map(a => [a.closest('[data-msg]').dataset.msg, a.value]);
+    await redraw();
+    gardes.forEach(([id, v]) => { const a = document.querySelector(`#pp [data-msg="${id}"] textarea`); if (a) a.value = v; });
+  };
 }
 
 /* --- Responsable partenariats --- */
