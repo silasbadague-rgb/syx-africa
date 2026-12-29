@@ -315,6 +315,7 @@ table.kv td:first-child{color:var(--soft);font-size:13px;width:34%;vertical-alig
 <script src="consultant.js" defer></script>
 <script src="document.js" defer></script>
 <script src="commun.js" defer></script>
+<script src="guides.js" defer></script>
 <script src="bureau.js" defer></script>
 <script src="partage.js" defer></script>
 <script src="../vert.js"></script>
@@ -591,7 +592,7 @@ const aBureau = () => !!ME.equipe && !!(ME.equipe.poste || ME.equipe.taches.leng
 const nbFil = () => (ME.fil || []).reduce((n, g) => n + g.nouveaux, 0);
 /* L'espace de travail des membres de l'équipe (voir bureau.js) */
 const bureauNav = () => { if (!aBureau()) return []; const n = window.SYXBureau ? SYXBureau.compteurs() : {};
-  return [['-', t('Mon travail', 'My work')], ...(ME.equipe.taches.length ? [['poste', 'team', t('Mon poste', 'My role')]] : []), ['taches', 'tasks', t('Tâches', 'Tasks'), n.taches], ['objectifs', 'cible', t('Objectifs', 'Goals')], ['notes', 'note', t('Notes', 'Notes')], ['rapports', 'doc', t('Rapports', 'Reports'), n.rapports], ['cahier', 'book', t('Cahier des charges', 'Specifications'), n.cahier],
+  return [['-', t('Mon travail', 'My work')], ...(ME.equipe.taches.length ? [['poste', 'team', t('Mon poste', 'My role')]] : []), ...((ME.guides || []).length ? [['guides', 'cert', t('Mes guides', 'My guides')]] : []), ['taches', 'tasks', t('Tâches', 'Tasks'), n.taches], ['objectifs', 'cible', t('Objectifs', 'Goals')], ['notes', 'note', t('Notes', 'Notes')], ['rapports', 'doc', t('Rapports', 'Reports'), n.rapports], ['cahier', 'book', t('Cahier des charges', 'Specifications'), n.cahier],
     ...(ME.equipe.rubriques.length ? [['equipe', 'edit', t('Mettre à jour le site', 'Update the site')]] : []),
     ['-', t('L’équipe', 'The team')], ...((ME.fil || []).length ? [['discussions', 'bulle', t('Discussions', 'Discussions'), nbFil()], ['messages', 'envoi', t('Messages', 'Messages'), ME.courrier || 0]] : []), ['calendrier', 'cal', t('Calendrier', 'Calendar')], ['annuaire', 'team', t('Annuaire et documents', 'Directory and documents')], ['-', t('Mes opportunités', 'My opportunities')]]; };
 /* Discussions, calendrier, annuaire et documents : le code est dans commun.js, partagé avec l'espace du fondateur */
@@ -606,7 +607,7 @@ const maPhoto = (cls = '') => ME.compte.photo ? `<i class="av ${cls}"><img src="
 const paneCommun = (quoi, titre, sous) => { $('#pane').innerHTML = head(titre, sous) + '<div id="cm"></div>'; quoi($('#cm')); };
 const OLD = {compte: 'profil'};
 const initials = c => ((c.prenom || '?')[0] + ((c.nom || '')[0] || '')).toUpperCase();
-const TON = {messages: 'lilas', engagement: 'or', discussions: 'rose', calendrier: 'ciel', annuaire: 'menthe', objectifs: 'or', 'pour-vous': 'ciel', favoris: 'or', candidatures: 'lilas', alertes: 'rose', profil: 'ciel', ambassadeur: 'menthe', poste: 'ciel', taches: 'menthe', notes: 'or', rapports: 'lilas', cahier: 'terre', attestation: 'or', equipe: 'ciel', parametres: 'gris'};
+const TON = {messages: 'lilas', engagement: 'or', guides: 'ciel', discussions: 'rose', calendrier: 'ciel', annuaire: 'menthe', objectifs: 'or', 'pour-vous': 'ciel', favoris: 'or', candidatures: 'lilas', alertes: 'rose', profil: 'ciel', ambassadeur: 'menthe', poste: 'ciel', taches: 'menthe', notes: 'or', rapports: 'lilas', cahier: 'terre', attestation: 'or', equipe: 'ciel', parametres: 'gris'};
 const head = (title, sub, act = '') => `<div class="phead ph-${TON[TAB] || 'ciel'}"><i class="phm" aria-hidden="true"></i><div><h1>${title}</h1>${sub ? `<p class="muted">${sub}</p>` : ''}</div>${act ? `<div class="pact">${act}</div>` : ''}</div>`;
 const go = k => { if (window.SYXBureau) SYXBureau.quitter(); TAB = k; history.replaceState(null, '', '#' + k); render(); window.scrollTo(0, 0); };
 
@@ -648,6 +649,7 @@ function render() {
   ({accueil: paneAccueil, 'pour-vous': panePourVous, favoris: paneFavoris, candidatures: paneCand, alertes: paneAlertes, profil: paneProfil, ambassadeur: paneAmbWrap, poste: panePoste, taches: () => SYXBureau.taches(), notes: () => SYXBureau.notes(), objectifs: () => SYXBureau.objectifs(),
     discussions: () => paneCommun(el => commun().discussions(el, ME.fil), t('Discussions', 'Discussions'), ME.fil.some(g => g.cle === 'equipe') ? t('Échangez avec l’équipe, posez une question, signalez un souci.', 'Talk with the team, ask a question, report an issue.') : t('Échangez avec les autres ambassadeurs de SYX Africa.', 'Talk with the other SYX Africa ambassadors.')),
     messages: () => paneCommun(el => commun().messages(el, null), t('Messages', 'Messages'), t('Vos échanges privés, avec un document si besoin.', 'Your private exchanges, with a document if needed.')),
+    guides: () => paneCommun(el => SYXGuides.membre(el, {api, esc, t, erreur: errText}), t('Mes guides', 'My guides'), t('L’essentiel de votre poste, à lire et à relire.', 'The essentials of your role, in French, to read and come back to.')),
     engagement: () => paneCommun(el => commun().engagement(el), t('Mon engagement', 'My commitment'), t('Ce que chaque ambassadeur promet de respecter.', 'What every ambassador promises to respect.')),
     calendrier: () => paneCommun(el => commun().calendrier(el), t('Calendrier', 'Calendar'), aBureau() ? t('Les réunions, les dates limites et les absences de l’équipe.', 'The team’s meetings, deadlines and absences.') : t('Les rencontres et les dates à retenir pour les ambassadeurs.', 'Meetings and key dates for ambassadors.')),
     annuaire: () => paneCommun(el => commun().equipe(el), t('Annuaire et documents', 'Directory and documents'), t('Qui fait quoi, les documents utiles et nos engagements.', 'Who does what, useful documents and our commitments.')),
