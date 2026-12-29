@@ -35,6 +35,7 @@ h1,h2,h3{font-family:var(--disp);font-stretch:90%;margin:0;letter-spacing:-.01em
 .btn.line{border-color:var(--rule);background:var(--card)}.btn.line:hover{border-color:var(--soft)}
 .btn.red{color:var(--bad);border-color:var(--rule);background:var(--card)}
 .btn:disabled{opacity:.55;cursor:default}
+.dout{border:0;max-width:460px;width:calc(100% - 28px);box-sizing:border-box;color:var(--ink)}.dout::backdrop{background:rgba(10,24,56,.55)}.dout h2{margin-top:0}.dout-b{display:grid;gap:10px;margin-top:16px}.dout-w{color:var(--bad);font-weight:600}.dout-w:empty{display:none}
 label.f{display:block;margin:12px 0 0;font-weight:600;font-size:14px}
 label.f small{display:block;font-weight:400;color:var(--soft)}
 input.i,select.i,textarea.i{display:block;width:100%;margin-top:6px;font:inherit;color:inherit;background:var(--tint);border:1px solid var(--rule);border-radius:12px;padding:10px 12px}
@@ -284,7 +285,21 @@ function chrome() {
   document.title = t('Espace des organisations · SYX Africa', 'Organisations\' space · SYX Africa');
 }
 $('#lang').onclick = () => { SYXConnexion.retenir(); lang = lang === 'en' ? 'fr' : 'en'; try { localStorage.setItem('lang', lang); } catch (e) {} setRN(); render(); };
-$('#out').onclick = async () => { await api('compte/sortir', {}); ME = null; STATE = 'out'; render(); };
+$('#out').onclick = () => {
+  const old = $('#dlg-out'); if (old) old.remove();
+  const d = document.createElement('dialog'); d.id = 'dlg-out'; d.className = 'card pad dout'; d.setAttribute('aria-labelledby', 'dlg-out-t');
+  const ouvert = $('#pf') && [...$('#pf').querySelectorAll('input:not([type=checkbox]):not([type=hidden]),textarea')].some(x => x.value !== x.defaultValue);
+  d.innerHTML = `<h2 class="s" id="dlg-out-t">${t('Se déconnecter', 'Sign out')}</h2>
+    <p><b>${t('Votre compte n’est pas supprimé.', 'Your account is not deleted.')}</b> ${t('Votre fiche, vos publications et vos demandes restent enregistrées sur le site. Vous les retrouverez à votre prochaine connexion.', 'Your profile, posts and requests stay saved on the site. You will find them next time you sign in.')}</p>
+    ${ouvert ? `<p class="dout-w">${t('Attention : le formulaire ouvert n’a pas été envoyé. Ce que vous y avez écrit sera perdu.', 'Careful: the open form has not been sent. What you wrote in it will be lost.')}</p>` : ''}
+    <div class="dout-b"><button type="button" class="btn gold" data-o="oui">${t('Me déconnecter', 'Sign out')}</button><button type="button" class="btn line" data-o="">${t('Annuler et rester connecté', 'Cancel and stay signed in')}</button></div><p class="dout-w" id="dlg-out-m" role="status"></p>`;
+  document.body.appendChild(d);
+  d.onclick = async e => { const b = e.target.closest('[data-o]'); if (!b) return; if (!b.dataset.o) return d.close();
+    b.disabled = true; const r = await api('compte/sortir', {}).catch(() => ({s: 0}));
+    if (r.s !== 200) { b.disabled = false; $('#dlg-out-m').textContent = t('Connexion trop faible : vous êtes encore connecté. Réessayez dans un moment.', 'Weak connection: you are still signed in. Try again in a moment.'); return; }
+    d.close(); ME = null; STATE = 'out'; render(); };
+  d.showModal();
+};
 addEventListener('hashchange', () => { const h = location.hash.slice(1); if (h && h !== TAB) { TAB = h; render(); } });
 
 /* ===== Connexion ===== */

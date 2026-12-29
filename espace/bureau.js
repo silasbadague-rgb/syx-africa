@@ -286,5 +286,7 @@ window.SYXBureau = (() => {
   return {charger: async () => { const v = commun().charger(); await charger(); VIE = await v; if (PRET) reprendre(); }, compteurs, accueil, taches, notes, objectifs, echeances: () => ouvertes().filter(x => x.donnees.echeance).map(x => ({titre: x.donnees.titre, date: x.donnees.echeance})), documents, rapportDuMois, tout: () => B.map(({genre, statut, donnees, cree_le}) => ({genre, statut, cree_le, ...donnees})),
     // Changement de rubrique : le document ouvert est enregistré, puis refermé
     quitter: () => { if (!ED) return; const E = ED, meme = TAB === (E.genre === 'cahier' ? 'cahier' : 'rapports'); garder().then(ok => { if (!ok || ED !== E) return; const ici = TAB === (E.genre === 'cahier' ? 'cahier' : 'rapports'); if (meme || !ici) { ED = null; if (ici) render(); } }); },
+    // Avant d'effacer l'appareil : vrai seulement si rien de cette personne n'attend encore ici
+    enregistrer: async () => { if (!await garder()) return false; let s = null; try { s = JSON.parse(localStorage.getItem('syx-bureau-secours') || 'null'); } catch (e) {} return !s || s.qui !== ME.compte.email; },
     fermer: async () => { await garder(); clearTimeout(minuteur); ED = null; B = []; PRET = false; VIE = null; commun().vider(); }};
 })();

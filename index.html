@@ -2651,8 +2651,8 @@ body.lite .mos svg>*{animation:none!important}
  <div class="w sec prose">
   <p class="fr">Le site se consulte sans compte et sans inscription. Sans compte, nous ne recevons que ce que vous écrivez vous-même dans un formulaire, comme les alertes ou Premium. La mesure de fréquentation décrite plus bas est anonyme. Nous ne vendons ni ne partageons jamais vos données.</p><p class="en">The site can be used without an account or registration. Without an account, we only receive what you write yourself in a form, such as alerts or Premium. The visit measurement described below is anonymous. We never sell or share your data.</p>
   <h2><span class="fr">Ce qui reste sur votre appareil</span><span class="en">What stays on your device</span></h2>
-  <p class="fr">Certaines informations sont gardées dans la mémoire de votre navigateur, et seulement là, pour vous éviter de les ressaisir. Il s'agit de votre langue et de votre pays, de vos favoris, de vos candidatures suivies et des étapes cochées, de votre plan d'action, du résultat du questionnaire « À quoi ai-je droit ? » et du profil que vous remplissez pour l'assistant. Rien de tout cela n'arrive chez nous, sauf si vous vous connectez à « Mon espace », qui retrouve vos favoris, vos candidatures et vos alertes sur tous vos appareils, ou si vous interrogez l'assistant IA (voir plus bas). Vous pouvez tout effacer d'un clic avec le bouton ci-dessous.</p>
-  <p class="en">Some information is kept in your browser's storage, and only there, so you do not have to enter it again. This covers your language and country, your favourites, the applications you track and the steps you tick, your action plan, the result of the "What can I apply for?" questionnaire and the profile you fill in for the assistant. None of it reaches us, unless you sign in to “My space”, which keeps your favourites, applications and alerts on all your devices, or ask the AI assistant a question (see below). You can erase it all in one click with the button below.</p>
+  <p class="fr">Certaines informations sont gardées dans la mémoire de votre navigateur, et seulement là, pour vous éviter de les ressaisir. Il s'agit de votre langue et de votre pays, de vos favoris, de vos candidatures suivies et des étapes cochées, de votre plan d'action, du résultat du questionnaire « À quoi ai-je droit ? » et du profil que vous remplissez pour l'assistant. Rien de tout cela n'arrive chez nous, sauf si vous vous connectez à « Mon espace », qui enregistre dans votre compte vos favoris, vos candidatures, les étapes cochées, vos alertes, vos réponses au questionnaire, la date de votre plan d'action, votre profil pour l'assistant et le brouillon de votre candidature d'ambassadeur, pour les retrouver sur tous vos appareils (vous seul les voyez dans votre espace, et ils sont effacés avec votre compte), ou si vous interrogez l'assistant IA (voir plus bas). Vous pouvez tout effacer d'un clic avec le bouton ci-dessous.</p>
+  <p class="en">Some information is kept in your browser's storage, and only there, so you do not have to enter it again. This covers your language and country, your favourites, the applications you track and the steps you tick, your action plan, the result of the "What can I apply for?" questionnaire and the profile you fill in for the assistant. None of it reaches us, unless you sign in to “My space”, which saves to your account your favourites, applications, ticked steps, alerts, questionnaire answers, the date of your action plan, your assistant profile and your draft ambassador application, so you find them on all your devices (only you see them in your space, and they are erased with your account), or ask the AI assistant a question (see below). You can erase it all in one click with the button below.</p>
   <p><button type="button" class="cp" id="wipe"><span class="fr">Effacer toutes mes données sur cet appareil</span><span class="en">Erase all my data on this device</span></button> <span class="muted" id="wipe-st" aria-live="polite"></span></p>
   <h2><span class="fr">Votre compte</span><span class="en">Your account</span></h2>
   <p class="fr">Le compte est facultatif. Si vous en créez un, nous gardons seulement votre adresse e-mail, votre numéro de téléphone, votre prénom, votre nom, votre pays, votre ville, votre catégorie (élève, étudiant, jeune diplômé…), votre sexe si vous choisissez de l'indiquer, l'ambassadeur qui vous a invité, et les jours où vous êtes venu. Le sexe est facultatif : il sert seulement à vous écrire « Madame » ou « Monsieur » dans nos messages, et vous pouvez le retirer à tout moment dans Mon profil. Le numéro sert à vous connecter ; il n'est ni affiché ni partagé. Votre mot de passe n'est jamais gardé en clair : nous n'en conservons qu'une empreinte chiffrée, que personne ne peut relire, pas même nous. Un code vous est envoyé par e-mail à la création du compte, puis seulement si vous oubliez votre mot de passe. Un ambassadeur ne voit de vous que votre prénom, l'initiale de votre nom, votre catégorie et votre pays. Vous pouvez supprimer votre compte et toutes ces données à tout moment depuis « Mon espace ».</p>
@@ -5432,23 +5432,31 @@ const gapOf = (b, P) => {
   const x = B_EXP[b.n]; if (x && P.exp < x) g.push([`Elle demande au moins ${x} ans d'expérience professionnelle.`, `It requires at least ${x} years of work experience.`]);
   return g;
 };
-let elDone = false;
+let elDone = false, elLu = false;
 const drawElig = () => {
-  const keep = {p: $('#el-pays').value, n: $('#el-niv').value, d: $('#el-dom').value, x: $('#el-exp').value};
+  // Première fois : les réponses déjà données (gardées ici ou revenues du compte) sont remises dans le questionnaire
+  const E = elLu ? {} : store.get('syx-elig', null) || {}; if (!elLu && E.age) $('#el-age').value = E.age; elLu = true;
+  const keep = {p: $('#el-pays').value || E.pays, n: $('#el-niv').value || E.niv, d: $('#el-dom').value || E.dom, x: $('#el-exp').value || (E.exp === undefined ? '' : String(E.exp))};
   $('#el-pays').innerHTML = PAYS.map(([c, n]) => `<option value="${c}"${c === (keep.p || pays || 'CM') ? ' selected' : ''}>${esc(T(n))}</option>`).join('');
   $('#el-niv').innerHTML = ELNIV.map(([k, n]) => `<option value="${k}"${k === (keep.n || 'lic') ? ' selected' : ''}>${esc(T(n))}</option>`).join('');
   $('#el-dom').innerHTML = Object.keys(DOMS).map(k => `<option value="${k}"${k === (keep.d || 'Tous') ? ' selected' : ''}>${esc(k === 'Tous' ? (lang === 'en' ? 'Not sure yet' : 'Je ne sais pas encore') : T(DOMS[k]))}</option>`).join('');
   $('#el-exp').innerHTML = ELEXP.map(([k, n]) => `<option value="${k}"${k === (keep.x || '0') ? ' selected' : ''}>${esc(T(n))}</option>`).join('');
-  if (elDone) elResult();
+  if (elDone) elResult(); else elReprise();
+};
+/* Le plan d'action déjà fait se réaffiche tout seul quand on revient sur la page */
+const elReprise = () => { const E = store.get('syx-elig', null); if (elDone || !dataOk || location.hash !== '#eligibilite' || !E || E.exp === undefined || !store.get('syx-plan', null)) return; elDone = true; elResult(); };
+addEventListener('hashchange', () => elReprise());
+const elTri = P => {
+  P.targets = (ELNIV.find(e => e[0] === P.niv) || ELNIV[0])[2];
+  const ok = [], near = [];
+  BOURSES.filter(b => !b.closed).forEach(b => { const g = gapOf(b, P); if (!g.length) ok.push(b); else if (g.length === 1 && !/ressortissants|autres domaines/.test(g[0][0])) near.push([b, g[0]]); });
+  const cible = b => P.dom !== 'Tous' && b.dom.includes(P.dom) && !b.dom.includes('*');
+  ok.sort((a, b) => cible(b) - cible(a) || (b.pays ? 1 : 0) - (a.pays ? 1 : 0) || (a.dl || '9').localeCompare(b.dl || '9'));
+  return {ok, near, cible, noms: {ok: ok.slice(0, 8).map(b => b.n), near: near.slice(0, 6).map(([b, g]) => b.n + ' (' + g[0] + ')')}};
 };
 const elResult = () => {
   const P = {pays: $('#el-pays').value, age: +$('#el-age').value || 0, niv: $('#el-niv').value, dom: $('#el-dom').value, exp: +$('#el-exp').value};
-  P.targets = ELNIV.find(e => e[0] === P.niv)[2];
-  const open = BOURSES.filter(b => !b.closed);
-  const ok = [], near = [];
-  open.forEach(b => { const g = gapOf(b, P); if (!g.length) ok.push(b); else if (g.length === 1 && !/ressortissants|autres domaines/.test(g[0][0])) near.push([b, g[0]]); });
-  const cible = b => P.dom !== 'Tous' && b.dom.includes(P.dom) && !b.dom.includes('*');
-  ok.sort((a, b) => cible(b) - cible(a) || (b.pays ? 1 : 0) - (a.pays ? 1 : 0) || (a.dl || '9').localeCompare(b.dl || '9'));
+  const {ok, near, cible, noms} = elTri(P);
   const fel = FELLOWS.flatMap(g => g.items.map(it => [g, it])).filter(([g, it]) => { const a = FELLOW_AGE[T(it[0])]; return !a || (P.age >= a[0] && P.age <= a[1]); });
   const cn = T(paysName(P.pays));
   const en = lang === 'en';
@@ -5472,7 +5480,10 @@ const elResult = () => {
   const profile = [cn, P.age ? (en ? P.age + ' years old' : P.age + ' ans') : '', T(ELNIV.find(e => e[0] === P.niv)[1]), P.dom === 'Tous' ? '' : T(DOMS[P.dom])].filter(Boolean).join(' · ');
   const prof = [[en ? 'Country' : 'Pays', cn], [en ? 'Age' : 'Âge', P.age ? (en ? P.age + ' years' : P.age + ' ans') : (en ? 'Not given' : 'Non précisé')], [en ? 'Level' : 'Niveau', T(ELNIV.find(e => e[0] === P.niv)[1])], [en ? 'Field' : 'Domaine', P.dom === 'Tous' ? (en ? 'Open' : 'Ouvert') : T(DOMS[P.dom])], [en ? 'Matching scholarships' : 'Bourses compatibles', String(ok.length)], [en ? 'Almost within reach' : 'Presque à portée', String(near.length)]];
   lastPlan = {top, cal, grow, fund, profile, prof};
-  store.set('syx-plan', {t: Date.now(), profile}); store.set('syx-elig', {pays: P.pays, niv: P.niv, dom: P.dom, age: P.age, ok: ok.slice(0, 8).map(b => b.n), near: near.slice(0, 6).map(([b, g]) => b.n + ' (' + g[0] + ')')});
+  // Mêmes réponses qu'avant : la date du plan ne change pas (elle dit au compte quelle version est la plus récente)
+  { const R = {pays: P.pays, niv: P.niv, dom: P.dom, age: P.age, exp: P.exp}, E = store.get('syx-elig', null) || {}, pl = store.get('syx-plan', null);
+    const memes = pl && pl.t && E.t && Object.keys(R).every(x => R[x] === E[x]), t = Date.now();
+    store.set('syx-plan', {t: memes ? pl.t : t}); store.set('syx-elig', {...R, t: memes ? E.t : t, ...noms}); }
   const planHtml = `<section class="plan"><p class="kick">${en ? 'Your personal plan' : 'Votre plan personnel'}</p><h2>${en ? 'My action plan' : 'Mon plan d’action'}</h2><p class="muted">${esc(profile)}</p>
    <div class="pgrid"><div><h3>${en ? '1. Apply now' : '1. Postuler maintenant'}</h3><ol class="pl">${top.map(b => `<li><a href="${esc(b.u)}" target="_blank" rel="noopener">${esc(bNom(b))}</a><small>${esc(T(FINL[b.fin || 'c']))}${b.dl ? ' · ' + esc(fmtDate(b.dl)) : ''}</small></li>`).join('') || `<li>${en ? 'No open scholarship matches yet. Focus on step 3.' : 'Aucune bourse ouverte ne correspond encore. Concentrez-vous sur l’étape 3.'}</li>`}</ol></div>
    <div><h3>${en ? '2. My calendar' : '2. Mon calendrier'}</h3><ol class="pl">${cal.map(b => `<li><b>${esc(fmtDate(b.dl))}</b><small>${esc(bNom(b))} · ${esc(countdown(b))}</small></li>`).join('') || `<li>${en ? 'No deadline in the next six months among your matches.' : 'Aucune date limite dans les six prochains mois parmi vos bourses.'}</li>`}</ol></div>
@@ -6437,7 +6448,7 @@ const TS = {
  fav: {s: ['header .hdr-fav', '.bbar a[href="#favoris"]'], t: ['Vos favoris', 'Your saved items'],
   d: ['Tout ce que vous enregistrez se retrouve ici, avec le vrai coût et vos étapes à cocher. Vous pouvez télécharger la liste en PDF pour la garder ou l’imprimer.', 'Everything you save ends up here, with the real cost and your steps to tick. You can download the list as a PDF to keep or print it.']},
  space: {s: ['header a.hdr-acc[href="#compte"]', '.bbar a[href="/espace/"]'], t: ['Mon espace', 'My space'],
-  d: ['Vos favoris, vos candidatures suivies, votre plan d’action et vos alertes sont regroupés ici. Tout reste sur votre appareil, sans mot de passe.', 'Your saved items, tracked applications, action plan and alerts are gathered here. Everything stays on your device, with no password.']},
+  d: ['Vos favoris, vos candidatures suivies, votre plan d’action et vos alertes sont regroupés ici. Avec un compte, vous les retrouvez sur tous vos appareils.', 'Your saved items, tracked applications, action plan and alerts are gathered here. With an account, you find them on all your devices.']},
  help: {p: 'aide', s: ['#v-aide .hp-toc'], t: ['L’aide, pas à pas', 'Step-by-step help'],
   d: ['La page Aide explique chaque usage en détail : trouver une bourse, une école, un emploi, éviter les arnaques, utiliser le site avec une petite connexion…', 'The Help page explains each use in detail: finding a scholarship, a school, a job, avoiding scams, using the site on a weak connection…']},
  end: {s: ['header .hdr-help', '#burger'], t: ['C’est à vous !', 'Over to you!'],
@@ -7404,7 +7415,7 @@ if (location.protocol === 'https:' || location.hostname === 'localhost') fetch('
   const af = document.querySelector('.pf[data-k="amb"]');
   if (af) af.addEventListener('submit', e => {
     e.preventDefault(); e.stopImmediatePropagation();
-    try { localStorage.setItem('syx-amb-form', JSON.stringify(Object.fromEntries(new FormData(af)))); } catch (x) {}
+    try { localStorage.setItem('syx-amb-form', JSON.stringify({...Object.fromEntries(new FormData(af)), t: Date.now()})); } catch (x) {}
     location.href = 'espace/#ambassadeur';
   }, true);
 }).catch(() => {});
@@ -7595,6 +7606,7 @@ const apText = short => {
 const aiCtx = () => {
   const out = [], P = apText(false), E = store.get('syx-elig', null), A = store.get('syx-apps', []), F = store.get('syx-fav', []);
   if (P) out.push('PROFIL ENREGISTRÉ PAR LE CANDIDAT : ' + P + '.');
+  if (E && !E.ok && E.niv && dataOk) try { Object.assign(E, elTri({pays: E.pays, niv: E.niv, dom: E.dom || 'Tous', age: E.age || 0, exp: E.exp || 0}).noms); } catch (e) {} // réponses revenues du compte
   if (E && E.ok) out.push("RÉSULTAT DE SON TEST D'ÉLIGIBILITÉ SUR LE SITE : bourses compatibles : " + E.ok.join(', ') + (E.near && E.near.length ? ' ; presque compatibles, avec ce qui manque : ' + E.near.join(', ') : '') + '.');
   if (A && A.length) out.push('SES CANDIDATURES SUIVIES SUR LE SITE (Mes candidatures) : ' + A.slice(0, 10).map(a => a.n + ' (étape : ' + a.s + (a.dl ? ', date limite ' + a.dl : '') + ')').join(', ') + '.');
   if (Array.isArray(F) && F.length) out.push('SES FAVORIS : ' + F.slice(0, 10).map(x => x.n || x).join(', ') + '.');
@@ -7607,7 +7619,7 @@ if ($('#ap-f')) {
   $('#ap-clear').addEventListener('click', () => { try { localStorage.removeItem('syx-aiprof'); } catch (e) {} drawAP(); });
   drawAP();
 }
-document.addEventListener('click', e => { if (!e.target.closest('#wipe')) return; const en = lang === 'en'; if (!confirm(en ? 'Erase your favourites, tracked applications, plan, profile and questionnaire result on this device?' : 'Effacer vos favoris, candidatures suivies, plan, profil et résultat du questionnaire sur cet appareil ?')) return; try { Object.keys(localStorage).filter(k => /^syx-|^pays$/.test(k)).forEach(k => localStorage.removeItem(k)); } catch (err) {} try { drawApps(); drawFav(); drawAP(); } catch (err) {} $('#wipe-st').textContent = en ? 'Done. Your data has been erased from this device.' : 'C\'est fait. Vos données ont été effacées de cet appareil.'; try { favCount(); } catch (err) {} });
+document.addEventListener('click', e => { if (!e.target.closest('#wipe')) return; const en = lang === 'en'; if (!confirm(en ? 'Erase your favourites, tracked applications, plan, profile and questionnaire result on this device?\n\nIf you have an account, it is not deleted: what is saved there stays there.' : 'Effacer vos favoris, candidatures suivies, plan, profil et résultat du questionnaire sur cet appareil ?\n\nSi vous avez un compte, il n’est pas supprimé : ce qui y est enregistré y reste.')) return; try { Object.keys(localStorage).filter(k => /^syx-|^pays$/.test(k)).forEach(k => localStorage.removeItem(k)); } catch (err) {} try { drawApps(); drawFav(); drawAP(); } catch (err) {} $('#wipe-st').textContent = en ? 'Done. Your data has been erased from this device.' : 'C\'est fait. Vos données ont été effacées de cet appareil.'; try { favCount(); } catch (err) {} });
 addEventListener('hashchange', () => { if (location.hash === '#candidatures') { try { drawApps(); } catch (e) {} } if (location.hash === '#favoris') { try { drawFav(); } catch (e) {} } });
 
 /* ===== Lexique automatique de l'actualité ===== */
