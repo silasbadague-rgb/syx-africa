@@ -53,6 +53,9 @@ sw.js / manifest.webmanifest / icons/
 jeunes.js
   Les liens directs vers une offre partagée, la fiche qui s'ouvre à l'arrivée, les alertes personnalisées, le bloc « Pour vous » et les témoignages de l'accueil, l'installation de l'application et le bandeau « hors connexion ».
 
+vert.js
+  Le bouton qui passe au vert (« ✓ Envoyé ») et le message vert en bas de l'écran, après une validation réussie. Utilisé par le site, Mon espace, Organisations et l'espace fondateur.
+
 img/partage*.jpg
   Les images d'aperçu montrées par WhatsApp, Facebook et LinkedIn quand un jeune partage une offre.
 

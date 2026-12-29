@@ -229,8 +229,8 @@ window.SYXConnexion = (() => {
         <button class="btn gold" style="margin-top:14px">${compte.mot_de_passe ? t('Changer mon mot de passe', 'Change my password') : t('Enregistrer mon mot de passe', 'Save my password')}</button><div class="msg" role="status"></div></form>`;
     brancherVoir(el);
     const q = s => el.querySelector(s);
-    const soumettre = (sel, f) => { const form = q(sel), m = form.querySelector('.msg'), b = form.querySelector('.btn'); form.onsubmit = async e => { e.preventDefault(); b.disabled = true; const [cls, x] = await f(); if (!form.isConnected) return; b.disabled = false; m.className = 'msg on ' + cls; m.textContent = x; }; };
-    const apres = (sel, x) => { change(); const m = document.querySelector(sel + ' .msg'); if (m) { m.className = 'msg on ok'; m.textContent = x; } return ['ok', x]; };
+    const soumettre = (sel, f) => { const form = q(sel), m = form.querySelector('.msg'), b = form.querySelector('.btn'); form.onsubmit = async e => { e.preventDefault(); b.disabled = true; const [cls, x] = await f(); if (!form.isConnected) return; b.disabled = false; m.className = 'msg on ' + cls; m.textContent = x; if (cls === 'ok' && window.SYXVert) SYXVert.bouton(b); }; };
+    const apres = (sel, x) => { change(); const m = document.querySelector(sel + ' .msg'); if (m) { m.className = 'msg on ok'; m.textContent = x; if (window.SYXVert) SYXVert.bouton(m.closest('form').querySelector('.btn')); } return ['ok', x]; };
     soumettre('#sx-tel', async () => {
       const i = q('#sx-num-ind').value, n = lire(i, q('#sx-num').value); if (!n) return ['bad', texte('numero')];
       const r = await appel('securite', {action: 'telephone', ...n}); if (r.s !== 200) return ['bad', texte(r.j.erreur)];

@@ -105,7 +105,7 @@ details.org-mail form{margin-top:12px}
     btn.disabled = true;
     fetch('api/organisation/contact', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({...fd, type: 'sponsor'})})
       .then(r => {
-        if (r.ok) { btn.disabled = false; f.reset(); out.innerHTML = `<p class="sp-ok">${both('Merci ! Votre demande est bien arrivée. Nous vous répondons sous 3 jours ouvrés.', 'Thank you! Your request has arrived. We will reply within 3 working days.')}</p>`; return; }
+        if (r.ok) { btn.disabled = false; f.reset(); if (window.SYXVert) SYXVert.bouton(btn); out.innerHTML = `<p class="sp-ok">${both('Demande envoyée. Merci.', 'Request sent. Thank you.')}</p>`; return; }
         if (r.status === 400) { btn.disabled = false; out.innerHTML = `<p>${both('Vérifiez le nom de l\'organisation, votre nom et votre e-mail.', 'Please check the organisation name, your name and your e-mail.')}</p>`; return; }
         fallback();
       }).catch(fallback);

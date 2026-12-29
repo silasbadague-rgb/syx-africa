@@ -44,14 +44,14 @@
 .alf .syx-canal{display:flex;gap:10px;flex-wrap:wrap}.alf .syx-canal label{display:flex;gap:6px;align-items:center;border:1px solid var(--rule,#e6ded0);border-radius:999px;padding:6px 14px;cursor:pointer}
 .alf .syx-canal label:has(input:checked){border-color:#102653;background:#eef3fa;font-weight:700}
 .alf .syx-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.alf .syx-ok{background:#e9f6ee;border-left:4px solid #1f8f4e;padding:12px 14px;border-radius:8px;color:#14532d}
+.syx-ok{margin:12px 0 0;scroll-margin-bottom:96px;background:#e9f6ee;border-left:4px solid #1f8f4e;padding:12px 14px;border-radius:8px;color:#14532d}
 .syx-wa-btn{display:inline-flex;gap:8px;align-items:center;background:#1f8f4e!important;color:#fff!important;border-color:#1f8f4e!important}
 .ft-app{margin-top:14px}.ft-app button{font:inherit;font-weight:700;background:#fff;color:#102653;border:0;border-radius:999px;padding:9px 16px;cursor:pointer}
 body.lite .syx-tem figcaption img.ph{display:none}
 .syx-sig-b{background:none;border:0;padding:0;font:inherit;color:#9a2b1d;text-decoration:underline;cursor:pointer}
 .syx-sig{display:grid;gap:10px;margin-top:10px;background:#fbf6f4;border-radius:12px;padding:14px}.syx-sig.hide{display:none}
 .syx-sig label{display:grid;gap:4px;font-size:14px;font-weight:600}.syx-sig select,.syx-sig textarea,.syx-sig input{font:inherit;font-weight:400;padding:8px 10px;border:1px solid #d9cfc2;border-radius:8px;background:#fff}
-.syx-sig .syx-hp{position:absolute;left:-9999px;width:1px;height:1px}.syx-sig-m{margin:0;font-size:14px}`;
+.syx-sig .syx-hp{position:absolute;left:-9999px;width:1px;height:1px}.syx-sig-m{margin:0;font-size:14px}.syx-sig-m.ok{background:#e9f6ee;border-left:4px solid #1f8f4e;padding:10px 12px;border-radius:8px;color:#14532d}`;
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   /* ---------- langue demandée par un lien partagé (?lang=en) ---------- */
@@ -99,7 +99,7 @@ body.lite .syx-tem figcaption img.ph{display:none}
       const f = new FormData(sf), m = sf.querySelector('.syx-sig-m'), btn = sf.querySelector('button');
       btn.disabled = true;
       fetch('api/signaler', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({page, titre: name, lien: it.u || '', motif: f.get('motif'), detail: f.get('detail'), contact: f.get('contact'), site: f.get('site')})})
-        .then(r => { m.textContent = r.ok ? L('Merci ! Notre équipe vérifie cette offre.', 'Thank you! Our team is checking this offer.') : L('Envoi impossible pour le moment. Réessayez plus tard.', 'Could not send right now. Please try again later.'); if (!r.ok) btn.disabled = false; else sf.querySelectorAll('select,textarea,input,button').forEach(x => x.disabled = true); })
+        .then(r => { m.classList.toggle('ok', r.ok); if (r.ok && window.SYXVert) SYXVert.bouton(btn); m.textContent = r.ok ? L('Signalement envoyé. Merci.', 'Report sent. Thank you.') : L('Envoi impossible pour le moment. Réessayez plus tard.', 'Could not send right now. Please try again later.'); if (!r.ok) btn.disabled = false; else sf.querySelectorAll('select,textarea,input,button').forEach(x => x.disabled = true); })
         .catch(() => { m.textContent = L('Pas de connexion. Réessayez plus tard.', 'No connection. Please try again later.'); btn.disabled = false; });
     });
     d.addEventListener('click', e => { const sb = e.target.closest('[data-sig]'); if (sb && sf) { sf.classList.toggle('hide'); return; } if (e.target === d || e.target.closest('.x,[data-close]')) { closePop(); if (/\//.test(location.hash)) history.replaceState(null, '', '#' + page); } });
@@ -216,7 +216,8 @@ body.lite .syx-tem figcaption img.ph{display:none}
     if (canal === 'whatsapp' && (contact.length < 8 || contact.length > 15)) { out.textContent = L('Indiquez votre numéro WhatsApp avec l’indicatif du pays, par exemple +237 6 90 00 00 00.', 'Give your WhatsApp number with the country code, for example +234 803 000 0000.'); return; }
     const profil = {canal, contact, pays, niveau, interets, domaines};
     store.set('syx-alerte-profil', profil); drawFor();
-    const done = () => { out.innerHTML = `<p class="syx-ok"><b>${L('C’est fait.', 'Done.')}</b> ${canal === 'email' ? L('Vous recevrez par e-mail les nouvelles opportunités qui vous correspondent.', 'You will get new opportunities that match you by email.') : L('Vous recevrez sur WhatsApp les nouvelles opportunités qui vous correspondent.', 'You will get new opportunities that match you on WhatsApp.')} ${L('Sur ce téléphone, l’accueil vous montre aussi « Pour vous », avec les nouveautés signalées.', 'On this phone, the home page also shows “For you”, with new items flagged.')}</p>`; };
+    const vert = (fr, en) => window.SYXVert && SYXVert.bouton(f.querySelector('button[type=submit]'), fr, en);
+    const done = () => { vert('Inscription enregistrée', 'Signed up'); out.innerHTML = `<p class="syx-ok"><b>${L('C’est fait.', 'Done.')}</b> ${canal === 'email' ? L('Vous recevrez par e-mail les nouvelles opportunités qui vous correspondent.', 'You will get new opportunities that match you by email.') : L('Vous recevrez sur WhatsApp les nouvelles opportunités qui vous correspondent.', 'You will get new opportunities that match you on WhatsApp.')} ${L('Sur ce téléphone, l’accueil vous montre aussi « Pour vous », avec les nouveautés signalées.', 'On this phone, the home page also shows “For you”, with new items flagged.')}</p>`; };
     const ints = interets.map(k => { const x = B.INTS.find(i => i[0] === k); return x ? T(x[1]) : k; });
     const pn = (B.PAYS.find(p => p[0] === pays)) || [0, [pays, pays]];
     const msg = `${L('Inscription aux alertes ', 'Sign-up for alerts ')}${B.NOM}\n${nom}\n${canal === 'email' ? contact : 'WhatsApp +' + contact}\n${T(pn[1])}, ${niveau}\n${ints.join(', ')}${domaines.length ? '\n' + domaines.map(k => T(B.DOMS[k])).join(', ') : ''}`;
@@ -232,6 +233,7 @@ body.lite .syx-tem figcaption img.ph{display:none}
         // Adresse à confirmer : l'inscription ne compte qu'après un clic dans l'e-mail envoyé
         const j = r.ok ? await r.json().catch(() => ({})) : {};
         if (!j.confirmer) return r;
+        vert('Demande envoyée', 'Request sent');
         out.innerHTML = `<p class="syx-ok"><b>${L('Dernière étape : confirmez votre adresse.', 'Last step: confirm your address.')}</b> ${j.retard ? L('Un e-mail de confirmation vous sera envoyé d’ici demain matin à', 'A confirmation email will be sent by tomorrow morning to') : L('Nous venons d’envoyer un e-mail à', 'We have just sent an email to')} <b>${esc(contact)}</b>. ${L('Ouvrez-le et touchez « Confirmer mes alertes ». Pensez à regarder dans les courriers indésirables. Le lien est valable 7 jours.', 'Open it and tap “Confirm my alerts”. Please check your spam folder too. The link is valid for 7 days.')}</p>`;
         return null;
       })
