@@ -1,0 +1,685 @@
+{
+ "passe_le": "2026-12-29T20:11:48+00:00",
+ "nouveautes": 33,
+ "sources": [
+  {
+   "nom": "Investir au Cameroun",
+   "type": "actualites",
+   "pays": "CM",
+   "lue": true,
+   "nouveautes": 8
+  },
+  {
+   "nom": "Tchadinfos",
+   "type": "actualites",
+   "pays": "TD",
+   "lue": true,
+   "nouveautes": 1
+  },
+  {
+   "nom": "Agence ivoirienne de presse",
+   "type": "actualites",
+   "pays": "CI",
+   "lue": true,
+   "nouveautes": 1
+  },
+  {
+   "nom": "Le Soleil",
+   "type": "actualites",
+   "pays": "SN",
+   "lue": true,
+   "nouveautes": 4
+  },
+  {
+   "nom": "Socialnetlink",
+   "type": "actualites",
+   "pays": "",
+   "lue": true,
+   "nouveautes": 8
+  },
+  {
+   "nom": "Bénin Web TV",
+   "type": "actualites",
+   "pays": "BJ",
+   "lue": true,
+   "nouveautes": 10
+  },
+  {
+   "nom": "BusinessDay",
+   "type": "actualites",
+   "pays": "NG",
+   "lue": true,
+   "nouveautes": 0
+  },
+  {
+   "nom": "Financial Afrik",
+   "type": "actualites",
+   "pays": "",
+   "lue": true,
+   "nouveautes": 15
+  },
+  {
+   "nom": "The Conversation Afrique",
+   "type": "actualites",
+   "pays": "",
+   "lue": true,
+   "nouveautes": 0
+  },
+  {
+   "nom": "OMS Afrique",
+   "type": "actualites",
+   "pays": "",
+   "lue": true,
+   "nouveautes": 0
+  },
+  {
+   "nom": "Africa CDC",
+   "type": "actualites",
+   "pays": "",
+   "lue": true,
+   "nouveautes": 1
+  },
+  {
+   "nom": "TechCabal",
+   "type": "actualites",
+   "pays": "",
+   "lue": true,
+   "nouveautes": 5
+  },
+  {
+   "nom": "Opportunity Desk",
+   "type": "opportunites",
+   "pays": "",
+   "lue": true,
+   "nouveautes": 9
+  },
+  {
+   "nom": "Opportunities for Africans",
+   "type": "opportunites",
+   "pays": "",
+   "lue": true,
+   "nouveautes": 8
+  },
+  {
+   "nom": "Scholars4Dev",
+   "type": "opportunites",
+   "pays": "",
+   "lue": true,
+   "nouveautes": 4
+  },
+  {
+   "nom": "ONAPE (Tchad)",
+   "type": "emplois",
+   "pays": "TD",
+   "lue": true,
+   "nouveautes": 3
+  },
+  {
+   "nom": "FNE (Cameroun)",
+   "type": "emplois",
+   "pays": "CM",
+   "lue": false,
+   "raison": "aucune offre lue : la page a peut-être changé",
+   "nouveautes": 0
+  },
+  {
+   "nom": "ACPE (Congo)",
+   "type": "emplois",
+   "pays": "CG",
+   "lue": true,
+   "nouveautes": 7
+  },
+  {
+   "nom": "ReliefWeb (ONU et ONG)",
+   "type": "emplois",
+   "pays": "",
+   "lue": false,
+   "raison": "pas de réponse",
+   "nouveautes": 0
+  }
+ ],
+ "pays_sans_offre": [
+  "AO",
+  "BI",
+  "BW",
+  "CD",
+  "CF",
+  "CV",
+  "DJ",
+  "DZ",
+  "EG",
+  "ER",
+  "ET",
+  "GA",
+  "GM",
+  "GN",
+  "GQ",
+  "KM",
+  "LR",
+  "LS",
+  "LY",
+  "MG",
+  "MR",
+  "MW",
+  "MZ",
+  "NA",
+  "NG",
+  "RW",
+  "SC",
+  "SD",
+  "SL",
+  "SO",
+  "SS",
+  "ST",
+  "SZ",
+  "TN",
+  "TZ",
+  "UG",
+  "ZM",
+  "ZW"
+ ],
+ "liste": [
+  {
+   "id": "7f093dd3c320",
+   "genre": "actualite",
+   "rubrique": "actualites",
+   "titre": "Routes : 5 milliards de FCFA à engager pour des études de construction ou de réhabilitation de plus de 1 000 km",
+   "lien": "https://www.investiraucameroun.com/gestion-publique/2912-24306-routes-5-milliards-de-fcfa-a-engager-pour-des-etudes-de-construction-ou-de-rehabilitation-de-plus-de-1-000-km",
+   "source": "Investir au Cameroun",
+   "sujet": "eco",
+   "date_iso": "2026-12-29",
+   "pays": [
+    "CM"
+   ],
+   "langue": "fr",
+   "resume": "Le ministère des Travaux publics (MINTP) envisage de mobiliser un peu plus de 5 milliards de FCFA pour la réalisation des études préalables à la construction et à la réhabilitation de 1 017,5 km de routes dans cinq régions du Cameroun. C’est ce que renseignent deux appels d’offres signés le 22 …",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "69272e3e6d85",
+   "genre": "actualite",
+   "rubrique": "actualites",
+   "titre": "Sport, santé et médias : 50 acteurs en formation à N’Djamena",
+   "lien": "https://tchadinfos.com/2026/12/29/sport-sante-et-medias-50-acteurs-en-formation-a-ndjamena/",
+   "source": "Tchadinfos",
+   "sujet": "educ",
+   "date_iso": "2026-12-29",
+   "pays": [
+    "TD"
+   ],
+   "langue": "fr",
+   "resume": "Le Comité olympique et sportif tchadien (COST) a lancé, ce lundi 28 décembre 2026, une formation de trois jours destinée à renforcer la protection des sportifs et à promouvoir une information rigoureuse, utile et respectueuse. La formation réunit cinquante participants, parmi lesquels des …",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "5ee2ebe916f0",
+   "genre": "actualite",
+   "rubrique": "actualites",
+   "titre": "Côte d’Ivoire-AIP/Inter/ Rétrospective 2026: une année de bouleversements géopolitiques, de crises et de nouveaux défis économiques",
+   "lien": "https://www.aip.ci/cote-divoire-aip-inter-retrospective-2026-une-annee-de-bouleversements-geopolitiques-de-crises-et-de-nouveaux-defis-economiques/",
+   "source": "Agence ivoirienne de presse",
+   "sujet": "eco",
+   "date_iso": "2026-12-29",
+   "pays": [
+    "CI"
+   ],
+   "langue": "fr",
+   "resume": "Abidjan, 29 déc 2026 (AIP) – De la capture du président vénézuélien Nicolás Maduro par les forces américaines aux frappes contre l’Iran, en passant par la guerre au Moyen-Orient, les tensions en Afrique et les recompositions politiques en Asie, l’année 2026 aura été marquée par une succession …",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "c62d47e23a4f",
+   "genre": "actualite",
+   "rubrique": "actualites",
+   "titre": "Kédougou : Un budget de 1,18 milliard de FCFA adopté à l’unanimité",
+   "lien": "https://lesoleil.sn/actualites/economie/kedougou-un-budget-de-118-milliard-de-fcfa-adopte-a-lunanimite/",
+   "source": "Le Soleil",
+   "sujet": "eco",
+   "date_iso": "2026-12-29",
+   "pays": [
+    "SN"
+   ],
+   "langue": "fr",
+   "resume": "Le conseil municipal de Kédougou a adopté mardi à l’unanimité le budget 2027, arrêté à 1 180 279 000 FCFA. L’électrification, les infrastructures et l’investissement dans la jeunesse constituent les principales priorités. Les conseillers municipaux de Kédougou ont adopté hier le budget 2027, qui …",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "d926f1b4560a",
+   "genre": "actualite",
+   "rubrique": "actualites",
+   "titre": "SocialNetLink Top 10 of 2026: the Senegalese tech entrepreneurs who made the news",
+   "lien": "https://www.socialnetlink.org/2026/12/29/top-10-senegalese-tech-entrepreneurs-2026-socialnetlink/",
+   "source": "Socialnetlink",
+   "sujet": "entrep",
+   "date_iso": "2026-12-29",
+   "langue": "fr",
+   "resume": "Tanel’s acquisition by Alan, a Galien Prize for Eyone Medical, an InTouch contract in The Gambia: ten Senegalese tech entrepreneurs who made the news on SocialNetLink in 2026.",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "82ad5e3fd99d",
+   "genre": "actualite",
+   "rubrique": "actualites",
+   "titre": "Ebola en RDC : à Beni, quatre contacts sur dix sans visite le 27 décembre",
+   "lien": "https://beninwebtv.com/rdc-ebola-beni-suivi-contacts-27-decembre/",
+   "source": "Bénin Web TV",
+   "sujet": "sante",
+   "date_iso": "2026-12-29",
+   "pays": [
+    "CD"
+   ],
+   "langue": "fr",
+   "resume": "Parmi les personnes exposées au virus à Beni, 1 107 n’avaient encore jamais rencontré les équipes sanitaires. Une cellule est chargée de les retrouver.",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "e470e0433200",
+   "genre": "actualite",
+   "rubrique": "actualites",
+   "titre": "Botswana : Sefalana confirme une hausse de 10 à 12 % de son bénéfice avant impôt",
+   "lien": "https://www.financialafrik.com/2026/12/29/botswana-sefalana-confirme-hausse-benefice-avant-impot-semestre-2026/",
+   "source": "Financial Afrik",
+   "sujet": "finance",
+   "date_iso": "2026-12-29",
+   "pays": [
+    "BW"
+   ],
+   "langue": "fr",
+   "resume": "Le distributeur Sefalana confirme sa prévision de croissance du bénéfice semestriel avant impôt : entre 10 et 12 %, résultats attendus fin janvier 2027.",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "cf27634c7619",
+   "genre": "actualite",
+   "rubrique": "actualites",
+   "titre": "Their Recovery, His Greatest Victory",
+   "lien": "https://africacdc.org/news-item/their-recovery-his-greatest-victory/",
+   "source": "Africa CDC",
+   "sujet": "sante",
+   "date_iso": "2026-12-28",
+   "langue": "en",
+   "resume": "From Mongbwalu to Beni, Ebola case management expert Bonheur Ndoko shares his daily fight for his patients, his personal sacrifices, moments of sorrow and the immense joy of seeing a life saved. There are smiles Bonheur Ndoko will never forget. They belong to patients who, after days of battling …",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "816ba5c6a120",
+   "genre": "actualite",
+   "rubrique": "actualites",
+   "titre": "Two bands, three recipients: The math behind MTN’s ₦754 billion Mafab deal",
+   "lien": "https://techcabal.com/2026/12/29/the-math-behind-mtns-%e2%82%a6754bn-mafab-deal/",
+   "source": "TechCabal",
+   "sujet": "eco",
+   "date_iso": "2026-12-29",
+   "langue": "en",
+   "resume": "Who gets the money when MTN pays ₦754 billion for Mafab's airwaves? A senior NCC official explains what the regulator takes, what goes to the government and what is still unclear.",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "b951e41fa607",
+   "genre": "actualite",
+   "rubrique": "actualites",
+   "titre": "Riz de Ndop : le gouvernement programme 12 milliards de FCFA d’investissements pour l’UNVDA en 2027",
+   "lien": "https://www.investiraucameroun.com/gestion-publique/2912-24305-riz-de-ndop-le-gouvernement-programme-12-milliards-de-fcfa-d-investissements-pour-l-unvda-en-2027",
+   "source": "Investir au Cameroun",
+   "sujet": "agri",
+   "date_iso": "2026-12-29",
+   "pays": [
+    "CM"
+   ],
+   "langue": "fr",
+   "resume": "Le gouvernement camerounais prévoit de consacrer 12,6 milliards de FCFA au renforcement des capacités de production, de transformation et de stockage du riz de l’Upper Nun Valley Development Authority (UNVDA) en 2027. Selon les inscriptions du Budget d’investissement public (BIP) du prochain …",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "853fb3cfa3b1",
+   "genre": "actualite",
+   "rubrique": "actualites",
+   "titre": "Entreprenariat et numérique : la maitrise de l’intelligence économique, une urgence pour les entreprises",
+   "lien": "https://lesoleil.sn/actualites/economie/entreprenariat-et-numerique-la-maitrise-de-lintelligence-economique-une-urgence-pour-les-entreprises/",
+   "source": "Le Soleil",
+   "sujet": "tech",
+   "date_iso": "2026-12-29",
+   "pays": [
+    "SN"
+   ],
+   "langue": "fr",
+   "resume": "La maitrise de l’intelligence économique est devenue une nécessité pour renforcer la compétitivité des entreprises sénégalaises, les exportations mais aussi le développement des ressources naturelles et pour anticiper les risques économiques en protégeant les innovations. C’est ce qui a été relevé …",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "d412893447dc",
+   "genre": "actualite",
+   "rubrique": "actualites",
+   "titre": "Top 10 SocialNetLink 2026 : les entrepreneurs sénégalais de la tech qui ont fait l’actualité",
+   "lien": "https://www.socialnetlink.org/2026/12/29/top-10-entrepreneurs-senegalais-tech-2026-socialnetlink/",
+   "source": "Socialnetlink",
+   "sujet": "entrep",
+   "date_iso": "2026-12-29",
+   "langue": "fr",
+   "resume": "Rachat de Tanel par Alan, Prix Galien pour Eyone Medical, contrat d’InTouch en Gambie : dix entrepreneurs sénégalais de la tech qui ont fait l’actualité sur SocialNetLink en 2026.",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "5b2552a3745b",
+   "genre": "actualite",
+   "rubrique": "actualites",
+   "titre": "Cacao ivoirien : la LIDOPA réclame des excuses et la publication des chèques",
+   "lien": "https://beninwebtv.com/cacao-ivoirien-lidopa-excuses-publication-cheques-rachat-stocks/",
+   "source": "Bénin Web TV",
+   "sujet": "agri",
+   "date_iso": "2026-12-29",
+   "pays": [
+    "BJ"
+   ],
+   "langue": "fr",
+   "resume": "Pour la ligue agricole, le bilan du rachat des stocks de la campagne 2025-2026 doit permettre de vérifier le paiement de chaque livraison de fèves.",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "5fdf5658d1ac",
+   "genre": "actualite",
+   "rubrique": "actualites",
+   "titre": "Zambie : Jubilee Metals se rapproche d’une cession de 35 millions de dollars",
+   "lien": "https://www.financialafrik.com/2026/12/29/zambie-jubilee-metals-cession-35-millions-dollars-cuivre/",
+   "source": "Financial Afrik",
+   "sujet": "finance",
+   "date_iso": "2026-12-29",
+   "pays": [
+    "ZM"
+   ],
+   "langue": "fr",
+   "resume": "Le producteur de cuivre Jubilee Metals annonce la validation des audits par son acheteur et vise la signature des accords définitifs au 10 janvier 2027.",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "0e25556089bb",
+   "genre": "actualite",
+   "rubrique": "actualites",
+   "titre": "Nigeria’s data centres form coalition before January 1 CBN deadline",
+   "lien": "https://techcabal.com/2026/12/28/nigeria-data-centres-coalition-deadline/",
+   "source": "TechCabal",
+   "sujet": "tech",
+   "date_iso": "2026-12-28",
+   "langue": "en",
+   "resume": "Fifteen of Nigeria’s leading data centre and cloud providers have formed the Nigeria Digital Infrastructure Coalition to help financial institutions meet the Central Bank of Nigeria’s January 1, 2027 deadline for localising payment data. They aim to reassure banks of domestic capacity, guide …",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "c9607737ed00",
+   "genre": "stage",
+   "rubrique": "offres",
+   "titre": "Organisation for Economic Co-operation and Development (OECD) Internships 2027",
+   "lien": "https://opportunitydesk.org/2026/12/29/oecd-internships-2027/",
+   "source": "Opportunity Desk",
+   "relais": true,
+   "langue": "en",
+   "resume": "Deadline: Rolling Basis Applications are open for the Organisation for Economic Co-operation and Development (OECD) Internships 2027. The OECD internships aim to bring curious and motivated students from diverse backgrounds into the Organisation to support the work of the OECD. It is an opportunity …",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "9f54356c3b2e",
+   "genre": "bourse",
+   "rubrique": "bourses",
+   "titre": "Hyundai Motor Group Scholarships 2027/2028 for young Africans to study at SOAS University of London (Funded Study plus Annual stipend)",
+   "lien": "https://www.opportunitiesforafricans.com/hyundai-motor-group-scholarships-2027-2028-for-young-africans-to-study-at-soas-university-of-london/",
+   "source": "Opportunities for Africans",
+   "relais": true,
+   "date": "2027-03-05",
+   "langue": "en",
+   "resume": "Application Deadline: 5 March 2027 Applications are now open for the 2027/2028 Hyundai Motor Group Scholarships. Hyundai Motor Group is offering multiple scholarships intended to nurture talent from Africa at…",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "c43fe139ff65",
+   "genre": "bourse",
+   "rubrique": "bourses",
+   "titre": "Illinois Wesleyan University International Students Scholarships",
+   "lien": "https://www.scholars4dev.com/illinois-wesleyan-university-international-students-scholarships/",
+   "source": "Scholars4Dev",
+   "relais": true,
+   "date": "2027-03-15",
+   "langue": "en",
+   "resume": "2027 Illinois Wesleyan University Scholarships are open to international students from all countries. The merit scholarships of US$15,000 to US$38,000 a year and two full-tuition President's Scholarships are towards a Bachelor's degree at Illinois Wesleyan University in the USA. The preferred …",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "2b028ed27468",
+   "genre": "jeunes",
+   "rubrique": "offres",
+   "titre": "Eisenhower Global Scholars Program 2027-2028",
+   "lien": "https://opportunitydesk.org/2026/12/29/eisenhower-global-scholars-program-2027-2028/",
+   "source": "Opportunity Desk",
+   "relais": true,
+   "date": "2027-03-31",
+   "langue": "en",
+   "resume": "Deadline: March 31, 2027 Applications are open for the Eisenhower Global Scholars Program 2027-2028. The Eisenhower Global Scholars Program sends four American university graduates abroad annually for an academic year of postgraduate studies at two prestigious European universities, the University …",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "c5fe86fcb543",
+   "genre": "stage",
+   "rubrique": "offres",
+   "titre": "Allan Gray Graduate Analyst Programme 2028 for final‑year South African students",
+   "lien": "https://www.opportunitiesforafricans.com/allan-gray-graduate-analyst-programme-2028-for-final-year-south-african-students/",
+   "source": "Opportunities for Africans",
+   "relais": true,
+   "date": "2027-03-12",
+   "langue": "en",
+   "resume": "Application Deadline: 12 March 2027 Applications are now open for the 2028 Allan Gray Graduate Analyst Programme. GAP is a rotational programme that is designed to deepen your analytical strength,…",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "cd32ead27d5b",
+   "genre": "bourse",
+   "rubrique": "bourses",
+   "titre": "Global Undergraduate Exchange Program (Global UGRAD)",
+   "lien": "https://www.scholars4dev.com/global-undergraduate-exchange-program-global-ugrad/",
+   "source": "Scholars4Dev",
+   "relais": true,
+   "date": "2027-01-11",
+   "langue": "en",
+   "resume": "Global UGRAD scholarships for 2027-28 are open to undergraduate students from participating countries. The scholarships cover one semester of non-degree study at a US college or university, with travel, tuition, room and board, insurance and a stipend. Deadline is 11 January 2027. …",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "44983a02e0ae",
+   "genre": "formation",
+   "rubrique": "formations",
+   "titre": "Commonwealth Young Leaders Fellowship 2027",
+   "lien": "https://opportunitydesk.org/2026/12/29/commonwealth-young-leaders-fellowship-2027/",
+   "source": "Opportunity Desk",
+   "relais": true,
+   "date": "2027-01-05",
+   "langue": "en",
+   "resume": "Deadline: January 5, 2027 Applications are open for the Commonwealth Young Leaders Fellowship 2027. The Fellowship is the flagship leadership programme of the Commonwealth Leaders Academy. It equips emerging leaders with the skills, international exposure and collaborative networks to address …",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "084ef7ae525e",
+   "genre": "jeunes",
+   "rubrique": "offres",
+   "titre": "The UNESCO-UNEVOC TVET Leadership Programme (TLP) 2027 for mid- to senior-level TVET leaders",
+   "lien": "https://www.opportunitiesforafricans.com/the-unesco-unevoc-tvet-leadership-programme-tlp-2027-for-mid-to-senior-level-tvet-leaders/",
+   "source": "Opportunities for Africans",
+   "relais": true,
+   "date": "2027-01-31",
+   "langue": "en",
+   "resume": "Application Deadline: 31 January 2027. Applications are now open for the 2027 UNESCO-UNEVOC TVET Leadership Programme. The UNESCO-UNEVOC TVET Leadership Programme (TLP) is a flagship global programme designed to strengthen…",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "1fda658a043e",
+   "genre": "bourse",
+   "rubrique": "bourses",
+   "titre": "ASEAN Undergraduate Scholarships at National University of Singapore",
+   "lien": "https://www.scholars4dev.com/asean-undergraduate-scholarships-national-university-of-singapore/",
+   "source": "Scholars4Dev",
+   "relais": true,
+   "langue": "en",
+   "resume": "2027 ASEAN Undergraduate Scholarships are open to citizens of ASEAN countries other than Singapore. The scholarships cover subsidised tuition fees plus living and accommodation allowances for a Bachelor's degree at the National University of Singapore. Apply for admission between 16 December 2026 …",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "2d227b885925",
+   "genre": "jeunes",
+   "rubrique": "offres",
+   "titre": "UNESCO-UNEVOC TVET Leadership Programme 2027",
+   "lien": "https://opportunitydesk.org/2026/12/29/unesco-unevoc-tvet-leadership-programme-2027/",
+   "source": "Opportunity Desk",
+   "relais": true,
+   "date": "2027-01-31",
+   "langue": "en",
+   "resume": "Deadline: January 31, 2027 Applications for the UNESCO-UNEVOC TVET Leadership Programme 2027 are now open. The UNESCO-UNEVOC TVET Leadership Programme (TLP) is a flagship global programme designed to strengthen the capacity of TVET leaders to drive institutional and systems-level transformation …",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "dcb4bef53fd2",
+   "genre": "jeunes",
+   "rubrique": "offres",
+   "titre": "The NASEM Mentorship Programme 2027 for early-career Women in Vaccinology",
+   "lien": "https://www.opportunitiesforafricans.com/the-nasem-mentorship-programme-2027-for-early-career-women-in-vaccinology/",
+   "source": "Opportunities for Africans",
+   "relais": true,
+   "date": "2027-12-31",
+   "langue": "en",
+   "resume": "Application Deadline: December 31st, 2027 Applications are now open for the 2027 NASEM Mentorship Programme. With support from the Gates Foundation, the National Academies of Sciences, Engineering, and Medicine (NASEM)…",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "7f0824426f74",
+   "genre": "bourse",
+   "rubrique": "bourses",
+   "titre": "Africa Scholarship Programme at Wageningen University",
+   "lien": "https://www.scholars4dev.com/africa-scholarship-programme-at-wageningen-university/",
+   "source": "Scholars4Dev",
+   "relais": true,
+   "langue": "en",
+   "resume": "2027-28 Africa Scholarship Programme awards are open to African students with a first-class Bachelor's degree. The full scholarships are towards a Master's degree at Wageningen University & Research in the Netherlands. Complete Master's applications were due by 1 December 2026 for courses starting …",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "16f3266062da",
+   "genre": "emploi",
+   "rubrique": "offres",
+   "titre": "technicien(ne) en nouvelle technologies de l’information et de la communication (NTIC)",
+   "lien": "https://onape.td/poste/technicienne-en-nouvelle-technologies-de-linformation-et-de-la-communication-ntic/",
+   "source": "ONAPE (Tchad)",
+   "pays": [
+    "TD"
+   ],
+   "langue": "fr",
+   "resume": "-Le/la titulaire garantit la performance, la sécurité et la disponibilité de l’infrastructure informatique et télécom du Bureau Pays, tout en assurant l’assistance technique aux utilisateurs : Infrastructure & Réseaux : Installation et maintenance du matériel (PC, serveurs, onduleurs, imprimantes) …",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "50760a4a00ba",
+   "genre": "emploi",
+   "rubrique": "offres",
+   "titre": "Chargé du Suivi Opérationnel NFR",
+   "lien": "https://www.acpe.cg/details-offre-emplois/5123",
+   "source": "ACPE (Congo)",
+   "date": "2027-01-14",
+   "pays": [
+    "CG"
+   ],
+   "langue": "fr",
+   "resume": "Chargé du Suivi Opérationnel NFR (H/F) Entreprise : Puma International Congo S.A. Lieu : Brazzaville Type de contrat : CDD Description du poste: Assurer le suivi opérationnel, administratif et commercial des activités NFR, garantir la fiabilité des données de performance, faciliter le traitement …",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "910b4ae0267d",
+   "genre": "emploi",
+   "rubrique": "offres",
+   "titre": "Un/Une Chef(fe) de Projet Multisectoriel Zone d’intervention : Ennedi EST (Amdjarass et alentours)",
+   "lien": "https://onape.td/poste/un-une-cheffe-de-projet-multisectoriel-zone-dintervention-ennedi-est-amdjarass-et-alentours/",
+   "source": "ONAPE (Tchad)",
+   "date": "2027-01-07",
+   "pays": [
+    "TD"
+   ],
+   "langue": "fr",
+   "resume": "-1. Gestion de projet Assurer la mise en œuvre, supervision, suivi et reporting des volets Protection et EHA (en lien avec le RP SAME/MPCA). Gérer les RH dédiées au projet et administrer le budget de manière efficace et transparente. Superviser les approvisionnements, la logistique (achats …",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "1e84c99ca336",
+   "genre": "emploi",
+   "rubrique": "offres",
+   "titre": "COMMERCIAL",
+   "lien": "https://www.acpe.cg/details-offre-emplois/5121",
+   "source": "ACPE (Congo)",
+   "date": "2027-01-12",
+   "pays": [
+    "CG"
+   ],
+   "langue": "fr",
+   "resume": "Commercial (H/F) Entreprise : KAC CONGO Lieu : POINTE-NOIRE Type de contrat : CDD Description du poste : Assurer le développement du portefeuille clients et contribuer à la croissance du chiffre d'affaires de l'entreprise à travers la prospection commerciale, l'identification de nouvelles …",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "c26c8a58853c",
+   "genre": "emploi",
+   "rubrique": "offres",
+   "titre": "Coordinateur/trice des Ressources Humaines Sahel (f/h/x)",
+   "lien": "https://onape.td/poste/coordinateur-trice-des-ressources-humaines-sahel-f-h-x/",
+   "source": "ONAPE (Tchad)",
+   "date": "2027-01-15",
+   "pays": [
+    "TD"
+   ],
+   "langue": "fr",
+   "resume": "-A. Technicien et Manager RH Gestion RH : Gérer les dossiers du personnel (recrutement, contrats, briefings, confidentialité) et superviser la qualité et l’équité des processus RH pays. Outils & Références : Développer et harmoniser avec le Siège les outils RH (timesheet, évaluations, contrats …",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "eb515041e3b5",
+   "genre": "emploi",
+   "rubrique": "offres",
+   "titre": "Ingénieur pédagogique",
+   "lien": "https://www.acpe.cg/details-offre-emplois/5119",
+   "source": "ACPE (Congo)",
+   "date": "2027-01-12",
+   "pays": [
+    "CG"
+   ],
+   "langue": "fr",
+   "resume": "Ingénieur Pédagogique (H/F) Entreprise: KAC CONGO Lieu: Pointe-Noire Type de contrat : CDD Rémunération : Description du poste: Ingénieur pédagogique spécialisé en formation des adultes, disposant de 5 ans minimum d'expérience en alphabétisation fonctionnelle et en développement des compétences …",
+   "trouve_le": "2026-12-29"
+  }
+ ],
+ "vus": [
+  "7f093dd3c320",
+  "69272e3e6d85",
+  "5ee2ebe916f0",
+  "c62d47e23a4f",
+  "d926f1b4560a",
+  "82ad5e3fd99d",
+  "e470e0433200",
+  "cf27634c7619",
+  "816ba5c6a120",
+  "b951e41fa607",
+  "853fb3cfa3b1",
+  "d412893447dc",
+  "5b2552a3745b",
+  "5fdf5658d1ac",
+  "0e25556089bb",
+  "c9607737ed00",
+  "9f54356c3b2e",
+  "c43fe139ff65",
+  "2b028ed27468",
+  "c5fe86fcb543",
+  "cd32ead27d5b",
+  "44983a02e0ae",
+  "084ef7ae525e",
+  "1fda658a043e",
+  "2d227b885925",
+  "dcb4bef53fd2",
+  "7f0824426f74",
+  "16f3266062da",
+  "50760a4a00ba",
+  "910b4ae0267d",
+  "1e84c99ca336",
+  "c26c8a58853c",
+  "eb515041e3b5"
+ ]
+}
