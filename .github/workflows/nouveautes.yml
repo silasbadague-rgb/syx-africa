@@ -1,0 +1,40 @@
+# Le robot des nouveautés, chaque matin et quand le fondateur touche « Chercher maintenant » dans son espace.
+# Il lit des flux et des pages publics et range ses trouvailles dans admin/nouveautes.json. Il ne publie rien.
+# Une fois par jour : dans un dépôt privé, GitHub offre un nombre limité de minutes par mois.
+name: Nouveautés à valider
+
+on:
+  schedule:
+    - cron: '50 5 * * *' # tous les jours à 5 h 50 UTC (6 h 50 à Yaoundé et N'Djamena)
+  repository_dispatch:
+    types: [nouveautes] # bouton de l'espace fondateur (functions/api/admin/nouveautes.js)
+  workflow_dispatch: {}
+
+concurrency:
+  group: nouveautes
+
+permissions:
+  contents: write
+
+jobs:
+  chercher:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Chercher les nouveautés
+        run: python3 outils/nouveautes.py | tee -a "$GITHUB_STEP_SUMMARY"; exit "${PIPESTATUS[0]}"
+      - name: Ranger la liste
+        run: |
+          mkdir /tmp/r && cp admin/nouveautes.json data/agri-chiffres.json /tmp/r/
+          git config user.name "Robot des nouveautés" && git config user.email "actions@users.noreply.github.com"
+          # Repartir de la dernière version à chaque essai, si le site a changé pendant la recherche
+          for essai in 1 2 3; do
+            git fetch -q --depth 1 origin main && git checkout -qf -B main FETCH_HEAD
+            cp /tmp/r/nouveautes.json admin/ && cp /tmp/r/agri-chiffres.json data/ && git add admin/nouveautes.json data/agri-chiffres.json
+            git diff --cached --quiet && exit 0
+            git commit -qm "Nouveautés à valider du $(date -u +%d/%m/%Y)"
+            git push -q origin main && exit 0
+            sleep 5
+          done
+          echo "::error::La liste n'a pas pu être enregistrée."; exit 1

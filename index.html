@@ -2388,7 +2388,7 @@ body.lite .mos svg>*{animation:none!important}
 <div class="adg"><figure class="adc"><figcaption><b id="ad-bt"></b><span id="ad-bs"></span></figcaption><div class="adleg" id="ad-bl"></div><div class="adb" id="ad-bars" role="list"></div><button type="button" class="adall" id="ad-all"></button><p class="adcap"><span class="fr">Source : Banque mondiale, d'après la FAO et l'OIT</span><span class="en">Source: World Bank, from FAO and ILO data</span></p></figure>
 <figure class="adc"><figcaption><b><span class="fr">Rendement des céréales depuis 2000</span><span class="en">Cereal yield since 2000</span></b><span><span class="fr">kilos récoltés par hectare</span><span class="en">kilos harvested per hectare</span></span></figcaption><div class="adleg" id="ad-ll"></div><div class="adl" id="ad-line"></div><p class="adnote" id="ad-ln"></p><p class="adcap"><span class="fr">Source : Banque mondiale, d'après la FAO</span><span class="en">Source: World Bank, from FAO data</span></p></figure></div>
 <details class="adt"><summary><span class="fr">Voir toutes les données en tableau</span><span class="en">See all the data as a table</span></summary><div class="adtw" id="ad-tab"></div></details>
-<p class="adsrc"><span class="fr">Source : Banque mondiale, Indicateurs du développement dans le monde, qui reprennent les données de la FAO, de l'OIT et des Nations unies. Dernière mise à jour de la Banque mondiale le 16 décembre 2026, données consultées le 28 décembre 2026. Les emplois agricoles sont des estimations modélisées de l'OIT.</span><span class="en">Source: World Bank, World Development Indicators, drawing on FAO, ILO and United Nations data. Last World Bank update on 16 December 2026, data retrieved on 28 December 2026. Farm jobs are ILO modelled estimates.</span> <span id="ad-links"></span></p>
+<p class="adsrc"><span class="fr">Source : Banque mondiale, Indicateurs du développement dans le monde, qui reprennent les données de la FAO, de l'OIT et des Nations unies. Dernière mise à jour de la Banque mondiale le <span data-agd="maj">16 décembre 2026</span>, données consultées le <span data-agd="vu">28 décembre 2026</span>. Les emplois agricoles sont des estimations modélisées de l'OIT.</span><span class="en">Source: World Bank, World Development Indicators, drawing on FAO, ILO and United Nations data. Last World Bank update on <span data-agd="maj">16 December 2026</span>, data retrieved on <span data-agd="vu">28 December 2026</span>. Farm jobs are ILO modelled estimates.</span> <span id="ad-links"></span></p>
 </div></div>
 <div class="adtip" id="ad-tip" hidden></div></div>
  <div class="w sec cols" id="agri-gain">
@@ -6969,8 +6969,15 @@ const adGo = () => { const sec = $('#agri-data'); if (!sec) return;
   const t0 = performance.now(), nums = [...sec.querySelectorAll('[data-v]')];
   const tick = t => { const k = Math.max(0, Math.min(1, (t - t0) / 900)), e = 1 - Math.pow(1 - k, 3); nums.forEach(b => b.textContent = adN(+b.dataset.v * e, +b.dataset.d)); if (k < 1) requestAnimationFrame(tick); };
   requestAnimationFrame(tick); };
+/* Chiffres relus dans data/agri-chiffres.json, que le robot du matin (outils/nouveautes.py) met à jour ; ceux de la page servent en attendant. */
+let agLu = false;
+const lireAgri = () => { if (agLu || !isHosted()) return; agLu = true;
+  fetch('data/agri-chiffres.json', {cache: 'no-cache'}).then(r => r.ok ? r.json().then(sansPiege) : null).then(j => { if (!j || !j.c || !j.ref || !j.trend || !(j.maj > AGD.maj)) return; Object.assign(AGD, j);
+    document.querySelectorAll('[data-agd]').forEach(s => s.textContent = new Date(j[s.dataset.agd] + 'T12:00:00').toLocaleDateString(s.closest('.en') ? 'en-GB' : 'fr-FR', {day: 'numeric', month: 'long', year: 'numeric'})); drawAgData(); }).catch(() => {}); };
+addEventListener('hashchange', () => { if (location.hash.startsWith('#agri')) lireAgri(); });
 const drawAgData = () => {
   const box = $('#ad-k'); if (!box || typeof AGD === 'undefined') return;
+  if (location.hash.startsWith('#agri')) lireAgri();
   const C = AGD.c, R = AGD.ref;
   if (adP === null || !C[adP]) { adP = (typeof pays === 'string' && C[pays]) ? pays : 'CM'; }
   const list = Object.keys(C).sort((a, b) => adName(a).localeCompare(adName(b)));
