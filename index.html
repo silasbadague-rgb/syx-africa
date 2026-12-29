@@ -1858,6 +1858,18 @@ body.lite .mos svg>*{animation:none!important}
 /* Ni pastille au-dessus des titres de page, ni flèche après les liens */
 .view .pagehead .kick,.tools3 a::after{display:none!important}
 </style>
+<style>
+/* Bas de page : sur téléphone, chaque groupe de liens s'ouvre quand on touche son titre */
+.ft-m button{all:unset;box-sizing:border-box;font:inherit;color:#fff}.ft-m svg{display:none}
+@media (max-width:700px){
+ footer .ft{row-gap:0!important}footer .ft-brand{margin-bottom:22px}footer .ft-cta{margin-top:26px}
+ footer .ft-m{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.18)}footer .ft-m:has(#ft-about){border-bottom:1px solid rgba(255,255,255,.18)}footer .ft-m b{margin:0}
+ .ft-m button{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:52px;font-size:16.5px;cursor:pointer}.ft-m button:focus-visible{outline:2px solid #DDA52B;outline-offset:2px}
+ .ft-m svg{display:block;transition:transform .2s}.ft-m.ouv svg{transform:rotate(180deg)}
+ footer .ft-m ul{display:none}footer .ft-m.ouv ul{display:grid;grid-template-columns:1fr 1fr;gap:2px 16px;padding:0 0 16px}footer .ft-m li a{display:block;padding:8px 0}
+}
+@media (prefers-reduced-motion:reduce){.ft-m svg{transition:none}}
+</style>
 </head>
 <body>
 <header>
@@ -3570,9 +3582,9 @@ body.lite .mos svg>*{animation:none!important}
    <p><span class="fr">Bourses, écoles, emplois et formations pour les jeunes d'Afrique, reliés à leur source officielle et expliqués simplement, en français et en anglais. Fondé par <a href="/a-propos" style="color:inherit">Silas Badagué Yingmon</a>.</span><span class="en">Scholarships, schools, jobs and courses for young Africans, linked to their official source and explained simply, in French and English. Founded by <a href="/en/a-propos" style="color:inherit">Silas Badagué Yingmon</a>.</span></p>
    <p class="ft-warn"><b><span class="fr">Accès gratuit</span><span class="en">Free access</span></b><span class="fr">Toutes les informations du site sont gratuites. Certains services facultatifs, comme l'accompagnement Premium, sont payants.</span><span class="en">All the information on the site is free. Some optional services, such as Premium support, are paid.</span></p>
   </div>
-  <div><b><span class="fr">Explorer</span><span class="en">Explore</span></b><ul id="ft-exp"></ul></div>
-  <div><b><span class="fr">Outils et guides</span><span class="en">Tools and guides</span></b><ul id="ft-tools"></ul></div>
-  <div><b><span class="sn"></span></b><ul id="ft-about"></ul></div>
+  <div class="ft-m"><b><button type="button" aria-expanded="false" aria-controls="ft-exp"><span class="fr">Explorer</span><span class="en">Explore</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></b><ul id="ft-exp"></ul></div>
+  <div class="ft-m"><b><button type="button" aria-expanded="false" aria-controls="ft-tools"><span class="fr">Outils et guides</span><span class="en">Tools and guides</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></b><ul id="ft-tools"></ul></div>
+  <div class="ft-m"><b><button type="button" aria-expanded="false" aria-controls="ft-about"><span class="sn"></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></b><ul id="ft-about"></ul></div>
   <div class="ft-cta"><b><span class="fr">Ne manquez plus une date limite</span><span class="en">Never miss a deadline again</span></b><p><span class="fr">Recevez par e-mail les nouvelles bourses et offres qui correspondent à votre profil.</span><span class="en">Get new scholarships and offers matching your profile by email.</span></p><a class="btn" href="#alertes" style="background:#fff;color:#0a1f3d;border-color:#fff"><span class="fr">Recevoir les alertes</span><span class="en">Get alerts</span></a><p style="margin-top:18px"><span class="fr">Faites connaître le site dans vos groupes d'étudiants.</span><span class="en">Share the site with your student groups.</span></p><button class="btn ghost" style="color:#fff;border-color:#fff" id="share" type="button"><span class="fr">Copier le message</span><span class="en">Copy the message</span></button> <span id="share-out"></span></div>
  </div>
  <div class="w ft-bot">
@@ -8108,6 +8120,11 @@ try { drawLex(); } catch (e) {}
   window.addEventListener('load', () => setTimeout(loadEV, 1500));
 })();
 }
+</script>
+<script>
+/* Bas de page sur téléphone. Sur grand écran, tout est déjà visible : le titre n'est pas un bouton. */
+(() => { const B = [...document.querySelectorAll('.ft-m button')], q = matchMedia('(max-width:700px)'), regle = () => B.forEach(b => { b.disabled = !q.matches; });
+  B.forEach(b => { b.onclick = () => { const o = b.closest('.ft-m').classList.toggle('ouv'); b.setAttribute('aria-expanded', o); }; }); q.addEventListener('change', regle); regle(); })();
 </script>
 </body>
 </html>
