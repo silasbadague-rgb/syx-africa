@@ -4442,7 +4442,7 @@
    "lieu_en": "Yaoundé, Cameroon",
    "texte_fr": "Division administrative, régies financières, magistrature et greffes ; cycle A et cycle B.",
    "texte_en": "Public school training senior civil servants, magistrates and court clerks.",
-   "lien": "https://www.enam.cm",
+   "lien": "https://concours.enam.cm",
    "acces_fr": "Concours d'entrée chaque année, avec inscription en ligne sur concours.enam.cm. En 2026, l'appel a été lancé le 4 juin et les dossiers se déposaient jusqu'au 14 août.",
    "acces_en": "Entrance exam every year, with online registration at concours.enam.cm. In 2026 the call opened on 4 June and files were accepted until 14 August.",
    "liens": [],
@@ -9728,17 +9728,12 @@
    "places_en": "Exam centres in Dakar, Thiès, Diourbel, Kaolack, Louga, Saint-Louis, etc.",
    "contact": "",
    "a_savoir": "Le détail du concours est dans la rubrique Concours, fiche « Concours de l'École polytechnique de Thiès (EPT) ».",
-   "lien_admission": "https://concours.ept.edu.sn",
+   "lien_admission": "https://ept.edu.sn/concours-d-entree-a-l-ept/",
    "sources": [
     {
      "texte_fr": "EPT, page du concours",
      "texte_en": "EPT, page du concours",
      "lien": "https://ept.edu.sn/concours-d-entree-a-l-ept/"
-    },
-    {
-     "texte_fr": "EPT, plateforme et questions fréquentes",
-     "texte_en": "EPT, plateforme et questions fréquentes",
-     "lien": "https://concours.ept.edu.sn/"
     }
    ],
    "date_repere": "2026-04-22",
@@ -14458,19 +14453,11 @@
    "places_en": "Not published: to be checked.",
    "contact": "",
    "a_savoir": "",
-   "lien_admission": "https://um6p.ma/en/apply",
+   "lien_admission": "",
    "sources": [
     {
-     "texte_fr": "Candidature, UM6P",
-     "lien": "https://um6p.ma/en/apply"
-    },
-    {
-     "texte_fr": "Bourses d'études, UM6P",
-     "lien": "https://um6p.ma/en/scholarships-admissions"
-    },
-    {
-     "texte_fr": "Programme Mastercard Foundation à l'UM6P",
-     "lien": "https://um6p.ma/en/mastercard-foundation-scholars-program-um6p"
+     "texte_fr": "Site officiel de l’UM6P",
+     "lien": "https://um6p.ma"
     }
    ],
    "date_repere": "",
