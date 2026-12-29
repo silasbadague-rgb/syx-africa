@@ -125,3 +125,5 @@ html.sombre dialog{color:var(--ink)}html.sombre select option{background:#161e2e
 html.sombre .st-rep{--sc:#a7b2c6;--ss:#222c3e}html.sombre .st-prep{--sc:#f2c25a;--ss:#32270f}
 html.sombre .n-or{--nf:#352a10;--nb:#5c4819}html.sombre .n-bleu{--nf:#1a2947;--nb:#304a7d}html.sombre .n-vert{--nf:#143020;--nb:#295a3d}html.sombre .n-rose{--nf:#391b23;--nb:#6b303f}html.sombre .n-violet{--nf:#261f44;--nb:#463a7d}
 html.sombre .c-gold{--c:#e9b54a}
+
+.av{overflow:hidden}.av img{width:100%;height:100%;object-fit:cover;display:block}

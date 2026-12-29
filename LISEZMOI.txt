@@ -257,3 +257,9 @@ Vous gérez tout dans /admin › Vie de l'équipe : annonces, retrait d'une publ
 Le code : espace/commun.js et commun.css (les mêmes écrans pour l'équipe et pour vous), functions/api/equipe/fil.js et _fil.js (enregistrement et droits), admin/equipe.js.
 Une annonce part aussi par e-mail si vous le cochez, à 40 personnes au plus (MAX_MAILS dans _fil.js), pour ne pas dépasser le nombre d'e-mails par jour.
 Modifier le texte de l'engagement demande à chaque membre de l'accepter de nouveau.
+
+MESSAGES PRIVÉS, DOCUMENTS JOINTS, PHOTOS ET ENGAGEMENTS
+/admin › Vie de l'équipe › « Messages » (vos échanges privés, et « Réglages » : qui peut écrire à qui et joindre des documents) et « Engagements » (les trois textes, qui les a acceptés).
+Un message privé est lu par ses deux personnes. Vous ne lisez que les vôtres et ceux qu'une personne vous signale.
+Documents : 5 Mo au plus chacun, 250 Mo en tout (MAX_FICHIER et MAX_TOTAL dans functions/api/equipe/_fichiers.js). Ils sont gardés en morceaux dans la base et ne sont pas dans la sauvegarde : seule leur liste y est.
+Lecture sur place : PDF (lib/pdf-3.11.174, licence Apache 2.0) et Word (lib/mammoth-1.8.0, licence BSD), images et textes. Excel et PowerPoint se téléchargent.

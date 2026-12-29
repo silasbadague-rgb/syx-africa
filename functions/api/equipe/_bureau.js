@@ -44,7 +44,7 @@ const ajoute = async (DB, compteId, genre, statut, par, s) => { const t = now();
 const ecrit = async (DB, x, statut, s) => { const t = Math.max(now(), x.maj + 1); await DB.prepare('UPDATE bureau SET statut = ?, donnees = ?, maj = ? WHERE id = ?').bind(statut, s, t, x.id).run(); return {id: x.id, maj: t}; };
 
 // Les commentaires partent avec l'élément
-const efface = (DB, id) => DB.batch([DB.prepare("DELETE FROM fil_reponses WHERE cible = 'bureau' AND cible_id = ?").bind(id), DB.prepare('DELETE FROM bureau WHERE id = ?').bind(id)]);
+const efface = (DB, id) => DB.batch([DB.prepare("DELETE FROM fil_marques WHERE fil_id IN (SELECT -id FROM fil_reponses WHERE cible = 'bureau' AND cible_id = ?)").bind(id), DB.prepare("DELETE FROM fil_reponses WHERE cible = 'bureau' AND cible_id = ?").bind(id), DB.prepare('DELETE FROM bureau WHERE id = ?').bind(id)]);
 
 /* ----- Ce que fait le membre ----- */
 export const actionMembre = async ({env, me, b, poste, prevenir}) => {

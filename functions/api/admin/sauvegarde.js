@@ -8,7 +8,7 @@
 
 import {json, ensure, adminCheck, readBody, logJ} from '../_base.js';
 
-const SANS = ['sessions', 'codes', 'limites'];
+const SANS = ['sessions', 'codes', 'limites', 'fichiers_bouts']; // le contenu des documents joints est trop lourd ; leur liste (fichiers) est gardée
 const COLONNES_SANS = {identifiants: ['mdp', 'mdp_le', 'essais', 'fenetre'], alertes: ['jeton_ok']};
 const PAR_PAGE = 2000, CLE = 'derniere_sauvegarde';
 

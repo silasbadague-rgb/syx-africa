@@ -487,6 +487,7 @@ const IC = {
   bulle: 'M4 5h16v11H9l-5 4z',
   cible: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16.5a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zM12 12h.01',
   x: 'M6 6l12 12M18 6L6 18',
+  envoi: 'M4 12l16-8-6 16-3-6z',
   tasks: 'M4 6l2 2 3-4M4 14l2 2 3-4M12 7h8M12 15h8M4 20h16',
   note: 'M5 3h14v12l-6 6H5zM19 15h-6v6M9 8h6M9 12h4',
   doc: 'M6 3h8l5 5v13H6zM14 3v5h5M9 13h7M9 17h5',
@@ -579,7 +580,8 @@ const NAV = () => {
     ['profil', 'user', t('Mon profil', 'My profile')],
     ['ambassadeur', 'award', t('Ambassadeur', 'Ambassador')]
   ];
-  if (!aBureau() && (ME.fil || []).length) L.push(['discussions', 'bulle', t('Discussions', 'Discussions'), nbFil()]);
+  if (!aBureau() && (ME.fil || []).length) L.push(['discussions', 'bulle', t('Discussions', 'Discussions'), nbFil()], ['messages', 'envoi', t('Messages', 'Messages'), ME.courrier || 0]);
+  if (!aBureau() && (ME.fil || []).some(g => g.cle === 'ambassadeurs')) L.push(['calendrier', 'cal', t('Calendrier', 'Calendar')], ['engagement', 'cert', t('Mon engagement', 'My commitment')]);
   if ((ME.attestations_equipe || []).length || (ME.cartes_equipe || []).length) L.push(['attestation', 'cert', t('Mes documents', 'My documents')]);
   if (ME.equipe && ME.equipe.rubriques.length && !aBureau()) L.push(['equipe', 'edit', t('Mettre à jour le site', 'Update the site')]);
   L.push(['parametres', 'gear', t('Paramètres', 'Settings')]);
@@ -591,15 +593,20 @@ const nbFil = () => (ME.fil || []).reduce((n, g) => n + g.nouveaux, 0);
 const bureauNav = () => { if (!aBureau()) return []; const n = window.SYXBureau ? SYXBureau.compteurs() : {};
   return [['-', t('Mon travail', 'My work')], ...(ME.equipe.taches.length ? [['poste', 'team', t('Mon poste', 'My role')]] : []), ['taches', 'tasks', t('Tâches', 'Tasks'), n.taches], ['objectifs', 'cible', t('Objectifs', 'Goals')], ['notes', 'note', t('Notes', 'Notes')], ['rapports', 'doc', t('Rapports', 'Reports'), n.rapports], ['cahier', 'book', t('Cahier des charges', 'Specifications'), n.cahier],
     ...(ME.equipe.rubriques.length ? [['equipe', 'edit', t('Mettre à jour le site', 'Update the site')]] : []),
-    ['-', t('L’équipe', 'The team')], ...((ME.fil || []).length ? [['discussions', 'bulle', t('Discussions', 'Discussions'), nbFil()]] : []), ['calendrier', 'cal', t('Calendrier', 'Calendar')], ['annuaire', 'team', t('Annuaire et documents', 'Directory and documents')], ['-', t('Mes opportunités', 'My opportunities')]]; };
+    ['-', t('L’équipe', 'The team')], ...((ME.fil || []).length ? [['discussions', 'bulle', t('Discussions', 'Discussions'), nbFil()], ['messages', 'envoi', t('Messages', 'Messages'), ME.courrier || 0]] : []), ['calendrier', 'cal', t('Calendrier', 'Calendar')], ['annuaire', 'team', t('Annuaire et documents', 'Directory and documents')], ['-', t('Mes opportunités', 'My opportunities')]]; };
 /* Discussions, calendrier, annuaire et documents : le code est dans commun.js, partagé avec l'espace du fondateur */
 let _commun = null;
 const commun = () => _commun || (_commun = SYXCommun({t, esc, api: b => api('equipe/fil', b), poste: k => tacheL(k) && ({contenus: t('Responsable contenus', 'Content manager'), communication: t('Chargé de communication', 'Communications officer'), community: 'Community manager', partenariats: t('Responsable partenariats', 'Partnerships manager'), ambassadeurs: t('Coordinateur des ambassadeurs', 'Ambassador coordinator'), moderation: t('Modérateur des offres', 'Offer moderator'), consultant: 'Consultant'})[k] || k,
-  taches: () => window.SYXBureau ? SYXBureau.echeances() : [], lu: g => { const x = (ME.fil || []).find(z => z.cle === g); if (x) x.nouveaux = 0; document.querySelectorAll('[data-go="discussions"] em').forEach(e => { const n = nbFil(); if (n) e.textContent = n; else e.remove(); }); }}));
+  taches: () => aBureau() && window.SYXBureau ? SYXBureau.echeances() : [],
+  fichier: (id, n, corps) => fetch(`../api/equipe/fichier?id=${id}&n=${n}`, corps === undefined ? {credentials: 'same-origin'} : {method: 'POST', credentials: 'same-origin', headers: {'content-type': 'text/plain'}, body: corps}),
+  photo: async image => { const r = await api('compte/photo', {image}); if (r.s !== 200) return null; ME.compte.photo = r.j.photo; document.querySelectorAll('.me .av').forEach(z => z.outerHTML = maPhoto()); return r.j; },
+  ecrireA: id => { go('messages'); commun().messages($('#cm'), id); },
+  courrier: n => { ME.courrier = n; document.querySelectorAll('[data-go="messages"]').forEach(b => { let e = b.querySelector('em'); if (!n) return e && e.remove(); if (!e) { e = document.createElement('em'); b.append(e); } e.textContent = n; }); }, lu: g => { const x = (ME.fil || []).find(z => z.cle === g); if (x) x.nouveaux = 0; document.querySelectorAll('[data-go="discussions"] em').forEach(e => { const n = nbFil(); if (n) e.textContent = n; else e.remove(); }); }}));
+const maPhoto = (cls = '') => ME.compte.photo ? `<i class="av ${cls}"><img src="${esc(/^data:image\//.test(ME.compte.photo) ? ME.compte.photo : '../api/photo?j=' + ME.compte.photo)}" alt=""></i>` : `<i class="av ${cls}">${esc(initials(ME.compte))}</i>`;
 const paneCommun = (quoi, titre, sous) => { $('#pane').innerHTML = head(titre, sous) + '<div id="cm"></div>'; quoi($('#cm')); };
 const OLD = {compte: 'profil'};
 const initials = c => ((c.prenom || '?')[0] + ((c.nom || '')[0] || '')).toUpperCase();
-const TON = {discussions: 'rose', calendrier: 'ciel', annuaire: 'menthe', objectifs: 'or', 'pour-vous': 'ciel', favoris: 'or', candidatures: 'lilas', alertes: 'rose', profil: 'ciel', ambassadeur: 'menthe', poste: 'ciel', taches: 'menthe', notes: 'or', rapports: 'lilas', cahier: 'terre', attestation: 'or', equipe: 'ciel', parametres: 'gris'};
+const TON = {messages: 'lilas', engagement: 'or', discussions: 'rose', calendrier: 'ciel', annuaire: 'menthe', objectifs: 'or', 'pour-vous': 'ciel', favoris: 'or', candidatures: 'lilas', alertes: 'rose', profil: 'ciel', ambassadeur: 'menthe', poste: 'ciel', taches: 'menthe', notes: 'or', rapports: 'lilas', cahier: 'terre', attestation: 'or', equipe: 'ciel', parametres: 'gris'};
 const head = (title, sub, act = '') => `<div class="phead ph-${TON[TAB] || 'ciel'}"><i class="phm" aria-hidden="true"></i><div><h1>${title}</h1>${sub ? `<p class="muted">${sub}</p>` : ''}</div>${act ? `<div class="pact">${act}</div>` : ''}</div>`;
 const go = k => { if (window.SYXBureau) SYXBureau.quitter(); TAB = k; history.replaceState(null, '', '#' + k); render(); window.scrollTo(0, 0); };
 
@@ -625,13 +632,13 @@ function render() {
   const item = ([k, ic, l, n]) => k === '-' ? (ic && aBureau() ? `<h6>${ic}</h6>` : '<hr>') : `<button type="button" data-go="${k}" class="${k === TAB ? 'on' : ''}" ${k === TAB ? 'aria-current="page"' : ''}>${ico(ic)}<span>${l}</span>${n ? `<em class="${n === '!' ? 'dot' : ''}">${n === '!' ? '' : n}</em>` : ''}</button>`;
   const MOB = aBureau() ? ['accueil', 'taches', ...((ME.fil || []).length ? ['discussions'] : ['notes']), 'rapports'] : ['accueil', 'pour-vous', 'favoris', 'candidatures'];
   $('#app').innerHTML = `<div class="shell">
-    <aside class="side"><div class="me"><i class="av">${esc(initials(c))}</i><div><b>${esc(c.prenom)} ${esc(c.nom || '')}</b><span>${esc(cat(c.categorie))}</span></div></div>
+    <aside class="side"><div class="me">${maPhoto()}<div><b>${esc(c.prenom)} ${esc(c.nom || '')}</b><span>${esc(cat(c.categorie))}</span></div></div>
       <nav>${nav.map(item).join('')}</nav>
       <button type="button" class="logout" id="out2">${ico('out')}<span>${t('Se déconnecter', 'Sign out')}</span></button></aside>
     <main class="main" id="pane"></main></div>
     <nav class="bnav">${nav.filter(x => MOB.includes(x[0])).map(([k, ic, l, n]) => `<button type="button" data-go="${k}" class="${k === TAB ? 'on' : ''}">${ico(ic, 22)}<span>${k === 'accueil' ? t('Accueil', 'Home') : k === 'favoris' ? t('Favoris', 'Saved') : k === 'candidatures' ? t('Candidatures', 'Applications') : l}</span>${n && n !== '!' ? `<em>${n}</em>` : ''}</button>`).join('')}
       <button type="button" id="more" aria-expanded="false" aria-controls="sheet" class="${MOB.includes(TAB) ? '' : 'on'}">${ico('menu', 22)}<span>${t('Menu', 'Menu')}</span>${alerte() ? '' : '<em class="dot"></em>'}</button></nav>
-    <div class="sheet hide" id="sheet"><div><div class="me"><i class="av">${esc(initials(c))}</i><div><b>${esc(c.prenom)} ${esc(c.nom || '')}</b><span>${esc(c.email)}</span></div><button type="button" class="mx" id="mx" aria-label="${t('Fermer le menu', 'Close the menu')}">${ico('x')}</button></div><nav>${nav.map(item).join('')}</nav><button type="button" class="logout" id="out3">${ico('out')}<span>${t('Se déconnecter', 'Sign out')}</span></button></div></div>`;
+    <div class="sheet hide" id="sheet"><div><div class="me">${maPhoto()}<div><b>${esc(c.prenom)} ${esc(c.nom || '')}</b><span>${esc(c.email)}</span></div><button type="button" class="mx" id="mx" aria-label="${t('Fermer le menu', 'Close the menu')}">${ico('x')}</button></div><nav>${nav.map(item).join('')}</nav><button type="button" class="logout" id="out3">${ico('out')}<span>${t('Se déconnecter', 'Sign out')}</span></button></div></div>`;
   document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => go(b.dataset.go));
   $('#out2').onclick = $('#out3').onclick = () => $('#out').click();
   menuTel(false);
@@ -640,7 +647,9 @@ function render() {
   $('#sheet').onclick = e => { if (e.target.id === 'sheet') menuTel(false); };
   ({accueil: paneAccueil, 'pour-vous': panePourVous, favoris: paneFavoris, candidatures: paneCand, alertes: paneAlertes, profil: paneProfil, ambassadeur: paneAmbWrap, poste: panePoste, taches: () => SYXBureau.taches(), notes: () => SYXBureau.notes(), objectifs: () => SYXBureau.objectifs(),
     discussions: () => paneCommun(el => commun().discussions(el, ME.fil), t('Discussions', 'Discussions'), ME.fil.some(g => g.cle === 'equipe') ? t('Échangez avec l’équipe, posez une question, signalez un souci.', 'Talk with the team, ask a question, report an issue.') : t('Échangez avec les autres ambassadeurs de SYX Africa.', 'Talk with the other SYX Africa ambassadors.')),
-    calendrier: () => paneCommun(el => commun().calendrier(el), t('Calendrier', 'Calendar'), t('Les réunions, les dates limites et les absences de l’équipe.', 'The team’s meetings, deadlines and absences.')),
+    messages: () => paneCommun(el => commun().messages(el, null), t('Messages', 'Messages'), t('Vos échanges privés, avec un document si besoin.', 'Your private exchanges, with a document if needed.')),
+    engagement: () => paneCommun(el => commun().engagement(el), t('Mon engagement', 'My commitment'), t('Ce que chaque ambassadeur promet de respecter.', 'What every ambassador promises to respect.')),
+    calendrier: () => paneCommun(el => commun().calendrier(el), t('Calendrier', 'Calendar'), aBureau() ? t('Les réunions, les dates limites et les absences de l’équipe.', 'The team’s meetings, deadlines and absences.') : t('Les rencontres et les dates à retenir pour les ambassadeurs.', 'Meetings and key dates for ambassadors.')),
     annuaire: () => paneCommun(el => commun().equipe(el), t('Annuaire et documents', 'Directory and documents'), t('Qui fait quoi, les documents utiles et nos engagements.', 'Who does what, useful documents and our commitments.')),
      rapports: () => SYXBureau.documents('rapport'), cahier: () => SYXBureau.documents('cahier'), attestation: paneAttestation, equipe: paneEquipe, parametres: paneParam})[TAB]();
   // Les clics sur les liens internes (data-go) restent dans l'espace
@@ -865,10 +874,11 @@ function paneProfil() {
       <label class="f">${t('Ville', 'City')}<input class="i" name="ville" value="${esc(c.ville || '')}" maxlength="60"></label></div>
       <label class="f">${t('Vous êtes', 'You are')}<select class="i" name="categorie">${Object.keys(CATS).map(k => `<option value="${k}" ${k === c.categorie ? 'selected' : ''}>${esc(cat(k))}</option>`).join('')}</select></label>
       <div class="row-btn"><button class="btn gold">${t('Enregistrer', 'Save')}</button><button type="button" class="btn line" id="pc">${t('Annuler', 'Cancel')}</button></div><div class="msg" id="pf-m"></div></form>`
-      : `<div class="card pad pcard"><div class="pid"><i class="av big">${esc(initials(c))}</i><div><h2 class="s">${esc(c.prenom)} ${esc(c.nom || '')}</h2><p class="muted sm" style="margin:2px 0 0">${esc(cat(c.categorie))}${c.pays ? ' · ' + esc(country(c.pays)) : ''}</p></div></div>
+      : `<div class="card pad pcard"><div class="pid">${maPhoto('big')}<div><h2 class="s">${esc(c.prenom)} ${esc(c.nom || '')}</h2><p class="muted sm" style="margin:2px 0 0">${esc(cat(c.categorie))}${c.pays ? ' · ' + esc(country(c.pays)) : ''}</p><div class="row-btn" style="margin-top:10px"><button class="btn line sm" id="ph-c">${c.photo ? t('Changer ma photo', 'Change my photo') : t('Ajouter une photo', 'Add a photo')}</button>${c.photo ? `<button class="btn line sm" id="ph-o">${t('Retirer', 'Remove')}</button>` : ''}</div></div></div>
         <dl>${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v ? esc(v) : `<button class="lnk" data-edit>${t('Ajouter', 'Add')}</button>`}</dd></div>`).join('')}</dl><div class="msg" id="pf-m"></div></div>`}</div>
       <div class="col"><div class="card pad"><h2 class="s">${t('Mes préférences d’opportunités', 'My opportunity preferences')}</h2>${alerte() ? `<p class="sm">${t('Niveau', 'Level')} : <b>${esc(alerte().niveau || '—')}</b><br>${t('Rubriques', 'Sections')} : <b>${esc((alerte().interets || []).map(k => { const x = INTS.find(i => i[0] === k); return x ? t(x[1], x[2]) : k; }).join(', ') || t('toutes', 'all'))}</b></p>` : `<p class="muted sm">${t('Indiquez votre niveau d’études et vos domaines pour des suggestions plus justes.', 'Give your level of study and fields for better suggestions.')}</p>`}<button class="btn line" data-go="alertes">${t('Modifier mes préférences', 'Edit my preferences')}</button></div>
         <div class="card pad"><h2 class="s">${t('Mon compte', 'My account')}</h2><p class="muted sm">${t('Vous vous connectez avec', 'You sign in with')} <b>${esc(c.email)}</b>${c.telephone ? ` ${t('ou', 'or')} <b>${esc(c.telephone)}</b>` : ''} ${t('et votre mot de passe.', 'and your password.')}</p><button class="btn line" data-go="parametres">${ico('gear', 16)} ${t('Paramètres et données', 'Settings and data')}</button></div></div></div>`;
+  if ($('#ph-c')) $('#ph-c').onclick = () => commun().choisirPhoto(() => paneProfil()); if ($('#ph-o')) $('#ph-o').onclick = () => commun().oterPhoto(() => paneProfil());
   if ($('#pe')) $('#pe').onclick = () => { EDIT = true; paneProfil(); };
   document.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => { EDIT = true; paneProfil(); });
   if ($('#pc')) $('#pc').onclick = () => { EDIT = false; paneProfil(); };

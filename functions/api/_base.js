@@ -104,6 +104,19 @@ const SCHEMA = [
   "CREATE TABLE IF NOT EXISTS fil_membres (groupe TEXT NOT NULL, compte_id INTEGER NOT NULL, acces TEXT NOT NULL DEFAULT '', anime INTEGER NOT NULL DEFAULT 0, vu_le INTEGER, PRIMARY KEY (groupe, compte_id))",
   'CREATE TABLE IF NOT EXISTS equipe_commun (id INTEGER PRIMARY KEY AUTOINCREMENT, genre TEXT NOT NULL, compte_id INTEGER, donnees TEXT NOT NULL, cree_le INTEGER NOT NULL, maj INTEGER NOT NULL)',
   'CREATE TABLE IF NOT EXISTS equipe_fiches (compte_id INTEGER PRIMARY KEY, donnees TEXT NOT NULL, maj INTEGER NOT NULL, engage_v INTEGER, engage_le INTEGER)',
+  // Photos de profil, documents joints, messages privés et engagements acceptés (voir equipe/_fichiers.js et equipe/_fil.js)
+  'CREATE TABLE IF NOT EXISTS photos (compte_id INTEGER PRIMARY KEY, jeton TEXT NOT NULL UNIQUE, type TEXT NOT NULL, donnees TEXT NOT NULL, maj INTEGER NOT NULL)',
+  `CREATE TABLE IF NOT EXISTS fichiers (
+    id INTEGER PRIMARY KEY AUTOINCREMENT, compte_id INTEGER NOT NULL, nom TEXT NOT NULL, taille INTEGER NOT NULL, bouts INTEGER NOT NULL,
+    cible TEXT NOT NULL, cible_id INTEGER NOT NULL, cree_le INTEGER NOT NULL)`,
+  'CREATE INDEX IF NOT EXISTS fichiers_cible ON fichiers (cible, cible_id)',
+  'CREATE TABLE IF NOT EXISTS fichiers_bouts (fichier_id INTEGER NOT NULL, n INTEGER NOT NULL, donnees TEXT NOT NULL, PRIMARY KEY (fichier_id, n))',
+  `CREATE TABLE IF NOT EXISTS courrier (
+    id INTEGER PRIMARY KEY AUTOINCREMENT, paire TEXT NOT NULL, de INTEGER NOT NULL, a INTEGER NOT NULL, texte TEXT NOT NULL,
+    signale INTEGER NOT NULL DEFAULT 0, cree_le INTEGER NOT NULL, lu_le INTEGER)`,
+  'CREATE INDEX IF NOT EXISTS courrier_paire ON courrier (paire, id)',
+  'CREATE INDEX IF NOT EXISTS courrier_a ON courrier (a, lu_le)',
+  'CREATE TABLE IF NOT EXISTS engagements (compte_id INTEGER NOT NULL, quoi TEXT NOT NULL, v INTEGER NOT NULL, le INTEGER NOT NULL, PRIMARY KEY (compte_id, quoi, v))',
   // Offres signalées par les visiteurs (arnaque, argent demandé, lien cassé, offre expirée, erreur)
   `CREATE TABLE IF NOT EXISTS signalements (
     id INTEGER PRIMARY KEY AUTOINCREMENT, page TEXT, titre TEXT NOT NULL, lien TEXT, motif TEXT NOT NULL, detail TEXT, contact TEXT,
@@ -165,7 +178,7 @@ export const ensure = async db => {
   if (ready) return;
   await db.batch(SCHEMA.map(s => db.prepare(s)));
   // Colonnes ajoutées après la création des premières bases : l'erreur « colonne déjà présente » est normale
-  for (const sql of ['ALTER TABLE equipe ADD COLUMN poste TEXT', 'ALTER TABLE equipe ADD COLUMN pays TEXT', 'ALTER TABLE equipe ADD COLUMN taches TEXT', 'ALTER TABLE cartes_equipe ADD COLUMN nationalite TEXT', 'ALTER TABLE visiteurs ADD COLUMN derniere_vue INTEGER', 'ALTER TABLE comptes ADD COLUMN civilite TEXT']) { try { await db.prepare(sql).run(); } catch (e) {} }
+  for (const sql of ['ALTER TABLE equipe ADD COLUMN poste TEXT', 'ALTER TABLE equipe ADD COLUMN pays TEXT', 'ALTER TABLE equipe ADD COLUMN taches TEXT', 'ALTER TABLE cartes_equipe ADD COLUMN nationalite TEXT', 'ALTER TABLE visiteurs ADD COLUMN derniere_vue INTEGER', 'ALTER TABLE comptes ADD COLUMN civilite TEXT', "INSERT OR IGNORE INTO engagements (compte_id, quoi, v, le) SELECT compte_id, 'equipe', engage_v, engage_le FROM equipe_fiches WHERE engage_v IS NOT NULL AND engage_le IS NOT NULL"]) { try { await db.prepare(sql).run(); } catch (e) {} }
   ready = true;
 };
 
@@ -297,6 +310,13 @@ export const effacerTraces = async (DB, c) => {
   for (const [sql, ...v] of [
     ['DELETE FROM espace_donnees WHERE compte_id = ?', c.id],
     ['DELETE FROM consultants WHERE compte_id = ?', c.id],
+    ["DELETE FROM fichiers_bouts WHERE fichier_id IN (SELECT id FROM fichiers WHERE compte_id = ?1 OR (cible = 'courrier' AND cible_id IN (SELECT id FROM courrier WHERE de = ?1 OR a = ?1)) OR (cible = 'fil' AND cible_id IN (SELECT id FROM fil WHERE compte_id = ?1)) OR (cible = 'rep' AND cible_id IN (SELECT id FROM fil_reponses WHERE (cible = 'fil' AND cible_id IN (SELECT id FROM fil WHERE compte_id = ?1)) OR (cible = 'bureau' AND cible_id IN (SELECT id FROM bureau WHERE compte_id = ?1)))))", c.id],
+    ['DELETE FROM fichiers WHERE id NOT IN (SELECT fichier_id FROM fichiers_bouts) AND cree_le < ?', Date.now() - 36e5],
+    ['DELETE FROM fichiers WHERE compte_id = ?', c.id],
+    ['DELETE FROM courrier WHERE de = ?1 OR a = ?1', c.id],
+    ['DELETE FROM photos WHERE compte_id = ?', c.id],
+    ['DELETE FROM engagements WHERE compte_id = ?', c.id],
+    ["DELETE FROM fil_marques WHERE fil_id IN (SELECT -id FROM fil_reponses WHERE compte_id = ?1 OR (cible = 'fil' AND cible_id IN (SELECT id FROM fil WHERE compte_id = ?1)) OR (cible = 'bureau' AND cible_id IN (SELECT id FROM bureau WHERE compte_id = ?1)))", c.id],
     ["DELETE FROM fil_reponses WHERE cible = 'bureau' AND cible_id IN (SELECT id FROM bureau WHERE compte_id = ?)", c.id],
     ['DELETE FROM bureau WHERE compte_id = ?', c.id],
     ["DELETE FROM fil_reponses WHERE compte_id = ?1 OR (cible = 'fil' AND cible_id IN (SELECT id FROM fil WHERE compte_id = ?1))", c.id],
@@ -325,12 +345,15 @@ export const adminCheck = (request, env) => {
 
 /* E-mails, envoyés avec Brevo (BREVO_API_KEY et MAIL_FROM réglés dans Cloudflare) */
 export const canMail = env => !!(env.BREVO_API_KEY && env.MAIL_FROM);
-export const sendMail = async (env, to, subject, text, html) => {
+// Adresse qui reçoit les réponses des visiteurs
+export const CONTACT = 'contact@syxafrica.com';
+// repondreA : adresse qui reçoit la réponse de la personne (facultatif ; sinon MAIL_FROM)
+export const sendMail = async (env, to, subject, text, html, repondreA) => {
   if (!canMail(env)) return false;
   const r = await fetch('https://api.brevo.com/v3/smtp/email', {
     method: 'POST',
     headers: {'api-key': env.BREVO_API_KEY, 'content-type': 'application/json', accept: 'application/json'},
-    body: JSON.stringify({sender: {email: env.MAIL_FROM, name: 'SYX Africa'}, to: [{email: to}], subject, textContent: text, htmlContent: (html || mailHtml(text, null, /^Hello\b/.test(String(text)))).replace(/\{\{SITE\}\}/g, siteUrl(env))})
+    body: JSON.stringify({sender: {email: env.MAIL_FROM, name: 'SYX Africa'}, to: [{email: to}], ...(repondreA ? {replyTo: {email: repondreA, name: 'SYX Africa'}} : {}), subject, textContent: text, htmlContent: (html || mailHtml(text, null, /^Hello\b/.test(String(text)))).replace(/\{\{SITE\}\}/g, siteUrl(env))})
   });
   return r.ok;
 };
