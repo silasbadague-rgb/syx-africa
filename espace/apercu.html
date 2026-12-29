@@ -1,0 +1,1434 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<title>Mon espace · SYX Africa</title>
+<link rel="icon" href="../logo-syx-africa.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@85..100,500..800&family=Inter:wght@400..800&display=swap">
+<style>
+:root{--navy:#102653;--navy2:#0a1a3d;--gold:#DDA52B;--bg:#f3f5f9;--card:#fff;--ink:#141a26;--soft:#5b6477;--rule:#e3e7ef;--tint:#f6f8fb;
+  --ok:#1e7a46;--okbg:#e7f4ec;--warn:#9a5b00;--warnbg:#fdf2dc;--bad:#b42318;--badbg:#fdeceb;--info:#1d4ed8;--infobg:#e8eefc;--bar:#102653;
+  --shadow:0 1px 2px rgba(16,38,83,.06),0 4px 16px rgba(16,38,83,.06);--disp:"Archivo","Arial Narrow",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--info)}
+h1,h2,h3{font-family:var(--disp);font-stretch:90%;margin:0;letter-spacing:-.01em}
+.top{background:var(--navy);color:#fff}
+.top .in{max-width:1080px;margin:0 auto;padding:14px 18px;display:flex;align-items:center;gap:12px}
+.top img{width:34px;height:34px;border-radius:9px;background:var(--card);padding:3px}
+.top b{font-family:var(--disp);font-size:18px}
+.top span{color:var(--gold);font-size:12px;text-transform:uppercase;letter-spacing:.12em;font-weight:800}
+.top .sp{flex:1}
+.top a,.top button{color:#c7d1e6;font-size:14px;text-decoration:none;background:none;border:0;cursor:pointer;font-family:inherit}
+.top a:hover,.top button:hover{color:#fff}
+.wrap{max-width:1080px;margin:0 auto;padding:24px 18px 80px}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:16px;box-shadow:var(--shadow)}
+.pad{padding:22px}
+.muted{color:var(--soft)}.sm{font-size:13px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;border-radius:12px;font:650 14px system-ui,sans-serif;border:1px solid transparent;cursor:pointer;text-decoration:none;color:inherit;background:none}
+.btn.gold{background:var(--gold);color:var(--navy2)}.btn.gold:hover{background:#e8b542}
+.btn.navy{background:var(--navy);color:#fff}
+.btn.line{border-color:var(--rule);background:var(--card)}.btn.line:hover{border-color:var(--soft)}
+.btn.red{color:var(--bad);border-color:var(--rule);background:var(--card)}
+.btn:disabled{opacity:.55;cursor:default}
+label.f{display:block;margin:12px 0 0;font-weight:600;font-size:14px}
+label.f small{display:block;font-weight:400;color:var(--soft)}
+input.i,select.i,textarea.i{display:block;width:100%;margin-top:6px;font:inherit;color:inherit;background:var(--tint);border:1px solid var(--rule);border-radius:12px;padding:10px 12px}
+input.i:focus,select.i:focus,textarea.i:focus{outline:2px solid var(--gold);outline-offset:1px}
+textarea.i{min-height:96px;resize:vertical}
+.chkl{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:14px}
+.chkl input{margin-top:3px;width:18px;height:18px;accent-color:var(--navy)}
+.msg{margin-top:12px;font-size:14px;border-radius:12px;padding:10px 12px;display:none}
+.msg.on{display:block}.msg.ok{background:var(--okbg);color:var(--ok)}.msg.bad{background:var(--badbg);color:var(--bad)}.msg.info{background:var(--infobg);color:var(--info)}
+/* Connexion */
+.login{display:grid;grid-template-columns:1.1fr 1fr;gap:0;overflow:hidden;max-width:900px;margin:30px auto}
+.login .art{background:radial-gradient(120% 140% at 100% 0%,#1d3f86 0%,transparent 55%),linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:34px}
+.login .art h1{font-size:32px;margin:6px 0 10px}
+.login .art p{color:#c9d3ea}
+.login .art ul{padding-left:18px;color:#dfe6f5}
+.login .art li{margin:6px 0}
+.login .kick{color:var(--gold);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:800}
+.login form{padding:30px}
+.otp{letter-spacing:.5em;font-size:22px;text-align:center;font-weight:700}
+/* Tableau */
+.hello{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.hello h1{font-size:30px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.tabs button{border:1px solid var(--rule);background:var(--card);border-radius:999px;padding:8px 14px;font:600 14px system-ui,sans-serif;color:var(--soft);cursor:pointer}
+.tabs button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid2>*{min-width:0}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}
+.kpis div{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:14px}
+.kpis b{display:block;font-family:var(--disp);font-size:28px;line-height:1.1}
+.kpis span{font-size:13px;color:var(--soft)}
+.kpis .hl{border-color:var(--gold);background:linear-gradient(180deg,rgba(221,165,43,.12),transparent)}
+.refbox{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:var(--tint);border:1px dashed var(--rule);border-radius:12px;padding:10px 12px;margin-top:10px}
+.refbox code{flex:1;min-width:180px;overflow-wrap:anywhere;font-size:14px}
+.code{font-family:var(--disp);font-size:26px;letter-spacing:.06em;font-weight:800;color:var(--title)}
+.prog{height:10px;background:var(--tint);border-radius:999px;overflow:hidden;margin:6px 0}
+.prog i{display:block;height:100%;background:var(--gold);border-radius:999px}
+.lv{display:grid;gap:8px;margin-top:10px}
+.lv div{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;border:1px solid var(--rule);border-radius:12px;padding:10px}
+.lv i{font-style:normal;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--tint);font-weight:800}
+.lv .ok i{background:var(--gold);color:var(--navy2)}
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--soft);padding:8px 6px;border-bottom:1px solid var(--rule)}
+table.t td{padding:9px 6px;border-bottom:1px dashed var(--rule)}
+table.t td.n{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.pill{display:inline-flex;font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;background:var(--tint);color:var(--soft);border:1px solid var(--rule)}
+.pill.ok{background:var(--okbg);color:var(--ok);border-color:transparent}.pill.warn{background:var(--warnbg);color:var(--warn);border-color:transparent}
+.pill.bad{background:var(--badbg);color:var(--bad);border-color:transparent}.pill.info{background:var(--infobg);color:var(--info);border-color:transparent}
+.items{display:grid;gap:6px;margin-top:12px;max-height:560px;overflow:auto}
+.it{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 12px;border:1px solid var(--rule);border-radius:12px;background:var(--card)}
+.it span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.it .acts{display:flex;gap:6px;flex:none}
+.it .acts .btn{padding:6px 10px;font-size:13px}
+.sub{border:1px solid var(--rule);border-radius:12px;padding:10px 12px;margin-top:8px;background:var(--tint)}
+.empty{padding:20px;text-align:center;color:var(--soft)}
+h2.s{font-size:20px;margin:0 0 4px}
+.hide{display:none!important}
+@media (max-width:820px){.login{grid-template-columns:1fr;margin:10px auto}.grid2{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}}
+
+/* Thème clair */
+:root{--bg:#f7f8fb;--ink:#0f1b33;--soft:#5d6880;--rule:#e7eaf1;--tint:#f4f6fa;--blue:#2457c5;--blue-soft:#eaf1ff}
+.top{background:var(--card);color:var(--ink);border-bottom:1px solid var(--rule)}
+.top img{background:none;padding:0}
+.top b{color:var(--title)}
+.top span{color:#c8921d}
+.top a,.top button{color:var(--soft)}
+.top a:hover,.top button:hover{color:var(--ink)}
+.login .art{background:radial-gradient(90% 120% at 100% 0%,#e4edff 0%,rgba(228,237,255,0) 60%),radial-gradient(70% 90% at 0% 100%,#fff4da 0%,rgba(255,244,218,0) 60%),var(--card);color:var(--ink);border-right:1px solid var(--rule)}
+.login .art h1{color:var(--title)}
+.login .art p,.login .art ul{color:var(--soft)}
+.login .kick{color:#c8921d}
+.btn.gold{background:var(--navy);color:#fff}.btn.gold:hover{background:#1b3a7a}
+.tabs button.on{background:var(--blue);border-color:var(--blue)}
+.kpis .hl{border-color:#cdddfc;background:linear-gradient(180deg,var(--blue-soft),var(--card))}
+.kpis b,.hello h1{color:var(--title)}
+.prog i{background:linear-gradient(90deg,var(--gold),#e9bf55)}
+
+/* ===== Tableau de bord du membre ===== */
+:root{--gold-ink:#a8770f;--gold-soft:#fdf3dc;--green:#1e7a46;--green-soft:#e5f5ec;--rose:#d1435b;--rose-soft:#fdebef;--violet:#6d4ae0;--violet-soft:#efeafd;--slate:#64748b;--slate-soft:#eef1f5;--side:258px;--title:#102653;--ink2:#3a4459;--bnav:rgba(255,255,255,.97);--ring:#e8ecf3}
+.top .in{max-width:none;padding:12px 22px}
+body.in .top{position:sticky;top:0;z-index:30}
+.ico{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.shell{background:linear-gradient(90deg,var(--card) var(--side),transparent 0);display:grid;grid-template-columns:var(--side) minmax(0,1fr);min-height:calc(100vh - 62px)}
+.side{background:var(--card);border-right:1px solid var(--rule);padding:18px 14px;position:sticky;top:62px;height:calc(100vh - 62px);overflow:auto;display:flex;flex-direction:column}
+.me{display:flex;gap:10px;align-items:center;padding:6px 8px 16px}
+.me b{display:block;font-size:15px;line-height:1.25;color:var(--title)}.me span{display:block;font-size:12.5px;color:var(--soft);overflow-wrap:anywhere}
+.av{font-style:normal;flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-family:var(--disp);color:#fff;background:linear-gradient(135deg,var(--blue),var(--navy));box-shadow:0 0 0 3px var(--card),0 0 0 4px #f2d48a}
+.av.big{width:64px;height:64px;font-size:24px}
+.side nav,.sheet nav{display:grid;gap:2px}
+.side nav button,.sheet nav button,.logout{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;padding:10px 12px;border-radius:12px;font:600 14.5px system-ui,sans-serif;color:var(--ink2);cursor:pointer;text-align:left}
+.side nav button:hover,.sheet nav button:hover{background:var(--tint);color:var(--ink)}
+.side nav button.on,.sheet nav button.on{background:var(--blue-soft);color:var(--blue)}
+.side nav button.on .ico,.sheet nav button.on .ico{stroke:var(--blue)}
+nav button span{flex:1}
+nav button em{font-style:normal;font-size:12px;font-weight:800;min-width:22px;height:22px;padding:0 7px;border-radius:999px;display:grid;place-items:center;background:var(--gold-soft);color:var(--gold-ink)}
+nav button em.dot{min-width:9px;width:9px;height:9px;padding:0;background:var(--rose)}
+.side hr,.sheet hr{border:0;border-top:1px solid var(--rule);margin:10px 6px}
+.logout{margin-top:auto;color:var(--soft)}.logout:hover{color:var(--bad)}
+.main{padding:26px 30px 70px;max-width:1180px;width:100%;min-width:0;box-sizing:border-box}
+.phead{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.phead h1{font-size:30px;color:var(--title)}.phead p{margin:4px 0 0;max-width:680px}
+.pact{display:flex;gap:8px;flex-wrap:wrap}
+.main .card{margin-bottom:14px}
+.dgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px;align-items:start}
+.dgrid .col{min-width:0}
+.shd{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.lnk{background:none;border:0;padding:0;color:var(--blue);font:600 14px system-ui,sans-serif;cursor:pointer}.lnk.red{color:var(--bad)}
+.lnk:hover{text-decoration:underline}
+.btn .ico{margin-right:-2px}
+.btn.red:hover{background:var(--badbg)}
+.row-btn{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+/* Accueil */
+.welcome{display:flex;gap:12px;align-items:flex-start;background:var(--green-soft);color:#14532d;border:1px solid #bfe3cc;border-radius:16px;padding:14px 16px;margin-bottom:14px}
+.welcome .ico{stroke:var(--green);margin-top:2px}
+.hero{position:relative;overflow:hidden;display:flex;gap:20px;align-items:center;justify-content:space-between;border-radius:20px;padding:26px 28px;margin-bottom:14px;color:var(--ink);
+  background:radial-gradient(60% 120% at 100% 0%,#dfe9ff 0%,rgba(223,233,255,0) 60%),radial-gradient(50% 110% at 0% 100%,#fff1cf 0%,rgba(255,241,207,0) 65%),var(--card);border:1px solid var(--rule);box-shadow:var(--shadow)}
+.hero::after{content:"";position:absolute;right:-40px;bottom:-60px;width:220px;height:220px;border-radius:50%;background:conic-gradient(from 200deg,var(--gold),#f4c95d,var(--blue),var(--violet),var(--gold));opacity:.10}
+.hero .kick{margin:0;color:var(--gold-ink);font-size:12.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.hero h1{font-size:34px;color:var(--title);margin:4px 0 6px}
+.hero p{margin:0;max-width:560px;color:var(--ink2)}
+.hbtn{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.ring{--p:0;position:relative;z-index:1;flex:none;width:118px;height:118px;border-radius:50%;display:grid;place-content:center;text-align:center;background:radial-gradient(closest-side,var(--card) 78%,transparent 79% 100%),conic-gradient(var(--gold) calc(var(--p)*1%),var(--ring) 0)}
+.ring b{font-family:var(--disp);font-size:28px;color:var(--title);line-height:1}.ring span{font-size:12px;color:var(--soft)}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.tile{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:12px;align-items:center;text-align:left;border:1px solid var(--rule);background:var(--card);border-radius:16px;padding:16px;cursor:pointer;font:inherit;color:inherit;box-shadow:var(--shadow);transition:transform .12s,box-shadow .12s;border-top:4px solid var(--c)}
+.tile:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(16,38,83,.10)}
+.tile i{grid-row:span 2;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--cs);color:var(--c)}
+.tile b{font-family:var(--disp);font-size:26px;line-height:1.1;color:var(--title)}.tile span{font-size:13px;color:var(--soft);line-height:1.3}
+.c-gold{--c:#d29a1e;--cs:var(--gold-soft)}.c-blue{--c:var(--blue);--cs:var(--blue-soft)}.c-rose{--c:var(--rose);--cs:var(--rose-soft)}.c-green{--c:var(--green);--cs:var(--green-soft)}
+.todo{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}
+.todo button{display:flex;align-items:center;gap:10px;width:100%;border:1px solid var(--rule);background:var(--card);border-radius:12px;padding:10px 12px;font:600 14px system-ui,sans-serif;color:var(--ink);cursor:pointer;text-align:left}
+.todo button:hover{border-color:var(--blue)}.todo button span{flex:1}.todo button>.ico{color:var(--blue)}
+.todo i{width:22px;height:22px;border-radius:50%;border:2px solid #cfd6e3;display:grid;place-items:center;flex:none}
+.todo li.ok button{color:var(--soft);background:var(--tint)}.todo li.ok span{text-decoration:line-through}
+.todo li.ok i{background:var(--green);border-color:var(--green);color:#fff}
+.agenda{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:8px}
+.agenda li{display:flex;gap:12px;align-items:center}
+.agenda time{flex:none;width:52px;text-align:center;border-radius:12px;background:var(--blue-soft);color:var(--blue);padding:6px 0;font-size:11.5px;text-transform:uppercase;font-weight:700;line-height:1.1}
+.agenda time b{display:block;font-family:var(--disp);font-size:22px}
+.agenda li.soon time{background:var(--rose-soft);color:var(--rose)}.agenda li.late time{background:var(--gold-soft);color:var(--gold-ink)}
+.agenda button{flex:1;min-width:0;display:block;overflow:hidden;text-align:left;border:0;background:none;padding:0;cursor:pointer;font:inherit;color:inherit}
+.agenda button b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.agenda button span{font-size:13px;color:var(--soft)}
+.pipe{display:flex;height:14px;border-radius:999px;overflow:hidden;gap:3px;margin:12px 0 10px}
+.pipe i{display:block;min-width:8px}
+.legend{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--soft)}
+.legend li{display:flex;align-items:center;gap:6px}.legend i{width:10px;height:10px;border-radius:3px}.legend b{color:var(--ink)}
+.st-rep{--sc:var(--slate);--ss:var(--slate-soft)}.st-prep{--sc:#c98a12;--ss:var(--gold-soft)}.st-env{--sc:var(--blue);--ss:var(--blue-soft)}.st-ent{--sc:var(--violet);--ss:var(--violet-soft)}.st-acc{--sc:var(--green);--ss:var(--green-soft)}.st-ref{--sc:var(--rose);--ss:var(--rose-soft)}
+.pipe i,.legend i{background:var(--sc)}
+.kv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.kv div{background:var(--tint);border-radius:12px;padding:10px;text-align:center}.kv b{display:block;font-family:var(--disp);font-size:22px;color:var(--title)}.kv span{font-size:12px;color:var(--soft)}
+.amb-mini .code{font-size:18px;white-space:nowrap}
+.promo{background:linear-gradient(135deg,#fff7e3,var(--card) 60%);border-color:#f2deaa}
+.promo p{color:var(--ink2)}
+/* Opportunités */
+.opps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.opps.mini{grid-template-columns:1fr;gap:10px;margin-top:10px}
+.opp{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.opps.mini .opp{padding:12px;background:var(--tint)}
+.opp h3,.fav h3{font-size:16.5px;line-height:1.25;margin:4px 0 0;color:var(--ink)}
+.opp p{margin:0}
+.ot,.ft{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.tag{font-size:11.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;border-radius:6px;padding:3px 8px;background:var(--slate-soft);color:var(--slate)}
+.tag.t-bourses{background:var(--blue-soft);color:var(--blue)}.tag.t-emplois{background:var(--violet-soft);color:var(--violet)}.tag.t-formations{background:var(--green-soft);color:var(--green)}.tag.t-concours{background:var(--gold-soft);color:var(--gold-ink)}
+.dlb{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:700;color:var(--green);background:var(--green-soft);border-radius:6px;padding:3px 8px}
+.dlb.hot{color:var(--rose);background:var(--rose-soft)}.dlb.off{color:var(--soft);background:var(--slate-soft)}
+.opp details summary,.fav details summary{cursor:pointer;font-size:13.5px;font-weight:650;color:var(--blue);margin-top:4px}
+.opp details p{margin:6px 0 0}
+.oa{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:10px}
+.ob{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--rule);background:var(--card);color:var(--ink2);border-radius:999px;padding:6px 12px;font:650 13px system-ui,sans-serif;cursor:pointer;text-decoration:none}
+.ob:hover{border-color:var(--blue);color:var(--blue)}
+.ob.on{background:var(--gold-soft);border-color:#f0d58e;color:var(--gold-ink)}
+.ob.on .ico{fill:currentColor;fill-opacity:.25}
+.ob.red{color:var(--bad)}.ob.red:hover{border-color:var(--bad)}
+.filt{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.filt .i{flex:1;min-width:200px;margin:0}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button,.chips label{border:1px solid var(--rule);background:var(--card);border-radius:999px;padding:7px 14px;font:600 13.5px system-ui,sans-serif;color:var(--ink2);cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.chips button.on,.chips label:has(input:checked){background:var(--navy);border-color:var(--navy);color:#fff}
+.chips label input{accent-color:var(--gold);margin:0}
+fieldset{border:0;padding:0;margin:16px 0 0}legend{font-weight:600;font-size:14px;margin-bottom:8px}
+/* Favoris */
+.favs{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px}
+.fav{padding:16px;margin:0!important;display:flex;flex-direction:column;gap:4px}
+.fav p{margin:0}
+.steps{margin-top:8px;border:1px solid var(--rule);border-radius:12px;padding:10px 12px;background:var(--tint)}
+.steps summary{display:flex;justify-content:space-between;color:var(--ink)!important;margin:0!important}
+.steps summary b{color:var(--gold-ink)}
+/* Même petite flèche partout où un bloc s'ouvre et se referme : à droite fermé, vers le bas ouvert */
+#pane summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:9px;width:fit-content;padding:4px 0}
+#pane summary::-webkit-details-marker{display:none}
+#pane summary::before{content:"";flex:none;width:6px;height:6px;margin:0 1px 0 2px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .2s}
+#pane details[open]>summary::before{transform:translateY(-2px) rotate(45deg)}
+#pane .steps summary{width:auto}#pane .steps summary span{flex:1}
+@media (prefers-reduced-motion:reduce){#pane summary::before{transition:none}}
+.ck{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px;font-size:13.5px}
+.ck label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}.ck input{margin-top:3px;accent-color:var(--green);width:16px;height:16px;flex:none}
+.ck input:checked+span{color:var(--soft);text-decoration:line-through}
+.emptybox{text-align:center;padding:40px 20px}.emptybox .ico{color:var(--gold);margin-bottom:8px}.emptybox p{max-width:460px;margin:8px auto 16px}
+/* Candidatures */
+.dout{border:0;border-radius:18px;max-width:480px;width:calc(100% - 28px);box-sizing:border-box}.dout::backdrop{background:rgba(10,24,56,.55)}.dout h2{margin-top:0}.dout-b{display:grid;gap:10px;margin-top:14px}.dout-b .btn{justify-content:center;width:100%}.dout-b .lnk{justify-self:center;padding:8px}
+.stages{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.stages button{border:1px solid var(--rule);background:var(--card);border-radius:14px;padding:12px 8px;cursor:pointer;text-align:center;font:inherit;color:inherit;border-bottom:4px solid var(--sc,var(--navy))}
+.stages button b{display:block;font-family:var(--disp);font-size:24px;color:var(--sc,var(--navy))}.stages button span{font-size:12px;color:var(--soft);line-height:1.2;display:block}
+.stages button.on{background:var(--ss,var(--blue-soft));box-shadow:inset 0 0 0 2px var(--sc,var(--navy))}
+.addf{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.addf b{width:100%}.addf .i{flex:1;min-width:200px;margin:0}
+.apps{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.app{padding:16px;margin:0!important;border-left:5px solid var(--sc)}
+.ah{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.ah h3{font-size:17px}.ah a{color:var(--ink);text-decoration:none}.ah a:hover{color:var(--blue)}
+.cgr{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-top:14px}
+.cgc{border:1px solid var(--rule);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;background:var(--card)}
+.cgc canvas{display:block;width:100%;aspect-ratio:1;cursor:pointer;background:var(--tint)}.cgc>div{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;align-items:flex-start;flex:1}.cgc b{line-height:1.35}.cgc .btn{margin-top:auto;width:100%}
+.cgl{margin:0;padding-left:20px;display:grid;gap:9px}
+.pill[class*="st-"]{background:var(--ss);color:var(--sc);border-color:transparent;white-space:nowrap}
+.af{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.af label,.an{font-size:13px;font-weight:600;color:var(--soft)}.an{display:block;margin-top:10px}
+.alert{margin:8px 0 0;background:var(--warnbg);color:var(--warn);border-radius:10px;padding:8px 12px;font-size:13.5px;font-weight:600}
+/* Alertes, profil, paramètres */
+.status{display:flex;gap:12px;align-items:center;border-radius:14px;padding:12px 14px;background:var(--slate-soft);color:var(--slate)}
+.status.on{background:var(--green-soft);color:var(--green)}
+.status b{display:block;color:var(--ink)}.status span{font-size:13px}
+.tips{padding-left:18px;margin:10px 0 0;color:var(--ink2)}.tips li{margin:8px 0}
+.pid{display:flex;gap:14px;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--rule)}
+.pcard dl{margin:6px 0 0}.pcard dl div{display:grid;grid-template-columns:170px 1fr;gap:10px;padding:10px 0;border-bottom:1px dashed var(--rule)}
+.pcard dt{color:var(--soft);font-size:14px}.pcard dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.danger{border-color:#f3c9c5}
+/* Menu du téléphone */
+.bnav,.sheet{display:none}
+@media (max-width:980px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.stages{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:860px){
+  .shell{grid-template-columns:minmax(0,1fr);background:none}.side{display:none}
+  .main{padding:18px 14px calc(96px + env(safe-area-inset-bottom))}
+  .top .in{padding:10px 14px}#t-back,body.in #out{display:none}
+  .dgrid{grid-template-columns:1fr}
+  .hero{padding:20px;flex-direction:column;align-items:flex-start}.hero h1{font-size:28px}.ring{position:absolute;right:16px;top:16px;width:84px;height:84px}.ring b{font-size:20px}.ring span{font-size:10.5px}
+  .hero>div:first-child{padding-right:90px}.hbtn{margin-right:-90px}
+  .phead h1{font-size:25px}
+  .tile{padding:12px;grid-template-columns:1fr;row-gap:4px}.tile i{grid-row:auto;width:36px;height:36px}.tile b{font-size:22px}
+  .af{grid-template-columns:1fr 1fr}.af label:first-child{grid-column:span 2}
+  .pcard dl div{grid-template-columns:1fr;gap:2px}
+  .favs,.opps{grid-template-columns:1fr}
+  .stages{grid-template-columns:repeat(auto-fit,minmax(78px,1fr))}.stages button{padding:10px 4px;overflow-wrap:break-word}.addf .i{min-width:100%}.addf .btn{width:100%;justify-content:center}
+  .bnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--bnav);backdrop-filter:blur(8px);border-top:1px solid var(--rule);padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(16,38,83,.06)}
+  .bnav button{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:none;color:var(--soft);font:650 11px system-ui,sans-serif;padding:6px 2px;border-radius:12px;cursor:pointer}
+  .bnav button.on{color:var(--blue)}.bnav button.on .ico{stroke:var(--blue)}
+  .bnav button.on::before{content:"";position:absolute;top:-6px;left:30%;right:30%;height:3px;border-radius:0 0 3px 3px;background:var(--gold)}
+  .bnav em{position:absolute;top:2px;left:calc(50% + 6px);font-style:normal;font-size:10px;font-weight:800;min-width:17px;height:17px;padding:0 4px;border-radius:999px;display:grid;place-items:center;background:var(--gold);color:var(--navy2)}
+  .bnav em.dot{min-width:8px;width:8px;height:8px;padding:0;background:var(--rose)}
+  .sheet{display:flex;position:fixed;inset:0;z-index:50;background:rgba(10,20,40,.45);align-items:flex-end}
+  .sheet.hide{display:none!important}
+  .sheet>div{background:var(--card);width:100%;border-radius:20px 20px 0 0;padding:16px 14px calc(16px + env(safe-area-inset-bottom));max-height:85vh;overflow:auto;box-shadow:0 -10px 40px rgba(0,0,0,.2);box-sizing:border-box;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+  body.mopen{overflow:hidden}body.mopen .bnav{z-index:60}body.mopen #more em{display:none}
+  .sheet .me>div{flex:1;min-width:0}
+  .mx{flex:none;display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:50%;background:var(--tint);color:var(--ink);cursor:pointer}
+}
+@media (max-width:420px){.opps .oa .ob,.fav .oa .ob{padding:6px 10px}}
+.avb{border-top:1px solid var(--rule);margin-top:12px;padding-top:10px}
+.avr{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px}.avr .btn{padding:6px 12px;font-size:13px}.avr .i{flex:1;min-width:200px;margin:0}
+.avr .btn.on.av-ok{background:var(--okbg);color:var(--ok);border-color:var(--ok)}.avr .btn.on.av-warn{background:var(--warnbg);color:var(--warn);border-color:var(--warn)}.avr .btn.on.av-bad{background:var(--badbg);color:var(--bad);border-color:var(--bad)}
+.itx{flex:1;min-width:0;line-height:1.5}.itx .pill{margin-right:4px}
+.pc{margin-bottom:12px}.pc h3{font-size:18px;margin:4px 0 2px}.pc textarea.i{min-height:130px;font-size:14px}
+table.kv td:first-child{color:var(--soft);font-size:13px;width:34%;vertical-align:top}table.kv del{color:var(--bad)}
+.tch{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}.tch button{font:inherit;font-weight:600;font-size:14px;padding:9px 15px;border-radius:999px;border:1px solid var(--rule);background:var(--card,var(--card));color:inherit;cursor:pointer}.tch button.on{background:#0f4a34;border-color:#0f4a34;color:#fff}
+.posteb{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:0 0 14px;padding:14px 16px}.posteb b{display:block}
+.ch{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:4px 0 12px}.ch>div:first-child{flex:1;min-width:220px}.ch p{margin:0;max-width:640px}.pc .ot{margin-bottom:4px}
+.todo button .pill{flex:none}
+.cact{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.cvil{list-style:none;padding:0;margin:10px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}.cvil li{background:var(--tint);border-radius:12px;padding:8px 12px}.cvil span{display:block;font-size:12.5px;color:var(--soft)}.cvil .jour{background:var(--green-soft)}.cvil .jour b{color:var(--green)}
+.cmod{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:12px}.cmod button{text-align:left;border:1px solid var(--rule);background:var(--card);border-radius:12px;padding:12px 14px;font:inherit;color:inherit;cursor:pointer}.cmod button:hover{border-color:var(--blue)}.cmod b,.cmod span{display:block}
+.cfil{display:grid;gap:10px;max-height:420px;overflow:auto}.cm{background:var(--tint);border-radius:14px;padding:10px 14px;max-width:80%;justify-self:start}.cm.moi{background:var(--blue-soft);justify-self:end}.cm p{margin:2px 0 0}
+.ctab{overflow-x:auto}.cdlg{max-width:560px;max-height:88vh;overflow:auto}
+@media (max-width:860px){.ctabs{flex-wrap:nowrap;overflow-x:auto;margin-right:-14px;padding-right:14px;scrollbar-width:none}.ctabs button{white-space:nowrap;flex:none}.ch .btn.gold{width:100%}.it{flex-wrap:wrap}.ctabs~#c-vue .it .itx{flex:1 1 100%}.cact .btn{flex:1 1 45%}}
+</style>
+<script>
+/* Page d'essai : aucune donnée réelle, rien n'est enregistré ni envoyé. */
+(() => { const vrai = window.fetch.bind(window), P0 = new URLSearchParams(location.search).get('poste'), AMB = P0 === 'ambassadeur', poste = P0 === 'consultant' ? 'consultant' : 'contenus', M = {contenus: 'Responsable contenus', consultant: 'Consultant'};
+const j = Date.now(), J = 864e5, d = n => new Date(j + n * J).toISOString().slice(0, 10); let N = 20;
+const E = [{id: 1, genre: 'tache', statut: 'a_faire', par: 'fondateur', maj: j - J, cree_le: j - J, donnees: {titre: 'Relire dix bourses qui ferment en janvier', detail: 'Commencez par celles qui ferment le plus tôt.', echeance: d(6), priorite: 'haute', etapes: [{t: 'Faire la liste', f: true}, {t: 'Ouvrir chaque lien officiel'}, {t: 'Corriger les fiches'}]}},
+{id: 2, genre: 'tache', statut: 'en_cours', par: 'membre', maj: j, cree_le: j, donnees: {titre: 'Préparer les concours du Burkina Faso', detail: '', echeance: d(12), priorite: 'normale', etapes: []}}, {id: 3, genre: 'tache', statut: 'faite', par: 'membre', maj: j, cree_le: j, donnees: {titre: 'Vérifier les bourses du Bénin', detail: '', priorite: 'normale', etapes: []}},
+{id: 4, genre: 'note', statut: 'note', par: 'membre', maj: j, cree_le: j, donnees: {titre: 'Idées pour janvier', texte: 'Faire une image par bourse.\nDemander des témoignages.', couleur: 'or', epingle: true}}, {id: 5, genre: 'note', statut: 'note', par: 'membre', maj: j - 2 * J, cree_le: j, donnees: {titre: 'À vérifier', texte: 'Date de la bourse turque, après le 10 janvier.', couleur: 'bleu'}},
+{id: 6, genre: 'rapport', statut: 'brouillon', par: 'membre', maj: j, cree_le: j, donnees: {modele: 'mensuel', titre: 'Rapport du mois, exemple', sous_titre: '', fonction: M[poste], destinataire: 'Silas Badagué Yingmon, fondateur', lieu: 'Yaoundé', date: d(0), debut: d(-28), fin: d(0), sommaire: true, langue: 'fr', couverture: 'motifs', couleur: 'bleu', message: '', annexes: [], parties: [{t: 'Résumé', x: 'Ceci est un exemple. **Changez le texte**, puis regardez l’aperçu.'}, {t: 'Ce qui a été fait', x: '- Première action\n- Deuxième action\n- Troisième action'}, {t: 'Difficultés rencontrées', x: 'Un site officiel est resté fermé pendant les fêtes.'}, {t: 'Prochaines étapes', x: '1. Terminer les fiches\n2. Vérifier les dates'}]}},
+{id: 8, genre: 'objectif', statut: 'en_cours', par: 'membre', maj: j, cree_le: j, commentaires: 1, donnees: {titre: 'Vérifier 60 bourses avant le 31 mars', mesure: 'chaque fiche a un lien officiel qui s’ouvre', trimestre: '2027-T1', avance: 35, point: '21 fiches vérifiées, les plus urgentes d’abord.'}},
+{id: 9, genre: 'objectif', statut: 'en_cours', par: 'fondateur', maj: j, cree_le: j, donnees: {titre: 'Ajouter deux nouveaux pays', mesure: '', trimestre: '2027-T1', avance: 10, point: ''}},
+{id: 7, genre: 'cahier', statut: 'propose', par: 'fondateur', maj: j, cree_le: j, donnees: {titre: 'Cahier des charges du poste', fonction: 'Fondateur de SYX Africa', destinataire: 'Amina Exemple', date: d(0), langue: 'fr', couverture: 'motifs', couleur: 'terre', annexes: [], parties: [{t: 'Mission', x: 'Garder les informations du site justes et à jour.'}, {t: 'Livrables', x: '- Un point chaque semaine\n- Un rapport chaque mois'}]}}];
+const rep = (o, s = 200) => Promise.resolve(new Response(JSON.stringify(o), {status: s, headers: {'content-type': 'application/json'}}));
+const FO = {nom: 'Silas Badagué Yingmon', role: 'fondateur'}, MO = AMB ? {nom: 'Moussa E.', role: null} : {nom: 'Amina Exemple', role: poste}, KO = {nom: 'Koffi Exemple', role: 'communication'}, SA = AMB ? {nom: 'Salma E.', role: null} : {nom: 'Salma Exemple', role: 'ambassadeurs'};
+const px = (id, auteur, genre, titre, texte, h, o = {}) => ({fichiers: [], id, auteur, genre, titre, texte, statut: 'ouvert', epingle: false, ferme: false, cree_le: j - h * 36e5, rx: {t: {}, m: ''}, lu: false, moi: auteur === MO, signale: false, ...o});
+let PO = AMB ? [px(1, FO, 'annonce', 'Le site ouvre au public', 'Vous pouvez maintenant partager le lien autour de vous : https://syxafrica.com\n\nMerci pour votre engagement.', 3, {epingle: true, rx: {t: {merci: 2, bravo: 1, prie: 1}, m: ''}}), px(3, SA, 'souci', 'On me demande si c’est payant', 'Plusieurs étudiants me posent la question. Que faut-il répondre ?', 5), px(2, MO, 'message', null, 'J’ai présenté le site à ma classe aujourd’hui. Dix personnes l’ont ouvert.', 26, {rx: {t: {bravo: 1, feu: 1}, m: ''}})]
+  : [px(1, FO, 'annonce', 'Bienvenue dans l’équipe', 'Cet espace est le nôtre. Dites ce que vous faites, ce qui bloque, et ce que vous proposez.\n\nLa première réunion est dans le calendrier.', 4, {epingle: true, rx: {t: {merci: 2, bravo: 1}, m: ''}}), px(4, KO, 'idee', 'Une image par bourse', 'On pourrait préparer une image prête à partager pour chaque bourse importante. Cela aiderait les ambassadeurs sur WhatsApp.', 6, {rx: {t: {pouce: 1}, m: ''}}), px(3, SA, 'souci', 'Un site officiel ne s’ouvre plus', 'Le lien d’une bourse ne répond pas depuis ce matin. Quelqu’un a-t-il une autre adresse officielle ?', 9), px(2, KO, 'message', null, 'Bonjour à tous 👋 Je suis Koffi. Je m’occupe des réseaux et je suis heureux de travailler avec vous.', 28)];
+const rx = (id, auteur, texte, h) => ({id, auteur, texte, cree_le: j - h * 36e5, moi: auteur === MO, rx: {t: {}, m: ''}, fichiers: []}), RE = {'fil:3': [rx(1, FO, AMB ? 'Répondez que l’accès est gratuit et sans inscription.' : 'Merci. Mettez la fiche en attente, je cherche l’adresse.', 2)], 'bureau:8': [rx(2, FO, 'Bon rythme. Pensez à noter les liens cassés.', 5)]};
+const EV = [{id: 1, type: 'reunion', titre: 'Première réunion de l’équipe', debut: d(3), fin: d(3), heure: new Date(d(3) + 'T19:00').getTime(), lieu: 'En ligne', lien: 'https://meet.google.com', detail: 'Le point sur le lancement et les tâches de janvier.', auteur: FO, moi: false}, {id: 2, type: 'echeance', titre: 'Rapports du mois à envoyer', debut: d(6), fin: d(6), heure: null, lieu: '', lien: '', detail: '', auteur: FO, moi: false}, {id: 3, type: 'absence', titre: '', debut: d(0), fin: d(2), auteur: KO, moi: false}];
+const EG = {v: 1, accepte_le: null, fr: 'En rejoignant l’équipe SYX Africa, je m’engage à :\n- garder pour moi les informations personnelles des membres, des candidats et des partenaires ;\n- ne partager aucun document de travail en dehors de l’équipe sans l’accord du fondateur ;\n- ne jamais demander d’argent à une personne au nom de SYX Africa ;\n- vérifier chaque information à sa source avant de la proposer ;\n- ne donner mon mot de passe à personne ;\n- dire tout de suite au fondateur si je remarque une erreur ou un accès anormal ;\n- respecter chaque personne, dans l’équipe et en dehors.\n\nCes engagements sur la confidentialité continuent après mon départ de l’équipe.'}; EG.en = EG.fr; let FI = {}, DIT = false;
+const DOC = {}, FA = {id: 900, nom: 'Exemple de note.txt', taille: 0}; const NOTE = 'Ceci est un document d’exemple.\n\nIl s’ouvre directement dans la page. Un PDF ou un Word s’ouvre de la même façon.'; { const b = btoa(unescape(encodeURIComponent(NOTE))); DOC[900] = [b]; FA.taille = unescape(encodeURIComponent(NOTE)).length; }
+const jo = L => (L || []).map(i => ({id: i, nom: DOC[i].nom, taille: DOC[i].taille}));
+const mx = (id, qui, texte, h, fichiers = []) => ({id, texte, le: j - h * 36e5, moi: qui === MO, lu: true, signale: false, fichiers}), CT = [{id: 0, ...FO}, ...(AMB ? [{id: 3, ...SA, groupe: 'ambassadeurs'}] : [{id: 2, ...KO, groupe: 'equipe'}, {id: 3, ...SA, groupe: 'equipe'}])], CV = {0: [mx(1, FO, 'Bonjour, et bienvenue. Je vous envoie une note à lire quand vous aurez le temps.', 2, [FA])]}; let NL = 1;
+if (!AMB) CV[2] = [mx(2, KO, 'Tu as vu la nouvelle image ? 😄', 20), mx(3, MO, 'Oui, elle est très réussie 👏', 19)];
+const EA = {quoi: 'ambassadeurs', v: 1, accepte_le: null, fr: 'En tant qu’ambassadeur de SYX Africa, je m’engage à :\n- me présenter avec mon vrai nom et ma communauté ;\n- ne jamais demander d’argent, ni promettre une bourse, un visa ou un emploi ;\n- ne partager que des informations vérifiées sur leur source officielle ;\n- protéger les noms, les numéros et les adresses que l’on me confie ;\n- rester poli et respectueux dans les discussions ;\n- signaler au fondateur toute arnaque ou tout comportement gênant.'}; EA.en = EA.fr;
+const EC = {quoi: 'consultants', v: 1, accepte_le: null, fr: 'En tant que consultant de SYX Africa :\n- ce que je vois ici reste entre le fondateur et moi ;\n- je conseille, et le fondateur décide et publie ;\n- je signale tout lien personnel avec une organisation dont je parle ;\n- je cite mes sources.'}; EC.en = EC.fr; EG.quoi = 'equipe'; let PH = null;
+const fil = b => { if (MO.ph !== PH) MO.ph = PH;
+  if (b.op === 'fichier') { const i = ++N; DOC[i] = []; DOC[i].nom = b.nom; DOC[i].taille = b.taille; return rep({ok: true, id: i, bouts: Math.ceil(Math.ceil(b.taille / 3) * 4 / 1e6)}); }
+  if (b.op === 'contacts') return rep({contacts: CT}); if (b.op === 'conversations') return rep({conversations: Object.entries(CV).filter(([, L]) => L.length).map(([k, L]) => { const z = L[L.length - 1]; return {avec: CT.find(c => c.id === +k), extrait: z.texte, docs: z.fichiers.length, moi: z.moi, neufs: +k === 0 ? NL : 0, le: z.le}; }).sort((x, y) => y.le - x.le), signales: []});
+  if (b.op === 'ecrire') (CV[b.avec] = CV[b.avec] || []).push({id: ++N, texte: b.texte, le: Date.now(), moi: true, lu: false, fichiers: jo(b.fichiers)}); if (b.op === 'ecrire' || b.op === 'conversation') { if (b.avec === 0) NL = 0; return rep({avec: CT.find(c => c.id === b.avec), libre: true, docs: true, suite: false, messages: JSON.parse(JSON.stringify(CV[b.avec] || []))}); }
+  if (b.op === 'message') { for (const k in CV) { if (b.champ === 'effacer') CV[k] = CV[k].filter(z => z.id !== b.id); else CV[k].forEach(z => { if (z.id === b.id) z.signale = true; }); } return rep({ok: true}); }
+ const x = PO.find(p => p.id === b.id), k = (b.cible || 'fil') + ':' + b.id, ok = o => rep({ok: true, ...o});
+  if (b.op === 'lister') { const V = PO.filter(p => !b.vue || (b.vue === 'soucis' ? p.genre === 'souci' && p.statut === 'ouvert' : p.genre === b.vue)).sort((a, c) => c.epingle - a.epingle || c.id - a.id); return ok({posts: JSON.parse(JSON.stringify(V)).map(p => ({...p, reponses: (RE['fil:' + p.id] || []).length})), suite: null, soucis: PO.filter(p => p.genre === 'souci' && p.statut === 'ouvert').length, signales: 0, anime: false, docs: !AMB}); }
+  if (b.op === 'publier') { DIT = true; if (x) Object.assign(x, {titre: b.titre, texte: b.texte}); else PO.push(px(++N, MO, b.genre, b.titre, b.texte, 0, {cree_le: Date.now(), fichiers: jo(b.fichiers)})); return ok({}); }
+  if (b.op === 'supprimer') PO = PO.filter(p => p !== x); if (b.op === 'marque') { x.lu = true; } if (b.op === 'reagir') { const y = b.reponse ? Object.values(RE).flat().find(z => z.id === b.reponse) : x, R = y.rx; if (R.m && !--R.t[R.m]) delete R.t[R.m]; R.m = b.champ || ''; if (R.m) R.t[R.m] = (R.t[R.m] || 0) + 1; return ok({rx: JSON.parse(JSON.stringify(R))}); } if (b.op === 'etat') x.statut = b.oui ? 'regle' : 'ouvert';
+  if (b.op === 'repondre') (RE[k] = RE[k] || []).push({id: ++N, auteur: MO, texte: b.texte, cree_le: Date.now(), moi: true, rx: {t: {}, m: ''}, fichiers: jo(b.fichiers)}); if (b.op === 'effacer_reponse') RE[k] = RE[k].filter(r => r.id !== b.reponse); if (/repon/.test(b.op)) return ok({docs: !AMB, reponses: JSON.parse(JSON.stringify(RE[k] || []))});
+  if (b.op === 'fiche') FI = b; if (b.op === 'engager') ({equipe: EG, consultants: EC, ambassadeurs: EA})[b.sujet].accepte_le = Date.now(); if (b.op === 'evenement') { const e = EV.find(z => z.id === b.id); if (b.suppr) EV.splice(EV.indexOf(e), 1); else { const v = {...b, fin: b.fin || b.debut, auteur: MO, moi: true}; if (e) Object.assign(e, v); else EV.push({...v, id: ++N}); } }
+  if (b.op === 'commun') return ok(JSON.parse(JSON.stringify({anime: false, a_publie: DIT, dates: AMB ? [] : ['equipe'], engagements: AMB ? [EA] : poste === 'consultant' ? [EG, EC] : [EG], fiche: FI, evenements: AMB ? [{id: 5, type: 'reunion', pour: 'ambassadeurs', titre: 'Première rencontre des ambassadeurs', debut: d(5), fin: d(5), heure: new Date(d(5) + 'T18:00').getTime(), lieu: 'En ligne', lien: '', detail: 'Présentation et questions.', auteur: FO, moi: false}] : EV, documents: AMB ? [] : [{id: 1, titre: 'Comment remplir une fiche de bourse', rayon: 'guide', detail: 'Les règles à suivre, champ par champ.', texte: 'Exemple de guide.\n\n1. Ouvrir le site officiel.\n2. Noter la date limite.\n3. Copier le lien de l’appel.'}], membres: AMB ? [] : [{id: 1, ph: PH, nom: MO.nom, poste, moi: true, bio: FI.bio, savoirs: FI.savoirs, langues: FI.langues, whatsapp: FI.whatsapp, email: FI.montre_email ? 'exemple@syxafrica.com' : null}, {id: 2, nom: KO.nom, poste: 'communication', bio: 'Je m’occupe des réseaux et des images.', savoirs: 'Canva, vidéo, rédaction', langues: 'Français, éwé', email: 'exemple@syxafrica.com'}, {id: 3, nom: SA.nom, poste: 'ambassadeurs', bio: 'Je réponds aux ambassadeurs.', langues: 'Français, arabe'}]}))); return ok({}); };
+window.fetch = (u, o = {}) => { const p = String(u); if (!p.includes('../api/')) return vrai(u, o); if (p.includes('equipe/fichier?')) { const q = new URLSearchParams(p.split('?')[1]), i = +q.get('id'), n = +q.get('n'); if (o.body !== undefined) { DOC[i][n] = o.body; return rep({ok: true}); } return Promise.resolve(new Response(DOC[i][n])); } const b = o.body ? JSON.parse(o.body) : null;
+  if (p.endsWith('compte/moi')) return rep(AMB ? {compte: {prenom: 'Moussa', nom: 'Exemple', email: 'exemple@syxafrica.com', pays: 'SN', ville: 'Dakar', categorie: 'etudiant', cree_le: j - 90 * J, mot_de_passe: true, telephone: '+221 70 000 00 00'}, fil: [{cle: 'ambassadeurs', anime: false, nouveaux: 1}], courrier: 1} : {fil: [{cle: 'equipe', anime: false, nouveaux: 2}], courrier: 1, compte: {prenom: 'Amina', nom: 'Exemple', email: 'exemple@syxafrica.com', pays: 'CM', ville: 'Yaoundé', categorie: 'diplome', cree_le: j - 90 * J, mot_de_passe: true, telephone: '+237 600 00 00 00'}, equipe: {poste, poste_label: M[poste], taches: [{cle: poste, label: M[poste]}], role: 'contributeur', rubriques: poste === 'contenus' ? ['bourses', 'offres'] : [], mode: 'validation', propositions: []}});
+  if (p.includes('equipe/poste')) return rep({poste, label: M[poste], avis_possibles: [], moi: 1, taches: [poste], propositions: [], elements: [{id: 91, genre: 'charte', statut: 'acceptee', par: 'consultant', donnees: {}, cree_le: j}, {id: 92, genre: 'temps', statut: 'note', par: 'consultant', cree_le: j, donnees: {jour: d(0), minutes: 90, activite: 'Lecture des chiffres du site'}}]});
+  if (p.endsWith('equipe/fil')) return fil(b);
+  if (p.endsWith('compte/photo')) { PH = b.image; MO.ph = PH; return rep({ok: true, photo: PH}); }
+  if (p.endsWith('equipe/bureau')) { if (!b) return rep({elements: JSON.parse(JSON.stringify(E))}); let x = E.find(z => z.id === b.id); const op = b.op || 'enregistrer';
+    if (op === 'supprimer') { E.splice(E.indexOf(x), 1); return rep({ok: true}); } if (!x) E.unshift(x = {id: ++N, genre: b.genre, par: 'membre', cree_le: Date.now(), statut: {tache: b.statut || 'a_faire', note: 'note', objectif: 'en_cours'}[b.genre] || 'brouillon', donnees: b.genre === 'objectif' ? {avance: 0, point: ''} : {}});
+    x.maj = Date.now(); if (op === 'statut') x.statut = b.statut; else if (op === 'etapes') x.donnees.etapes.forEach((e, i) => e.f = b.faites.includes(i)); else if (op === 'point') { x.donnees.avance = b.avance; x.donnees.point = b.point; x.statut = b.avance === 100 ? 'atteint' : 'en_cours'; } else if (op === 'accepter') x.statut = 'accepte'; else if (op === 'demander') { if (!b.message) return rep({erreur: 'texte'}, 400); x.statut = 'a_revoir'; x.donnees.message = b.message; } else { const {genre, id, maj, op: _, statut, ...r} = b; x.donnees = {annexes: [], parties: [], ...x.donnees, ...r}; if (op === 'envoyer') x.statut = 'envoye'; }
+    return rep({ok: true, id: x.id, maj: x.maj}); }
+  return rep({ok: true, donnees: null}); };
+addEventListener('DOMContentLoaded', () => { const z = document.createElement('div'); z.style.cssText = 'background:#fbe3a4;color:#102653;padding:9px 18px;font:600 14px system-ui;text-align:center'; z.innerHTML = 'Page d’essai : rien n’est enregistré. Voir comme <a style="color:#102653" href="?poste=contenus">responsable contenus</a> ou <a style="color:#102653" href="?poste=consultant">consultant</a> ou <a style="color:#102653" href="?poste=ambassadeur#discussions">ambassadeur</a>'; document.body.prepend(z); }); })();
+</script>
+<link rel="stylesheet" href="bureau.css">
+<link rel="stylesheet" href="commun.css">
+<script>try { if (localStorage.getItem('syx-espace-theme') === 'sombre') document.documentElement.classList.add('sombre'); } catch (e) {}</script>
+<script src="attestation-equipe.js" defer></script>
+<script src="consultant.js" defer></script>
+<script src="document.js" defer></script>
+<script src="commun.js" defer></script>
+<script src="bureau.js" defer></script>
+<script src="partage.js" defer></script>
+<script src="connexion.js"></script>
+</head>
+<body>
+<header class="top"><div class="in"><a href="../"><img src="../logo-syx-africa.svg" alt="SYX Africa"></a><div><b>SYX Africa</b><br><span id="t-top">Mon espace</span></div><div class="sp"></div>
+ <button type="button" id="theme" aria-pressed="false"></button><button type="button" id="lang">English</button><a href="../" id="t-back">Retour au site</a><button type="button" id="out" class="hide">Se déconnecter</button></div></header>
+<div id="app"><div class="wrap"><div class="card pad empty">…</div></div></div>
+
+<script>
+'use strict';
+/* Mon espace SYX Africa : compte, programme Ambassadeurs et équipe de mise à jour du site.
+   Connexion par e-mail ou numéro et mot de passe (connexion.js). Toutes les données passent par /api. */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+let lang = 'fr'; try { lang = localStorage.getItem('lang') || ((navigator.language || '').startsWith('en') ? 'en' : 'fr'); } catch (e) {}
+const t = (fr, en) => lang === 'en' ? en : fr;
+const nf = n => new Intl.NumberFormat(lang === 'en' ? 'en-GB' : 'fr-FR').format(n || 0);
+const fmtD = ms => new Date(ms).toLocaleDateString(lang === 'en' ? 'en-GB' : 'fr-FR', {day: 'numeric', month: 'long', year: 'numeric'});
+let regionNames; try { regionNames = new Intl.DisplayNames([lang], {type: 'region'}); } catch (e) {}
+const country = c => !c ? '' : c === 'XX' ? t('Autre', 'Other') : (regionNames ? regionNames.of(c) : c);
+/* les 54 pays africains, triés par ordre alphabétique dans la langue affichée */
+const PAYS54 = ['DZ','ZA','AO','BJ','BW','BF','BI','CV','CM','CF','KM','CG','CD','CI','DJ','EG','ER','SZ','ET','GA','GM','GH','GN','GW','GQ','KE','LS','LR','LY','MG','MW','ML','MA','MU','MR','MZ','NA','NE','NG','UG','RW','ST','SN','SC','SL','SO','SD','SS','TZ','TD','TG','TN','ZM','ZW'];
+const paysTries = () => PAYS54.slice().sort((a, b) => country(a).localeCompare(country(b), lang)).concat('XX');
+const CATS = {lyceen: ['Lycéen ou élève', 'Secondary school student'], etudiant: ['Étudiant', 'University student'], diplome: ['Jeune diplômé', 'Recent graduate'], emploi: ['En recherche d\'emploi', 'Job seeker'], entrepreneur: ['Porteur de projet ou entrepreneur', 'Project founder or entrepreneur'], autre: ['Autre', 'Other']};
+const cat = k => t(...(CATS[k] || CATS.autre));
+const refCode = () => { try { const o = JSON.parse(localStorage.getItem('syx-ref') || 'null'); return o && Date.now() - o.t < 90 * 864e5 ? o.c : ''; } catch (e) { return ''; } };
+{ const r = new URLSearchParams(location.search).get('ref'); if (r && /^[A-Za-z0-9-]{3,32}$/.test(r)) try { localStorage.setItem('syx-ref', JSON.stringify({c: r.toUpperCase(), t: Date.now()})); } catch (e) {} }
+
+/* Le jour vient de l'heure du serveur, lue dans chaque réponse, au cas où l'horloge de l'appareil est mal réglée ; le fuseau reste celui de l'appareil */
+let DECAL = 0;
+const maintenant = () => new Date(Date.now() + DECAL);
+const api = async (path, body) => {
+  const r = await fetch('../api/' + path, body === undefined ? {credentials: 'same-origin', cache: 'no-store'} : {method: 'POST', credentials: 'same-origin', headers: {'content-type': 'application/json'}, body: JSON.stringify(body)});
+  { const e = Date.parse(r.headers.get('date') || '') - Date.now(); if (!isNaN(e)) DECAL = Math.abs(e) < 12e4 ? 0 : e; }
+  let j = {}; try { j = await r.json(); } catch (e) {}
+  return {s: r.status, j};
+};
+const say = (el, cls, text) => { el.className = 'msg on ' + cls; el.textContent = text; };
+const ERR = {
+  'sans-base': ['Les comptes ne sont pas encore ouverts. Revenez bientôt.', 'Accounts are not open yet. Please come back soon.'],
+  'sans-email': ['L\'envoi des codes n\'est pas encore activé. Revenez bientôt.', 'Sending codes is not enabled yet. Please come back soon.'],
+  email: ['Cette adresse e-mail ne semble pas valide.', 'This e-mail address does not look valid.'],
+  trop: ['Trop de demandes. Patientez un moment, puis réessayez.', 'Too many requests. Please wait a while, then try again.'],
+  envoi: ['L\'e-mail n\'a pas pu partir. Vérifiez l\'adresse et réessayez.', 'The e-mail could not be sent. Check the address and try again.'],
+  code: ['Ce code n\'est pas le bon. Vérifiez-le et réessayez.', 'This code is not correct. Check it and try again.'],
+  expire: ['Ce code a expiré ou a déjà servi. Demandez-en un nouveau.', 'This code has expired or was already used. Ask for a new one.'],
+  champs: ['Il manque des informations obligatoires.', 'Some required information is missing.'],
+  acces: ['Vous n\'avez pas accès à cette rubrique.', 'You do not have access to this section.'],
+  pays: ['Votre accès est limité aux fiches de votre pays : choisissez votre pays dans le champ « Pays ».', 'Your access is limited to entries from your country: choose your country in the "Country" field.'],
+  introuvable: ['Cet élément a déjà été décidé par le fondateur. Actualisez la page.', 'This item has already been decided by the founder. Refresh the page.'],
+  deja: ['Vous avez déjà une candidature en cours.', 'You already have an application in progress.']
+};
+const errText = j => { const e = ERR[j.erreur]; return (e ? t(...e) : t('Une erreur est survenue. Réessayez.', 'Something went wrong. Please try again.')) + (j.manque ? ' (' + j.manque.join(', ') + ')' : ''); };
+
+function chrome() {
+  document.documentElement.lang = lang;
+  $('#lang').textContent = lang === 'en' ? 'Français' : 'English';
+  $('#t-top').textContent = t('Mon espace', 'My space');
+  $('#t-back').textContent = t('Retour au site', 'Back to the site');
+  $('#out').textContent = t('Se déconnecter', 'Sign out');
+  themeBtn();
+}
+/* Thème : clair par défaut, sombre au choix de la personne, gardé sur son appareil */
+const sombre = () => document.documentElement.classList.contains('sombre');
+const themeBtn = () => { const b = $('#theme'), l = sombre() ? t('Mode clair', 'Light mode') : t('Mode sombre', 'Dark mode'); b.innerHTML = `<svg class="ico" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="${sombre() ? 'M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1' : 'M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z'}"/></svg><span>${l}</span>`; b.setAttribute('aria-pressed', sombre()); b.setAttribute('aria-label', l); };
+const themeMettre = on => { document.documentElement.classList.toggle('sombre', on); try { localStorage.setItem('syx-espace-theme', on ? 'sombre' : 'clair'); } catch (e) {} themeBtn(); document.querySelectorAll('[data-th]').forEach(b => b.classList.toggle('on', (b.dataset.th === 'sombre') === on)); };
+$('#theme').onclick = () => themeMettre(!sombre());
+$('#lang').onclick = () => { SYXConnexion.retenir(); lang = lang === 'en' ? 'fr' : 'en'; CAT = null; catP = null; try { localStorage.setItem('lang', lang); } catch (e) {} try { regionNames = new Intl.DisplayNames([lang], {type: 'region'}); } catch (e) {} chrome(); render(); };
+/* Déconnexion : sur un appareil partagé, la personne suivante verrait les favoris et candidatures gardés ici. On propose de les effacer, après les avoir enregistrés dans le compte. */
+const LOCAL = ['syx-fav', 'syx-apps', 'syx-steps', 'syx-alerte-profil', 'syx-sync-base', 'syx-aiprof', 'syx-elig', 'syx-plan', 'syx-amb-form', 'syx-amb-photo', 'syx-bureau-secours'];
+const sortir = async () => { if (window.SYXBureau) await SYXBureau.fermer(); await api('compte/sortir', {}); ME = null; STATE = 'out'; render(); };
+$('#out').onclick = () => {
+  const old = $('#dlg-out'); if (old) old.remove();
+  const d = document.createElement('dialog'); d.id = 'dlg-out'; d.className = 'card pad dout'; d.setAttribute('aria-labelledby', 'dlg-out-t');
+  d.innerHTML = `<h2 class="s" id="dlg-out-t">${t('Effacer aussi vos informations de cet appareil ?', 'Also erase your information from this device?')}</h2>
+    <p>${t('Au cybercafé ou sur le téléphone d’une autre personne, choisissez « Effacer ». Vos favoris et vos candidatures restent dans votre compte.', 'In a cybercafé or on someone else’s phone, choose “Erase”. Your favourites and applications stay in your account.')}</p>
+    <p class="muted sm">${t('Votre plan d’action et vos réponses au questionnaire, gardés seulement sur cet appareil, seront perdus.', 'Your action plan and questionnaire answers, kept only on this device, will be lost.')}</p>
+    <div class="dout-b"><button type="button" class="btn gold" data-o="effacer">${t('Effacer et me déconnecter', 'Erase and sign out')}</button><button type="button" class="btn line" data-o="garder">${t('Garder et me déconnecter', 'Keep and sign out')}</button><button type="button" class="lnk" data-o="">${t('Annuler', 'Cancel')}</button></div><p class="alert hide" id="dlg-out-m" role="status"></p>`;
+  document.body.appendChild(d);
+  d.onclick = async e => { const b = e.target.closest('[data-o]'); if (!b) return; if (!b.dataset.o) return d.close();
+    d.querySelectorAll('button').forEach(x => { x.disabled = true; });
+    clearTimeout(pushT); try { await push(); } catch (x) { SYNC.ok = false; }
+    if (b.dataset.o === 'effacer') {
+      if (!SYNC.ok) { d.querySelectorAll('button').forEach(x => { x.disabled = false; }); const m = $('#dlg-out-m'); m.classList.remove('hide'); m.textContent = t('Connexion trop faible : vos candidatures n’ont pas pu être enregistrées dans votre compte. Réessayez avant d’effacer.', 'Weak connection: your applications could not be saved to your account. Try again before erasing.'); return; }
+      LOCAL.forEach(k => { try { localStorage.removeItem(k); } catch (x) {} });
+    }
+    d.close(); await sortir(); };
+  d.showModal();
+};
+
+let ME = null, TAB = location.hash.slice(1) || '', STATE = 'load';
+async function load() {
+  if (document.readyState === 'loading') await new Promise(ok => document.addEventListener('DOMContentLoaded', ok, {once: true})); // les fichiers de l'espace d'abord
+  const r = await api('compte/moi');
+  if (r.s === 200) { ME = r.j; STATE = 'in'; if (_commun) _commun.vider(); if (aBureau() && window.SYXBureau) await SYXBureau.charger(); try { localStorage.setItem('syx-deja', '1'); } catch (e) {} render(); syncPull().then(() => { const f = document.activeElement; if (STATE === 'in' && !(f && /INPUT|TEXTAREA|SELECT/.test(f.tagName)) && ['accueil', 'favoris', 'candidatures', 'pour-vous', 'alertes'].includes(TAB)) refresh(); }); return; }
+  else if (r.s === 401) { ME = null; STATE = 'out'; }
+  else { STATE = 'closed'; }
+  render();
+}
+
+/* ===== Connexion ===== */
+function loginView() {
+  const ref = refCode();
+  return `<div class="card login"><div class="art"><div class="kick">SYX Africa</div><h1>${t('Votre espace', 'Your space')}</h1>
+    <p>${t('Un seul compte pour tout :', 'One account for everything:')}</p>
+    <ul><li>${t('suivre vos opportunités sur tous vos appareils', 'follow your opportunities on all your devices')}</li><li>${t('devenir ambassadeur et suivre vos filleuls', 'become an ambassador and follow your referrals')}</li><li>${t('aider à mettre à jour le site, si le fondateur vous en donne l\'accès', 'help update the site, if the founder gives you access')}</li></ul>
+    ${ref ? `<p class="sm">${t('Vous venez de la part de l\'ambassadeur', 'You were invited by ambassador')} <b>${esc(ref)}</b>.</p>` : ''}</div>
+    <div class="cx" id="cx"></div></div>`;
+}
+const CX = {t, api: (...a) => api(...a), country: c => country(c), langue: () => lang, ref: refCode, pays: paysTries, cats: () => Object.keys(CATS).map(k => [k, cat(k)]), entrer: () => load()};
+const bindLogin = () => SYXConnexion.monter($('#cx'), CX);
+
+/* ===== Espace connecté : tableau de bord avec menu ===== */
+/* Données gardées sur le téléphone (mêmes clés que le site, donc les favoris et candidatures du site apparaissent ici)
+   et recopiées sur le compte pour les retrouver sur tous ses appareils. */
+const store = {get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }};
+const favs = () => store.get('syx-fav', []), apps = () => store.get('syx-apps', []), steps = () => store.get('syx-steps', {}), alerte = () => store.get('syx-alerte-profil', null);
+const jourIso = (d = maintenant()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; // jour à l'heure de l'appareil : il change à minuit chez la personne, pas à minuit UTC
+const isoToday = () => jourIso();
+const daysLeft = iso => Math.round((new Date(iso + 'T00:00:00') - new Date(isoToday() + 'T00:00:00')) / 864e5);
+const fmtIso = iso => new Date(iso + 'T12:00:00').toLocaleDateString(lang === 'en' ? 'en-GB' : 'fr-FR', {day: 'numeric', month: 'long', year: 'numeric'});
+const fmtShort = iso => new Date(iso + 'T12:00:00').toLocaleDateString(lang === 'en' ? 'en-GB' : 'fr-FR', {day: 'numeric', month: 'short'});
+const inDays = n => n < 0 ? t('passée', 'passed') : n === 0 ? t('aujourd’hui', 'today') : n === 1 ? t('demain', 'tomorrow') : t(`dans ${n} jours`, `in ${n} days`);
+const STAGES = [['rep', 'Repérée', 'Spotted'], ['prep', 'Dossier en préparation', 'Preparing the file'], ['env', 'Envoyée', 'Sent'], ['ent', 'Entretien', 'Interview'], ['acc', 'Acceptée', 'Accepted'], ['ref', 'Refusée', 'Declined']];
+const stageL = k => { const s = STAGES.find(x => x[0] === k) || STAGES[0]; return t(s[1], s[2]); };
+const STEPS = [
+ ['Lire l’appel officiel en entier et noter la date limite', 'Read the whole official call and note the deadline'],
+ ['Vérifier chaque condition (pays, âge, niveau, domaine, langue)', 'Check every condition (country, age, level, field, language)'],
+ ['Passeport valide au moins six mois après le départ prévu', 'Passport valid at least six months beyond the planned departure'],
+ ['Relevés de notes et diplômes, traduits et certifiés si demandé', 'Transcripts and diplomas, translated and certified if required'],
+ ['CV à jour, au format demandé', 'Up-to-date CV in the required format'],
+ ['Lettre de motivation écrite pour ce programme précis', 'Motivation letter written for this specific programme'],
+ ['Lettres de recommandation demandées au moins trois semaines avant', 'Recommendation letters requested at least three weeks ahead'],
+ ['Test de langue passé si le programme l’exige (IELTS, TOEFL, DELF, DALF…)', 'Language test taken if required (IELTS, TOEFL, DELF, DALF…)'],
+ ['Admission ou lettre d’acceptation obtenue si elle est exigée', 'Admission or acceptance letter obtained if required'],
+ ['Dossier relu, soumis avant la date limite, preuve d’envoi gardée', 'File proofread, submitted before the deadline, proof kept'],
+ ['Préparation de l’entretien ou du test éventuel', 'Preparation for any interview or test']
+];
+const INTS = [['bourses', 'Bourses', 'Scholarships'], ['emplois', 'Stages et emplois', 'Internships and jobs'], ['formations', 'Formations gratuites', 'Free courses'], ['concours', 'Concours et prix', 'Competitions'], ['entreprendre', 'Entrepreneuriat et agriculture', 'Business and agriculture'], ['actualites', 'Actualités économiques', 'Economic news']];
+const DOMS = [['sci', 'Sciences et ingénierie', 'Science and engineering'], ['eco', 'Économie, finance, gestion', 'Economics, finance, business'], ['sante', 'Santé', 'Health'], ['agri', 'Agriculture et environnement', 'Agriculture and environment'], ['dev', 'Développement, droit, politiques', 'Development, law, policy']];
+const NIVS = [['Lycée', 'Lycée', 'Secondary school'], ['Licence', 'Licence', 'Bachelor’s'], ['Master', 'Master', 'Master’s'], ['Doctorat', 'Doctorat', 'PhD'], ['Professionnel', 'Professionnel', 'Professional'], ['Formation professionnelle', 'Formation professionnelle', 'Vocational']];
+const NIV_CAT = {lyceen: 'Lycée', etudiant: 'Licence', diplome: 'Master'};
+const NIV_MATCH = {'Lycée': ['Lycée', 'Licence'], Licence: ['Licence'], Master: ['Master', 'Leadership'], Doctorat: ['Doctorat']};
+
+/* Icônes (traits simples, 24 × 24) */
+const IC = {
+  home: 'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',
+  spark: 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z',
+  star: 'M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z',
+  clip: 'M9 4h6v3H9zM7 5H5v16h14V5h-2M8 12h8M8 16h5',
+  bell: 'M6 16V11a6 6 0 1 1 12 0v5l2 2H4zM10 21h4',
+  user: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0',
+  award: 'M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM8.5 14L7 22l5-3 5 3-1.5-8',
+  edit: 'M4 20h4L19 9l-4-4L4 16zM14 6l4 4',
+  team: 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21a7 7 0 0 1 14 0M16 3.5a4 4 0 0 1 0 7M22 21a7 7 0 0 0-4-6.3',
+  gear: 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z',
+  out: 'M15 4h4v16h-4M10 17l5-5-5-5M15 12H3',
+  menu: 'M4 6h16M4 12h16M4 18h16',
+  cal: 'M4 6h16v15H4zM4 10h16M8 3v4M16 3v4',
+  ext: 'M14 4h6v6M20 4l-9 9M18 14v6H4V6h6',
+  check: 'M5 12l5 5L20 7',
+  plus: 'M12 5v14M5 12h14',
+  cert: 'M6 3h8l4 4v6M6 3v18h6M9 9h6M9 13h4M17 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+  arrow: 'M5 12h14M13 6l6 6-6 6',
+  bulle: 'M4 5h16v11H9l-5 4z',
+  cible: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16.5a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zM12 12h.01',
+  x: 'M6 6l12 12M18 6L6 18',
+  envoi: 'M4 12l16-8-6 16-3-6z',
+  tasks: 'M4 6l2 2 3-4M4 14l2 2 3-4M12 7h8M12 15h8M4 20h16',
+  note: 'M5 3h14v12l-6 6H5zM19 15h-6v6M9 8h6M9 12h4',
+  doc: 'M6 3h8l5 5v13H6zM14 3v5h5M9 13h7M9 17h5',
+  book: 'M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2zM4 21a2 2 0 0 0 2 0h14M9 8h7M9 12h5',
+  send: 'M21 3L10 14M21 3l-7 18-4-7-7-4z',
+  pin: 'M9 4h6l-1 6 4 4H6l4-4zM12 14v7',
+  up: 'M12 19V5M6 11l6-6 6 6',
+  down: 'M12 5v14M6 13l6 6 6-6',
+  trash: 'M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6',
+  eye: 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+  dl: 'M12 3v12M6 10l6 6 6-6M4 21h16'
+};
+const ico = (k, s = 20) => `<svg class="ico" width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[k]}"/></svg>`;
+
+/* Dernière barrière : un contenu lu dans data/ ne peut jamais contenir de lien piégé (« javascript: », « data: »), même publié par erreur. */
+const sansPiege = x => typeof x === 'string' ? (/^[\s\u0000-\u001f]*(javascript|data|vbscript)[\s\u0000-\u001f]*:/i.test(x) ? '' : x) : Array.isArray(x) ? x.map(sansPiege) : x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, sansPiege(v)])) : x;
+/* Catalogue des opportunités : lu dans data/, comme le site */
+let CAT = null, catP = null;
+const loadCat = () => catP || (catP = Promise.all(['bourses', 'offres'].map(f => fetch('../data/' + f + '.json', {cache: 'no-cache'}).then(r => r.json().then(sansPiege)).then(j => j.liste || []).catch(() => [])))
+  .then(([B, O]) => {
+    const td = isoToday();
+    const b = B.map(x => ({p: 'bourses', kind: t('Bourse', 'Scholarship'), n: x.nom, alt: [x.nom], u: x.lien, org: lang === 'en' ? x.destination_en : x.destination_fr, desc: lang === 'en' ? x.texte_en : x.texte_fr, who: lang === 'en' ? x.public_en : x.public_fr, per: lang === 'en' ? x.periode_en : x.periode_fr,
+      dl: x.date_limite || '', pays: x.pays_eligibles || [], niv: x.niveaux || [], dom: x.domaines || ['*'], fin: x.financement, open: !x.cloturee && (!x.date_limite || x.date_limite >= td)}));
+    const o = O.map(x => ({p: 'emplois', kind: x.type === 'stage' ? t('Stage', 'Internship') : x.type === 'jeunes' ? t('Programme jeunes', 'Youth programme') : t('Emploi', 'Job'), n: lang === 'en' ? x.nom_en || x.nom_fr : x.nom_fr, alt: [x.nom_fr, x.nom_en].filter(Boolean), u: x.lien, org: x.organisme, desc: lang === 'en' ? x.conditions_en : x.conditions_fr,
+      dl: x.en_continu ? '' : x.date_limite || '', pays: x.pays || [], niv: [], dom: ['*'], ty: x.type, open: x.en_continu || !x.date_limite || x.date_limite >= td}));
+    CAT = [...b, ...o]; return CAT;
+  }));
+const catFind = n => CAT && CAT.find(x => x.alt.includes(n));
+const niveauOf = () => { const a = alerte(); return (a && a.niveau) || NIV_CAT[ME.compte.categorie] || ''; };
+const fits = x => {
+  const c = ME.compte, P = (alerte() || {}).pays || c.pays, N = niveauOf(), a = alerte() || {};
+  if (!x.open) return false;
+  if (P && P !== 'XX' && x.pays.length && !x.pays.includes(P)) return false;
+  if (x.p === 'bourses') {
+    if (c.categorie === 'emploi' && !(a.interets || []).includes('bourses')) return false;
+    if (NIV_MATCH[N] && x.niv.length && !x.niv.some(v => NIV_MATCH[N].includes(v))) return false;
+    if ((a.domaines || []).length && !x.dom.includes('*') && !x.dom.some(d => a.domaines.includes(d))) return false;
+  } else {
+    if (c.categorie === 'lyceen' && x.ty !== 'jeunes') return false;
+    if (a.interets && a.interets.length && !a.interets.includes('emplois')) return false;
+  }
+  return true;
+};
+const byDl = (a, b) => (a.dl || '9999').localeCompare(b.dl || '9999');
+const forYou = () => { const L = (CAT || []).filter(fits); const local = L.filter(x => x.pays.length).sort(byDl), rest = L.filter(x => !x.pays.length).sort(byDl); const out = []; while (local.length || rest.length) { if (local.length) out.push(local.shift()); if (rest.length) out.push(rest.shift()); } return out; };
+
+/* Favoris et candidatures : même format que le site */
+const isFav = n => favs().some(f => f.n === n), isApp = n => apps().some(a => a.n === n);
+const toggleFav = (n, u, p) => { let F = favs(); F = F.some(f => f.n === n) ? F.filter(f => f.n !== n) : [...F, {n, u: u || '', p: p || '', t: Date.now()}]; store.set('syx-fav', F); pushSoon(); };
+const addApp = (n, u, p, dl) => { const A = apps(); if (A.some(a => a.n === n)) return; A.push({n, u: u || '', p: p || '', s: 'rep', dl: dl || '', rl: '', note: '', t: Date.now(), m: Date.now()}); store.set('syx-apps', A); pushSoon(); };
+
+/* Synchronisation avec le compte : fusion à trois (téléphone, compte, dernier état commun) pour ne perdre ni ajout ni suppression */
+let SYNC = {t: null, ok: null}, pushT = null;
+const merge3 = (L, S, base, pick) => {
+  const B = base ? new Set(base) : null, mL = new Map(L.map(x => [x.n, x])), mS = new Map(S.map(x => [x.n, x])), out = [];
+  mL.forEach((x, k) => { if (mS.has(k)) out.push(pick(x, mS.get(k))); else if (!(B && B.has(k))) out.push(x); });
+  mS.forEach((x, k) => { if (!mL.has(k) && !(B && B.has(k))) out.push(x); });
+  return out;
+};
+const syncPull = async () => {
+  const r = await api('compte/donnees'); if (r.s !== 200) { SYNC.ok = false; return; }
+  const S = r.j.donnees;
+  if (S) {
+    const base = store.get('syx-sync-base', null) || {};
+    const newer = (a, b) => ((b.m || b.t || 0) > (a.m || a.t || 0) ? b : a);
+    store.set('syx-fav', merge3(favs(), Array.isArray(S.fav) ? S.fav : [], base.fav, a => a));
+    store.set('syx-apps', merge3(apps(), Array.isArray(S.apps) ? S.apps : [], base.apps, newer));
+    const st = steps(); Object.entries(S.steps || {}).forEach(([k, v]) => { if (Array.isArray(v)) st[k] = [...new Set([...(st[k] || []), ...v])].sort((a, b) => a - b); }); store.set('syx-steps', st);
+    if (!alerte() && S.alerte) store.set('syx-alerte-profil', S.alerte);
+  }
+  await push();
+};
+const push = async () => {
+  const d = {fav: favs(), apps: apps(), steps: steps(), alerte: alerte()};
+  const r = await api('compte/donnees', {donnees: d});
+  SYNC.ok = r.s === 200; if (SYNC.ok) { SYNC.t = Date.now(); store.set('syx-sync-base', {fav: d.fav.map(x => x.n), apps: d.apps.map(x => x.n)}); }
+};
+const pushSoon = () => { clearTimeout(pushT); pushT = setTimeout(push, 800); };
+
+/* Navigation */
+const NAV = () => {
+  const L = [
+    ['accueil', 'home', t('Tableau de bord', 'Dashboard')],
+    ...bureauNav(),
+    ['pour-vous', 'spark', t('Pour vous', 'For you')],
+    ['favoris', 'star', t('Mes favoris', 'Saved'), favs().length],
+    ['candidatures', 'clip', t('Mes candidatures', 'Applications'), apps().filter(a => !['acc', 'ref'].includes(a.s)).length],
+    ['alertes', 'bell', t('Mes alertes', 'My alerts'), alerte() ? '' : '!'],
+    ['-', t('Mon compte', 'My account')],
+    ['profil', 'user', t('Mon profil', 'My profile')],
+    ['ambassadeur', 'award', t('Ambassadeur', 'Ambassador')]
+  ];
+  if (!aBureau() && (ME.fil || []).length) L.push(['discussions', 'bulle', t('Discussions', 'Discussions'), nbFil()], ['messages', 'envoi', t('Messages', 'Messages'), ME.courrier || 0]);
+  if (!aBureau() && (ME.fil || []).some(g => g.cle === 'ambassadeurs')) L.push(['calendrier', 'cal', t('Calendrier', 'Calendar')], ['engagement', 'cert', t('Mon engagement', 'My commitment')]);
+  if ((ME.attestations_equipe || []).length || (ME.cartes_equipe || []).length) L.push(['attestation', 'cert', t('Mes documents', 'My documents')]);
+  if (ME.equipe && ME.equipe.rubriques.length && !aBureau()) L.push(['equipe', 'edit', t('Mettre à jour le site', 'Update the site')]);
+  L.push(['parametres', 'gear', t('Paramètres', 'Settings')]);
+  return L;
+};
+const aBureau = () => !!ME.equipe && !!(ME.equipe.poste || ME.equipe.taches.length);
+const nbFil = () => (ME.fil || []).reduce((n, g) => n + g.nouveaux, 0);
+/* L'espace de travail des membres de l'équipe (voir bureau.js) */
+const bureauNav = () => { if (!aBureau()) return []; const n = window.SYXBureau ? SYXBureau.compteurs() : {};
+  return [['-', t('Mon travail', 'My work')], ...(ME.equipe.taches.length ? [['poste', 'team', t('Mon poste', 'My role')]] : []), ['taches', 'tasks', t('Tâches', 'Tasks'), n.taches], ['objectifs', 'cible', t('Objectifs', 'Goals')], ['notes', 'note', t('Notes', 'Notes')], ['rapports', 'doc', t('Rapports', 'Reports'), n.rapports], ['cahier', 'book', t('Cahier des charges', 'Specifications'), n.cahier],
+    ...(ME.equipe.rubriques.length ? [['equipe', 'edit', t('Mettre à jour le site', 'Update the site')]] : []),
+    ['-', t('L’équipe', 'The team')], ...((ME.fil || []).length ? [['discussions', 'bulle', t('Discussions', 'Discussions'), nbFil()], ['messages', 'envoi', t('Messages', 'Messages'), ME.courrier || 0]] : []), ['calendrier', 'cal', t('Calendrier', 'Calendar')], ['annuaire', 'team', t('Annuaire et documents', 'Directory and documents')], ['-', t('Mes opportunités', 'My opportunities')]]; };
+/* Discussions, calendrier, annuaire et documents : le code est dans commun.js, partagé avec l'espace du fondateur */
+let _commun = null;
+const commun = () => _commun || (_commun = SYXCommun({t, esc, api: b => api('equipe/fil', b), poste: k => tacheL(k) && ({contenus: t('Responsable contenus', 'Content manager'), communication: t('Chargé de communication', 'Communications officer'), community: 'Community manager', partenariats: t('Responsable partenariats', 'Partnerships manager'), ambassadeurs: t('Coordinateur des ambassadeurs', 'Ambassador coordinator'), moderation: t('Modérateur des offres', 'Offer moderator'), consultant: 'Consultant'})[k] || k,
+  taches: () => aBureau() && window.SYXBureau ? SYXBureau.echeances() : [],
+  fichier: (id, n, corps) => fetch(`../api/equipe/fichier?id=${id}&n=${n}`, corps === undefined ? {credentials: 'same-origin'} : {method: 'POST', credentials: 'same-origin', headers: {'content-type': 'text/plain'}, body: corps}),
+  photo: async image => { const r = await api('compte/photo', {image}); if (r.s !== 200) return null; ME.compte.photo = r.j.photo; document.querySelectorAll('.me .av').forEach(z => z.outerHTML = maPhoto()); return r.j; },
+  ecrireA: id => { go('messages'); commun().messages($('#cm'), id); },
+  courrier: n => { ME.courrier = n; document.querySelectorAll('[data-go="messages"]').forEach(b => { let e = b.querySelector('em'); if (!n) return e && e.remove(); if (!e) { e = document.createElement('em'); b.append(e); } e.textContent = n; }); }, lu: g => { const x = (ME.fil || []).find(z => z.cle === g); if (x) x.nouveaux = 0; document.querySelectorAll('[data-go="discussions"] em').forEach(e => { const n = nbFil(); if (n) e.textContent = n; else e.remove(); }); }}));
+const maPhoto = (cls = '') => ME.compte.photo ? `<i class="av ${cls}"><img src="${esc(/^data:image\//.test(ME.compte.photo) ? ME.compte.photo : '../api/photo?j=' + ME.compte.photo)}" alt=""></i>` : `<i class="av ${cls}">${esc(initials(ME.compte))}</i>`;
+const paneCommun = (quoi, titre, sous) => { $('#pane').innerHTML = head(titre, sous) + '<div id="cm"></div>'; quoi($('#cm')); };
+const OLD = {compte: 'profil'};
+const initials = c => ((c.prenom || '?')[0] + ((c.nom || '')[0] || '')).toUpperCase();
+const TON = {messages: 'lilas', engagement: 'or', discussions: 'rose', calendrier: 'ciel', annuaire: 'menthe', objectifs: 'or', 'pour-vous': 'ciel', favoris: 'or', candidatures: 'lilas', alertes: 'rose', profil: 'ciel', ambassadeur: 'menthe', poste: 'ciel', taches: 'menthe', notes: 'or', rapports: 'lilas', cahier: 'terre', attestation: 'or', equipe: 'ciel', parametres: 'gris'};
+const head = (title, sub, act = '') => `<div class="phead ph-${TON[TAB] || 'ciel'}"><i class="phm" aria-hidden="true"></i><div><h1>${title}</h1>${sub ? `<p class="muted">${sub}</p>` : ''}</div>${act ? `<div class="pact">${act}</div>` : ''}</div>`;
+const go = k => { if (window.SYXBureau) SYXBureau.quitter(); TAB = k; history.replaceState(null, '', '#' + k); render(); window.scrollTo(0, 0); };
+
+/* Menu du téléphone : le bouton « Menu » l'ouvre et le referme ; la croix, un appui à côté ou la touche Échap le referment aussi */
+const menuTel = on => {
+  $('#sheet').classList.toggle('hide', !on); document.body.classList.toggle('mopen', on);
+  const b = $('#more'); b.setAttribute('aria-expanded', on);
+  b.querySelector('path').setAttribute('d', IC[on ? 'x' : 'menu']); b.querySelector('span').textContent = on ? t('Fermer', 'Close') : t('Menu', 'Menu');
+};
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('mopen')) { menuTel(false); $('#more').focus(); } });
+
+function render() {
+  document.body.classList.remove('mopen');
+  chrome();
+  $('#out').classList.toggle('hide', STATE !== 'in');
+  document.body.classList.toggle('in', STATE === 'in');
+  if (STATE === 'load') return;
+  if (STATE === 'closed') { $('#app').innerHTML = `<div class="wrap"><div class="card pad empty"><h2 class="s">${t('Les comptes ouvrent bientôt', 'Accounts open soon')}</h2><p>${t('Cet espace sera disponible au lancement des comptes. En attendant, tout le site reste utilisable sans compte.', 'This space will be available when accounts launch. In the meantime, the whole site can be used without an account.')}</p><a class="btn gold" href="../">${t('Retour au site', 'Back to the site')}</a></div></div>`; return; }
+  if (STATE === 'out') { $('#app').innerHTML = `<div class="wrap">${loginView()}</div>`; bindLogin(); return; }
+  TAB = OLD[TAB] || TAB;
+  const nav = NAV(); if (!nav.some(x => x[0] === TAB)) TAB = 'accueil';
+  const c = ME.compte;
+  const item = ([k, ic, l, n]) => k === '-' ? (ic && aBureau() ? `<h6>${ic}</h6>` : '<hr>') : `<button type="button" data-go="${k}" class="${k === TAB ? 'on' : ''}" ${k === TAB ? 'aria-current="page"' : ''}>${ico(ic)}<span>${l}</span>${n ? `<em class="${n === '!' ? 'dot' : ''}">${n === '!' ? '' : n}</em>` : ''}</button>`;
+  const MOB = aBureau() ? ['accueil', 'taches', ...((ME.fil || []).length ? ['discussions'] : ['notes']), 'rapports'] : ['accueil', 'pour-vous', 'favoris', 'candidatures'];
+  $('#app').innerHTML = `<div class="shell">
+    <aside class="side"><div class="me">${maPhoto()}<div><b>${esc(c.prenom)} ${esc(c.nom || '')}</b><span>${esc(cat(c.categorie))}</span></div></div>
+      <nav>${nav.map(item).join('')}</nav>
+      <button type="button" class="logout" id="out2">${ico('out')}<span>${t('Se déconnecter', 'Sign out')}</span></button></aside>
+    <main class="main" id="pane"></main></div>
+    <nav class="bnav">${nav.filter(x => MOB.includes(x[0])).map(([k, ic, l, n]) => `<button type="button" data-go="${k}" class="${k === TAB ? 'on' : ''}">${ico(ic, 22)}<span>${k === 'accueil' ? t('Accueil', 'Home') : k === 'favoris' ? t('Favoris', 'Saved') : k === 'candidatures' ? t('Candidatures', 'Applications') : l}</span>${n && n !== '!' ? `<em>${n}</em>` : ''}</button>`).join('')}
+      <button type="button" id="more" aria-expanded="false" aria-controls="sheet" class="${MOB.includes(TAB) ? '' : 'on'}">${ico('menu', 22)}<span>${t('Menu', 'Menu')}</span>${alerte() ? '' : '<em class="dot"></em>'}</button></nav>
+    <div class="sheet hide" id="sheet"><div><div class="me">${maPhoto()}<div><b>${esc(c.prenom)} ${esc(c.nom || '')}</b><span>${esc(c.email)}</span></div><button type="button" class="mx" id="mx" aria-label="${t('Fermer le menu', 'Close the menu')}">${ico('x')}</button></div><nav>${nav.map(item).join('')}</nav><button type="button" class="logout" id="out3">${ico('out')}<span>${t('Se déconnecter', 'Sign out')}</span></button></div></div>`;
+  document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => go(b.dataset.go));
+  $('#out2').onclick = $('#out3').onclick = () => $('#out').click();
+  menuTel(false);
+  $('#more').onclick = () => menuTel($('#sheet').classList.contains('hide'));
+  $('#mx').onclick = () => { menuTel(false); $('#more').focus(); };
+  $('#sheet').onclick = e => { if (e.target.id === 'sheet') menuTel(false); };
+  ({accueil: paneAccueil, 'pour-vous': panePourVous, favoris: paneFavoris, candidatures: paneCand, alertes: paneAlertes, profil: paneProfil, ambassadeur: paneAmbWrap, poste: panePoste, taches: () => SYXBureau.taches(), notes: () => SYXBureau.notes(), objectifs: () => SYXBureau.objectifs(),
+    discussions: () => paneCommun(el => commun().discussions(el, ME.fil), t('Discussions', 'Discussions'), ME.fil.some(g => g.cle === 'equipe') ? t('Échangez avec l’équipe, posez une question, signalez un souci.', 'Talk with the team, ask a question, report an issue.') : t('Échangez avec les autres ambassadeurs de SYX Africa.', 'Talk with the other SYX Africa ambassadors.')),
+    messages: () => paneCommun(el => commun().messages(el, null), t('Messages', 'Messages'), t('Vos échanges privés, avec un document si besoin.', 'Your private exchanges, with a document if needed.')),
+    engagement: () => paneCommun(el => commun().engagement(el), t('Mon engagement', 'My commitment'), t('Ce que chaque ambassadeur promet de respecter.', 'What every ambassador promises to respect.')),
+    calendrier: () => paneCommun(el => commun().calendrier(el), t('Calendrier', 'Calendar'), aBureau() ? t('Les réunions, les dates limites et les absences de l’équipe.', 'The team’s meetings, deadlines and absences.') : t('Les rencontres et les dates à retenir pour les ambassadeurs.', 'Meetings and key dates for ambassadors.')),
+    annuaire: () => paneCommun(el => commun().equipe(el), t('Annuaire et documents', 'Directory and documents'), t('Qui fait quoi, les documents utiles et nos engagements.', 'Who does what, useful documents and our commitments.')),
+     rapports: () => SYXBureau.documents('rapport'), cahier: () => SYXBureau.documents('cahier'), attestation: paneAttestation, equipe: paneEquipe, parametres: paneParam})[TAB]();
+  // Les clics sur les liens internes (data-go) restent dans l'espace
+  $('#pane').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b && $('#pane').contains(b)) { e.preventDefault(); go(b.dataset.go); } });
+}
+
+/* ----- Tableau de bord ----- */
+function paneAccueil() {
+  const c = ME.compte, F = favs(), A = apps(), al = alerte(), a = ME.ambassadeur, td = isoToday();
+  const fresh = Date.now() - (c.cree_le || 0) < 15 * 60e3;
+  const enCours = A.filter(x => !['acc', 'ref'].includes(x.s));
+  const start = [
+    [!!(c.pays && c.ville), t('Compléter mon profil (pays et ville)', 'Complete my profile (country and city)'), 'profil'],
+    [!!al, t('Choisir mes alertes', 'Choose my alerts'), 'alertes'],
+    [F.length > 0, t('Enregistrer une première opportunité', 'Save a first opportunity'), 'pour-vous'],
+    [A.length > 0, t('Suivre une candidature', 'Track an application'), 'candidatures']
+  ];
+  const done = start.filter(s => s[0]).length;
+  const draw = () => {
+    // Échéances : candidatures en cours et favoris dont la date limite approche
+    const dls = [];
+    enCours.forEach(x => { if (x.dl && x.dl >= td && ['rep', 'prep'].includes(x.s)) dls.push({n: x.n, dl: x.dl, go: 'candidatures', k: t('Candidature', 'Application')}); if (x.rl && x.rl <= td && ['env', 'ent'].includes(x.s)) dls.push({n: x.n, dl: x.rl, go: 'candidatures', k: t('Relance à envoyer', 'Follow-up due'), late: 1}); });
+    F.forEach(f => { const it = catFind(f.n); if (it && it.dl && it.dl >= td && !isApp(f.n)) dls.push({n: f.n, dl: it.dl, go: 'favoris', k: t('Favori', 'Saved')}); });
+    dls.sort((x, y) => x.dl.localeCompare(y.dl));
+    const next = dls.find(x => !x.late);
+    const FY = forYou().filter(x => !isFav(x.n)).slice(0, 4);
+    const stepsDone = F.reduce((n, f) => n + (steps()[f.n] || []).length, 0);
+    $('#pane').innerHTML = `
+    ${fresh ? `<div class="welcome">${ico('check', 22)}<div><b>${t('Votre compte est créé. Bienvenue dans votre espace !', 'Your account is ready. Welcome to your space!')}</b><br>${t('Tout se passe ici : vos opportunités, vos candidatures et vos alertes. Le menu vous emmène dans chaque partie.', 'Everything happens here: your opportunities, applications and alerts. The menu takes you to each part.')}</div></div>` : ''}
+    ${c.mot_de_passe && c.telephone ? '' : `<div class="card posteb"><div style="flex:1"><b>${c.mot_de_passe ? t('Ajoutez votre numéro de téléphone', 'Add your phone number') : t('Choisissez votre mot de passe', 'Choose your password')}</b><span class="sm muted">${c.mot_de_passe ? t('Vous pourrez aussi vous connecter avec lui.', 'You will also be able to sign in with it.') : t('La connexion se fait maintenant avec un mot de passe. Choisissez le vôtre pour pouvoir revenir.', 'Signing in now uses a password. Choose yours so you can come back.')}</span></div><button class="btn gold" data-go="parametres">${c.mot_de_passe ? t('Ajouter', 'Add') : t('Choisir', 'Choose')}</button></div>`}
+    <section class="hero"><div><p class="kick">${maintenant().toLocaleDateString(lang === 'en' ? 'en-GB' : 'fr-FR', {weekday: 'long', day: 'numeric', month: 'long'})}</p><h1>${t('Bonjour', 'Hello')} ${esc(c.prenom)}</h1>
+      <p>${next ? t(`Prochaine échéance : <b>${esc(next.n)}</b>, ${inDays(daysLeft(next.dl))}.`, `Next deadline: <b>${esc(next.n)}</b>, ${inDays(daysLeft(next.dl))}.`) : t('Aucune échéance proche. C’est le bon moment pour repérer de nouvelles opportunités.', 'No deadline coming up. A good time to spot new opportunities.')}</p>
+      <div class="hbtn"><button class="btn gold" data-go="pour-vous">${ico('spark', 18)} ${t('Voir mes opportunités', 'See my opportunities')}</button><button class="btn line" data-go="candidatures">${t('Mes candidatures', 'My applications')}</button></div></div>
+      ${done < start.length ? `<div class="ring" style="--p:${done / start.length * 100}"><b>${Math.round(done / start.length * 100)}%</b><span>${t('profil prêt', 'set up')}</span></div>` : ''}</section>
+    ${ME.equipe && ME.equipe.taches.length ? `<div class="card posteb"><div>${ico('team', 22)}</div><div style="flex:1"><b>${ME.equipe.poste ? t('Votre poste dans l’équipe', 'Your role in the team') + ' : ' + esc(ME.equipe.poste_label) : t('Vos tâches dans l’équipe', 'Your tasks in the team')}</b><span class="sm muted">${esc(ME.equipe.taches.length > 1 || !ME.equipe.poste ? ME.equipe.taches.map(x => tacheL(x.cle)).join(' · ') : t(...(POSTE_TXT[ME.equipe.poste] || ['', ''])))}</span></div><button class="btn gold" data-go="poste">${t('Ouvrir mon poste', 'Open my role')}</button></div>` : ''}
+    ${aBureau() ? SYXBureau.accueil() : ''}
+    <div class="tiles">
+      <button class="tile c-gold" data-go="favoris"><i>${ico('star', 22)}</i><b>${nf(F.length)}</b><span>${t('favoris enregistrés', 'saved opportunities')}</span></button>
+      <button class="tile c-blue" data-go="candidatures"><i>${ico('clip', 22)}</i><b>${nf(enCours.length)}</b><span>${t('candidatures en cours', 'applications in progress')}</span></button>
+      <button class="tile c-rose" data-go="${next ? next.go : 'pour-vous'}"><i>${ico('cal', 22)}</i><b>${next ? (daysLeft(next.dl) === 0 ? t('Auj.', 'Today') : daysLeft(next.dl) + ' ' + t('j', 'd')) : '—'}</b><span>${next ? t('avant la prochaine date limite', 'to the next deadline') : t('aucune date limite proche', 'no deadline soon')}</span></button>
+      ${a && a.statut === 'accepte' ? `<button class="tile c-green" data-go="ambassadeur"><i>${ico('award', 22)}</i><b>${nf(a.bilan.points)}</b><span>${t('points ambassadeur', 'ambassador points')}</span></button>` : `<button class="tile c-green" data-go="alertes"><i>${ico('bell', 22)}</i><b>${al ? t('Actives', 'On') : t('Off', 'Off')}</b><span>${al ? (al.canal === 'whatsapp' ? t('alertes sur WhatsApp', 'alerts on WhatsApp') : t('alertes par e-mail', 'alerts by e-mail')) : t('alertes à activer', 'alerts to switch on')}</span></button>`}
+    </div>
+    <div class="dgrid">
+      <div class="col">
+        ${done < start.length ? `<section class="card pad"><h2 class="s">${t('Pour bien démarrer', 'Getting started')}</h2><p class="muted sm">${done} / ${start.length} ${t('étapes faites', 'steps done')}</p><ul class="todo">${start.map(([ok, l, k]) => `<li class="${ok ? 'ok' : ''}"><button data-go="${k}"><i>${ok ? ico('check', 16) : ''}</i><span>${l}</span>${ok ? '' : ico('arrow', 16)}</button></li>`).join('')}</ul></section>` : ''}
+        <section class="card pad"><div class="shd"><h2 class="s">${t('À faire bientôt', 'Coming up')}</h2><button class="lnk" data-go="candidatures">${t('Tout voir', 'See all')}</button></div>
+          ${dls.length ? `<ul class="agenda">${dls.slice(0, 6).map(x => { const d = daysLeft(x.dl); return `<li class="${x.late ? 'late' : d <= 7 ? 'soon' : ''}"><time><b>${new Date(x.dl + 'T12:00:00').getDate()}</b>${new Date(x.dl + 'T12:00:00').toLocaleDateString(lang === 'en' ? 'en-GB' : 'fr-FR', {month: 'short'})}</time><button data-go="${x.go}"><b>${esc(x.n)}</b><span>${esc(x.k)} · ${x.late ? t('à faire maintenant', 'due now') : inDays(d)}</span></button></li>`; }).join('')}</ul>`
+            : `<p class="empty sm">${t('Rien à l’horizon. Les dates limites de vos favoris et de vos candidatures s’afficheront ici.', 'Nothing on the horizon. Deadlines from your saved items and applications will appear here.')}</p>`}</section>
+        <section class="card pad"><div class="shd"><h2 class="s">${t('Mes candidatures', 'My applications')}</h2><button class="lnk" data-go="candidatures">${t('Gérer', 'Manage')}</button></div>
+          ${A.length ? `<div class="pipe">${STAGES.map(([k]) => { const n = A.filter(x => x.s === k).length; return n ? `<i class="st-${k}" style="flex:${n}" title="${esc(stageL(k))} : ${n}"></i>` : ''; }).join('')}</div>
+            <ul class="legend">${STAGES.map(([k]) => { const n = A.filter(x => x.s === k).length; return n ? `<li><i class="st-${k}"></i>${esc(stageL(k))} <b>${n}</b></li>` : ''; }).join('')}</ul>`
+            : `<p class="empty sm">${t('Aucune candidature suivie. Touchez « Suivre » sur une opportunité pour la retrouver ici, étape par étape.', 'No application tracked yet. Tap “Track” on an opportunity to follow it here, step by step.')}</p><p style="text-align:center"><button class="btn line" data-go="candidatures">${ico('plus', 16)} ${t('Ajouter une candidature', 'Add an application')}</button></p>`}
+          ${F.length ? `<p class="sm muted" style="margin:12px 0 0">${t('Préparation des dossiers de vos favoris : ', 'File preparation for your saved items: ')}<b>${stepsDone} / ${F.length * STEPS.length}</b> ${t('étapes cochées', 'steps ticked')}</p><div class="prog"><i style="width:${(stepsDone / (F.length * STEPS.length) * 100).toFixed(1)}%"></i></div>` : ''}</section>
+      </div>
+      <div class="col">
+        <section class="card pad"><div class="shd"><h2 class="s">${t('Sélectionnées pour vous', 'Picked for you')}</h2><button class="lnk" data-go="pour-vous">${t('Tout voir', 'See all')}</button></div>
+          <p class="muted sm">${t('Selon votre profil : ', 'Based on your profile: ')}${esc(cat(c.categorie))}${(alerte() || {}).pays || c.pays ? ', ' + esc(country((alerte() || {}).pays || c.pays)) : ''}${niveauOf() ? ', ' + esc(niveauOf()) : ''}.</p>
+          ${!CAT ? `<p class="empty sm">…</p>` : FY.length ? `<ul class="opps mini">${FY.map(oppHtml).join('')}</ul>` : `<p class="empty sm">${t('Aucune opportunité ouverte ne correspond pour le moment.', 'No open opportunity matches right now.')}</p>`}</section>
+        ${a && a.statut === 'accepte' ? `<section class="card pad amb-mini"><div class="shd"><h2 class="s">${t('Programme Ambassadeurs', 'Ambassador programme')}</h2><span class="code">${esc(a.code)}</span></div><div class="kv"><div><b>${nf(a.bilan.actifs)}</b><span>${t('filleuls actifs', 'active referrals')}</span></div><div><b>${nf(a.bilan.confirmes)}</b><span>${t('confirmés', 'confirmed')}</span></div><div><b>${nf(a.bilan.points)}</b><span>points</span></div></div><button class="btn line" data-go="ambassadeur" style="margin-top:12px">${t('Ouvrir mon espace ambassadeur', 'Open my ambassador space')}</button></section>`
+          : a && a.statut === 'candidature' ? `<section class="card pad"><span class="pill warn">${t('En cours d’étude', 'Under review')}</span><p class="sm" style="margin:8px 0 0">${t('Votre candidature d’ambassadeur est en cours d’étude.', 'Your ambassador application is under review.')}</p></section>`
+          : `<section class="card pad promo"><h2 class="s">${t('Devenez ambassadeur', 'Become an ambassador')}</h2><p class="sm">${t('Faites connaître SYX Africa autour de vous, gagnez des points et obtenez une attestation officielle.', 'Spread the word about SYX Africa, earn points and get an official certificate.')}</p><button class="btn navy" data-go="ambassadeur">${t('En savoir plus', 'Learn more')}</button></section>`}
+      </div>
+    </div>`;
+  };
+  draw();
+  if (!CAT) loadCat().then(() => { if (TAB === 'accueil') draw(); });
+  bindOpps();
+}
+
+/* Carte d'une opportunité, avec Enregistrer et Suivre qui restent dans l'espace */
+const oppHtml = x => { const d = x.dl ? daysLeft(x.dl) : null, f = isFav(x.n), ap = isApp(x.n);
+  return `<li class="opp"><div class="ot"><span class="tag t-${x.p}">${esc(x.kind)}</span>${d != null ? `<span class="dlb ${d <= 14 ? 'hot' : ''}">${ico('cal', 14)} ${esc(fmtShort(x.dl))} · ${inDays(d)}</span>` : ''}</div>
+    <h3>${esc(x.n)}</h3>${x.org ? `<p class="sm muted">${esc(x.org)}</p>` : ''}
+    <details><summary>${t('Détails', 'Details')}</summary>${x.desc ? `<p class="sm">${esc(x.desc)}</p>` : ''}${x.who ? `<p class="sm"><b>${t('Pour qui', 'Who')} :</b> ${esc(x.who)}</p>` : ''}${x.per ? `<p class="sm"><b>${t('Période', 'Period')} :</b> ${esc(x.per)}</p>` : ''}</details>
+    <div class="oa"><button type="button" class="ob ${f ? 'on' : ''}" data-fav="${esc(x.n)}" data-u="${esc(x.u)}" data-p="${x.p}" aria-pressed="${f}">${ico('star', 16)} ${f ? t('Enregistrée', 'Saved') : t('Enregistrer', 'Save')}</button>
+      <button type="button" class="ob ${ap ? 'on' : ''}" data-app="${esc(x.n)}" data-u="${esc(x.u)}" data-p="${x.p}" data-dl="${esc(x.dl)}">${ico('clip', 16)} ${ap ? t('Suivie', 'Tracked') : t('Suivre', 'Track')}</button>
+      ${x.u ? `<a class="ob" href="${esc(x.u)}" target="_blank" rel="noopener">${t('Site officiel', 'Official site')} ${ico('ext', 14)}</a>` : ''}</div></li>`; };
+const bindOpps = () => {
+  $('#pane').onclick = e => {
+    const fb = e.target.closest('[data-fav]'); if (fb) { toggleFav(fb.dataset.fav, fb.dataset.u, fb.dataset.p); refresh(); return; }
+    const ab = e.target.closest('[data-app]'); if (ab) { if (isApp(ab.dataset.app)) return go('candidatures'); addApp(ab.dataset.app, ab.dataset.u, ab.dataset.p, ab.dataset.dl); refresh(); }
+  };
+};
+/* Redessine la partie ouverte et les compteurs du menu, sans quitter la page */
+const refresh = () => { const y = window.scrollY, open = [...document.querySelectorAll('#pane details[open]')].map(d => d.dataset.k).filter(Boolean); render(); open.forEach(k => { const d = document.querySelector(`#pane details[data-k="${CSS.escape(k)}"]`); if (d) d.open = true; }); window.scrollTo(0, y); };
+/* Page restée ouverte : la date et les échéances passent au jour suivant à minuit, sans interrompre une saisie en cours */
+let JOUR = isoToday();
+const jourSuivant = () => {
+  if (JOUR === isoToday() || STATE !== 'in' || !['accueil', 'favoris', 'candidatures'].includes(TAB)) return;
+  const a = document.activeElement; if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return;
+  JOUR = isoToday(); refresh();
+};
+setInterval(jourSuivant, 1000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) jourSuivant(); });
+window.addEventListener('pageshow', jourSuivant);
+
+/* ----- Pour vous ----- */
+let PV = {f: 'tout', q: '', all: false};
+function panePourVous() {
+  const draw = () => {
+    const base = PV.all ? (CAT || []).filter(x => x.open).sort(byDl) : forYou();
+    const q = PV.q.toLowerCase();
+    const L = base.filter(x => PV.f === 'tout' || x.p === PV.f).filter(x => !q || (x.n + ' ' + (x.org || '') + ' ' + (x.desc || '')).toLowerCase().includes(q));
+    $('#pv-list').innerHTML = !CAT ? `<p class="empty">…</p>` : L.length ? `<ul class="opps">${L.slice(0, 60).map(oppHtml).join('')}</ul>${L.length > 60 ? `<p class="muted sm" style="text-align:center">${t('Les 60 premières sont affichées. Affinez avec la recherche.', 'The first 60 are shown. Narrow down with the search.')}</p>` : ''}` : `<p class="empty">${t('Aucune opportunité ne correspond. Essayez « Tout afficher » ou modifiez vos alertes.', 'Nothing matches. Try “Show everything” or edit your alerts.')}</p>`;
+    $('#pv-n').textContent = CAT ? `${L.length} ${t(L.length > 1 ? 'opportunités ouvertes' : 'opportunité ouverte', L.length > 1 ? 'open opportunities' : 'open opportunity')}` : '';
+  };
+  $('#pane').innerHTML = head(t('Pour vous', 'For you'), t('Les bourses, stages et emplois ouverts qui correspondent à votre profil et à vos alertes. Enregistrez-les ou suivez-les sans quitter votre espace.', 'Open scholarships, internships and jobs that match your profile and alerts. Save or track them without leaving your space.'), `<button class="btn line" data-go="alertes">${ico('bell', 16)} ${t('Affiner mon profil', 'Refine my profile')}</button>`) +
+    `<div class="card pad filt"><div class="chips">${[['tout', t('Tout', 'All')], ['bourses', t('Bourses', 'Scholarships')], ['emplois', t('Stages et emplois', 'Internships and jobs')]].map(([k, l]) => `<button type="button" data-f="${k}" class="${PV.f === k ? 'on' : ''}">${l}</button>`).join('')}</div>
+      <input class="i" id="pv-q" type="search" placeholder="${t('Rechercher (nom, organisme, pays…)', 'Search (name, organisation, country…)')}" value="${esc(PV.q)}">
+      <label class="chkl" style="margin:0"><input type="checkbox" id="pv-all" ${PV.all ? 'checked' : ''}> <span>${t('Tout afficher, même hors de mon profil', 'Show everything, even outside my profile')}</span></label><span class="muted sm" id="pv-n"></span></div>
+    <div id="pv-list"></div>`;
+  document.querySelectorAll('.chips [data-f]').forEach(b => b.onclick = () => { PV.f = b.dataset.f; document.querySelectorAll('.chips [data-f]').forEach(x => x.classList.toggle('on', x === b)); draw(); });
+  $('#pv-q').oninput = e => { PV.q = e.target.value; draw(); };
+  $('#pv-all').onchange = e => { PV.all = e.target.checked; draw(); };
+  draw(); if (!CAT) loadCat().then(() => { if (TAB === 'pour-vous') draw(); });
+  bindOpps();
+}
+
+/* ----- Favoris ----- */
+function paneFavoris() {
+  const F = favs().slice().reverse(), S = steps();
+  const draw = () => {
+    $('#pane').innerHTML = head(t('Mes favoris', 'Saved opportunities'), t('Les opportunités que vous avez enregistrées, ici ou sur le site, avec la préparation de chaque dossier.', 'Opportunities you saved, here or on the site, with the preparation of each file.'), `<button class="btn gold" data-go="pour-vous">${ico('plus', 16)} ${t('Trouver des opportunités', 'Find opportunities')}</button>`) +
+    (F.length ? `<ul class="favs">${F.map(f => { const it = catFind(f.n), dl = it && it.dl, d = dl ? daysLeft(dl) : null, done = S[f.n] || [], pct = Math.round(done.length / STEPS.length * 100);
+      return `<li class="card fav"><div class="ft"><span class="tag t-${esc(f.p || 'autre')}">${esc(it ? it.kind : f.p === 'bourses' ? t('Bourse', 'Scholarship') : f.p === 'emplois' ? t('Emploi ou stage', 'Job or internship') : f.p === 'formations' ? t('Formation', 'Course') : f.p === 'concours' ? t('Concours', 'Competition') : t('Opportunité', 'Opportunity'))}</span>${d != null ? `<span class="dlb ${d <= 14 && d >= 0 ? 'hot' : d < 0 ? 'off' : ''}">${ico('cal', 14)} ${d < 0 ? t('Date limite passée', 'Deadline passed') : esc(fmtIso(dl)) + ' · ' + inDays(d)}</span>` : ''}</div>
+        <h3>${esc(f.n)}</h3><p class="sm muted">${t('Enregistrée le', 'Saved on')} ${fmtD(f.t)}</p>
+        <details class="steps" data-k="${esc(f.n)}"><summary><span>${t('Préparer mon dossier', 'Prepare my file')}</span><b>${done.length}/${STEPS.length}</b></summary><div class="prog"><i style="width:${pct}%"></i></div>
+          <ul class="ck">${STEPS.map((s, i) => `<li><label><input type="checkbox" data-sn="${esc(f.n)}" data-si="${i}" ${done.includes(i) ? 'checked' : ''}> <span>${esc(t(s[0], s[1]))}</span></label></li>`).join('')}</ul></details>
+        <div class="oa"><button type="button" class="ob ${isApp(f.n) ? 'on' : ''}" data-app="${esc(f.n)}" data-u="${esc(f.u)}" data-p="${esc(f.p)}" data-dl="${esc(dl || '')}">${ico('clip', 16)} ${isApp(f.n) ? t('Suivie, voir', 'Tracked, open') : t('Suivre ma candidature', 'Track my application')}</button>
+          ${f.u ? `<a class="ob" href="${esc(f.u)}" target="_blank" rel="noopener">${t('Site officiel', 'Official site')} ${ico('ext', 14)}</a>` : ''}
+          <button type="button" class="ob red" data-unfav="${esc(f.n)}">${t('Retirer', 'Remove')}</button></div></li>`; }).join('')}</ul>`
+      : `<div class="card pad emptybox">${ico('star', 34)}<h2 class="s">${t('Aucun favori pour l’instant', 'Nothing saved yet')}</h2><p class="muted">${t('Touchez « Enregistrer » sur une opportunité pour la garder ici et préparer votre dossier étape par étape.', 'Tap “Save” on an opportunity to keep it here and prepare your file step by step.')}</p><button class="btn gold" data-go="pour-vous">${t('Voir les opportunités pour moi', 'See opportunities for me')}</button></div>`);
+  };
+  draw(); if (!CAT) loadCat().then(() => { if (TAB === 'favoris') refresh(); });
+  bindOpps();
+  const base = $('#pane').onclick;
+  $('#pane').onclick = e => {
+    const u = e.target.closest('[data-unfav]'); if (u) { if (!u.dataset.sure) { u.dataset.sure = 1; u.textContent = t('Toucher encore pour retirer', 'Tap again to remove'); return; } toggleFav(u.dataset.unfav); refresh(); return; }
+    base(e);
+  };
+  $('#pane').onchange = e => {
+    const c = e.target.closest('input[data-si]'); if (!c) return;
+    const all = steps(), s = new Set(all[c.dataset.sn] || []); c.checked ? s.add(+c.dataset.si) : s.delete(+c.dataset.si);
+    all[c.dataset.sn] = [...s].sort((a, b) => a - b); store.set('syx-steps', all); pushSoon();
+    const d = c.closest('details'); d.querySelector('summary b').textContent = `${s.size}/${STEPS.length}`; d.querySelector('.prog i').style.width = Math.round(s.size / STEPS.length * 100) + '%';
+  };
+}
+
+/* ----- Candidatures ----- */
+let CF = '';
+function paneCand() {
+  const A = apps(), td = isoToday();
+  const L = A.map((a, i) => [a, i]).filter(([a]) => !CF || a.s === CF).sort(([x], [y]) => (['acc', 'ref'].includes(x.s) - ['acc', 'ref'].includes(y.s)) || (x.dl || '9999').localeCompare(y.dl || '9999'));
+  $('#pane').innerHTML = head(t('Mes candidatures', 'My applications'), t('Suivez chaque candidature de l’offre à la réponse. Tout est enregistré dès que vous modifiez un champ. Vous seul voyez ce suivi : n’y mettez ni mot de passe, ni numéro de pièce d’identité.', 'Follow each application from the offer to the answer. Everything is saved as soon as you change a field. Only you can see this tracker. Do not write any password or ID number in it.')) +
+    `<div class="stages"><button type="button" data-cf="" class="${!CF ? 'on' : ''}"><b>${A.length}</b><span>${t('Toutes', 'All')}</span></button>${STAGES.map(([k]) => `<button type="button" data-cf="${k}" class="st-${k} ${CF === k ? 'on' : ''}"><b>${A.filter(a => a.s === k).length}</b><span>${esc(stageL(k))}</span></button>`).join('')}</div>
+    <form class="card pad addf" id="add-app"><b>${t('Ajouter une candidature', 'Add an application')}</b><input class="i" id="aa-n" required maxlength="160" placeholder="${t('Nom de la bourse, du stage ou de l’emploi', 'Name of the scholarship, internship or job')}"><input class="i" id="aa-u" type="url" placeholder="${t('Lien (facultatif)', 'Link (optional)')}"><button class="btn gold">${ico('plus', 16)} ${t('Ajouter', 'Add')}</button></form>
+    ${L.length ? `<ul class="apps">${L.map(([a, i]) => { const late = a.rl && a.rl <= td && !['acc', 'ref'].includes(a.s), dlp = a.dl && a.dl < td && ['rep', 'prep'].includes(a.s);
+      return `<li class="card app st-${a.s}" data-ai="${i}"><div class="ah"><h3>${a.u ? `<a href="${esc(a.u)}" target="_blank" rel="noopener">${esc(a.n)} ${ico('ext', 14)}</a>` : esc(a.n)}</h3><span class="pill st-${a.s}">${esc(stageL(a.s))}</span></div>
+        ${late ? `<p class="alert">${t('Date de relance atteinte : envoyez un court e-mail de relance poli.', 'Follow-up date reached: send a short, polite follow-up e-mail.')}</p>` : ''}${dlp ? `<p class="alert">${t('La date limite est passée.', 'The deadline has passed.')}</p>` : ''}
+        <div class="af"><label>${t('Étape', 'Stage')}<select class="i" data-f="s">${STAGES.map(([k]) => `<option value="${k}" ${a.s === k ? 'selected' : ''}>${esc(stageL(k))}</option>`).join('')}</select></label>
+          <label>${t('Date limite', 'Deadline')}<input class="i" type="date" data-f="dl" value="${esc(a.dl || '')}"></label>
+          <label>${t('Relance le', 'Follow up on')}<input class="i" type="date" data-f="rl" value="${esc(a.rl || '')}"></label></div>
+        <label class="an">${t('Mes notes personnelles (facultatif)', 'My personal notes (optional)')}<textarea class="i" rows="2" data-f="note" placeholder="${t('Ex. : il me manque le relevé de notes', 'E.g. I still need my transcript')}">${esc(a.note || '')}</textarea></label>
+        <p class="sm" style="margin:8px 0 0"><button type="button" class="lnk red" data-adel="${i}">${t('Retirer de mon suivi', 'Remove from my tracker')}</button></p></li>`; }).join('')}</ul>`
+      : `<div class="card pad emptybox">${ico('clip', 34)}<h2 class="s">${CF ? t('Aucune candidature à cette étape', 'No application at this stage') : t('Aucune candidature suivie', 'No application tracked')}</h2><p class="muted">${t('Ajoutez-en une ci-dessus, ou touchez « Suivre » sur une opportunité.', 'Add one above, or tap “Track” on an opportunity.')}</p><button class="btn line" data-go="pour-vous">${t('Voir les opportunités pour moi', 'See opportunities for me')}</button></div>`}`;
+  document.querySelectorAll('[data-cf]').forEach(b => b.onclick = () => { CF = b.dataset.cf; paneCand(); });
+  $('#add-app').onsubmit = e => { e.preventDefault(); const n = $('#aa-n').value.trim(); if (!n) return; addApp(n, $('#aa-u').value.trim(), ''); CF = ''; refresh(); };
+  const save = e => { const f = e.target.closest('[data-f]'), li = e.target.closest('.app'); if (!f || !li) return; const A2 = apps(), a = A2[+li.dataset.ai]; if (!a) return; a[f.dataset.f] = f.value; a.m = Date.now(); store.set('syx-apps', A2); pushSoon(); if (e.type === 'change' && f.tagName !== 'TEXTAREA') refresh(); };
+  $('#pane').onchange = save; $('#pane').oninput = e => { if (e.target.tagName === 'TEXTAREA') save(e); };
+  $('#pane').onclick = e => { const d = e.target.closest('[data-adel]'); if (!d) return; if (!d.dataset.sure) { d.dataset.sure = 1; d.textContent = t('Toucher encore pour confirmer', 'Tap again to confirm'); return; } const A2 = apps(); A2.splice(+d.dataset.adel, 1); store.set('syx-apps', A2); pushSoon(); refresh(); };
+}
+
+/* ----- Alertes ----- */
+function paneAlertes() {
+  const c = ME.compte, p = alerte() || {}, wa = p.canal === 'whatsapp';
+  $('#pane').innerHTML = head(t('Mes alertes', 'My alerts'), t('Recevez les nouvelles opportunités qui vous correspondent. Ces choix servent aussi à la page « Pour vous ».', 'Get new opportunities that match you. These choices also shape the “For you” page.')) +
+    `<div class="dgrid"><form class="card pad col" id="alf">
+      <div class="status ${alerte() && !p.a_confirmer ? 'on' : ''}">${ico('bell', 20)}<div><b>${p.a_confirmer ? t('Adresse à confirmer', 'Address to confirm') : alerte() ? t('Alertes actives', 'Alerts on') : t('Alertes désactivées', 'Alerts off')}</b><span>${alerte() ? (wa ? 'WhatsApp +' + esc(p.contact) : esc(p.contact)) : t('Choisissez ce qui vous intéresse puis enregistrez.', 'Pick what interests you, then save.')}</span></div></div>
+      <label class="f" id="al-mail-l">${t('Adresse e-mail', 'E-mail address')}<input class="i" name="email" type="email" value="${esc(!wa && p.contact ? p.contact : c.email)}"></label>
+      <div class="grid2"><label class="f">${t('Pays', 'Country')}<select class="i" name="pays"><option value=""></option>${paysTries().map(x => `<option value="${x}" ${x === (p.pays || c.pays) ? 'selected' : ''}>${esc(country(x))}</option>`).join('')}</select></label>
+      <label class="f">${t('Niveau d’études', 'Level of study')}<select class="i" name="niveau">${NIVS.map(([v, fr, en]) => `<option value="${esc(v)}" ${v === (p.niveau || NIV_CAT[c.categorie] || 'Licence') ? 'selected' : ''}>${esc(t(fr, en))}</option>`).join('')}</select></label></div>
+      <fieldset><legend>${t('Je veux recevoir', 'I want to receive')}</legend><div class="chips">${INTS.map(([k, fr, en]) => `<label><input type="checkbox" name="interets" value="${k}" ${(p.interets ? p.interets.includes(k) : ['bourses', 'emplois', 'formations'].includes(k)) ? 'checked' : ''}> ${esc(t(fr, en))}</label>`).join('')}</div></fieldset>
+      <fieldset><legend>${t('Mes domaines (bourses)', 'My fields (scholarships)')}</legend><div class="chips">${DOMS.map(([k, fr, en]) => `<label><input type="checkbox" name="domaines" value="${k}" ${(p.domaines || []).includes(k) ? 'checked' : ''}> ${esc(t(fr, en))}</label>`).join('')}</div><p class="muted sm" style="margin:6px 0 0">${t('Ne cochez rien pour tous les domaines.', 'Tick nothing for all fields.')}</p></fieldset>
+      <div class="row-btn"><button class="btn gold">${alerte() ? t('Enregistrer mes choix', 'Save my choices') : t('Activer mes alertes', 'Switch on my alerts')}</button>${alerte() ? `<button type="button" class="btn red" id="al-stop">${t('Ne plus recevoir d’alertes', 'Stop alerts')}</button>` : ''}</div>
+      <div class="msg" id="al-m" role="status"></div></form>
+      <div class="col"><div class="card pad"><h2 class="s">${t('Comment ça marche', 'How it works')}</h2><ul class="tips"><li>${t('Deux alertes par semaine au plus, et seulement quand il y a du nouveau. Pas de message les semaines sans nouveauté.', 'At most two alerts a week, and only when there is something new. No message in weeks with nothing new.')}</li><li>${t('Vous recevez seulement ce qui correspond à votre pays, votre niveau et vos domaines.', 'You only receive what matches your country, level and fields.')}</li><li>${t('Chaque alerte contient un lien pour se désinscrire en un clic.', 'Every alert has a one-click unsubscribe link.')}</li></ul></div>
+      <div class="card pad"><h2 class="s">${t('Faire profiter un ami', 'Share with a friend')}</h2><p class="muted sm">${t('Envoyez le lien sur WhatsApp : la personne choisit ses préférences et reçoit, elle aussi, les nouvelles opportunités, deux fois par semaine au plus.', 'Send them the link on WhatsApp: they pick their preferences and also get the new opportunities, up to twice a week.')}</p><a class="btn line" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(t('Je reçois deux fois par semaine les nouvelles bourses, stages et emplois pour les jeunes Africains, avec SYX Africa. Inscris-toi aussi : ', 'I get the new scholarships, internships and jobs for young Africans twice a week with SYX Africa. Sign up too: ') + location.origin + '/' + (ME.ambassadeur && ME.ambassadeur.statut === 'accepte' && ME.ambassadeur.code ? '?ref=' + ME.ambassadeur.code : '') + '#alertes')}">${t('Partager sur WhatsApp', 'Share on WhatsApp')}</a></div></div></div>`;
+  // Adresse en attente : le serveur dit si elle a été confirmée depuis
+  if (p.a_confirmer) api('alertes', {action: 'etat', canal: 'email', contact: p.contact}).then(r => { if (r.s !== 200 || !r.j.confirme) return; const o = alerte(); if (!o) return; delete o.a_confirmer; store.set('syx-alerte-profil', o); pushSoon(); if ($('#alf')) paneAlertes(); });
+  const f = $('#alf');
+  f.onsubmit = async e => {
+    e.preventDefault(); const m = $('#al-m'), canal = 'email'; // alertes par e-mail seulement
+    const contact = f.email.value.trim().toLowerCase();
+    if (canal === 'email' && !/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(contact)) return say(m, 'bad', t('Indiquez une adresse e-mail valable.', 'Please give a valid e-mail address.'));
+    const profil = {canal, contact, pays: f.pays.value, niveau: f.niveau.value, interets: [...f.querySelectorAll('[name=interets]:checked')].map(x => x.value), domaines: [...f.querySelectorAll('[name=domaines]:checked')].map(x => x.value)};
+    const old = alerte();
+    const r = await api('alertes', {...profil, nom: [c.prenom, c.nom].filter(Boolean).join(' '), langue: lang});
+    if (r.s !== 200) return say(m, 'bad', r.s === 400 ? t('Vérifiez votre adresse ou votre numéro.', 'Please check your address or number.') : r.s === 429 ? errText({erreur: 'trop'}) : t('Les alertes ne sont pas encore branchées. Réessayez plus tard.', 'Alerts are not connected yet. Please try again later.'));
+    if (r.j.confirmer) profil.a_confirmer = true;
+    // Ancienne adresse : arrêtée tout de suite, ou par le serveur dès que la nouvelle est confirmée
+    else if (old && (old.canal !== canal || old.contact !== contact)) await api('alertes', {action: 'desinscrire', canal: old.canal, contact: old.contact});
+    store.set('syx-alerte-profil', profil); pushSoon(); refresh();
+    if (r.j.confirmer) return say($('#al-m'), 'ok', (r.j.retard ? t('Dernière étape : un e-mail de confirmation vous sera envoyé d’ici demain matin.', 'Last step: a confirmation e-mail will be sent to you by tomorrow morning.') : t('Dernière étape : nous venons d’envoyer un e-mail à cette adresse.', 'Last step: we have just sent an e-mail to this address.')) + ' ' + t('Ouvrez-le et touchez « Confirmer mes alertes ». Regardez aussi dans les courriers indésirables.', 'Open it and tap “Confirm my alerts”. Please check your spam folder too.'));
+    say($('#al-m'), 'ok', t('C’est enregistré. Vous recevrez, deux fois par semaine au plus, les nouvelles opportunités qui vous correspondent.', 'Saved. Up to twice a week, you will receive the new opportunities that match you.'));
+  };
+  if ($('#al-stop')) $('#al-stop').onclick = async () => { const o = alerte(); if (!confirm(t('Ne plus recevoir aucune alerte ?', 'Stop receiving all alerts?'))) return; const r = await api('alertes', {action: 'desinscrire', canal: o.canal, contact: o.contact}); if (r.s === 403) return say($('#al-m'), 'bad', t('Cette adresse n’est pas celle de votre compte. Pour arrêter ses alertes, touchez « Se désinscrire » en bas d’un e-mail d’alerte.', 'This is not the address of your account. To stop its alerts, tap “Unsubscribe” at the bottom of an alert e-mail.')); if (r.s !== 200) return say($('#al-m'), 'bad', errText(r.j)); try { localStorage.removeItem('syx-alerte-profil'); } catch (e) {} pushSoon(); refresh(); say($('#al-m'), 'ok', t('Vos alertes sont arrêtées.', 'Your alerts are stopped.')); };
+}
+
+/* ----- Profil : affiché en lecture, modifiable sur demande ----- */
+let EDIT = false;
+function paneProfil() {
+  const c = ME.compte;
+  const CIVS = [['', t('Je préfère ne pas répondre', 'I prefer not to say')], ['homme', t('Masculin', 'Male')], ['femme', t('Féminin', 'Female')]];
+  const rows = [...(c.civilite ? [[t('Sexe', 'Sex'), (CIVS.find(x => x[0] === ({madame: 'femme', monsieur: 'homme'}[c.civilite] || c.civilite)) || ['', ''])[1]]] : []), [t('Prénom', 'First name'), c.prenom], [t('Nom', 'Last name'), c.nom], [t('E-mail', 'E-mail'), c.email], ...(c.telephone ? [[t('Téléphone', 'Phone'), c.telephone]] : []), [t('Pays', 'Country'), country(c.pays)], [t('Ville', 'City'), c.ville], [t('Vous êtes', 'You are'), cat(c.categorie)], [t('Membre depuis le', 'Member since'), fmtD(c.cree_le)]];
+  if (c.ref) rows.push([t('Invité par l’ambassadeur', 'Invited by ambassador'), c.ref]);
+  $('#pane').innerHTML = head(t('Mon profil', 'My profile'), t('Ces informations servent à vous proposer les bonnes opportunités. Rien n’est vendu ni partagé.', 'This information is used to suggest the right opportunities. Nothing is sold or shared.'), EDIT ? '' : `<button class="btn gold" id="pe">${ico('edit', 16)} ${t('Modifier', 'Edit')}</button>`) +
+    `<div class="dgrid"><div class="col">${EDIT ? `<form class="card pad" id="pf"><h2 class="s">${t('Modifier mon profil', 'Edit my profile')}</h2>
+      <label class="f">${t('Sexe (facultatif)', 'Sex (optional)')}<select class="i" name="civilite">${CIVS.map(([k, x]) => `<option value="${k}" ${k === ({madame: 'femme', monsieur: 'homme'}[c.civilite] || c.civilite || '') ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></label>
+      <div class="grid2"><label class="f">${t('Prénom', 'First name')}<input class="i" name="prenom" value="${esc(c.prenom)}" maxlength="60" required></label>
+      <label class="f">${t('Nom', 'Last name')}<input class="i" name="nom" value="${esc(c.nom || '')}" maxlength="60"></label>
+      <label class="f">${t('Pays', 'Country')}<select class="i" name="pays"><option value=""></option>${paysTries().map(p => `<option value="${p}" ${p === c.pays ? 'selected' : ''}>${esc(country(p))}</option>`).join('')}</select></label>
+      <label class="f">${t('Ville', 'City')}<input class="i" name="ville" value="${esc(c.ville || '')}" maxlength="60"></label></div>
+      <label class="f">${t('Vous êtes', 'You are')}<select class="i" name="categorie">${Object.keys(CATS).map(k => `<option value="${k}" ${k === c.categorie ? 'selected' : ''}>${esc(cat(k))}</option>`).join('')}</select></label>
+      <div class="row-btn"><button class="btn gold">${t('Enregistrer', 'Save')}</button><button type="button" class="btn line" id="pc">${t('Annuler', 'Cancel')}</button></div><div class="msg" id="pf-m"></div></form>`
+      : `<div class="card pad pcard"><div class="pid">${maPhoto('big')}<div><h2 class="s">${esc(c.prenom)} ${esc(c.nom || '')}</h2><p class="muted sm" style="margin:2px 0 0">${esc(cat(c.categorie))}${c.pays ? ' · ' + esc(country(c.pays)) : ''}</p><div class="row-btn" style="margin-top:10px"><button class="btn line sm" id="ph-c">${c.photo ? t('Changer ma photo', 'Change my photo') : t('Ajouter une photo', 'Add a photo')}</button>${c.photo ? `<button class="btn line sm" id="ph-o">${t('Retirer', 'Remove')}</button>` : ''}</div></div></div>
+        <dl>${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v ? esc(v) : `<button class="lnk" data-edit>${t('Ajouter', 'Add')}</button>`}</dd></div>`).join('')}</dl><div class="msg" id="pf-m"></div></div>`}</div>
+      <div class="col"><div class="card pad"><h2 class="s">${t('Mes préférences d’opportunités', 'My opportunity preferences')}</h2>${alerte() ? `<p class="sm">${t('Niveau', 'Level')} : <b>${esc(alerte().niveau || '—')}</b><br>${t('Rubriques', 'Sections')} : <b>${esc((alerte().interets || []).map(k => { const x = INTS.find(i => i[0] === k); return x ? t(x[1], x[2]) : k; }).join(', ') || t('toutes', 'all'))}</b></p>` : `<p class="muted sm">${t('Indiquez votre niveau d’études et vos domaines pour des suggestions plus justes.', 'Give your level of study and fields for better suggestions.')}</p>`}<button class="btn line" data-go="alertes">${t('Modifier mes préférences', 'Edit my preferences')}</button></div>
+        <div class="card pad"><h2 class="s">${t('Mon compte', 'My account')}</h2><p class="muted sm">${t('Vous vous connectez avec', 'You sign in with')} <b>${esc(c.email)}</b>${c.telephone ? ` ${t('ou', 'or')} <b>${esc(c.telephone)}</b>` : ''} ${t('et votre mot de passe.', 'and your password.')}</p><button class="btn line" data-go="parametres">${ico('gear', 16)} ${t('Paramètres et données', 'Settings and data')}</button></div></div></div>`;
+  if ($('#ph-c')) $('#ph-c').onclick = () => commun().choisirPhoto(() => paneProfil()); if ($('#ph-o')) $('#ph-o').onclick = () => commun().oterPhoto(() => paneProfil());
+  if ($('#pe')) $('#pe').onclick = () => { EDIT = true; paneProfil(); };
+  document.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => { EDIT = true; paneProfil(); });
+  if ($('#pc')) $('#pc').onclick = () => { EDIT = false; paneProfil(); };
+  if ($('#pf')) $('#pf').onsubmit = async e => { e.preventDefault(); const d = Object.fromEntries(new FormData(e.target)); const r = await api('compte/moi', d);
+    if (r.s === 200) { Object.assign(ME.compte, d); EDIT = false; render(); say($('#pf-m'), 'ok', t('Profil enregistré.', 'Profile saved.')); } else say($('#pf-m'), 'bad', errText(r.j)); };
+}
+
+/* ----- Paramètres ----- */
+function paneParam() {
+  const c = ME.compte;
+  $('#pane').innerHTML = head(t('Paramètres', 'Settings'), '') + `<div class="dgrid"><div class="col">
+    <div class="card pad" id="sx"></div>
+    <div class="card pad"><h2 class="s">${t('Langue', 'Language')}</h2><div class="chips" style="margin-top:10px"><button type="button" data-l="fr" class="${lang === 'fr' ? 'on' : ''}">Français</button><button type="button" data-l="en" class="${lang === 'en' ? 'on' : ''}">English</button></div></div>
+    <div class="card pad"><h2 class="s">${t('Apparence', 'Appearance')}</h2><div class="chips" style="margin-top:10px"><button type="button" data-th="clair" class="${sombre() ? '' : 'on'}">${t('Mode clair', 'Light mode')}</button><button type="button" data-th="sombre" class="${sombre() ? 'on' : ''}">${t('Mode sombre', 'Dark mode')}</button></div></div>
+    <div class="card pad"><h2 class="s">${t('Sur tous mes appareils', 'On all my devices')}</h2><p class="muted sm">${t('Vos favoris, candidatures, étapes cochées et alertes sont gardés sur ce téléphone et recopiés sur votre compte à chaque ouverture de votre espace. Connectez-vous sur un autre appareil pour les retrouver.', 'Your saved items, applications, ticked steps and alerts are kept on this phone and copied to your account each time you open your space. Sign in on another device to find them there.')}</p>
+      <p class="sm">${SYNC.ok ? `<span class="pill ok">${t('À jour', 'Up to date')}</span> ${t('dernière copie à', 'last copy at')} ${new Date(SYNC.t).toLocaleTimeString(lang === 'en' ? 'en-GB' : 'fr-FR', {hour: '2-digit', minute: '2-digit'})}` : SYNC.ok === false ? `<span class="pill warn">${t('Pas encore copié', 'Not copied yet')}</span>` : '…'}</p><button class="btn line" id="sy">${t('Copier maintenant', 'Copy now')}</button></div></div>
+    <div class="col"><div class="card pad"><h2 class="s">${t('Mes données', 'My data')}</h2><p class="muted sm">${t('Compte créé le', 'Account created on')} ${fmtD(c.cree_le)}. ${t('Nous ne gardons que votre profil et ce que vous enregistrez dans cet espace. Rien n’est vendu ni partagé.', 'We only keep your profile and what you save in this space. Nothing is sold or shared.')}</p><button class="btn line" id="exp">${t('Télécharger mes données', 'Download my data')}</button></div>
+    <div class="card pad danger"><h2 class="s">${t('Supprimer mon compte', 'Delete my account')}</h2><p class="muted sm">${t('Votre compte et toutes vos données sont effacés tout de suite, y compris vos alertes et votre abonnement Premium si vous en avez un. Cette action est définitive.', 'Your account and all your data are erased immediately, including your alerts and your Premium subscription if you have one. This cannot be undone.')}</p><button class="btn red" type="button" id="del">${t('Supprimer définitivement', 'Delete permanently')}</button></div></div></div>`;
+  SYXConnexion.securite($('#sx'), CX, c, paneParam);
+  document.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { if (b.dataset.l !== lang) $('#lang').click(); });
+  document.querySelectorAll('[data-th]').forEach(b => b.onclick = () => themeMettre(b.dataset.th === 'sombre'));
+  $('#sy').onclick = async () => { $('#sy').disabled = true; await syncPull(); paneParam(); };
+  $('#exp').onclick = () => { const blob = new Blob([JSON.stringify({compte: c, favoris: favs(), candidatures: apps(), etapes: steps(), alertes: alerte(), ...(aBureau() ? {equipe: SYXBureau.tout()} : {})}, null, 2)], {type: 'application/json'}); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'SYX-Africa-mes-donnees.json'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 3000); };
+  $('#del').onclick = async () => { if (!confirm(t('Supprimer définitivement votre compte et toutes vos données ?', 'Permanently delete your account and all your data?'))) return; const o = alerte(); await api('compte/sortir', {supprimer: true}); if (o && o.canal === 'whatsapp') await api('alertes', {action: 'desinscrire', canal: o.canal, contact: o.contact}); ['syx-fav', 'syx-apps', 'syx-steps', 'syx-alerte-profil', 'syx-sync-base'].forEach(k => { try { localStorage.removeItem(k); } catch (e) {} }); ME = null; STATE = 'out'; render(); };
+}
+
+function paneAmbWrap() {
+  const a = ME.ambassadeur;
+  $('#pane').innerHTML = head(t('Programme Ambassadeurs', 'Ambassador programme'), a && a.statut === 'accepte' ? t('Votre lien, vos filleuls, vos points et vos attestations.', 'Your link, referrals, points and certificates.') : t('Faites connaître SYX Africa autour de vous et obtenez une attestation officielle.', 'Spread the word about SYX Africa and earn an official certificate.')) + '<div id="amb"></div>';
+  paneAmb('#amb');
+}
+
+/* ===== Ambassadeur ===== */
+const AMB_FIELDS = [['nom', 'Nom complet', 'Full name', 'input', 1], ['pays', 'Pays et ville', 'Country and city', 'input', 1], ['communaute', 'Université, école ou communauté', 'University, school or community', 'input', 1], ['reseaux', 'Vos réseaux (clubs, associations, groupes, pages)', 'Your networks (clubs, associations, groups, pages)', 'input', 0], ['telephone', 'Téléphone ou WhatsApp (facultatif, pour un court échange)', 'Phone or WhatsApp (optional, for a short call)', 'input', 0], ['motivation', 'Qu\'est-ce qui vous motive à devenir ambassadeur ?', 'What motivates you to become an ambassador?', 'text', 1], ['promotion', 'Comment ferez-vous connaître le site ?', 'How will you promote the site?', 'text', 1]];
+function paneAmb(sel = '#pane') {
+  const a = ME.ambassadeur, P = $(sel);
+  if (!a || a.statut === 'refuse') {
+    let saved = {}; try { saved = JSON.parse(localStorage.getItem('syx-amb-form') || '{}'); } catch (e) {}
+    P.innerHTML = `<form class="card pad" id="af" style="max-width:720px">${a ? `<div class="msg on bad">${t('Votre précédente candidature n\'a pas été retenue.', 'Your previous application was not accepted.')}${a.message ? ' ' + esc(a.message) : ''} ${t('Vous pouvez en proposer une nouvelle.', 'You may apply again.')}</div>` : ''}
+      <h2 class="s">${t('Devenir ambassadeur', 'Become an ambassador')}</h2><p class="muted">${t('Le rôle est bénévole. Chaque candidature est lue par le fondateur, qui vous répond par e-mail.', 'The role is voluntary. Each application is read by the founder, who replies by e-mail.')} <a href="../#reglement" target="_blank" rel="noopener">${t('Lire le règlement', 'Read the rules')}</a></p>
+      ${AMB_FIELDS.map(([k, fr, en, w, req]) => `<label class="f">${t(fr, en)}${w === 'text' ? `<textarea class="i" name="${k}" ${req ? 'required' : ''} maxlength="1500">${esc(saved[k] || '')}</textarea>` : `<input class="i" name="${k}" ${req ? 'required' : ''} maxlength="200" value="${esc(saved[k] || (k === 'nom' ? [ME.compte.prenom, ME.compte.nom].filter(Boolean).join(' ') : ''))}">`}</label>`).join('')}
+      <label class="f">${t('Disponibilité par mois', 'Availability per month')}<select class="i" name="disponibilite">${['1 à 2 heures', '2 à 4 heures', '4 à 8 heures', 'Plus de 8 heures'].map(o => `<option ${o === (saved.disponibilite || '2 à 4 heures') ? 'selected' : ''}>${o}</option>`).join('')}</select></label>
+      <label class="f">${t('Langue de vos documents', 'Language of your documents')}<select class="i" name="langue_documents"><option value="français">Français</option><option value="anglais" ${lang === 'en' ? 'selected' : ''}>English</option></select></label>
+      <label class="chkl"><input type="checkbox" name="charte" value="oui" required> <span>${t('J\'ai lu la charte et je m\'engage à ne jamais demander d\'argent.', 'I have read the charter and commit never to ask for money.')}</span></label>
+      <label class="chkl"><input type="checkbox" name="reglement" value="oui" required> <span>${t('J\'ai lu et j\'accepte le règlement du programme Ambassadeurs.', 'I have read and accept the Ambassador programme rules.')}</span></label>
+      <button class="btn gold" style="margin-top:16px">${t('Envoyer ma candidature', 'Send my application')}</button><div class="msg" id="af-m"></div></form>`;
+    $('#af').onsubmit = async e => { e.preventDefault(); const d = Object.fromEntries(new FormData(e.target)); const r = await api('ambassadeur/candidature', d);
+      if (r.s === 200) { try { localStorage.removeItem('syx-amb-form'); } catch (x) {} load(); } else say($('#af-m'), 'bad', errText(r.j)); };
+    return;
+  }
+  if (a.statut === 'candidature') { P.innerHTML = `<div class="card pad" style="max-width:720px"><span class="pill warn">${t('En cours d\'étude', 'Under review')}</span><h2 class="s" style="margin-top:10px">${t('Candidature envoyée le', 'Application sent on')} ${fmtD(a.candidate_le)}</h2><p class="muted">${t('Le fondateur lit chaque candidature et peut vous proposer un court échange. Vous recevrez sa réponse par e-mail.', 'The founder reads every application and may suggest a short call. You will receive the answer by e-mail.')}</p></div>`; return; }
+  if (a.statut === 'suspendu') { P.innerHTML = `<div class="card pad"><span class="pill bad">${t('Suspendu', 'Suspended')}</span><p>${t('Votre statut d\'ambassadeur est suspendu.', 'Your ambassador status is suspended.')}${a.message ? ' ' + esc(a.message) : ''}</p></div>`; return; }
+  const B = a.bilan, link = location.origin + '/?ref=' + a.code;
+  const next = B.niveaux.find(n => !n.atteint);
+  const share = encodeURIComponent(t('Bourses, stages, écoles et emplois vérifiés pour les jeunes Africains, gratuitement : ', 'Verified scholarships, internships, schools and jobs for young Africans, free: ') + link);
+  const catRows = Object.entries(B.parCategorie).sort((x, y) => (y[1].actifs + y[1].confirmes) - (x[1].actifs + x[1].confirmes));
+  P.innerHTML = `
+    <div class="card pad"><h2 class="s">${t('Mon lien de parrainage', 'My referral link')}</h2><p class="muted sm">${t('Chaque personne qui crée un compte avec ce lien devient votre filleul. Elle compte quand elle est active.', 'Everyone who creates an account with this link becomes your referral. They count once active.')}</p>
+      <div class="refbox"><code id="rl">${esc(link)}</code><button class="btn navy" type="button" id="cp">${t('Copier', 'Copy')}</button><a class="btn line" target="_blank" rel="noopener" href="https://wa.me/?text=${share}">WhatsApp</a><a class="btn line" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(link)}">Facebook</a></div></div>
+    <div class="kpis"><div class="hl"><b>${nf(B.points)}</b><span>${t('points', 'points')}</span></div><div><b>${nf(B.actifs)}</b><span>${t('filleuls actifs', 'active referrals')}</span></div><div><b>${nf(B.confirmes)}</b><span>${t('confirmés, pas encore actifs', 'confirmed, not yet active')}</span></div><div><b>${nf(B.attente)}</b><span>${t('en attente de confirmation', 'awaiting confirmation')}</span></div></div>
+    <div class="grid2">
+      <div class="card pad"><h2 class="s">${t('Mes niveaux', 'My levels')}</h2>
+        ${next ? `<p class="sm muted">${t('Prochain niveau', 'Next level')} : <b>${esc(next.nom)}</b> · ${nf(B.points)} / ${nf(next.points)} ${t('points', 'points')} · ${B.mois} / ${next.mois} ${t('mois', 'months')}</p><div class="prog"><i style="width:${Math.min(100, B.points / next.points * 100).toFixed(1)}%"></i></div>` : `<p class="sm">${t('Tous les niveaux sont atteints. Bravo !', 'All levels reached. Well done!')}</p>`}
+        <div class="lv">${B.niveaux.map(n => `<div class="${n.atteint ? 'ok' : ''}"><i>${n.niveau}</i><span><b>${esc(n.nom)}</b><br><span class="sm muted">${n.mois} ${t('mois et', 'months and')} ${n.points} ${t('points', 'points')}</span></span>${(a.attestations || []).some(x => x.niveau === n.niveau && !x.annulee) ? `<span class="pill ok">${t('Délivrée', 'Issued')}</span>` : n.atteint ? `<span class="pill info">${t('Atteint', 'Reached')}</span>` : ''}</div>`).join('')}</div>
+        ${(a.attestations || []).length ? `<h3 style="font-size:15px;margin-top:16px">${t('Mes attestations', 'My certificates')}</h3><table class="t"><tr><th>${t('Numéro', 'Number')}</th><th>${t('Code', 'Code')}</th><th></th></tr>${a.attestations.map(x => `<tr><td>${esc(x.numero)}</td><td>${esc(x.code)}</td><td>${x.annulee ? `<span class="pill bad">${t('Annulée', 'Revoked')}</span>` : `<a href="../#mes-documents" target="_blank" rel="noopener">PDF</a> · <a href="../?verif=${encodeURIComponent(x.code)}#verifier-amb" target="_blank" rel="noopener">${t('Vérifier', 'Verify')}</a>`}</td></tr>`).join('')}</table>` : ''}
+        <p class="sm muted" style="margin-top:12px">${t('Ma carte : code', 'My card: code')} <b>${esc(a.code)}</b>. <a href="../?verif=${encodeURIComponent(a.code)}#verifier-amb" target="_blank" rel="noopener">${t('Voir la page de vérification', 'See the verification page')}</a></p><p style="margin-top:10px"><a class="btn gold" href="../#mes-documents" target="_blank" rel="noopener">${t('Télécharger ma carte et mes attestations', 'Download my card and certificates')}</a></p></div>
+      <div class="card pad"><h2 class="s">${t('Mes filleuls par catégorie', 'My referrals by category')}</h2>
+        ${catRows.length ? `<table class="t"><tr><th>${t('Catégorie', 'Category')}</th><th style="text-align:right">${t('Actifs', 'Active')}</th><th style="text-align:right">${t('Confirmés', 'Confirmed')}</th></tr>${catRows.map(([k, v]) => `<tr><td>${esc(cat(k))}</td><td class="n">${v.actifs}</td><td class="n">${v.confirmes}</td></tr>`).join('')}</table>` : `<p class="empty">${t('Partagez votre lien pour accueillir vos premiers filleuls.', 'Share your link to welcome your first referrals.')}</p>`}
+        ${(a.filleuls || []).length ? `<h3 style="font-size:15px;margin-top:16px">${t('Derniers inscrits', 'Latest sign-ups')}</h3><table class="t">${a.filleuls.slice(0, 30).map(f => `<tr><td>${esc(f.nom)}<br><span class="sm muted">${esc(cat(f.categorie))}${f.pays ? ' · ' + esc(country(f.pays)) : ''}</span></td><td class="sm muted">${fmtD(f.depuis)}</td><td style="text-align:right">${f.etat === 'actif' ? `<span class="pill ok">${t('Actif', 'Active')}</span>` : `<span class="pill">${t('Confirmé', 'Confirmed')}</span>`}</td></tr>`).join('')}</table><p class="sm muted">${t('Seuls le prénom et l\'initiale du nom s\'affichent.', 'Only the first name and last initial are shown.')}</p>` : ''}</div>
+    </div>
+    <div class="grid2" style="margin-top:14px">
+      <form class="card pad" id="cf"><h2 class="s">${t('Déclarer une action', 'Report an action')}</h2><p class="muted sm">${t('Les points comptent après la validation du fondateur.', 'Points count once the founder approves.')}</p>
+        <label class="f">${t('Type', 'Type')}<select class="i" name="type"><option value="contribution">${t('Contribution (offre, erreur ou arnaque signalée, témoignage…)', 'Contribution (offer, error or scam reported, testimonial…)')}</option><option value="organisation">${t('Organisation inscrite sur le site', 'Organisation registered on the site')}</option><option value="partenariat">${t('Partenariat officiel', 'Official partnership')}</option></select></label>
+        <label class="f">${t('Description', 'Description')}<textarea class="i" name="description" required maxlength="1000"></textarea></label>
+        <label class="f">${t('Lien (facultatif)', 'Link (optional)')}<input class="i" name="lien" type="url" placeholder="https://"></label>
+        <button class="btn gold" style="margin-top:14px">${t('Envoyer', 'Send')}</button><div class="msg" id="cf-m"></div></form>
+      <div class="card pad"><h2 class="s">${t('Mes actions déclarées', 'My reported actions')}</h2>
+        ${(a.contributions || []).length ? `<table class="t">${a.contributions.map(x => `<tr><td>${esc(x.description)}<br><span class="sm muted">${esc({contribution: t('Contribution', 'Contribution'), organisation: t('Organisation', 'Organisation'), partenariat: t('Partenariat', 'Partnership')}[x.type])} · ${fmtD(x.cree_le)}${x.message ? ' · ' + esc(x.message) : ''}</span></td><td style="text-align:right">${x.statut === 'valide' ? `<span class="pill ok">${t('Validée', 'Approved')}</span>` : x.statut === 'refuse' ? `<span class="pill bad">${t('Refusée', 'Declined')}</span>` : `<span class="pill warn">${t('En attente', 'Pending')}</span>`}</td></tr>`).join('')}</table>` : `<p class="empty">${t('Aucune action déclarée pour le moment.', 'No action reported yet.')}</p>`}</div>
+    </div>`;
+  $('#cp').onclick = () => { navigator.clipboard && navigator.clipboard.writeText(link); $('#cp').textContent = t('Copié', 'Copied'); };
+  $('#cf').onsubmit = async e => { e.preventDefault(); const d = Object.fromEntries(new FormData(e.target)); const r = await api('ambassadeur/contribution', d); if (r.s === 200) load(); else say($('#cf-m'), 'bad', errText(r.j)); };
+}
+
+/* ===== Équipe : mise à jour des rubriques autorisées ===== */
+let RUBS = null, CUR = null, DATA = null;
+const CORR = {filieres: ['Filières et métiers', 'Fields and careers'], rentree: ['Rentrée et inscriptions', 'Enrolment and start of year'], pages: ['Autres pages du site', 'Other pages of the site']};
+const summary = (R, x) => { const s = (R.summary || '').replace(/\{\{fields\.([a-z_0-9]+)\}\}/g, (_, k) => x[k] ?? ''); return s.trim() || x.nom || x.nom_fr || x.titre_fr || x.texte_fr || x.terme_fr || '—'; };
+async function paneEquipe() {
+  const E = ME.equipe;
+  if (!RUBS) { try { RUBS = await (await fetch('rubriques.json', {cache: 'no-cache'})).json(); } catch (e) { RUBS = {}; } }
+  const all = E.rubriques.includes('*'), list = Object.keys(RUBS).filter(k => all || E.rubriques.includes(k)), corr = Object.keys(CORR).filter(k => all || E.rubriques.includes(k));
+  const st = {en_attente: ['warn', t('À valider', 'Pending')], publiee: ['ok', t('Publiée', 'Published')], refusee: ['bad', t('Refusée', 'Declined')]};
+  $('#pane').innerHTML = head(t('Mettre à jour le site', 'Update the site'), t('Choisissez une rubrique, puis ajoutez ou corrigez une fiche.', 'Choose a section, then add or correct an entry.')) + `<div class="card pad" style="margin-bottom:14px"><h2 class="s">${E.role === 'gestionnaire' ? t('Gestionnaire', 'Manager') : t('Contributeur', 'Contributor')}</h2>
+      <p class="muted" style="margin:4px 0 0">${E.mode === 'directe' ? t('Vos modifications sont publiées tout de suite.', 'Your changes are published immediately.') : t('Vos propositions sont publiées après l\'accord du fondateur.', 'Your proposals are published once the founder approves.')} ${t('Une fois publiées, elles apparaissent sur le site en une à deux minutes.', 'Once published, they appear on the site within one or two minutes.')}${E.pays ? ' ' + t('Votre accès porte sur les fiches de votre pays', 'Your access covers entries from your country') + ` (<b>${esc(country(E.pays))}</b>). ` + (ME.ambassadeur && ME.ambassadeur.statut === 'accepte' ? t('Chaque mise à jour publiée vous rapporte les points d\'une contribution.', 'Each published update earns you the points of a contribution.') : '') : ''}</p>
+      <div class="tabs" style="margin:14px 0 0">${list.map(k => `<button type="button" data-r="${k}" class="${k === CUR ? 'on' : ''}">${esc(RUBS[k].label)}</button>`).join('')}${corr.map(k => `<button type="button" data-r="${k}" class="${k === CUR ? 'on' : ''}">${esc(t(...CORR[k]))}</button>`).join('')}</div></div>
+    <div id="ed"></div>
+    <div class="card pad" style="margin-top:14px"><h2 class="s">${t('Mes propositions', 'My proposals')}</h2>${E.propositions.length ? `<table class="t">${E.propositions.map(p => `<tr><td>${esc(RUBS[p.rubrique] ? RUBS[p.rubrique].label : (CORR[p.rubrique] ? t(...CORR[p.rubrique]) : p.rubrique))} · ${esc({ajout: t('ajout', 'addition'), modif: t('modification', 'edit'), suppression: t('suppression', 'removal'), correction: t('correction', 'correction')}[p.action])}<br><span class="sm muted">${fmtD(p.cree_le)}${p.message ? ' · ' + esc(p.message) : ''}</span></td><td style="text-align:right"><span class="pill ${(st[p.statut] || [''])[0]}">${(st[p.statut] || ['', p.statut])[1]}</span></td></tr>`).join('')}</table>` : `<p class="empty">${t('Aucune proposition pour le moment.', 'No proposals yet.')}</p>`}</div>`;
+  document.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { CUR = b.dataset.r; DATA = null; paneEquipe(); });
+  if (!CUR) return $('#ed').innerHTML = `<div class="card pad empty">${t('Choisissez une rubrique ci-dessus.', 'Choose a section above.')}</div>`;
+  if (CORR[CUR]) return editorCorrection();
+  const R = RUBS[CUR];
+  if (!DATA) { try { DATA = (await (await fetch('../' + R.file, {cache: 'no-cache'})).json().then(sansPiege)).liste || []; } catch (e) { DATA = []; } }
+  $('#ed').innerHTML = `<div class="card pad"><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between"><div><h2 class="s">${esc(R.label)}</h2><p class="muted sm" style="margin:2px 0 0">${esc(R.desc || '')}</p></div><button class="btn gold" type="button" id="add">+ ${t('Ajouter', 'Add')}</button></div>
+    <input class="i" id="q" placeholder="${t('Rechercher dans', 'Search in')} ${esc(R.label)} (${DATA.length})" style="margin-top:12px"><div class="items" id="items"></div></div>`;
+  const mine = x => !E.pays || String(Array.isArray(x.pays) ? x.pays.join(',') : x.pays || '').toUpperCase() === E.pays;
+  const draw = () => { const q = $('#q').value.toLowerCase(); $('#items').innerHTML = DATA.map((x, i) => [x, i]).filter(([x]) => mine(x) && (!q || JSON.stringify(x).toLowerCase().includes(q))).slice(0, 200).map(([x, i]) => `<div class="it"><span>${esc(summary(R, x))}</span><span class="acts"><button class="btn line" data-e="${i}">${t('Modifier', 'Edit')}</button>${E.role === 'gestionnaire' ? `<button class="btn red" data-d="${i}">${t('Retirer', 'Remove')}</button>` : ''}</span></div>`).join('') || `<p class="empty">${t('Aucun résultat.', 'No results.')}</p>`; };
+  $('#q').oninput = draw; draw();
+  $('#add').onclick = () => editorItem(R, null);
+  $('#items').onclick = async e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.e) editorItem(R, +b.dataset.e);
+    if (b.dataset.d) { const i = +b.dataset.d; if (!confirm(t('Proposer de retirer cette fiche ?', 'Propose removing this entry?') + '\n\n' + summary(R, DATA[i]))) return; const r = await api('equipe/proposer', {rubrique: CUR, action: 'suppression', index: i, avant: DATA[i]}); alert(r.s === 200 ? (r.j.statut === 'publiee' ? t('Retiré.', 'Removed.') : t('Proposition envoyée au fondateur.', 'Proposal sent to the founder.')) : errText(r.j)); await reload(); }
+  };
+  // Arrivée depuis « Mon poste » : la fiche à mettre à jour s'ouvre directement
+  if (PEDIT && PEDIT.rub === CUR && DATA[PEDIT.i]) { const i = PEDIT.i; PEDIT = null; editorItem(R, i); }
+}
+async function reload() { const r = await api('compte/moi'); if (r.s === 200) ME = r.j; DATA = null; paneEquipe(); }
+function editorCorrection() {
+  $('#ed').innerHTML = `<form class="card pad" id="cr"><h2 class="s">${esc(t(...CORR[CUR]))}</h2><p class="muted">${t('Décrivez précisément la correction ou l\'ajout : la page concernée, ce qui est faux ou manquant, le bon texte, et le lien officiel qui le prouve. Le fondateur l\'applique ensuite.', 'Describe the correction or addition precisely: the page, what is wrong or missing, the right text, and the official link that proves it. The founder then applies it.')}</p>
+    <textarea class="i" name="texte" required minlength="10" maxlength="4000" style="min-height:180px"></textarea><button class="btn gold" style="margin-top:12px">${t('Envoyer au fondateur', 'Send to the founder')}</button><div class="msg" id="cr-m"></div></form>`;
+  $('#cr').onsubmit = async e => { e.preventDefault(); const r = await api('equipe/proposer', {rubrique: CUR, action: 'correction', texte: e.target.texte.value}); if (r.s === 200) { say($('#cr-m'), 'ok', t('Envoyé. Merci !', 'Sent. Thank you!')); e.target.texte.value = ''; reload(); } else say($('#cr-m'), 'bad', errText(r.j)); };
+}
+/* Formulaire construit à partir de la description de la rubrique (mêmes champs que l'éditeur du fondateur) */
+const fieldHtml = (f, v, pre) => {
+  const id = pre + f.n, lab = `${esc(f.l)}${f.opt ? ` <span class="muted sm">(${t('facultatif', 'optional')})</span>` : ''}${f.hint ? `<small>${esc(f.hint)}</small>` : ''}`;
+  switch (f.w) {
+    case 'text': return `<label class="f">${lab}<textarea class="i" data-k="${f.n}">${esc(v ?? '')}</textarea></label>`;
+    case 'boolean': return `<label class="chkl"><input type="checkbox" data-k="${f.n}" ${v ? 'checked' : ''}> <span>${esc(f.l)}</span></label>`;
+    case 'number': return `<label class="f">${lab}<input class="i" type="number" data-k="${f.n}" value="${esc(v ?? '')}" ${f.min != null ? `min="${f.min}"` : ''} ${f.max != null ? `max="${f.max}"` : ''}></label>`;
+    case 'datetime': return `<label class="f">${lab}<input class="i" type="date" data-k="${f.n}" value="${esc(v ?? '')}"></label>`;
+    case 'select': { const sel = f.multiple ? (v || []).map(String) : [String(v ?? f.default ?? '')]; return `<label class="f">${lab}<select class="i" data-k="${f.n}" ${f.multiple ? `multiple size="${Math.min(8, (f.o || []).length)}"` : ''}>${f.multiple || !f.opt ? '' : '<option value=""></option>'}${(f.o || []).map(o => `<option value="${esc(o.value)}" ${sel.includes(String(o.value)) ? 'selected' : ''}>${esc(o.label)}</option>`).join('')}</select>${f.multiple ? `<small>${t('Ctrl ou Cmd pour en choisir plusieurs.', 'Ctrl or Cmd to pick several.')}</small>` : ''}</label>`; }
+    case 'list':
+      if (f.f) return `<div class="f" style="margin-top:12px"><b class="sm">${lab}</b><div data-list="${f.n}">${(v || []).map(x => subHtml(f, x)).join('')}</div><button type="button" class="btn line" data-addsub="${f.n}" style="margin-top:6px;padding:6px 10px;font-size:13px">+ ${t('Ajouter', 'Add')}</button></div>`;
+      return `<label class="f">${lab}<small>${t('Séparez par des virgules.', 'Separate with commas.')}</small><input class="i" data-k="${f.n}" data-csv="1" value="${esc((v || []).map(x => typeof x === 'object' && f.f1 ? x[f.f1.n] : x).join(', '))}"></label>`;
+    default: return `<label class="f">${lab}<input class="i" data-k="${f.n}" value="${esc(v ?? '')}"></label>`;
+  }
+};
+const subHtml = (f, x) => `<div class="sub" data-sub="${f.n}">${f.f.map(g => fieldHtml(g, (x || {})[g.n], '')).join('')}<button type="button" class="btn red" data-rmsub style="margin-top:8px;padding:4px 10px;font-size:13px">${t('Retirer', 'Remove')}</button></div>`;
+const readFields = (fields, root) => {
+  const o = {};
+  fields.forEach(f => {
+    if (f.w === 'list' && f.f) { o[f.n] = [...root.querySelectorAll(`:scope [data-list="${f.n}"] > [data-sub="${f.n}"]`)].map(s => readFields(f.f, s)); return; }
+    const el = root.querySelector(`:scope [data-k="${f.n}"]`); if (!el) return;
+    if (f.w === 'boolean') o[f.n] = el.checked;
+    else if (f.w === 'select' && f.multiple) o[f.n] = [...el.selectedOptions].map(x => x.value);
+    else if (el.dataset.csv) o[f.n] = el.value.split(',').map(s => s.trim()).filter(Boolean);
+    else if (el.value !== '') o[f.n] = el.value;
+  });
+  return o;
+};
+function editorItem(R, i) {
+  const x = i == null ? (ME.equipe.pays ? {pays: ME.equipe.pays} : {}) : DATA[i];
+  $('#ed').innerHTML = `<form class="card pad" id="it"><h2 class="s">${i == null ? t('Nouvelle fiche', 'New entry') : t('Modifier', 'Edit')} · ${esc(R.label)}</h2>${i == null ? '' : `<p class="muted sm">${esc(summary(R, x))}</p>`}
+    ${R.fields.map(f => fieldHtml(f, x[f.n], '')).join('')}
+    <label class="f">${t('Note pour le fondateur (facultatif)', 'Note for the founder (optional)')}<small>${t('Par exemple la source qui confirme le changement.', 'For example the source confirming the change.')}</small><input class="i" id="note" maxlength="300"></label>
+    <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap"><button class="btn gold">${ME.equipe.mode === 'directe' ? t('Publier', 'Publish') : t('Envoyer au fondateur', 'Send to the founder')}</button><button class="btn line" type="button" id="cancel">${t('Annuler', 'Cancel')}</button></div><div class="msg" id="it-m"></div></form>`;
+  const form = $('#it');
+  $('#cancel').onclick = () => paneEquipe();
+  form.onclick = e => {
+    const a = e.target.closest('[data-addsub]'); if (a) { const f = R.fields.find(z => z.n === a.dataset.addsub); form.querySelector(`[data-list="${f.n}"]`).insertAdjacentHTML('beforeend', subHtml(f, {})); }
+    const r = e.target.closest('[data-rmsub]'); if (r) r.closest('.sub').remove();
+  };
+  form.onsubmit = async e => {
+    e.preventDefault();
+    const body = {rubrique: CUR, action: i == null ? 'ajout' : 'modif', apres: readFields(R.fields, form), note: $('#note').value};
+    if (i != null) { body.index = i; body.avant = DATA[i]; }
+    const r = await api('equipe/proposer', body);
+    if (r.s !== 200) return say($('#it-m'), 'bad', errText(r.j));
+    await reload(); window.scrollTo(0, 0);
+    $('#ed').insertAdjacentHTML('afterbegin', `<div class="msg on ok" style="margin:0 0 12px">${r.j.statut === 'publiee' ? t('Publié. Le site se met à jour dans une à deux minutes.', 'Published. The site updates within one or two minutes.') : t('Merci ! Votre proposition est envoyée au fondateur.', 'Thank you! Your proposal has been sent to the founder.')}</div>`);
+  };
+}
+
+/* ===== Mes documents : la carte de membre et l'attestation de fonction délivrées par le fondateur (api/compte/moi).
+   Privés : seule la personne connectée les voit ici, et les télécharge. ===== */
+let ATTSEL = '', CPHOTO;
+const myAtts = () => ME.attestations_equipe || [];
+const myCards = () => ME.cartes_equipe || [];
+const attBanner = () => { const A = myAtts().filter(x => !x.annulee), K = myCards().filter(x => !x.annulee); if (!A.length && !K.length) return '';
+  const what = A.length && K.length ? t('Votre carte de membre et votre attestation sont disponibles', 'Your member card and certificate are available') : K.length ? t('Votre carte de membre de l’équipe est disponible', 'Your team member card is available') : t('Votre attestation de fonction est disponible', 'Your certificate of service is available');
+  const sub = [K[0] && t('carte ', 'card ') + K[0].code, A[0] && A[0].numero].filter(Boolean).join(' · ');
+  return `<div class="card posteb"><div>${ico('cert', 22)}</div><div style="flex:1"><b>${what}</b><span class="sm muted">${esc(sub)}</span></div><button class="btn gold" data-go="attestation">${t('Voir mes documents', 'See my documents')}</button></div>`; };
+const photoKey = 'syx-equipe-photo';
+function paneAttestation() {
+  const A = myAtts(), K = myCards(), c = ME.compte, nom = [c.prenom, c.nom].filter(Boolean).join(' ');
+  const x = A.find(z => z.numero === ATTSEL) || A.find(z => !z.annulee) || A[0];
+  const k = K.find(z => !z.annulee) || K[0], today = isoToday();
+  $('#pane').innerHTML = head(t('Mes documents', 'My documents'), t('Votre carte de membre et votre attestation de fonction dans l’équipe SYX Africa, délivrées par le fondateur. Elles ne sont visibles que par vous.', 'Your member card and certificate of service in the SYX Africa team, issued by the founder. Only you can see them.'))
+    + (k ? `<div class="card pad" style="margin-bottom:16px"><h2 class="s">${t('Ma carte de membre', 'My member card')}</h2>
+      ${k.annulee ? `<p class="msg on bad">${t('Cette carte a été annulée. Elle n’est plus valable.', 'This card has been revoked. It is no longer valid.')}</p>` : k.jusqu_au < today ? `<p class="msg on bad">${t('Cette carte a expiré. Demandez-en une nouvelle au fondateur.', 'This card has expired. Ask the founder for a new one.')}</p>` : ''}
+      <canvas id="crd-c" style="width:100%;max-width:640px;height:auto;display:block;margin:10px 0 14px;border-radius:18px;box-shadow:0 14px 34px rgba(80,58,20,.16)"></canvas>
+      ${k.annulee ? '' : `<p style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0"><button class="btn gold" id="crd-dl">${t('Télécharger ma carte', 'Download my card')}</button><label class="btn line" style="margin:0">${t('Ajouter ma photo', 'Add my photo')}<input type="file" id="crd-ph" accept="image/*" hidden></label><a class="btn line" href="../?verif=${encodeURIComponent(k.code)}#verifier-amb" target="_blank" rel="noopener">${t('Voir la page de vérification', 'See the verification page')}</a></p>
+      <p class="sm muted" style="margin-top:10px">${t('Votre photo reste sur cet appareil : elle n’est jamais envoyée sur le site. La carte se télécharge en image, à garder sur votre téléphone ou à imprimer.', 'Your photo stays on this device: it is never sent to the site. The card downloads as an image, to keep on your phone or print.')}</p><p class="msg" id="crd-m"></p>`}</div>` : '')
+    + (x ? `<div class="card pad"><h2 class="s">${t('Mon attestation', 'My certificate')}</h2>
+      ${A.length > 1 ? `<p><label class="sm">${t('Attestation', 'Certificate')} <select id="att-s">${A.map(z => `<option value="${esc(z.numero)}"${z === x ? ' selected' : ''}>${esc(z.numero)} · ${esc(z.poste_label)}${z.annulee ? ' (' + t('annulée', 'revoked') + ')' : ''}</option>`).join('')}</select></label></p>` : ''}
+      ${x.annulee ? `<p class="msg on bad">${t('Cette attestation a été annulée par le fondateur. Elle n’est plus valable.', 'This certificate has been revoked by the founder. It is no longer valid.')}</p>` : ''}
+      <div id="att-box" style="margin:6px 0 14px"></div>
+      ${x.annulee ? '' : `<p style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0"><button class="btn gold" id="att-pdf">${t('Télécharger en PDF', 'Download as PDF')}</button><a class="btn line" href="../?verif=${encodeURIComponent(x.code)}#verifier-amb" target="_blank" rel="noopener">${t('Voir la page de vérification', 'See the verification page')}</a></p>
+      <p class="sm muted" style="margin-top:10px">${t('Dans la fenêtre qui s’ouvre, choisissez « Enregistrer au format PDF » (sur téléphone : Partager, puis Imprimer ou Enregistrer en PDF), en orientation paysage.', 'In the window that opens, choose “Save as PDF” (on a phone: Share, then Print or Save as PDF), in landscape.')}
+      ${t('Code de vérification :', 'Verification code:')} <b>${esc(x.code)}</b>. ${t('Toute personne à qui vous montrez l’attestation peut vérifier qu’elle est authentique avec ce code. Ne le publiez pas ailleurs.', 'Anyone you show the certificate to can check it is genuine with this code. Do not post it elsewhere.')}</p>`}</div>` : '');
+  const ready = fn => window.SYXAttEquipe ? fn() : window.addEventListener('load', fn, {once: true});
+  if (k) {
+    const drawK = async () => { const CE = window.SYXCarteEquipe; if (!CE || !$('#crd-c')) return;
+      if (CPHOTO === undefined) { let src = null; try { src = localStorage.getItem(photoKey); } catch (e) {} CPHOTO = await CE.loadImg(src); }
+      CE.draw($('#crd-c'), {nom, poste: k.poste || '', poste_label: k.poste_label, ville: c.ville || '', nationalite: k.nationalite || c.pays || '', code: k.code, depuis: k.depuis, jusqu_au: k.jusqu_au, photo: CPHOTO}, {en: lang === 'en', annulee: !!k.annulee}); };
+    ready(drawK); if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawK);
+    if ($('#crd-ph')) $('#crd-ph').onchange = async e => { const f = e.target.files && e.target.files[0]; e.target.value = ''; if (!f || !window.SYXCarteEquipe) return;
+      try { const d = await window.SYXCarteEquipe.cropPhoto(f); try { localStorage.setItem(photoKey, d); } catch (x) {} CPHOTO = await window.SYXCarteEquipe.loadImg(d); drawK(); } catch (x) { say($('#crd-m'), 'bad', t('Cette image n’a pas pu être lue. Essayez une photo JPG ou PNG.', 'This image could not be read. Try a JPG or PNG photo.')); } };
+    if ($('#crd-dl')) $('#crd-dl').onclick = () => window.SYXCarteEquipe && window.SYXCarteEquipe.png($('#crd-c'), 'carte-equipe-' + k.code + '.png');
+  }
+  if (!x) return;
+  const data = {numero: x.numero, code: x.code, nom, poste: x.poste || '', poste_label: x.poste_label, engagement: x.engagement, debut: x.debut, fin: x.fin || '', missions: x.missions || '', lieu: x.lieu || '', date: new Date(x.delivree_le).toISOString().slice(0, 10)};
+  const o = {en: lang === 'en', esign: true, annulee: !!x.annulee};
+  ready(() => window.SYXAttEquipe.mount($('#att-box'), data, o));
+  if ($('#att-s')) $('#att-s').onchange = e => { ATTSEL = e.target.value; paneAttestation(); };
+  if ($('#att-pdf')) $('#att-pdf').onclick = () => window.SYXAttEquipe && window.SYXAttEquipe.print(data, o, (lang === 'en' ? 'SYX-certificate-' : 'SYX-attestation-') + x.numero);
+}
+
+/* ===== Espace équipe : le tableau de bord de chaque poste (« Mon poste ») =====
+   La personne prépare le travail et donne son avis ; le fondateur garde la décision finale dans /admin.
+   Les données viennent de /api/equipe/poste (selon le poste) et des fichiers data/ du site. */
+let PST = null, PTAB = '', PEDIT = null;
+const AV = {favorable: ['ok', 'Favorable', 'In favour'], reserve: ['warn', 'À revoir', 'Needs work'], defavorable: ['bad', 'Défavorable', 'Against'], arnaque: ['bad', 'Arnaque probable', 'Likely scam']};
+const MOTIF = {arnaque: ['Arnaque ou faux recruteur', 'Scam or fake recruiter'], argent: ['On demande de l’argent', 'Money is requested'], lien: ['Lien cassé ou faux', 'Broken or fake link'], expiree: ['Offre expirée', 'Expired offer'], erreur: ['Information fausse', 'Wrong information'], autre: ['Autre', 'Other']};
+const POSTE_TXT = {
+  communication: ['Faites vivre la chaîne WhatsApp et la page Facebook : échéances et actualités, avec le texte, le lien et l’image déjà prêts.', 'Keep the WhatsApp channel and the Facebook page alive: deadlines and news, with the text, link and image ready.'],
+  contenus: ['Gardez le site juste et à jour : dates dépassées, fiches à revérifier, propositions reçues à relire.', 'Keep the site accurate: past deadlines, entries to re-check, proposals to review.'],
+  community: ['Faites connaître les opportunités : textes prêts à partager, chiffres de la communauté, signalements des visiteurs.', 'Spread the opportunities: ready-to-share posts, community figures, visitor reports.'],
+  partenariats: ['Suivez les entreprises, écoles et sponsors, préparez les relances et donnez votre avis sur les organisations.', 'Follow companies, schools and sponsors, prepare follow-ups and give your opinion on organisations.'],
+  ambassadeurs: ['Animez le programme Ambassadeurs : candidatures, actions déclarées et classement.', 'Run the Ambassador programme: applications, declared actions and ranking.'],
+  moderation: ['Protégez les jeunes : vérifiez les offres des organisations, les signalements et les offres en ligne douteuses.', 'Protect young people: check organisations’ offers, visitor reports and suspicious live offers.'],
+  consultant: ['Votre espace de travail : missions, recommandations, rendez-vous, temps et documents.', 'Your workspace: assignments, recommendations, meetings, time and documents.']
+};
+const plusDays = n => { const d = maintenant(); d.setDate(d.getDate() + n); return jourIso(d); };
+const dShort = iso => new Date(String(iso).slice(0, 10) + 'T12:00:00').toLocaleDateString(lang === 'en' ? 'en-GB' : 'fr-FR', {day: 'numeric', month: 'short', year: 'numeric'});
+const nameOf = x => x.nom_fr || x.nom || x.titre_fr || x.prenom || x.texte_fr || '—';
+const kpi = (n, l, hl) => `<div class="${hl ? 'hl' : ''}"><b>${nf(n)}</b><span>${l}</span></div>`;
+const ptabs = (list) => `<div class="tabs">${list.map(([k, l, n]) => `<button type="button" data-pt="${k}" class="${k === PTAB ? 'on' : ''}">${l}${n ? ` (${n})` : ''}</button>`).join('')}</div>`;
+const loadRubs = async () => { if (!RUBS) { try { RUBS = await (await fetch('rubriques.json', {cache: 'no-cache'})).json(); } catch (e) { RUBS = {}; } } return RUBS; };
+const rubL = k => (RUBS && RUBS[k] && RUBS[k].label) || (CORR[k] ? t(...CORR[k]) : k);
+const DATAF = {};
+const dataFile = f => DATAF[f] || (DATAF[f] = fetch('../data/' + f + '.json', {cache: 'no-cache'}).then(r => r.json().then(sansPiege)).then(j => j.liste || []).catch(() => []));
+// Ouvre la fiche dans « Mettre à jour le site » (si la personne a cette rubrique)
+const canEdit = rub => ME.equipe.rubriques.includes('*') || ME.equipe.rubriques.includes(rub);
+const editBtn = (rub, i, label) => canEdit(rub) ? `<button class="btn line" data-ed="${rub}:${i}">${label || t('Mettre à jour', 'Update')}</button>` : '';
+
+// Les tâches permises par le fondateur : une seule s'affiche telle quelle, plusieurs donnent des boutons pour passer de l'une à l'autre
+const TACHE_L = {contenus: ['Contenus du site', 'Site content'], communication: ['Partage sur les réseaux', 'Social media sharing'], community: ['Communauté', 'Community'], partenariats: ['Partenariats', 'Partnerships'], ambassadeurs: ['Ambassadeurs', 'Ambassadors'], moderation: ['Modération des offres', 'Offer moderation'], consultant: ['Conseil', 'Advisory']};
+const tacheL = k => t(...(TACHE_L[k] || [k, k]));
+let TACHE = null;
+async function panePoste() {
+  const E = ME.equipe, cles = E.taches.map(x => x.cle);
+  if (!cles.includes(TACHE)) { TACHE = cles.includes(E.poste) ? E.poste : cles[0]; PST = null; }
+  const vue = TACHE;
+  $('#pane').innerHTML = head(esc(E.poste_label || t('Mes tâches', 'My tasks')), esc(t(...(POSTE_TXT[vue] || ['', '']))) + ' ' + (vue === 'communication' ? '' : t('Vous préparez et donnez votre avis ; le fondateur garde la décision finale.', 'You prepare and give your opinion; the founder keeps the final decision.')), `<button class="btn line" id="p-rl">${t('Actualiser', 'Refresh')}</button>`) + attBanner() + (cles.length > 1 ? `<div class="tch" role="group" aria-label="${t('Mes tâches', 'My tasks')}">${cles.map(k => `<button type="button" class="${k === vue ? 'on' : ''}" aria-pressed="${k === vue}" data-tache="${k}">${esc(tacheL(k))}</button>`).join('')}</div>` : '') + `<div id="pp"><div class="card pad empty">${t('Chargement…', 'Loading…')}</div></div>`;
+  $('#p-rl').onclick = () => { PST = null; Object.keys(DATAF).forEach(k => delete DATAF[k]); panePoste(); };
+  await loadRubs();
+  if (!PST) {
+    const r = await api('equipe/poste?tache=' + vue);
+    if (TACHE !== vue || TAB !== 'poste') return; // la personne a changé d'écran entre-temps
+    if (r.s !== 200) { $('#pp').innerHTML = `<div class="card pad empty">${errText(r.j)}</div>`; return; }
+    PST = r.j;
+  }
+  ({communication: pComm, contenus: pContenus, community: pCommunity, partenariats: pPart, ambassadeurs: pAmbas, moderation: pModo, consultant: pConsultant})[PST.poste]();
+}
+const redraw = async () => { PST = null; await panePoste(); };
+// Clics communs : onglets, avis, ouverture d'une fiche à mettre à jour
+document.addEventListener('click', async e => {
+  if (TAB !== 'poste') return;
+  const tc = e.target.closest('[data-tache]'); if (tc) { TACHE = tc.dataset.tache; PST = null; PTAB = null; panePoste(); return; }
+  const tb = e.target.closest('[data-pt]'); if (tb) { PTAB = tb.dataset.pt; panePoste(); return; }
+  const ed = e.target.closest('[data-ed]'); if (ed) { const [rub, i] = ed.dataset.ed.split(':'); CUR = rub; DATA = null; PEDIT = {rub, i: +i}; go('equipe'); return; }
+  const av = e.target.closest('[data-av]');
+  if (av) {
+    const box = av.closest('[data-avbox]'), [cible, id] = box.dataset.avbox.split(':');
+    const mine = av.classList.contains('on'), note = (box.querySelector('input') || {}).value || '';
+    av.disabled = true;
+    const r = await api('equipe/poste', {quoi: 'avis', cible, id: +id, avis: mine ? null : av.dataset.av, note});
+    if (r.s !== 200) { av.disabled = false; return alert(errText(r.j)); }
+    redraw();
+  }
+});
+// Avis de l'équipe sur un élément, et les boutons pour donner le sien
+const avisBox = (cible, x, scam) => {
+  const L = x.avis || [], mine = L.find(a => a.compte_id === PST.moi);
+  const keys = ['favorable', 'reserve', 'defavorable'].concat(scam ? ['arnaque'] : []);
+  return `<div class="avb" data-avbox="${cible}:${x.id}">
+    ${L.filter(a => a.compte_id !== PST.moi).map(a => `<span class="pill ${AV[a.avis][0]}">${esc(t(AV[a.avis][1], AV[a.avis][2]))} · ${esc(a.qui)}</span>${a.note ? ` <span class="sm muted">« ${esc(a.note)} »</span>` : ''}`).join(' ')}
+    <div class="avr"><span class="sm"><b>${t('Mon avis', 'My opinion')}</b></span>${keys.map(k => `<button type="button" class="btn line av-${AV[k][0]} ${mine && mine.avis === k ? 'on' : ''}" data-av="${k}">${esc(t(AV[k][1], AV[k][2]))}</button>`).join('')}
+    <input class="i" maxlength="500" placeholder="${t('Note pour le fondateur (facultatif)', 'Note for the founder (optional)')}" value="${esc(mine ? mine.note || '' : '')}"></div></div>`;
+};
+// Une proposition (équipe ou organisation) résumée, avec les champs qui changent
+const FIELDS_SHOW = ['nom_fr', 'nom', 'organisme', 'type', 'pays', 'date_limite', 'en_continu', 'lien', 'conditions_fr', 'texte_fr', 'presentation_fr', 'destination_fr', 'public_fr', 'financement', 'secteur', 'date', 'lieu', 'prenom', 'programme'];
+const fv = v => Array.isArray(v) ? v.map(x => typeof x === 'object' ? Object.values(x).join(' · ') : x).join(', ') : typeof v === 'boolean' ? (v ? t('oui', 'yes') : t('non', 'no')) : String(v ?? '');
+function propCard(p, scam) {
+  const A = p.avant ? JSON.parse(p.avant) : {}, B = p.apres ? JSON.parse(p.apres) : {};
+  const R = RUBS[p.rubrique], lab = k => ((R && R.fields.find(f => f.n === k)) || {}).l || k;
+  const keys = p.action === 'modif' ? Object.keys(B).filter(k => fv(A[k]) !== fv(B[k])) : FIELDS_SHOW.filter(k => fv(B[k]) !== '');
+  const AL = {ajout: t('Ajout', 'Addition'), modif: t('Modification', 'Edit'), suppression: t('Retrait', 'Removal'), correction: p.inscription ? t('Nouvelle organisation', 'New organisation') : p.une ? t('Demande « À la une »', 'Featured request') : t('Correction', 'Correction')};
+  const lien = B.lien || p.org_site;
+  return `<div class="card pad pc"><div class="sm muted">${esc(AL[p.action] || p.action)} · ${esc(rubL(p.rubrique))} · ${fmtD(p.cree_le)}</div>
+    <h3>${esc(p.action === 'correction' ? (p.org || nameOf(B)) : nameOf(B) !== '—' ? nameOf(B) : nameOf(A))}</h3>
+    <p class="sm muted" style="margin:2px 0 8px">${!p.org && !p.prenom ? '' : p.org ? t('Envoyé par l’organisation', 'Sent by the organisation') + ' <b>' + esc(p.org) + '</b>' : t('Proposé par', 'Proposed by') + ' ' + esc([p.prenom, p.nom].filter(Boolean).join(' '))}</p>
+    ${p.action === 'correction' ? `<p class="sm" style="white-space:pre-wrap">${esc(p.texte || '')}</p>` : `<table class="t kv">${keys.slice(0, 12).map(k => `<tr><td>${esc(lab(k))}</td><td>${p.action === 'modif' && fv(A[k]) ? `<del>${esc(fv(A[k]).slice(0, 300))}</del><br>` : ''}${esc(fv(B[k]).slice(0, 400))}</td></tr>`).join('')}</table>${p.texte ? `<p class="sm muted">${esc(p.texte)}</p>` : ''}`}
+    ${lien ? `<p class="sm"><a href="${esc(lien)}" target="_blank" rel="noopener noreferrer">${esc(lien)}</a></p>` : ''}
+    ${avisBox('proposition', p, scam)}</div>`;
+}
+const propsList = (L, scam) => L.length ? L.map(p => propCard(p, scam)).join('') : `<div class="card pad empty">${t('Rien à relire pour le moment.', 'Nothing to review for now.')}</div>`;
+
+/* --- Responsable contenus --- */
+const CHECKS = {
+  offres: (x, td) => [!x.en_continu && x.date_limite && x.date_limite < td && ['bad', t('Date limite dépassée', 'Deadline passed')], !x.en_continu && x.date_limite >= td && x.date_limite <= plusDays(14) && ['info', t('Ferme dans moins de 14 jours', 'Closes within 14 days')], x.verifie_le && x.verifie_le < plusDays(-60) && ['warn', t('Vérifiée il y a plus de 60 jours', 'Checked over 60 days ago')]],
+  agriculture: (x, td) => CHECKS.offres(x.recurrent && x.date_limite < td ? {...x, date_limite: ''} : x, td),
+  bourses: (x, td) => [!x.cloturee && x.date_limite && x.date_limite < td && ['bad', t('Date dépassée : clôturer ou mettre la nouvelle date', 'Date passed: close it or set the new date')], !x.cloturee && x.date_limite >= td && x.date_limite <= plusDays(14) && ['info', t('Ferme dans moins de 14 jours', 'Closes within 14 days')], !x.lien && ['warn', t('Pas de lien officiel', 'No official link')]],
+  evenements: (x, td) => [!x.masquer && x.date && (x.date_fin || x.date) < td && ['warn', t('Événement passé : masquer ou mettre la prochaine date', 'Past event: hide it or set the next date')]],
+  concours: (x) => [!x.lien && ['warn', t('Pas de lien officiel', 'No official link')]]
+};
+async function contentChecks() {
+  const td = isoToday(), out = [];
+  for (const rub of Object.keys(CHECKS)) {
+    if (!canEdit(rub) || !RUBS[rub]) continue;
+    (await dataFile(RUBS[rub].file.replace(/^data\/|\.json$/g, ''))).forEach((x, i) => CHECKS[rub](x, td).filter(Boolean).forEach(([lv, why]) => out.push({rub, i, x, lv, why})));
+  }
+  return out;
+}
+async function pContenus() {
+  const C = await contentChecks(), P = PST.propositions || [];
+  const bad = C.filter(c => c.lv === 'bad'), warn = C.filter(c => c.lv === 'warn'), soon = C.filter(c => c.lv === 'info');
+  PTAB = ['afaire', 'bientot', 'props'].includes(PTAB) ? PTAB : 'afaire';
+  const row = c => `<div class="it"><div class="itx"><span class="pill ${c.lv}">${esc(c.why)}</span> <b>${esc(nameOf(c.x))}</b> <span class="sm muted">· ${esc(rubL(c.rub))}${c.x.date_limite ? ' · ' + dShort(c.x.date_limite) : ''}</span></div><div class="acts">${editBtn(c.rub, c.i)}</div></div>`;
+  $('#pp').innerHTML = `<div class="kpis">${kpi(bad.length, t('dates dépassées à corriger', 'past deadlines to fix'), bad.length)}${kpi(warn.length, t('fiches à revérifier', 'entries to re-check'))}${kpi(soon.length, t('ferment sous 14 jours', 'close within 14 days'))}${kpi(P.length, t('propositions à relire', 'proposals to review'))}</div>
+    ${ptabs([['afaire', t('À corriger', 'To fix'), bad.length + warn.length], ['bientot', t('Ferment bientôt', 'Closing soon'), soon.length], ['props', t('Propositions reçues', 'Proposals received'), P.length]])}
+    ${PTAB === 'props' ? propsList(P) : `<div class="card pad"><p class="sm muted" style="margin:0">${PTAB === 'bientot' ? t('À rappeler sur les réseaux et à vérifier une dernière fois.', 'To remind on social media and check one last time.') : t('Chaque correction part chez le fondateur (ou est publiée directement si vous en avez le droit).', 'Each fix goes to the founder (or is published directly if you are allowed).')}</p>
+      <div class="items">${(PTAB === 'bientot' ? soon : bad.concat(warn)).map(row).join('') || `<p class="empty">${t('Tout est à jour. Bravo !', 'Everything is up to date. Well done!')}</p>`}</div></div>`}`;
+}
+
+/* --- Community manager --- */
+const SHARE = [['offres', 'emplois', '💼'], ['bourses', 'bourses', '🎓'], ['agriculture', 'agriculture', '🌱']];
+async function shareItems() {
+  const td = isoToday(), out = [];
+  for (const [f, page, em] of SHARE) (await dataFile(f)).forEach(x => {
+    if (x.cloturee || x.masquer) return;
+    const soon = x.date_limite && x.date_limite >= td && x.date_limite <= plusDays(21), fresh = x.ajoute_le && x.ajoute_le >= plusDays(-14);
+    if (soon || fresh) out.push({x, page, em, soon, fresh});
+  });
+  return out.sort((a, b) => (a.x.date_limite || '9999').localeCompare(b.x.date_limite || '9999'));
+}
+const shareText = (s, net) => {
+  const n = nameOf(s.x), url = `${location.origin}/o/${s.page}/${slugOf(n)}`;
+  const dl = s.x.date_limite ? `${t('Date limite', 'Deadline')} : ${dShort(s.x.date_limite)}` : t('Candidatures ouvertes', 'Applications open');
+  if (net === 'wa') return `${s.em} *${n}*${s.x.organisme ? '\n' + s.x.organisme : ''}\n⏳ ${dl}\n👉 ${url}\n\n${t('Gratuit, sans intermédiaire : postulez uniquement sur la page officielle. Partagez à quelqu’un qui en a besoin.', 'Free, no middleman: apply only on the official page. Share it with someone who needs it.')}\nSYX Africa`;
+  return `${s.em} ${n}${s.x.organisme ? ' (' + s.x.organisme + ')' : ''}. ${dl}. ${t('Tous les détails et le lien officiel', 'All details and the official link')} : ${url} #SYXAfrica #JeunesseAfricaine`;
+};
+let SHN = 8;
+const slugOf = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80);
+async function pCommunity() {
+  const K = PST.chiffres || {}, S = await shareItems(), G = PST.signalements || [];
+  PTAB = ['partage', 'ech', 'actu', 'sig'].includes(PTAB) ? PTAB : 'partage';
+  $('#pp').innerHTML = `<div class="kpis">${kpi(K.comptes, t('membres inscrits', 'registered members'), 1)}${kpi(K.nouveaux_7j, t('nouveaux cette semaine', 'new this week'))}${kpi(K.actifs_7j, t('venus cette semaine', 'active this week'))}${kpi(K.alertes, t('abonnés aux alertes', 'alert subscribers'))}</div>
+    ${ptabs([['partage', t('À partager', 'To share'), S.length], ['ech', t('Échéances en images', 'Deadlines as images')], ['actu', t('Actualités en images', 'News as images')], ['sig', t('Signalements des visiteurs', 'Visitor reports'), G.length]])}
+    ${PTAB === 'sig' ? (G.length ? G.map(sigCard).join('') : `<div class="card pad empty">${t('Aucun signalement en attente.', 'No pending report.')}</div>`)
+      : PTAB !== 'partage' ? '<div id="cg-l"></div>'
+      : `<p class="sm muted">${t('Les opportunités qui ferment dans 3 semaines ou ajoutées ces 14 derniers jours, avec un texte prêt pour WhatsApp, Facebook et LinkedIn. Le lien montre un bel aperçu et ouvre la fiche sur le site.', 'Opportunities closing within 3 weeks or added in the last 14 days, with a ready post for WhatsApp, Facebook and LinkedIn. The link shows a nice preview and opens the entry on the site.')}</p>
+      ${S.length ? S.slice(0, SHN).map((s, i) => `<div class="card pad pc"><div class="sm muted">${s.soon ? `<span class="pill warn">${t('ferme le', 'closes')} ${dShort(s.x.date_limite)}</span> ` : ''}${s.fresh ? `<span class="pill ok">${t('nouveau', 'new')}</span>` : ''}</div><h3>${esc(nameOf(s.x))}</h3>
+        <textarea class="i" readonly data-sh="${i}">${esc(shareText(s, 'wa'))}</textarea>
+        <div class="avr"><button class="btn gold" data-cp="${i}">${t('Copier le texte', 'Copy the text')}</button><a class="btn line" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(shareText(s, 'wa'))}">WhatsApp</a><a class="btn line" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(location.origin + '/o/' + s.page + '/' + slugOf(nameOf(s.x)))}">Facebook</a><a class="btn line" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(location.origin + '/o/' + s.page + '/' + slugOf(nameOf(s.x)))}">LinkedIn</a><button class="btn line" data-cpl="${i}">${t('Texte LinkedIn', 'LinkedIn text')}</button></div></div>`).join('') + (S.length > SHN ? `<p style="text-align:center"><button class="btn line" id="sh-more">${t('Voir plus', 'See more')} (${S.length - SHN})</button></p>` : '') : `<div class="card pad empty">${t('Rien de nouveau ni d’urgent à partager aujourd’hui.', 'Nothing new or urgent to share today.')}</div>`}
+      <div class="card pad"><h2 class="s">${t('Témoignages et citations', 'Testimonials and quotes')}</h2><p class="sm muted">${t('Ajoutez les réussites que les jeunes vous racontent : elles s’affichent sur l’accueil après validation.', 'Add the success stories young people share with you: they appear on the home page once approved.')}</p>${canEdit('temoignages') ? `<button class="btn line" data-go="equipe">${t('Ouvrir « Mettre à jour le site »', 'Open “Update the site”')}</button>` : ''}</div>`}`;
+  if ($('#cg-l')) listePartage($('#cg-l'), await partageData(), PTAB === 'actu' ? 'actualites' : 'echeances');
+  $('#pp').onclick = e => {
+    if (e.target.closest('#sh-more')) { SHN += 10; pCommunity(); return; }
+    const b = e.target.closest('[data-cp],[data-cpl]'); if (!b) return;
+    const s = S[+(b.dataset.cp ?? b.dataset.cpl)], txt = shareText(s, b.dataset.cp != null ? 'wa' : 'li');
+    navigator.clipboard.writeText(txt).then(() => { const o = b.textContent; b.textContent = t('Copié ✓', 'Copied ✓'); setTimeout(() => b.textContent = o, 1500); }).catch(() => prompt(t('Copiez ce texte :', 'Copy this text:'), txt));
+  };
+}
+const sigCard = x => `<div class="card pad pc"><div class="sm muted"><span class="pill bad">${esc(t(...(MOTIF[x.motif] || MOTIF.autre)))}</span> · ${fmtD(x.cree_le)}${x.page ? ' · ' + esc(x.page) : ''}</div><h3>${esc(x.titre)}</h3>
+  ${x.detail ? `<p class="sm" style="white-space:pre-wrap">${esc(x.detail)}</p>` : ''}${x.lien ? `<p class="sm"><a href="${esc(x.lien)}" target="_blank" rel="noopener noreferrer">${esc(x.lien)}</a></p>` : ''}
+  ${x.statut === 'nouveau' ? avisBox('signalement', x, PST.poste === 'moderation') : `<p class="sm"><span class="pill ${x.statut === 'traite' ? 'ok' : ''}">${x.statut === 'traite' ? t('traité par le fondateur', 'handled by the founder') : t('classé sans suite', 'closed')}</span>${x.message ? ' ' + esc(x.message) : ''}</p>`}</div>`;
+
+/* --- Chargé de communication ---
+   Tout vient des fichiers publics du site ; la fenêtre « Partager » est celle de l'espace fondateur (partage.js). */
+const partageData = async () => {
+  const F = ['bourses', 'concours', 'offres', 'agriculture', 'actualites'], ls = await Promise.all(F.map(dataFile)), D = {};
+  F.forEach((f, i) => D[f] = {liste: ls[i]});
+  if (!DATAF.site) DATAF.site = fetch('../data/site.json', {cache: 'no-cache'}).then(r => r.json()).then(sansPiege).catch(() => ({}));
+  return {ech: SYXPartage.echeances(D), actu: SYXPartage.actualites(ls[4]), site: await DATAF.site};
+};
+const listePartage = (el, S, genre) => SYXPartage.monter(el, {genre, items: genre === 'actualites' ? S.actu : S.ech, site: S.site});
+async function pComm() {
+  const S = await partageData(), td = isoToday(), jour = x => jourIso(x.d), sem = plusDays(7), hier = plusDays(-7);
+  const proches = S.ech.filter(x => jour(x) >= td && jour(x) <= sem), mois = S.ech.filter(x => jour(x) >= td && jour(x) <= plusDays(30)), neuves = S.actu.filter(x => jour(x) >= hier);
+  // Trois jours au moins pour postuler ; un seul par type, pour varier les publications
+  const idees = [], pris = new Set(); S.ech.filter(x => jour(x) >= plusDays(3) && jour(x) <= plusDays(21) && !x.conf && x.c !== 'actualites').forEach(x => { if (!pris.has(x.c) && idees.length < 3) { pris.add(x.c); idees.push(x); } });
+  const jourJ = idees.concat(S.actu.filter(x => !x.fin || jourIso(x.fin) >= td).slice(0, 3));
+  PTAB = ['jour', 'ech', 'actu', 'regles'].includes(PTAB) ? PTAB : 'jour';
+  const lien = (u, l) => /^https:\/\//.test(u || '') ? `<a class="btn line" href="${esc(u)}" target="_blank" rel="noopener">${l}</a>` : '';
+  $('#pp').innerHTML = `<div class="kpis">${kpi(proches.length, t('échéances dans les 7 jours', 'deadlines within 7 days'), 1)}${kpi(mois.length, t('échéances dans les 30 jours', 'deadlines within 30 days'))}${kpi(neuves.length, t('actualités cette semaine', 'news this week'))}${kpi(S.actu.length, t('actualités à partager', 'news to share'))}</div>
+    ${ptabs([['jour', t('À publier aujourd’hui', 'To post today')], ['ech', t('Échéances', 'Deadlines')], ['actu', t('Actualités', 'News')], ['regles', t('Bien publier', 'Posting well')]])}
+    ${PTAB === 'jour' ? `<div class="card pad"><div class="shd"><h2 class="s">${t('Idées du jour', 'Today’s ideas')}</h2><div class="acts">${lien(S.site.whatsapp_chaine, t('Ouvrir la chaîne WhatsApp', 'Open the WhatsApp channel'))} ${lien(S.site.facebook, t('Ouvrir la page Facebook', 'Open the Facebook page'))}</div></div>
+      <p class="sm muted">${t('Des échéances qui laissent encore quelques jours pour postuler, et les dernières actualités. Deux ou trois publications par jour suffisent.', 'Deadlines that still leave a few days to apply, and the latest news. Two or three posts a day are enough.')}</p>
+      <div class="cgr">${jourJ.map((x, i) => `<div class="cgc"><canvas data-cv="${i}" role="img" aria-label="${esc(x.t)}"></canvas><div><span class="pill ${x.actu ? '' : 'warn'}">${esc(x.k)}${x.actu ? '' : ' · ' + dShort(jour(x))}</span><b>${esc(x.t)}</b><button class="btn gold" data-idee="${i}">${t('Partager', 'Share')}</button></div></div>`).join('') || `<p class="muted">${t('Rien à proposer aujourd’hui.', 'Nothing to suggest today.')}</p>`}</div></div>`
+    : PTAB === 'regles' ? `<div class="card pad"><h2 class="s">${t('Avant chaque publication', 'Before each post')}</h2><ul class="cgl">
+      <li>${t('Ouvrez la fiche et vérifiez que la date limite est toujours la bonne.', 'Open the entry and check the deadline is still right.')}</li>
+      <li>${t('Gardez le lien vers le site dans le texte : dans une image, il ne se touche pas.', 'Keep the link to the site in the text: inside an image it cannot be tapped.')}</li>
+      <li>${t('Gardez la source d’une actualité, et n’ajoutez jamais la photo d’un média.', 'Keep the source of a news item, and never add a media outlet’s photo.')}</li>
+      <li>${t('Ne promettez rien et ne demandez jamais d’argent, de code ou de pièce d’identité.', 'Promise nothing, and never ask for money, a code or an ID document.')}</li>
+      <li>${t('Une erreur sur une fiche ? Signalez-la au fondateur avant de publier.', 'A mistake in an entry? Tell the founder before posting.')}</li></ul></div>`
+    : '<div id="cg-l"></div>'}`;
+  if (PTAB === 'ech') listePartage($('#cg-l'), S, 'echeances');
+  if (PTAB === 'actu') listePartage($('#cg-l'), S, 'actualites');
+  $('#pp').onclick = e => { const b = e.target.closest('[data-idee],[data-cv]'); if (b) SYXPartage.ouvrir(jourJ[+(b.dataset.idee ?? b.dataset.cv)], S.site); };
+  const M = ['s1', 's2', 's3', 's1', 's2', 's3'];
+  document.querySelectorAll('[data-cv]').forEach((cv, i) => SYXPartage.apercu(cv, jourJ[i], M[i]));
+}
+
+/* --- Modérateur des offres --- */
+const RISK = [
+  [/frais\s+(de\s+)?(dossier|d.inscription|de\s+traitement|de\s+formation|de\s+visa)|payer|paiement|versement|caution|western\s*union|moneygram|mobile\s*money|orange\s*money|mtn\s*money|wave\b|application fee|processing fee/i, ['Mentionne un paiement', 'Mentions a payment']],
+  [/\b[\w.+-]+@(gmail|yahoo|hotmail|outlook|live|ymail)\.[a-z.]+/i, ['Adresse e-mail gratuite (gmail, yahoo…)', 'Free e-mail address (gmail, yahoo…)']],
+  [/whatsapp|wa\.me|telegram|t\.me\//i, ['Contact par WhatsApp ou Telegram', 'Contact through WhatsApp or Telegram']],
+  [/garanti|100\s*%|sans\s+condition|sans\s+diplôme.*(salaire|visa)|visa\s+offert|billet\s+offert/i, ['Promesse trop belle', 'Too-good-to-be-true promise']]
+];
+const SHORT = /^https?:\/\/(bit\.ly|tinyurl\.com|cutt\.ly|shorturl\.at|t\.co|rb\.gy|is\.gd|forms\.gle|wa\.me|t\.me)\//i;
+async function riskScan() {
+  const out = [];
+  for (const rub of ['offres', 'emplois', 'agriculture', 'bourses']) {
+    if (!RUBS[rub]) continue;
+    (await dataFile(RUBS[rub].file.replace(/^data\/|\.json$/g, ''))).forEach((x, i) => {
+      const txt = Object.values(x).filter(v => typeof v === 'string').join(' \n ');
+      const why = RISK.filter(([re]) => re.test(txt)).map(([, l]) => t(...l));
+      if (!x.lien) why.push(t('Pas de lien officiel', 'No official link'));
+      else if (SHORT.test(x.lien)) why.push(t('Lien raccourci ou formulaire', 'Shortened link or form'));
+      else if (/^http:\/\//i.test(x.lien)) why.push(t('Lien non sécurisé (http)', 'Insecure link (http)'));
+      if (why.length) out.push({rub, i, x, why});
+    });
+  }
+  return out;
+}
+async function pModo() {
+  const P = PST.propositions || [], G = PST.signalements || [], pendG = G.filter(x => x.statut === 'nouveau'), Rk = await riskScan();
+  PTAB = ['orgs', 'sig', 'scan'].includes(PTAB) ? PTAB : 'orgs';
+  $('#pp').innerHTML = `<div class="kpis">${kpi(P.length, t('envois d’organisations à vérifier', 'organisation submissions to check'), P.length)}${kpi(pendG.length, t('offres signalées', 'reported offers'), pendG.length)}${kpi(Rk.length, t('offres en ligne à surveiller', 'live offers to watch'))}${kpi(P.filter(p => (p.avis || []).some(a => a.compte_id === PST.moi)).length, t('avis déjà donnés', 'opinions given'))}</div>
+    ${ptabs([['orgs', t('Envois des organisations', 'Organisation submissions'), P.length], ['sig', t('Signalements', 'Reports'), pendG.length], ['scan', t('Contrôle des offres en ligne', 'Live offers check'), Rk.length]])}
+    ${PTAB === 'orgs' ? `<p class="sm muted">${t('Vérifiez que l’organisation existe (site officiel, adresse professionnelle), que l’offre est gratuite et que le lien mène à la page officielle. « Arnaque probable » alerte le fondateur.', 'Check that the organisation exists (official website, business address), that the offer is free and that the link leads to the official page. “Likely scam” alerts the founder.')}</p>${propsList(P, true)}`
+      : PTAB === 'sig' ? (G.length ? G.map(sigCard).join('') : `<div class="card pad empty">${t('Aucun signalement.', 'No reports.')}</div>`)
+      : `<div class="card pad"><p class="sm muted" style="margin:0">${t('Repérage automatique de signes d’alerte dans les offres publiées. Un signe n’est pas une preuve : ouvrez la page officielle, puis corrigez la fiche ou proposez de la retirer.', 'Automatic detection of warning signs in published offers. A sign is not proof: open the official page, then fix the entry or propose removing it.')}</p>
+        <div class="items">${Rk.map(c => `<div class="it"><div class="itx"><b>${esc(nameOf(c.x))}</b> <span class="sm muted">· ${esc(rubL(c.rub))}</span><br>${c.why.map(w => `<span class="pill warn">${esc(w)}</span>`).join(' ')}</div><div class="acts">${c.x.lien ? `<a class="btn line" href="${esc(c.x.lien)}" target="_blank" rel="noopener noreferrer">${t('Ouvrir', 'Open')}</a>` : ''}${editBtn(c.rub, c.i, t('Corriger ou retirer', 'Fix or remove'))}</div></div>`).join('') || `<p class="empty">${t('Aucun signe d’alerte dans les offres en ligne.', 'No warning sign in live offers.')}</p>`}</div></div>`}`;
+}
+
+/* --- Responsable partenariats --- */
+const ETL = {a_contacter: ['à contacter', 'to contact'], contacte: ['contacté', 'contacted'], repondu: ['a répondu', 'replied'], discussion: ['en discussion', 'in discussion'], signe: ['signé', 'signed'], refuse: ['refusé', 'declined']};
+const PTYPES = {ecole: ['École', 'School'], employeur: ['Employeur', 'Employer'], sponsor: ['Sponsor', 'Sponsor'], media: ['Média', 'Media'], institution: ['Institution', 'Institution'], ong: ['ONG', 'NGO'], autre: ['Autre', 'Other']};
+function pPart() {
+  const L = PST.partenaires || [], P = PST.propositions || [], td = isoToday();
+  const due = L.filter(x => x.relance && x.relance <= td && !['signe', 'refuse'].includes(x.statut));
+  PTAB = ['relances', 'tous', 'orgs'].includes(PTAB) ? PTAB : 'relances';
+  const list = PTAB === 'relances' ? due : L;
+  $('#pp').innerHTML = `<div class="kpis">${kpi(due.length, t('relances à faire', 'follow-ups due'), due.length)}${kpi(L.filter(x => ['contacte', 'repondu', 'discussion'].includes(x.statut)).length, t('en cours', 'in progress'))}${kpi(L.filter(x => x.statut === 'signe').length, t('partenaires signés', 'signed partners'))}${kpi(P.length, t('organisations à examiner', 'organisations to review'))}</div>
+    ${ptabs([['relances', t('Relances du jour', 'Today’s follow-ups'), due.length], ['tous', t('Tous les partenaires', 'All partners'), L.length], ['orgs', t('Organisations et « À la une »', 'Organisations and featured'), P.length]])}
+    ${PTAB === 'orgs' ? propsList(P) : `<div class="card pad"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><p class="sm muted" style="margin:0">${t('Le fondateur voit tout ce que vous notez ici. Lui seul marque un partenariat « signé » et suit les montants.', 'The founder sees everything you note here. Only the founder marks a partnership as “signed” and follows the amounts.')}</p><button class="btn gold" id="pa-add">+ ${t('Ajouter un partenaire', 'Add a partner')}</button></div><div id="pa-f"></div>
+      <div class="items">${list.map(x => `<div class="it"><div class="itx"><b>${esc(x.nom)}</b> <span class="pill ${x.statut === 'signe' ? 'ok' : x.statut === 'refuse' ? 'bad' : x.relance && x.relance <= td ? 'warn' : ''}">${esc(t(...(ETL[x.statut] || ETL.a_contacter)))}</span><br><span class="sm muted">${esc(t(...(PTYPES[x.type] || PTYPES.autre)))}${x.contact ? ' · ' + esc(x.contact) : ''}${x.prochaine_action ? ' · ' + esc(x.prochaine_action) : ''}${x.relance ? ' · ' + t('relance', 'follow-up') + ' ' + dShort(x.relance) : ''}</span></div><div class="acts">${x.email ? `<a class="btn line" href="mailto:${esc(x.email)}">${t('Écrire', 'E-mail')}</a>` : ''}<button class="btn line" data-pe="${x.id}">${t('Modifier', 'Edit')}</button></div></div>`).join('') || `<p class="empty">${PTAB === 'relances' ? t('Aucune relance prévue aujourd’hui.', 'No follow-up due today.') : t('Aucun partenaire pour le moment.', 'No partner yet.')}</p>`}</div></div>`}`;
+  const form = x => {
+    x = x || {};
+    const locked = x.statut === 'signe';
+    $('#pa-f').innerHTML = `<form class="card pad" id="paf" style="margin-top:12px"><h2 class="s">${x.id ? esc(x.nom) : t('Nouveau partenaire', 'New partner')}</h2>
+      <div class="grid2"><label class="f">${t('Nom', 'Name')}<input class="i" name="nom" required value="${esc(x.nom || '')}"></label>
+      <label class="f">${t('Type', 'Type')}<select class="i" name="type">${Object.entries(PTYPES).map(([k, l]) => `<option value="${k}" ${x.type === k ? 'selected' : ''}>${esc(t(...l))}</option>`).join('')}</select></label>
+      <label class="f">${t('Personne à contacter', 'Contact person')}<input class="i" name="contact" value="${esc(x.contact || '')}"></label>
+      <label class="f">${t('E-mail', 'E-mail')}<input class="i" type="email" name="email" value="${esc(x.email || '')}"></label>
+      <label class="f">${t('Téléphone', 'Phone')}<input class="i" name="telephone" value="${esc(x.telephone || '')}"></label>
+      <label class="f">${t('Pays', 'Country')}<input class="i" name="pays" value="${esc(x.pays || '')}"></label>
+      <label class="f">${t('Étape', 'Stage')}<select class="i" name="statut" ${locked ? 'disabled' : ''}>${Object.entries(ETL).filter(([k]) => locked || k !== 'signe').map(([k, l]) => `<option value="${k}" ${x.statut === k ? 'selected' : ''}>${esc(t(...l))}</option>`).join('')}</select></label>
+      <label class="f">${t('Date de relance', 'Follow-up date')}<input class="i" type="date" name="relance" value="${esc(x.relance || '')}"></label></div>
+      <label class="f">${t('Prochaine action', 'Next action')}<input class="i" name="prochaine_action" maxlength="200" value="${esc(x.prochaine_action || '')}"></label>
+      <label class="f">${t('Notes', 'Notes')}<textarea class="i" name="notes">${esc(x.notes || '')}</textarea></label>
+      <div class="avr"><button class="btn gold">${t('Enregistrer', 'Save')}</button><button type="button" class="btn line" id="paf-x">${t('Annuler', 'Cancel')}</button></div><div class="msg" id="paf-m"></div></form>`;
+    $('#paf-x').onclick = () => $('#pa-f').innerHTML = '';
+    $('#paf').onsubmit = async e => {
+      e.preventDefault();
+      const body = Object.fromEntries(new FormData(e.target)); body.quoi = 'partenaire'; if (x.id) body.id = x.id; if (locked) body.statut = 'signe';
+      const r = await api('equipe/poste', body);
+      if (r.s !== 200) return say($('#paf-m'), 'bad', r.j.erreur === 'signe' ? t('Seul le fondateur marque un partenariat « signé ».', 'Only the founder marks a partnership as “signed”.') : errText(r.j));
+      redraw();
+    };
+    $('#paf').scrollIntoView({block: 'center'});
+  };
+  if ($('#pa-add')) { $('#pa-add').onclick = () => form(); $('#pp').onclick = e => { const b = e.target.closest('[data-pe]'); if (b) form(L.find(x => x.id === +b.dataset.pe)); }; }
+}
+
+/* --- Coordinateur des ambassadeurs --- */
+const FORML = {nom: ['Nom complet', 'Full name'], pays: ['Pays et ville', 'Country and city'], communaute: ['Université, école ou communauté', 'University, school or community'], reseaux: ['Réseaux', 'Networks'], telephone: ['Téléphone', 'Phone'], motivation: ['Motivation', 'Motivation'], promotion: ['Comment faire connaître le site', 'How to promote the site'], disponibilite: ['Disponibilité', 'Availability'], langue_documents: ['Langue des documents', 'Document language']};
+const CTYPE = {contribution: ['Contribution', 'Contribution'], organisation: ['Organisation inscrite', 'Organisation signed up'], partenariat: ['Partenariat', 'Partnership']};
+function pAmbas() {
+  const C = PST.candidatures || [], K = PST.contributions || [], R = PST.classement || [];
+  PTAB = ['cand', 'actions', 'classement'].includes(PTAB) ? PTAB : 'cand';
+  $('#pp').innerHTML = `<div class="kpis">${kpi(C.length, t('candidatures à lire', 'applications to read'), C.length)}${kpi(K.length, t('actions à vérifier', 'actions to check'))}${kpi(R.filter(a => a.statut === 'accepte').length, t('ambassadeurs actifs', 'active ambassadors'))}${kpi(R.reduce((n, a) => n + a.actifs, 0), t('filleuls actifs au total', 'active referrals in total'))}</div>
+    ${ptabs([['cand', t('Candidatures', 'Applications'), C.length], ['actions', t('Actions déclarées', 'Declared actions'), K.length], ['classement', t('Classement', 'Ranking'), 0]])}
+    ${PTAB === 'cand' ? (C.length ? C.map(a => `<div class="card pad pc"><div class="sm muted">${t('Candidature du', 'Applied on')} ${fmtD(a.candidate_le)}${a.pays ? ' · ' + esc(country(a.pays)) : ''}</div><h3>${esc(a.formulaire.nom || [a.prenom, a.nom].filter(Boolean).join(' '))}</h3><p class="sm muted" style="margin:0 0 8px">${esc(a.email)}</p>
+        <table class="t kv">${Object.entries(a.formulaire).map(([k, v]) => `<tr><td>${esc(FORML[k] ? t(...FORML[k]) : k)}</td><td style="white-space:pre-wrap">${esc(v)}</td></tr>`).join('')}</table>${avisBox('candidature', a)}</div>`).join('') : `<div class="card pad empty">${t('Aucune candidature en attente.', 'No pending application.')}</div>`)
+    : PTAB === 'actions' ? (K.length ? K.map(c => `<div class="card pad pc"><div class="sm muted">${esc(t(...(CTYPE[c.type] || CTYPE.contribution)))} · ${fmtD(c.cree_le)}</div><h3>${esc([c.prenom, c.nom].filter(Boolean).join(' '))}</h3><p class="sm" style="white-space:pre-wrap">${esc(c.description)}</p>${c.lien ? `<p class="sm"><a href="${esc(c.lien)}" target="_blank" rel="noopener noreferrer">${esc(c.lien)}</a></p>` : ''}${avisBox('contribution', c)}</div>`).join('') : `<div class="card pad empty">${t('Aucune action à vérifier.', 'No action to check.')}</div>`)
+    : `<div class="card pad"><table class="t"><tr><th>#</th><th>${t('Ambassadeur', 'Ambassador')}</th><th style="text-align:right">${t('Points', 'Points')}</th><th style="text-align:right">${t('Actifs', 'Active')}</th><th style="text-align:right">${t('Confirmés', 'Confirmed')}</th><th>${t('Niveau', 'Level')}</th></tr>${R.map((a, i) => `<tr><td>${i + 1}</td><td><b>${esc([a.prenom, a.nom].filter(Boolean).join(' '))}</b>${a.statut === 'suspendu' ? ` <span class="pill bad">${t('suspendu', 'suspended')}</span>` : ''}<br><span class="sm muted">${esc(a.code || '')} · ${esc(country(a.pays))} · ${a.mois} ${t('mois', 'months')}${a.email ? ' · ' + esc(a.email) : ''}</span></td><td style="text-align:right"><b>${nf(a.points)}</b></td><td style="text-align:right">${a.actifs}</td><td style="text-align:right">${a.confirmes}</td><td class="sm">${esc(a.niveau || '—')}</td></tr>`).join('') || `<tr><td colspan="6" class="empty">${t('Aucun ambassadeur pour le moment.', 'No ambassador yet.')}</td></tr>`}</table></div>`}`;
+}
+
+window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (h && h !== TAB && STATE === 'in') { TAB = h; render(); } });
+chrome(); load();
+</script>
+</body>
+</html>
