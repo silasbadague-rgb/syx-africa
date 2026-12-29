@@ -27,6 +27,6 @@ export async function onRequestPost({request, env}) {
     .bind(nom, TYPES.includes(b.type) ? b.type : 'sponsor', contact, email, tel, `Répondre à la demande (${formule}) sous 3 jours ouvrés`, ligne, t, t).run();
   await logJ(env, `${nom} (${email})`, 'Demande de partenariat', formule);
   if (env.ADMIN_EMAIL) await sendMail(env, env.ADMIN_EMAIL, `Demande de partenariat : ${nom}`,
-    `${contact} (${nom}) demande à devenir partenaire.\n${prev ? 'ATTENTION : cette organisation est déjà dans votre suivi. Vérifiez que la demande vient bien d\'elle : ses coordonnées enregistrées n\'ont pas été changées.\n' : ''}Formule : ${formule}\nE-mail : ${email}${tel ? '\nTéléphone : ' + tel : ''}${msg ? '\n\n' + msg : ''}\n\nElle est dans votre suivi des partenaires : ${new URL(request.url).origin}/admin/#partenaires\nPromesse affichée sur le site : réponse sous 3 jours ouvrés.`).catch(() => {});
+    `${contact} (${nom}) demande à devenir partenaire.\n${prev ? 'ATTENTION : cette organisation est déjà dans votre suivi. Vérifiez que la demande vient bien d\'elle : ses coordonnées enregistrées n\'ont pas été changées.\n' : ''}Formule : ${formule}\nE-mail : ${email}${tel ? '\nTéléphone : ' + tel : ''}${msg ? '\n\n' + msg : ''}\n\nElle est dans votre suivi des partenaires : ${new URL(request.url).origin}/admin/#partenaires`).catch(() => {});
   return json({ok: true});
 }
