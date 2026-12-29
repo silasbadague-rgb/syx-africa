@@ -263,6 +263,7 @@
   },
   {
    "nom": "Bourses ARES de formations internationales",
+   "nom_en": "ARES scholarships for international courses",
    "logo": "/img/logos/ares.webp",
    "destination_fr": "Belgique",
    "destination_en": "Belgium",
@@ -316,6 +317,7 @@
   },
   {
    "nom": "Université Senghor",
+   "nom_en": "Senghor University",
    "logo": "/img/logos/senghor.webp",
    "destination_fr": "Égypte et campus en Afrique",
    "destination_en": "Egypt and campuses in Africa",
@@ -838,6 +840,7 @@
   },
   {
    "nom": "Bourses AfOx de la Mastercard Foundation (MBA Oxford)",
+   "nom_en": "Mastercard Foundation AfOx Scholarships (Oxford MBA)",
    "logo": "/img/logos/afox.webp",
    "destination_fr": "Royaume-Uni",
    "destination_en": "United Kingdom",
@@ -965,6 +968,7 @@
   },
   {
    "nom": "MEXT (bourse du gouvernement japonais)",
+   "nom_en": "MEXT (Japanese government scholarship)",
    "logo": "/img/logos/study-in-japan.webp",
    "destination_fr": "Japon",
    "destination_en": "Japan",
@@ -1095,6 +1099,7 @@
   },
   {
    "nom": "Bourses d'excellence du Québec (PBEEE)",
+   "nom_en": "Quebec merit scholarships (PBEEE)",
    "logo": "/img/logos/frq.webp",
    "destination_fr": "Canada",
    "destination_en": "Canada",
@@ -1122,6 +1127,7 @@
   },
   {
    "nom": "Bourses de recherche du Canada au doctorat (ex-Vanier)",
+   "nom_en": "Canada doctoral research scholarships (formerly Vanier)",
    "logo": "/img/logos/canada.webp",
    "destination_fr": "Canada",
    "destination_en": "Canada",
@@ -1148,6 +1154,7 @@
   },
   {
    "nom": "Bourses internationales de master de l'Université Paris-Saclay",
+   "nom_en": "Paris-Saclay University international master's scholarships",
    "logo": "/img/logos/paris-saclay.webp",
    "destination_fr": "France",
    "destination_en": "France",
@@ -1174,6 +1181,7 @@
   },
   {
    "nom": "Bourses Sophie Germain (Fondation Hadamard)",
+   "nom_en": "Sophie Germain scholarships (Hadamard Foundation)",
    "logo": "/img/logos/hadamard.webp",
    "destination_fr": "France",
    "destination_en": "France",
@@ -1200,6 +1208,7 @@
   },
   {
    "nom": "Bourses d'excellence de l'École d'économie de Paris (PSE)",
+   "nom_en": "Paris School of Economics (PSE) excellence scholarships",
    "logo": "/img/logos/pse.webp",
    "destination_fr": "France",
    "destination_en": "France",
@@ -1227,6 +1236,7 @@
   },
   {
    "nom": "Contrats doctoraux du CERDI",
+   "nom_en": "CERDI doctoral contracts",
    "logo": "/img/logos/uca-cerdi.webp",
    "destination_fr": "France",
    "destination_en": "France",
@@ -1254,6 +1264,7 @@
   },
   {
    "nom": "Master GPE, gestion de la politique économique (FERDI et CERDI)",
+   "nom_en": "GPE master's in economic policy management (FERDI and CERDI)",
    "logo": "/img/logos/ferdi.webp",
    "destination_fr": "France",
    "destination_en": "France",
@@ -1281,6 +1292,7 @@
   },
   {
    "nom": "Bourse Advanzia Bank, Université du Luxembourg",
+   "nom_en": "Advanzia Bank scholarship, University of Luxembourg",
    "logo": "/img/logos/uni-lu.webp",
    "destination_fr": "Luxembourg",
    "destination_en": "Luxembourg",
@@ -1308,6 +1320,7 @@
   },
   {
    "nom": "Bourses du gouvernement roumain",
+   "nom_en": "Romanian government scholarships",
    "logo": "/img/logos/gouv-roumanie.webp",
    "destination_fr": "Roumanie",
    "destination_en": "Romania",
@@ -1336,6 +1349,7 @@
   },
   {
    "nom": "Bourses des ambassades de France",
+   "nom_en": "French embassy scholarships",
    "logo": "/img/logos/campus-france.webp",
    "destination_fr": "France",
    "destination_en": "France",
@@ -1364,6 +1378,7 @@
   },
   {
    "nom": "Bourses nationales d'études supérieures (DGCOB)",
+   "nom_en": "National higher education scholarships (DGCOB)",
    "logo": "/img/logos/campusfaso.webp",
    "destination_fr": "Burkina Faso",
    "destination_en": "Burkina Faso",
@@ -1389,6 +1404,7 @@
   },
   {
    "nom": "Bourses et aide sociale de l'État nigérien",
+   "nom_en": "Niger state scholarships and student aid",
    "logo": "/img/logos/anab-niger.webp",
    "destination_fr": "Niger",
    "destination_en": "Niger",
@@ -1414,6 +1430,7 @@
   },
   {
    "nom": "Bourses de l'État et bourses de coopération relayées par la DGESRS",
+   "nom_en": "State and cooperation scholarships announced by DGESRS",
    "logo": "/img/logos/dges-mali.webp",
    "destination_fr": "Mali et étranger",
    "destination_en": "Mali and abroad",
@@ -1439,6 +1456,7 @@
   },
   {
    "nom": "Bourses nationales et bourses étrangères de l'État du Sénégal",
+   "nom_en": "Senegal state scholarships, at home and abroad",
    "logo": "/img/logos/mesr-senegal.webp",
    "destination_fr": "Sénégal et étranger",
    "destination_en": "Senegal and abroad",
@@ -1464,6 +1482,7 @@
   },
   {
    "nom": "Bourses et secours financiers de l'État ivoirien (DOB)",
+   "nom_en": "Côte d'Ivoire state scholarships and financial aid (DOB)",
    "logo": "/img/logos/mesr-cote-divoire.webp",
    "destination_fr": "Côte d'Ivoire et étranger",
    "destination_en": "Côte d'Ivoire and abroad",
@@ -1489,6 +1508,7 @@
   },
   {
    "nom": "Bourses et aides universitaires (DBAU) et bourses de coopération",
+   "nom_en": "University scholarships and aid (DBAU) and cooperation scholarships",
    "logo": "/img/logos/gouv-benin.webp",
    "destination_fr": "Bénin, Maroc, Algérie, Russie",
    "destination_en": "Benin, Morocco, Algeria, Russia",
@@ -1514,6 +1534,7 @@
   },
   {
    "nom": "Bourses de l'État guinéen et bourses de coopération",
+   "nom_en": "Guinea state and cooperation scholarships",
    "logo": "/img/logos/parcoursup-guinee.webp",
    "destination_fr": "Guinée et étranger",
    "destination_en": "Guinea and abroad",
@@ -1539,6 +1560,7 @@
   },
   {
    "nom": "Bourses de l'Agence nationale des bourses du Gabon",
+   "nom_en": "Gabon National Scholarship Agency scholarships",
    "logo": "/img/logos/anbg-gabon.webp",
    "destination_fr": "Gabon et universités africaines",
    "destination_en": "Gabon and African universities",
@@ -1564,6 +1586,7 @@
   },
   {
    "nom": "Bourses pour les étudiants centrafricains",
+   "nom_en": "Scholarships for Central African students",
    "destination_fr": "Russie et autres pays",
    "destination_en": "Russia and other countries",
    "niveaux": [
@@ -1588,6 +1611,7 @@
   },
   {
    "nom": "Bourses de coopération espagnole MAEC-AECID (programme Afrique-Méditerranée, master)",
+   "nom_en": "Spanish cooperation MAEC-AECID scholarships (Africa-Mediterranean programme, master's)",
    "logo": "/img/logos/aecid.webp",
    "destination_fr": "Espagne",
    "destination_en": "Spain",
@@ -1642,6 +1666,7 @@
   },
   {
    "nom": "Bourses d'études de troisième cycle (État congolais)",
+   "nom_en": "Postgraduate scholarships (Congolese state)",
    "logo": "/img/logos/minesu-rdc.webp",
    "destination_fr": "RD Congo",
    "destination_en": "DR Congo",
@@ -1665,6 +1690,7 @@
   },
   {
    "nom": "Bourses d'excellence de l'UEMOA pour la formation et la recherche (édition 2026-2029)",
+   "nom_en": "WAEMU excellence scholarships for training and research (2026-2029)",
    "logo": "/img/logos/uemoa.webp",
    "destination_fr": "Afrique de l'Ouest (UEMOA)",
    "destination_en": "West Africa (WAEMU)",
@@ -1698,6 +1724,7 @@
   },
   {
    "nom": "Bourses du gouvernement russe (quotas)",
+   "nom_en": "Russian government scholarships (quotas)",
    "logo": "/img/logos/rossotrudnichestvo.webp",
    "destination_fr": "Russie",
    "destination_en": "Russia",
@@ -1721,6 +1748,7 @@
   },
   {
    "nom": "Bourses de la coopération algérienne",
+   "nom_en": "Algerian cooperation scholarships",
    "destination_fr": "Algérie",
    "destination_en": "Algeria",
    "niveaux": [
@@ -1745,6 +1773,7 @@
   },
   {
    "nom": "Bourses et aides de l'État togolais et bourses de coopération",
+   "nom_en": "Togo state scholarships and aid, and cooperation scholarships",
    "logo": "/img/logos/univ-lome.webp",
    "destination_fr": "Togo et étranger",
    "destination_en": "Togo and abroad",
@@ -1770,6 +1799,7 @@
   },
   {
    "nom": "Bourses de l'État congolais",
+   "nom_en": "Congolese state scholarships",
    "logo": "/img/logos/mes-congo.webp",
    "destination_fr": "Congo",
    "destination_en": "Congo",
@@ -1795,6 +1825,7 @@
   },
   {
    "nom": "Bourses nationales et bourses de coopération (Madagascar)",
+   "nom_en": "National and cooperation scholarships (Madagascar)",
    "logo": "/img/logos/mesupres-madagascar.webp",
    "destination_fr": "Madagascar et étranger",
    "destination_en": "Madagascar and abroad",
@@ -1820,6 +1851,7 @@
   },
   {
    "nom": "Prêts et bourses de l'État rwandais (HEC)",
+   "nom_en": "Rwanda state loans and scholarships (HEC)",
    "logo": "/img/logos/hec-rwanda.webp",
    "destination_fr": "Rwanda et étranger",
    "destination_en": "Rwanda and abroad",
@@ -1845,6 +1877,7 @@
   },
   {
    "nom": "Bourses de l'État mauritanien",
+   "nom_en": "Mauritania state scholarships",
    "logo": "/img/logos/mesrs-mauritanie.webp",
    "destination_fr": "Mauritanie et étranger",
    "destination_en": "Mauritania and abroad",
@@ -1869,6 +1902,7 @@
   },
   {
    "nom": "Bourses de l'Agence marocaine de coopération internationale (AMCI)",
+   "nom_en": "Moroccan Agency for International Cooperation (AMCI) scholarships",
    "logo": "/img/logos/amci.webp",
    "destination_fr": "Maroc",
    "destination_en": "Morocco",
@@ -1896,6 +1930,7 @@
   },
   {
    "nom": "Programme de bourses DAFI (HCR) pour réfugiés",
+   "nom_en": "DAFI scholarship programme (UNHCR) for refugees",
    "logo": "/img/logos/hcr.webp",
    "destination_fr": "Pays d'asile",
    "destination_en": "Host country",
@@ -1937,6 +1972,7 @@
   },
   {
    "nom": "Bourse universitaire tunisienne pour étudiants étrangers",
+   "nom_en": "Tunisian university scholarship for foreign students",
    "destination_fr": "Tunisie",
    "destination_en": "Tunisia",
    "niveaux": [
@@ -2011,6 +2047,7 @@
   },
   {
    "nom": "NSFAS (bourses de l'État sud-africain)",
+   "nom_en": "NSFAS (South African state bursaries)",
    "logo": "/img/logos/nsfas.webp",
    "destination_fr": "Afrique du Sud",
    "destination_en": "South Africa",
@@ -2036,6 +2073,7 @@
   },
   {
    "nom": "HELB, prêts et bourses de l'État kényan",
+   "nom_en": "HELB, Kenya state loans and scholarships",
    "logo": "/img/logos/helb.webp",
    "destination_fr": "Kenya",
    "destination_en": "Kenya",
@@ -2118,6 +2156,7 @@
   },
   {
    "nom": "Bourse de licence de Nigeria LNG (UGSS)",
+   "nom_en": "Nigeria LNG undergraduate scholarship (UGSS)",
    "logo": "/img/logos/nlng.webp",
    "destination_fr": "Nigeria",
    "destination_en": "Nigeria",
@@ -2142,6 +2181,7 @@
   },
   {
    "nom": "HESFB, prêts étudiants de l'État ougandais",
+   "nom_en": "HESFB, Uganda state student loans",
    "destination_fr": "Ouganda",
    "destination_en": "Uganda",
    "niveaux": [
@@ -2164,6 +2204,7 @@
   },
   {
    "nom": "HESLB, prêts et bourses de l'État tanzanien",
+   "nom_en": "HESLB, Tanzania state loans and grants",
    "logo": "/img/logos/heslb.webp",
    "destination_fr": "Tanzanie",
    "destination_en": "Tanzania",
@@ -2191,6 +2232,7 @@
   },
   {
    "nom": "HELSB, prêts et bourses de l'État zambien",
+   "nom_en": "HELSB, Zambia state loans and scholarships",
    "logo": "/img/logos/helsb.webp",
    "destination_fr": "Zambie",
    "destination_en": "Zambia",
@@ -2217,6 +2259,7 @@
   },
   {
    "nom": "NSFAF, aide financière de l'État namibien",
+   "nom_en": "NSFAF, Namibia state financial assistance",
    "logo": "/img/logos/nsfaf.webp",
    "destination_fr": "Namibie",
    "destination_en": "Namibia",
@@ -2240,6 +2283,7 @@
   },
   {
    "nom": "HESLGB, prêts et bourses de l'État malawite",
+   "nom_en": "HESLGB, Malawi state loans and grants",
    "logo": "/img/logos/heslgb.webp",
    "destination_fr": "Malawi",
    "destination_en": "Malawi",
@@ -2266,6 +2310,7 @@
   },
   {
    "nom": "INAGBE, bourses de l'État angolais",
+   "nom_en": "INAGBE, Angola state scholarships",
    "logo": "/img/logos/inagbe.webp",
    "destination_fr": "Angola et étranger",
    "destination_en": "Angola and abroad",
@@ -2293,6 +2338,7 @@
   },
   {
    "nom": "PEC-G, licence gratuite au Brésil",
+   "nom_en": "PEC-G, free bachelor's degree in Brazil",
    "logo": "/img/logos/gouv-bresil.webp",
    "destination_fr": "Brésil",
    "destination_en": "Brazil",
@@ -2314,6 +2360,7 @@
   },
   {
    "nom": "CAPES Move África (Brésil)",
+   "nom_en": "CAPES Move África (Brazil)",
    "logo": "/img/logos/gouv-bresil.webp",
    "destination_fr": "Brésil",
    "destination_en": "Brazil",
@@ -2335,6 +2382,7 @@
   },
   {
    "nom": "Bourses Gulbenkian PALOP (master au Portugal)",
+   "nom_en": "Gulbenkian PALOP scholarships (master's in Portugal)",
    "logo": "/img/logos/gulbenkian.webp",
    "destination_fr": "Portugal",
    "destination_en": "Portugal",
@@ -2411,6 +2459,7 @@
   },
   {
    "nom": "E-JUST TICAD9, bourses africaines en sciences et technologie",
+   "nom_en": "E-JUST TICAD9, African scholarships in science and technology",
    "logo": "/img/logos/ejust-edu-eg.webp",
    "destination_fr": "Égypte",
    "destination_en": "Egypt",
@@ -2494,6 +2543,7 @@
   },
   {
    "nom": "African Graduate Fellowship, Université américaine du Caire",
+   "nom_en": "African Graduate Fellowship, American University in Cairo",
    "logo": "/img/logos/aucegypt-edu.webp",
    "destination_fr": "Égypte",
    "destination_en": "Egypt",
@@ -2603,6 +2653,7 @@
   },
   {
    "nom": "AI for Science, master AIMS et Google DeepMind",
+   "nom_en": "AI for Science, AIMS and Google DeepMind master's",
    "logo": "/img/logos/aims.webp",
    "destination_fr": "Afrique du Sud",
    "destination_en": "South Africa",
@@ -2630,6 +2681,7 @@
   },
   {
    "nom": "Master de physique ICTP-EAIFR, Kigali",
+   "nom_en": "ICTP-EAIFR master's in physics, Kigali",
    "logo": "",
    "destination_fr": "Rwanda",
    "destination_en": "Rwanda",
@@ -2657,6 +2709,7 @@
   },
   {
    "nom": "WASCAL, masters et doctorats sur le climat",
+   "nom_en": "WASCAL, master's and PhDs on climate",
    "logo": "",
    "destination_fr": "Afrique de l'Ouest",
    "destination_en": "West Africa",
@@ -2686,6 +2739,7 @@
   },
   {
    "nom": "TAGDev 2.0, bourses RUFORUM et Mastercard Foundation en agriculture",
+   "nom_en": "TAGDev 2.0, RUFORUM and Mastercard Foundation scholarships in agriculture",
    "logo": "",
    "destination_fr": "Afrique",
    "destination_en": "Africa",
@@ -2714,6 +2768,7 @@
   },
   {
    "nom": "Académie Spatiale d'Île-de-France, bourses de mobilité",
+   "nom_en": "Académie Spatiale d'Île-de-France, mobility grants",
    "logo": "",
    "destination_fr": "France",
    "destination_en": "France",
@@ -2741,6 +2796,7 @@
   },
   {
    "nom": "PGSM, bourses de master en mathématiques à Paris (FSMP)",
+   "nom_en": "PGSM, master's scholarships in mathematics in Paris (FSMP)",
    "logo": "",
    "destination_fr": "France",
    "destination_en": "France",
@@ -2767,6 +2823,7 @@
   },
   {
    "nom": "Bourses de master en mathématiques de l'Université PSL",
+   "nom_en": "PSL University master's scholarships in mathematics",
    "logo": "",
    "destination_fr": "France",
    "destination_en": "France",
@@ -2794,6 +2851,7 @@
   },
   {
    "nom": "Bourses d'excellence Ampère, ENS de Lyon",
+   "nom_en": "Ampère excellence scholarships, ENS de Lyon",
    "logo": "",
    "destination_fr": "France",
    "destination_en": "France",
@@ -2820,6 +2878,7 @@
   },
   {
    "nom": "GRADUATE+, bourses d'excellence de Lyon",
+   "nom_en": "GRADUATE+, Lyon excellence scholarships",
    "logo": "",
    "destination_fr": "France",
    "destination_en": "France",
@@ -2847,6 +2906,7 @@
   },
   {
    "nom": "Diplôme ICTP de physique et de mathématiques, Trieste",
+   "nom_en": "ICTP diploma in physics and mathematics, Trieste",
    "logo": "",
    "destination_fr": "Italie",
    "destination_en": "Italy",
@@ -2873,6 +2933,7 @@
   },
   {
    "nom": "Bourses de l'Institut suédois (SI Global Professionals)",
+   "nom_en": "Swedish Institute scholarships (SI Global Professionals)",
    "logo": "",
    "destination_fr": "Suède",
    "destination_en": "Sweden",
@@ -2901,6 +2962,7 @@
   },
   {
    "nom": "VLIR-UOS ICP Connect, masters en Belgique",
+   "nom_en": "VLIR-UOS ICP Connect, master's in Belgium",
    "logo": "",
    "destination_fr": "Belgique",
    "destination_en": "Belgium",
@@ -2958,6 +3020,7 @@
   },
   {
    "nom": "Bourses MasterMind, Université de Hasselt",
+   "nom_en": "MasterMind scholarships, Hasselt University",
    "logo": "",
    "destination_fr": "Belgique",
    "destination_en": "Belgium",
@@ -2986,6 +3049,7 @@
   },
   {
    "nom": "Mastercard Foundation Scholars Program, Université américaine du Caire",
+   "nom_en": "Mastercard Foundation Scholars Program, American University in Cairo",
    "logo": "/img/logos/aucegypt-edu.webp",
    "destination_fr": "Égypte",
    "destination_en": "Egypt",
@@ -3047,6 +3111,7 @@
   },
   {
    "nom": "Mastercard Foundation Scholars Program, Université Makerere",
+   "nom_en": "Mastercard Foundation Scholars Program, Makerere University",
    "logo": "/img/logos/mak-ac-ug.webp",
    "destination_fr": "Ouganda",
    "destination_en": "Uganda",
@@ -3074,6 +3139,7 @@
   },
   {
    "nom": "Africa Climate Collaborative, Université Makerere",
+   "nom_en": "Africa Climate Collaborative, Makerere University",
    "logo": "/img/logos/mak-ac-ug.webp",
    "destination_fr": "Ouganda",
    "destination_en": "Uganda",
@@ -3103,6 +3169,7 @@
   },
   {
    "nom": "Japan Africa Dream Scholarship (Banque africaine de développement)",
+   "nom_en": "Japan Africa Dream Scholarship (African Development Bank)",
    "logo": "",
    "destination_fr": "Japon",
    "destination_en": "Japan",
@@ -3132,6 +3199,7 @@
   },
   {
    "nom": "Bourses de l'Université Bocconi, masters en économie et finance",
+   "nom_en": "Bocconi University scholarships, master's in economics and finance",
    "logo": "",
    "destination_fr": "Italie",
    "destination_en": "Italy",
@@ -3160,6 +3228,7 @@
   },
   {
    "nom": "Bourses de la Toulouse School of Economics",
+   "nom_en": "Toulouse School of Economics scholarships",
    "logo": "",
    "destination_fr": "France",
    "destination_en": "France",
@@ -3271,6 +3340,7 @@
   },
   {
    "nom": "Bourses Master Mind, Université d'Anvers",
+   "nom_en": "Master Mind scholarships, University of Antwerp",
    "logo": "",
    "destination_fr": "Belgique",
    "destination_en": "Belgium",
@@ -3297,6 +3367,7 @@
   },
   {
    "nom": "Bourses de la Fondation Heinrich Böll",
+   "nom_en": "Heinrich Böll Foundation scholarships",
    "logo": "",
    "destination_fr": "Allemagne",
    "destination_en": "Germany",
@@ -3379,6 +3450,7 @@
   },
   {
    "nom": "Bourses de la Fondation ISAE-SUPAERO, aéronautique et espace",
+   "nom_en": "ISAE-SUPAERO Foundation scholarships, aeronautics and space",
    "logo": "",
    "destination_fr": "France",
    "destination_en": "France",
@@ -3405,6 +3477,7 @@
   },
   {
    "nom": "Bourses de doctorat de l'Université Bocconi, économie et finance",
+   "nom_en": "Bocconi University PhD scholarships, economics and finance",
    "logo": "",
    "destination_fr": "Italie",
    "destination_en": "Italy",
@@ -3432,6 +3505,7 @@
   },
   {
    "nom": "Doctorat en finance du Swiss Finance Institute",
+   "nom_en": "Swiss Finance Institute PhD in finance",
    "logo": "",
    "destination_fr": "Suisse",
    "destination_en": "Switzerland",
@@ -3458,6 +3532,7 @@
   },
   {
    "nom": "Doctorat en finance et gestion, Université de Pittsburgh (Katz)",
+   "nom_en": "PhD in finance and management, University of Pittsburgh (Katz)",
    "logo": "",
    "destination_fr": "États-Unis",
    "destination_en": "United States",
@@ -3485,6 +3560,7 @@
   },
   {
    "nom": "Doctorat en économie, Université de Notre Dame",
+   "nom_en": "PhD in economics, University of Notre Dame",
    "logo": "",
    "destination_fr": "États-Unis",
    "destination_en": "United States",
@@ -3512,6 +3588,7 @@
   },
   {
    "nom": "Bourses doctorales spéciales de l'Institut universitaire européen de Florence",
+   "nom_en": "European University Institute special PhD grants, Florence",
    "logo": "",
    "destination_fr": "Italie",
    "destination_en": "Italy",
@@ -3590,6 +3667,7 @@
   },
   {
    "nom": "Bourses CEGA en évaluation d'impact, Université de Berkeley",
+   "nom_en": "CEGA fellowships in impact evaluation, UC Berkeley",
    "logo": "",
    "destination_fr": "États-Unis ou en ligne",
    "destination_en": "United States or online",
@@ -3650,6 +3728,7 @@
   },
   {
    "nom": "Bourses ARC en actuariat et statistique agricole",
+   "nom_en": "ARC scholarships in actuarial science and agricultural statistics",
    "logo": "",
    "destination_fr": "Côte d'Ivoire, Sénégal, Ghana ou Afrique du Sud",
    "destination_en": "Côte d'Ivoire, Senegal, Ghana or South Africa",
@@ -3678,6 +3757,7 @@
   },
   {
    "nom": "Bourse de doctorat Hickman en actuariat (Society of Actuaries)",
+   "nom_en": "Hickman doctoral stipend in actuarial science (Society of Actuaries)",
    "logo": "",
    "destination_fr": "Université de votre choix",
    "destination_en": "University of your choice",
@@ -3705,6 +3785,7 @@
   },
   {
    "nom": "Bourse IABA pour futurs actuaires",
+   "nom_en": "IABA scholarship for future actuaries",
    "logo": "",
    "destination_fr": "États-Unis ou Canada",
    "destination_en": "United States or Canada",
@@ -3733,6 +3814,7 @@
   },
   {
    "nom": "Africa Scholarship Fund, examens d'actuaire (Kenya, Ouganda, Tanzanie, Malawi)",
+   "nom_en": "Africa Scholarship Fund, actuarial exams (Kenya, Uganda, Tanzania, Malawi)",
    "logo": "",
    "destination_fr": "Afrique de l'Est et Malawi",
    "destination_en": "East Africa and Malawi",
@@ -3760,6 +3842,7 @@
   },
   {
    "nom": "Bourses de master en actuariat du régulateur kényan des assurances (IRA)",
+   "nom_en": "Kenya Insurance Regulatory Authority (IRA) master's scholarships in actuarial science",
    "logo": "",
    "destination_fr": "Royaume-Uni",
    "destination_en": "United Kingdom",
@@ -3791,6 +3874,7 @@
   },
   {
    "nom": "Bourse SAADP en actuariat, Université du Witwatersrand",
+   "nom_en": "SAADP bursary in actuarial science, University of the Witwatersrand",
    "logo": "",
    "destination_fr": "Afrique du Sud",
    "destination_en": "South Africa",
@@ -3822,6 +3906,7 @@
   },
   {
    "nom": "Bourse d'actuariat Old Mutual",
+   "nom_en": "Old Mutual actuarial bursary",
    "logo": "",
    "destination_fr": "Afrique du Sud",
    "destination_en": "South Africa",
@@ -3853,6 +3938,7 @@
   },
   {
    "nom": "Bourses de master de l'Université de Lausanne (UNIL)",
+   "nom_en": "University of Lausanne (UNIL) master's grants",
    "logo": "",
    "destination_fr": "Suisse",
    "destination_en": "Switzerland",
@@ -3879,6 +3965,7 @@
   },
   {
    "nom": "Bourses de doctorat de l'Université de Gand pour les pays du Sud",
+   "nom_en": "Ghent University doctoral scholarships for countries of the Global South",
    "logo": "",
    "destination_fr": "Belgique",
    "destination_en": "Belgium",
@@ -3906,6 +3993,7 @@
   },
   {
    "nom": "Bourses de doctorat de l'Université d'Auckland",
+   "nom_en": "University of Auckland doctoral scholarships",
    "logo": "",
    "destination_fr": "Nouvelle-Zélande",
    "destination_en": "New Zealand",
@@ -3932,6 +4020,7 @@
   },
   {
    "nom": "Bourses Clarendon, Université d'Oxford",
+   "nom_en": "Clarendon scholarships, University of Oxford",
    "logo": "",
    "destination_fr": "Royaume-Uni",
    "destination_en": "United Kingdom",
@@ -3960,6 +4049,7 @@
   },
   {
    "nom": "Bourses de doctorat du Commonwealth",
+   "nom_en": "Commonwealth PhD scholarships",
    "logo": "",
    "destination_fr": "Royaume-Uni",
    "destination_en": "United Kingdom",
@@ -4000,6 +4090,7 @@
   },
   {
    "nom": "Bourse KAUST, master et doctorat en sciences",
+   "nom_en": "KAUST Fellowship, master's and PhD in science",
    "logo": "",
    "destination_fr": "Arabie saoudite",
    "destination_en": "Saudi Arabia",
@@ -4027,6 +4118,7 @@
   },
   {
    "nom": "Doctorat de l'ISTA, sciences et mathématiques",
+   "nom_en": "ISTA PhD, science and mathematics",
    "logo": "",
    "destination_fr": "Autriche",
    "destination_en": "Austria",
@@ -4053,6 +4145,7 @@
   },
   {
    "nom": "Doctorat de l'OIST, sciences et technologie",
+   "nom_en": "OIST PhD, science and technology",
    "logo": "",
    "destination_fr": "Japon",
    "destination_en": "Japan",
@@ -4079,6 +4172,7 @@
   },
   {
    "nom": "Doctorat à HEC Montréal, finance et économie appliquée",
+   "nom_en": "PhD at HEC Montréal, finance and applied economics",
    "logo": "",
    "destination_fr": "Canada",
    "destination_en": "Canada",
@@ -4105,6 +4199,7 @@
   },
   {
    "nom": "Doctorat en économie, Université de Montréal",
+   "nom_en": "PhD in economics, Université de Montréal",
    "logo": "",
    "destination_fr": "Canada",
    "destination_en": "Canada",
@@ -4132,6 +4227,7 @@
   },
   {
    "nom": "Doctorat à HEC Paris, finance, économie et gestion",
+   "nom_en": "PhD at HEC Paris, finance, economics and management",
    "logo": "",
    "destination_fr": "France",
    "destination_en": "France",
@@ -4158,6 +4254,7 @@
   },
   {
    "nom": "Doctorat en finance à l'INSEAD",
+   "nom_en": "PhD in finance at INSEAD",
    "logo": "",
    "destination_fr": "France ou Singapour",
    "destination_en": "France or Singapore",
@@ -4184,6 +4281,7 @@
   },
   {
    "nom": "Contrats doctoraux de l'Institut des Amériques",
+   "nom_en": "Institut des Amériques doctoral contracts",
    "logo": "",
    "destination_fr": "France",
    "destination_en": "France",
@@ -4210,6 +4308,7 @@
   },
   {
    "nom": "Doctorat en économie, Université de Mannheim",
+   "nom_en": "PhD in economics, University of Mannheim",
    "logo": "",
    "destination_fr": "Allemagne",
    "destination_en": "Germany",
@@ -4237,6 +4336,7 @@
   },
   {
    "nom": "Doctorat en finance, École d'économie de Stockholm",
+   "nom_en": "PhD in finance, Stockholm School of Economics",
    "logo": "",
    "destination_fr": "Suède",
    "destination_en": "Sweden",
@@ -4263,6 +4363,7 @@
   },
   {
    "nom": "Doctorat en économie, Université de Stockholm",
+   "nom_en": "PhD in economics, Stockholm University",
    "logo": "",
    "destination_fr": "Suède",
    "destination_en": "Sweden",
@@ -4290,6 +4391,7 @@
   },
   {
    "nom": "Bourses de doctorat de Hong Kong (HKPFS)",
+   "nom_en": "Hong Kong PhD Fellowship Scheme (HKPFS)",
    "logo": "",
    "destination_fr": "Hong Kong",
    "destination_en": "Hong Kong",
@@ -4316,6 +4418,7 @@
   },
   {
    "nom": "Mastercard Foundation Scholars Program, UGHE, master en santé mondiale",
+   "nom_en": "Mastercard Foundation Scholars Program, UGHE, master's in global health",
    "logo": "/img/logos/mastercard-foundation.webp",
    "destination_fr": "Rwanda",
    "destination_en": "Rwanda",
@@ -4342,6 +4445,7 @@
   },
   {
    "nom": "Bourses de doctorat ANSO, CAS et TWAS-UNESCO en Chine",
+   "nom_en": "ANSO, CAS and TWAS-UNESCO PhD fellowships in China",
    "logo": "",
    "destination_fr": "Chine",
    "destination_en": "China",
@@ -4368,6 +4472,7 @@
   },
   {
    "nom": "Mastercard Foundation Scholars Program, Université américaine de Beyrouth",
+   "nom_en": "Mastercard Foundation Scholars Program, American University of Beirut",
    "logo": "/img/logos/mastercard-foundation.webp",
    "destination_fr": "Liban ou en ligne",
    "destination_en": "Lebanon or online",
@@ -4396,6 +4501,7 @@
   },
   {
    "nom": "Bourse Developing Solutions, Université de Nottingham",
+   "nom_en": "Developing Solutions scholarship, University of Nottingham",
    "logo": "",
    "destination_fr": "Royaume-Uni",
    "destination_en": "United Kingdom",
@@ -4426,6 +4532,7 @@
   },
   {
    "nom": "GrEnFIn, master Erasmus Mundus en finance et énergie durable",
+   "nom_en": "GrEnFIn, Erasmus Mundus master's in finance and sustainable energy",
    "logo": "",
    "destination_fr": "Italie, Allemagne, France, Royaume-Uni",
    "destination_en": "Italy, Germany, France, United Kingdom",
@@ -4453,6 +4560,7 @@
   },
   {
    "nom": "Bourses de recherche ARUA pour jeunes chercheurs africains 2027",
+   "nom_en": "ARUA research fellowships for early-career African researchers 2027",
    "logo": "",
    "destination_fr": "Centres d'excellence ARUA en Afrique, hors du pays d'origine",
    "destination_en": "ARUA centres of excellence in Africa, outside the home country",
@@ -4479,6 +4587,7 @@
   },
   {
    "nom": "Bourse Ruth pour les lycéens du Cameroun",
+   "nom_en": "Ruth scholarship for secondary school pupils in Cameroon",
    "logo": "",
    "destination_fr": "Cameroun",
    "destination_en": "Cameroon",
@@ -4509,6 +4618,7 @@
   },
   {
    "nom": "Bourses de la fondation Pelle (Cameroun)",
+   "nom_en": "Pelle Foundation scholarships (Cameroon)",
    "logo": "",
    "destination_fr": "Cameroun",
    "destination_en": "Cameroon",
@@ -4542,6 +4652,7 @@
   },
   {
    "nom": "Bourses de l'Algérie pour les Camerounais (MINESUP)",
+   "nom_en": "Algerian scholarships for Cameroonians (MINESUP)",
    "logo": "",
    "destination_fr": "Algérie",
    "destination_en": "Algeria",
@@ -4573,6 +4684,7 @@
   },
   {
    "nom": "Bourses du Maroc pour les Camerounais (MINESUP)",
+   "nom_en": "Moroccan scholarships for Cameroonians (MINESUP)",
    "logo": "",
    "destination_fr": "Maroc",
    "destination_en": "Morocco",
@@ -4605,6 +4717,7 @@
   },
   {
    "nom": "Bourses de la Chine pour les Camerounais (MINESUP)",
+   "nom_en": "Chinese scholarships for Cameroonians (MINESUP)",
    "logo": "",
    "destination_fr": "Chine",
    "destination_en": "China",
@@ -4635,6 +4748,7 @@
   },
   {
    "nom": "Bourses partielles des universités indiennes (IAESTE, MINESUP)",
+   "nom_en": "Partial scholarships from Indian universities (IAESTE, MINESUP)",
    "logo": "",
    "destination_fr": "Inde",
    "destination_en": "India",
@@ -4666,6 +4780,7 @@
   },
   {
    "nom": "Bourses KNB du gouvernement indonésien",
+   "nom_en": "KNB scholarships from the Indonesian government",
    "logo": "",
    "destination_fr": "Indonésie",
    "destination_en": "Indonesia",
@@ -4694,6 +4809,7 @@
   },
   {
    "nom": "Bourse KTH, école royale polytechnique de Stockholm",
+   "nom_en": "KTH Scholarship, Royal Institute of Technology, Stockholm",
    "logo": "",
    "destination_fr": "Suède",
    "destination_en": "Sweden",
@@ -4720,6 +4836,7 @@
   },
   {
    "nom": "Bourse mondiale de l'Université de Lund",
+   "nom_en": "Lund University Global Scholarship",
    "logo": "",
    "destination_fr": "Suède",
    "destination_en": "Sweden",
@@ -4747,6 +4864,7 @@
   },
   {
    "nom": "Bourse mondiale de l'Université d'Uppsala",
+   "nom_en": "Uppsala University Global Scholarships",
    "logo": "",
    "destination_fr": "Suède",
    "destination_en": "Sweden",
@@ -4773,6 +4891,7 @@
   },
   {
    "nom": "Bourse Anders Wall pour les étudiants africains (Uppsala)",
+   "nom_en": "Anders Wall scholarship for African students (Uppsala)",
    "logo": "",
    "destination_fr": "Suède",
    "destination_en": "Sweden",
@@ -4800,6 +4919,7 @@
   },
   {
    "nom": "Bourse Radboud, Université de Nimègue",
+   "nom_en": "Radboud Scholarship, Nijmegen",
    "logo": "",
    "destination_fr": "Pays-Bas",
    "destination_en": "Netherlands",
@@ -4826,6 +4946,7 @@
   },
   {
    "nom": "Bourse de l'Université de Twente (UTS)",
+   "nom_en": "University of Twente Scholarship (UTS)",
    "logo": "",
    "destination_fr": "Pays-Bas",
    "destination_en": "Netherlands",
@@ -4854,6 +4975,7 @@
   },
   {
    "nom": "Bourse NL-High Potential, Université de Maastricht",
+   "nom_en": "NL-High Potential scholarship, Maastricht University",
    "logo": "",
    "destination_fr": "Pays-Bas",
    "destination_en": "Netherlands",
@@ -4880,6 +5002,7 @@
   },
   {
    "nom": "Bourse d'excellence de l'Université de Leyde (LExS)",
+   "nom_en": "Leiden University Excellence Scholarship (LExS)",
    "logo": "",
    "destination_fr": "Pays-Bas",
    "destination_en": "Netherlands",
@@ -4906,6 +5029,7 @@
   },
   {
    "nom": "Bourses Master d'excellence, Université de Genève (sciences)",
+   "nom_en": "Excellence Master Fellowships, University of Geneva (science)",
    "logo": "",
    "destination_fr": "Suisse",
    "destination_en": "Switzerland",
@@ -4932,6 +5056,7 @@
   },
   {
    "nom": "Bourses Weidenfeld-Hoffmann, Université d'Oxford",
+   "nom_en": "Weidenfeld-Hoffmann scholarships, University of Oxford",
    "logo": "",
    "destination_fr": "Royaume-Uni",
    "destination_en": "United Kingdom",
@@ -4959,6 +5084,7 @@
   },
   {
    "nom": "Bourse Reach Oxford, première année d'université",
+   "nom_en": "Reach Oxford scholarship, first degree",
    "logo": "",
    "destination_fr": "Royaume-Uni",
    "destination_en": "United Kingdom",
@@ -4985,6 +5111,7 @@
   },
   {
    "nom": "Réduction Afrique de l'Université de Dundee",
+   "nom_en": "University of Dundee Africa fee reduction",
    "logo": "",
    "destination_fr": "Royaume-Uni",
    "destination_en": "United Kingdom",
@@ -5012,6 +5139,7 @@
   },
   {
    "nom": "Bourses du Maroc pour les Togolais (DBS)",
+   "nom_en": "Moroccan scholarships for Togolese students (DBS)",
    "logo": "",
    "pays_eligibles": [
     "TG"
@@ -5042,6 +5170,7 @@
   },
   {
    "nom": "Bourses France Excellence pour les doctorants togolais",
+   "nom_en": "France Excellence scholarships for Togolese PhD students",
    "logo": "",
    "pays_eligibles": [
     "TG"
@@ -5074,6 +5203,7 @@
   },
   {
    "nom": "Bourses de la Chine pour les Béninois (DBAU)",
+   "nom_en": "Chinese scholarships for Beninese students (DBAU)",
    "logo": "",
    "destination_fr": "Chine",
    "destination_en": "China",
@@ -5107,6 +5237,7 @@
   },
   {
    "nom": "Allocations universitaires dans les universités publiques du Bénin",
+   "nom_en": "University allowances at public universities in Benin",
    "logo": "",
    "destination_fr": "Bénin",
    "destination_en": "Benin",
@@ -5138,6 +5269,7 @@
   },
   {
    "nom": "Bourses du Maroc pour les Béninois (DBAU)",
+   "nom_en": "Moroccan scholarships for Beninese students (DBAU)",
    "logo": "",
    "destination_fr": "Maroc",
    "destination_en": "Morocco",
@@ -5170,6 +5302,7 @@
   },
   {
    "nom": "Bourses de l'Algérie pour les bacheliers béninois (DBAU)",
+   "nom_en": "Algerian scholarships for Beninese school leavers (DBAU)",
    "logo": "",
    "destination_fr": "Algérie",
    "destination_en": "Algeria",
@@ -5201,6 +5334,7 @@
   },
   {
    "nom": "Bourses de l'Algérie en formation professionnelle pour les Béninois",
+   "nom_en": "Algerian vocational training scholarships for Beninese students",
    "logo": "",
    "destination_fr": "Algérie",
    "destination_en": "Algeria",
@@ -5231,6 +5365,7 @@
   },
   {
    "nom": "Master à l'École de la sécurité sociale d'Alger, pour les Béninois",
+   "nom_en": "Master's at the Algiers School of Social Security, for Beninese students",
    "logo": "",
    "destination_fr": "Algérie",
    "destination_en": "Algeria",
@@ -5262,6 +5397,7 @@
   },
   {
    "nom": "Bourses de la Russie pour les Béninois (DBAU)",
+   "nom_en": "Russian scholarships for Beninese students (DBAU)",
    "logo": "",
    "destination_fr": "Russie",
    "destination_en": "Russia",
@@ -5294,6 +5430,7 @@
   },
   {
    "nom": "Bourses de l'Azerbaïdjan pour les Béninois (DBAU)",
+   "nom_en": "Azerbaijani scholarships for Beninese students (DBAU)",
    "logo": "",
    "destination_fr": "Azerbaïdjan",
    "destination_en": "Azerbaijan",
@@ -5326,6 +5463,7 @@
   },
   {
    "nom": "Bourses de la Chine pour les pays de l'OCI",
+   "nom_en": "Chinese scholarships for OIC countries",
    "logo": "",
    "destination_fr": "Chine",
    "destination_en": "China",
@@ -5385,6 +5523,7 @@
   },
   {
    "nom": "Bourses de la Chine pour les Togolais (DBS)",
+   "nom_en": "Chinese scholarships for Togolese students (DBS)",
    "logo": "",
    "destination_fr": "Chine",
    "destination_en": "China",
@@ -5418,6 +5557,7 @@
   },
   {
    "nom": "Bourses de l'Algérie pour les Togolais (DBS)",
+   "nom_en": "Algerian scholarships for Togolese students (DBS)",
    "logo": "",
    "destination_fr": "Algérie",
    "destination_en": "Algeria",
@@ -5449,6 +5589,7 @@
   },
   {
    "nom": "Bourses de la Turquie pour les Togolais (DBS)",
+   "nom_en": "Turkish scholarships for Togolese students (DBS)",
    "logo": "",
    "destination_fr": "Turquie",
    "destination_en": "Türkiye",

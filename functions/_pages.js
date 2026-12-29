@@ -60,7 +60,7 @@ export const slugOf = s => String(s || '').normalize('NFD').replace(/[\u0300-\u0
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const cut = (s, n) => { s = String(s || '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, '') + '…' : s; };
 /* Sites de presse qui relaient un avis : on ne les présente pas comme une page officielle (même liste que index.html). */
-const PRESSE = /^https?:\/\/([^/]+\.)?(moussonews\.com|beninwebtv\.bj|ami\.mr|acp\.cd|idaraty\.tn|afri-carrieres\.com|emploitogo\.info|24heureinfo\.com|gnatepe\.com|edunews\.tg|yutina\.com|togoenlive\.tg|lavoixdelanation\.tg|letemoin\.tg|republiquetogolaise\.tg|kamerpower\.com|infospratiques\.cm|minajobs\.net|guindima\.sn|guineenews\.org|lesdepechesdutchad\.com|alwihdainfo\.com|tchadinfos\.com|projobivoire\.net|allafrica\.com|algerie360\.com|rifxalima\.com|lapresse\.tn|lanouvelletribune\.info|sidwaya\.info|gabonreview\.com|actualite\.cd)(\/|$)/i;
+const PRESSE = /^https?:\/\/([^/]+\.)?(moussonews\.com|beninwebtv\.bj|ami\.mr|acp\.cd|idaraty\.tn|afri-carrieres\.com|emploitogo\.info|24heureinfo\.com|gnatepe\.com|edunews\.tg|yutina\.com|togoenlive\.tg|lavoixdelanation\.tg|letemoin\.tg|republiquetogolaise\.tg|kamerpower\.com|infospratiques\.cm|minajobs\.net|guindima\.sn|guineenews\.org|lesdepechesdutchad\.com|alwihdainfo\.com|tchadinfos\.com|projobivoire\.net|allafrica\.com|algerie360\.com|rifxalima\.com|lapresse\.tn|lanouvelletribune\.info|sidwaya\.info|gabonreview\.com|actualite\.cd|infosconcourseducation\.com|cameroondesks\.com)(\/|$)/i;
 /* Pas de « ; » ni de « : » seul en début de ligne */
 const insec = s => String(s == null ? '' : s).replace(/ ([;:!?»])/g, '\u00a0$1');
 const lien = u => /^https?:\/\//i.test(u || '') ? u : '';
@@ -482,7 +482,7 @@ function fiche(rub, o, toutes, en) {
   const partage = 'https://wa.me/?text=' + encodeURIComponent(nom + '\n' + SITE + chemin(en, rub, o.slug));
   const titre = nom + (vivant && dl && nom.length < 45 ? (en ? ': deadline ' : ' : date limite ') + fmt(dl, en) : nom.length < 45 ? (en ? ': conditions and dates' : ' : conditions et dates') : '') + ' · SYX Africa';
   return {titre, desc: cut((vivant && dl ? limite(x, en) + '. ' : '') + texte, 158), corps: `<div class="fi"><div class="bl tx">${logoDe(x, 1)}<h1>${esc(nom)}</h1><p>${esc(texte)}</p></div>
-<aside class="bl cote" aria-label="${en ? 'Deadline and links' : 'Date limite et liens'}">${quand}${off ? `<a class="bt" href="${esc(off)}" target="_blank" rel="noopener">${PRESSE.test(off) ? (en ? 'See the source page' : 'Voir la page source') : (en ? 'See the official page' : 'Voir la page officielle')} ↗</a>` : ''}<p class="l"><a href="${app(en, rub + '/' + o.slug)}">${en ? 'Save and track on SYX Africa' : 'Enregistrer et suivre sur SYX Africa'}</a></p><p class="l"><a href="${esc(partage)}" target="_blank" rel="noopener">${en ? 'Share on WhatsApp' : 'Partager sur WhatsApp'}</a></p></aside></div>
+<aside class="bl cote" aria-label="${en ? 'Deadline and links' : 'Date limite et liens'}">${quand}${off ? `<a class="bt" href="${esc(off)}" target="_blank" rel="noopener">${PRESSE.test(off) ? (en ? 'See the source page' : 'Voir la page source') : (en ? 'See the official page' : 'Voir la page officielle')} ↗</a>${PRESSE.test(off) ? `<p>${en ? 'Source: press or listings site' : 'Source : presse ou site d’annonces'}</p>` : ''}` : ''}<p class="l"><a href="${app(en, rub + '/' + o.slug)}">${en ? 'Save and track on SYX Africa' : 'Enregistrer et suivre sur SYX Africa'}</a></p><p class="l"><a href="${esc(partage)}" target="_blank" rel="noopener">${en ? 'Share on WhatsApp' : 'Partager sur WhatsApp'}</a></p></aside></div>
 ${tuiles.length ? `<div class="tu">${tuiles.map(([k, v]) => `<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}</div>` : ''}
 ${reste2.length ? `<h2>${en ? 'Key facts' : 'L’essentiel'}</h2><div class="fa">${faits(reste2)}</div>` : ''}${voies(!B && x.fiche && x.fiche.voies, en)}
 <div class="note"><p>${avis}${dates || l2 ? ' ' + [dates && `<a href="${esc(dates)}" target="_blank" rel="noopener">${en ? 'Source of the dates' : 'Source des dates'}</a>`, l2 && `<a href="${esc(l2)}" target="_blank" rel="noopener">${esc(champ(x, 'lien2_texte', en) || (en ? 'Useful link' : 'Lien utile'))}</a>`].filter(Boolean).join(' · ') : ''}</p></div>
@@ -594,7 +594,10 @@ async function rendre({request, env}, parts, en) {
   }
   if (!R || parts.length > 2 || (parts.length === 2 && !R.fiches && rub !== 'actualites')) return absente();
 
-  const d = await Promise.all(R.f.map(f => lire(env, origin, f))), img = await image(env, origin, R.img), piste = [T(R.nom), chemin(en, rub)];
+  let d = await Promise.all(R.f.map(f => lire(env, origin, f)));
+  // Offres mises de côté dans data/masques.json : cachées ici comme dans index.html
+  if (rub === 'emplois' || rub === 'agriculture') { const M = liste(await lire(env, origin, 'masques') || []); d = d.map(j => liste(j || []).filter(x => !M.some(m => m.lien && (m.prefixe ? String(x.lien || '').startsWith(m.lien) : x.lien === m.lien)))); }
+  const img = await image(env, origin, R.img), piste = [T(R.nom), chemin(en, rub)];
   if (parts.length === 2 && rub === 'actualites') {
     const o = actus(d[0]).find(p => p.slug === parts[1]); if (!o) return absente();
     const a = article(o, en);
