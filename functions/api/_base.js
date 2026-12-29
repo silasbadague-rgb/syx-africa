@@ -174,11 +174,17 @@ export const notify = async (env, kind, subject, text) => {
 };
 
 let ready = false;
+const AJOUTS = ['ALTER TABLE equipe ADD COLUMN poste TEXT', 'ALTER TABLE equipe ADD COLUMN pays TEXT', 'ALTER TABLE equipe ADD COLUMN taches TEXT', 'ALTER TABLE cartes_equipe ADD COLUMN nationalite TEXT', 'ALTER TABLE visiteurs ADD COLUMN derniere_vue INTEGER', 'ALTER TABLE comptes ADD COLUMN civilite TEXT', "INSERT OR IGNORE INTO engagements (compte_id, quoi, v, le) SELECT compte_id, 'equipe', engage_v, engage_le FROM equipe_fiches WHERE engage_v IS NOT NULL AND engage_le IS NOT NULL"];
+// Empreinte de la structure : si la base porte déjà la même, rien n'est refait. Un serveur qui se réveille ne pose alors qu'une question à la base au lieu d'une soixantaine.
+const STRUCTURE = (() => { let h = 5381; for (const c of SCHEMA.concat(AJOUTS).join('|')) h = (h * 33 ^ c.charCodeAt(0)) >>> 0; return h.toString(36); })();
 export const ensure = async db => {
   if (ready) return;
+  try { const r = await db.prepare("SELECT valeur FROM reglages WHERE cle = 'structure'").first(); if (r && r.valeur === STRUCTURE) { ready = true; return; } } catch (e) {} // base neuve : la table n'existe pas encore
   await db.batch(SCHEMA.map(s => db.prepare(s)));
   // Colonnes ajoutées après la création des premières bases : l'erreur « colonne déjà présente » est normale
-  for (const sql of ['ALTER TABLE equipe ADD COLUMN poste TEXT', 'ALTER TABLE equipe ADD COLUMN pays TEXT', 'ALTER TABLE equipe ADD COLUMN taches TEXT', 'ALTER TABLE cartes_equipe ADD COLUMN nationalite TEXT', 'ALTER TABLE visiteurs ADD COLUMN derniere_vue INTEGER', 'ALTER TABLE comptes ADD COLUMN civilite TEXT', "INSERT OR IGNORE INTO engagements (compte_id, quoi, v, le) SELECT compte_id, 'equipe', engage_v, engage_le FROM equipe_fiches WHERE engage_v IS NOT NULL AND engage_le IS NOT NULL"]) { try { await db.prepare(sql).run(); } catch (e) {} }
+  let complet = true;
+  for (const sql of AJOUTS) { try { await db.prepare(sql).run(); } catch (e) { if (!/duplicate column/i.test(String(e && e.message))) complet = false; } }
+  if (complet) await db.prepare("INSERT OR REPLACE INTO reglages (cle, valeur) VALUES ('structure', ?)").bind(STRUCTURE).run().catch(() => {});
   ready = true;
 };
 

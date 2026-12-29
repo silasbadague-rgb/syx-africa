@@ -954,7 +954,7 @@ async function actualiser(b, ...lectures) {
   if (b.disabled) return;
   const ic = b.querySelector('svg').outerHTML, dire = t => b.innerHTML = ic + t;
   b.disabled = true; b.classList.add('tourne'); dire('Actualisation…');
-  const [ok] = await Promise.all([Promise.all(lectures.map(f => Promise.resolve(f(true)).catch(() => false))).then(a => a.every(Boolean)), new Promise(z => setTimeout(z, 500))]);
+  const [ok] = await Promise.all([Promise.all(lectures.map(async f => { const lire = () => Promise.resolve(f(true)).catch(() => false); return await lire() || (await new Promise(z => setTimeout(z, 1500)), lire()); })).then(a => a.every(Boolean)), new Promise(z => setTimeout(z, 500))]);
   b.disabled = false; b.classList.remove('tourne');
   dire(ok ? `À jour à ${maintenant().toLocaleTimeString('fr-FR', {hour: '2-digit', minute: '2-digit', second: '2-digit'})}` : 'Échec, réessayer');
   clearTimeout(b._t); if (ok) b._t = setTimeout(() => dire('Actualiser'), 6000);
