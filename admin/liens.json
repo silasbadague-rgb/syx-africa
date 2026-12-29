@@ -1,7 +1,7 @@
 {
- "controle_le": "2026-12-29T06:07:04+00:00",
+ "controle_le": "2026-12-29T13:42:12+00:00",
  "total": 1383,
- "ok": 1206,
+ "ok": 1207,
  "rubriques": [
   {
    "nom": "Bourses",
@@ -21,7 +21,7 @@
   {
    "nom": "Écoles",
    "total": 780,
-   "a_reparer": 14
+   "a_reparer": 12
   },
   {
    "nom": "Formations",
@@ -82,20 +82,6 @@
     {
      "rubrique": "Écoles",
      "nom": "ENAM, École Nationale d'Administration et de Magistrature",
-     "ou": "Lien principal",
-     "date_limite": ""
-    }
-   ]
-  },
-  {
-   "url": "https://ensea.ed.ci/document-category/annales-concours/annales-ise/",
-   "etat": "mort",
-   "raison": "Page introuvable (erreur 404)",
-   "arrivee": "https://ensea.ed.ci/document-category/annales-concours/annales-ise/",
-   "fiches": [
-    {
-     "rubrique": "Écoles",
-     "nom": "ENSEA, École nationale supérieure de statistique et d'économie appliquée",
      "ou": "Lien principal",
      "date_limite": ""
     }
@@ -342,38 +328,6 @@
    ]
   },
   {
-   "url": "https://www.diplomatie.gouv.fr/IMG/pdf/CENTRAFRIQUE_22-8-12_cle05d819.pdf",
-   "etat": "deplace",
-   "raison": "La page n'existe plus : le lien renvoie à l'accueil du site",
-   "arrivee": "https://www.diplomatie.gouv.fr/fr",
-   "fiches": [
-    {
-     "rubrique": "Écoles",
-     "nom": "ENS, École normale supérieure de Bangui",
-     "ou": "Lien principal",
-     "date_limite": ""
-    },
-    {
-     "rubrique": "Écoles",
-     "nom": "ISDR, Institut supérieur de développement rural",
-     "ou": "Lien principal",
-     "date_limite": ""
-    },
-    {
-     "rubrique": "Écoles",
-     "nom": "IST, Institut supérieur de technologie",
-     "ou": "Lien principal",
-     "date_limite": ""
-    },
-    {
-     "rubrique": "Écoles",
-     "nom": "IUGE, Institut universitaire de gestion des entreprises",
-     "ou": "Lien principal",
-     "date_limite": ""
-    }
-   ]
-  },
-  {
    "url": "https://www.ohchr.org/en/special-procedures/sr-sale-of-children/third-youth-human-rights-challenge",
    "etat": "verifier",
    "raison": "Le site refuse le robot ou répond mal (erreur 403)",
@@ -582,34 +536,6 @@
    ]
   },
   {
-   "url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=10000486",
-   "etat": "verifier",
-   "raison": "Le site refuse le robot ou répond mal (erreur 403)",
-   "arrivee": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=10000486",
-   "fiches": [
-    {
-     "rubrique": "Bourses",
-     "nom": "DAAD In-Country/In-Region",
-     "ou": "Lien principal",
-     "date_limite": ""
-    }
-   ]
-  },
-  {
-   "url": "https://www.daad-ghana.org/en/2025/10/02/in-country-in-region-scholarship-programme-2026-27/",
-   "etat": "verifier",
-   "raison": "Le site refuse le robot ou répond mal (erreur 403)",
-   "arrivee": "https://www.daad-ghana.org/en/2025/10/02/in-country-in-region-scholarship-programme-2026-27/",
-   "fiches": [
-    {
-     "rubrique": "Bourses",
-     "nom": "DAAD In-Country/In-Region",
-     "ou": "Source des pays",
-     "date_limite": ""
-    }
-   ]
-  },
-  {
    "url": "https://www.campuschina.org/",
    "etat": "verifier",
    "raison": "Le site refuse le robot ou répond mal (erreur 412)",
@@ -633,40 +559,6 @@
      "rubrique": "Bourses",
      "nom": "Fulbright Foreign Student Program",
      "ou": "Lien principal",
-     "date_limite": ""
-    }
-   ]
-  },
-  {
-   "url": "https://daad.de/epos-info",
-   "etat": "verifier",
-   "raison": "Le site refuse le robot ou répond mal (erreur 403)",
-   "arrivee": "https://daad.de/epos-info",
-   "fiches": [
-    {
-     "rubrique": "Bourses",
-     "nom": "DAAD EPOS",
-     "ou": "Lien principal",
-     "date_limite": ""
-    }
-   ]
-  },
-  {
-   "url": "https://daad.de/en/the-daad/what-we-do/sustainable-development/funding-programmes/funding-programmes-for-students-a-z/leadership-for-africa/scholarship-west-and-central-africa",
-   "etat": "verifier",
-   "raison": "Le site refuse le robot ou répond mal (erreur 403)",
-   "arrivee": "https://daad.de/en/the-daad/what-we-do/sustainable-development/funding-programmes/funding-programmes-for-students-a-z/leadership-for-africa/scholarship-west-and-central-africa",
-   "fiches": [
-    {
-     "rubrique": "Bourses",
-     "nom": "DAAD Leadership for Africa",
-     "ou": "Lien principal",
-     "date_limite": ""
-    },
-    {
-     "rubrique": "Bourses",
-     "nom": "DAAD Leadership for Africa",
-     "ou": "Source des pays",
      "date_limite": ""
     }
    ]
@@ -824,34 +716,6 @@
    ]
   },
   {
-   "url": "https://cs.mak.ac.ug/funding/scholarships/2026/mastercard",
-   "etat": "verifier",
-   "raison": "Pas de réponse (TimeoutError)",
-   "arrivee": "https://cs.mak.ac.ug/funding/scholarships/2026/mastercard",
-   "fiches": [
-    {
-     "rubrique": "Bourses",
-     "nom": "Mastercard Foundation Scholars Program, Université Makerere",
-     "ou": "Lien principal",
-     "date_limite": ""
-    }
-   ]
-  },
-  {
-   "url": "https://climatecollaborative.mak.ac.ug/scholarships",
-   "etat": "verifier",
-   "raison": "Pas de réponse (TimeoutError)",
-   "arrivee": "https://climatecollaborative.mak.ac.ug/scholarships",
-   "fiches": [
-    {
-     "rubrique": "Bourses",
-     "nom": "Africa Climate Collaborative, Université Makerere",
-     "ou": "Lien principal",
-     "date_limite": ""
-    }
-   ]
-  },
-  {
    "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/funding/clarendon",
    "etat": "verifier",
    "raison": "Le site refuse le robot ou répond mal (erreur 403)",
@@ -970,6 +834,20 @@
    ]
   },
   {
+   "url": "https://www.airtel.africa/opportunities",
+   "etat": "verifier",
+   "raison": "Le site refuse le robot ou répond mal (erreur 403)",
+   "arrivee": "https://www.airtel.africa/opportunities",
+   "fiches": [
+    {
+     "rubrique": "Stages et emplois",
+     "nom": "Airtel Africa",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
    "url": "https://bank-of-africa.net/en/work-at-boa/",
    "etat": "verifier",
    "raison": "Pas de réponse (TimeoutError)",
@@ -1018,20 +896,6 @@
    ]
   },
   {
-   "url": "https://law.mak.ac.ug/pre-entry-examination-for-admission-to-the-bachelor-of-laws-for-2026-2027-ay/",
-   "etat": "verifier",
-   "raison": "Pas de réponse (TimeoutError)",
-   "arrivee": "https://law.mak.ac.ug/pre-entry-examination-for-admission-to-the-bachelor-of-laws-for-2026-2027-ay/",
-   "fiches": [
-    {
-     "rubrique": "Concours",
-     "nom": "Examen d'entrée en droit de l'Université Makerere (Ouganda)",
-     "ou": "Lien principal",
-     "date_limite": ""
-    }
-   ]
-  },
-  {
    "url": "https://www.arso-oran.org/ova_dep/continental-essay-competition/",
    "etat": "verifier",
    "raison": "Pas de réponse (SSLCertVerificationError)",
@@ -1047,20 +911,6 @@
      "rubrique": "Concours",
      "nom": "Concours continental d'essai de l'ARSO",
      "ou": "Communiqué",
-     "date_limite": ""
-    }
-   ]
-  },
-  {
-   "url": "https://www.univ-ndere.cm",
-   "etat": "verifier",
-   "raison": "Pas de réponse (gaierror)",
-   "arrivee": "https://www.univ-ndere.cm",
-   "fiches": [
-    {
-     "rubrique": "Écoles",
-     "nom": "UN, Université de Ngaoundéré",
-     "ou": "Lien principal",
      "date_limite": ""
     }
    ]
@@ -1108,6 +958,82 @@
     {
      "rubrique": "Écoles",
      "nom": "ISSEA, Institut Sous-régional de Statistique et d'Économie Appliquée",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://ensea.ed.ci/",
+   "etat": "verifier",
+   "raison": "Pas de réponse (TimeoutError)",
+   "arrivee": "https://ensea.ed.ci/",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "ENSEA, École nationale supérieure de statistique et d'économie appliquée",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://ensea.ed.ci/document-category/annales-concours/annales-ise/",
+   "etat": "verifier",
+   "raison": "Pas de réponse (TimeoutError)",
+   "arrivee": "https://ensea.ed.ci/document-category/annales-concours/annales-ise/",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "ENSEA, École nationale supérieure de statistique et d'économie appliquée",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://ensea.ed.ci/formation-initiale/comment-etre-admis/",
+   "etat": "verifier",
+   "raison": "Pas de réponse (TimeoutError)",
+   "arrivee": "https://ensea.ed.ci/formation-initiale/comment-etre-admis/",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "ENSEA, École nationale supérieure de statistique et d'économie appliquée",
+     "ou": "Page des admissions",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "ENSEA, École nationale supérieure de statistique et d'économie appliquée",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://ensea.ed.ci/formation-initiale/ise/",
+   "etat": "verifier",
+   "raison": "Pas de réponse (TimeoutError)",
+   "arrivee": "https://ensea.ed.ci/formation-initiale/ise/",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "ENSEA, École nationale supérieure de statistique et d'économie appliquée",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://ensea.ed.ci/formation-initiale/as/",
+   "etat": "verifier",
+   "raison": "Pas de réponse (TimeoutError)",
+   "arrivee": "https://ensea.ed.ci/formation-initiale/as/",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "ENSEA, École nationale supérieure de statistique et d'économie appliquée",
      "ou": "Lien principal",
      "date_limite": ""
     }
@@ -1968,20 +1894,6 @@
    ]
   },
   {
-   "url": "https://www.sua.ac.tz",
-   "etat": "verifier",
-   "raison": "Pas de réponse (gaierror)",
-   "arrivee": "https://www.sua.ac.tz",
-   "fiches": [
-    {
-     "rubrique": "Écoles",
-     "nom": "SUA, Sokoine University of Agriculture",
-     "ou": "Lien principal",
-     "date_limite": ""
-    }
-   ]
-  },
-  {
    "url": "https://aru.ac.tz",
    "etat": "verifier",
    "raison": "Pas de réponse (SSLCertVerificationError)",
@@ -2234,6 +2146,38 @@
    ]
   },
   {
+   "url": "https://www.diplomatie.gouv.fr/IMG/pdf/CENTRAFRIQUE_22-8-12_cle05d819.pdf",
+   "etat": "verifier",
+   "raison": "Pas de réponse (ConnectionRefusedError)",
+   "arrivee": "https://www.diplomatie.gouv.fr/IMG/pdf/CENTRAFRIQUE_22-8-12_cle05d819.pdf",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "ENS, École normale supérieure de Bangui",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "ISDR, Institut supérieur de développement rural",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "IST, Institut supérieur de technologie",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "IUGE, Institut universitaire de gestion des entreprises",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
    "url": "https://limkokwing.net/lesotho/academic/application_procedures",
    "etat": "verifier",
    "raison": "Le site refuse le robot ou répond mal (erreur 403)",
@@ -2430,6 +2374,20 @@
    ]
   },
   {
+   "url": "https://supinfo.sn",
+   "etat": "verifier",
+   "raison": "Pas de réponse (TimeoutError)",
+   "arrivee": "https://supinfo.sn",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "Sup'Info, École supérieure d'informatique",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
    "url": "https://concours.esp.sn",
    "etat": "verifier",
    "raison": "Pas de réponse (TimeoutError)",
@@ -2606,6 +2564,34 @@
     {
      "rubrique": "Agenda",
      "nom": "Journée portes ouvertes de l'Institut 2iE",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://www.camer.be/index.php/actualites/societe/cameroun-le-groupe-de-la-banque-mondiale-ouvre-ses-portes-au-palais-des-congres-de-yaounde",
+   "etat": "verifier",
+   "raison": "Pas de réponse (TimeoutError)",
+   "arrivee": "https://www.camer.be/index.php/actualites/societe/cameroun-le-groupe-de-la-banque-mondiale-ouvre-ses-portes-au-palais-des-congres-de-yaounde",
+   "fiches": [
+    {
+     "rubrique": "Agenda",
+     "nom": "Journées portes ouvertes du Groupe de la Banque mondiale à Yaoundé",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://linterview.tg/2026/04/16/enseignement-superieur-liai-en-journees-portes-ouvertes-pour-decouvrir-ses-formations/",
+   "etat": "verifier",
+   "raison": "Pas de réponse (TimeoutError)",
+   "arrivee": "https://linterview.tg/2026/04/16/enseignement-superieur-liai-en-journees-portes-ouvertes-pour-decouvrir-ses-formations/",
+   "fiches": [
+    {
+     "rubrique": "Agenda",
+     "nom": "Journées portes ouvertes de l'IAI-Togo",
      "ou": "Lien principal",
      "date_limite": ""
     }
@@ -2796,10 +2782,10 @@
    ]
   },
   {
-   "url": "https://www.auf.org/",
+   "url": "https://www.unesco.org/en/education",
    "etat": "verifier",
-   "raison": "Le site refuse le robot ou répond mal (erreur 403)",
-   "arrivee": "https://www.auf.org/",
+   "raison": "Pas de réponse (ConnectionResetError)",
+   "arrivee": "https://www.unesco.org/en/education",
    "fiches": [
     {
      "rubrique": "Filières",
@@ -2810,10 +2796,10 @@
    ]
   },
   {
-   "url": "https://unevoc.unesco.org/",
+   "url": "https://www.auf.org/",
    "etat": "verifier",
-   "raison": "Pas de réponse (ConnectionResetError)",
-   "arrivee": "https://unevoc.unesco.org/",
+   "raison": "Le site refuse le robot ou répond mal (erreur 403)",
+   "arrivee": "https://www.auf.org/",
    "fiches": [
     {
      "rubrique": "Filières",
