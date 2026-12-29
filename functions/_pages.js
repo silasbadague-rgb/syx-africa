@@ -84,7 +84,7 @@ export function fiches(rub, j) {
 }
 
 /* ---------- état d'une bourse ou d'un concours, calculé à partir des dates ---------- */
-const reste = (d, en) => { const n = jours(d); return n === 0 ? [en ? 'Last day' : 'Dernier jour', 'hot'] : [en ? `${n} day${n > 1 ? 's' : ''} left` : `Plus que ${n} jour${n > 1 ? 's' : ''}`, n <= 14 ? 'hot' : 'open']; };
+const reste = (d, en) => { const n = jours(d); return n === 0 ? [en ? 'Last day' : 'Dernier jour', 'hot'] : [en ? `${n} day${n > 1 ? 's' : ''} left` : `Plus que ${n}\u00a0jour${n > 1 ? 's' : ''}`, n <= 14 ? 'hot' : 'open']; };
 function etat(rub, x, en) {
   const t = auj(), dl = iso(x.date_limite), ouvre = iso(x.date_ouverture || x.ouverture), ep = iso(x.date_epreuves);
   if (rub === 'bourses') {
@@ -101,32 +101,59 @@ function etat(rub, x, en) {
 }
 
 /* ---------- mise en page ---------- */
-const CSS = `:root{--n:#102653;--l:#0b4a8f;--s:#5e564c;--r:#e2e6ee;--d:"Archivo","Arial Narrow",system-ui,sans-serif}
-*{box-sizing:border-box}body{margin:0;background:#F4F7FB;color:#141210;font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,"Noto Sans",sans-serif;overflow-wrap:break-word}
-a{color:var(--l);text-underline-offset:3px}:focus-visible{outline:3px solid var(--l);outline-offset:2px}
-.w{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}main>*{max-width:900px}
-h1,h2,h3{font-family:var(--d);font-stretch:85%;font-weight:800;line-height:1.12;letter-spacing:-.01em;margin:0}
-h1{font-size:clamp(30px,5vw,46px);text-wrap:balance}h2{font-size:26px;margin:38px 0 14px}h3{font-size:20px;line-height:1.25}
-header{background:var(--n);color:#fff}header .w{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:62px}
-.brand{display:flex;align-items:center;gap:9px;color:#fff;text-decoration:none;font:800 24px var(--d);font-stretch:90%}
-.lg{color:#fff;border:2px solid #fff;border-radius:8px;padding:8px 12px;font-weight:700;font-size:15px;text-decoration:none}
-nav.m{background:var(--n);border-top:1px solid rgba(255,255,255,.22)}nav.m .w{display:flex;overflow-x:auto;scrollbar-width:none}
-nav.m a{flex:none;color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:11px 10px 9px;border-bottom:3px solid transparent}nav.m a[aria-current]{border-color:#fff}
-.fil{font-size:14.5px;color:var(--s);padding:20px 0 12px}.dek{font-size:19px;color:var(--s);max-width:60ch;margin:12px 0 0}
-main.w{padding-bottom:56px}ul.li{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.li>li,.box{background:#fff;border:1px solid var(--r);border-radius:12px;padding:18px 20px}.li>li:target{border-color:var(--n);box-shadow:0 0 0 2px var(--n);scroll-margin-top:16px}.li p{margin:6px 0 0}.mu{color:var(--s);font-size:15px}
-.tg{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}.tg span{font-size:13.5px;font-weight:600;border-radius:999px;padding:3px 11px;background:#eaf0f8;color:var(--n)}
-.tg .hot{background:#fde8e0;color:#8f2b0a}.tg .open{background:#e0f2e6;color:#14562c}.tg .off{background:#edeae5;color:#554d43}
-dl{display:grid;grid-template-columns:minmax(120px,210px) 1fr;gap:0;margin:0}dt,dd{padding:11px 0;margin:0;border-top:1px solid var(--r)}dt{font-weight:700;padding-right:14px}dl>dt:first-child,dl>dt:first-child+dd{border:0}
-.bt{display:inline-block;background:var(--n);color:#fff;border:2px solid var(--n);border-radius:8px;padding:11px 18px;font-weight:700;text-decoration:none}.bt.g{background:#fff;color:var(--n)}
-.ac{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}.note{border-left:4px solid var(--n);background:#eaf0f8;padding:12px 16px;border-radius:0 10px 10px 0;margin:22px 0}.note p{margin:0}
-.cp{columns:2 300px;column-gap:32px;margin:0;padding-left:20px}.cp li{break-inside:avoid;margin:0 0 7px}
+/* Style « blocs de couleurs » choisi par silas : fond blanc, titres bleu nuit, chaque élément dans un bloc rose, jaune, vert, violet ou sable.
+   Les éléments dont la date est passée restent tous en sable (.off). */
+const CSS = `:root{--n:#102653;--i:#141210;--s:#4b4842;--r:#e6e8ed;--c1:#ffd3bf;--c2:#fde9ac;--c3:#d3ecd9;--c4:#e9dff7;--c5:#f3ebe0;--d:"Archivo","Arial Narrow",system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--i);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,"Noto Sans",sans-serif;overflow-wrap:break-word}
+a{color:var(--n);text-underline-offset:3px}:focus-visible{outline:3px solid var(--n);outline-offset:2px}
+.w{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+h1,h2,h3{font-family:var(--d);font-stretch:85%;font-weight:800;line-height:1.12;letter-spacing:-.01em;margin:0;color:var(--n)}
+h1{font-size:clamp(34px,5.4vw,60px);line-height:1.04;text-wrap:balance}h2{font-size:27px;margin:48px 0 16px}h3{font-size:22px;line-height:1.2}
+header .w{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--n);text-decoration:none;font:800 24px var(--d);font-stretch:90%}
+.lg{color:var(--n);border:1px solid #d5dae4;border-radius:10px;padding:8px 12px;font-weight:700;font-size:15px;text-decoration:none}
+nav.m{border-top:1px solid var(--r);border-bottom:1px solid var(--r)}nav.m .w{display:flex;overflow-x:auto;scrollbar-width:none}
+nav.m a{flex:none;color:#33405c;text-decoration:none;font-weight:600;font-size:15px;padding:11px 10px 9px;border-bottom:3px solid transparent}nav.m a[aria-current]{color:#8a5a00;border-color:#dda52b}
+.fil{font-size:14.5px;color:var(--s);padding:24px 0 14px;margin:0}.dek{font-size:19px;line-height:1.55;color:var(--s);max-width:60ch;margin:16px 0 0}main.w{padding-bottom:64px}
+.tt{text-align:center;padding-top:10px}.tt+.pa{margin-top:36px}.tt h1{max-width:20ch;margin:0 auto}.tt .dek{margin-left:auto;margin-right:auto}.tt .ac{justify-content:center}
+ul.li{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}ul.li.lg2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.li>li{border-radius:26px;padding:24px;display:flex;flex-direction:column;background:var(--c5)}.li>li:nth-child(5n+1){background:var(--c1)}.li>li:nth-child(5n+2){background:var(--c2)}.li>li:nth-child(5n+3){background:var(--c3)}.li>li:nth-child(5n+4){background:var(--c4)}.li.off>li{background:var(--c5)}
+.li>li:target{outline:3px solid var(--n);scroll-margin-top:20px}.li h3 a{text-decoration:none}.li h3 a:hover{text-decoration:underline}.li h3 a[target]::after{content:" ↗"}.li p{margin:8px 0 0}.mu{color:var(--s);font-size:15.5px}
+.lo{flex:none;width:58px;height:58px;border-radius:16px;background:#fff;padding:6px;object-fit:contain;margin-bottom:18px;color:var(--n)}span.lo{display:grid;place-items:center}span.lo svg{width:34px;height:34px}
+.li .da{margin-top:auto;padding-top:18px}.da b{display:block;font:800 28px/1.12 var(--d);font-stretch:85%;color:var(--n)}.da span{display:block;font-size:15.5px;margin-top:3px}.hot,.open{font-weight:700}.hot{color:#9c2f0b}.open{color:#14562c}.off span{color:var(--s)}
+.ht{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.pa,#ecoles section{border-radius:26px;padding:clamp(22px,3vw,36px);margin-top:16px;background:var(--c5)}.pa:nth-of-type(5n+1),#ecoles section:nth-of-type(5n+1){background:var(--c1)}.pa:nth-of-type(5n+2),#ecoles section:nth-of-type(5n+2){background:var(--c2)}.pa:nth-of-type(5n+3),#ecoles section:nth-of-type(5n+3){background:var(--c3)}.pa:nth-of-type(5n+4),#ecoles section:nth-of-type(5n+4){background:var(--c4)}.pa h2,#ecoles h2{margin:0 0 14px}.pa p{margin:0 0 14px;max-width:75ch}.pa>:last-child{margin-bottom:0}#ecoles h3{margin:22px 0 4px}#ecoles .mu{margin:0 0 12px}#ecoles li .mu{margin:0}#ecoles{margin-top:28px}
+dl{display:grid;grid-template-columns:minmax(120px,210px) 1fr;margin:0}dt,dd{padding:12px 0;margin:0;border-top:1px solid rgba(16,38,83,.14)}dt{font-weight:700;color:var(--n);padding-right:18px}dl>dt:first-child,dl>dt:first-child+dd{border:0}.pa p+dl>dt:first-child,.pa p+dl>dt:first-child+dd{border-top:1px solid rgba(16,38,83,.14)}.pa dl+p{margin-top:14px}
+.bt{display:inline-block;background:var(--n);color:#fff;border:2px solid var(--n);border-radius:14px;padding:11px 20px;font-weight:700;text-decoration:none}.bt.g{background:#fdeec6;color:var(--n);border-color:#fdeec6}
+.ac{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 0}.note{color:var(--s);margin:20px 0 0}.note p{margin:0}
+.fi{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:16px;align-items:start}.fi .bl{border-radius:26px;padding:clamp(22px,3vw,34px)}.fi .tx{background:var(--c1);align-self:stretch}.fi .tx h1{font-size:clamp(32px,4.6vw,50px)}.fi .tx p{margin:18px 0 0;font-size:20px;line-height:1.55;max-width:52ch}.fi .tx .lo{width:80px;height:80px;border-radius:20px;padding:9px;margin-bottom:22px}.cote{background:var(--c2)}.cote p{margin:0}.cote .j{font:800 31px/1.12 var(--d);font-stretch:85%;color:var(--n);margin:4px 0 6px}.cote .bt{display:block;text-align:center;margin:20px 0 4px}.cote .l{margin-top:12px}
+.tu{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:16px 0 0}.tu div{border-radius:26px;padding:22px 24px;background:var(--c3)}.tu div:nth-child(2){background:var(--c4)}.tu div:nth-child(3){background:var(--c5)}.tu span{display:block;font-size:15.5px;color:var(--s)}.tu b{display:block;font:800 22px/1.2 var(--d);font-stretch:85%;color:var(--n);margin-top:4px}
+.fa{border:1px solid var(--r);border-radius:26px;padding:12px clamp(20px,3vw,34px)}
+.ar{max-width:860px;margin:0 auto}.ar h1{font-size:clamp(32px,4.8vw,52px)}.tg{display:flex;flex-wrap:wrap;gap:2px 18px;margin:0 0 14px;font-size:15.5px;color:var(--s)}.ar .dek{color:var(--i);margin-bottom:28px}
+.cp{columns:2 300px;column-gap:32px;margin:0;padding:0;list-style:none}.cp li{break-inside:avoid;margin:0 0 8px}
 footer{background:var(--n);color:#dfe7f3;padding:30px 0;font-size:15px}footer a{color:#fff}footer p{margin:0 0 10px}
-[hidden]{display:none!important}.fz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:26px 0 0}.fz label{font-size:14.5px;font-weight:700;min-width:0}.fz .q{grid-column:1/-1}
-.fz input,.fz select{display:block;width:100%;min-height:46px;margin-top:4px;padding:9px 11px;font:400 16px/1.3 inherit;font-family:inherit;color:inherit;background:#fff;border:1px solid #8a94a6;border-radius:8px}
-.fz .r{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}.fz .r p{margin:0;font-weight:700}.fz .r .mu{font-weight:400;flex-basis:100%}.fz button{font:700 15px/1.3 inherit;font-family:inherit;color:var(--l);background:none;border:0;padding:10px 0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-@media(max-width:700px){.fz{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){dl{grid-template-columns:1fr}dt{padding-bottom:0}dd{border:0;padding-top:2px}.bt{width:100%;text-align:center}}`;
-const LOGO = '<svg width="32" height="32" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#fff"/><g transform="translate(22 22) scale(.56)"><path d="M6 94 78 22" stroke="#102653" stroke-width="17"/><path d="M58 6h36v36z" fill="#102653"/><path d="M6 6l88 88" stroke="#102653" stroke-width="17"/></g></svg>';
+[hidden]{display:none!important}.fz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:30px 0 0;background:var(--c5);border-radius:26px;padding:clamp(18px,3vw,30px);text-align:left}.fz label{font-size:14.5px;font-weight:700;color:var(--n);min-width:0}.fz .q{grid-column:1/-1}
+.fz input,.fz select{display:block;width:100%;min-height:48px;margin-top:4px;padding:9px 12px;font:400 16px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--i);background:#fff;border:1px solid #8b8579;border-radius:12px}
+.fz .r{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}.fz .r p{margin:0;font-weight:700}.fz .r .mu{font-weight:400;flex-basis:100%}.fz button{font:700 15px/1.3 system-ui,sans-serif;color:var(--n);background:none;border:0;padding:10px 0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+@media(max-width:960px){ul.li{grid-template-columns:repeat(2,minmax(0,1fr))}.fi{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.fz{grid-template-columns:repeat(2,minmax(0,1fr))}ul.li,ul.li.lg2{grid-template-columns:minmax(0,1fr);gap:12px}.li>li{padding:20px;border-radius:22px}.lo{margin-bottom:14px}.fi .tx p{font-size:18px}.fi .tx .lo{width:64px;height:64px;border-radius:18px;margin-bottom:16px}h2{margin-top:40px}}
+@media(max-width:560px){dl{grid-template-columns:1fr}dt{padding-bottom:0}dd{border:0!important;padding-top:2px}.ac .bt{width:100%;text-align:center}}`;
+const LOGO = '<svg width="34" height="34" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#102653"/><g transform="translate(24 24) scale(.52)"><path d="M6 94 78 22M6 6l88 88" stroke="#fff" stroke-width="17"/><path d="M58 6h36v36z" fill="#f0b430"/></g></svg>';
+
+/* Icône du bloc quand l'organisme n'a pas de logo */
+const TRAITS = {
+  toque: '<path d="M2 9l10-4.5L22 9l-10 4.5zM6.5 11v4.2c0 1.5 2.5 2.6 5.5 2.6s5.5-1.1 5.5-2.6V11M22 9v5.4"/>',
+  coeur: '<path d="M12 20S3.5 15 3.5 9A4.6 4.6 0 0 1 12 6.6 4.6 4.6 0 0 1 20.500 9C20.500 15 12 20 12 20z"/>',
+  livre: '<path d="M12 6.500C10 5 7 4.500 3.500 4.500v13.500c3.500 0 6.500.5 8.500 2 2-1.500 5-2 8.500-2V4.500C17 4.500 14 5 12 6.500zM12 6.500V20"/>',
+  palais: '<path d="M3.500 9.500 12 4.500l8.500 5zM5.500 9.500v8M10 9.500v8M14 9.500v8M18.500 9.500v8M3.500 19.500h17"/>',
+  bouclier: '<path d="M12 3.500l7.500 2.700v5.300c0 4.300-3 7.300-7.500 9-4.500-1.700-7.500-4.700-7.500-9V6.200z"/>',
+  coupe: '<path d="M7.500 4.500h9v5a4.500 4.500 0 0 1-9 0zM7.500 6H4.500c0 3 1 4.500 3.300 4.800M16.500 6h3c0 3-1 4.500-3.300 4.800M12 14v3.500M8.500 19.500h7"/>',
+  plume: '<path d="M4.500 19.500l1-4.200L16 4.800l3.200 3.200L8.700 18.500zM13.800 7l3.200 3.200"/>',
+  sac: '<path d="M3.500 8.500h17v10.500h-17zM8.500 8.500V6a1.500 1.500 0 0 1 1.500-1.500h4A1.500 1.500 0 0 1 15.500 6v2.500M3.500 13h17"/>',
+  feuille: '<path d="M5 19c0-9 5-14 15-14 0 10-5 14.500-12 13.500M5 19c1.500-4 4-7 8-9"/>'
+};
+const icone = k => `<span class="lo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${TRAITS[k]}</svg></span>`;
+const ICONE_CONCOURS = {ecole: 'toque', sante: 'coeur', enseignement: 'livre', admin: 'palais', defense: 'bouclier', prix: 'coupe', savoir: 'plume'};
 
 /* Compte la visite dans l'audience de l'espace fondateur, avec les mêmes règles que index.html (voir syxLog) :
    code du jour tiré au hasard, premier vrai geste, et rien du tout si le visiteur ou le fondateur l'a refusé.
@@ -148,21 +175,22 @@ async function image(env, origin, cle) {
   return SITE + '/img/' + cle + '.jpg';
 }
 
-function page({en, parts, rub, titre, desc, fil, corps, img, donnees = [], absente, reseaux = []}) {
+function page({en, parts, rub, titre, desc, fil, corps, tete, img, donnees = [], absente, reseaux = []}) {
   const ici = chemin(en, ...parts), fr = SITE + chemin(false, ...parts), ang = SITE + chemin(true, ...parts), T = a => a[+en];
   const pistes = [[en ? 'Home' : 'Accueil', '/' + (en ? '?lang=en' : '')], ...fil];
   const ld = absente ? [] : [{'@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: pistes.map(([n, u], i) => ({'@type': 'ListItem', position: i + 1, name: n, item: SITE + u}))}, ...donnees];
+  const ariane = `<p class="fil">${pistes.map(([n, u], i) => i === pistes.length - 1 ? esc(n) : `<a href="${esc(u)}">${esc(n)}</a> › `).join('')}</p>`;
   return `<!DOCTYPE html>
 <html lang="${en ? 'en' : 'fr'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(titre)}</title><meta name="description" content="${esc(desc)}">${absente ? '' : `
 <link rel="canonical" href="${esc(SITE + ici)}"><link rel="alternate" hreflang="fr" href="${esc(fr)}"><link rel="alternate" hreflang="en" href="${esc(ang)}"><link rel="alternate" hreflang="x-default" href="${esc(fr)}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="SYX Africa"><meta property="og:title" content="${esc(titre)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${esc(SITE + ici)}"><meta property="og:image" content="${esc(img)}"><meta property="og:locale" content="${en ? 'en_GB' : 'fr_FR'}"><meta name="twitter:card" content="summary_large_image">`}
-<meta name="theme-color" content="#102653"><link rel="icon" href="/logo-syx-africa.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff"><link rel="icon" href="/logo-syx-africa.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@85..90,700..800&display=swap" media="print" onload="this.media='all'">
 <style>${CSS}</style>${ld.map(o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`).join('')}</head><body>
 <header><div class="w"><a class="brand" href="/${en ? '?lang=en' : ''}">${LOGO}<span>SYX Africa</span></a><a class="lg" href="${esc(chemin(!en, ...parts))}" hreflang="${en ? 'fr' : 'en'}" lang="${en ? 'fr' : 'en'}">${en ? 'Français' : 'English'}</a></div></header>
 <nav class="m" aria-label="${en ? 'Sections' : 'Rubriques'}"><div class="w">${Object.keys(RUB).map(k => `<a href="${chemin(en, k)}"${k === rub ? ' aria-current="page"' : ''}>${esc(T(RUB[k].nom))}</a>`).join('')}</div></nav>
-<main class="w"><p class="fil">${pistes.map(([n, u], i) => i === pistes.length - 1 ? esc(n) : `<a href="${esc(u)}">${esc(n)}</a> › `).join('')}</p>
+<main class="w">${tete ? `<div class="tt"><div>${ariane}${tete}</div></div>` : ariane}
 ${corps}</main>
 <footer><div class="w"><p>${en ? 'SYX Africa lists scholarships, schools, jobs and courses for young Africans. All the information is free, with the link to its source.' : 'SYX Africa réunit bourses, écoles, emplois et formations pour les jeunes d’Afrique. Toutes les informations sont gratuites, avec le lien vers leur source.'}</p><p><a href="${app(en, 'alertes')}">${en ? 'Get alerts' : 'Recevoir les alertes'}</a> · <a href="${chemin(en, APROPOS)}">${en ? 'About' : 'À propos'}</a> · <a href="${chemin(en, PLAN)}">${en ? 'Site map' : 'Plan du site'}</a> · <a href="${app(en, 'contact')}">Contact</a></p>${reseaux.length ? `<p>${en ? 'Follow us:' : 'Suivez-nous :'} ${reseaux.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${n}</a>`).join(' · ')}</p>` : ''}</div></footer>
 ${absente ? '' : compteur(parts[0] === APROPOS ? 'apropos' : parts[0], en)}</body></html>`;
@@ -172,21 +200,30 @@ ${absente ? '' : compteur(parts[0] === APROPOS ? 'apropos' : parts[0], en)}</bod
 const etiquettes = l => { l = l.filter(t => t && t[0]); return l.length ? `<div class="tg">${l.map(([t, c]) => `<span${c ? ` class="${c}"` : ''}>${esc(t)}</span>`).join('')}</div>` : ''; };
 /* Repère d'un élément dans la page de sa rubrique : l'espace fondateur (lienFiche, admin/index.html) y mène quand l'élément n'a pas d'adresse à lui. */
 const ancre = x => slugOf(x.nom_fr || x.titre_fr).slice(0, 50) + '-' + slugOf(String(x.lien || x.date_limite || '').slice(-28));
-const ligne = ({titre, url, sous, texte, tags = [], ext, id}) => `<li${id ? ` id="${id}"` : ''}><h3>${url ? `<a href="${esc(url)}"${ext ? ' target="_blank" rel="noopener"' : ''}>${esc(titre)}</a>` : esc(titre)}</h3>${sous ? `<p class="mu">${esc(sous)}</p>` : ''}${texte ? `<p>${esc(texte)}</p>` : ''}${etiquettes(tags)}</li>`;
-const bloc = (h, l) => l.length ? `<h2>${esc(h)} (${l.length})</h2><ul class="li">${l.join('')}</ul>` : '';
+/* La date en bas d'un bloc. `q` : {d: date, avant: mot lu par les lecteurs d'écran (affiché si `vu`), l: état, c: couleur}, ou {t: texte} sans date.
+   L'année n'est écrite que si la date est à plus de six mois. */
+const jourMois = (d, en) => { const x = fmt(d, en); return Math.abs(jours(d)) < 180 ? x.replace(/ \d{4}$/, '') : x; };
+const pied = (q, en) => `<p class="da">${q.d ? `${q.avant ? `<span${q.vu ? '' : ' class="ht"'}>${esc(q.vu ? q.avant.replace(/ ?:$/, '') : q.avant)}</span>` : ''}<time datetime="${q.d}"><b>${esc(jourMois(q.d, en))}</b></time>` : `<b>${esc(q.t || '')}</b>`}${q.l ? `<span${q.c ? ` class="${q.c}"` : ''}>${esc(q.l)}</span>` : ''}</p>`;
+const logoDe = (x, eager) => /^\/img\/[\w./-]+$/.test(x.logo || '') ? `<img class="lo" src="${esc(x.logo)}" alt="" width="64" height="64"${eager ? '' : ' loading="lazy"'}>` : '';
+const ligne = ({titre, url, sous, texte, ext, id, q, logo, en}) => `<li${id ? ` id="${id}"` : ''}>${logo || ''}<h3>${url ? `<a href="${esc(url)}"${ext ? ' target="_blank" rel="noopener"' : ''}>${esc(titre)}</a>` : esc(titre)}</h3>${sous ? `<p class="mu">${esc(sous)}</p>` : ''}${texte ? `<p>${esc(texte)}</p>` : ''}${q ? pied(q, en) : ''}</li>`;
+/* Date limite d'une offre dans la colonne de gauche */
+const echeance = (x, en) => iso(x.date_limite) ? {d: iso(x.date_limite), avant: en ? 'Deadline:' : 'Date limite :', ...(([l, c]) => ({l, c}))(reste(iso(x.date_limite), en))} : {t: x.en_continu ? (en ? 'Open all year' : 'Toute l’année') : (en ? 'No date given' : 'Date non précisée')};
+/* `forme` : « lg2 » pour les blocs avec un texte (deux par ligne), « off » pour les dates passées. */
+const bloc = (h, l, forme) => l.length ? `<h2>${esc(h)} (${l.length})</h2><ul class="li${forme ? ' ' + forme : ''}">${l.join('')}</ul>` : '';
 const faits = l => `<dl>${l.filter(([, v]) => v).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`;
 /* Voies d'un concours, une par une, avec les épreuves et leurs coefficients */
-const voies = (V, en) => Array.isArray(V) ? V.map(v => `<h2>${esc(v.n[+en])}</h2><div class="box">${faits([...v.r.map(l => [l[+en], l[+en + 2]]), ...(v.ep || []).map(e => [e[+en], [e[2], e[3] ? `coefficient ${e[3]}` : ''].filter(Boolean).join(', ')]), [en ? 'Note' : 'Attention', v.no && v.no[+en]]])}</div>`).join('') : '';
+const voies = (V, en) => Array.isArray(V) ? V.map(v => `<h2>${esc(v.n[+en])}</h2><div class="fa">${faits([...v.r.map(l => [l[+en], l[+en + 2]]), ...(v.ep || []).map(e => [e[+en], [e[2], e[3] ? `coefficient ${e[3]}` : ''].filter(Boolean).join(', ')]), [en ? 'Note' : 'Attention', v.no && v.no[+en]]])}</div>`).join('') : '';
 const nomDe = (x, en) => (en && x.nom_en) || x.nom_fr || x.nom;
 const limite = (x, en) => iso(x.date_limite) ? (en ? 'Deadline: ' : 'Date limite : ') + fmt(iso(x.date_limite), en) : '';
 
 /* ---------- listes des rubriques ---------- */
 const RANG = {ouvert: 0, avenir: 1, clos: 3, periode: 2, passe: 4};
 const trier = (rub, l, en) => l.map(o => ({...o, e: etat(rub, o.x, en)})).sort((a, b) => RANG[a.e.k] - RANG[b.e.k] || (a.e.k === 'ouvert' || a.e.k === 'avenir' ? parDate(iso(a.x.date_limite) || '9', iso(b.x.date_limite) || '9') : 0));
-const resume = (rub, o, en) => ligne({titre: nomDe(o.x, en), url: chemin(en, rub, o.slug),
-  sous: rub === 'bourses' ? champ(o.x, 'destination', en) : [(TYPES_CONCOURS[o.x.type] || TYPES_CONCOURS.prix)[+en], ...pays(o.x.pays, en)].join(' · '),
-  texte: cut(champ(o.x, 'texte', en), 170),
-  tags: [[o.e.l, o.e.c], [o.e.k === 'ouvert' || o.e.k === 'avenir' ? limite(o.x, en) : ''], ...(rub === 'bourses' ? (o.x.niveaux || []).map(n => [(NIVEAUX[n] || [n, n])[+en]]) : [])]});
+const resume = (rub, o, en) => { const vif = o.e.k === 'ouvert' || o.e.k === 'avenir', dl = iso(o.x.date_limite), d = vif && (dl || iso(o.x.date_epreuves)), B = rub === 'bourses', niv = B ? (o.x.niveaux || []).map(n => (NIVEAUX[n] || [n, n])[+en]).join(', ') : '';
+  return ligne({en, titre: nomDe(o.x, en), url: chemin(en, rub, o.slug), logo: logoDe(o.x) || icone(B ? 'toque' : ICONE_CONCOURS[o.x.type] || 'coupe'),
+    sous: (B ? [champ(o.x, 'destination', en), niv] : [(TYPES_CONCOURS[o.x.type] || TYPES_CONCOURS.prix)[+en], ...pays(o.x.pays, en)]).filter(Boolean).join(' · '),
+    texte: d ? '' : cut(champ(o.x, 'periode', en), 110),
+    q: d ? {d, avant: dl ? (en ? 'Deadline:' : 'Date limite :') : (en ? 'Exams:' : 'Épreuves :'), l: o.e.l, c: o.e.c, vu: o.e.k === 'avenir'} : null}); };
 
 /* ---------- filtres de la page Écoles ----------
    La liste entière reste dans la page, pour Google et pour un téléphone sans JavaScript. Le script ne fait que masquer
@@ -241,21 +278,21 @@ filtre()})()</script>`;
 const LISTES = {
   bourses(d, en) {
     const l = trier('bourses', fiches('bourses', d[0]), en), g = (...k) => l.filter(o => k.includes(o.e.k)).map(o => resume('bourses', o, en));
-    return bloc(en ? 'Open or opening soon' : 'Ouvertes ou bientôt ouvertes', g('ouvert', 'avenir')) + bloc(en ? 'Next call to prepare for' : 'Prochain appel à préparer', g('periode')) + bloc(en ? 'Closed for now' : 'Appels clos pour le moment', g('clos'));
+    return bloc(en ? 'Open or opening soon' : 'Ouvertes ou bientôt ouvertes', g('ouvert', 'avenir')) + bloc(en ? 'Next call to prepare for' : 'Prochain appel à préparer', g('periode')) + bloc(en ? 'Closed for now' : 'Appels clos pour le moment', g('clos'), 'off');
   },
   concours(d, en) {
     const l = trier('concours', fiches('concours', d[0]), en), g = (...k) => l.filter(o => k.includes(o.e.k)).map(o => resume('concours', o, en));
     return bloc(en ? 'Open or opening soon' : 'Ouverts ou bientôt ouverts', g('ouvert', 'avenir')) + bloc(en ? 'No date published yet' : 'Sans date publiée', g('periode'))
-      + bloc(en ? 'Registration closed, exams to come' : 'Inscriptions closes, épreuves à venir', g('clos')) + bloc(en ? 'Date passed: prepare for the next session' : 'Date passée : préparer la prochaine session', g('passe'));
+      + bloc(en ? 'Registration closed, exams to come' : 'Inscriptions closes, épreuves à venir', g('clos')) + bloc(en ? 'Date passed: prepare for the next session' : 'Date passée : préparer la prochaine session', g('passe'), 'off');
   },
   emplois(d, en) {
     const t = auj(), l = liste(d[0]).filter(x => !iso(x.date_limite) || iso(x.date_limite) >= t).sort((a, b) => parDate(iso(a.date_limite) || '9', iso(b.date_limite) || '9'));
-    return bloc(en ? 'Current offers' : 'Offres en cours', l.map(x => ligne({id: ancre(x), titre: nomDe(x, en), url: lien(x.lien), ext: 1, sous: [x.organisme, ...pays(x.pays, en)].filter(Boolean).join(' · '), texte: cut(champ(x, 'conditions', en), 260), tags: [[(TYPES_OFFRES[x.type] || TYPES_OFFRES.emploi)[+en]], [limite(x, en) || (x.en_continu ? (en ? 'Open all year' : 'Candidatures en continu') : ''), 'open']]})))
-      + bloc(en ? 'Where to look' : 'Où chercher', liste(d[1]).map(x => ligne({titre: nomDe(x, en), url: lien(x.lien), ext: 1, sous: champ(x, 'categorie', en), texte: champ(x, 'texte', en)})));
+    return bloc(en ? 'Current offers' : 'Offres en cours', l.map(x => ligne({id: ancre(x), titre: nomDe(x, en), url: lien(x.lien), ext: 1, sous: [(TYPES_OFFRES[x.type] || TYPES_OFFRES.emploi)[+en], x.organisme, ...pays(x.pays, en)].filter(Boolean).join(' · '), texte: cut(champ(x, 'conditions', en), 260), en, logo: icone(x.type === 'emploi' || !x.type ? 'sac' : 'toque'), q: echeance(x, en)})), 'lg2')
+      + bloc(en ? 'Where to look' : 'Où chercher', liste(d[1]).map(x => ligne({titre: nomDe(x, en), url: lien(x.lien), ext: 1, sous: champ(x, 'categorie', en), texte: champ(x, 'texte', en)})), 'lg2');
   },
   formations(d, en) {
     const g = new Map(); for (const x of liste(d[0])) { const c = champ(x, 'categorie', en); g.set(c, [...(g.get(c) || []), x]); }
-    return [...g].map(([c, l]) => bloc(c, l.map(x => ligne({titre: nomDe(x, en), url: lien(x.lien), ext: 1, texte: champ(x, 'texte', en), tags: [[x.langues], [champ(x, 'niveau', en)]]})))).join('');
+    return [...g].map(([c, l]) => bloc(c, l.map(x => ligne({titre: nomDe(x, en), url: lien(x.lien), ext: 1, sous: [x.langues, champ(x, 'niveau', en)].filter(Boolean).join(' · '), texte: champ(x, 'texte', en)})), 'lg2')).join('');
   },
   ecoles(d, en) {
     const P = d[1] || {}, g = {};
@@ -271,23 +308,23 @@ const LISTES = {
   filieres(d, en) {
     const E = d[1].filieres || {};
     return (d[0].filieres || []).map(f => { const x = {...f, ...(en ? E[f.id] : {})};
-      return `<h2>${esc(x.nom)}</h2><div class="box"><p style="margin-top:0">${esc(x.acc)}</p>${faits([[en ? 'Who it suits' : 'Pour qui', x.pour], [en ? 'What you need' : 'Quel bac', x.bac], [en ? 'Paths' : 'Parcours', (x.sous || []).map(s => s.n).filter(Boolean).join(', ')]])}<p style="margin-bottom:0"><a href="${app(en, 'filiere-' + encodeURIComponent(f.id))}">${en ? 'Jobs, pay and limits of this field' : 'Métiers, salaires et limites de cette filière'}</a></p></div>`; }).join('');
+      return `<section class="pa"><h2>${esc(x.nom)}</h2><p>${esc(x.acc)}</p>${faits([[en ? 'Who it suits' : 'Pour qui', x.pour], [en ? 'What you need' : 'Quel bac', x.bac], [en ? 'Paths' : 'Parcours', (x.sous || []).map(s => s.n).filter(Boolean).join(', ')]])}<p><a href="${app(en, 'filiere-' + encodeURIComponent(f.id))}">${en ? 'Jobs, pay and limits of this field' : 'Métiers, salaires et limites de cette filière'}</a></p></section>`; }).join('');
   },
   agriculture(d, en) {
     const t = auj(), fini = x => iso(x.date_limite) && iso(x.date_limite) < t, tri = (a, b) => parDate(iso(a.date_limite) || '9', iso(b.date_limite) || '9');
-    const l = x => ligne({titre: nomDe(x, en), url: lien(x.lien), ext: 1, sous: [x.organisme, ...pays(x.pays, en)].filter(Boolean).join(' · '), texte: champ(x, 'conditions', en), tags: [[(TYPES_AGRI[x.type] || TYPES_AGRI.formation)[+en]], fini(x) ? [en ? 'Date passed' : 'Date déjà passée', 'off'] : [limite(x, en) || (x.en_continu ? (en ? 'Open all year' : 'Candidatures en continu') : ''), 'open']]});
+    const l = x => ligne({titre: nomDe(x, en), url: lien(x.lien), ext: 1, sous: [(TYPES_AGRI[x.type] || TYPES_AGRI.formation)[+en], x.organisme, ...pays(x.pays, en)].filter(Boolean).join(' · '), texte: champ(x, 'conditions', en), en, q: fini(x) ? {t: en ? 'Date passed' : 'Date déjà passée', l: limite(x, en)} : echeance(x, en), logo: icone(x.type === 'bourse' || x.type === 'formation' ? 'toque' : x.type === 'concours' ? 'coupe' : 'feuille')});
     const L = liste(d[0]);
-    return bloc(en ? 'Opportunities to seize' : 'Opportunités à saisir', L.filter(x => !fini(x)).sort(tri).map(l)) + bloc(en ? 'Prepare for the next edition' : 'À préparer pour la prochaine édition', L.filter(x => fini(x) && x.recurrent).map(l));
+    return bloc(en ? 'Opportunities to seize' : 'Opportunités à saisir', L.filter(x => !fini(x)).sort(tri).map(l), 'lg2') + bloc(en ? 'Prepare for the next edition' : 'À préparer pour la prochaine édition', L.filter(x => fini(x) && x.recurrent).map(l), 'lg2 off');
   },
   agenda(d, en) {
     const t = auj(), an = +t.slice(0, 4);
     const quand = x => { if (iso(x.date)) return iso(x.date); if (!/^\d\d-\d\d$/.test(x.jour || '')) return ''; const c = an + '-' + x.jour; return c >= t ? c : (an + 1) + '-' + x.jour; };
     const l = liste(d[0]).map(x => ({x, d: quand(x)})).filter(o => o.d && (iso(o.x.date_fin) || o.d) >= t).sort((a, b) => parDate(a.d, b.d));
-    return bloc(en ? 'Coming up' : 'À venir', l.map(({x, d: j}) => ligne({titre: nomDe(x, en), url: lien(x.lien), ext: 1, sous: [x.lieu, PAYS[x.pays] && PAYS[x.pays][+en]].filter(Boolean).join(' · '), texte: champ(x, 'texte', en), tags: [[fmt(j, en) + (iso(x.date_fin) && iso(x.date_fin) !== j ? (en ? ' to ' : ' au ') + fmt(iso(x.date_fin), en) : ''), 'open']]})));
+    return bloc(en ? 'Coming up' : 'À venir', l.map(({x, d: j}) => ligne({titre: nomDe(x, en), url: lien(x.lien), ext: 1, sous: [x.lieu, PAYS[x.pays] && PAYS[x.pays][+en]].filter(Boolean).join(' · '), texte: champ(x, 'texte', en), en, q: {d: j, l: iso(x.date_fin) && iso(x.date_fin) !== j ? (en ? 'to ' : 'au ') + fmt(iso(x.date_fin), en) : ''}})), 'lg2');
   },
   actualites(d, en) {
     const t = auj(); // les 50 derniers articles, et les plus anciens dont la date limite n'est pas passée
-    return bloc(en ? 'Latest articles' : 'Derniers articles', liste(d[0]).slice().sort((a, b) => parDate(b.date_iso || '', a.date_iso || '')).filter((x, i) => i < 50 || iso(x.date_limite) >= t).map(x => ligne({id: ancre(x), titre: champ(x, 'titre', en), url: lien(x.lien), ext: 1, sous: [champ(x, 'date', en), champ(x, 'secteur', en), x.source].filter(Boolean).join(' · '), texte: champ(x, 'texte', en)})));
+    return bloc(en ? 'Latest articles' : 'Derniers articles', liste(d[0]).slice().sort((a, b) => parDate(b.date_iso || '', a.date_iso || '')).filter((x, i) => i < 50 || iso(x.date_limite) >= t).map(x => ligne({id: ancre(x), titre: champ(x, 'titre', en), url: lien(x.lien), ext: 1, sous: [champ(x, 'date', en), champ(x, 'secteur', en), x.source].filter(Boolean).join(' · '), texte: champ(x, 'texte', en)})), 'lg2');
   }
 };
 
@@ -315,17 +352,22 @@ function fiche(rub, o, toutes, en) {
   const dates = lien(B ? x.lien_date_limite : x.lien_communique), l2 = lien(x.lien2);
   const commun = p => B ? (p.x.niveaux || []).filter(n => (x.niveaux || []).includes(n)).length + ((p.x.domaines || []).some(k => k !== '*' && (x.domaines || []).includes(k)) ? 2 : 0)
     : (p.x.type === x.type ? 2 : 0) + ((p.x.pays || []).some(c => (x.pays || []).includes(c)) ? 3 : 0);
-  const proches = trier(rub, toutes.filter(p => p.slug !== o.slug), en).map(p => ({p, n: commun(p)})).filter(q => q.n).sort((a, b) => b.n - a.n).slice(0, 5).map(q => resume(rub, q.p, en));
+  const proches = trier(rub, toutes.filter(p => p.slug !== o.slug), en).map(p => ({p, n: commun(p)})).filter(q => q.n).sort((a, b) => b.n - a.n).slice(0, 6).map(q => resume(rub, q.p, en));
   const avis = !vivant && e.k !== 'periode' ? (en ? 'The dates shown are those of the last session. Wait for the new official notice before preparing your file.' : 'Les dates indiquées sont celles de la dernière session. Attendez le nouvel avis officiel avant de préparer votre dossier.')
     : (en ? 'Conditions and dates can change. Always read the official call before applying.' : 'Les conditions et les dates peuvent changer. Lisez toujours l’appel officiel avant de postuler.');
+  // Les trois premières lignes courtes deviennent des blocs de couleur, le reste va dans le tableau.
+  const pleins = table.filter(([, v]) => v), tuiles = pleins.slice(0, 3).filter(([, v]) => v.length <= 60), reste2 = pleins.filter(l => !tuiles.includes(l));
+  // L'encart : la date à retenir quand il y en a une à venir, sinon l'état de l'appel et la période habituelle.
+  const cle = vivant ? dl || iso(x.date_epreuves) : '', verifier = B && x.pays_a_verifier ? `<p>${en ? 'Country conditions to check' : 'Conditions de pays à vérifier'}</p>` : '', per = champ(x, 'periode', en);
+  const quand = (cle ? `<p>${dl ? (en ? 'Deadline' : 'Date limite') : (en ? 'Exams' : 'Épreuves')}</p><p class="j">${esc(fmt(cle, en))}</p><p class="${e.c}">${esc(e.l)}${x.date_a_confirmer ? (en ? ' (to confirm)' : ' (à confirmer)') : ''}</p>`
+    : `<p class="j" style="margin-top:0">${esc(e.l || (en ? 'No date published yet' : 'Pas encore de date publiée'))}</p>${per ? `<p>${esc(per)}</p>` : ''}`) + verifier;
   const partage = 'https://wa.me/?text=' + encodeURIComponent(nom + '\n' + SITE + chemin(en, rub, o.slug));
   const titre = nom + (vivant && dl && nom.length < 45 ? (en ? ': deadline ' : ' : date limite ') + fmt(dl, en) : nom.length < 45 ? (en ? ': conditions and dates' : ' : conditions et dates') : '') + ' · SYX Africa';
-  return {titre, desc: cut((vivant && dl ? limite(x, en) + '. ' : '') + texte, 158), corps: `<h1>${esc(nom)}</h1>${etiquettes([[e.l, e.c], [B && x.pays_a_verifier ? (en ? 'Country conditions to check' : 'Conditions de pays à vérifier') : '', 'off']])}
-<p class="dek">${esc(texte)}</p>
-<div class="ac">${off ? `<a class="bt" href="${esc(off)}" target="_blank" rel="noopener">${PRESSE.test(off) ? (en ? 'See the source page' : 'Voir la page source') : (en ? 'See the official page' : 'Voir la page officielle')} ↗</a>` : ''}<a class="bt g" href="${app(en, rub + '/' + o.slug)}">${en ? 'Save and track on SYX Africa' : 'Enregistrer et suivre sur SYX Africa'}</a><a class="bt g" href="${esc(partage)}" target="_blank" rel="noopener">${en ? 'Share on WhatsApp' : 'Partager sur WhatsApp'}</a></div>
-<h2>${en ? 'Key facts' : 'L’essentiel'}</h2><div class="box">${faits(table)}</div>${voies(!B && x.fiche && x.fiche.voies, en)}
-${dates || l2 ? `<p>${[dates && `<a href="${esc(dates)}" target="_blank" rel="noopener">${en ? 'Source of the dates' : 'Source des dates'}</a>`, l2 && `<a href="${esc(l2)}" target="_blank" rel="noopener">${esc(champ(x, 'lien2_texte', en) || (en ? 'Useful link' : 'Lien utile'))}</a>`].filter(Boolean).join(' · ')}</p>` : ''}
-<div class="note"><p>${avis}</p></div>
+  return {titre, desc: cut((vivant && dl ? limite(x, en) + '. ' : '') + texte, 158), corps: `<div class="fi"><div class="bl tx">${logoDe(x, 1)}<h1>${esc(nom)}</h1><p>${esc(texte)}</p></div>
+<aside class="bl cote" aria-label="${en ? 'Deadline and links' : 'Date limite et liens'}">${quand}${off ? `<a class="bt" href="${esc(off)}" target="_blank" rel="noopener">${PRESSE.test(off) ? (en ? 'See the source page' : 'Voir la page source') : (en ? 'See the official page' : 'Voir la page officielle')} ↗</a>` : ''}<p class="l"><a href="${app(en, rub + '/' + o.slug)}">${en ? 'Save and track on SYX Africa' : 'Enregistrer et suivre sur SYX Africa'}</a></p><p class="l"><a href="${esc(partage)}" target="_blank" rel="noopener">${en ? 'Share on WhatsApp' : 'Partager sur WhatsApp'}</a></p></aside></div>
+${tuiles.length ? `<div class="tu">${tuiles.map(([k, v]) => `<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}</div>` : ''}
+${reste2.length ? `<h2>${en ? 'Key facts' : 'L’essentiel'}</h2><div class="fa">${faits(reste2)}</div>` : ''}${voies(!B && x.fiche && x.fiche.voies, en)}
+<div class="note"><p>${avis}${dates || l2 ? ' ' + [dates && `<a href="${esc(dates)}" target="_blank" rel="noopener">${en ? 'Source of the dates' : 'Source des dates'}</a>`, l2 && `<a href="${esc(l2)}" target="_blank" rel="noopener">${esc(champ(x, 'lien2_texte', en) || (en ? 'Useful link' : 'Lien utile'))}</a>`].filter(Boolean).join(' · ') : ''}</p></div>
 ${proches.length ? `<h2>${B ? (en ? 'Similar scholarships' : 'Bourses proches') : (en ? 'Similar competitions' : 'Concours proches')}</h2><ul class="li">${proches.join('')}</ul>` : ''}
 <p style="margin-top:24px"><a href="${chemin(en, rub)}">${B ? (en ? 'See all scholarships' : 'Voir toutes les bourses') : (en ? 'See all competitions' : 'Voir tous les concours')}</a></p>`};
 }
@@ -335,10 +377,10 @@ const actus = j => { const vus = new Set(); return liste(j).filter(x => x && x.t
 function article(o, en) {
   const x = o.x, titre = champ(x, 'titre', en), txt = champ(x, 'texte', en), src = lien(x.lien), dl = iso(x.date_limite);
   const partage = 'https://wa.me/?text=' + encodeURIComponent(titre + '\n' + SITE + chemin(en, 'actualites', o.slug));
-  return {titre: titre + ' · SYX Africa', desc: cut(txt, 190), corps: `<h1>${esc(titre)}</h1>${etiquettes([[champ(x, 'date', en)], [champ(x, 'secteur', en)], [dl && limite(x, en), dl && dl < auj() ? 'off' : 'open']])}
-<p class="dek">${esc(txt)}</p>${(x.dossier || []).map(d => `<h2>${esc(champ(d, 'titre', en))}</h2><p>${esc(champ(d, 'texte', en))}</p>`).join('')}
+  return {titre: titre + ' · SYX Africa', desc: cut(txt, 190), corps: `<article class="ar">${etiquettes([[champ(x, 'date', en)], [champ(x, 'secteur', en)], [dl && limite(x, en), dl && dl < auj() ? '' : 'open']])}<h1>${esc(titre)}</h1>
+<p class="dek">${esc(txt)}</p>${(x.dossier || []).map(d => `<section class="pa"><h2>${esc(champ(d, 'titre', en))}</h2><p>${esc(champ(d, 'texte', en))}</p></section>`).join('')}
 <div class="ac">${src ? `<a class="bt" href="${esc(src)}" target="_blank" rel="noopener">${en ? 'Read the source' : 'Lire la source'}${x.source ? (en ? ': ' : ' : ') + esc(x.source) : ''} ↗</a>` : ''}<a class="bt g" href="${esc(partage)}" target="_blank" rel="noopener">${en ? 'Share on WhatsApp' : 'Partager sur WhatsApp'}</a></div>
-<p style="margin-top:24px"><a href="${chemin(en, 'actualites')}">${en ? 'See all news' : 'Voir toutes les actualités'}</a></p>`};
+<p style="margin-top:24px"><a href="${chemin(en, 'actualites')}">${en ? 'See all news' : 'Voir toutes les actualités'}</a></p></article>`};
 }
 
 /* ---------- à propos : la mission et le fondateur ----------
@@ -359,7 +401,8 @@ const CSS_FD = `main>.fd-h,main>.fd-b,main>.fd-c{max-width:none}
 .fd-b p{margin:0 0 18px;font-size:18px;line-height:1.65;max-width:62ch}.fd-b p:last-child{margin:0}.fd-b p:first-child{font-size:21px;line-height:1.5;font-weight:500}
 .fd-q{background:var(--n);color:#fff;border-radius:24px;padding:clamp(28px,4.5vw,60px)}.fd-q h2{color:#f0b430}
 @media(max-width:860px){.fd-h,.fd-b,.fd-c ol{grid-template-columns:1fr}.fd-c{padding-left:4.5vw;padding-right:4.5vw}.fd-c li{padding:0 0 28px 40px}.fd-c li:last-child{padding-bottom:0}.fd-c li::before{top:9px;bottom:-9px;left:9px;right:auto;width:4px;height:auto}.fd-c .on::before{bottom:0;background:linear-gradient(#f0b430 55%,rgba(240,180,48,0))}.fd-g{order:-1}.fd-b p{font-size:17px}.fd-b p:first-child{font-size:19px}}
-@media(min-width:861px){.fd-b:not(.fd-q){--p:clamp(28px,4.5vw,60px);padding-left:0;padding-right:var(--p);grid-template-columns:calc((100% - var(--p) - 48px)/3 + var(--p)) minmax(0,1fr)}}`;
+.fd-c{padding-left:0!important;padding-right:0!important}.fd-c ol{gap:16px;margin-top:22px}.fd-c li{border-radius:26px;padding:24px!important;background:var(--c2)}.fd-c li:nth-child(2){background:var(--c3)}.fd-c li:nth-child(3){background:var(--c4)}.fd-c li::before,.fd-c li::after{display:none}.fd-c li b{background:#fff}
+.fd-b{border-radius:26px;padding:clamp(24px,4vw,48px);margin-top:16px}.fd-c+.fd-b{margin-top:44px;background:var(--c5)}.fd-q{background:var(--c2);color:var(--i)}.fd-q h2{color:var(--n)}.fd-q+.fd-b{background:var(--c1)}.fd-b+.ac{margin-top:32px}`;
 /* Mosaïque de l'accueil autour du portrait. La photo est une vraie image, pour que Google puisse la lire.
    Pour la changer : garder les mêmes noms de fichiers dans img/ (carré, 900 et 480 pixels, plus le JPEG) et l'image de partage. */
 const PORTRAIT = '/img/silas-badague-yingmon', PARTAGE_FD = '/img/partage-fondateur.jpg';
@@ -426,10 +469,10 @@ async function rendre({request, env}, parts, en) {
   }
   if (rub === PLAN && parts.length === 1) {
     const bs = fiches('bourses', await lire(env, origin, 'bourses')), cs = fiches('concours', await lire(env, origin, 'concours'));
-    const col = (k, l) => `<h2>${esc(T(RUB[k].nom))} (${l.length})</h2><ul class="cp">${l.map(o => `<li><a href="${chemin(en, k, o.slug)}">${esc(nomDe(o.x, en))}</a></li>`).join('')}</ul>`;
+    const col = (k, l) => `<section class="pa"><h2>${esc(T(RUB[k].nom))} (${l.length})</h2><ul class="cp">${l.map(o => `<li><a href="${chemin(en, k, o.slug)}">${esc(nomDe(o.x, en))}</a></li>`).join('')}</ul></section>`;
     const nom = en ? 'Site map' : 'Plan du site';
     return reponse(request, pg({en, parts, titre: nom + ' · SYX Africa', desc: en ? 'All the sections, scholarships and competitions on SYX Africa.' : 'Toutes les rubriques, les bourses et les concours de SYX Africa.', img: await image(env, origin, 'partage'), fil: [[nom, chemin(en, PLAN)]],
-      corps: `<h1>${nom}</h1><h2>${en ? 'Sections' : 'Rubriques'}</h2><ul class="cp">${Object.keys(RUB).map(k => `<li><a href="${chemin(en, k)}">${esc(T(RUB[k].nom))}</a></li>`).join('')}<li><a href="${chemin(en, APROPOS)}">${en ? 'About' : 'À propos'}</a></li></ul>${col('bourses', bs)}${col('concours', cs)}`}), 200);
+      corps: `<h1 style="margin-bottom:28px">${nom}</h1><section class="pa"><h2>${en ? 'Sections' : 'Rubriques'}</h2><ul class="cp">${Object.keys(RUB).map(k => `<li><a href="${chemin(en, k)}">${esc(T(RUB[k].nom))}</a></li>`).join('')}<li><a href="${chemin(en, APROPOS)}">${en ? 'About' : 'À propos'}</a></li></ul></section>${col('bourses', bs)}${col('concours', cs)}`}), 200);
   }
   if (!R || parts.length > 2 || (parts.length === 2 && !R.fiches && rub !== 'actualites')) return absente();
 
@@ -449,7 +492,7 @@ async function rendre({request, env}, parts, en) {
   // Écoles : les filtres sont dans la page, ils passent avant les boutons.
   const boutons = `<div class="ac"><a class="bt" href="${app(en, rub)}">${rub === 'ecoles' ? (en ? 'See the full profiles' : 'Voir les fiches complètes') : en ? 'Search and filter on SYX Africa' : 'Chercher et filtrer sur SYX Africa'}</a><a class="bt g" href="${app(en, 'alertes')}">${en ? 'Get alerts' : 'Recevoir les alertes'}</a></div>`;
   return reponse(request, pg({en, parts, rub, img, donnees, titre: T(R.h1) + ' · SYX Africa', desc: cut(T(R.dek), 158), fil: [piste],
-    corps: `<h1>${esc(T(R.h1))}</h1><p class="dek">${esc(T(R.dek))}${rub === 'ecoles' ? ` <a href="${app(en, rub)}">${en ? 'See the full profiles' : 'Voir les fiches complètes'}</a>` : ''}</p>${rub === 'ecoles' ? '' : boutons}${LISTES[rub](d, en)}${rub === 'ecoles' ? boutons : ''}`}), 200);
+    tete: `<h1>${esc(T(R.h1))}</h1><p class="dek">${esc(T(R.dek))}${rub === 'ecoles' ? ` <a href="${app(en, rub)}">${en ? 'See the full profiles' : 'Voir les fiches complètes'}</a>` : ''}</p>${rub === 'ecoles' ? '' : boutons}`, corps: `${LISTES[rub](d, en)}${rub === 'ecoles' ? boutons : ''}`}), 200);
 }
 
 /* Gestionnaire commun : functions/<rubrique>/[[path]].js et functions/en/[[path]].js l'utilisent. */
