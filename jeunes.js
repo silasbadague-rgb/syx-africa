@@ -90,7 +90,7 @@ body.lite .syx-tem figcaption img.ph{display:none}
       ${hosted ? `<p style="font-size:13px;margin:6px 0 0"><button type="button" class="syx-sig-b" data-sig>${L('Signaler cette offre (arnaque, argent demandé, lien cassé…)', 'Report this offer (scam, money requested, broken link…)')}</button></p>
       <form class="syx-sig hide" novalidate><label>${L('Que se passe-t-il ?', 'What is wrong?')}<select name="motif">${[['arnaque', 'Arnaque ou faux recruteur', 'Scam or fake recruiter'], ['argent', 'On me demande de l’argent', 'I am asked for money'], ['lien', 'Lien cassé ou faux', 'Broken or fake link'], ['expiree', 'Offre expirée', 'Expired offer'], ['erreur', 'Information fausse', 'Wrong information'], ['autre', 'Autre', 'Other']].map(([v, f, e]) => `<option value="${v}">${L(f, e)}</option>`).join('')}</select></label>
         <label>${L('Détails (facultatif)', 'Details (optional)')}<textarea name="detail" maxlength="1500" rows="3"></textarea></label>
-        <label>${L('Votre e-mail ou WhatsApp, si vous voulez une réponse (facultatif)', 'Your e-mail or WhatsApp, if you want an answer (optional)')}<input name="contact" maxlength="120"></label>
+        <label>${L('Votre e-mail ou WhatsApp, si nous avons une question (facultatif)', 'Your e-mail or WhatsApp, in case we have a question (optional)')}<input name="contact" maxlength="120"></label>
         <input name="site" class="syx-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button class="btn" type="submit">${L('Envoyer le signalement', 'Send the report')}</button><p class="syx-sig-m" role="status"></p></form>` : ''}</div>`;
     const sf = d.querySelector('.syx-sig');
