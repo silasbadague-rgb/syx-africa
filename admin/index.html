@@ -667,7 +667,8 @@ html.dark .nav a.on{background:#18243d}
    <div id="err"></div>
 
    <section class="blk" id="chiffres">
-    <div class="sh"><div><h2><span class="dot"></span>Le site en un coup d'œil</h2><p>Ce que les visiteurs trouvent aujourd'hui sur SYX Africa.</p></div></div>
+    <div class="sh"><div><h2><span class="dot"></span>Le site en un coup d'œil</h2><p>Ce que les visiteurs trouvent aujourd'hui sur SYX Africa.</p></div><button class="btn line" type="button" id="actualiser"><svg class="i"><use href="#i-clock"/></svg>Actualiser</button></div>
+    <p class="muted sm" id="actualise-le" role="status" style="margin:-6px 0 12px"></p>
     <div class="kpis" id="kpis"><div class="load">Chargement…</div></div>
    </section>
 
@@ -710,6 +711,12 @@ html.dark .nav a.on{background:#18243d}
    <section class="blk" id="actus">
     <div class="sh"><div><h2><span class="dot"></span>Actualités à partager</h2><p>Toutes les actualités publiées, de la plus récente à la plus ancienne. Cliquez sur un titre pour la lire sur le site. « Partager » prépare le texte, le lien et l'image, avec la source citée.</p></div></div>
     <div id="actus-l"><div class="card load">Chargement…</div></div>
+   </section>
+
+   <section class="blk" id="avalider">
+    <div class="sh"><div><h2><span class="dot"></span>À valider</h2><p>Chaque matin, un robot gratuit cherche des actualités, des offres et des bourses dans toute l'Afrique. Il ne vérifie pas et ne traduit pas : rien ne paraît sur le site sans votre clic.</p></div><button class="btn line" type="button" id="avalider-go"><svg class="i"><use href="#i-clock"/></svg>Chercher maintenant</button></div>
+    <p class="muted sm" id="avalider-dit" role="status" style="margin:-6px 0 12px"></p>
+    <div id="avalider-l"><div class="card load">Chargement…</div></div>
    </section>
 
    <section class="blk" id="verifier">
@@ -887,7 +894,7 @@ const TABS = [
     ['sponsors', 'Contrats des sponsors', 'revenus', 'Les sponsors publiés et la date de fin de leur contrat.']]],
   ['partenaires', 'Partenaires', 'i-brief', [['partenaires', '', 'partenaires']]],
   ['contenus', 'Contenus du site', 'i-files', [
-    ['contenus', 'Mes contenus', 'contenus'], ['echeances', 'Échéances à venir', 'echeances'], ['actus', 'Actualités à partager', 'actus'],
+    ['contenus', 'Mes contenus', 'contenus'], ['avalider', 'À valider', 'avalider'], ['echeances', 'Échéances à venir', 'echeances'], ['actus', 'Actualités à partager', 'actus'],
     ['verifier', 'À vérifier', 'verifier'], ['repartition', 'Répartition', 'repartition']]],
   ['enquete', 'Enquête étudiants', 'i-chart', [
     ['enquete', 'Vue d\'ensemble', 'enquete', 'Les réponses au questionnaire « Du bac aux études supérieures », en direct. Partagez le lien dans les groupes WhatsApp.'],
@@ -1023,6 +1030,13 @@ let CONTENUS = {}; // dernière lecture réussie, gardée si une relecture écho
 const lireContenus = () => Promise.all(FILES.map(f => fetch(`../data/${f}.json`, {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).catch(() => null)))
   .then(rs => { const D = {}; FILES.forEach((f, i) => D[f] = rs[i] || CONTENUS[f] || null); CONTENUS = D; render(D); });
 lireContenus();
+/* « Actualiser » : relit tout de suite les contenus publiés, les membres et la liste du robot, sans recharger la page */
+$('#actualiser').onclick = async () => {
+  const b = $('#actualiser'), dit = $('#actualise-le'); b.disabled = true; dit.textContent = 'Lecture en cours…';
+  try { await Promise.all([lireContenus(), window.NOUVEAUTES && NOUVEAUTES(), getKey() && loadMem(true)]); dit.textContent = 'Chiffres relus à ' + new Date().toLocaleTimeString('fr-FR', {hour: '2-digit', minute: '2-digit', second: '2-digit'}) + '.'; }
+  catch (e) { dit.textContent = 'La lecture a échoué. Vérifiez votre connexion, puis réessayez.'; }
+  b.disabled = false;
+};
 
 /* Page restée ouverte : à minuit (heure de Douala), la date change toute seule et les échéances sont recalculées.
    Même chose au retour sur une page mise en veille par le téléphone. */
@@ -1794,7 +1808,7 @@ function dl(name, rows) {
 
 /* ===== Pilotage : votre journée, croissance, revenus, partenaires, journal et alertes ===== */
 let PIL = null, SPONS = null, PREMF = null;
-const CONT = {urgent: 0, wk: 0, ready: false};
+const CONT = {nouv: null, urgent: 0, wk: 0, ready: false};
 const DARK = () => document.documentElement.classList.contains('dark');
 /* Couleurs fixes par source (palette validée pour les daltoniens), jamais réattribuées selon le rang */
 const SRC = {premium: ['Abonnements Premium', '#257de0', '#338ced'], sponsor: ['Sponsors', '#f47230', '#e76624'], don: ['Dons', '#00b894', '#00a888'],
@@ -1908,6 +1922,7 @@ function drawJour() {
     ['premium', 'i-coin', pre, 'préinscription Premium à confirmer', 'préinscriptions Premium à confirmer'],
     ['partenaires', 'i-msg', rel, 'partenaire à contacter ou relancer', 'partenaires à contacter ou relancer'],
     ['sponsors', 'i-cal', fins, 'contrat sponsor finit sous 30 jours', 'contrats sponsors finissent sous 30 jours'],
+    ['avalider', 'i-star', CONT.nouv, 'nouveauté du robot à valider', 'nouveautés du robot à valider'],
     ['echeances', 'i-clock', CONT.ready ? CONT.wk : null, 'date limite cette semaine', 'dates limites cette semaine'],
     ['verifier', 'i-alert', CONT.ready ? CONT.urgent : null, 'point du site à corriger', 'points du site à corriger']
   ];
@@ -2358,5 +2373,6 @@ drawBlocs(); drawN();
 addEventListener('storage', e => { if (e.key === KT) drawT(); if (e.key === KN2) { drawN(); if (!$('#blocs').contains(document.activeElement)) drawBlocs(); } });
 </script>
 <script src="visuels.js"></script>
+<script src="nouveautes.js"></script>
 </body>
 </html>
