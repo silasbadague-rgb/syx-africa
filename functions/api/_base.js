@@ -87,6 +87,11 @@ const SCHEMA = [
     id INTEGER PRIMARY KEY AUTOINCREMENT, compte_id INTEGER NOT NULL, genre TEXT NOT NULL, statut TEXT NOT NULL, par TEXT NOT NULL,
     donnees TEXT NOT NULL, reponse TEXT, cree_le INTEGER NOT NULL, maj INTEGER NOT NULL, decide_le INTEGER)`,
   'CREATE INDEX IF NOT EXISTS consultants_compte ON consultants (compte_id, genre)',
+  // Bureau de chaque membre de l'équipe : tâches, notes, rapports et cahiers des charges (voir equipe/_bureau.js)
+  `CREATE TABLE IF NOT EXISTS bureau (
+    id INTEGER PRIMARY KEY AUTOINCREMENT, compte_id INTEGER NOT NULL, genre TEXT NOT NULL, statut TEXT NOT NULL, par TEXT NOT NULL,
+    donnees TEXT NOT NULL, reponse TEXT, cree_le INTEGER NOT NULL, maj INTEGER NOT NULL, decide_le INTEGER)`,
+  'CREATE INDEX IF NOT EXISTS bureau_compte ON bureau (compte_id, genre)',
   // Offres signalées par les visiteurs (arnaque, argent demandé, lien cassé, offre expirée, erreur)
   `CREATE TABLE IF NOT EXISTS signalements (
     id INTEGER PRIMARY KEY AUTOINCREMENT, page TEXT, titre TEXT NOT NULL, lien TEXT, motif TEXT NOT NULL, detail TEXT, contact TEXT,
@@ -280,6 +285,7 @@ export const effacerTraces = async (DB, c) => {
   for (const [sql, ...v] of [
     ['DELETE FROM espace_donnees WHERE compte_id = ?', c.id],
     ['DELETE FROM consultants WHERE compte_id = ?', c.id],
+    ['DELETE FROM bureau WHERE compte_id = ?', c.id],
     ["DELETE FROM alertes WHERE canal = 'email' AND contact = ?", email],
     ['DELETE FROM alertes WHERE compte_id = ?1 OR (confirme = 0 AND demandeur = ?1)', c.id],
     ['DELETE FROM premium_envois WHERE premium_id IN (SELECT id FROM premium WHERE lower(email) = ?)', email],

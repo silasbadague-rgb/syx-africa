@@ -7,6 +7,7 @@
 //  attestation_equipe  délivrer l'attestation de fonction d'un membre de l'équipe (poste, dates) ou l'annuler
 //  equipe        donner, modifier ou retirer un accès à des rubriques
 //  consultant    confier une mission à un consultant, lui répondre, lui proposer un rendez-vous (voir equipe/_consultant.js)
+//  bureau        confier une tâche ou un cahier des charges à un membre, répondre à ses rapports (voir equipe/_bureau.js)
 //  proposition   publier ou refuser une proposition de modification
 //  signalement   clore un signalement d'offre (traité : l'offre a été corrigée ou retirée ; classé : sans suite)
 //  avis_site     publier l'avis d'un visiteur dans les témoignages (seulement avec son accord), le garder sans le publier, ou l'effacer
@@ -17,6 +18,7 @@ import {ensureOrg} from '../organisation/_org.js';
 import {json, ensure, adminCheck, readBody, now, clean, randCode, sendMail, rubriques, CORRECTIONS, canPublish, publishChange, applyProposal, logJ, POSTES, siteUrl, salut, nomComplet, cleanLong, cleanItem, missingFields, effacerTraces, ficheEcole, MAX_CONSULTANTS} from '../_base.js';
 import {lettre} from '../_mail.js';
 import {actionFondateur} from '../equipe/_consultant.js';
+import {bureauFondateur} from '../equipe/_bureau.js';
 
 // Rubriques où le fondateur peut publier une opportunité proposée par un visiteur
 const RUB_OPP = ['bourses', 'offres', 'concours', 'formations', 'evenements'];
@@ -264,6 +266,7 @@ export async function onRequestPost({request, env}) {
       return json({ok: true});
     }
     case 'consultant': return actionFondateur({env, b, compte, ecrire, J});
+    case 'bureau': return bureauFondateur({env, b, compte, ecrire, J});
     case 'proposition': {
       const p = await DB.prepare('SELECT * FROM propositions WHERE id = ?').bind(b.id).first();
       if (!p || p.statut !== 'en_attente') return json({erreur: 'introuvable'}, 404);

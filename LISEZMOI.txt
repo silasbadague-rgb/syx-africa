@@ -237,3 +237,9 @@ Sécurité : règles à garder
   Les en-têtes de sécurité sont dans _headers (fichiers du site) et functions/_securite.js (pages fabriquées) : garder les mêmes valeurs dans les deux. Si une page doit un jour lire un autre site, ajouter son adresse à « connect-src » dans les deux fichiers, sinon le navigateur bloque l'appel.
   Les bibliothèques PDF sont dans lib/ avec leur numéro de version, et l'éditeur de /admin/contenus est figé avec une empreinte : ne pas les remplacer par une adresse extérieure sans version.
   Réglages facultatifs dans Cloudflare : AI_MAX_TOTAL (questions à l'assistant par jour pour tout le site, 500 par défaut) et VOICE_MAX_TOTAL (dictées par jour, 500 par défaut).
+
+ESPACE DE TRAVAIL DE L'ÉQUIPE (/espace, rubriques Tâches, Notes, Rapports, Cahier des charges)
+Ouvert à toute personne qui a un poste ou des tâches. Le code : espace/bureau.js et bureau.css (écrans), espace/document.js (couverture, PDF, Word),
+functions/api/equipe/bureau.js et _bureau.js (enregistrement), admin/bureau.js (« Membres et équipe » > « Rapports et tâches »).
+Vous y lisez les rapports et les cahiers des charges envoyés, et vous confiez des tâches. Les notes, les brouillons et les tâches personnelles n'y sont pas montrés.
+Tout est dans la table « bureau », comprise dans la sauvegarde. Les polices du PDF (lib/archivo-titre.ttf, inter-texte.ttf, inter-gras.ttf) sont Archivo et Inter, licence SIL Open Font 1.1.
