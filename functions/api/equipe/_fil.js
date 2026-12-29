@@ -48,6 +48,7 @@ export const peutLire = async (DB, moi, droits, f) => {
   if (f.cible === 'fil') return post(f.cible_id);
   if (f.cible === 'rep') { const r = await DB.prepare('SELECT cible, cible_id FROM fil_reponses WHERE id = ?').bind(f.cible_id).first(); return !!r && (r.cible === 'fil' ? post(r.cible_id) : !!await bureauPartage(DB, moi, droits, r.cible_id)); }
   // Un message privé : ses deux personnes, et le fondateur seulement si l'une d'elles le lui a signalé
+  if (f.cible === 'commun') return F || !!droits.equipe; // « Annuaire et documents » : toute l'équipe
   if (f.cible === 'courrier') { const m = await DB.prepare('SELECT de, a, signale FROM courrier WHERE id = ?').bind(f.cible_id).first(); return !!m && (m.de === id || m.a === id || (F && !!m.signale)); }
   return false;
 };
@@ -223,9 +224,10 @@ export const actionFil = async ({env, moi, droits, b, prevenir}) => {
         DB.prepare("SELECT * FROM equipe_commun WHERE genre = 'document' ORDER BY maj DESC LIMIT 300"),
         DB.prepare('SELECT * FROM equipe_fiches'),
         DB.prepare('SELECT e.*, c.prenom, c.nom, c.email, c.pays AS cpays, (SELECT jeton FROM photos WHERE compte_id = c.id) AS ph FROM equipe e JOIN comptes c ON c.id = e.compte_id ORDER BY c.prenom')]);
+      const FD = await fichiersDe(DB, 'commun', dc.results.map(z => z.id));
       const fiches = Object.fromEntries(fi.results.map(z => [z.compte_id, lire(z).donnees])), mienne = F ? null : fiches[moi.id] || {};
       const dit = F || !!await DB.prepare("SELECT 1 FROM fil WHERE groupe = 'equipe' AND compte_id = ? LIMIT 1").bind(moi.id).first();
-      return ok({anime: animeEquipe, a_publie: dit, dates, engagements, fiche: mienne, evenements: ev, documents: dc.results.map(lire).map(z => ({id: z.id, ...z.donnees, maj: z.maj})),
+      return ok({anime: animeEquipe, a_publie: dit, dates, engagements, fiche: mienne, evenements: ev, documents: dc.results.map(lire).map(z => ({id: z.id, ...z.donnees, maj: z.maj, fichiers: FD[z.id] || []})),
         membres: eq.results.filter(deLEquipe).map(z => { const f = fiches[z.compte_id] || {}; return {id: z.compte_id, ph: z.ph, nom: [z.prenom, z.nom].filter(Boolean).join(' '), poste: POSTES[z.poste] ? z.poste : null, depuis: z.ajoute_le, pays: z.cpays, moi: z.compte_id === moi.id, bio: f.bio, langues: f.langues, savoirs: f.savoirs, whatsapp: f.whatsapp, email: f.montre_email || F ? z.email : null}; })});
     }
     case 'fiche': {
@@ -257,11 +259,15 @@ export const actionFil = async ({env, moi, droits, b, prevenir}) => {
     case 'document': {
       if (!animeEquipe) return non('acces', 403);
       const x = b.id ? await DB.prepare("SELECT * FROM equipe_commun WHERE id = ? AND genre = 'document'").bind(b.id).first() : null; if (b.id && !x) return non('introuvable', 404);
-      if (b.suppr === true) { if (x) await DB.prepare('DELETE FROM equipe_commun WHERE id = ?').bind(x.id).run(); return ok(); }
+      if (b.suppr === true) { if (x) await DB.batch([...effaceFichiers(DB, "cible = 'commun' AND cible_id = ?", x.id), DB.prepare('DELETE FROM equipe_commun WHERE id = ?').bind(x.id)]); return ok(); }
       const lien = lienSur(clean(b.lien, 600)), d = {titre: clean(b.titre, 160), rayon: parmi(b.rayon, ['guide', 'modele', 'image', 'autre']), detail: cleanLong(b.detail, 400), texte: cleanLong(b.texte, 20000), lien: lien.startsWith('#') ? '' : lien};
-      if (!d.titre || (!d.lien && !d.texte)) return non('champs');
+      const docs = await aJoindre(DB, moi.id, b.fichiers); if (!docs) return non('fichiers');
+      const oter = (Array.isArray(b.oter) ? b.oter : []).filter(Number.isInteger), restent = x ? ((await fichiersDe(DB, 'commun', [x.id]))[x.id] || []).filter(f => !oter.includes(f.id)).length : 0;
+      if (!d.titre || (!d.lien && !d.texte && !docs.length && !restent)) return non('champs');
+      if (x) for (const f of oter.slice(0, 20)) await DB.batch(effaceFichiers(DB, "cible = 'commun' AND cible_id = ? AND id = ?", x.id, f));
+      if (x) await joindre(DB, docs, 'commun', x.id);
       if (x) await DB.prepare('UPDATE equipe_commun SET donnees = ?, maj = ? WHERE id = ?').bind(JSON.stringify(d), t, x.id).run();
-      else await DB.prepare("INSERT INTO equipe_commun (genre, compte_id, donnees, cree_le, maj) VALUES ('document', ?, ?, ?, ?)").bind(moi.id, JSON.stringify(d), t, t).run();
+      else { const n = await DB.prepare("INSERT INTO equipe_commun (genre, compte_id, donnees, cree_le, maj) VALUES ('document', ?, ?, ?, ?) RETURNING id").bind(moi.id, JSON.stringify(d), t, t).first(); await joindre(DB, docs, 'commun', n.id); }
       return ok();
     }
 

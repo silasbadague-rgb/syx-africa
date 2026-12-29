@@ -24,11 +24,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       'Coordinating the Ambassador programme: reviewing applications, following up declared actions and the ranking.'],
     moderation: ['Vérification des offres envoyées par les organisations et de celles signalées par les visiteurs, détection des annonces frauduleuses pour protéger les jeunes.',
       'Checking offers sent by organisations and those reported by visitors, and spotting fraudulent listings to protect young people.'],
+    messages: ['Réponse aux messages envoyés depuis la page Contact de la plateforme et orientation des jeunes vers les bonnes informations.',
+      'Answering messages sent from the platform\u2019s Contact page and pointing young people to the right information.'],
     consultant: ['Conseil sur le développement de la plateforme : analyses, recommandations, relecture des propositions et réalisation des missions confiées par le fondateur.',
       'Advising on the development of the platform: analyses, recommendations, review of proposals and completion of assignments entrusted by the founder.'],
     '': ['Mise à jour et vérification des contenus de la plateforme.', 'Updating and checking the platform\u2019s content.']
   };
-  const POSTE_EN = {communication: 'Communications officer', contenus: 'Content manager', community: 'Community manager', partenariats: 'Partnerships manager', ambassadeurs: 'Ambassador coordinator', moderation: 'Offer moderator', consultant: 'Consultant'};
+  const POSTE_EN = {communication: 'Communications officer', contenus: 'Content manager', community: 'Community manager', partenariats: 'Partnerships manager', ambassadeurs: 'Ambassador coordinator', moderation: 'Offer moderator', messages: 'Message replies', consultant: 'Consultant'};
   const ENG = {benevole: ['à titre bénévole', 'as a volunteer', 'Bénévolat', 'Volunteer'], stage: ['dans le cadre d\u2019un stage', 'as an intern', 'Stage', 'Internship'], autre: ['', '', '', '']};
 
   const day = (d, en) => { const t = new Date(String(d || '').slice(0, 10) + 'T12:00:00'); if (isNaN(t)) return ''; const s = t.toLocaleDateString(en ? 'en-GB' : 'fr-FR', {day: 'numeric', month: 'long', year: 'numeric'}); return (!en && t.getDate() === 1 ? s.replace(/^1 /, '1er ') : s).replace(/ /g, '\u00a0'); };
@@ -36,7 +38,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   const qr = (txt, size, col) => { try { const q = qrcode(0, 'M'); q.addData(txt); q.make(); const n = q.getModuleCount(); let p = ''; for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (q.isDark(r, k)) p += `M${k} ${r}h1v1h-1z`; return `<svg width="${size}" height="${size}" viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges" aria-hidden="true"><path fill="${col}" d="${p}"/></svg>`; } catch (e) { return ''; } };
   const missionsOf = (a, en) => { const d = MISSIONS[a.poste] || MISSIONS['']; const m = String(a.missions || '').trim(); return m && m !== d[0] ? m : d[en ? 1 : 0]; };
   const posteOf = (a, en) => (en && POSTE_EN[a.poste] && (!a.poste_label || a.poste_label === POSTE_FR[a.poste])) ? POSTE_EN[a.poste] : (a.poste_label || '');
-  const POSTE_FR = {communication: 'Chargé de communication', contenus: 'Responsable contenus', community: 'Community manager', partenariats: 'Responsable partenariats', ambassadeurs: 'Coordinateur des ambassadeurs', moderation: 'Modérateur des offres', consultant: 'Consultant'};
+  const POSTE_FR = {communication: 'Chargé de communication', contenus: 'Responsable contenus', community: 'Community manager', partenariats: 'Responsable partenariats', ambassadeurs: 'Coordinateur des ambassadeurs', moderation: 'Modérateur des offres', messages: 'Réponses aux messages', consultant: 'Consultant'};
 
   let uid = 0;
   const frame = u => { let el = '', ch = ''; const ring = (X, Y) => { ch += `M${X - 9.5} ${Y}a9.5 9.5 0 1 0 19 0a9.5 9.5 0 1 0-19 0`; };

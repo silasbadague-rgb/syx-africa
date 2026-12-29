@@ -174,7 +174,7 @@ export const notify = async (env, kind, subject, text) => {
 };
 
 let ready = false;
-const AJOUTS = ['ALTER TABLE equipe ADD COLUMN poste TEXT', 'ALTER TABLE equipe ADD COLUMN pays TEXT', 'ALTER TABLE equipe ADD COLUMN taches TEXT', 'ALTER TABLE cartes_equipe ADD COLUMN nationalite TEXT', 'ALTER TABLE visiteurs ADD COLUMN derniere_vue INTEGER', 'ALTER TABLE comptes ADD COLUMN civilite TEXT', "INSERT OR IGNORE INTO engagements (compte_id, quoi, v, le) SELECT compte_id, 'equipe', engage_v, engage_le FROM equipe_fiches WHERE engage_v IS NOT NULL AND engage_le IS NOT NULL"];
+const AJOUTS = ['ALTER TABLE equipe ADD COLUMN poste TEXT', 'ALTER TABLE equipe ADD COLUMN pays TEXT', 'ALTER TABLE equipe ADD COLUMN taches TEXT', 'ALTER TABLE cartes_equipe ADD COLUMN nationalite TEXT', 'ALTER TABLE visiteurs ADD COLUMN derniere_vue INTEGER', 'ALTER TABLE comptes ADD COLUMN civilite TEXT', 'ALTER TABLE participations ADD COLUMN repondu_par TEXT', 'ALTER TABLE participations ADD COLUMN repondu_via TEXT', "INSERT OR IGNORE INTO engagements (compte_id, quoi, v, le) SELECT compte_id, 'equipe', engage_v, engage_le FROM equipe_fiches WHERE engage_v IS NOT NULL AND engage_le IS NOT NULL"];
 // Empreinte de la structure : si la base porte déjà la même, rien n'est refait. Un serveur qui se réveille ne pose alors qu'une question à la base au lieu d'une soixantaine.
 const STRUCTURE = (() => { let h = 5381; for (const c of SCHEMA.concat(AJOUTS).join('|')) h = (h * 33 ^ c.charCodeAt(0)) >>> 0; return h.toString(36); })();
 export const ensure = async db => {
@@ -211,6 +211,8 @@ export const POSTES = {
     rubriques: []},
   moderation: {label: 'Modérateur des offres', role: 'gestionnaire', avis: ['proposition', 'signalement'],
     rubriques: ['offres', 'emplois', 'agriculture', 'bourses']},
+  // Répond aux messages de la page Contact, avec l'adresse contact@ (voir _messages.js). Ne voit aucun autre envoi des visiteurs
+  messages: {label: 'Réponses aux messages', role: 'contributeur', avis: [], rubriques: []},
   // Conseille sans rien publier. Ne reçoit ni revenus, ni noms, ni coordonnées (voir equipe/_consultant.js)
   consultant: {label: 'Consultant', role: 'contributeur', avis: ['proposition'], rubriques: []}
 };
@@ -230,7 +232,8 @@ export const tachesDe = eq => {
 export const TACHES_PERSO = {
   partenariats: 'les noms, e-mails et téléphones des partenaires, et les inscriptions des organisations',
   ambassadeurs: 'les noms, e-mails et candidatures des ambassadeurs',
-  moderation: 'les inscriptions des organisations, avec leurs coordonnées'
+  moderation: 'les inscriptions des organisations, avec leurs coordonnées',
+  messages: 'les messages de la page Contact, avec le nom, le pays et l\'e-mail des visiteurs'
 };
 export const AVIS = {favorable: 'Favorable', reserve: 'À revoir', defavorable: 'Défavorable', arnaque: 'Arnaque probable'};
 export const MOTIFS = {arnaque: 'Arnaque ou faux recruteur', argent: 'On demande de l\'argent', lien: 'Lien cassé ou faux', expiree: 'Offre expirée', erreur: 'Information fausse', autre: 'Autre'};
@@ -353,15 +356,31 @@ export const adminCheck = (request, env) => {
 export const canMail = env => !!(env.BREVO_API_KEY && env.MAIL_FROM);
 // Adresse qui reçoit les réponses des visiteurs
 export const CONTACT = 'contact@syxafrica.com';
-// repondreA : adresse qui reçoit la réponse de la personne (facultatif ; sinon MAIL_FROM)
-export const sendMail = async (env, to, subject, text, html, repondreA) => {
+export const ADR_FONDATEUR = 'badague@syxafrica.com';
+// repondreA : adresse qui reçoit la réponse de la personne (facultatif ; sinon MAIL_FROM). de : adresse d'envoi (facultatif ; sinon MAIL_FROM)
+export const sendMail = async (env, to, subject, text, html, repondreA, de) => {
   if (!canMail(env)) return false;
   const r = await fetch('https://api.brevo.com/v3/smtp/email', {
     method: 'POST',
     headers: {'api-key': env.BREVO_API_KEY, 'content-type': 'application/json', accept: 'application/json'},
-    body: JSON.stringify({sender: {email: env.MAIL_FROM, name: 'SYX Africa'}, to: [{email: to}], ...(repondreA ? {replyTo: {email: repondreA, name: 'SYX Africa'}} : {}), subject, textContent: text, htmlContent: (html || mailHtml(text, null, /^Hello\b/.test(String(text)))).replace(/\{\{SITE\}\}/g, siteUrl(env))})
+    body: JSON.stringify({sender: {email: de || env.MAIL_FROM, name: 'SYX Africa'}, to: [{email: to}], ...(repondreA ? {replyTo: {email: repondreA, name: 'SYX Africa'}} : {}), subject, textContent: text, htmlContent: (html || mailHtml(text, null, /^Hello\b/.test(String(text)))).replace(/\{\{SITE\}\}/g, siteUrl(env))})
   });
   return r.ok;
+};
+/* Adresse d'envoi des réponses aux messages : ADR_FONDATEUR pour le fondateur, CONTACT pour l'équipe.
+   Brevo accepte un e-mail d'une adresse inconnue, puis le jette sans rien dire : on lui demande donc d'abord
+   si le domaine est authentifié, ou si l'adresse est validée. Sinon, la réponse part avec MAIL_FROM. */
+let expVu = {le: 0, domaine: false, valides: []};
+export const expediteur = async (env, voulue) => {
+  if (!canMail(env)) return {adresse: '', repondreA: CONTACT, confirmee: false};
+  const bon = () => voulue === String(env.MAIL_FROM).trim().toLowerCase() || expVu.domaine || expVu.valides.includes(voulue);
+  // Une réponse positive est gardée dix minutes ; une réponse négative est redemandée, pour voir un réglage qui vient d'être fait
+  if (now() - expVu.le > 10 * 6e4 || !bon()) {
+    const lire = u => fetch('https://api.brevo.com/v3/' + u, {headers: {'api-key': env.BREVO_API_KEY, accept: 'application/json'}, signal: AbortSignal.timeout(4000)}).then(r => r.ok ? r.json() : null).catch(() => null);
+    const [dom, exp] = await Promise.all([lire('senders/domains/' + CONTACT.split('@')[1]), lire('senders')]);
+    expVu = {le: now(), domaine: !!dom && dom.authenticated === true, valides: ((exp && exp.senders) || []).filter(x => x.active === true).map(x => String(x.email).toLowerCase())};
+  }
+  return bon() ? {adresse: voulue, repondreA: voulue, confirmee: true} : {adresse: env.MAIL_FROM, repondreA: CONTACT, confirmee: false};
 };
 /* Adresse publique du site, pour les images des e-mails (le logo). SITE_URL dans Cloudflare la remplace, par exemple https://syxafrica.com. */
 export const siteUrl = env => String((env && env.SITE_URL) || 'https://syxafrica.com').replace(/\/+$/, '');

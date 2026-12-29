@@ -3,6 +3,7 @@
 // GET pour lire, POST pour modifier son profil.
 
 import {resumeFil, nonLus} from '../equipe/_fil.js';
+import {guidesPour} from '../equipe/_guides.js';
 import {json, ensure, readBody, readSession, now, today, clean, CATEGORIES, ambRules, FILLEULS_SQL, PENDING_SQL, summarize, tachesDe, POSTES, civilite, nomSansLien} from '../_base.js';
 
 export async function onRequestGet({request, env}) {
@@ -47,6 +48,7 @@ export async function onRequestGet({request, env}) {
   if (eq) {
     const props = await env.DB.prepare('SELECT id, rubrique, action, apres, texte, statut, cree_le, decide_le, message FROM propositions WHERE compte_id = ? ORDER BY cree_le DESC LIMIT 60').bind(me.id).all();
     out.equipe = {poste: POSTES[eq.poste] ? eq.poste : null, poste_label: POSTES[eq.poste] ? POSTES[eq.poste].label : null, taches: tachesDe(eq).map(k => ({cle: k, label: POSTES[k].label})), role: eq.role, rubriques: JSON.parse(eq.rubriques || '[]'), mode: eq.mode, pays: eq.pays || null, propositions: props.results};
+    out.guides = await guidesPour(env.DB, me.id); // les guides que le fondateur partage avec elle
   }
   { const p = await env.DB.prepare('SELECT jeton FROM photos WHERE compte_id = ?').bind(me.id).first(); if (p) out.compte.photo = p.jeton; }
   // Discussions : seulement les groupes où la personne a sa place
