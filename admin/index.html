@@ -583,6 +583,12 @@ section.blk[data-t]{margin-top:0}
 .nav .sous a.on{background:var(--blue-soft);color:var(--navy);font-weight:700;box-shadow:none}
 .nav a[data-s].on:has(+.sous:not([hidden])){background:none;box-shadow:none;font-weight:700}
 html.dark .nav .sous a.on{background:#18243d;color:#fff}
+/* Petite flèche des rubriques : à droite quand c'est fermé, vers le bas quand c'est ouvert */
+.nav a .fl,.topm nav .fl{width:14px;height:14px;color:inherit;opacity:.6;transition:transform .2s}
+.nav a[data-s]>span:first-of-type{flex:1}.nav a .fl{margin:0 -7px 0 -9px}
+.topm nav .fl{margin-left:4px;vertical-align:-2px}
+[aria-expanded=true]>.fl{transform:rotate(90deg)}
+@media (prefers-reduced-motion:reduce){.nav a .fl,.topm nav .fl{transition:none}}
 .topm nav{position:relative}
 #navs>div{display:flex;gap:6px}
 #navs:not(:has(>div:not([hidden]))){display:none}
@@ -942,14 +948,25 @@ themeBtn();
 
 /* Navigation : une rubrique ouverte montre ses sous-rubriques, une seule sous-rubrique s'affiche à la fois */
 const badge = c => `<span class="cnt" data-c="${c}"></span>`;
+const fleche = t => t[3].length > 1 ? ico('i-chev', 'i fl') : '';
 const sousHtml = t => t[3].map(v => `<a href="${adresse(VUES[v[0]])}" data-k="${v[0]}"><span>${v[1]}</span>${badge('v-' + v[0])}</a>`).join('');
-$('#nav').innerHTML = TABS.map(t => `<a href="#${t[0]}" data-s="${t[0]}">${ico(t[2])}<span>${t[1]}</span>${badge(t[0])}</a>${t[3].length > 1 ? `<div class="sous" data-g="${t[0]}" role="group" aria-label="${t[1]}" hidden>${sousHtml(t)}</div>` : ''}`).join('');
-$('#navm').innerHTML = TABS.map(t => `<a href="#${t[0]}" data-s="${t[0]}"><span>${t[1]}</span>${badge(t[0])}</a>`).join('');
+$('#nav').innerHTML = TABS.map(t => `<a href="#${t[0]}" data-s="${t[0]}">${ico(t[2])}<span>${t[1]}</span>${badge(t[0])}${fleche(t)}</a>${t[3].length > 1 ? `<div class="sous" data-g="${t[0]}" role="group" aria-label="${t[1]}" hidden>${sousHtml(t)}</div>` : ''}`).join('');
+$('#navm').innerHTML = TABS.map(t => `<a href="#${t[0]}" data-s="${t[0]}"><span>${t[1]}</span>${badge(t[0])}${fleche(t)}</a>`).join('');
 $('#navs').innerHTML = TABS.filter(t => t[3].length > 1).map(t => `<div data-g="${t[0]}" hidden>${sousHtml(t)}</div>`).join('');
 const SECTIONS = [...new Set(Object.values(VUES).flatMap(v => v.sections))].map(id => document.getElementById(id));
 SECTIONS.forEach(el => el.dataset.t = '');
 const styleVue = document.head.appendChild(document.createElement('style'));
 let vue = null, surVue = () => {};
+/* Montre les sous-rubriques d'une seule rubrique ; null les referme toutes. La page affichée ne change pas. */
+const deplier = tab => {
+  document.querySelectorAll('#nav [data-g], #navs [data-g]').forEach(g => g.hidden = g.dataset.g !== tab);
+  document.querySelectorAll('#nav [data-s], #navm [data-s]').forEach(a => { if (a.querySelector('.fl')) a.setAttribute('aria-expanded', a.dataset.s === tab); });
+};
+/* Recliquer sur la rubrique où l'on se trouve referme ses sous-rubriques, ou les rouvre */
+['#nav', '#navm'].forEach(n => $(n).addEventListener('click', e => {
+  const a = e.target.closest('[data-s]'); if (!a || e.ctrlKey || e.metaKey || e.shiftKey || a.dataset.s !== vue.tab || !a.querySelector('.fl')) return;
+  e.preventDefault(); deplier(a.getAttribute('aria-expanded') === 'true' ? null : vue.tab);
+}));
 function showTab() {
   const v = VUES[decodeURIComponent(location.hash.slice(1)).split('/').pop()] || VUES.accueil;
   if (v !== vue) {
@@ -962,7 +979,7 @@ function showTab() {
       if (v.titre) sh.querySelector('h2').innerHTML = `<span class="dot"></span>${v.titre === 'Vue d\'ensemble' ? TABS.find(t => t[0] === v.tab)[1] : v.titre}`;
       if (v.texte) sh.querySelector('p').textContent = v.texte; });
     const marque = (a, on) => { a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); };
-    document.querySelectorAll('[data-g]').forEach(g => g.hidden = g.dataset.g !== v.tab);
+    deplier(v.tab);
     document.querySelectorAll('[data-s]').forEach(a => marque(a, a.dataset.s === v.tab));
     document.querySelectorAll('[data-k]').forEach(a => marque(a, a.dataset.k === v.cle));
     [['#navm', `[data-s="${v.tab}"]`], ['#navs', `[data-k="${v.cle}"]`]].forEach(([n, q]) => { const nav = $(n), a = nav.querySelector(q); if (a) nav.scrollLeft = a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2; });
