@@ -1,15 +1,13 @@
 # Contrôle des liens du site, chaque matin.
-# Le robot ouvre les liens et range la liste de ceux qui ne marchent plus dans la branche « etat-liens ».
-# Il ne modifie jamais le site. L'espace fondateur (page « Liens à réparer ») lit cette liste.
+# Le robot ouvre les liens et range la liste de ceux qui ne marchent plus dans admin/liens.json.
+# Il ne touche à aucun autre fichier. L'espace fondateur (page « Liens à réparer ») lit cette liste.
+# Une seule fois par jour : dans un dépôt privé, GitHub offre un nombre limité de minutes par mois.
 name: Contrôle des liens
 
 on:
   schedule:
     - cron: '20 5 * * *' # tous les jours à 5 h 20 UTC (6 h 20 à Yaoundé et N'Djamena)
   workflow_dispatch: {}
-  push: # et juste après chaque correction des contenus
-    branches: [main]
-    paths: ['data/*.json', 'outils/controle-liens.py', '.github/workflows/controle-liens.yml']
 
 concurrency:
   group: liens-${{ github.ref_name }}
@@ -28,8 +26,15 @@ jobs:
         run: python3 outils/controle-liens.py | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Ranger la liste
         run: |
-          mkdir /tmp/etat && cp liens.json /tmp/etat/ && cd /tmp/etat
-          git init -q -b etat-liens
+          cp liens.json /tmp/liens.json
           git config user.name "Robot des liens" && git config user.email "actions@users.noreply.github.com"
-          git add liens.json && git commit -qm "[CF-Pages-Skip] Contrôle des liens du $(date -u +%d/%m/%Y)"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" etat-liens
+          # Repartir de la dernière version à chaque essai, si le site a changé pendant le contrôle
+          for essai in 1 2 3; do
+            git fetch -q --depth 1 origin main && git checkout -qf -B main FETCH_HEAD
+            cp /tmp/liens.json admin/liens.json && git add admin/liens.json
+            git diff --cached --quiet && exit 0
+            git commit -qm "Contrôle des liens du $(date -u +%d/%m/%Y)"
+            git push -q origin main && exit 0
+            sleep 5
+          done
+          echo "::error::La liste des liens n'a pas pu être enregistrée."; exit 1

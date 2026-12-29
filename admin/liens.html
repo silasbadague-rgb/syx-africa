@@ -70,7 +70,7 @@ const jour = d => new Date(d + 'T12:00:00').toLocaleDateString('fr-FR', {day: 'n
 const fiche = f => (f.rubrique ? esc(f.rubrique) + ' : ' : '') + esc(f.nom) + (f.date_limite ? `, clôture le ${jour(f.date_limite)}` : '');
 const liste = (l, vide) => l.length ? '<ul>' + l.map(p => `<li>${[...new Set(p.fiches.map(fiche))].map(t => `<b>${t}</b>`).join('')}<a class="url" href="${/^https?:/.test(p.url) ? esc(p.url) : '#'}" target="_blank" rel="noopener noreferrer">${esc(p.url)}</a><p class="muted">${esc([...new Set(p.fiches.map(f => f.ou))].join(', '))} : ${esc(p.raison)}</p></li>`).join('') + '</ul>' : `<p class="ok">${vide}</p>`;
 const h = new Date().getHours(); if (h >= 18 || h < 4) $('#salut').textContent = 'Bonsoir Silas, c\'est Jojo !';
-fetch('https://raw.githubusercontent.com/silasbadague-rgb/syx-africa/etat-liens/liens.json?x=' + Date.now()).then(r => { if (!r.ok) throw 0; return r.json(); }).then(j => {
+fetch('liens.json?x=' + Date.now()).then(r => { if (!r.ok) throw 0; return r.json(); }).then(j => {
   const ko = j.pannes.filter(p => p.etat !== 'verifier'), ver = j.pannes.filter(p => p.etat === 'verifier'), d = new Date(j.controle_le);
   $('#n-ok').textContent = j.ok; $('#n-ko').textContent = ko.length; $('#n-ver').textContent = ver.length;
   $('#quand').textContent = `Dernier passage de Jojo : ${d.toLocaleDateString('fr-FR', {weekday: 'long', day: 'numeric', month: 'long'})} à ${d.toLocaleTimeString('fr-FR', {hour: '2-digit', minute: '2-digit'})}.` + (Date.now() - d > 2 * 864e5 ? ' Attention : Jojo n\'est pas passé depuis plus de deux jours.' : '');

@@ -1,5 +1,5 @@
 # Ouvre chaque lien du site (bourses, stages et emplois, concours, écoles, formations...) et note ceux qui ne marchent plus.
-# Ne modifie jamais le site : écrit seulement liens.json, lu par l'espace fondateur.
+# Ne modifie jamais le site : écrit seulement liens.json, copié dans admin/ et lu par l'espace fondateur.
 import json, re, threading, time, urllib.request, urllib.error, urllib.parse, http.cookiejar
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timezone
