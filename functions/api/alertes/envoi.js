@@ -4,7 +4,7 @@
 //   POST /api/alertes/envoi {action: 'envoyer'}             envoie les e-mails (Brevo), au plus 40 par appel (limite d'appels sortants d'une fonction Cloudflare gratuite)
 //   POST /api/alertes/envoi {action: 'envoyer', hebdo: true, max: 40}
 //        l'envoi automatique de chaque matin (.github/workflows/alertes-hebdo.yml) : seuls les inscrits sans alerte
-//        depuis 6 jours et demi sont servis, chacun reçoit donc au plus un message par semaine. Une fois par semaine,
+//        depuis le dernier mardi ou vendredi sont servis, chacun reçoit donc au plus deux messages par semaine. Une fois par semaine,
 //        le fondateur (ADMIN_EMAIL) reçoit aussi le nombre de messages WhatsApp prêts à envoyer à la main.
 //   POST /api/alertes/envoi {action: 'whatsapp_fait', id}   note qu'un message WhatsApp a été envoyé à la main
 // Une opportunité est « nouvelle » pour un inscrit si elle est apparue sur le site après sa dernière alerte.
@@ -15,7 +15,11 @@ import {json, ensure, adminCheck, loadItems, matches} from './_commun.js';
 import {demander, menage} from './_confirmer.js';
 
 const MAX_ITEMS = 8;
-const SEMAINE = 6.5 * 864e5; // un peu moins de 7 jours, pour que l'envoi du matin ne glisse pas d'un jour chaque semaine
+const SEMAINE = 6.5 * 864e5; // un peu moins de 7 jours : rythme du rappel WhatsApp au fondateur
+// Deux envois par semaine : le mardi et le vendredi. S'il y a trop d'inscrits pour un seul jour, les suivants sont servis le lendemain.
+const JOURS_ENVOI = [2, 5], ECART_MIN = 2.5 * 864e5;
+const debutTour = t => { const d = new Date(t); d.setUTCHours(0, 0, 0, 0); while (!JOURS_ENVOI.includes(d.getUTCDay())) d.setUTCDate(d.getUTCDate() - 1); return d.getTime(); };
+export const aServir = (dernier, t) => !dernier || (dernier < debutTour(t) && t - dernier >= ECART_MIN);
 
 const fmt = (iso, en) => { const d = new Date(String(iso).slice(0, 10) + 'T12:00:00Z'); return isNaN(d) ? '' : d.toLocaleDateString(en ? 'en-GB' : 'fr-FR', {day: 'numeric', month: 'long', timeZone: 'UTC'}); };
 const escHtml = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
@@ -43,8 +47,8 @@ const compose = (s, list, origin) => {
   // Liens de partage WhatsApp : une opportunité à transférer à un ami, ou l'invitation à recevoir les alertes
   const waShare = txt => `https://wa.me/?text=${encodeURIComponent(txt)}`;
   const shareIt = it => waShare(`${name(it)}${it.dl ? ` (${en ? 'deadline' : 'date limite'} ${fmt(it.dl, en)})` : ''}\n${link(it)}`);
-  const invite = waShare(en ? `I get the new scholarships, internships and jobs for young Africans every week with SYX Africa. Sign up too: ${origin}/#alertes`
-    : `Je reçois chaque semaine les nouvelles bourses, stages et emplois pour les jeunes Africains, avec SYX Africa. Inscris-toi aussi : ${origin}/#alertes`);
+  const invite = waShare(en ? `I get the new scholarships, internships and jobs for young Africans twice a week with SYX Africa. Sign up too: ${origin}/#alertes`
+    : `Je reçois deux fois par semaine les nouvelles bourses, stages et emplois pour les jeunes Africains, avec SYX Africa. Inscris-toi aussi : ${origin}/#alertes`);
   const first = !s.dernier_envoi;
   const hello = s.nom ? (en ? `Hello ${s.nom},` : `Bonjour ${s.nom},`) : (en ? 'Hello,' : 'Bonjour,');
   const merci = first ? (en ? 'Thank you for signing up for SYX Africa alerts. ' : 'Merci de votre inscription aux alertes SYX Africa. ') : '';
@@ -55,7 +59,7 @@ const compose = (s, list, origin) => {
   const stop = `${origin}/api/alertes?stop=${s.jeton}`;
   const wa = `${hello}\n${intro}\n\n${list.map(it => `${line(it)}\n${link(it)}`).join('\n\n')}\n\n${en ? 'To stop these alerts, reply STOP.' : 'Pour ne plus recevoir ces alertes, répondez STOP.'}`;
   const subject = first ? (en ? 'Your SYX Africa alerts' : 'Vos alertes SYX Africa') : (en ? `${list.length} new opportunities for you` : `${list.length} nouvelles opportunités pour vous`);
-  const rhythm = en ? 'You get at most one alert a week, only when there is something new. Change your choices in My space:' : 'Vous recevez au plus une alerte par semaine, seulement quand il y a du nouveau. Modifiez vos choix dans Mon espace :';
+  const rhythm = en ? 'You get at most two alerts a week, only when there is something new. Change your choices in My space:' : 'Vous recevez au plus deux alertes par semaine, seulement quand il y a du nouveau. Modifiez vos choix dans Mon espace :';
   const space = `${origin}/espace/#alertes`;
   const text = `${hello}\n\n${merci}${intro}\n\n${list.map(it => `${line(it)}\n${link(it)}`).join('\n\n')}\n\n${en ? 'Know someone who would be interested? Share on WhatsApp' : 'Un ami pourrait être intéressé ? Partagez sur WhatsApp'} : ${invite}\n\n${rhythm} ${space}\n${en ? 'Unsubscribe' : 'Se désinscrire'} : ${stop}\n\n${sign}`;
   const today = new Date().toISOString().slice(0, 10);
@@ -75,7 +79,7 @@ const prepare = async (request, env, hebdo = false) => {
   await stamp(env.DB, items);
   const subs = (await env.DB.prepare('SELECT * FROM alertes WHERE confirme = 1 ORDER BY id').all()).results;
   const t = Date.now();
-  const due = hebdo ? subs.filter(s => !s.dernier_envoi || t - s.dernier_envoi >= SEMAINE) : subs;
+  const due = hebdo ? subs.filter(s => aServir(s.dernier_envoi, t)).sort((x, y) => (x.dernier_envoi || 0) - (y.dernier_envoi || 0)) : subs; // ceux qui attendent depuis le plus longtemps d'abord
   const ready = due.map(s => { const list = pick(s, items); return list.length ? {s, list, m: compose(s, list, origin)} : null; }).filter(Boolean);
   return {subs, ready, items};
 };

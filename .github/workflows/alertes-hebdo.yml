@@ -1,6 +1,6 @@
-# Alerte hebdomadaire des nouvelles opportunités.
+# Alertes des nouvelles opportunités.
 # Chaque matin, ce robot demande au site d'envoyer les e-mails d'alerte (Brevo) aux inscrits qui n'en ont pas reçu
-# depuis une semaine. Chaque inscrit reçoit donc au plus un e-mail par semaine, et seulement s'il y a du nouveau.
+# depuis le dernier mardi ou vendredi. Chaque inscrit reçoit donc au plus deux e-mails par semaine, et seulement s'il y a du nouveau.
 # Au plus 200 e-mails par matin (5 paquets de 40), pour rester sous la limite gratuite de Brevo (300 par jour, codes de connexion compris) :
 # s'il y a plus d'inscrits, les suivants sont servis le lendemain.
 #

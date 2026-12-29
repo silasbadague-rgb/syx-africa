@@ -32,7 +32,7 @@ const confirmer = async (env, jeton) => {
   // Un membre qui change d'adresse ne reçoit pas ses alertes deux fois
   if (s.demandeur) await env.DB.prepare("DELETE FROM alertes WHERE canal = 'email' AND id <> ?1 AND (compte_id = ?2 OR contact = (SELECT email FROM comptes WHERE id = ?2))").bind(s.id, s.demandeur).run().catch(() => {});
   return en ? page('Your alerts are on', 'Thank you, your address is confirmed. You will receive the opportunities that match you, at most once a week. Each email has a link to unsubscribe.', {en, lien: ['/?lang=en', 'See the opportunities']})
-    : page('Vos alertes sont activées', 'Merci, votre adresse est confirmée. Vous recevrez les opportunités qui vous correspondent, une fois par semaine au plus. Chaque e-mail contient un lien pour vous désinscrire.', {lien: ['/', 'Voir les opportunités']});
+    : page('Vos alertes sont activées', 'Merci, votre adresse est confirmée. Vous recevrez les opportunités qui vous correspondent, deux fois par semaine au plus. Chaque e-mail contient un lien pour vous désinscrire.', {lien: ['/', 'Voir les opportunités']});
 };
 
 export const onRequestGet = async ({request, env}) => {

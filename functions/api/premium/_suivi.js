@@ -1,7 +1,7 @@
 // Alertes prioritaires et rappels des dates limites pour les abonnés Premium actifs (ce fichier ne crée aucune adresse).
 // Chaque abonné actif dont la formule comprend les alertes (toutes sauf « relecture ») et qui a donné son e-mail reçoit :
 //  - dès l'ouverture de son accès : les opportunités ouvertes qui correspondent à son profil ;
-//  - chaque jour ensuite, s'il y a du nouveau : les opportunités apparues depuis son dernier message (les alertes gratuites partent une fois par semaine) ;
+//  - chaque jour ensuite, s'il y a du nouveau : les opportunités apparues depuis son dernier message (les alertes gratuites partent deux fois par semaine) ;
 //  - un rappel 30, 7 puis 2 jours avant chaque date limite qui le concerne.
 // Le profil vient de son inscription aux alertes gratuites (même e-mail) si elle existe, sinon de sa préinscription Premium (pays, niveau, domaine).
 // Ordre : bourses, concours, stages, formations, puis au plus 2 emplois qui visent son pays. Rien qui ferme dans moins de 3 jours.
@@ -101,7 +101,7 @@ const composer = (x, origin) => {
     ? (en ? `Reminder: ${name(rappels[0].it)} closes ${quand(rappels[0].j)}` : `Rappel : ${name(rappels[0].it)} ferme ${quand(rappels[0].j)}`)
     : premier ? (en ? 'Your SYX Premium alerts start today' : 'Vos alertes SYX Premium commencent aujourd’hui')
     : (en ? `${nouv.length} new opportunit${nouv.length > 1 ? 'ies' : 'y'} for you, first` : `${nouv.length} nouvelle${nouv.length > 1 ? 's' : ''} opportunité${nouv.length > 1 ? 's' : ''} pour vous, en avant-première`);
-  const tN = premier ? (en ? 'Open opportunities that match your profile:' : 'Les opportunités ouvertes qui correspondent à votre profil :') : (en ? 'Just published, before the weekly alert:' : 'Tout juste publiées, avant l’alerte de la semaine :');
+  const tN = premier ? (en ? 'Open opportunities that match your profile:' : 'Les opportunités ouvertes qui correspondent à votre profil :') : (en ? 'Just published, before the regular alerts:' : 'Tout juste publiées, avant les alertes habituelles :');
   const tR = en ? 'Deadlines coming up:' : 'Dates limites qui approchent :';
   const ligne = it => `${name(it)}${it.dl ? ` (${en ? 'deadline' : 'date limite'} ${fmt(it.dl, en)})` : ''}`;
   const blocsTxt = [];
