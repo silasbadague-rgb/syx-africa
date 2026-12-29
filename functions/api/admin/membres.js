@@ -5,12 +5,13 @@
 import {ensureOrg} from '../organisation/_org.js';
 import {json, adminCheck, now, ambRules, FILLEULS_SQL, PENDING_SQL, summarize, canMail, canPublish, tachesDe, TACHES_PERSO, POSTES, MAX_CONSULTANTS} from '../_base.js';
 import {tousElements} from '../equipe/_consultant.js';
+import {tousBureau, POUR_FONDATEUR} from '../equipe/_bureau.js';
 
 export async function onRequestGet({request, env}) {
   const deny = adminCheck(request, env); if (deny) return deny;
   await ensureOrg(env.DB);
   const t = now(), DB = env.DB;
-  const [tot, cats, pays, recents, ambs, contribs, atts, equipe, props, avis, sigs, atteq, carteq, avisSite, parts, cons] = await DB.batch([
+  const [tot, cats, pays, recents, ambs, contribs, atts, equipe, props, avis, sigs, atteq, carteq, avisSite, parts, cons, bur] = await DB.batch([
     DB.prepare(`SELECT COUNT(*) AS comptes, SUM(cree_le > ?) AS nouveaux_7j, SUM(derniere_visite > ?) AS actifs_30j, SUM(ref IS NOT NULL) AS parraines FROM comptes`).bind(t - 7 * 864e5, t - 30 * 864e5),
     DB.prepare('SELECT categorie, COUNT(*) AS n FROM comptes GROUP BY categorie ORDER BY n DESC'),
     DB.prepare('SELECT pays, COUNT(*) AS n FROM comptes WHERE pays IS NOT NULL GROUP BY pays ORDER BY n DESC LIMIT 15'),
@@ -33,7 +34,9 @@ export async function onRequestGet({request, env}) {
     // Page Participer : mentors, témoignages, opportunités proposées
     DB.prepare("SELECT id, type, donnees, email, telephone, langue, statut, message, cree_le, decide_le FROM participations ORDER BY (statut = 'nouveau') DESC, cree_le DESC LIMIT 500"),
     // Espace des consultants : missions, recommandations, temps, rendez-vous, documents, messages
-    DB.prepare('SELECT k.*, c.prenom, c.nom FROM consultants k JOIN comptes c ON c.id = k.compte_id ORDER BY k.cree_le DESC LIMIT 4000')
+    DB.prepare('SELECT k.*, c.prenom, c.nom FROM consultants k JOIN comptes c ON c.id = k.compte_id ORDER BY k.cree_le DESC LIMIT 4000'),
+    // Bureau de l'équipe : ce que les membres envoient et ce que le fondateur leur confie, jamais leurs notes ni leurs brouillons. Le texte des documents se lit à l'ouverture (action bureau, op lire)
+    DB.prepare(`SELECT k.id, k.compte_id, k.genre, k.statut, k.par, json_remove(k.donnees, '$.parties', '$.annexes') AS donnees, k.reponse, k.cree_le, k.maj, k.decide_le, c.prenom, c.nom, c.email FROM bureau k JOIN comptes c ON c.id = k.compte_id WHERE ${POUR_FONDATEUR} ORDER BY k.maj DESC LIMIT 1000`)
   ]);
   const rules = await ambRules(env, request);
   const ambassadeurs = [];
@@ -53,6 +56,6 @@ export async function onRequestGet({request, env}) {
     total: tot.results[0] || {}, categories: cats.results, pays: pays.results, comptes: recents.results, ambassadeurs,
     contributions: contribs.results, attestations: atts.results, attestations_equipe: atteq.results, cartes_equipe: carteq.results, niveaux: rules.niveaux || [],
     equipe: equipe.results.map(e => ({...e, rubriques: JSON.parse(e.rubriques || '[]'), taches: tachesDe(e)})), propositions: props.results,
-    consultants: tousElements(cons.results), max_consultants: MAX_CONSULTANTS,
+    consultants: tousElements(cons.results), max_consultants: MAX_CONSULTANTS, bureau: tousBureau(bur.results),
     avis: avis.results, signalements: sigs.results, avis_site: avisSite.results, participations: parts.results.map(p => ({...p, donnees: JSON.parse(p.donnees || '{}')})), postes: Object.fromEntries(Object.entries(POSTES).map(([k, p]) => [k, {label: p.label, role: p.role, rubriques: p.rubriques, perso: TACHES_PERSO[k] || null}]))});
 }

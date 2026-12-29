@@ -102,21 +102,17 @@ const cModele = i => { const [fr, en, , , hf, he, tb] = C_MOD[i], T = t(fr, en),
 
 const C_SRC = [['https://data.worldbank.org', 'Banque mondiale, données par pays', 'World Bank, data by country'], ['https://databrowser.uis.unesco.org', 'UNESCO, statistiques de l’éducation', 'UNESCO, education statistics'], ['https://ilostat.ilo.org', 'OIT, emploi des jeunes', 'ILO, youth employment'], ['https://hdr.undp.org', 'PNUD, développement humain', 'UNDP, human development'], ['https://statafric.au.int', 'Union africaine, statistiques et Agenda 2063', 'African Union, statistics and Agenda 2063'], ['https://ecastats.uneca.org', 'Commission économique pour l’Afrique', 'Economic Commission for Africa']];
 
-/* Rapport d'activité d'un mois : temps noté, missions, recommandations. Imprimable ou enregistrable en PDF. */
+/* Rapport d'activité d'un mois : temps noté, missions, recommandations. */
 let CMOIS = null;
 const cTempsMois = m => cEl('temps').filter(x => x.donnees.jour.slice(0, 7) === m).sort((a, b) => a.donnees.jour.localeCompare(b.donnees.jour));
 const cMoisNom = m => new Date(m + '-15T12:00:00').toLocaleDateString(cLoc(), {month: 'long', year: 'numeric'});
 const cSomme = L => L.reduce((s, x) => s + x.donnees.minutes, 0);
-function cRapport(m) {
-  const T = cTempsMois(m), du = ms => ms && jourIso(new Date(ms)).slice(0, 7) === m, R = cEl('reco').filter(x => du(x.cree_le)), M = cEl('mission').filter(x => x.statut !== 'annulee' && x.statut !== 'proposee' && (T.some(z => z.donnees.mission === x.id) || du(x.donnees.remis_le) || du(x.cree_le)));
-  const tab = (h, L) => L.length ? `<table><tr>${h.map(x => `<th>${esc(x)}</th>`).join('')}</tr>${L.map(l => `<tr>${l.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table>` : `<p class="g">${t('Rien ce mois-ci.', 'Nothing this month.')}</p>`;
-  const titre = t('Rapport d’activité, ', 'Activity report, ') + cMoisNom(m);
-  const f = document.createElement('iframe'); f.style.cssText = 'position:fixed;width:0;height:0;border:0;right:0;bottom:0'; f.setAttribute('aria-hidden', 'true'); document.body.append(f);
-  const D = f.contentDocument; D.open(); D.write(cPage(titre, `<h1>${esc(titre)}</h1><p class="g">${esc(cNom())}, ${t('consultant auprès de SYX Africa', 'consultant to SYX Africa')}</p>
-    <h2>${t('Temps passé', 'Time spent')} : ${cHeures(cSomme(T))}</h2>${tab([t('Jour', 'Day'), t('Durée', 'Duration'), t('Activité', 'Activity'), t('Mission', 'Assignment')], T.map(x => [dShort(x.donnees.jour), cHeures(x.donnees.minutes), x.donnees.activite, cMission(x.donnees.mission)]))}
-    <h2>Missions</h2>${tab([t('Mission', 'Assignment'), t('Échéance', 'Due'), t('État', 'Status')], M.map(x => [x.donnees.titre, x.donnees.echeance ? dShort(x.donnees.echeance) : '', t(...C_ST.mission[x.statut].slice(1))]))}
-    <h2>${t('Recommandations envoyées', 'Recommendations sent')}</h2>${tab([t('Recommandation', 'Recommendation'), t('Domaine', 'Area'), t('Suite donnée', 'Outcome')], R.map(x => [x.donnees.titre, t(...C_DOM[x.donnees.domaine]), t(...C_ST.reco[x.statut].slice(1))]))}`)); D.close();
-  setTimeout(() => { const v = document.title; document.title = slugOf(titre); f.contentWindow.focus(); f.contentWindow.print(); document.title = v; setTimeout(() => f.remove(), 60e3); }, 250);
+// Les tableaux du mois, joints au rapport que la personne complète ensuite dans « Rapports » (bureau.js)
+function cTableaux(deb, fin) {
+  const dans = j => !!j && j >= deb && j <= fin, du = ms => !!ms && dans(jourIso(new Date(ms))), T = cEl('temps').filter(x => dans(x.donnees.jour)).sort((a, b) => a.donnees.jour.localeCompare(b.donnees.jour)), R = cEl('reco').filter(x => du(x.cree_le)), M = cEl('mission').filter(x => x.statut !== 'annulee' && x.statut !== 'proposee' && (T.some(z => z.donnees.mission === x.id) || du(x.donnees.remis_le) || du(x.cree_le)));
+  return {temps: {t: t('Temps passé', 'Time spent') + ' : ' + cHeures(cSomme(T)), c: [t('Jour', 'Day'), t('Durée', 'Duration'), t('Activité', 'Activity'), t('Mission', 'Assignment')], l: T.map(x => [dShort(x.donnees.jour), cHeures(x.donnees.minutes), x.donnees.activite, cMission(x.donnees.mission)])},
+    missions: {t: 'Missions', c: [t('Mission', 'Assignment'), t('Échéance', 'Due'), t('État', 'Status')], l: M.map(x => [x.donnees.titre, x.donnees.echeance ? dShort(x.donnees.echeance) : '', t(...C_ST.mission[x.statut].slice(1))])},
+    recos: {t: t('Recommandations envoyées', 'Recommendations sent'), c: [t('Recommandation', 'Recommendation'), t('Domaine', 'Area'), t('Suite donnée', 'Outcome')], l: R.map(x => [x.donnees.titre, t(...C_DOM[x.donnees.domaine]), t(...C_ST.reco[x.statut].slice(1))])}};
 }
 
 /* Le contenu public du site, compté par rubrique et par pays : là où il manque des opportunités */
@@ -185,7 +181,7 @@ async function pConsultant() {
     const L = [...new Set([mois, ...T.map(x => x.donnees.jour.slice(0, 7))])].sort().reverse(); if (!L.includes(CMOIS)) CMOIS = mois;
     const X = cTempsMois(CMOIS).reverse();
     h = titre(t('Temps et rapport d’activité', 'Time and activity report'), t('Notez votre temps ; le rapport du mois se prépare tout seul.', 'Log your time; the monthly report builds itself.'), plus('temps', t('Noter du temps', 'Log time')))
-      + `<div class="card pad"><div class="ch"><label class="sm"><b>${t('Mois', 'Month')}</b> <select class="i" id="c-mois" style="width:auto;display:inline-block;margin:0 0 0 6px">${L.map(m => `<option value="${m}" ${m === CMOIS ? 'selected' : ''}>${esc(cMoisNom(m))}</option>`).join('')}</select></label><b>${cHeures(cSomme(X))}</b><div class="pact"><button class="btn navy" data-crap>${t('Rapport du mois (PDF)', 'Monthly report (PDF)')}</button><button class="btn line" data-ccsv>Excel</button></div></div>
+      + `<div class="card pad"><div class="ch"><label class="sm"><b>${t('Mois', 'Month')}</b> <select class="i" id="c-mois" style="width:auto;display:inline-block;margin:0 0 0 6px">${L.map(m => `<option value="${m}" ${m === CMOIS ? 'selected' : ''}>${esc(cMoisNom(m))}</option>`).join('')}</select></label><b>${cHeures(cSomme(X))}</b><div class="pact"><button class="btn navy" data-crap>${t('Préparer le rapport du mois', 'Prepare the monthly report')}</button><button class="btn line" data-ccsv>Excel</button></div></div>
       <div class="items">${X.map(x => `<div class="it"><div class="itx"><b>${cHeures(x.donnees.minutes)}</b> · ${esc(x.donnees.activite)}<br><span class="sm muted">${dShort(x.donnees.jour)}${cMission(x.donnees.mission) ? ' · ' + esc(cMission(x.donnees.mission)) : ''}</span></div><div class="acts"><button class="btn line" data-cf="temps:${x.id}">${t('Modifier', 'Edit')}</button><button class="btn red" data-csup="temps:${x.id}">${t('Retirer', 'Remove')}</button></div></div>`).join('') || `<p class="empty">${t('Aucun temps noté ce mois-ci.', 'No time logged this month.')}</p>`}</div></div>`;
   } else if (PTAB === 'agenda') {
     const passes = V.filter(x => !futurs.includes(x)).reverse().slice(0, 20);
@@ -219,7 +215,7 @@ async function pConsultant() {
     if (s.csup && confirm(t('Retirer cet élément ?', 'Remove this item?'))) { const [genre, id] = s.csup.split(':'); cEnvoi({genre, op: 'supprimer', id: +id}); }
     if ('charte' in s) cEnvoi({genre: 'charte'});
     if (s.cmod) cModele(+s.cmod);
-    if ('crap' in s) cRapport(CMOIS);
+    if ('crap' in s) SYXBureau.rapportDuMois(CMOIS);
     if ('ccsv' in s) { const q = v => { v = String(v ?? ''); if (/^[=+\-@\t]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };
       cTelecharge(`${t('temps', 'time')}-${CMOIS}.csv`, 'text/csv;charset=utf-8', [[t('Jour', 'Day'), 'Minutes', t('Activité', 'Activity'), t('Mission', 'Assignment')], ...cTempsMois(CMOIS).map(x => [x.donnees.jour, x.donnees.minutes, x.donnees.activite, cMission(x.donnees.mission)])].map(l => l.map(q).join(';')).join('\r\n')); }
     if (s.ics) { const x = trouve(s.ics), d = x.donnees, z = ms => new Date(ms).toISOString().replace(/[-:]|\.\d{3}/g, ''), q = v => String(v || '').replace(/([\\;,])/g, '\\$1').replace(/\n/g, '\\n');
