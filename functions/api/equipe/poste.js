@@ -5,6 +5,7 @@
 
 import {json, ensure, readBody, readSession, now, clean, cleanLong, POSTES, tachesDe, AVIS, ambRules, FILLEULS_SQL, PENDING_SQL, summarize, logJ} from '../_base.js';
 import {ensureOrg} from '../organisation/_org.js';
+import {elements, PROPS_CONSULTANT, sansCoordonnees} from './_consultant.js';
 
 const ETAPES = ['a_contacter', 'contacte', 'repondu', 'discussion', 'signe', 'refuse'];
 const TYPES = ['ecole', 'employeur', 'sponsor', 'media', 'institution', 'ong', 'autre'];
@@ -51,6 +52,14 @@ export async function onRequestGet({request, env}) {
 
   // Chargé de communication : son tableau de bord se remplit avec les fichiers publics du site. Rien d'autre à envoyer.
   if (vue === 'communication') return json(out);
+
+  if (vue === 'consultant') {
+    // Ses propres missions et échanges, et les fiches en attente sans le nom de qui les envoie ni celui des collègues qui donnent leur avis
+    out.elements = await elements(DB, me.id);
+    const r = await DB.prepare(`SELECT id, rubrique, action, avant, apres, cree_le FROM propositions WHERE ${PROPS_CONSULTANT} ORDER BY cree_le LIMIT 100`).bind(me.id).all();
+    out.propositions = (await avecAvis(DB, 'proposition', r.results.map(p => ({...p, avant: sansCoordonnees(p.avant), apres: sansCoordonnees(p.apres)}))))
+      .map(p => ({...p, avis: p.avis.map(a => a.compte_id === me.id ? a : {avis: a.avis, note: null, le: a.le, qui: (POSTES[a.poste] || {label: 'Équipe'}).label})}));
+  }
 
   if (vue === 'contenus') {
     // Propositions (équipe et organisations) sur les rubriques de contenu du poste, sauf les siennes
@@ -124,6 +133,8 @@ export async function onRequestPost({request, env}) {
       contribution: ["SELECT 1 FROM contributions WHERE id = ? AND statut = 'en_attente'", [id]],
       signalement: ["SELECT 1 FROM signalements WHERE id = ? AND statut = 'nouveau'", [id]]}[cible];
     if (!await DB.prepare(T[0]).bind(...T[1]).first()) return json({erreur: 'introuvable'}, 404);
+    // Un consultant ne se prononce que sur les fiches qu'il peut lire
+    if (!eq.taches.some(k => k !== 'consultant' && POSTES[k].avis.includes(cible)) && !await DB.prepare(`SELECT 1 FROM propositions WHERE id = ?2 AND ${PROPS_CONSULTANT.replace('?', '?1')}`).bind(me.id, id).first()) return json({erreur: 'acces'}, 403);
     if (b.avis === null || b.avis === '') {
       await DB.prepare('DELETE FROM avis WHERE cible = ? AND cible_id = ? AND compte_id = ?').bind(cible, id, me.id).run();
       return json({ok: true});

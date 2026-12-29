@@ -303,6 +303,12 @@ html.dark .cc .top .ic{color:var(--gold)}
 
 /* Membres */
 .mc{padding:18px;margin-bottom:12px}
+.kgr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:8px}.kpl{margin:0;display:flex;flex-direction:column}.kpl .dec{margin-top:auto}.kpl.on{border-color:var(--info)}.kpl.vide{border-style:dashed;box-shadow:none}.kpl .mf input{min-width:0}.kpl .meta{overflow-wrap:anywhere}
+.kh{font-size:20px;margin:18px 0 10px}.kch{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.kch .on{background:var(--navy);border-color:var(--navy);color:#fff}
+.ktx{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;margin:4px 0 10px}.klv{list-style:none;padding:0;margin:0 0 8px;font-size:14px}.klv li::before{content:"○ ";color:var(--soft)}.klv .ok::before{content:"✓ ";color:var(--ok)}
+.kfil{display:grid;gap:10px;max-height:420px;overflow:auto}.kfil>div{background:var(--tint);border-radius:14px;padding:10px 14px;max-width:80%;justify-self:start}.kfil>.moi{background:var(--infobg);justify-self:end}.kfil .ktx{margin:2px 0 0}
+.kdlg{border:0;color:inherit;max-width:560px;width:calc(100% - 28px);max-height:88vh;overflow:auto;padding:22px}.kdlg::backdrop{background:rgba(10,24,56,.55)}.kdlg label{display:block;font-weight:600;font-size:14px;margin-top:12px}.kdlg label :is(input,select,textarea){display:block;width:100%;margin-top:6px;font:inherit;font-weight:400;color:inherit;background:var(--tint);border:1px solid var(--rule);border-radius:12px;padding:9px 12px}
+@media (max-width:1000px){.kgr{grid-template-columns:1fr}}
 .mc h3{font-size:18px}
 .mc .meta{font-size:13px;color:var(--soft);margin:2px 0 10px}
 .qa{display:grid;grid-template-columns:200px 1fr;gap:6px 14px;font-size:14px;margin:8px 0}
@@ -617,6 +623,7 @@ html.dark .hero{background:linear-gradient(135deg,#142037,#0f1520)}
 html.dark .nav a.on{background:#18243d}
 </style>
 <script src="../espace/attestation-equipe.js" defer></script>
+<script src="consultants.js" defer></script>
 <script src="../espace/partage.js"></script>
 </head>
 <body>
@@ -847,6 +854,7 @@ const TABS = [
     ['classement', 'Classement', 'membres', 'Les ambassadeurs, leurs points et leurs filleuls.'],
     ['comptes', 'Comptes', 'membres', 'Toutes les personnes et organisations inscrites.'],
     ['equipe', 'Équipe et accès', 'membres', 'Qui peut faire quoi sur le site.'],
+    ['consultants', 'Consultants', 'membres', 'Vos consultants : missions, recommandations, rendez-vous et temps passé.'],
     ['attequipe', 'Attestations d\'équipe', 'membres', 'Les attestations de fonction de votre équipe.'],
     ['carteequipe', 'Cartes d\'équipe', 'membres', 'Les cartes de membre de votre équipe.'],
     ['attestations', 'Attestations ambassadeurs', 'membres', 'Les attestations délivrées aux ambassadeurs.'],
@@ -1287,7 +1295,8 @@ function drawMem() {
   const attente = [['candidatures', 'i-star', cand.length, 'candidature à traiter', 'candidatures à traiter'], ['propositions', 'i-edit', props.length, 'proposition à valider', 'propositions à valider'],
     ['contributions', 'i-check', contr.length, 'action déclarée à vérifier', 'actions déclarées à vérifier'], ['signalements', 'i-alert', sigs.length, 'offre signalée', 'offres signalées'],
     ['avis', 'i-msg', (j.avis_site || []).filter(x => x.statut === 'nouveau').length, 'avis à lire', 'avis à lire'],
-    ['mentors', 'i-users', partNew('mentor'), 'mentor à examiner', 'mentors à examiner'], ['temrecus', 'i-msg', partNew('temoignage'), 'témoignage à vérifier', 'témoignages à vérifier'], ['opportunites', 'i-star', partNew('opportunite'), 'opportunité proposée', 'opportunités proposées'], ['fichesecoles', 'i-edit', partNew('ecole'), 'fiche d\'école à vérifier', 'fiches d\'écoles à vérifier']];
+    ['mentors', 'i-users', partNew('mentor'), 'mentor à examiner', 'mentors à examiner'], ['temrecus', 'i-msg', partNew('temoignage'), 'témoignage à vérifier', 'témoignages à vérifier'], ['opportunites', 'i-star', partNew('opportunite'), 'opportunité proposée', 'opportunités proposées'], ['fichesecoles', 'i-edit', partNew('ecole'), 'fiche d\'école à vérifier', 'fiches d\'écoles à vérifier'],
+    ['consultants', 'i-brief', typeof consultantsAttente === 'function' ? consultantsAttente() : 0, 'envoi de consultant à lire', 'envois de consultants à lire']];
   attente.forEach(([k, , n]) => navCntSet(k, n));
   const warn = [!j.reglages.email && 'Les e-mails ne partent pas encore : ajoutez BREVO_API_KEY et MAIL_FROM dans Cloudflare. Sans eux, personne ne peut recevoir de code de connexion.',
     !j.reglages.publication && 'La publication automatique n\'est pas encore branchée : ajoutez GITHUB_TOKEN dans Cloudflare pour publier les propositions de l\'équipe en un clic.',
@@ -1296,7 +1305,7 @@ function drawMem() {
     <div class="akpis"><div class="card hl"><b>${nf(T.comptes || 0)}</b><span>comptes créés</span></div><div class="card"><b>${nf(T.nouveaux_7j || 0)}</b><span>nouveaux cette semaine</span></div><div class="card"><b>${nf(T.actifs_30j || 0)}</b><span>venus ces 30 jours</span></div><div class="card"><b>${nf(T.parraines || 0)}</b><span>inscrits par un ambassadeur</span></div><div class="card"><b>${nf(ambs.filter(a => a.statut === 'accepte').length)}</b><span>ambassadeurs actifs</span></div></div>
     <div class="jt" style="margin-top:14px">${attente.map(([k, ic, n, one, many]) => `<a href="${adresse(VUES[k])}" class="${n ? 'on' : ''}"><span class="ic">${ico(ic)}</span><b>${nf(n)}</b><span>${n === 1 ? one : many}</span></a>`).join('')}</div>`; };
   $('#mem').innerHTML = '<div id="mpane"></div>';
-  ({membres: accueil, candidatures: () => mCand(cand), classement: () => mAmb(ambs), propositions: () => mProps(j.propositions), contributions: () => mContr(j.contributions), signalements: mSig, avis: mAvis, mentors: mMentors, temrecus: mTemRecus, opportunites: mOppor, fichesecoles: mFichesEc, equipe: mEquipe, comptes: mComptes, attequipe: mAttEq, carteequipe: mCarteEq, attestations: mAtt})[MTAB]();
+  ({membres: accueil, candidatures: () => mCand(cand), classement: () => mAmb(ambs), propositions: () => mProps(j.propositions), contributions: () => mContr(j.contributions), signalements: mSig, avis: mAvis, mentors: mMentors, temrecus: mTemRecus, opportunites: mOppor, fichesecoles: mFichesEc, equipe: mEquipe, consultants: () => mConsultants(), comptes: mComptes, attequipe: mAttEq, carteequipe: mCarteEq, attestations: mAtt})[MTAB]();
 }
 /* Seule la sous-rubrique choisie est dessinée dans « Membres et équipe » */
 surVue = v => { if (v.sections[0] === 'membres' && v.cle !== MTAB) { MTAB = v.cle; if (MEM) drawMem(); } };
@@ -1497,13 +1506,14 @@ const POSTE_D = {communication: 'Publie sur la chaîne WhatsApp et la page Faceb
   community: 'Prépare les textes à partager sur WhatsApp, Facebook et LinkedIn, suit les chiffres de la communauté et les témoignages.',
   partenariats: 'Suit les entreprises, écoles et sponsors (sans voir les montants), prépare les relances, donne son avis sur les organisations et les demandes « À la une ».',
   ambassadeurs: 'Lit les candidatures, suit le classement et donne son avis sur les candidatures et les actions déclarées.',
-  moderation: 'Vérifie les offres envoyées par les organisations et celles signalées par les visiteurs, repère les arnaques et propose de retirer les fiches douteuses.'};
+  moderation: 'Vérifie les offres envoyées par les organisations et celles signalées par les visiteurs, repère les arnaques et propose de retirer les fiches douteuses.',
+  consultant: 'Vous conseille : missions, recommandations, avis sur les fiches, rendez-vous, temps passé et documents. Ne publie rien et ne voit ni les revenus, ni les membres, ni leurs coordonnées. Laissez les rubriques décochées. Son travail se suit dans « Consultants ».'};
 function rubChecks(sel) {
   const all = Object.keys(RUBS).map(k => [k, RUBS[k].label]).concat(Object.entries(CORRL).map(([k, l]) => [k, l + ' (corrections)']));
   return `<div class="rubs"><label><input type="checkbox" value="*" ${sel.includes('*') ? 'checked' : ''}> <b>Toutes les rubriques</b></label>${all.map(([k, l]) => `<label><input type="checkbox" value="${k}" ${sel.includes(k) ? 'checked' : ''}> ${esc(l)}</label>`).join('')}</div>`;
 }
 // Le nom de chaque tâche à cocher (une tâche ouvre l'écran du poste correspondant)
-const TACHE_N = {contenus: 'Relire les contenus du site', communication: 'Partager les échéances et les actualités', community: 'Animer la communauté', partenariats: 'Suivre les partenariats', ambassadeurs: 'Suivre les ambassadeurs', moderation: 'Vérifier les offres et les signalements'};
+const TACHE_N = {contenus: 'Relire les contenus du site', communication: 'Partager les échéances et les actualités', community: 'Animer la communauté', partenariats: 'Suivre les partenariats', ambassadeurs: 'Suivre les ambassadeurs', moderation: 'Vérifier les offres et les signalements', consultant: 'Conseiller le fondateur'};
 function mEquipe() {
   const E = MEM.equipe;
   $('#mpane').innerHTML = `<form class="card mc" id="eq-f"><h3>Donner un accès</h3><p class="meta">La personne doit d'abord avoir créé son compte (avec son e-mail) sur la page « Mon espace » du site. Choisissez son poste, puis cochez ou décochez ce qui lui est permis : elle trouve ses écrans dans « Mon poste ». Elle ne voit jamais vos revenus, vos réglages ni le code, et chaque décision finale reste la vôtre.</p>
@@ -1513,7 +1523,7 @@ function mEquipe() {
       <select id="eq-m"><option value="validation">Chaque changement attend mon accord</option><option value="directe">Publication directe, sans mon accord</option></select></div>
       <p class="poste-d" id="eq-pd"></p>
       <h4 class="eqh">Ce que cette personne peut faire</h4>
-      <div class="tck" id="eq-t">${Object.entries(MEM.postes || {}).map(([k, p]) => `<label><input type="checkbox" value="${k}"><span><b>${esc(TACHE_N[k] || p.label)}</b><small>${esc(POSTE_D[k] || '')}</small>${p.perso ? `<small class="perso">Attention, montre ${esc(p.perso)}.</small>` : ''}</span></label>`).join('')}</div>
+      <div class="tck" id="eq-t">${Object.entries(MEM.postes || {}).filter(([k]) => k !== 'consultant').map(([k, p]) => `<label><input type="checkbox" value="${k}"><span><b>${esc(TACHE_N[k] || p.label)}</b><small>${esc(POSTE_D[k] || '')}</small>${p.perso ? `<small class="perso">Attention, montre ${esc(p.perso)}.</small>` : ''}</span></label>`).join('')}</div>
       <p class="meta">Toujours à vous seul : la liste des membres, les revenus, les accès de l'équipe, les réglages et votre clé.</p>
       <h4 class="eqh">Les rubriques du site qu'elle peut mettre à jour</h4>
       ${rubChecks([])}
@@ -1525,6 +1535,7 @@ function mEquipe() {
   const coche = L => f.querySelectorAll('#eq-t input').forEach(c => c.checked = L.includes(c.value));
   $('#eq-p').onchange = () => { const k = $('#eq-p').value, P = MEM.postes[k]; desc(); coche(P ? [k] : []); if (!P) return; $('#eq-r').value = P.role; f.querySelectorAll('.rubs input').forEach(c => c.checked = P.rubriques.includes(c.value)); };
   f.onsubmit = e => { e.preventDefault(); const rubs = [...f.querySelectorAll('.rubs input:checked')].map(x => x.value); const taches = [...f.querySelectorAll('#eq-t input:checked')].map(x => x.value);
+    if ($('#eq-p').value === 'consultant') taches.push('consultant');
     if (!rubs.length && !taches.length) return alert('Cochez au moins une tâche ou une rubrique.');
     // Un avertissement pour les tâches personnelles que la personne n'avait pas encore
     const avant = (E.find(z => z.email.toLowerCase() === $('#eq-e').value.trim().toLowerCase()) || {}).taches || [];

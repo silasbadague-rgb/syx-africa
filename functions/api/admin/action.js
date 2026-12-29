@@ -6,6 +6,7 @@
 //  carte_equipe  délivrer la carte de membre d'un membre de l'équipe (poste, validité) ou l'annuler
 //  attestation_equipe  délivrer l'attestation de fonction d'un membre de l'équipe (poste, dates) ou l'annuler
 //  equipe        donner, modifier ou retirer un accès à des rubriques
+//  consultant    confier une mission à un consultant, lui répondre, lui proposer un rendez-vous (voir equipe/_consultant.js)
 //  proposition   publier ou refuser une proposition de modification
 //  signalement   clore un signalement d'offre (traité : l'offre a été corrigée ou retirée ; classé : sans suite)
 //  avis_site     publier l'avis d'un visiteur dans les témoignages (seulement avec son accord), le garder sans le publier, ou l'effacer
@@ -13,8 +14,9 @@
 //  supprimer     supprimer définitivement un ou plusieurs comptes (membre, organisation, ambassadeur) et tout ce qui s'y rattache
 
 import {ensureOrg} from '../organisation/_org.js';
-import {json, ensure, adminCheck, readBody, now, clean, randCode, sendMail, rubriques, CORRECTIONS, canPublish, publishChange, applyProposal, logJ, POSTES, siteUrl, salut, nomComplet, cleanLong, cleanItem, missingFields, effacerTraces, ficheEcole} from '../_base.js';
+import {json, ensure, adminCheck, readBody, now, clean, randCode, sendMail, rubriques, CORRECTIONS, canPublish, publishChange, applyProposal, logJ, POSTES, siteUrl, salut, nomComplet, cleanLong, cleanItem, missingFields, effacerTraces, ficheEcole, MAX_CONSULTANTS} from '../_base.js';
 import {lettre} from '../_mail.js';
+import {actionFondateur} from '../equipe/_consultant.js';
 
 // Rubriques où le fondateur peut publier une opportunité proposée par un visiteur
 const RUB_OPP = ['bourses', 'offres', 'concours', 'formations', 'evenements'];
@@ -237,7 +239,11 @@ export async function onRequestPost({request, env}) {
       // Un poste (Responsable contenus, Modérateur…) ouvre son tableau de bord dans /espace ; les rubriques restent au choix du fondateur
       const poste = POSTES[b.poste] ? b.poste : null;
       const rubs = (Array.isArray(b.rubriques) ? b.rubriques : []).filter(r => r === '*' || R[r] || CORRECTIONS[r]);
-      const role = ROLES.includes(b.role) ? b.role : 'contributeur', mode = b.mode === 'directe' ? 'directe' : 'validation';
+      const role = ROLES.includes(b.role) ? b.role : 'contributeur', mode = b.mode === 'directe' && poste !== 'consultant' ? 'directe' : 'validation'; // un consultant ne publie jamais lui-même
+      if (poste === 'consultant') {
+        const n = await DB.prepare("SELECT COUNT(*) AS n FROM equipe WHERE poste = 'consultant' AND compte_id != ?").bind(c.id).first();
+        if (n.n >= MAX_CONSULTANTS) return json({erreur: 'consultants-complet', detail: `les ${MAX_CONSULTANTS} places de consultant sont prises. Retirez d'abord l'accès de l'un d'eux.`}, 409);
+      }
       // Tâches cochées une par une. Sans liste envoyée, le poste garde sa tâche d'origine
       const taches = Array.isArray(b.taches) ? Object.keys(POSTES).filter(k => b.taches.includes(k)) : null;
       if (!rubs.length && !(taches ? taches.length : poste)) return json({erreur: 'rubriques'}, 400);
@@ -257,6 +263,7 @@ export async function onRequestPost({request, env}) {
           espace().en]});
       return json({ok: true});
     }
+    case 'consultant': return actionFondateur({env, b, compte, ecrire, J});
     case 'proposition': {
       const p = await DB.prepare('SELECT * FROM propositions WHERE id = ?').bind(b.id).first();
       if (!p || p.statut !== 'en_attente') return json({erreur: 'introuvable'}, 404);

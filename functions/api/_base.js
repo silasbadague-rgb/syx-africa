@@ -82,6 +82,11 @@ const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS avis (
     cible TEXT NOT NULL, cible_id INTEGER NOT NULL, compte_id INTEGER NOT NULL, avis TEXT NOT NULL, note TEXT, cree_le INTEGER NOT NULL,
     PRIMARY KEY (cible, cible_id, compte_id))`,
+  // Espace des consultants : missions, recommandations, temps, rendez-vous, documents et messages (voir equipe/_consultant.js)
+  `CREATE TABLE IF NOT EXISTS consultants (
+    id INTEGER PRIMARY KEY AUTOINCREMENT, compte_id INTEGER NOT NULL, genre TEXT NOT NULL, statut TEXT NOT NULL, par TEXT NOT NULL,
+    donnees TEXT NOT NULL, reponse TEXT, cree_le INTEGER NOT NULL, maj INTEGER NOT NULL, decide_le INTEGER)`,
+  'CREATE INDEX IF NOT EXISTS consultants_compte ON consultants (compte_id, genre)',
   // Offres signalées par les visiteurs (arnaque, argent demandé, lien cassé, offre expirée, erreur)
   `CREATE TABLE IF NOT EXISTS signalements (
     id INTEGER PRIMARY KEY AUTOINCREMENT, page TEXT, titre TEXT NOT NULL, lien TEXT, motif TEXT NOT NULL, detail TEXT, contact TEXT,
@@ -169,8 +174,12 @@ export const POSTES = {
   ambassadeurs: {label: 'Coordinateur des ambassadeurs', role: 'contributeur', avis: ['candidature', 'contribution'],
     rubriques: []},
   moderation: {label: 'Modérateur des offres', role: 'gestionnaire', avis: ['proposition', 'signalement'],
-    rubriques: ['offres', 'emplois', 'agriculture', 'bourses']}
+    rubriques: ['offres', 'emplois', 'agriculture', 'bourses']},
+  // Conseille sans rien publier. Ne reçoit ni revenus, ni noms, ni coordonnées (voir equipe/_consultant.js)
+  consultant: {label: 'Consultant', role: 'contributeur', avis: ['proposition'], rubriques: []}
 };
+// Nombre de consultants en même temps. Pour en accueillir plus, il suffit de changer ce nombre.
+export const MAX_CONSULTANTS = 3;
 // Tâches permises à un membre de l'équipe, cochées une par une par le fondateur : chaque tâche ouvre l'écran du poste du même nom.
 // Sans choix enregistré (accès donnés avant les cases à cocher), la personne garde exactement la tâche de son poste.
 export const tachesDe = eq => {
@@ -178,7 +187,8 @@ export const tachesDe = eq => {
   let L = null;
   try { L = eq.taches ? JSON.parse(eq.taches) : null; } catch (e) { L = []; }
   if (!Array.isArray(L)) L = eq.poste ? [eq.poste] : [];
-  return Object.keys(POSTES).filter(k => L.includes(k));
+  // L'espace du consultant va avec le poste, et seulement avec lui : c'est ce qui permet d'en compter les places
+  return Object.keys(POSTES).filter(k => k === 'consultant' ? eq.poste === k : L.includes(k));
 };
 // Tâches qui montrent des coordonnées ou des informations personnelles : jamais cochées sans un avertissement
 export const TACHES_PERSO = {
@@ -269,6 +279,7 @@ export const effacerTraces = async (DB, c) => {
   const email = String(c.email || '').toLowerCase();
   for (const [sql, ...v] of [
     ['DELETE FROM espace_donnees WHERE compte_id = ?', c.id],
+    ['DELETE FROM consultants WHERE compte_id = ?', c.id],
     ["DELETE FROM alertes WHERE canal = 'email' AND contact = ?", email],
     ['DELETE FROM alertes WHERE compte_id = ?1 OR (confirme = 0 AND demandeur = ?1)', c.id],
     ['DELETE FROM premium_envois WHERE premium_id IN (SELECT id FROM premium WHERE lower(email) = ?)', email],
