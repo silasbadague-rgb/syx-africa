@@ -4626,8 +4626,8 @@
    "texte_fr": "Master professionnel en démographie et doctorat : population, enquêtes, statistique et développement.",
    "texte_en": "Professional master's in demography and doctorate: population, surveys, statistics and development.",
    "lien": "https://iford-cm.org/",
-   "acces_fr": "Concours international, organisé dans votre pays de résidence. La session de février 2027 est lancée ; la date limite dépend du pays.",
-   "acces_en": "International exam, held in your country of residence. The February 2027 session is open; the deadline depends on the country.",
+   "acces_fr": "Concours international, organisé dans votre pays de résidence. L'IFORD annonce une inscription jusqu'au 31 décembre 2026, mais votre pays peut fixer une autre date.",
+   "acces_en": "International exam, held in your country of residence. IFORD announces registration until 31 December 2026, but your country may set a different date.",
    "liens": [],
    "pays": "CM",
    "type": "intl",
@@ -4643,8 +4643,8 @@
    "tutelle": "États membres, avec l'Université de Yaoundé II",
    "conditions": "Après la licence.",
    "conditions_en": "After the bachelor's degree.",
-   "calendrier": "Session de février 2027 : chaque pays fixe sa date limite.\nCameroun, selon la presse : inscription jusqu'au 31 décembre 2026, épreuves les 23 et 24 février 2027.",
-   "calendrier_en": "February 2027 session: each country sets its own deadline.\nCameroon, according to the press: registration until 31 December 2026, exams on 23 and 24 February 2027.",
+   "calendrier": "31 décembre 2026 : fin des inscriptions selon l'affiche de l'IFORD. Votre pays peut fixer une autre date.\n23 et 24 février 2027 : épreuves.",
+   "calendrier_en": "31 December 2026: registration closes, according to IFORD's poster. Your country may set a different date.\n23 and 24 February 2027: exams.",
    "pieces": "Au Cameroun, le dossier spécial se retire au ministère de la Fonction publique (MINFOPRA), à la direction du développement des ressources humaines de l'État. Ailleurs, à la direction de la statistique ou à l'institution choisie par le pays. On compose dans son pays de résidence.",
    "pieces_en": "In Cameroon, the special file is collected at the Ministry of Public Service (MINFOPRA), State human resources development department. Elsewhere, at the statistics directorate or the institution chosen by the country. You sit the exam in your country of residence.",
    "contact": "iford@iford-cm.org ; (237) 222 23 29 47",
@@ -4652,6 +4652,11 @@
    "a_savoir": "Le détail du concours est dans la rubrique Concours, fiche « Concours de l'IFORD, démographie (Yaoundé) ».",
    "lien_admission": "https://iford-cm.org/index.php?Itemid=1098&id=207&option=com_content&view=article",
    "sources": [
+    {
+     "texte_fr": "IFORD, affiche du concours de février 2027",
+     "texte_en": "IFORD, poster for the February 2027 exam",
+     "lien": "https://iford-cm.org/images/concours_2026/affiche_con_2026.jpeg"
+    },
     {
      "texte_fr": "IFORD, master professionnel",
      "texte_en": "IFORD, master professionnel",
@@ -4668,7 +4673,7 @@
      "lien": "https://kamerpower.com/fr/concours-iford-2015-lancement-du-concours-dentree-en-iford/"
     }
    ],
-   "date_repere": "",
+   "date_repere": "2026-12-31",
    "intitule_a_verifier": false,
    "annee_dates": 2027,
    "lien_communique": "",

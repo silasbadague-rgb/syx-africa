@@ -6071,8 +6071,8 @@
    ],
    "public_fr": "Étudiants internationaux",
    "public_en": "International students",
-   "texte_fr": "Selon la formation, 60 à 100 % des frais sont supprimés. Une allocation est possible : 7 000 riyals par mois en master, 9 000 en doctorat. Elle n'est pas garantie.",
-   "texte_en": "Depending on the programme, 60 to 100% of fees are waived. A stipend is possible: 7,000 riyals a month for a master's, 9,000 for a PhD. It is not guaranteed.",
+   "texte_fr": "Selon la formation, les frais sont supprimés en partie ou en totalité, et une allocation d'environ 4 000 à 11 000 riyals par mois est possible. L'aide est étudiée avec l'admission, sans dossier à part. Elle n'est pas garantie.",
+   "texte_en": "Depending on the programme, part or all of the fees are waived, and a stipend of about 4,000 to 11,000 riyals a month is possible. Aid is considered with admission, with no separate application. It is not guaranteed.",
    "lien": "https://www.hbku.edu.qa/en/scholarship",
    "periode_fr": "Rentrée 2027 : jusqu'au 1er février 2027",
    "periode_en": "2027 entry: until 1 February 2027",
@@ -6095,12 +6095,11 @@
    "destination_fr": "Taïwan",
    "destination_en": "Taiwan",
    "niveaux": [
-    "Licence",
     "Master",
     "Doctorat"
    ],
-   "public_fr": "Ressortissants des pays partenaires ; la licence est réservée à l'Eswatini",
-   "public_en": "Nationals of partner countries; the bachelor's is for Eswatini only",
+   "public_fr": "Ressortissants des pays partenaires de Taïwan ; la liste est à vérifier sur la page officielle",
+   "public_en": "Nationals of Taiwan's partner countries; check the list on the official page",
    "texte_fr": "Une bourse complète pour un master ou un doctorat enseigné à Taïwan. Attention, certaines universités ferment leurs admissions avant le 15 mars.",
    "texte_en": "A full scholarship for a master's or PhD taught in Taiwan. Note that some universities close their admissions before 15 March.",
    "lien": "https://www.icdf.org.tw/wSite/ct?xItem=69338&ctNode=31566&mp=2",
@@ -6110,24 +6109,12 @@
     "*"
    ],
    "financement": "c",
-   "pays_eligibles": [
-    "CI",
-    "DJ",
-    "SZ",
-    "ET",
-    "KE",
-    "SN",
-    "ZA",
-    "TZ",
-    "UG"
-   ],
    "date_limite": "2027-03-15",
    "lien_date_limite": "https://www.icdf.org.tw/wSite/ct?xItem=69338&ctNode=31566&mp=2",
    "cloturee": false,
    "mois_ouverture": 12,
    "mois_cloture": 3,
-   "pays_verifie_le": "2026-12-29",
-   "pays_source": "https://www.icdf.org.tw/wSite/ct?xItem=69338&ctNode=31566&mp=2"
+   "pays_a_verifier": true
   },
   {
    "nom": "Bourses de doctorat INPhINIT Incoming (Fondation la Caixa)",
