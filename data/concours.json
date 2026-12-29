@@ -4947,20 +4947,50 @@
    "pays": [
     "BJ"
    ],
-   "date_limite": "2026-08-17",
+   "date_limite": "2026-09-04",
    "date_epreuves": "2026-09-10",
-   "texte_fr": "Entrée en première année de plusieurs écoles des universités publiques, pour les titulaires du bac de l'année avec au moins la mention assez bien.",
-   "texte_en": "First-year entry to several schools of the public universities, for that year's baccalaureate holders with at least the “assez bien” grade.",
-   "periode_fr": "Session 2026 : inscriptions jusqu'au 17 août 2026, épreuves à partir du 10 septembre 2026",
-   "periode_en": "2026 session: registration until 17 August 2026, exams from 10 September 2026",
+   "texte_fr": "Un seul concours ouvre onze écoles des universités publiques : INMeS, IFSIO, ENSPD, ENSTIC, ENEAM, INSPEI, INJEPS, IUEP de Djougou, ENS de Porto-Novo et de Natitingou, ENSET de Lokossa. Chacune a sa fiche sur le site.",
+   "texte_en": "One exam opens eleven public university schools: INMeS, IFSIO, ENSPD, ENSTIC, ENEAM, INSPEI, INJEPS, IUEP Djougou, ENS Porto-Novo and Natitingou, ENSET Lokossa. Each has its page on the site.",
+   "periode_fr": "Session 2026 : inscriptions prolongées au 4 septembre 2026, épreuves les 10 et 11 septembre 2026",
+   "periode_en": "2026 session: registration extended to 4 September 2026, exams on 10 and 11 September 2026",
    "annee_dates": 2026,
    "lien": "https://www.gouv.bj/article/3619/concours-entree-dans-ecoles-instituts-universites-publiques-benin-inscriptions-ouvertes/",
    "fiche": {
-    "savoir": [
-     "Des aménagements existent pour les candidats handicapés.",
-     "Arrangements exist for candidates with disabilities."
+    "cond": [
+     "Être béninois, avoir 21 ans au plus au 31 décembre de l'année du bac et le bac de l'année avec au moins la mention Assez bien. La limite d'âge monte de cinq ans pour les candidats handicapés.",
+     "Be Beninese, at most 21 on 31 December of the bac year, and hold that year's bac with at least an Assez bien grade. The age limit rises by five years for candidates with disabilities."
     ],
-    "court": true
+    "dates": [
+     "Session 2026 : écrit le 10 septembre pour les instituts professionnels et le 11 pour les écoles normales.",
+     "2026 session: written exam on 10 September for professional institutes and on the 11th for teacher colleges."
+    ],
+    "dos": [
+     "Préinscription sur concours.enseignementsuperieur.gouv.bj, puis dépôt de la fiche imprimée, de la fiche d'inscription retirée sur place et du reçu de paiement. Centres à Cotonou, Porto-Novo, Abomey, Lokossa, Parakou et Natitingou.",
+     "Pre-register at concours.enseignementsuperieur.gouv.bj, then hand in the printed form, the registration form collected on site and the payment receipt. Centres in Cotonou, Porto-Novo, Abomey, Lokossa, Parakou and Natitingou."
+    ],
+    "frais": [
+     "5 000 F CFA, à verser au Trésor public.",
+     "5,000 CFA francs, paid to the Treasury."
+    ],
+    "savoir": [
+     "Les candidats handicapés ont un tiers de temps en plus, avec un certificat d'un spécialiste d'un hôpital public.",
+     "Candidates with disabilities get a third more time, with a certificate from a public hospital specialist."
+    ],
+    "src": [
+     [
+      "Gouvernement du Bénin, communiqué du concours",
+      "https://www.gouv.bj/article/3619/concours-entree-dans-ecoles-instituts-universites-publiques-benin-inscriptions-ouvertes/"
+     ],
+     [
+      "La Nouvelle Tribune, conditions et dossier",
+      "https://lanouvelletribune.info/2026/08/benin-les-concours-dentree-dans-les-ecoles-et-instituts-publics-ouverts-aux-nouveaux-bacheliers/"
+     ],
+     [
+      "Bénin Web TV, report de la date limite",
+      "https://beninwebtv.bj/en/benin-prorogation-de-la-date-dinscription-pour-les-concours-dentree-dans-les-ecoles-universitaires-publiques/"
+     ]
+    ],
+    "le": "2026-12-29"
    }
   },
   {
@@ -4980,11 +5010,67 @@
    "annee_dates": 2026,
    "lien": "https://lanouvelletribune.info/2026/04/benin-recrutement-de-100-agents-pour-la-justice/",
    "fiche": {
-    "frais": [
-     "5 000 FCFA.",
-     "5,000 CFA francs."
+    "cond": [
+     "Auditeur de justice : master en droit et 21 à 35 ans au 1er janvier. Greffier : licence en droit et 18 à 38 ans au 31 décembre. Être béninois.",
+     "Trainee magistrate: law master's and aged 21 to 35 on 1 January. Clerk: law bachelor's and aged 18 to 38 on 31 December. Be Beninese."
     ],
-    "court": true
+    "dates": [
+     "Session 2026 : dossiers du 27 avril au 11 mai, épreuves les 20 et 21 juin.",
+     "2026 session: files from 27 April to 11 May, exams on 20 and 21 June."
+    ],
+    "places": [
+     "100 : 50 auditeurs de justice et 50 élèves greffiers.",
+     "100: 50 trainee magistrates and 50 trainee clerks."
+    ],
+    "dos": [
+     "Fiche d'inscription, diplômes, certificat de nationalité, casier judiciaire, certificat médical et reçu. Dépôt dans les directions départementales du Travail.",
+     "Registration form, diplomas, nationality certificate, criminal record extract, medical certificate and receipt. Hand it in at departmental labour offices."
+    ],
+    "frais": [
+     "5 000 F CFA, à payer en ligne au Trésor public.",
+     "5,000 CFA francs, paid online to the Treasury."
+    ],
+    "prep": [
+     "Il faut 12 sur 20 de moyenne pour être admis. Une note sous 8 élimine un auditeur, sous 5 un greffier.",
+     "You need an average of 12 out of 20 to pass. A mark below 8 eliminates a trainee magistrate, below 5 a clerk."
+    ],
+    "voies": [
+     {
+      "n": [
+       "Auditeur de justice",
+       "Trainee magistrate"
+      ],
+      "r": [
+       [
+        "Matières",
+        "Subjects",
+        "Culture générale, procédure pénale et procédure civile.",
+        "General knowledge, criminal procedure and civil procedure."
+       ]
+      ]
+     },
+     {
+      "n": [
+       "Élève greffier",
+       "Trainee clerk"
+      ],
+      "r": [
+       [
+        "Matières",
+        "Subjects",
+        "Culture générale et droit pénal général.",
+        "General knowledge and general criminal law."
+       ]
+      ]
+     }
+    ],
+    "src": [
+     [
+      "La Nouvelle Tribune, communiqué du ministère de la Fonction publique",
+      "https://lanouvelletribune.info/2026/04/benin-recrutement-de-100-agents-pour-la-justice/"
+     ]
+    ],
+    "le": "2026-12-29"
    }
   },
   {
@@ -5024,18 +5110,806 @@
     "BJ"
    ],
    "date_epreuves": "2026-03-07",
-   "texte_fr": "850 militaires du rang recrutés en 2026, dont 100 spécialistes sur titre.",
-   "texte_en": "850 enlisted soldiers recruited in 2026, including 100 qualified specialists.",
-   "periode_fr": "Session 2026 : épreuves à partir du 7 mars 2026",
-   "periode_en": "2026 session: exams from 7 March 2026",
+   "texte_fr": "750 jeunes recrutés comme militaires du rang en 2026, avec le BEPC. Un autre concours recrute 100 spécialistes.",
+   "texte_en": "750 young people recruited as enlisted soldiers in 2026, with the BEPC. A separate exam recruits 100 specialists.",
+   "periode_fr": "Session 2026 : dossiers du 19 janvier au 6 février, épreuves le 7 mars 2026",
+   "periode_en": "2026 session: files from 19 January to 6 February, exams on 7 March 2026",
    "annee_dates": 2026,
    "lien": "https://www.gouv.bj/article/3460/recrutement-militaire-2026-epreuves-concours-prevues-samedi-mars/",
    "fiche": {
-    "epr": [
-     "Seuls les candidats retenus après l'étude des dossiers passent les épreuves écrites, pratiques et l'entretien.",
-     "Only candidates kept after the file review take the written and practical tests and the interview."
+    "cond": [
+     "Être béninois, avoir entre 18 et 25 ans et le BEPC. Taille d'au moins 1,60 m pour les femmes et 1,65 m pour les hommes.",
+     "Be Beninese, aged 18 to 25, with the BEPC. Height of at least 1.60 m for women and 1.65 m for men."
     ],
-    "court": true
+    "dates": [
+     "Les dates de 2027 ne sont pas publiées. En 2026, le dépôt a commencé le 19 janvier : surveillez ce mois.",
+     "The 2027 dates are not out. In 2026, applications opened on 19 January: watch that month."
+    ],
+    "places": [
+     "750.",
+     "750."
+    ],
+    "dos": [
+     "Fiche à retirer sur place, acte de naissance, pièce d'identité, certificat de nationalité, casier judiciaire de moins de trois mois, BEPC, certificats de résidence et d'aptitude médicale. Dépôt dans les douze préfectures.",
+     "Form collected on site, birth certificate, ID, nationality certificate, criminal record extract under three months old, BEPC, residence and medical fitness certificates. Hand it in at the twelve prefectures."
+    ],
+    "voies": [
+     {
+      "n": [
+       "Déroulement",
+       "Stages"
+      ],
+      "r": [
+       [
+        "1",
+        "1",
+        "Course de 4 km pour les femmes, 6 km pour les hommes, éliminatoire.",
+        "A 4 km run for women, 6 km for men, eliminatory."
+       ],
+       [
+        "2",
+        "2",
+        "Épreuve écrite.",
+        "Written exam."
+       ],
+       [
+        "3",
+        "3",
+        "Entretien, puis visite médicale.",
+        "Interview, then medical check."
+       ]
+      ]
+     }
+    ],
+    "src": [
+     [
+      "La Nouvelle Tribune, conditions",
+      "https://lanouvelletribune.info/2026/01/recrutement-au-sein-de-larmee-beninoise-voici-les-conditions-et-les-criteres/"
+     ],
+     [
+      "Gouvernement du Bénin, date des épreuves",
+      "https://www.gouv.bj/article/3460/recrutement-militaire-2026-epreuves-concours-prevues-samedi-mars/"
+     ]
+    ],
+    "le": "2026-12-29"
+   },
+   "ouverture": "2026-01-19",
+   "date_limite": "2026-02-06"
+  },
+  {
+   "nom": "Concours de l'INMeS et de l'IFSIO, infirmiers et sages-femmes (Bénin)",
+   "nom_en": "INMeS and IFSIO exam, nurses and midwives (Benin)",
+   "type": "sante",
+   "pays": [
+    "BJ"
+   ],
+   "date_limite": "2026-09-04",
+   "date_epreuves": "2026-09-10",
+   "texte_fr": "L'Institut national médico-sanitaire de Cotonou et l'IFSIO de Parakou forment les infirmiers et les sages-femmes diplômés d'État.",
+   "texte_en": "The national medical institute in Cotonou and IFSIO in Parakou train State-registered nurses and midwives.",
+   "periode_fr": "Session 2026 : dossiers jusqu'au 4 septembre, écrit le 10 septembre 2026",
+   "periode_en": "2026 session: files until 4 September, written exam on 10 September 2026",
+   "annee_dates": 2026,
+   "lien": "https://enseignementsuperieur.gouv.bj/uploads/document_actualite/4fa961e0a40ad936d2999887d6721e15.pdf",
+   "fiche": {
+    "cond": [
+     "Bac C ou D conseillé. Être béninois, avoir 21 ans au plus au 31 décembre de l'année du bac et le bac de l'année avec au moins la mention Assez bien. La limite d'âge monte de cinq ans pour les candidats handicapés.",
+     "Bac C or D recommended. Be Beninese, at most 21 on 31 December of the bac year, and hold that year's bac with at least an Assez bien grade. The age limit rises by five years for candidates with disabilities."
+    ],
+    "dates": [
+     "Session 2026 : dossiers jusqu'au 17 août, prolongés au 4 septembre à 17 h, écrit le 10 septembre.",
+     "2026 session: files until 17 August, extended to 4 September at 5 pm, written exam on 10 September."
+    ],
+    "places": [
+     "180 places avec bourse : à l'INMeS, 40 en soins infirmiers et 40 en soins obstétricaux, à l'IFSIO, 50 et 50.",
+     "180 places with a grant: at INMeS, 40 in nursing and 40 in midwifery, at IFSIO, 50 and 50."
+    ],
+    "dos": [
+     "Préinscription sur concours.enseignementsuperieur.gouv.bj, puis dépôt de la fiche imprimée, de la fiche d'inscription retirée sur place et du reçu de paiement. Centres à Cotonou, Porto-Novo, Abomey, Lokossa, Parakou et Natitingou.",
+     "Pre-register at concours.enseignementsuperieur.gouv.bj, then hand in the printed form, the registration form collected on site and the payment receipt. Centres in Cotonou, Porto-Novo, Abomey, Lokossa, Parakou and Natitingou."
+    ],
+    "frais": [
+     "5 000 F CFA, à verser au Trésor public.",
+     "5,000 CFA francs, paid to the Treasury."
+    ],
+    "apres": [
+     "Infirmier diplômé d'État ou sage-femme diplômée d'État.",
+     "State-registered nurse or midwife."
+    ],
+    "src": [
+     [
+      "Guide officiel d'orientation 2026-2027",
+      "https://enseignementsuperieur.gouv.bj/uploads/document_actualite/4fa961e0a40ad936d2999887d6721e15.pdf"
+     ],
+     [
+      "Gouvernement du Bénin, communiqué du concours",
+      "https://www.gouv.bj/article/3619/concours-entree-dans-ecoles-instituts-universites-publiques-benin-inscriptions-ouvertes/"
+     ],
+     [
+      "La Nouvelle Tribune, conditions et dossier",
+      "https://lanouvelletribune.info/2026/08/benin-les-concours-dentree-dans-les-ecoles-et-instituts-publics-ouverts-aux-nouveaux-bacheliers/"
+     ],
+     [
+      "Bénin Web TV, report de la date limite",
+      "https://beninwebtv.bj/en/benin-prorogation-de-la-date-dinscription-pour-les-concours-dentree-dans-les-ecoles-universitaires-publiques/"
+     ]
+    ],
+    "le": "2026-12-29"
+   }
+  },
+  {
+   "nom": "Concours de statistique et planification, ENEAM et ENSPD (Bénin)",
+   "nom_en": "Statistics and planning exam, ENEAM and ENSPD (Benin)",
+   "type": "ecole",
+   "pays": [
+    "BJ"
+   ],
+   "date_limite": "2026-09-04",
+   "date_epreuves": "2026-09-10",
+   "texte_fr": "Deux écoles publiques qui recrutent des profils forts en mathématiques pour la statistique et la planification.",
+   "texte_en": "Two public schools that recruit strong mathematics profiles for statistics and planning.",
+   "periode_fr": "Session 2026 : dossiers jusqu'au 4 septembre, écrit le 10 septembre 2026",
+   "periode_en": "2026 session: files until 4 September, written exam on 10 September 2026",
+   "annee_dates": 2026,
+   "lien": "https://enseignementsuperieur.gouv.bj/uploads/document_actualite/4fa961e0a40ad936d2999887d6721e15.pdf",
+   "fiche": {
+    "cond": [
+     "Bac C ou D conseillé. Être béninois, avoir 21 ans au plus au 31 décembre de l'année du bac et le bac de l'année avec au moins la mention Assez bien. La limite d'âge monte de cinq ans pour les candidats handicapés.",
+     "Bac C or D recommended. Be Beninese, at most 21 on 31 December of the bac year, and hold that year's bac with at least an Assez bien grade. The age limit rises by five years for candidates with disabilities."
+    ],
+    "dates": [
+     "Session 2026 : dossiers jusqu'au 17 août, prolongés au 4 septembre à 17 h, écrit le 10 septembre.",
+     "2026 session: files until 17 August, extended to 4 September at 5 pm, written exam on 10 September."
+    ],
+    "places": [
+     "75 places avec bourse : 40 à l'ENEAM et 35 à l'ENSPD.",
+     "75 places with a grant: 40 at ENEAM and 35 at ENSPD."
+    ],
+    "dos": [
+     "Préinscription sur concours.enseignementsuperieur.gouv.bj, puis dépôt de la fiche imprimée, de la fiche d'inscription retirée sur place et du reçu de paiement. Centres à Cotonou, Porto-Novo, Abomey, Lokossa, Parakou et Natitingou.",
+     "Pre-register at concours.enseignementsuperieur.gouv.bj, then hand in the printed form, the registration form collected on site and the payment receipt. Centres in Cotonou, Porto-Novo, Abomey, Lokossa, Parakou and Natitingou."
+    ],
+    "frais": [
+     "5 000 F CFA, à verser au Trésor public.",
+     "5,000 CFA francs, paid to the Treasury."
+    ],
+    "apres": [
+     "Statisticien, planificateur, chargé de suivi-évaluation, cabinet d'études.",
+     "Statistician, planner, monitoring and evaluation officer, consultancy work."
+    ],
+    "voies": [
+     {
+      "n": [
+       "ENEAM, Cotonou",
+       "ENEAM, Cotonou"
+      ],
+      "r": [
+       [
+        "Filières",
+        "Courses",
+        "Statistique économique et sectorielle, 20 places. Statistique démographique et sociale, 20 places.",
+        "Economic and sector statistics, 20 places. Demographic and social statistics, 20 places."
+       ]
+      ]
+     },
+     {
+      "n": [
+       "ENSPD, Parakou",
+       "ENSPD, Parakou"
+      ],
+      "r": [
+       [
+        "Filières",
+        "Courses",
+        "Statistiques appliquées, 15 places. Planification et suivi-évaluation, 20 places.",
+        "Applied statistics, 15 places. Planning, monitoring and evaluation, 20 places."
+       ]
+      ]
+     }
+    ],
+    "savoir": [
+     "Les autres filières de l'ENEAM recrutent sur classement au bac, sans concours.",
+     "The other ENEAM courses select on bac ranking, without an exam."
+    ],
+    "src": [
+     [
+      "Guide officiel d'orientation 2026-2027",
+      "https://enseignementsuperieur.gouv.bj/uploads/document_actualite/4fa961e0a40ad936d2999887d6721e15.pdf"
+     ],
+     [
+      "Gouvernement du Bénin, communiqué du concours",
+      "https://www.gouv.bj/article/3619/concours-entree-dans-ecoles-instituts-universites-publiques-benin-inscriptions-ouvertes/"
+     ],
+     [
+      "La Nouvelle Tribune, conditions et dossier",
+      "https://lanouvelletribune.info/2026/08/benin-les-concours-dentree-dans-les-ecoles-et-instituts-publics-ouverts-aux-nouveaux-bacheliers/"
+     ],
+     [
+      "Bénin Web TV, report de la date limite",
+      "https://beninwebtv.bj/en/benin-prorogation-de-la-date-dinscription-pour-les-concours-dentree-dans-les-ecoles-universitaires-publiques/"
+     ]
+    ],
+    "le": "2026-12-29"
+   }
+  },
+  {
+   "nom": "Concours de l'ENSTIC, journalisme et audiovisuel (Bénin)",
+   "nom_en": "ENSTIC exam, journalism and audiovisual (Benin)",
+   "type": "ecole",
+   "pays": [
+    "BJ"
+   ],
+   "date_limite": "2026-09-04",
+   "date_epreuves": "2026-09-10",
+   "texte_fr": "L'école de l'Université d'Abomey-Calavi pour devenir journaliste ou travailler dans l'image et le multimédia.",
+   "texte_en": "The University of Abomey-Calavi school for journalism, film and multimedia work.",
+   "periode_fr": "Session 2026 : dossiers jusqu'au 4 septembre, écrit le 10 septembre 2026",
+   "periode_en": "2026 session: files until 4 September, written exam on 10 September 2026",
+   "annee_dates": 2026,
+   "lien": "https://enseignementsuperieur.gouv.bj/uploads/document_actualite/4fa961e0a40ad936d2999887d6721e15.pdf",
+   "fiche": {
+    "cond": [
+     "Bac A1, A2, B, C, D, G1, G2 ou G3 conseillé. Être béninois, avoir 21 ans au plus au 31 décembre de l'année du bac et le bac de l'année avec au moins la mention Assez bien. La limite d'âge monte de cinq ans pour les candidats handicapés.",
+     "Bac A1, A2, B, C, D, G1, G2 or G3 recommended. Be Beninese, at most 21 on 31 December of the bac year, and hold that year's bac with at least an Assez bien grade. The age limit rises by five years for candidates with disabilities."
+    ],
+    "dates": [
+     "Session 2026 : dossiers jusqu'au 17 août, prolongés au 4 septembre à 17 h, écrit le 10 septembre.",
+     "2026 session: files until 17 August, extended to 4 September at 5 pm, written exam on 10 September."
+    ],
+    "places": [
+     "30 places avec bourse : 15 en journalisme et 15 en audiovisuel et multimédia.",
+     "30 places with a grant: 15 in journalism and 15 in audiovisual and multimedia."
+    ],
+    "dos": [
+     "Préinscription sur concours.enseignementsuperieur.gouv.bj, puis dépôt de la fiche imprimée, de la fiche d'inscription retirée sur place et du reçu de paiement. Centres à Cotonou, Porto-Novo, Abomey, Lokossa, Parakou et Natitingou.",
+     "Pre-register at concours.enseignementsuperieur.gouv.bj, then hand in the printed form, the registration form collected on site and the payment receipt. Centres in Cotonou, Porto-Novo, Abomey, Lokossa, Parakou and Natitingou."
+    ],
+    "frais": [
+     "5 000 F CFA, à verser au Trésor public.",
+     "5,000 CFA francs, paid to the Treasury."
+    ],
+    "apres": [
+     "Journaliste, chargé des relations presse, métiers de l'image et du son.",
+     "Journalist, press officer, film and sound work."
+    ],
+    "src": [
+     [
+      "Guide officiel d'orientation 2026-2027",
+      "https://enseignementsuperieur.gouv.bj/uploads/document_actualite/4fa961e0a40ad936d2999887d6721e15.pdf"
+     ],
+     [
+      "Gouvernement du Bénin, communiqué du concours",
+      "https://www.gouv.bj/article/3619/concours-entree-dans-ecoles-instituts-universites-publiques-benin-inscriptions-ouvertes/"
+     ],
+     [
+      "La Nouvelle Tribune, conditions et dossier",
+      "https://lanouvelletribune.info/2026/08/benin-les-concours-dentree-dans-les-ecoles-et-instituts-publics-ouverts-aux-nouveaux-bacheliers/"
+     ],
+     [
+      "Bénin Web TV, report de la date limite",
+      "https://beninwebtv.bj/en/benin-prorogation-de-la-date-dinscription-pour-les-concours-dentree-dans-les-ecoles-universitaires-publiques/"
+     ]
+    ],
+    "le": "2026-12-29"
+   }
+  },
+  {
+   "nom": "Concours de l'INSPEI, préparation aux études d'ingénieur (Abomey)",
+   "nom_en": "INSPEI exam, preparation for engineering studies (Abomey)",
+   "type": "ecole",
+   "pays": [
+    "BJ"
+   ],
+   "date_limite": "2026-09-04",
+   "date_epreuves": "2026-09-10",
+   "texte_fr": "L'institut d'Abomey prépare aux écoles d'ingénieurs de l'université UNSTIM. On y entre pour devenir ingénieur de conception.",
+   "texte_en": "The Abomey institute prepares students for the UNSTIM university engineering schools. You join it to become a design engineer.",
+   "periode_fr": "Session 2026 : dossiers jusqu'au 4 septembre, écrit le 10 septembre 2026",
+   "periode_en": "2026 session: files until 4 September, written exam on 10 September 2026",
+   "annee_dates": 2026,
+   "lien": "https://enseignementsuperieur.gouv.bj/uploads/document_actualite/4fa961e0a40ad936d2999887d6721e15.pdf",
+   "fiche": {
+    "cond": [
+     "Bac C, D ou E conseillé. Être béninois, avoir 21 ans au plus au 31 décembre de l'année du bac et le bac de l'année avec au moins la mention Assez bien. La limite d'âge monte de cinq ans pour les candidats handicapés.",
+     "Bac C, D or E recommended. Be Beninese, at most 21 on 31 December of the bac year, and hold that year's bac with at least an Assez bien grade. The age limit rises by five years for candidates with disabilities."
+    ],
+    "dates": [
+     "Session 2026 : dossiers jusqu'au 17 août, prolongés au 4 septembre à 17 h, écrit le 10 septembre.",
+     "2026 session: files until 17 August, extended to 4 September at 5 pm, written exam on 10 September."
+    ],
+    "places": [
+     "83 places avec bourse, en sciences et techniques de l'ingénieur.",
+     "83 places with a grant, in engineering science."
+    ],
+    "dos": [
+     "Préinscription sur concours.enseignementsuperieur.gouv.bj, puis dépôt de la fiche imprimée, de la fiche d'inscription retirée sur place et du reçu de paiement. Centres à Cotonou, Porto-Novo, Abomey, Lokossa, Parakou et Natitingou.",
+     "Pre-register at concours.enseignementsuperieur.gouv.bj, then hand in the printed form, the registration form collected on site and the payment receipt. Centres in Cotonou, Porto-Novo, Abomey, Lokossa, Parakou and Natitingou."
+    ],
+    "frais": [
+     "5 000 F CFA, à verser au Trésor public.",
+     "5,000 CFA francs, paid to the Treasury."
+    ],
+    "apres": [
+     "Trois ans dans une école d'ingénieurs de l'UNSTIM, puis ingénieur de conception.",
+     "Three years at a UNSTIM engineering school, then design engineer."
+    ],
+    "src": [
+     [
+      "Guide officiel d'orientation 2026-2027",
+      "https://enseignementsuperieur.gouv.bj/uploads/document_actualite/4fa961e0a40ad936d2999887d6721e15.pdf"
+     ],
+     [
+      "Gouvernement du Bénin, communiqué du concours",
+      "https://www.gouv.bj/article/3619/concours-entree-dans-ecoles-instituts-universites-publiques-benin-inscriptions-ouvertes/"
+     ],
+     [
+      "La Nouvelle Tribune, conditions et dossier",
+      "https://lanouvelletribune.info/2026/08/benin-les-concours-dentree-dans-les-ecoles-et-instituts-publics-ouverts-aux-nouveaux-bacheliers/"
+     ],
+     [
+      "Bénin Web TV, report de la date limite",
+      "https://beninwebtv.bj/en/benin-prorogation-de-la-date-dinscription-pour-les-concours-dentree-dans-les-ecoles-universitaires-publiques/"
+     ]
+    ],
+    "le": "2026-12-29"
+   }
+  },
+  {
+   "nom": "Concours de l'INJEPS, sport (Bénin)",
+   "nom_en": "INJEPS exam, sport (Benin)",
+   "type": "ecole",
+   "pays": [
+    "BJ"
+   ],
+   "date_limite": "2026-09-04",
+   "date_epreuves": "2026-09-10",
+   "texte_fr": "L'institut de l'Université d'Abomey-Calavi forme les professeurs d'éducation physique et les entraîneurs.",
+   "texte_en": "The University of Abomey-Calavi institute trains physical education teachers and coaches.",
+   "periode_fr": "Session 2026 : dossiers jusqu'au 4 septembre, écrit le 10 septembre 2026",
+   "periode_en": "2026 session: files until 4 September, written exam on 10 September 2026",
+   "annee_dates": 2026,
+   "lien": "https://enseignementsuperieur.gouv.bj/uploads/document_actualite/4fa961e0a40ad936d2999887d6721e15.pdf",
+   "fiche": {
+    "cond": [
+     "Bac A1, A2, B, C ou D conseillé. Être béninois, avoir 21 ans au plus au 31 décembre de l'année du bac et le bac de l'année avec au moins la mention Assez bien. La limite d'âge monte de cinq ans pour les candidats handicapés.",
+     "Bac A1, A2, B, C or D recommended. Be Beninese, at most 21 on 31 December of the bac year, and hold that year's bac with at least an Assez bien grade. The age limit rises by five years for candidates with disabilities."
+    ],
+    "dates": [
+     "Session 2026 : dossiers jusqu'au 17 août, prolongés au 4 septembre à 17 h, écrit le 10 septembre.",
+     "2026 session: files until 17 August, extended to 4 September at 5 pm, written exam on 10 September."
+    ],
+    "places": [
+     "60 places avec bourse : 35 en éducation physique et sportive, 25 en entraînement sportif.",
+     "60 places with a grant: 35 in physical education, 25 in sports coaching."
+    ],
+    "dos": [
+     "Préinscription sur concours.enseignementsuperieur.gouv.bj, puis dépôt de la fiche imprimée, de la fiche d'inscription retirée sur place et du reçu de paiement. Centres à Cotonou, Porto-Novo, Abomey, Lokossa, Parakou et Natitingou.",
+     "Pre-register at concours.enseignementsuperieur.gouv.bj, then hand in the printed form, the registration form collected on site and the payment receipt. Centres in Cotonou, Porto-Novo, Abomey, Lokossa, Parakou and Natitingou."
+    ],
+    "frais": [
+     "5 000 F CFA, à verser au Trésor public.",
+     "5,000 CFA francs, paid to the Treasury."
+    ],
+    "apres": [
+     "Professeur d'éducation physique, entraîneur ou préparateur physique.",
+     "Physical education teacher, coach or fitness trainer."
+    ],
+    "src": [
+     [
+      "Guide officiel d'orientation 2026-2027",
+      "https://enseignementsuperieur.gouv.bj/uploads/document_actualite/4fa961e0a40ad936d2999887d6721e15.pdf"
+     ],
+     [
+      "Gouvernement du Bénin, communiqué du concours",
+      "https://www.gouv.bj/article/3619/concours-entree-dans-ecoles-instituts-universites-publiques-benin-inscriptions-ouvertes/"
+     ],
+     [
+      "La Nouvelle Tribune, conditions et dossier",
+      "https://lanouvelletribune.info/2026/08/benin-les-concours-dentree-dans-les-ecoles-et-instituts-publics-ouverts-aux-nouveaux-bacheliers/"
+     ],
+     [
+      "Bénin Web TV, report de la date limite",
+      "https://beninwebtv.bj/en/benin-prorogation-de-la-date-dinscription-pour-les-concours-dentree-dans-les-ecoles-universitaires-publiques/"
+     ]
+    ],
+    "le": "2026-12-29"
+   }
+  },
+  {
+   "nom": "Concours de l'IUEP, métiers de l'agriculture (Djougou)",
+   "nom_en": "IUEP exam, farming careers (Djougou)",
+   "type": "ecole",
+   "pays": [
+    "BJ"
+   ],
+   "date_limite": "2026-09-04",
+   "date_epreuves": "2026-09-10",
+   "texte_fr": "L'institut universitaire d'enseignement professionnel de Djougou prépare aux métiers de l'agriculture.",
+   "texte_en": "The Djougou vocational university institute prepares students for farming careers.",
+   "periode_fr": "Session 2026 : dossiers jusqu'au 4 septembre, écrit le 10 septembre 2026",
+   "periode_en": "2026 session: files until 4 September, written exam on 10 September 2026",
+   "annee_dates": 2026,
+   "lien": "https://enseignementsuperieur.gouv.bj/uploads/document_actualite/4fa961e0a40ad936d2999887d6721e15.pdf",
+   "fiche": {
+    "cond": [
+     "Bac C ou D, ou DEAT, conseillé. Être béninois, avoir 21 ans au plus au 31 décembre de l'année du bac et le bac de l'année avec au moins la mention Assez bien. La limite d'âge monte de cinq ans pour les candidats handicapés.",
+     "Bac C or D, or DEAT, recommended. Be Beninese, at most 21 on 31 December of the bac year, and hold that year's bac with at least an Assez bien grade. The age limit rises by five years for candidates with disabilities."
+    ],
+    "dates": [
+     "Session 2026 : dossiers jusqu'au 17 août, prolongés au 4 septembre à 17 h, écrit le 10 septembre.",
+     "2026 session: files until 17 August, extended to 4 September at 5 pm, written exam on 10 September."
+    ],
+    "places": [
+     "50 places, d'après le guide officiel.",
+     "50 places, according to the official guide."
+    ],
+    "dos": [
+     "Préinscription sur concours.enseignementsuperieur.gouv.bj, puis dépôt de la fiche imprimée, de la fiche d'inscription retirée sur place et du reçu de paiement. Centres à Cotonou, Porto-Novo, Abomey, Lokossa, Parakou et Natitingou.",
+     "Pre-register at concours.enseignementsuperieur.gouv.bj, then hand in the printed form, the registration form collected on site and the payment receipt. Centres in Cotonou, Porto-Novo, Abomey, Lokossa, Parakou and Natitingou."
+    ],
+    "frais": [
+     "5 000 F CFA, à verser au Trésor public.",
+     "5,000 CFA francs, paid to the Treasury."
+    ],
+    "apres": [
+     "Métiers de l'agriculture.",
+     "Farming careers."
+    ],
+    "voies": [
+     {
+      "n": [
+       "Matières",
+       "Subjects"
+      ],
+      "r": [
+       [
+        "Pour tous",
+        "For all",
+        "Culture générale.",
+        "General knowledge."
+       ],
+       [
+        "Selon le diplôme",
+        "By diploma",
+        "SVT avec un bac C ou D, agriculture générale avec un DEAT.",
+        "Life sciences with a bac C or D, general agriculture with a DEAT."
+       ]
+      ]
+     }
+    ],
+    "src": [
+     [
+      "Guide officiel d'orientation 2026-2027",
+      "https://enseignementsuperieur.gouv.bj/uploads/document_actualite/4fa961e0a40ad936d2999887d6721e15.pdf"
+     ],
+     [
+      "Gouvernement du Bénin, communiqué du concours",
+      "https://www.gouv.bj/article/3619/concours-entree-dans-ecoles-instituts-universites-publiques-benin-inscriptions-ouvertes/"
+     ],
+     [
+      "La Nouvelle Tribune, conditions et dossier",
+      "https://lanouvelletribune.info/2026/08/benin-les-concours-dentree-dans-les-ecoles-et-instituts-publics-ouverts-aux-nouveaux-bacheliers/"
+     ],
+     [
+      "Bénin Web TV, report de la date limite",
+      "https://beninwebtv.bj/en/benin-prorogation-de-la-date-dinscription-pour-les-concours-dentree-dans-les-ecoles-universitaires-publiques/"
+     ]
+    ],
+    "le": "2026-12-29"
+   }
+  },
+  {
+   "nom": "Concours des écoles normales, ENS et ENSET (Bénin)",
+   "nom_en": "Teacher training colleges exam, ENS and ENSET (Benin)",
+   "type": "enseignement",
+   "pays": [
+    "BJ"
+   ],
+   "date_limite": "2026-09-04",
+   "date_epreuves": "2026-09-11",
+   "texte_fr": "Trois écoles forment les futurs professeurs : l'ENS de Porto-Novo pour les lettres, l'ENS de Natitingou pour les sciences et l'ENSET de Lokossa pour l'enseignement technique.",
+   "texte_en": "Three colleges train future teachers: ENS Porto-Novo for arts, ENS Natitingou for science and ENSET Lokossa for technical education.",
+   "periode_fr": "Session 2026 : dossiers jusqu'au 4 septembre, écrit le 11 septembre 2026",
+   "periode_en": "2026 session: files until 4 September, written exam on 11 September 2026",
+   "annee_dates": 2026,
+   "lien": "https://enseignementsuperieur.gouv.bj/uploads/document_actualite/4fa961e0a40ad936d2999887d6721e15.pdf",
+   "fiche": {
+    "cond": [
+     "Le bac conseillé dépend de l'école. Être béninois, avoir 21 ans au plus au 31 décembre de l'année du bac et le bac de l'année avec au moins la mention Assez bien. La limite d'âge monte de cinq ans pour les candidats handicapés.",
+     "The recommended bac depends on the college. Be Beninese, at most 21 on 31 December of the bac year, and hold that year's bac with at least an Assez bien grade. The age limit rises by five years for candidates with disabilities."
+    ],
+    "dates": [
+     "Session 2026 : dossiers jusqu'au 17 août, prolongés au 4 septembre à 17 h, écrit le 11 septembre.",
+     "2026 session: files until 17 August, extended to 4 September at 5 pm, written exam on 11 September."
+    ],
+    "places": [
+     "Places avec bourse : 50 à Porto-Novo et 76 à Natitingou. Celles de l'ENSET sont dans le guide officiel.",
+     "Places with a grant: 50 in Porto-Novo and 76 in Natitingou. Those for ENSET are in the official guide."
+    ],
+    "dos": [
+     "Préinscription sur concours.enseignementsuperieur.gouv.bj, puis dépôt de la fiche imprimée, de la fiche d'inscription retirée sur place et du reçu de paiement. Centres à Cotonou, Porto-Novo, Abomey, Lokossa, Parakou et Natitingou.",
+     "Pre-register at concours.enseignementsuperieur.gouv.bj, then hand in the printed form, the registration form collected on site and the payment receipt. Centres in Cotonou, Porto-Novo, Abomey, Lokossa, Parakou and Natitingou."
+    ],
+    "frais": [
+     "5 000 F CFA, à verser au Trésor public.",
+     "5,000 CFA francs, paid to the Treasury."
+    ],
+    "apres": [
+     "Professeur adjoint des lycées et collèges.",
+     "Assistant secondary school teacher."
+    ],
+    "voies": [
+     {
+      "n": [
+       "ENS de Porto-Novo",
+       "ENS Porto-Novo"
+      ],
+      "r": [
+       [
+        "Filières",
+        "Courses",
+        "Français 15, anglais 15, histoire-géographie 5, philosophie 5, espagnol 5, allemand 5.",
+        "French 15, English 15, history and geography 5, philosophy 5, Spanish 5, German 5."
+       ],
+       [
+        "Bac conseillé",
+        "Recommended bac",
+        "A1, A2, B, C ou D.",
+        "A1, A2, B, C or D."
+       ]
+      ]
+     },
+     {
+      "n": [
+       "ENS de Natitingou",
+       "ENS Natitingou"
+      ],
+      "r": [
+       [
+        "Filières",
+        "Courses",
+        "Mathématiques et informatique 41, physique-chimie et technologie 20, SVT 15.",
+        "Mathematics and computing 41, physics-chemistry and technology 20, life sciences 15."
+       ],
+       [
+        "Bac conseillé",
+        "Recommended bac",
+        "C ou D.",
+        "C or D."
+       ]
+      ]
+     }
+    ],
+    "src": [
+     [
+      "Guide officiel d'orientation 2026-2027",
+      "https://enseignementsuperieur.gouv.bj/uploads/document_actualite/4fa961e0a40ad936d2999887d6721e15.pdf"
+     ],
+     [
+      "Gouvernement du Bénin, communiqué du concours",
+      "https://www.gouv.bj/article/3619/concours-entree-dans-ecoles-instituts-universites-publiques-benin-inscriptions-ouvertes/"
+     ],
+     [
+      "La Nouvelle Tribune, conditions et dossier",
+      "https://lanouvelletribune.info/2026/08/benin-les-concours-dentree-dans-les-ecoles-et-instituts-publics-ouverts-aux-nouveaux-bacheliers/"
+     ],
+     [
+      "Bénin Web TV, report de la date limite",
+      "https://beninwebtv.bj/en/benin-prorogation-de-la-date-dinscription-pour-les-concours-dentree-dans-les-ecoles-universitaires-publiques/"
+     ]
+    ],
+    "le": "2026-12-29"
+   }
+  },
+  {
+   "nom": "Concours des futurs officiers, Forces armées béninoises",
+   "nom_en": "Future officers exam, Benin Armed Forces",
+   "type": "defense",
+   "pays": [
+    "BJ"
+   ],
+   "ouverture": "2026-03-09",
+   "date_limite": "2026-03-20",
+   "date_epreuves": "2026-04-15",
+   "texte_fr": "Un concours de classement par niveau. Les mieux classés partent en formation d'officier dans une école du Bénin ou à l'étranger, selon les bourses disponibles.",
+   "texte_en": "A ranking exam by level. The best-ranked leave for officer training at a school in Benin or abroad, as scholarships become available.",
+   "periode_fr": "Session 2026 : dossiers du 9 au 20 mars, épreuves du 15 au 19 avril 2026",
+   "periode_en": "2026 session: files from 9 to 20 March, exams from 15 to 19 April 2026",
+   "annee_dates": 2026,
+   "lien": "https://lanouvelletribune.info/2026/03/benin-larmee-recrute-ses-futurs-officiers-pour-2026/",
+   "fiche": {
+    "cond": [
+     "Au 31 décembre, 22 ans au plus avec le bac et 24 ans au plus avec une licence. Taille d'au moins 1,60 m pour les femmes et 1,65 m pour les hommes. Ouvert aux civils, aux militaires et aux anciens enfants de troupe.",
+     "On 31 December, at most 22 with the bac and 24 with a bachelor's. Height of at least 1.60 m for women and 1.65 m for men. Open to civilians, soldiers and former military school pupils."
+    ],
+    "dates": [
+     "Session 2026 : sport du 15 au 17 avril, écrit les 18 et 19 avril.",
+     "2026 session: sport from 15 to 17 April, written exam on 18 and 19 April."
+    ],
+    "dos": [
+     "Le dossier comprend un certificat médical d'aptitude. Dépôt à la Direction des écoles et des sports, à Gbégamey (Cotonou), ou au camp Séro Kpéra (Parakou).",
+     "The file includes a medical certificate of fitness. Hand it in at the Schools and Sports Office in Gbégamey (Cotonou) or at Camp Séro Kpéra (Parakou)."
+    ],
+    "frais": [
+     "5 000 F CFA.",
+     "5,000 CFA francs."
+    ],
+    "prep": [
+     "Le sport passe en premier. Entraînez-vous tôt à la course, à la corde et aux abdominaux.",
+     "Sport comes first. Train early for running, rope climbing and sit-ups."
+    ],
+    "voies": [
+     {
+      "n": [
+       "Épreuves",
+       "Exams"
+      ],
+      "r": [
+       [
+        "Sport",
+        "Sport",
+        "Test de Cooper, grimper de corde et abdominaux.",
+        "Cooper test, rope climbing and sit-ups."
+       ],
+       [
+        "Écrit",
+        "Written exam",
+        "Composition française, culture générale, anglais, et mathématiques ou histoire au choix.",
+        "French essay, general knowledge, English, and mathematics or history."
+       ]
+      ]
+     }
+    ],
+    "src": [
+     [
+      "La Nouvelle Tribune, communiqué de l'état-major",
+      "https://lanouvelletribune.info/2026/03/benin-larmee-recrute-ses-futurs-officiers-pour-2026/"
+     ],
+     [
+      "Bénin Web TV, dates de dépôt",
+      "https://beninwebtv.bj/benin-un-concours-lance-pour-former-les-futurs-officiers-des-fab/"
+     ]
+    ],
+    "le": "2026-12-29"
+   }
+  },
+  {
+   "nom": "Recrutement de spécialistes, Forces armées béninoises",
+   "nom_en": "Specialist recruitment, Benin Armed Forces",
+   "type": "defense",
+   "pays": [
+    "BJ"
+   ],
+   "ouverture": "2026-01-19",
+   "date_limite": "2026-02-06",
+   "date_epreuves": "2026-03-07",
+   "texte_fr": "L'armée recrute des techniciens déjà formés : mécaniciens, conducteurs, électriciens automobiles et maintenanciers.",
+   "texte_en": "The army recruits trained technicians: mechanics, drivers, car electricians and maintenance staff.",
+   "periode_fr": "Session 2026 : dossiers du 19 janvier au 6 février, épreuves le 7 mars 2026",
+   "periode_en": "2026 session: files from 19 January to 6 February, exams on 7 March 2026",
+   "annee_dates": 2026,
+   "lien": "https://lanouvelletribune.info/2026/01/renforcement-des-effectifs-les-forces-armees-beninoises-recrutent-100-specialistes-mecaniciens-conducteurs-et-techniciens/",
+   "fiche": {
+    "cond": [
+     "Être béninois, avoir entre 18 et 30 ans, un CQM, un CQP ou un CAP dans la spécialité, et le permis B ou C pour les conducteurs.",
+     "Be Beninese, aged 18 to 30, with a CQM, CQP or CAP in the trade, and a B or C licence for drivers."
+    ],
+    "places": [
+     "100 : 40 mécaniciens, 40 conducteurs, 10 électriciens automobiles, 10 maintenanciers de groupes électrogènes et d'installations solaires.",
+     "100: 40 mechanics, 40 drivers, 10 car electricians, 10 generator and solar maintenance technicians."
+    ],
+    "dos": [
+     "Acte de naissance, pièce d'identité, certificat de nationalité, casier judiciaire de moins de trois mois, diplôme, permis s'il est demandé, certificats de résidence et d'aptitude médicale. Dépôt dans les préfectures.",
+     "Birth certificate, ID, nationality certificate, criminal record extract under three months old, diploma, licence if required, residence and medical fitness certificates. Hand it in at the prefectures."
+    ],
+    "voies": [
+     {
+      "n": [
+       "Déroulement",
+       "Stages"
+      ],
+      "r": [
+       [
+        "1",
+        "1",
+        "Épreuve pratique dans la spécialité, éliminatoire.",
+        "Practical test in the trade, eliminatory."
+       ],
+       [
+        "2",
+        "2",
+        "Course de 4 km pour les femmes, 6 km pour les hommes.",
+        "A 4 km run for women, 6 km for men."
+       ],
+       [
+        "3",
+        "3",
+        "Entretien, puis visite médicale.",
+        "Interview, then medical check."
+       ]
+      ]
+     }
+    ],
+    "src": [
+     [
+      "La Nouvelle Tribune, communiqué de l'état-major",
+      "https://lanouvelletribune.info/2026/01/renforcement-des-effectifs-les-forces-armees-beninoises-recrutent-100-specialistes-mecaniciens-conducteurs-et-techniciens/"
+     ],
+     [
+      "Gouvernement du Bénin, appel officiel",
+      "https://www.gouv.bj/article/3412/forces-armees-beninoises-appel-candidatures-recrutement-specialistes/"
+     ]
+    ],
+    "le": "2026-12-29"
+   }
+  },
+  {
+   "nom": "Concours des élèves agents de la Police républicaine (Bénin)",
+   "nom_en": "Republican Police trainee officers exam (Benin)",
+   "type": "defense",
+   "pays": [
+    "BJ"
+   ],
+   "date_limite": "2025-12-05",
+   "date_epreuves": "2025-12-27",
+   "texte_fr": "Le dernier concours connu recrutait 715 élèves agents. L'inscription se fait en ligne.",
+   "texte_en": "The last known exam recruited 715 trainee officers. Registration is online.",
+   "periode_fr": "Session 2025 : inscriptions jusqu'au 5 décembre, écrit le 27 décembre 2025",
+   "periode_en": "2025 session: registration until 5 December, written exam on 27 December 2025",
+   "annee_dates": 2025,
+   "lien": "https://lanouvelletribune.info/2025/11/recrutement-de-715-policiers-au-benin-ce-quil-faut-retenir-du-processus/",
+   "fiche": {
+    "cond": [
+     "Pour le concours du début 2025 : être béninois, avoir entre 18 et 25 ans et le bac. Vérifiez ces conditions sur le prochain avis.",
+     "For the early 2025 exam: be Beninese, aged 18 to 25, with the bac. Check these requirements in the next notice."
+    ],
+    "dates": [
+     "Aucune date n'est annoncée pour la prochaine session.",
+     "No date has been announced for the next session."
+    ],
+    "places": [
+     "715 au titre de 2025.",
+     "715 for 2025."
+    ],
+    "dos": [
+     "Pour le concours du début 2025 : demande manuscrite, acte de naissance, certificat de nationalité, diplôme, pièce d'identité et casier judiciaire de moins de trois mois.",
+     "For the early 2025 exam: handwritten application, birth certificate, nationality certificate, diploma, ID and criminal record extract under three months old."
+    ],
+    "frais": [
+     "10 000 F CFA au début 2025.",
+     "10,000 CFA francs in early 2025."
+    ],
+    "voies": [
+     {
+      "n": [
+       "Déroulement",
+       "Stages"
+      ],
+      "r": [
+       [
+        "Étapes connues",
+        "Known stages",
+        "Sport, écrit, puis visite médicale.",
+        "Sport, written exam, then medical check."
+       ]
+      ]
+     }
+    ],
+    "src": [
+     [
+      "La Nouvelle Tribune, calendrier du concours",
+      "https://lanouvelletribune.info/2025/11/recrutement-de-715-policiers-au-benin-ce-quil-faut-retenir-du-processus/"
+     ],
+     [
+      "Bénin Web TV, visite médicale",
+      "https://beninwebtv.bj/recrutement-de-715-eleves-agents-de-police-au-benin-les-candidats-admissibles-attendus-pour-la-visite-medicale/"
+     ],
+     [
+      "Kamerpower, conditions du concours du début 2025",
+      "https://kamerpower.com/fr/benin-concours-police-recrutement-direct-inscriptions/"
+     ]
+    ],
+    "le": "2026-12-29"
    }
   },
   {

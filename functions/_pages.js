@@ -60,7 +60,7 @@ export const slugOf = s => String(s || '').normalize('NFD').replace(/[\u0300-\u0
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const cut = (s, n) => { s = String(s || '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, '') + '…' : s; };
 /* Sites de presse qui relaient un avis : on ne les présente pas comme une page officielle (même liste que index.html). */
-const PRESSE = /^https?:\/\/([^/]+\.)?(moussonews\.com|beninwebtv\.bj|ami\.mr|acp\.cd|idaraty\.tn|emploitogo\.info|24heureinfo\.com|gnatepe\.com|edunews\.tg|yutina\.com|togoenlive\.tg|lavoixdelanation\.tg|letemoin\.tg|republiquetogolaise\.tg|kamerpower\.com|infospratiques\.cm|minajobs\.net|guindima\.sn|guineenews\.org|lesdepechesdutchad\.com|alwihdainfo\.com|tchadinfos\.com|projobivoire\.net|allafrica\.com|algerie360\.com|rifxalima\.com|lapresse\.tn|lanouvelletribune\.info|sidwaya\.info|gabonreview\.com|actualite\.cd)(\/|$)/i;
+const PRESSE = /^https?:\/\/([^/]+\.)?(moussonews\.com|beninwebtv\.bj|ami\.mr|acp\.cd|idaraty\.tn|afri-carrieres\.com|emploitogo\.info|24heureinfo\.com|gnatepe\.com|edunews\.tg|yutina\.com|togoenlive\.tg|lavoixdelanation\.tg|letemoin\.tg|republiquetogolaise\.tg|kamerpower\.com|infospratiques\.cm|minajobs\.net|guindima\.sn|guineenews\.org|lesdepechesdutchad\.com|alwihdainfo\.com|tchadinfos\.com|projobivoire\.net|allafrica\.com|algerie360\.com|rifxalima\.com|lapresse\.tn|lanouvelletribune\.info|sidwaya\.info|gabonreview\.com|actualite\.cd)(\/|$)/i;
 /* Pas de « ; » ni de « : » seul en début de ligne */
 const insec = s => String(s == null ? '' : s).replace(/ ([;:!?»])/g, '\u00a0$1');
 const lien = u => /^https?:\/\//i.test(u || '') ? u : '';
@@ -94,6 +94,7 @@ function etat(rub, x, en) {
   const t = auj(), dl = iso(x.date_limite), ouvre = iso(x.date_ouverture || x.ouverture), ep = iso(x.date_epreuves);
   if (rub === 'bourses') {
     if (x.cloturee || (dl && dl < t)) return {k: 'clos', l: en ? 'Call closed, prepare for the next one' : 'Appel clos, prochain appel à préparer', c: 'off'};
+    if (!dl && x.appel_ouvert) return {k: 'ouvert', l: en ? 'Call open, no deadline announced' : 'Appel ouvert, sans date limite annoncée', c: 'open'};
     if (!dl) return {k: 'periode', l: en ? 'Next call to prepare for' : 'Prochain appel à préparer', c: 'off'};
   } else {
     if (!dl && !ep) return {k: 'periode', l: '', c: ''};
@@ -264,7 +265,7 @@ const phrases = (s, n) => { const c = cut(s, n); if (!c.endsWith('…')) return 
 /* Bloc détaillé de la page Bourses */
 const detail = (o, en) => { const x = o.x, vif = o.e.k === 'ouvert' || o.e.k === 'avenir', dl = iso(x.date_limite), per = champ(x, 'periode', en), url = esc(chemin(en, 'bourses', o.slug));
   return `<li><div class="te">${logoDe(x) || icone('toque')}<div><h3><a href="${url}">${esc(nomDe(x, en))}</a></h3><p class="mu">${esc(champ(x, 'destination', en))}</p></div></div><p>${esc(insec(phrases(champ(x, 'texte', en), 320)))}</p>${faits([[en ? 'Level' : 'Niveau', (x.niveaux || []).map(n => (NIVEAUX[n] || [n, n])[+en]).join(', ')], [en ? 'Funding' : 'Financement', (FINANCEMENT[x.financement || 'c'] || FINANCEMENT.v)[+en]], [en ? 'For whom' : 'Pour qui', champ(x, 'public', en)]])}
-<div class="pi">${vif && dl ? pied({d: dl, avant: en ? 'Deadline' : 'Date limite', vu: 1, l: o.e.l, c: o.e.c}, en) : `<p class="da"><span>${en ? 'Usual period' : 'Période habituelle'}</span>${esc(cut(per, 70) || (en ? 'To be announced' : 'À annoncer'))}</p>`}<a class="bt" href="${url}" aria-label="${esc((en ? 'See details: ' : 'Voir la fiche : ') + nomDe(x, en))}">${en ? 'See details' : 'Voir la fiche'}</a></div></li>`; };
+<div class="pi">${vif && dl ? pied({d: dl, avant: en ? 'Deadline' : 'Date limite', vu: 1, l: o.e.l, c: o.e.c}, en) : vif ? `<p class="da"><span class="${o.e.c}">${esc(o.e.l)}</span>${esc(cut(per, 70))}</p>` : `<p class="da"><span>${en ? 'Usual period' : 'Période habituelle'}</span>${esc(cut(per, 70) || (en ? 'To be announced' : 'À annoncer'))}</p>`}<a class="bt" href="${url}" aria-label="${esc((en ? 'See details: ' : 'Voir la fiche : ') + nomDe(x, en))}">${en ? 'See details' : 'Voir la fiche'}</a></div></li>`; };
 /* Les lignes de la fiche détaillée d'un concours */
 const LIGNES_CONCOURS = (x, en) => [['membres', 'Pays concernés', 'Countries covered'], ['cond', 'Qui peut se présenter', 'Who can apply'], ['dates', 'Calendrier', 'Calendar'], ['places', 'Places', 'Places'], ['epr', 'Déroulement des épreuves', 'How the exams work'], ['dos', 'Dossier', 'Documents'], ['frais', 'Frais', 'Fees'], ['prep', 'Comment se préparer', 'How to prepare'], ['apres', 'Et après', 'Careers'], ['savoir', 'À savoir', 'Good to know']]
     .filter(([k]) => Array.isArray(x.fiche[k])).map(([k, a, b]) => [en ? b : a, String(x.fiche[k][+en] || x.fiche[k][0] || '')]);
