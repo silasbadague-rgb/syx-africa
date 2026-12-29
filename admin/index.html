@@ -856,6 +856,7 @@ const TABS = [
     ['signalements', 'Offres signalées', 'membres', 'Les offres que des visiteurs jugent fausses, expirées ou douteuses.'],
     ['mentors', 'Mentors', 'membres', 'Les personnes qui proposent de guider un jeune. Vous vérifiez, puis vous décidez.'],
     ['temrecus', 'Témoignages reçus', 'membres', 'Les parcours de réussite envoyés par les visiteurs, à vérifier avant de les publier.'],
+    ['msgrecus', 'Messages reçus', 'membres', 'Les messages envoyés depuis la page Contact du site.'],
     ['opportunites', 'Opportunités proposées', 'membres', 'Les bourses, stages et concours signalés par les visiteurs.'],
     ['fichesecoles', 'Fiches d\'écoles', 'membres', 'Les informations envoyées par les écoles pour compléter leur fiche. Vous vérifiez, puis vous publiez.'],
     ['avis', 'Avis sur le site', 'membres', 'Ce que les visiteurs pensent du site. Vous choisissez ce qui est publié.'],
@@ -1315,7 +1316,7 @@ function drawMem() {
   const attente = [['candidatures', 'i-star', cand.length, 'candidature à traiter', 'candidatures à traiter'], ['propositions', 'i-edit', props.length, 'proposition à valider', 'propositions à valider'],
     ['contributions', 'i-check', contr.length, 'action déclarée à vérifier', 'actions déclarées à vérifier'], ['signalements', 'i-alert', sigs.length, 'offre signalée', 'offres signalées'],
     ['avis', 'i-msg', (j.avis_site || []).filter(x => x.statut === 'nouveau').length, 'avis à lire', 'avis à lire'],
-    ['mentors', 'i-users', partNew('mentor'), 'mentor à examiner', 'mentors à examiner'], ['temrecus', 'i-msg', partNew('temoignage'), 'témoignage à vérifier', 'témoignages à vérifier'], ['opportunites', 'i-star', partNew('opportunite'), 'opportunité proposée', 'opportunités proposées'], ['fichesecoles', 'i-edit', partNew('ecole'), 'fiche d\'école à vérifier', 'fiches d\'écoles à vérifier'],
+    ['mentors', 'i-users', partNew('mentor'), 'mentor à examiner', 'mentors à examiner'], ['temrecus', 'i-msg', partNew('temoignage'), 'témoignage à vérifier', 'témoignages à vérifier'], ['msgrecus', 'i-msg', partNew('message'), 'message à lire', 'messages à lire'], ['opportunites', 'i-star', partNew('opportunite'), 'opportunité proposée', 'opportunités proposées'], ['fichesecoles', 'i-edit', partNew('ecole'), 'fiche d\'école à vérifier', 'fiches d\'écoles à vérifier'],
     ['consultants', 'i-brief', typeof consultantsAttente === 'function' ? consultantsAttente() : 0, 'envoi de consultant à lire', 'envois de consultants à lire'],
     ['bureau', 'i-files', typeof bureauAttente === 'function' ? bureauAttente() : 0, 'document de l\'équipe à lire', 'documents de l\'équipe à lire']];
   attente.forEach(([k, , n]) => navCntSet(k, n));
@@ -1326,7 +1327,7 @@ function drawMem() {
     <div class="akpis"><div class="card hl"><b>${nf(T.comptes || 0)}</b><span>comptes créés</span></div><div class="card"><b>${nf(T.nouveaux_7j || 0)}</b><span>nouveaux cette semaine</span></div><div class="card"><b>${nf(T.actifs_30j || 0)}</b><span>venus ces 30 jours</span></div><div class="card"><b>${nf(T.parraines || 0)}</b><span>inscrits par un ambassadeur</span></div><div class="card"><b>${nf(ambs.filter(a => a.statut === 'accepte').length)}</b><span>ambassadeurs actifs</span></div></div>
     <div class="jt" style="margin-top:14px">${attente.map(([k, ic, n, one, many]) => `<a href="${adresse(VUES[k])}" class="${n ? 'on' : ''}"><span class="ic">${ico(ic)}</span><b>${nf(n)}</b><span>${n === 1 ? one : many}</span></a>`).join('')}</div>`; };
   $('#mem').innerHTML = '<div id="mpane"></div>';
-  ({membres: accueil, candidatures: () => mCand(cand), classement: () => mAmb(ambs), propositions: () => mProps(j.propositions), contributions: () => mContr(j.contributions), signalements: mSig, avis: mAvis, mentors: mMentors, temrecus: mTemRecus, opportunites: mOppor, fichesecoles: mFichesEc, equipe: mEquipe, consultants: () => mConsultants(), bureau: () => mBureau(), comptes: mComptes, attequipe: mAttEq, carteequipe: mCarteEq, attestations: mAtt})[MTAB]();
+  ({membres: accueil, candidatures: () => mCand(cand), classement: () => mAmb(ambs), propositions: () => mProps(j.propositions), contributions: () => mContr(j.contributions), signalements: mSig, avis: mAvis, mentors: mMentors, temrecus: mTemRecus, msgrecus: mMsgRecus, opportunites: mOppor, fichesecoles: mFichesEc, equipe: mEquipe, consultants: () => mConsultants(), bureau: () => mBureau(), comptes: mComptes, attequipe: mAttEq, carteequipe: mCarteEq, attestations: mAtt})[MTAB]();
 }
 /* Seule la sous-rubrique choisie est dessinée dans « Membres et équipe » */
 surVue = v => { if (v.sections[0] === 'membres' && v.cle !== MTAB) { MTAB = v.cle; if (MEM) drawMem(); } };
@@ -1453,6 +1454,16 @@ function mTemRecus() {
       <div class="dec"><button class="btn ok" data-pd="publier" data-id="${x.id}">Publier sur le site</button><button class="btn line" data-pd="classer" data-id="${x.id}">Garder sans publier</button><button class="btn no" data-pd="effacer" data-id="${x.id}">Effacer</button></div></div>`; }).join('') : '<div class="card empty" style="padding:22px">Aucun témoignage en attente.</div>')
     + partFin(all.filter(x => x.statut !== 'nouveau'), 'Déjà traités', x => `${esc(x.donnees.prenom)} · ${esc(x.donnees.quoi)}`);
   partClic(box => ({texte: box.querySelector('[data-pt]').value, conseil: box.querySelector('[data-pc]').value, annee: box.querySelector('[data-pa]').value}), dec => { if (dec === 'publier') alert('Publié. Le témoignage apparaît sur le site dans une à deux minutes.'); });
+}
+/* Messages de la page Contact : la réponse part de votre messagerie */
+function mMsgRecus() {
+  const all = parts('message'), pend = all.filter(x => x.statut === 'nouveau');
+  $('#mpane').innerHTML = `<p class="muted sm" style="margin:0 0 12px">Répondez par e-mail, puis classez le message.</p>`
+    + (pend.length ? pend.map(x => { const d = x.donnees; return `<div class="card mc"><h3>${esc(d.nom || 'Visiteur')}</h3><div class="meta">${d.pays ? esc(country(d.pays)) + ' · ' : ''}reçu le ${dd(x.cree_le)}</div>
+      ${qa([['E-mail', contactHtml(x)], ['Message', `<span style="white-space:pre-wrap">${esc(d.message)}</span>`]])}
+      <div class="dec"><a class="btn ok" href="mailto:${esc(x.email)}?subject=${encodeURIComponent(x.langue === 'en' ? 'Your message to SYX Africa' : 'Votre message à SYX Africa')}">Répondre</a><button class="btn line" data-pd="classer" data-id="${x.id}">Classer</button><button class="btn no" data-pd="effacer" data-id="${x.id}">Effacer</button></div></div>`; }).join('') : '<div class="card empty" style="padding:22px">Aucun message à lire.</div>')
+    + partFin(all.filter(x => x.statut !== 'nouveau'), 'Déjà classés', x => `<b>${esc(x.donnees.nom || 'Visiteur')}</b><br><span class="sm">${esc(String(x.donnees.message || '').slice(0, 140))}</span>`);
+  partClic(() => ({}));
 }
 /* Opportunités : la fiche de la rubrique choisie est préremplie avec l'envoi du visiteur */
 const GENRES = {bourse: ['Bourse d\'études', 'bourses'], stage: ['Stage', 'offres'], emploi: ['Emploi', 'offres'], jeunes: ['Programme pour jeunes', 'offres'], concours: ['Concours ou prix', 'concours'], formation: ['Formation gratuite', 'formations'], evenement: ['Événement', 'evenements'], autre: ['Autre', '']};
@@ -1865,6 +1876,7 @@ function drawJour() {
     ['signalements', 'i-alert', sig, 'offre signalée', 'offres signalées'],
     ['mentors', 'i-users', recu('mentor'), 'mentor à examiner', 'mentors à examiner'],
     ['temrecus', 'i-msg', recu('temoignage'), 'témoignage à vérifier', 'témoignages à vérifier'],
+    ['msgrecus', 'i-msg', recu('message'), 'message à lire', 'messages à lire'],
     ['opportunites', 'i-star', recu('opportunite'), 'opportunité proposée', 'opportunités proposées'],
     ['fichesecoles', 'i-edit', recu('ecole'), 'fiche d\'école à vérifier', 'fiches d\'écoles à vérifier'],
     ['avis', 'i-msg', avis, 'avis à lire', 'avis à lire'],

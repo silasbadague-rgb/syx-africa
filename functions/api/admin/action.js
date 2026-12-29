@@ -343,7 +343,7 @@ export async function onRequestPost({request, env}) {
     case 'participation': {
       const p = await DB.prepare('SELECT * FROM participations WHERE id = ?').bind(b.id).first();
       if (!p) return json({erreur: 'introuvable'}, 404);
-      const d = JSON.parse(p.donnees), nom = d.nom && p.type === 'mentor' ? d.nom : p.type === 'ecole' ? d.ecole : d.prenom || d.titre;
+      const d = JSON.parse(p.donnees), nom = d.nom && p.type === 'mentor' ? d.nom : p.type === 'ecole' ? d.ecole : d.prenom || d.titre || d.nom || 'Visiteur';
       const statut = (st, m = msg) => DB.prepare('UPDATE participations SET statut = ?, message = ?, decide_le = ? WHERE id = ?').bind(st, m || null, t, p.id).run();
       if (b.decision === 'effacer') {
         await DB.prepare('DELETE FROM participations WHERE id = ?').bind(p.id).run();

@@ -1,6 +1,7 @@
 // Page Participer : candidature de mentor, témoignage de réussite ou opportunité proposée par un visiteur. Page Compléter la fiche de mon école : informations envoyées par une école.
+// Page Contact : message d'un visiteur.
 // Tout arrive chez le fondateur (/admin › Membres et équipe). Rien n'est publié ni transmis à un jeune sans sa décision.
-// POST /api/participer {type: 'mentor' | 'temoignage' | 'opportunite' | 'ecole', langue, …champs du formulaire}
+// POST /api/participer {type: 'mentor' | 'temoignage' | 'opportunite' | 'ecole' | 'message', langue, …champs du formulaire}
 
 import {json, ensure, ficheEcole, readBody, now, empreinteVisiteur, clean, cleanLong, validEmail, notify, logJ} from './_base.js';
 import {lireTel} from './compte/_identifiants.js';
@@ -22,6 +23,9 @@ const TYPES = {
     titre: clean(b.titre, 200), lien: url(b.lien), date: /^\d{4}-\d{2}-\d{2}$/.test(String(b.date || '')) ? b.date : '', public: clean(b.public, 300),
     genre: parmi(b.genre, GENRES)[0] || '', organisation: clean(b.organisation, 160), description: cleanLong(b.description, 2000), conditions: cleanLong(b.conditions, 1500)}),
     requis: ['genre', 'titre', 'lien', 'description']},
+  message: {notif: 'propositions', titre: 'Nouveau message', vue: 'msgrecus', nom: d => d.nom || 'Visiteur', page: 'Contact', lire: b => ({
+    nom: clean(b.nom, 100), pays: pays(b.pays), message: cleanLong(b.message, 3000)}),
+    requis: ['message']},
   ecole: {notif: 'propositions', titre: 'Fiche d\'école à vérifier', vue: 'fichesecoles', nom: d => d.ecole, page: 'Compléter la fiche de mon école', lire: b => ({
     ...ficheEcole(b), nouvelle: b.nouvelle === 'oui', nom: clean(b.nom, 100), fonction: clean(b.fonction, 120), autorisation: clean(b.autorisation, 200), telephone: clean(b.telephone, 40)}),
     requis: ['ecole', 'pays', 'filieres', 'nom', 'fonction'], accord: 'accord'}
@@ -40,7 +44,7 @@ export async function onRequestPost({request, env}) {
   let email = null, telephone = null;
   // Le contact est facultatif pour une opportunité, mais il doit être juste s'il est donné
   if (b.type !== 'opportunite' || clean(b.email, 254) || clean(b.numero, 30)) {
-    if (b.type !== 'temoignage' && b.type !== 'ecole' && b.contact === 'telephone') { const t = lireTel(b.indicatif, b.numero); telephone = t && t.telephone; }
+    if (!['temoignage', 'ecole', 'message'].includes(b.type) && b.contact === 'telephone') { const t = lireTel(b.indicatif, b.numero); telephone = t && t.telephone; }
     else { const e = clean(b.email, 254).toLowerCase(); email = validEmail(e) ? e : null; }
     if (!email && !telephone) return json({erreur: 'contact'}, 400);
   }
@@ -50,6 +54,6 @@ export async function onRequestPost({request, env}) {
   await env.DB.prepare('INSERT INTO participations (type, donnees, email, telephone, langue, visiteur, cree_le) VALUES (?, ?, ?, ?, ?, ?, ?)')
     .bind(b.type, JSON.stringify(d), email, telephone, b.langue === 'en' ? 'en' : 'fr', visiteur, now()).run();
   await logJ(env, 'Visiteur', T.titre, T.nom(d));
-  await notify(env, T.notif, `${T.titre} : ${T.nom(d).slice(0, 80)}`, `${T.titre} reçue depuis la page ${T.page || 'Participer'} : ${T.nom(d)}.\n\nPour la lire et décider : ${new URL(request.url).origin}/admin/#membres/${T.vue}`.replace('témoignage reçue', 'témoignage reçu').replace('à vérifier reçue', 'reçue'));
+  await notify(env, T.notif, `${T.titre} : ${T.nom(d).slice(0, 80)}`, `${T.titre} reçue depuis la page ${T.page || 'Participer'} : ${T.nom(d)}.\n\nPour la lire et décider : ${new URL(request.url).origin}/admin/#membres/${T.vue}`.replace('témoignage reçue', 'témoignage reçu').replace('message reçue', 'message reçu').replace('à vérifier reçue', 'reçue'));
   return json({ok: true});
 }
