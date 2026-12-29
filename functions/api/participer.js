@@ -5,6 +5,7 @@
 
 import {json, ensure, ficheEcole, readBody, now, empreinteVisiteur, clean, cleanLong, validEmail, notify, logJ} from './_base.js';
 import {lireTel} from './compte/_identifiants.js';
+import {prevenirEquipe} from './_messages.js';
 
 const LANGUES = ['fr', 'en', 'ar', 'pt'], GENRES = ['bourse', 'stage', 'emploi', 'jeunes', 'concours', 'formation', 'evenement', 'autre'], AIDES = ['dossier', 'bourse', 'orientation', 'entretien', 'emploi', 'projet'], DISPOS = ['1-2', '3-5', '5+'];
 const pays = v => /^[A-Z]{2}$/.test(String(v || '')) ? v : '';
@@ -31,7 +32,7 @@ const TYPES = {
     requis: ['ecole', 'pays', 'filieres', 'nom', 'fonction'], accord: 'accord'}
 };
 
-export async function onRequestPost({request, env}) {
+export async function onRequestPost({request, env, waitUntil}) {
   if (!env.DB) return json({erreur: 'sans-base'}, 503);
   const [b, err] = await readBody(request); if (err) return err;
   const T = Object.hasOwn(TYPES, String(b.type)) ? TYPES[b.type] : null;
@@ -54,6 +55,8 @@ export async function onRequestPost({request, env}) {
   await env.DB.prepare('INSERT INTO participations (type, donnees, email, telephone, langue, visiteur, cree_le) VALUES (?, ?, ?, ?, ?, ?, ?)')
     .bind(b.type, JSON.stringify(d), email, telephone, b.langue === 'en' ? 'en' : 'fr', visiteur, now()).run();
   await logJ(env, 'Visiteur', T.titre, T.nom(d));
+  // Le visiteur n'attend pas l'envoi, et son message est gardé même si l'envoi échoue
+  if (b.type === 'message') waitUntil(prevenirEquipe(env).catch(() => {}));
   await notify(env, T.notif, `${T.titre} : ${T.nom(d).slice(0, 80)}`, `${T.titre} reçue depuis la page ${T.page || 'Participer'} : ${T.nom(d)}.\n\nPour la lire et décider : ${new URL(request.url).origin}/admin/#membres/${T.vue}`.replace('témoignage reçue', 'témoignage reçu').replace('message reçue', 'message reçu').replace('à vérifier reçue', 'reçue'));
   return json({ok: true});
 }
