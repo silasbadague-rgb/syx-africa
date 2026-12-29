@@ -11,7 +11,7 @@ const bCom = x => x.commentaires ? ` <span class="pill ${x.attend ? 'warn' : ''}
 const bTri = s => { const [y, q] = String(s).split('-T'); return `${q === '1' ? '1er' : q + 'e'} trimestre ${y}`; };
 const bPill = x => { const p = x.par === 'fondateur' && x.genre === 'cahier' && x.statut === 'a_revoir' ? ['warn', 'un changement est demandé'] : B_ST[x.statut] || ['', x.statut]; return `<span class="pill ${p[0]}">${p[1]}</span>`; };
 const bErr = j => ({champs: 'Il manque le titre.', 'pas-membre': 'Cette personne n\'a plus d\'accès à l\'espace de l\'équipe.', introuvable: 'Cet élément a changé entre-temps. Actualisez la page.'})[j.erreur] || 'Action impossible : ' + (j.detail || j.erreur || '');
-const bAct = async (body, fin) => { const [s, j] = await madmin({quoi: 'bureau', ...body}); if (s !== 200) { alert(bErr(j)); return false; } if (fin) fin(j); await loadMem(true); return true; };
+const bAct = async (body, fin) => { const [s, j] = await madmin({quoi: 'bureau', ...body}); if (s !== 200) { alert(bErr(j)); return false; } if (fin) fin(j); if (window.SYXVert) SYXVert.fait(); await loadMem(true); return true; };
 const bDlg = html => { const old = $('#dlg-u'); if (old) old.remove(); const d = document.createElement('dialog'); d.id = 'dlg-u'; d.className = 'card kdlg bdg'; d.innerHTML = html; document.body.append(d); d.showModal(); d.onclose = () => d.remove(); d.querySelectorAll('[data-x]').forEach(b => b.onclick = () => d.close()); return d; };
 
 async function bLire(n) {

@@ -233,7 +233,7 @@ html.dark .cc .top .ic{color:var(--gold)}
 .lien.sup{color:var(--bad)}
 .nb-m{font-size:13px;color:var(--soft);margin:10px 0 0}
 .nb-m:empty{display:none}
-.nb-m.err{color:var(--bad)}
+.nb-m.err{color:var(--bad)}.nb-m.ok{color:var(--ok);font-weight:650}
 
 /* Liens */
 .links{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
@@ -628,6 +628,7 @@ html.dark .sh h2{color:var(--ink)}
 html.dark .hero{background:linear-gradient(135deg,#142037,#0f1520)}
 html.dark .nav a.on{background:#18243d}
 </style>
+<script src="../vert.js"></script>
 <script src="../espace/attestation-equipe.js" defer></script>
 <script src="consultants.js" defer></script>
 <script src="../espace/document.js" defer></script>
@@ -1235,7 +1236,7 @@ function loadAud(garder) {
         try { if (localStorage.getItem('syx-no-stats') === null) localStorage.setItem('syx-no-stats', '1'); } catch (e) {}
         drawAud(j); drawEvo(j); return true;
       }
-      if (st === 429) { if (garder) toast(TROP); else $('#aud').innerHTML = `<div class="card empty" style="padding:22px">${TROP}</div>`; return false; }
+      if (st === 429) { if (garder) toast(TROP, true); else $('#aud').innerHTML = `<div class="card empty" style="padding:22px">${TROP}</div>`; return false; }
       if (garder && !['refuse', 'sans-base', 'sans-cle'].includes(j.etat)) return false;
       if (j.etat === 'refuse') { try { localStorage.removeItem(KK); } catch (e) {} return gate('cle', 'Cette clé n\'est pas la bonne. Vérifiez la valeur de ADMIN_KEY dans Cloudflare et recommencez.'); }
       if (j.etat === 'sans-base') return gate('base', 'Votre clé est bonne, mais aucune base de données n\'est encore liée au site. Quatre réglages suffisent, une seule fois :');
@@ -1308,7 +1309,7 @@ function loadMem(garder) {
     RUBS ? RUBS : fetch('../espace/rubriques.json').then(r => r.json()).catch(() => ({}))])
     .then(([j, rb]) => {
       RUBS = rb;
-      if (j.etat === 'trop' || j.etat === 'bloque') { if (garder) toast(TROP); else $('#mem').innerHTML = `<div class="card empty" style="padding:22px">${TROP}</div>`; return false; }
+      if (j.etat === 'trop' || j.etat === 'bloque') { if (garder) toast(TROP, true); else $('#mem').innerHTML = `<div class="card empty" style="padding:22px">${TROP}</div>`; return false; }
       if (j.etat !== 'ok') { $('#mem').innerHTML = `<div class="card empty" style="padding:22px">${j.etat === 'refuse' ? 'Clé refusée. Entrez-la de nouveau dans la rubrique Audience.' : 'Les comptes ne répondent pas encore. Ils fonctionnent une fois le site en ligne sur Cloudflare, avec la base de données liée (voir la rubrique Audience).'}</div>`; return; }
       MEM = j; drawMem(); drawJour(); return true;
     }).catch(() => { if (garder) return false; $('#mem').innerHTML = '<div class="card empty" style="padding:22px">Les comptes ne répondent pas encore. Ils fonctionnent une fois le site en ligne sur Cloudflare.</div>'; });
@@ -1340,7 +1341,7 @@ function drawMem() {
 /* Seule la sous-rubrique choisie est dessinée dans « Membres et équipe » */
 surVue = v => { if (v.sections[0] === 'membres' && v.cle !== MTAB) { MTAB = v.cle; if (MEM) drawMem(); } };
 surVue(vue);
-const act = async (body, ok) => { const [st, j] = await madmin(body); if (st === 200) { if (ok) ok(j); loadMem(); } else alert('Action impossible : ' + (j.detail || j.erreur || st)); };
+const act = async (body, ok) => { const [st, j] = await madmin(body); if (st === 200) { const m = ok && ok(j); if (window.SYXVert) typeof m === 'string' ? SYXVert.info(m) : SYXVert.fait(); loadMem(); } else alert('Action impossible : ' + (j.detail || j.erreur || st)); };
 /* Avis de l'équipe (préparé par les postes dans /espace) : la décision reste la vôtre */
 const AVISL = {favorable: ['ok', 'Favorable'], reserve: ['warn', 'À revoir'], defavorable: ['bad', 'Défavorable'], arnaque: ['bad', 'Arnaque probable']};
 const posteL = k => ((MEM.postes || {})[k] || {}).label || 'Équipe';
@@ -1461,7 +1462,7 @@ function mTemRecus() {
       ${verif('J\'ai vérifié la réussite avec la personne')}
       <div class="dec"><button class="btn ok" data-pd="publier" data-id="${x.id}">Publier sur le site</button><button class="btn line" data-pd="classer" data-id="${x.id}">Garder sans publier</button><button class="btn no" data-pd="effacer" data-id="${x.id}">Effacer</button></div></div>`; }).join('') : '<div class="card empty" style="padding:22px">Aucun témoignage en attente.</div>')
     + partFin(all.filter(x => x.statut !== 'nouveau'), 'Déjà traités', x => `${esc(x.donnees.prenom)} · ${esc(x.donnees.quoi)}`);
-  partClic(box => ({texte: box.querySelector('[data-pt]').value, conseil: box.querySelector('[data-pc]').value, annee: box.querySelector('[data-pa]').value}), dec => { if (dec === 'publier') alert('Publié. Le témoignage apparaît sur le site dans une à deux minutes.'); });
+  partClic(box => ({texte: box.querySelector('[data-pt]').value, conseil: box.querySelector('[data-pc]').value, annee: box.querySelector('[data-pa]').value}), dec => { if (dec === 'publier') return 'Publié. Le témoignage apparaît sur le site dans une à deux minutes.'; });
 }
 /* Messages de la page Contact : la réponse part de votre messagerie */
 function mMsgRecus() {
@@ -1510,7 +1511,7 @@ function mOppor() {
       <div class="dec"><button class="btn line" data-pd="traiter" data-id="${x.id}">Déjà sur le site</button><button class="btn line" data-pd="classer" data-id="${x.id}">Classer sans suite</button><button class="btn no" data-pd="effacer" data-id="${x.id}">Effacer</button></div></div>`; }).join('') : '<div class="card empty" style="padding:22px">Aucune opportunité proposée.</div>')
     + partFin(all.filter(x => x.statut !== 'nouveau'), 'Déjà traitées', x => esc(x.donnees.titre));
   document.querySelectorAll('[data-opp]').forEach(box => { const x = pend.find(y => y.id === +box.dataset.opp), go = () => dessineOpp(box, x.donnees, x.langue === 'en'); box.querySelector('[data-rub]').onchange = go; go(); });
-  partClic(box => { const s = box.querySelector('[data-rub]'); return s ? {rubrique: s.value, fiche: litOpp(box)} : {}; }, dec => { if (dec === 'publier') alert('Publiée. L\'offre apparaît sur le site dans une à deux minutes.'); });
+  partClic(box => { const s = box.querySelector('[data-rub]'); return s ? {rubrique: s.value, fiche: litOpp(box)} : {}; }, dec => { if (dec === 'publier') return 'Publiée. L\'offre apparaît sur le site dans une à deux minutes.'; });
 }
 /* Fiches envoyées par les écoles (bouton « C'est votre école ? ») : relues, corrigées si besoin, puis publiées dans data/ecoles-fiches.json */
 const FEC = [['site_web', 'Site web'], ['ville', 'Ville'], ['adresse', 'Adresse'], ['filieres', 'Filières', 7], ['diplomes', 'Diplômes délivrés'], ['conditions', 'Conditions d\'entrée', 4], ['frais', 'Frais', 3], ['inscriptions', 'Dates d\'inscription', 2], ['tel_public', 'Téléphone affiché'], ['email_public', 'E-mail affiché']];
@@ -1537,7 +1538,7 @@ function mAvis() {
       <div class="dec">${x.accord ? `<textarea data-avt="${x.id}" maxlength="600" rows="4" aria-label="Texte de l'avis">${esc(x.texte)}</textarea><button class="btn ok" data-avp="${x.id}">Publier sur le site</button>` : ''}<button class="btn line" data-avg="${x.id}">Garder sans publier</button><button class="btn no" data-ave="${x.id}">Effacer</button></div></div>`).join('') : '<div class="card empty" style="padding:22px">Aucun nouvel avis.</div>')
     + (done.length ? `<h3 style="margin:22px 0 10px;font-size:16px">Avis déjà lus</h3><div class="card" style="padding:6px 10px"><table class="mt">${done.map(x => `<tr><td>${esc(x.prenom)} · ${esc(country(x.pays))}<br><span class="muted sm">${esc(x.texte)}</span></td><td>${x.statut === 'publie' ? '<span class="pill ok">publié</span>' : '<span class="pill">gardé</span>'}</td><td><button class="btn line" data-ave="${x.id}">Effacer</button></td></tr>`).join('')}</table></div>` : '');
   $('#mpane').onclick = e => { const b = e.target.closest('button'); if (!b) return;
-    if (b.dataset.avp && confirm('Publier cet avis sur le site ?')) { b.disabled = true; act({quoi: 'avis_site', id: +b.dataset.avp, decision: 'publier', texte: document.querySelector(`[data-avt="${b.dataset.avp}"]`).value}, () => alert('Publié. L\'avis apparaît sur le site dans une à deux minutes.')).finally(() => { b.disabled = false; }); }
+    if (b.dataset.avp && confirm('Publier cet avis sur le site ?')) { b.disabled = true; act({quoi: 'avis_site', id: +b.dataset.avp, decision: 'publier', texte: document.querySelector(`[data-avt="${b.dataset.avp}"]`).value}, () => 'Publié. L\'avis apparaît sur le site dans une à deux minutes.').finally(() => { b.disabled = false; }); }
     if (b.dataset.avg) act({quoi: 'avis_site', id: +b.dataset.avg, decision: 'garder'});
     if (b.dataset.ave && confirm('Effacer cet avis de votre liste ? S\'il est publié, retirez-le aussi dans Contenus du site, rubrique Témoignages.')) act({quoi: 'avis_site', id: +b.dataset.ave, decision: 'effacer'}); };
 }
@@ -1581,7 +1582,7 @@ function mEquipe() {
     const avant = (E.find(z => z.email.toLowerCase() === $('#eq-e').value.trim().toLowerCase()) || {}).taches || [];
     const perso = taches.filter(k => MEM.postes[k].perso && !avant.includes(k));
     if (perso.length && !confirm('Cette personne pourra voir :\n' + perso.map(k => '• ' + MEM.postes[k].perso).join('\n') + '\n\nDonner cet accès ?')) return;
-    act({quoi: 'equipe', email: $('#eq-e').value, poste: $('#eq-p').value, role: $('#eq-r').value, mode: $('#eq-m').value, rubriques: rubs, taches, message: $('#eq-n').value}, () => alert('Accès enregistré.')); };
+    act({quoi: 'equipe', email: $('#eq-e').value, poste: $('#eq-p').value, role: $('#eq-r').value, mode: $('#eq-m').value, rubriques: rubs, taches, message: $('#eq-n').value}, () => 'Accès enregistré'); };
   $('#mpane').onclick = e => { const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.eqa) { AEQ_PICK = +b.dataset.eqa; location.hash = adresse(VUES.attequipe); return; }
     if (b.dataset.eqk) { CEQ_PICK = +b.dataset.eqk; location.hash = adresse(VUES.carteequipe); return; }
@@ -1797,7 +1798,8 @@ const when = ms => { const d = ici(ms), t = maintenant(); t.setHours(0, 0, 0, 0)
 const pfetch = (body) => fetch('../api/admin/pilotage', body ? {method: 'POST', headers: {'content-type': 'application/json', 'x-cle-admin': getKey()}, body: JSON.stringify(body)} : {headers: {'x-cle-admin': getKey()}, cache: 'no-store'})
   .then(r => r.json().then(j => [r.status, j]).catch(() => [r.status, {etat: r.status === 404 ? 'absent' : 'erreur'}]));
 const psave = async (body, msg) => { const [st, j] = await pfetch(body); if (st === 200) { if (msg) toast(msg); loadPil(); return true; } alert('Enregistrement impossible : ' + (j.erreur || st)); return false; };
-const toast = m => { let t = $('#toast'); if (!t) { t = document.createElement('div'); t.id = 'toast'; t.className = 'tip'; t.style.cssText = 'left:50%;bottom:24px;transform:translateX(-50%);display:block;opacity:0;transition:opacity .2s;font-size:14px;padding:10px 16px'; document.body.appendChild(t); }
+// Réussite : message vert (vert.js). neutre = true pour un avertissement.
+const toast = (m, neutre) => { if (!neutre && window.SYXVert) return SYXVert.info(m); let t = $('#toast'); if (!t) { t = document.createElement('div'); t.id = 'toast'; t.className = 'tip'; t.style.cssText = 'left:50%;bottom:24px;transform:translateX(-50%);display:block;opacity:0;transition:opacity .2s;font-size:14px;padding:10px 16px'; document.body.appendChild(t); }
   t.textContent = m; t.style.opacity = 1; clearTimeout(t._h); t._h = setTimeout(() => t.style.opacity = 0, 2200); };
 
 /* Copie de sauvegarde : la base est lue table par table, puis enregistrée dans un seul fichier sur l'appareil */
@@ -2245,7 +2247,7 @@ const garder = (k, v, m) => {
 // Message sous une liste, avec « Annuler » pendant 10 secondes après une suppression.
 const minuteurs = {};
 function dire(m, texte, annuler, err) {
-  const p = $(m); clearTimeout(minuteurs[m]); p.textContent = texte; p.classList.toggle('err', !!err);
+  const p = $(m); clearTimeout(minuteurs[m]); p.textContent = texte; p.classList.toggle('err', !!err); p.classList.remove('ok');
   if (annuler) { const b = document.createElement('button'); b.type = 'button'; b.className = 'lien'; b.textContent = 'Annuler'; b.onclick = () => { p.textContent = ''; annuler(); }; p.append(' ', b); }
   if (!err) minuteurs[m] = setTimeout(() => { p.textContent = ''; }, 10000);
 }
@@ -2312,7 +2314,7 @@ $('#blocs').onsubmit = e => {
   s.blocs = s.blocs.filter(y => y.id !== f.dataset.b);
   if (!setN(s)) return; // le texte reste dans le bloc
   drawBlocs(); drawN(); if (!n) $('#nlist').scrollTop = 0;
-  dire('#note-m', n ? 'Note modifiée.' : 'Note enregistrée.');
+  dire('#note-m', n ? '✓ Note modifiée.' : '✓ Note enregistrée.'); $('#note-m').classList.add('ok');
 };
 $('#blocs').onclick = e => {
   if (!e.target.closest('[data-fermer]')) return;

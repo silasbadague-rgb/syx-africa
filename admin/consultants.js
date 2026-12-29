@@ -23,7 +23,7 @@ const kLien = (u, l = 'Ouvrir le document') => /^https?:\/\//i.test(u || '') ? `
 const kLiv = d => String(d.livrables || '').split('\n').map(s => s.replace(/^[-•*\s]+/, '').trim()).filter(Boolean);
 const K_INVIT = () => `Bonjour,\n\nJe vous propose de rejoindre SYX Africa comme consultant.\n\n1. Créez votre compte ici : ${location.origin}/espace/\n2. Envoyez-moi l'adresse e-mail utilisée.\n3. Je vous ouvre votre espace de travail.\n\nMerci !`;
 const kErr = j => ({lien: 'Le lien doit commencer par https://', champs: 'Remplissez les champs obligatoires.', commencee: 'Cette mission a déjà commencé : utilisez « Arrêter la mission ».', 'compte-inconnu': 'Aucun compte avec cet e-mail. La personne doit d\'abord créer son compte : envoyez-lui l\'invitation.', introuvable: 'Cet élément a changé entre-temps. Actualisez la page.'})[j.erreur] || 'Action impossible : ' + (j.detail || j.erreur || '');
-const kAct = async (body, fin) => { const [s, j] = await madmin(body); if (s !== 200) { alert(kErr(j)); return false; } if (fin) fin(); await loadMem(true); return true; };
+const kAct = async (body, fin) => { const [s, j] = await madmin(body); if (s !== 200) { alert(kErr(j)); return false; } if (fin) fin(); if (window.SYXVert) SYXVert.fait(); await loadMem(true); return true; };
 
 function kSaisie(titre, champs, val, envoyer) {
   const old = $('#dlg-k'); if (old) old.remove();

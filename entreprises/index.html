@@ -155,6 +155,7 @@ h2.s{font-size:20px;margin:0 0 4px}
 <header class="top"><div class="in"><a href="../"><img src="../logo-syx-africa.svg" alt="SYX Africa"></a><div><b>SYX Africa</b><br><span id="t-top">Espace des organisations</span></div><div class="sp"></div>
  <button type="button" id="lang">English</button><a href="../" id="t-back">Retour au site</a><button type="button" id="out" class="hide">Se déconnecter</button></div></header>
 <main class="wrap" id="app"><div class="card pad empty">…</div></main>
+<script src="../vert.js"></script>
 <script src="../espace/connexion.js"></script>
 <script>
 'use strict';
@@ -180,7 +181,8 @@ const api = async (path, body) => {
   let j = {}; try { j = await r.json(); } catch (e) {}
   return {s: r.status, j};
 };
-const say = (el, cls, text) => { el.className = 'msg on ' + cls; el.textContent = text; };
+// Réussite : le bouton du formulaire passe aussi au vert (vert.js). b = null pour ne pas y toucher.
+const say = (el, cls, text, b) => { el.className = 'msg on ' + cls; el.textContent = text; if (cls !== 'ok' || b === null || !window.SYXVert) return; const f = el.closest('form'); if (f) SYXVert.bouton(f.querySelector('button[type=submit],button.btn.gold')); };
 const ERR = {
   'sans-base': ['L\'espace n\'est pas encore ouvert. Revenez bientôt.', 'This space is not open yet. Please come back soon.'],
   'sans-email': ['L\'envoi des codes n\'est pas encore activé. Revenez bientôt.', 'Sending codes is not enabled yet. Please come back soon.'],
@@ -325,7 +327,7 @@ function bindOrgForm() {
     b.disabled = true; const r = await api('organisation/moi', body); b.disabled = false;
     if (r.s !== 200) return say(m, 'bad', errText(r.j));
     ME.organisation = r.j.organisation; say(m, 'ok', t('Enregistré.', 'Saved.'));
-    setTimeout(load, 700);
+    setTimeout(load, 1800);
   };
 }
 
@@ -485,8 +487,8 @@ function paneUne() {
     if (!c) return say(m, 'bad', t('Choisissez d\'abord une publication en ligne.', 'First choose a live post.'));
     b.disabled = true; const r = await api('organisation/une', {formule: $('#uf-f').value, publication: c === 'fiche' ? null : +c.slice(1), message: $('#uf-m').value}); b.disabled = false;
     if (r.s !== 200) return say(m, 'bad', errText(r.j));
-    UNE_SEL = null; say(m, 'ok', t('Demande envoyée. L\'équipe vous contacte sous 2 jours ouvrés.', 'Request sent. The team will contact you within 2 working days.'));
-    const j = await api('organisation/moi'); if (j.s === 200) { ME = j.j; setTimeout(paneUne, 1500); }
+    UNE_SEL = null; say(m, 'ok', t('Demande envoyée.', 'Request sent.'));
+    const j = await api('organisation/moi'); if (j.s === 200) { ME = j.j; setTimeout(paneUne, 2500); }
   };
 }
 

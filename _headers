@@ -28,6 +28,9 @@
 /entreprises.js
   Cache-Control: no-cache
 
+/vert.js
+  Cache-Control: no-cache
+
 /entreprises/*
   Cache-Control: no-cache
 

@@ -49,21 +49,21 @@ export async function onRequestPost({request, env}) {
       const f = (pm.formules || []).find(x => x.id === formule) || {}, pay = pm.paiement || {}, dev = pm.devise || 'FCFA';
       const montant = f.prix ? `${Number(f.prix).toLocaleString('fr-FR').replace(/\u202f|\u00a0/g, ' ')} ${dev}` : '';
       const compte = pay.numero_marchand ? `${pay.operateur_marchand || 'Mobile Money'} ${pay.numero_marchand}${pay.nom_marchand ? (en ? ', in the name of ' : ', au nom de ') + pay.nom_marchand : ''}` : '';
-      m = lettre(env, en ? {en, badge: 'PREMIUM', titre: 'Your payment is being checked', apercu: `We have received your payment declaration for ${fnom}.`, salut: hello, blocs: [
-        'Thank you for choosing SYX Premium. We have received your payment declaration, and it is now being checked.',
+      m = lettre(env, en ? {en, badge: 'PREMIUM', titre: 'Your payment is being checked', apercu: `Your payment declaration for ${fnom} has been sent.`, salut: hello, blocs: [
+        'Thank you for choosing SYX Premium. Your payment declaration has been sent and is now being checked.',
         {recap: [['Plan', fnom], ['Amount', montant], ['Reference', ref]], titre: 'Your payment'},
         'Once we have confirmed that the payment has arrived, your Premium access will open and you will receive a confirmation email.',
         {avis: `The only official account for SYX Premium payments is the one shown on the Premium page of the site${compte ? ': ' + compte : ''}.`}
-      ]} : {en, badge: 'PREMIUM', titre: 'Votre paiement est en cours de vérification', apercu: `Nous avons bien reçu votre déclaration de paiement pour ${fnom}.`, salut: hello, blocs: [
-        'Merci d’avoir choisi SYX Premium. Nous avons bien reçu votre déclaration de paiement, qui est en cours de vérification.',
+      ]} : {en, badge: 'PREMIUM', titre: 'Votre paiement est en cours de vérification', apercu: `Votre déclaration de paiement pour ${fnom} est envoyée.`, salut: hello, blocs: [
+        'Merci d’avoir choisi SYX Premium. Votre déclaration de paiement est envoyée et en cours de vérification.',
         {recap: [['Formule', fnom], ['Montant', montant], ['Référence', ref]], titre: 'Votre paiement'},
         'Dès que nous aurons confirmé la réception du paiement, votre accès Premium s’ouvrira et vous recevrez un e-mail de confirmation.',
         {avis: `Le seul compte officiel pour payer SYX Premium est celui affiché sur la page Premium du site${compte ? ' : ' + compte : ''}.`}
       ]});
       subject = en ? 'Your SYX Premium payment is being checked' : 'Votre paiement SYX Premium est en cours de vérification';
     } else {
-      m = lettre(env, en ? {en, badge: 'PREMIUM', titre: solidaire ? 'Your request has been received' : 'Your pre-registration is confirmed', apercu: 'You have nothing to pay today.', salut: hello, blocs: [
-        `Thank you for your interest in SYX Premium. Your ${solidaire ? 'request for a sponsored place' : 'pre-registration'} has been received.`,
+      m = lettre(env, en ? {en, badge: 'PREMIUM', titre: solidaire ? 'Your request has been saved' : 'Your pre-registration is confirmed', apercu: 'You have nothing to pay today.', salut: hello, blocs: [
+        `Thank you for your interest in SYX Premium. Your ${solidaire ? 'request for a sponsored place' : 'pre-registration'} has been saved.`,
         {recap: [['Plan', fnom], ['To pay today', 'Nothing'], ['We will contact you on', telephone ? 'WhatsApp, ' + telephone : 'email']]},
         'We will write to you to tell you the next steps.',
         {avis: 'SYX Premium is paid by following the instructions on the Premium page of the site.'},

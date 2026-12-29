@@ -317,6 +317,7 @@ table.kv td:first-child{color:var(--soft);font-size:13px;width:34%;vertical-alig
 <script src="commun.js" defer></script>
 <script src="bureau.js" defer></script>
 <script src="partage.js" defer></script>
+<script src="../vert.js"></script>
 <script src="connexion.js"></script>
 </head>
 <body>
@@ -353,7 +354,9 @@ const api = async (path, body) => {
   let j = {}; try { j = await r.json(); } catch (e) {}
   return {s: r.status, j};
 };
-const say = (el, cls, text) => { el.className = 'msg on ' + cls; el.textContent = text; };
+// Réussite : le bouton du formulaire passe aussi au vert (vert.js). b = null pour ne pas y toucher.
+const say = (el, cls, text, b) => { el.className = 'msg on ' + cls; el.textContent = text; if (cls !== 'ok' || b === null || !window.SYXVert) return; const f = el.closest('form'); if (f) SYXVert.bouton(f.querySelector('button[type=submit],button.btn.gold')); };
+const fait = texte => { if (window.SYXVert) texte ? SYXVert.info(texte) : SYXVert.fait(); };
 const ERR = {
   'sans-base': ['Les comptes ne sont pas encore ouverts. Revenez bientôt.', 'Accounts are not open yet. Please come back soon.'],
   'sans-email': ['L\'envoi des codes n\'est pas encore activé. Revenez bientôt.', 'Sending codes is not enabled yet. Please come back soon.'],
@@ -803,7 +806,7 @@ function paneCand() {
         <p class="sm" style="margin:8px 0 0"><button type="button" class="lnk red" data-adel="${i}">${t('Retirer de mon suivi', 'Remove from my tracker')}</button></p></li>`; }).join('')}</ul>`
       : `<div class="card pad emptybox">${ico('clip', 34)}<h2 class="s">${CF ? t('Aucune candidature à cette étape', 'No application at this stage') : t('Aucune candidature suivie', 'No application tracked')}</h2><p class="muted">${t('Ajoutez-en une ci-dessus, ou touchez « Suivre » sur une opportunité.', 'Add one above, or tap “Track” on an opportunity.')}</p><button class="btn line" data-go="pour-vous">${t('Voir les opportunités pour moi', 'See opportunities for me')}</button></div>`}`;
   document.querySelectorAll('[data-cf]').forEach(b => b.onclick = () => { CF = b.dataset.cf; paneCand(); });
-  $('#add-app').onsubmit = e => { e.preventDefault(); const n = $('#aa-n').value.trim(); if (!n) return; addApp(n, $('#aa-u').value.trim(), ''); CF = ''; refresh(); };
+  $('#add-app').onsubmit = e => { e.preventDefault(); const n = $('#aa-n').value.trim(); if (!n) return; addApp(n, $('#aa-u').value.trim(), ''); CF = ''; fait(); refresh(); };
   const save = e => { const f = e.target.closest('[data-f]'), li = e.target.closest('.app'); if (!f || !li) return; const A2 = apps(), a = A2[+li.dataset.ai]; if (!a) return; a[f.dataset.f] = f.value; a.m = Date.now(); store.set('syx-apps', A2); pushSoon(); if (e.type === 'change' && f.tagName !== 'TEXTAREA') refresh(); };
   $('#pane').onchange = save; $('#pane').oninput = e => { if (e.target.tagName === 'TEXTAREA') save(e); };
   $('#pane').onclick = e => { const d = e.target.closest('[data-adel]'); if (!d) return; if (!d.dataset.sure) { d.dataset.sure = 1; d.textContent = t('Toucher encore pour confirmer', 'Tap again to confirm'); return; } const A2 = apps(); A2.splice(+d.dataset.adel, 1); store.set('syx-apps', A2); pushSoon(); refresh(); };
@@ -842,7 +845,7 @@ function paneAlertes() {
     if (r.j.confirmer) return say($('#al-m'), 'ok', (r.j.retard ? t('Dernière étape : un e-mail de confirmation vous sera envoyé d’ici demain matin.', 'Last step: a confirmation e-mail will be sent to you by tomorrow morning.') : t('Dernière étape : nous venons d’envoyer un e-mail à cette adresse.', 'Last step: we have just sent an e-mail to this address.')) + ' ' + t('Ouvrez-le et touchez « Confirmer mes alertes ». Regardez aussi dans les courriers indésirables.', 'Open it and tap “Confirm my alerts”. Please check your spam folder too.'));
     say($('#al-m'), 'ok', t('C’est enregistré. Vous recevrez, deux fois par semaine au plus, les nouvelles opportunités qui vous correspondent.', 'Saved. Up to twice a week, you will receive the new opportunities that match you.'));
   };
-  if ($('#al-stop')) $('#al-stop').onclick = async () => { const o = alerte(); if (!confirm(t('Ne plus recevoir aucune alerte ?', 'Stop receiving all alerts?'))) return; const r = await api('alertes', {action: 'desinscrire', canal: o.canal, contact: o.contact}); if (r.s === 403) return say($('#al-m'), 'bad', t('Cette adresse n’est pas celle de votre compte. Pour arrêter ses alertes, touchez « Se désinscrire » en bas d’un e-mail d’alerte.', 'This is not the address of your account. To stop its alerts, tap “Unsubscribe” at the bottom of an alert e-mail.')); if (r.s !== 200) return say($('#al-m'), 'bad', errText(r.j)); try { localStorage.removeItem('syx-alerte-profil'); } catch (e) {} pushSoon(); refresh(); say($('#al-m'), 'ok', t('Vos alertes sont arrêtées.', 'Your alerts are stopped.')); };
+  if ($('#al-stop')) $('#al-stop').onclick = async () => { const o = alerte(); if (!confirm(t('Ne plus recevoir aucune alerte ?', 'Stop receiving all alerts?'))) return; const r = await api('alertes', {action: 'desinscrire', canal: o.canal, contact: o.contact}); if (r.s === 403) return say($('#al-m'), 'bad', t('Cette adresse n’est pas celle de votre compte. Pour arrêter ses alertes, touchez « Se désinscrire » en bas d’un e-mail d’alerte.', 'This is not the address of your account. To stop its alerts, tap “Unsubscribe” at the bottom of an alert e-mail.')); if (r.s !== 200) return say($('#al-m'), 'bad', errText(r.j)); try { localStorage.removeItem('syx-alerte-profil'); } catch (e) {} pushSoon(); refresh(); say($('#al-m'), 'ok', t('Vos alertes sont arrêtées.', 'Your alerts are stopped.'), null); };
 }
 
 /* ----- Profil : affiché en lecture, modifiable sur demande ----- */
@@ -912,7 +915,7 @@ function paneAmb(sel = '#pane') {
       <label class="chkl"><input type="checkbox" name="reglement" value="oui" required> <span>${t('J\'ai lu et j\'accepte le règlement du programme Ambassadeurs.', 'I have read and accept the Ambassador programme rules.')}</span></label>
       <button class="btn gold" style="margin-top:16px">${t('Envoyer ma candidature', 'Send my application')}</button><div class="msg" id="af-m"></div></form>`;
     $('#af').onsubmit = async e => { e.preventDefault(); const d = Object.fromEntries(new FormData(e.target)); const r = await api('ambassadeur/candidature', d);
-      if (r.s === 200) { try { localStorage.removeItem('syx-amb-form'); } catch (x) {} load(); } else say($('#af-m'), 'bad', errText(r.j)); };
+      if (r.s === 200) { try { localStorage.removeItem('syx-amb-form'); } catch (x) {} fait(); load(); } else say($('#af-m'), 'bad', errText(r.j)); };
     return;
   }
   if (a.statut === 'candidature') { P.innerHTML = `<div class="card pad" style="max-width:720px"><span class="pill warn">${t('En cours d\'étude', 'Under review')}</span><h2 class="s" style="margin-top:10px">${t('Candidature envoyée le', 'Application sent on')} ${fmtD(a.candidate_le)}</h2><p class="muted">${t('Le fondateur lit chaque candidature et peut vous proposer un court échange. Vous recevrez sa réponse par e-mail.', 'The founder reads every application and may suggest a short call. You will receive the answer by e-mail.')}</p></div>`; return; }
@@ -945,7 +948,7 @@ function paneAmb(sel = '#pane') {
         ${(a.contributions || []).length ? `<table class="t">${a.contributions.map(x => `<tr><td>${esc(x.description)}<br><span class="sm muted">${esc({contribution: t('Contribution', 'Contribution'), organisation: t('Organisation', 'Organisation'), partenariat: t('Partenariat', 'Partnership')}[x.type])} · ${fmtD(x.cree_le)}${x.message ? ' · ' + esc(x.message) : ''}</span></td><td style="text-align:right">${x.statut === 'valide' ? `<span class="pill ok">${t('Validée', 'Approved')}</span>` : x.statut === 'refuse' ? `<span class="pill bad">${t('Refusée', 'Declined')}</span>` : `<span class="pill warn">${t('En attente', 'Pending')}</span>`}</td></tr>`).join('')}</table>` : `<p class="empty">${t('Aucune action déclarée pour le moment.', 'No action reported yet.')}</p>`}</div>
     </div>`;
   $('#cp').onclick = () => { navigator.clipboard && navigator.clipboard.writeText(link); $('#cp').textContent = t('Copié', 'Copied'); };
-  $('#cf').onsubmit = async e => { e.preventDefault(); const d = Object.fromEntries(new FormData(e.target)); const r = await api('ambassadeur/contribution', d); if (r.s === 200) load(); else say($('#cf-m'), 'bad', errText(r.j)); };
+  $('#cf').onsubmit = async e => { e.preventDefault(); const d = Object.fromEntries(new FormData(e.target)); const r = await api('ambassadeur/contribution', d); if (r.s === 200) { fait(); load(); } else say($('#cf-m'), 'bad', errText(r.j)); };
 }
 
 /* ===== Équipe : mise à jour des rubriques autorisées ===== */
@@ -985,7 +988,7 @@ async function reload() { const r = await api('compte/moi'); if (r.s === 200) ME
 function editorCorrection() {
   $('#ed').innerHTML = `<form class="card pad" id="cr"><h2 class="s">${esc(t(...CORR[CUR]))}</h2><p class="muted">${t('Décrivez précisément la correction ou l\'ajout : la page concernée, ce qui est faux ou manquant, le bon texte, et le lien officiel qui le prouve. Le fondateur l\'applique ensuite.', 'Describe the correction or addition precisely: the page, what is wrong or missing, the right text, and the official link that proves it. The founder then applies it.')}</p>
     <textarea class="i" name="texte" required minlength="10" maxlength="4000" style="min-height:180px"></textarea><button class="btn gold" style="margin-top:12px">${t('Envoyer au fondateur', 'Send to the founder')}</button><div class="msg" id="cr-m"></div></form>`;
-  $('#cr').onsubmit = async e => { e.preventDefault(); const r = await api('equipe/proposer', {rubrique: CUR, action: 'correction', texte: e.target.texte.value}); if (r.s === 200) { say($('#cr-m'), 'ok', t('Envoyé. Merci !', 'Sent. Thank you!')); e.target.texte.value = ''; reload(); } else say($('#cr-m'), 'bad', errText(r.j)); };
+  $('#cr').onsubmit = async e => { e.preventDefault(); const r = await api('equipe/proposer', {rubrique: CUR, action: 'correction', texte: e.target.texte.value}); if (r.s === 200) { fait(); say($('#cr-m'), 'ok', t('Envoyé. Merci !', 'Sent. Thank you!')); e.target.texte.value = ''; reload(); } else say($('#cr-m'), 'bad', errText(r.j)); };
 }
 /* Formulaire construit à partir de la description de la rubrique (mêmes champs que l'éditeur du fondateur) */
 const fieldHtml = (f, v, pre) => {
@@ -1144,6 +1147,7 @@ document.addEventListener('click', async e => {
     av.disabled = true;
     const r = await api('equipe/poste', {quoi: 'avis', cible, id: +id, avis: mine ? null : av.dataset.av, note});
     if (r.s !== 200) { av.disabled = false; return alert(errText(r.j)); }
+    if (!mine) fait(t('Avis enregistré', 'Opinion saved'));
     redraw();
   }
 });
@@ -1347,7 +1351,7 @@ function pPart() {
       const body = Object.fromEntries(new FormData(e.target)); body.quoi = 'partenaire'; if (x.id) body.id = x.id; if (locked) body.statut = 'signe';
       const r = await api('equipe/poste', body);
       if (r.s !== 200) return say($('#paf-m'), 'bad', r.j.erreur === 'signe' ? t('Seul le fondateur marque un partenariat « signé ».', 'Only the founder marks a partnership as “signed”.') : errText(r.j));
-      redraw();
+      fait(); redraw();
     };
     $('#paf').scrollIntoView({block: 'center'});
   };
