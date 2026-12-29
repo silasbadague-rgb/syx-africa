@@ -289,8 +289,17 @@ fieldset{border:0;padding:0;margin:16px 0 0}legend{font-weight:600;font-size:14p
 table.kv td:first-child{color:var(--soft);font-size:13px;width:34%;vertical-align:top}table.kv del{color:var(--bad)}
 .tch{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}.tch button{font:inherit;font-weight:600;font-size:14px;padding:9px 15px;border-radius:999px;border:1px solid var(--rule);background:var(--card,#fff);color:inherit;cursor:pointer}.tch button.on{background:#0f4a34;border-color:#0f4a34;color:#fff}
 .posteb{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:0 0 14px;padding:14px 16px}.posteb b{display:block}
+.ch{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:4px 0 12px}.ch>div:first-child{flex:1;min-width:220px}.ch p{margin:0;max-width:640px}.pc .ot{margin-bottom:4px}
+.todo button .pill{flex:none}
+.cact{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.cvil{list-style:none;padding:0;margin:10px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}.cvil li{background:var(--tint);border-radius:12px;padding:8px 12px}.cvil span{display:block;font-size:12.5px;color:var(--soft)}.cvil .jour{background:var(--green-soft)}.cvil .jour b{color:var(--green)}
+.cmod{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:12px}.cmod button{text-align:left;border:1px solid var(--rule);background:#fff;border-radius:12px;padding:12px 14px;font:inherit;color:inherit;cursor:pointer}.cmod button:hover{border-color:var(--blue)}.cmod b,.cmod span{display:block}
+.cfil{display:grid;gap:10px;max-height:420px;overflow:auto}.cm{background:var(--tint);border-radius:14px;padding:10px 14px;max-width:80%;justify-self:start}.cm.moi{background:var(--blue-soft);justify-self:end}.cm p{margin:2px 0 0}
+.ctab{overflow-x:auto}.cdlg{max-width:560px;max-height:88vh;overflow:auto}
+@media (max-width:860px){.ctabs{flex-wrap:nowrap;overflow-x:auto;margin-right:-14px;padding-right:14px;scrollbar-width:none}.ctabs button{white-space:nowrap;flex:none}.ch .btn.gold{width:100%}.it{flex-wrap:wrap}.ctabs~#c-vue .it .itx{flex:1 1 100%}.cact .btn{flex:1 1 45%}}
 </style>
 <script src="attestation-equipe.js" defer></script>
+<script src="consultant.js" defer></script>
 <script src="partage.js" defer></script>
 <script src="connexion.js"></script>
 </head>
@@ -1017,7 +1026,8 @@ const POSTE_TXT = {
   community: ['Faites connaître les opportunités : textes prêts à partager, chiffres de la communauté, signalements des visiteurs.', 'Spread the opportunities: ready-to-share posts, community figures, visitor reports.'],
   partenariats: ['Suivez les entreprises, écoles et sponsors, préparez les relances et donnez votre avis sur les organisations.', 'Follow companies, schools and sponsors, prepare follow-ups and give your opinion on organisations.'],
   ambassadeurs: ['Animez le programme Ambassadeurs : candidatures, actions déclarées et classement.', 'Run the Ambassador programme: applications, declared actions and ranking.'],
-  moderation: ['Protégez les jeunes : vérifiez les offres des organisations, les signalements et les offres en ligne douteuses.', 'Protect young people: check organisations’ offers, visitor reports and suspicious live offers.']
+  moderation: ['Protégez les jeunes : vérifiez les offres des organisations, les signalements et les offres en ligne douteuses.', 'Protect young people: check organisations’ offers, visitor reports and suspicious live offers.'],
+  consultant: ['Votre espace de travail : missions, recommandations, rendez-vous, temps et documents.', 'Your workspace: assignments, recommendations, meetings, time and documents.']
 };
 const plusDays = n => { const d = maintenant(); d.setDate(d.getDate() + n); return jourIso(d); };
 const dShort = iso => new Date(String(iso).slice(0, 10) + 'T12:00:00').toLocaleDateString(lang === 'en' ? 'en-GB' : 'fr-FR', {day: 'numeric', month: 'short', year: 'numeric'});
@@ -1033,7 +1043,7 @@ const canEdit = rub => ME.equipe.rubriques.includes('*') || ME.equipe.rubriques.
 const editBtn = (rub, i, label) => canEdit(rub) ? `<button class="btn line" data-ed="${rub}:${i}">${label || t('Mettre à jour', 'Update')}</button>` : '';
 
 // Les tâches permises par le fondateur : une seule s'affiche telle quelle, plusieurs donnent des boutons pour passer de l'une à l'autre
-const TACHE_L = {contenus: ['Contenus du site', 'Site content'], communication: ['Partage sur les réseaux', 'Social media sharing'], community: ['Communauté', 'Community'], partenariats: ['Partenariats', 'Partnerships'], ambassadeurs: ['Ambassadeurs', 'Ambassadors'], moderation: ['Modération des offres', 'Offer moderation']};
+const TACHE_L = {contenus: ['Contenus du site', 'Site content'], communication: ['Partage sur les réseaux', 'Social media sharing'], community: ['Communauté', 'Community'], partenariats: ['Partenariats', 'Partnerships'], ambassadeurs: ['Ambassadeurs', 'Ambassadors'], moderation: ['Modération des offres', 'Offer moderation'], consultant: ['Conseil', 'Advisory']};
 const tacheL = k => t(...(TACHE_L[k] || [k, k]));
 let TACHE = null;
 async function panePoste() {
@@ -1049,7 +1059,7 @@ async function panePoste() {
     if (r.s !== 200) { $('#pp').innerHTML = `<div class="card pad empty">${errText(r.j)}</div>`; return; }
     PST = r.j;
   }
-  ({communication: pComm, contenus: pContenus, community: pCommunity, partenariats: pPart, ambassadeurs: pAmbas, moderation: pModo})[PST.poste]();
+  ({communication: pComm, contenus: pContenus, community: pCommunity, partenariats: pPart, ambassadeurs: pAmbas, moderation: pModo, consultant: pConsultant})[PST.poste]();
 }
 const redraw = async () => { PST = null; await panePoste(); };
 // Clics communs : onglets, avis, ouverture d'une fiche à mettre à jour
@@ -1088,7 +1098,7 @@ function propCard(p, scam) {
   const lien = B.lien || p.org_site;
   return `<div class="card pad pc"><div class="sm muted">${esc(AL[p.action] || p.action)} · ${esc(rubL(p.rubrique))} · ${fmtD(p.cree_le)}</div>
     <h3>${esc(p.action === 'correction' ? (p.org || nameOf(B)) : nameOf(B) !== '—' ? nameOf(B) : nameOf(A))}</h3>
-    <p class="sm muted" style="margin:2px 0 8px">${p.org ? t('Envoyé par l’organisation', 'Sent by the organisation') + ' <b>' + esc(p.org) + '</b>' : t('Proposé par', 'Proposed by') + ' ' + esc([p.prenom, p.nom].filter(Boolean).join(' '))}</p>
+    <p class="sm muted" style="margin:2px 0 8px">${!p.org && !p.prenom ? '' : p.org ? t('Envoyé par l’organisation', 'Sent by the organisation') + ' <b>' + esc(p.org) + '</b>' : t('Proposé par', 'Proposed by') + ' ' + esc([p.prenom, p.nom].filter(Boolean).join(' '))}</p>
     ${p.action === 'correction' ? `<p class="sm" style="white-space:pre-wrap">${esc(p.texte || '')}</p>` : `<table class="t kv">${keys.slice(0, 12).map(k => `<tr><td>${esc(lab(k))}</td><td>${p.action === 'modif' && fv(A[k]) ? `<del>${esc(fv(A[k]).slice(0, 300))}</del><br>` : ''}${esc(fv(B[k]).slice(0, 400))}</td></tr>`).join('')}</table>${p.texte ? `<p class="sm muted">${esc(p.texte)}</p>` : ''}`}
     ${lien ? `<p class="sm"><a href="${esc(lien)}" target="_blank" rel="noopener noreferrer">${esc(lien)}</a></p>` : ''}
     ${avisBox('proposition', p, scam)}</div>`;
