@@ -5339,8 +5339,8 @@
    "texte_fr": "Vingt places pour 2027-2028, à partager entre tous les pays membres. Dossier en ligne sur campuschina.org, catégorie Type A, agence 6821, avec une lettre de préadmission et une preuve de langue. La bourse paie les études, le logement, une allocation et l'assurance, mais pas le voyage. Le communiqué ne donne pas de date limite et conseille de postuler vite. L'étape d'information au ministère des Finances concerne le Bénin : ailleurs, demandez à votre ministère.",
    "texte_en": "Twenty places for 2027-2028, shared among all member countries. Apply online at campuschina.org, category Type A, agency 6821, with a pre-admission letter and proof of language. The scholarship covers tuition, housing, an allowance and insurance, but not travel. The notice gives no deadline and advises applying quickly. The step of informing the Finance Ministry is for Benin: elsewhere, ask your ministry.",
    "lien": "https://bourses.enseignementsuperieur.gouv.bj/bourses-du-gouvernement-chinois-pour-les-etats-membres-de-loci-2027-2028/",
-   "periode_fr": "Appel ouvert en décembre 2026, sans date limite annoncée",
-   "periode_en": "Call open in December 2026, no deadline announced",
+   "periode_fr": "Appel publié le 11 décembre 2026 pour la rentrée 2027",
+   "periode_en": "Call published on 11 December 2026 for the 2027 intake",
    "domaines": [
     "*"
    ],
@@ -5380,7 +5380,8 @@
    "mois_ouverture": 12,
    "pays_verifie_le": "2026-12-29",
    "pays_source": "https://bourses.enseignementsuperieur.gouv.bj/bourses-du-gouvernement-chinois-pour-les-etats-membres-de-loci-2027-2028/",
-   "mois_cloture": 0
+   "mois_cloture": 0,
+   "appel_ouvert": true
   },
   {
    "nom": "Bourses de la Chine pour les Togolais (DBS)",

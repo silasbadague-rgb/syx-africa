@@ -89,6 +89,7 @@ function etat(rub, x, en) {
   const t = auj(), dl = iso(x.date_limite), ouvre = iso(x.date_ouverture || x.ouverture), ep = iso(x.date_epreuves);
   if (rub === 'bourses') {
     if (x.cloturee || (dl && dl < t)) return {k: 'clos', l: en ? 'Call closed, prepare for the next one' : 'Appel clos, prochain appel à préparer', c: 'off'};
+    if (!dl && x.appel_ouvert) return {k: 'ouvert', l: en ? 'Call open, no deadline announced' : 'Appel ouvert, sans date limite annoncée', c: 'open'};
     if (!dl) return {k: 'periode', l: en ? 'Next call to prepare for' : 'Prochain appel à préparer', c: 'off'};
   } else {
     if (!dl && !ep) return {k: 'periode', l: '', c: ''};
