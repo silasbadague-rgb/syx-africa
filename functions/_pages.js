@@ -522,8 +522,8 @@ const CSS_FD = `main>.fd-h,main>.fd-b,main>.fd-c{max-width:none}
 .fd-c{padding-left:0!important;padding-right:0!important}.fd-c ol{gap:16px;margin-top:22px}.fd-c li{border-radius:26px;padding:24px!important;background:var(--c2)}.fd-c li:nth-child(2){background:var(--c3)}.fd-c li:nth-child(3){background:var(--c4)}.fd-c li::before,.fd-c li::after{display:none}.fd-c li b{background:#fff}
 .fd-b{border-radius:26px;padding:clamp(24px,4vw,48px);margin-top:16px}.fd-c+.fd-b{margin-top:44px;background:var(--c5)}.fd-q{background:var(--c2);color:var(--i)}.fd-q h2{color:var(--n)}.fd-q+.fd-b{background:var(--c1)}.fd-b+.ac{margin-top:32px}`;
 /* Mosaïque de l'accueil autour du portrait. La photo est une vraie image, pour que Google puisse la lire.
-   Pour la changer : garder les mêmes noms de fichiers dans img/ (carré, 900 et 480 pixels, plus le JPEG) et l'image de partage. */
-const PORTRAIT = '/img/silas-badague-yingmon', PARTAGE_FD = '/img/partage-fondateur.jpg';
+   Pour la changer : garder les mêmes noms de fichiers dans img/ (carré, 900 pixels, en JPEG : c'est le nom sous lequel la photo s'enregistre) et l'image de partage. */
+const PORTRAIT = '/img/silas-badague-yingmon', PARTAGE_FD = '/img/silas-badague-yingmon-syx-africa.jpg';
 const mosaique = en => `<div class="fd-g"><svg viewBox="0 0 400 100" aria-hidden="true"><path fill="#fff" d="M0 0h400v100H0z"/>
 <path fill="#102653" d="M0 100A100 100 0 0 0 100 0v100z"/><path fill="#f0b430" d="M100 0h100v100H100z"/><path fill="#d9572b" d="M100 0a50 50 0 0 1 0 100zM150 0a50 50 0 0 1 0 100z"/>
 <path fill="#cfdff8" d="M200 0h100v100H200z"/><g fill="none" stroke="#102653" stroke-width="13"><circle cx="300" cy="0" r="28"/><circle cx="300" cy="0" r="56"/><circle cx="300" cy="0" r="84"/></g>
@@ -532,7 +532,7 @@ const mosaique = en => `<div class="fd-g"><svg viewBox="0 0 400 100" aria-hidden
 <path fill="#2d5bb5" d="M0 100h100v100H0z"/><path fill="#cfdff8" d="M30 100h34l34 50-34 50H30l34-50z"/>
 <path fill="#d9572b" d="M12 212l12-12 26 26 26-26 24 24-26 26 26 26-24 24-26-26-26 26-24-24 26-26-26-26z"/>
 <path fill="#f0b430" d="M0 300h100v100H0z"/><path fill="#102653" d="M0 400a100 100 0 0 1 100-100v100z"/></svg>
-<img src="${PORTRAIT}-900.webp" srcset="${PORTRAIT}-480.webp 480w, ${PORTRAIT}-900.webp 900w" sizes="(max-width:860px) 70vw, 400px" width="900" height="900" alt="${en ? 'Portrait of Silas Badagué Yingmon, founder of SYX Africa' : 'Portrait de Silas Badagué Yingmon, fondateur de SYX Africa'}" fetchpriority="high"></div>`;
+<img src="${PORTRAIT}.jpg" width="900" height="900" alt="${en ? 'Portrait of Silas Badagué Yingmon, founder of SYX Africa' : 'Portrait de Silas Badagué Yingmon, fondateur de SYX Africa'}" fetchpriority="high"></div>`;
 function aPropos(en) {
   const url = SITE + chemin(en, APROPOS), org = SITE + '/#organisation', moi = SITE + '/a-propos#fondateur';
   const intro = en ? 'SYX Africa is a free information platform that enables young Africans to choose their studies and find scholarships, schools, internships, jobs and courses, in French and English, with the link to the official source.'
