@@ -92,6 +92,18 @@ const SCHEMA = [
     id INTEGER PRIMARY KEY AUTOINCREMENT, compte_id INTEGER NOT NULL, genre TEXT NOT NULL, statut TEXT NOT NULL, par TEXT NOT NULL,
     donnees TEXT NOT NULL, reponse TEXT, cree_le INTEGER NOT NULL, maj INTEGER NOT NULL, decide_le INTEGER)`,
   'CREATE INDEX IF NOT EXISTS bureau_compte ON bureau (compte_id, genre)',
+  // La vie de l'équipe et des ambassadeurs : discussions, calendrier, documents, annuaire (voir equipe/_fil.js)
+  `CREATE TABLE IF NOT EXISTS fil (
+    id INTEGER PRIMARY KEY AUTOINCREMENT, groupe TEXT NOT NULL, compte_id INTEGER, genre TEXT NOT NULL, statut TEXT NOT NULL, titre TEXT, texte TEXT NOT NULL,
+    epingle INTEGER NOT NULL DEFAULT 0, ferme INTEGER NOT NULL DEFAULT 0, signale INTEGER NOT NULL DEFAULT 0, cree_le INTEGER NOT NULL, maj INTEGER NOT NULL)`,
+  'CREATE INDEX IF NOT EXISTS fil_groupe ON fil (groupe, epingle, id)',
+  `CREATE TABLE IF NOT EXISTS fil_reponses (
+    id INTEGER PRIMARY KEY AUTOINCREMENT, cible TEXT NOT NULL, cible_id INTEGER NOT NULL, compte_id INTEGER, texte TEXT NOT NULL, cree_le INTEGER NOT NULL)`,
+  'CREATE INDEX IF NOT EXISTS fil_rep_cible ON fil_reponses (cible, cible_id)',
+  'CREATE TABLE IF NOT EXISTS fil_marques (fil_id INTEGER NOT NULL, compte_id INTEGER NOT NULL, quoi TEXT NOT NULL, cree_le INTEGER NOT NULL, PRIMARY KEY (fil_id, compte_id, quoi))',
+  "CREATE TABLE IF NOT EXISTS fil_membres (groupe TEXT NOT NULL, compte_id INTEGER NOT NULL, acces TEXT NOT NULL DEFAULT '', anime INTEGER NOT NULL DEFAULT 0, vu_le INTEGER, PRIMARY KEY (groupe, compte_id))",
+  'CREATE TABLE IF NOT EXISTS equipe_commun (id INTEGER PRIMARY KEY AUTOINCREMENT, genre TEXT NOT NULL, compte_id INTEGER, donnees TEXT NOT NULL, cree_le INTEGER NOT NULL, maj INTEGER NOT NULL)',
+  'CREATE TABLE IF NOT EXISTS equipe_fiches (compte_id INTEGER PRIMARY KEY, donnees TEXT NOT NULL, maj INTEGER NOT NULL, engage_v INTEGER, engage_le INTEGER)',
   // Offres signalées par les visiteurs (arnaque, argent demandé, lien cassé, offre expirée, erreur)
   `CREATE TABLE IF NOT EXISTS signalements (
     id INTEGER PRIMARY KEY AUTOINCREMENT, page TEXT, titre TEXT NOT NULL, lien TEXT, motif TEXT NOT NULL, detail TEXT, contact TEXT,
@@ -285,7 +297,14 @@ export const effacerTraces = async (DB, c) => {
   for (const [sql, ...v] of [
     ['DELETE FROM espace_donnees WHERE compte_id = ?', c.id],
     ['DELETE FROM consultants WHERE compte_id = ?', c.id],
+    ["DELETE FROM fil_reponses WHERE cible = 'bureau' AND cible_id IN (SELECT id FROM bureau WHERE compte_id = ?)", c.id],
     ['DELETE FROM bureau WHERE compte_id = ?', c.id],
+    ["DELETE FROM fil_reponses WHERE compte_id = ?1 OR (cible = 'fil' AND cible_id IN (SELECT id FROM fil WHERE compte_id = ?1))", c.id],
+    ['DELETE FROM fil_marques WHERE compte_id = ?1 OR fil_id IN (SELECT id FROM fil WHERE compte_id = ?1)', c.id],
+    ['DELETE FROM fil WHERE compte_id = ?', c.id],
+    ['DELETE FROM fil_membres WHERE compte_id = ?', c.id],
+    ['DELETE FROM equipe_fiches WHERE compte_id = ?', c.id],
+    ["DELETE FROM equipe_commun WHERE compte_id = ? AND genre = 'evenement'", c.id],
     ["DELETE FROM alertes WHERE canal = 'email' AND contact = ?", email],
     ['DELETE FROM alertes WHERE compte_id = ?1 OR (confirme = 0 AND demandeur = ?1)', c.id],
     ['DELETE FROM premium_envois WHERE premium_id IN (SELECT id FROM premium WHERE lower(email) = ?)', email],
