@@ -39,7 +39,7 @@ OPPORTUNITES = [
 # Agences nationales : page de liste, forme de l'adresse d'une offre, pays
 EMPLOIS = [
     ('ONAPE (Tchad)', 'https://onape.td/liste-des-offres-demploi/', r'https://onape\.td/poste/[^"\'\s#?]+', 'TD'),
-    ('FNE (Cameroun)', 'https://fnecm.org/offres?page=1', r'https://fnecm\.org/offre/[\w-]+', 'CM'),
+    ('FNE (Cameroun)', 'https://fnecm.org/offres?page=1', r'(?:https://(?:www\.)?fnecm\.org)?/offre/[\w-]+', 'CM'),
     ('ACPE (Congo)', 'https://www.acpe.cg/offres-emplois', r'https://www\.acpe\.cg/details-offre-emplois/\d+', 'CG'),
 ]
 RELIEFWEB = 'https://reliefweb.int/jobs/rss.xml'   # ONU et ONG, dans tous les pays d'Afrique
@@ -89,6 +89,7 @@ def texte(h):
     h = re.sub(r'(?is)<(script|style|nav|header|footer|form)\b.*?</\1>', ' ', str(h or ''))
     return re.sub(r'\s+', ' ', html.unescape(html.unescape(re.sub(r'<[^>]+>', ' ', h)))).strip()
 def court(t, n=300):
+    t = re.sub(r'^[\s\-–•*:]+', '', t)
     t = re.sub(r"\s*(L.article|The post) .{0,250}(est apparu en premier|appeared first).*$", '', t)
     t = re.sub(r'\s*(\[(…|\.\.\.|&hellip;)\]|Read more.*|Lire la suite.*)$', ' …', t)
     return t if len(t) <= n else t[:n].rsplit(' ', 1)[0].rstrip(' ,;:.') + ' …'
@@ -111,7 +112,7 @@ def jour(s):
         try: return date(int(a), int(m), int(j)).isoformat()
         except ValueError: pass
     return ''
-LIMITE = re.compile(r'(?i)(?:application\s+)?deadline|closing date|date limite|date de validit|expirer? le|cl[oô]ture|apply by|valable jusqu')
+LIMITE = re.compile(r'(?i)(?:application\s+)?deadline|closing date|date limite|date d.expiration|date de validit|expirer? le|cl[oô]ture|apply by|valable jusqu')
 def limite(t):
     for m in LIMITE.finditer(t):
         d = jour(t[m.end():m.end() + 70])
@@ -169,11 +170,12 @@ def opportunites(neuf):
         try: items = flux(url)
         except Exception as e: yield nom, '', str(e), L; continue
         for x in items:
-            t, corps = plat(x['titre'] + ' ' + ' '.join(x['cat'])), texte(x['brut'])
+            corps = texte(x['brut'])
             if re.search(r'^(top|best|new|how|what|why|\d+)\b', plat(x['titre'])) or not neuf(x['lien']): continue
             d = limite(corps)
             if d and d < AUJ.isoformat(): continue
-            genre = next((g for g, p in (('stage', r'internships?|stages?'), ('bourse', r'scholarships?|bourses?|masters?|phd|doctoral'), ('formation', r'trainings?|courses?|bootcamp|academy'),
+            if re.search(r'\basean\b', plat(x['titre'])): continue   # réservé à l'Asie du Sud-Est
+            genre = next((g for t in (plat(x['titre']), plat(' '.join(x['cat']))) for g, p in (('stage', r'internships?|stages?'), ('bourse', r'scholarships?|bourses?|masters?|phd|doctoral'), ('formation', r'trainings?|courses?|bootcamp|academy'),
                 ('jeunes', r'graduate (programme|program|trainee|analyst)|trainee'), ('concours', r'awards?|prizes?|competitions?|challenges?|contests?|hackathon'), ('emploi', r'jobs?|vacanc'), ('jeunes', r'fellowships?|programmes?|programs?')) if re.search(r'\b(?:' + p + r')\b', t)), '')
             if not genre: continue
             L.append(element(genre, {'bourse': 'bourses', 'concours': 'concours', 'formation': 'formations'}.get(genre, 'offres'), x['titre'].rstrip('.'), x['lien'], nom, relais=True, date=d, pays=pays_de(x['titre']), langue='en', resume=court(corps)))
@@ -186,8 +188,8 @@ def emplois(neuf):
         L = []
         try:
             page = html.unescape(ouvrir(url).decode('utf-8', 'replace'))
-            liens = [u for u in dict.fromkeys(m.group(0) for m in re.finditer(forme, page)) if neuf(u)][:10]
-            if not re.search(forme, page): raise RuntimeError('aucune offre lue : la page a peut-être changé')
+            liens = [u for u in dict.fromkeys(urllib.parse.urljoin(url, m.group(0)) for m in re.finditer(forme, page)) if neuf(u)][:10]
+            if not re.search(forme, page): raise RuntimeError(f'aucune offre lue sur la page « {texte((re.findall(chr(60) + "title>(.*?)" + chr(60) + "/title>", page, re.S) or ["sans titre"])[0])[:60]} » ({len(page)} caractères)')
         except Exception as e: yield nom, pays, str(e), L; continue
         for u in liens:
             time.sleep(1)
@@ -203,13 +205,13 @@ def emplois(neuf):
 
 def reliefweb(neuf):
     """Une lecture par pays : le flux général ne montre que les 20 dernières annonces du monde entier."""
-    L, vus, rates = [], set(), 0
+    L, vus, rates, raison = [], set(), 0, ''
     adresses = [RELIEFWEB] + [RELIEFWEB + '?' + urllib.parse.urlencode({'search': f'country.exact:"{[n for n in l.split("|")][-1]}"'}) for l in PAYS.values()]
     for u in adresses:
         try: items = flux(u)
-        except Exception:
-            rates += 1
-            if rates > 5 and not L: break
+        except Exception as e:
+            rates += 1; raison = raison or (str(e) if isinstance(e, RuntimeError) else 'réponse illisible')
+            if rates > 5 and not vus: break
             continue
         finally: time.sleep(0.5)
         for x in items:
@@ -220,7 +222,7 @@ def reliefweb(neuf):
             if not pays or len(pays) > 5 or not neuf(x['lien']) or (d and d < AUJ.isoformat()): continue
             corps = re.sub(r'(?i)(countr(y|ies)|organi[sz]ation|closing date|deadline|city)\s*:[^¦]*¦?', '', t).replace('¦', ' ')
             L.append(element(genre_offre(x['titre']), 'offres', x['titre'], x['lien'], 'ReliefWeb (ONU et ONG)', organisation=champ('Organizations?', 'Organisations?')[:160], date=d, pays=pays, langue='fr' if re.search(r'\b(et|de|des|pour|les|du)\b', plat(x['titre'])) else 'en', resume=court(re.sub(r'\s+', ' ', corps).strip())))
-    yield 'ReliefWeb (ONU et ONG)', '', '' if vus else 'pas de réponse', L
+    yield 'ReliefWeb (ONU et ONG)', '', '' if vus else raison or 'aucune annonce', L
 
 def partage(L, maxi, cle_de, par_groupe=99):
     """Un élément par groupe à tour de rôle, pour varier les pays et les sources."""
@@ -242,6 +244,12 @@ def publies():
         lire(json.load(open(f'data/{f}.json', encoding='utf-8')))
     return out
 
+def mots(t): return {m for m in re.findall(r'[a-z0-9]{3,}', plat(t)) if m not in ('the', 'for', 'and', 'les', 'des', 'pour')}
+def meme(a, b):
+    """Deux sites annoncent parfois le même programme : titres presque identiques."""
+    a, b = mots(a), mots(b)
+    return min(len(a), len(b)) >= 4 and len(a & b) >= 0.85 * min(len(a), len(b))
+
 def chercher():
     try: avant = json.load(open(SORTIE, encoding='utf-8'))
     except FileNotFoundError: avant = {}
@@ -258,7 +266,7 @@ def chercher():
     for quoi in MAX:
         L = [x for q, x in liste if q == quoi]
         for x in partage(L, MAX[quoi], (lambda x: (x.get('pays') or ['XX'])[0]) if quoi == 'emplois' else (lambda x: x['source']), MAX_PAYS if quoi == 'emplois' else 99):
-            if x['id'] not in ids: ids.add(x['id']); prises.append({**x, 'trouve_le': AUJ.isoformat()})
+            if x['id'] not in ids and not (quoi == 'opportunites' and any(meme(x['titre'], y['titre']) for y in prises if y.get('relais'))): ids.add(x['id']); prises.append({**x, 'trouve_le': AUJ.isoformat()})
     reste = [x for x in avant.get('liste', []) if x['trouve_le'] > (AUJ - timedelta(GARDE)).isoformat() and (not x.get('date') or x['date'] >= AUJ.isoformat()) and cle(x['lien']) not in deja]
     offres = json.load(open('data/offres.json', encoding='utf-8'))['liste']
     ouverts = {p for x in offres if not x.get('date_limite') or x['date_limite'] >= AUJ.isoformat() for p in x.get('pays') or []}

@@ -1,48 +1,48 @@
 {
- "passe_le": "2026-12-29T20:11:48+00:00",
- "nouveautes": 33,
+ "passe_le": "2026-12-29T20:16:40+00:00",
+ "nouveautes": 62,
  "sources": [
   {
    "nom": "Investir au Cameroun",
    "type": "actualites",
    "pays": "CM",
    "lue": true,
-   "nouveautes": 8
+   "nouveautes": 6
   },
   {
    "nom": "Tchadinfos",
    "type": "actualites",
    "pays": "TD",
    "lue": true,
-   "nouveautes": 1
+   "nouveautes": 0
   },
   {
    "nom": "Agence ivoirienne de presse",
    "type": "actualites",
    "pays": "CI",
    "lue": true,
-   "nouveautes": 1
+   "nouveautes": 0
   },
   {
    "nom": "Le Soleil",
    "type": "actualites",
    "pays": "SN",
    "lue": true,
-   "nouveautes": 4
+   "nouveautes": 2
   },
   {
    "nom": "Socialnetlink",
    "type": "actualites",
    "pays": "",
    "lue": true,
-   "nouveautes": 8
+   "nouveautes": 6
   },
   {
    "nom": "Bénin Web TV",
    "type": "actualites",
    "pays": "BJ",
    "lue": true,
-   "nouveautes": 10
+   "nouveautes": 8
   },
   {
    "nom": "BusinessDay",
@@ -56,7 +56,7 @@
    "type": "actualites",
    "pays": "",
    "lue": true,
-   "nouveautes": 15
+   "nouveautes": 13
   },
   {
    "nom": "The Conversation Afrique",
@@ -77,108 +77,1047 @@
    "type": "actualites",
    "pays": "",
    "lue": true,
-   "nouveautes": 1
+   "nouveautes": 0
   },
   {
    "nom": "TechCabal",
    "type": "actualites",
    "pays": "",
    "lue": true,
-   "nouveautes": 5
+   "nouveautes": 3
   },
   {
    "nom": "Opportunity Desk",
    "type": "opportunites",
    "pays": "",
    "lue": true,
-   "nouveautes": 9
+   "nouveautes": 5
   },
   {
    "nom": "Opportunities for Africans",
    "type": "opportunites",
    "pays": "",
    "lue": true,
-   "nouveautes": 8
+   "nouveautes": 4
   },
   {
    "nom": "Scholars4Dev",
    "type": "opportunites",
    "pays": "",
    "lue": true,
-   "nouveautes": 4
+   "nouveautes": 0
   },
   {
    "nom": "ONAPE (Tchad)",
    "type": "emplois",
    "pays": "TD",
    "lue": true,
-   "nouveautes": 3
+   "nouveautes": 0
   },
   {
    "nom": "FNE (Cameroun)",
    "type": "emplois",
    "pays": "CM",
-   "lue": false,
-   "raison": "aucune offre lue : la page a peut-être changé",
-   "nouveautes": 0
+   "lue": true,
+   "nouveautes": 5
   },
   {
    "nom": "ACPE (Congo)",
    "type": "emplois",
    "pays": "CG",
    "lue": true,
-   "nouveautes": 7
+   "nouveautes": 4
   },
   {
    "nom": "ReliefWeb (ONU et ONG)",
    "type": "emplois",
    "pays": "",
-   "lue": false,
-   "raison": "pas de réponse",
-   "nouveautes": 0
+   "lue": true,
+   "nouveautes": 258
   }
  ],
  "pays_sans_offre": [
-  "AO",
-  "BI",
   "BW",
-  "CD",
-  "CF",
   "CV",
   "DJ",
-  "DZ",
-  "EG",
   "ER",
-  "ET",
-  "GA",
   "GM",
   "GN",
   "GQ",
   "KM",
-  "LR",
   "LS",
-  "LY",
-  "MG",
   "MR",
-  "MW",
-  "MZ",
   "NA",
-  "NG",
-  "RW",
   "SC",
-  "SD",
-  "SL",
-  "SO",
-  "SS",
   "ST",
-  "SZ",
-  "TN",
-  "TZ",
-  "UG",
-  "ZM",
-  "ZW"
+  "SZ"
  ],
  "liste": [
+  {
+   "id": "f3b4fcead05d",
+   "genre": "actualite",
+   "rubrique": "actualites",
+   "titre": "Agro-industrie : la Sodecoton investit 258 millions de FCFA pour sécuriser l’alimentation électrique de son huilerie de Maroua",
+   "lien": "https://www.investiraucameroun.com/gestion-publique/2912-24304-agro-industrie-la-sodecoton-investit-258-millions-de-fcfa-pour-securiser-l-alimentation-electrique-de-son-huilerie-de-maroua",
+   "source": "Investir au Cameroun",
+   "sujet": "eco",
+   "date_iso": "2026-12-29",
+   "pays": [
+    "CM"
+   ],
+   "langue": "fr",
+   "resume": "La Société de développement du coton (Sodecoton) renforce son dispositif d’approvisionnement en énergie électrique. Dans une décision signée le 9 décembre 2026 par son directeur général, Mohamadou Bayero, et publiée le 16 décembre dans le Journal des marchés publics, cette entreprise …",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "82d54064c378",
+   "genre": "actualite",
+   "rubrique": "actualites",
+   "titre": "Rejet du projet de loi sur le transfert des parts de l’état dans la BRM : Cheikh Diba évoque le risque d’une facture de 224,7 milliards de FCfa",
+   "lien": "https://lesoleil.sn/actualites/rejet-du-projet-de-loi-sur-le-transfert-des-parts-de-letat-dans-la-brm-cheikh-diba-evoque-le-risque-dune-facture-de-2247-milliards-de-fcfa/",
+   "source": "Le Soleil",
+   "sujet": "eco",
+   "date_iso": "2026-12-29",
+   "pays": [
+    "SN"
+   ],
+   "langue": "fr",
+   "resume": "Face au rejet du transfert des 54,46 % de parts détenus par l’État dans la Banque régionale des marchés (Brm) au profit du Fonsis, le ministre de l’Économie, des Finances et du Plan, Cheikh Diba, a tenté de convaincre les députés de revoir leur position. Il met en garde contre les conséquences …",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "fc6e11636ff9",
+   "genre": "actualite",
+   "rubrique": "actualites",
+   "titre": "BVMAC: BGFI Holding lifts its free float to 10% after CFA100.8 billion raise",
+   "lien": "https://www.socialnetlink.org/2026/12/29/bvmac-bgfi-holding-free-float-10-percent/",
+   "source": "Socialnetlink",
+   "sujet": "eco",
+   "date_iso": "2026-12-29",
+   "langue": "fr",
+   "resume": "The Central African Stock Exchange (BVMAC) has authorised the addition of 1,260,444 new BGFI Holding Corporation shares to its listed free float. The parent company of the BGFIBank group thus reaches the 10% free-float threshold required in its listing segment.",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "0ce05f6e2f69",
+   "genre": "actualite",
+   "rubrique": "actualites",
+   "titre": "Brésil : le chômage tombe à 5 %, son plus bas niveau depuis 2012",
+   "lien": "https://beninwebtv.com/bresil-le-chomage-tombe-a-5-son-plus-bas-niveau-depuis-2012/",
+   "source": "Bénin Web TV",
+   "sujet": "emplois",
+   "date_iso": "2026-12-29",
+   "pays": [
+    "BJ"
+   ],
+   "langue": "fr",
+   "resume": "L’institut national de statistique recense 103,8 millions de personnes en emploi sur le trimestre clos en novembre. Le revenu moyen réel atteint également un record, malgré le recul de l’emploi dans l’agriculture et l’industrie.",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "f22934660485",
+   "genre": "actualite",
+   "rubrique": "actualites",
+   "titre": "Maroc Telecom : Fouzi Lekjaa prend la présidence du conseil d’administration",
+   "lien": "https://www.financialafrik.com/2026/12/29/maroc-telecom-fouzi-lekjaa-presidence-conseil-administration/",
+   "source": "Financial Afrik",
+   "sujet": "tech",
+   "date_iso": "2026-12-29",
+   "pays": [
+    "MA"
+   ],
+   "langue": "fr",
+   "resume": "Le ministre marocain de l’Économie et des Finances figure désormais comme président du conseil de Maroc Telecom, aux côtés du directeur général Mohamed Benchaâboun.",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "47c1c02a8430",
+   "genre": "actualite",
+   "rubrique": "actualites",
+   "titre": "Kenyan telcos sell bulk internet abroad as mobile phone growth cools at home",
+   "lien": "https://techcabal.com/2026/12/28/kenyan-telcos-sell-bulk-internet-abroad/",
+   "source": "TechCabal",
+   "sujet": "eco",
+   "date_iso": "2026-12-28",
+   "langue": "en",
+   "resume": "Kenyan telecom operators sold more internet capacity to neighbouring countries in the third quarter of 2026 after Airtel Kenya and Telkom Kenya switched on fresh undersea cable links.",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "3b6f47192154",
+   "genre": "actualite",
+   "rubrique": "actualites",
+   "titre": "Mobilité électrique : Spiro revendique plus de 2 000 motos déployées au Cameroun en un an",
+   "lien": "https://www.investiraucameroun.com/gestion-publique/2912-24303-mobilite-electrique-spiro-revendique-plus-de-2-000-motos-deployees-au-cameroun-en-un-an",
+   "source": "Investir au Cameroun",
+   "sujet": "eco",
+   "date_iso": "2026-12-29",
+   "pays": [
+    "CM"
+   ],
+   "langue": "fr",
+   "resume": "Au terme de sa première année d’activité au Cameroun, le fabricant de motos électriques Spiro revendique plus de 2 000 engins déployés sur le territoire national, ainsi qu’un réseau de près de 30 stations d’échange de batteries opérationnelles, selon les données rendues publiques en décembre 2026 …",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "83e8ffb8f333",
+   "genre": "actualite",
+   "rubrique": "actualites",
+   "titre": "Université Cheikh Ahmadoul Khadim de Touba : une initiative porteuse de nouvelles perspectives",
+   "lien": "https://lesoleil.sn/actualites/education/universite-cheikh-ahmadoul-khadim-de-touba-une-initiative-porteuse-de-nouvelles-perspectives/",
+   "source": "Le Soleil",
+   "sujet": "educ",
+   "date_iso": "2026-12-29",
+   "pays": [
+    "SN"
+   ],
+   "langue": "fr",
+   "resume": "L’Université Cheikh Ahmadoul Khadim (Ucak) de Touba constitue une réponse à la disparité qui a longtemps caractérisé les parcours des apprenants issus de l’enseignement coranique et ceux de l’école publique. C’est la conviction de Ahmad Dame Ndiaye, président de la Ligue des imams et prédicateurs …",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "96c7f9e5f526",
+   "genre": "actualite",
+   "rubrique": "actualites",
+   "titre": "BVMAC : BGFI Holding porte son flottant à 10 % après une levée de 100,8 milliards de FCFA",
+   "lien": "https://www.socialnetlink.org/2026/12/29/bvmac-bgfi-holding-flottant-10-pourcent/",
+   "source": "Socialnetlink",
+   "sujet": "eco",
+   "date_iso": "2026-12-29",
+   "langue": "fr",
+   "resume": "La Bourse des valeurs mobilières de l’Afrique centrale (BVMAC) a autorisé l’ajout de 1 260 444 actions nouvelles de BGFI Holding Corporation à son flottant coté. La maison mère du groupe bancaire BGFIBank atteint ainsi le seuil de 10 % de capital flottant exigé dans son compartiment de cotation.",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "fbda054cc618",
+   "genre": "actualite",
+   "rubrique": "actualites",
+   "titre": "Nigeria : Tinubu propose un budget de 69 400 milliards de nairas pour 2027",
+   "lien": "https://beninwebtv.com/nigeria-tinubu-propose-budget-69400-milliards-nairas-2027/",
+   "source": "Bénin Web TV",
+   "sujet": "eco",
+   "date_iso": "2026-12-29",
+   "pays": [
+    "NG"
+   ],
+   "langue": "fr",
+   "resume": "Le service de la dette absorberait près de la moitié des recettes fédérales. Le gouvernement prévoit de consacrer l’essentiel des crédits d’investissement des ministères à des projets déjà engagés.",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "ddc29c390001",
+   "genre": "actualite",
+   "rubrique": "actualites",
+   "titre": "BVMAC : le flottant de BGFI Holding appelé à plus que tripler",
+   "lien": "https://www.financialafrik.com/2026/12/29/bvmac-bgfi-holding-flottant-1-827-005-actions/",
+   "source": "Financial Afrik",
+   "sujet": "finance",
+   "date_iso": "2026-12-29",
+   "langue": "fr",
+   "resume": "La BVMAC a autorisé l’admission de 1,26 million d’actions BGFI Holding issues de la deuxième levée de fonds. Le flottant pourrait atteindre 1,83 million de titres.",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "71db89a71f32",
+   "genre": "actualite",
+   "rubrique": "actualites",
+   "titre": "MTN Nigeria to pay $540 million for MAFAB’s spectrum",
+   "lien": "https://techcabal.com/2026/12/28/mtn-nigeria-acquires-mafab-spectrum/",
+   "source": "TechCabal",
+   "sujet": "tech",
+   "date_iso": "2026-12-28",
+   "pays": [
+    "NG"
+   ],
+   "langue": "en",
+   "resume": "MTN Nigeria said it will pay up to ₦754 billion ($539.55 million) to acquire spectrum licences from MAFAB Communications Limited, five years after both companies won the country’s first 5G spectrum auction",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "65c67551957f",
+   "genre": "actualite",
+   "rubrique": "actualites",
+   "titre": "Électricité : le Cameroun programme 154,5 milliards de FCFA pour son programme solaire d’urgence, dont 36,2 milliards dès 2027",
+   "lien": "https://www.investiraucameroun.com/gestion-publique/2912-24302-electricite-le-cameroun-programme-154-5-milliards-de-fcfa-pour-son-programme-solaire-d-urgence-dont-36-2-milliards-des-2027",
+   "source": "Investir au Cameroun",
+   "sujet": "env",
+   "date_iso": "2026-12-29",
+   "pays": [
+    "CM"
+   ],
+   "langue": "fr",
+   "resume": "Le gouvernement camerounais prévoit de mobiliser 36,2 milliards de FCFA en 2027 pour le lancement de son Programme solaire d’urgence (PSU), destiné à prévenir une aggravation du déficit de production électrique dans le pays. Selon le Budget d’investissement public (BIP) du prochain exercice, les …",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "cc243ad31069",
+   "genre": "actualite",
+   "rubrique": "actualites",
+   "titre": "Nigeria: MTN gets final approval to buy Mafab’s 5G spectrum for 754 billion naira",
+   "lien": "https://www.socialnetlink.org/2026/12/29/nigeria-mtn-mafab-5g-spectrum-754-billion-naira/",
+   "source": "Socialnetlink",
+   "sujet": "tech",
+   "date_iso": "2026-12-29",
+   "pays": [
+    "NG"
+   ],
+   "langue": "fr",
+   "resume": "Nigeria’s telecoms regulator has given final approval for the transfer of Mafab Communications’ spectrum to MTN Nigeria. The operator will pay about 754 billion naira, or roughly $540 million, for frequencies largely earmarked for 5G.",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "0f2c54b3a85c",
+   "genre": "actualite",
+   "rubrique": "actualites",
+   "titre": "Italie : le Parlement adopte un budget 2027 qui creuse le déficit",
+   "lien": "https://beninwebtv.com/italie-le-parlement-adopte-un-budget-2027-qui-creuse-le-deficit/",
+   "source": "Bénin Web TV",
+   "sujet": "eco",
+   "date_iso": "2026-12-29",
+   "pays": [
+    "BJ"
+   ],
+   "langue": "fr",
+   "resume": "Le Sénat a approuvé mardi le texte définitif par 107 voix contre 60. Rome prévoit un déficit de 3,4 % du PIB en 2027, contre un objectif de 2,9 % cette année.",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "f4ce732f1814",
+   "genre": "jeunes",
+   "rubrique": "offres",
+   "titre": "Eisenhower Fellowships Innovative Entrepreneurs Program 2027",
+   "lien": "https://opportunitydesk.org/2026/12/29/eisenhower-fellowships-innovative-entrepreneurs-program-2027/",
+   "source": "Opportunity Desk",
+   "relais": true,
+   "date": "2027-02-12",
+   "langue": "en",
+   "resume": "Deadline: February 12, 2027 Applications are invited for the Eisenhower Fellowships Innovative Entrepreneurs Program 2027. The Eisenhower Fellowships will select ascendant, innovative international entrepreneurs, ages 32–45, who have demonstrated success in leading for-profit enterprises that …",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "e911c053fb20",
+   "genre": "stage",
+   "rubrique": "offres",
+   "titre": "The Renaissance Africa Energy Internship Programme 2027 for young Nigerian students",
+   "lien": "https://www.opportunitiesforafricans.com/the-renaissance-africa-energy-internship-programme-2027/",
+   "source": "Opportunities for Africans",
+   "relais": true,
+   "date": "2027-01-17",
+   "langue": "en",
+   "resume": "Application Deadline: 17th January 2027 Applications are now open for the 2027 Renaissance Africa Energy Internship Programme. Renaissance Africa Energy Company Limited, (“Renaissance”) is a leading integrated energy company committed…",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "1922e09c64cb",
+   "genre": "jeunes",
+   "rubrique": "offres",
+   "titre": "Eisenhower Fellowships USA Program 2027",
+   "lien": "https://opportunitydesk.org/2026/12/29/eisenhower-fellowships-usa-program-2027/",
+   "source": "Opportunity Desk",
+   "relais": true,
+   "date": "2027-03-01",
+   "langue": "en",
+   "resume": "Deadline: March 1, 2027 Applications are open for the Eisenhower Fellowships USA Program 2027. In fall 2027, Eisenhower Fellowships will assemble a diverse group of visionaries from across the country and invite them for a unique four- or five-week program with both in-person and virtual …",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "6d8ec23b84c6",
+   "genre": "bourse",
+   "rubrique": "bourses",
+   "titre": "The British Council Study UK GREAT Scholarships 2027/2028 for postgraduate study in the United Kingdom (£10,000 towards their tuition fee)",
+   "lien": "https://www.opportunitiesforafricans.com/the-british-council-study-uk-great-scholarships-2027-2028/",
+   "source": "Opportunities for Africans",
+   "relais": true,
+   "langue": "en",
+   "resume": "Application Deadline: Varying by Institutions Applications are now open for the 2027/2028 British Council Study UK GREAT Scholarships. GREAT Scholarships offer students from 19 countries the opportunity to have at…",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "e8ecc98c4672",
+   "genre": "formation",
+   "rubrique": "formations",
+   "titre": "The West Africa Regional Public Health Emergency Management (PHEM) Intermediate Training Program 2027 for mid-career public health professionals",
+   "lien": "https://www.opportunitiesforafricans.com/the-west-africa-regional-public-health-emergency-management-phem-intermediate-training-program-2027/",
+   "source": "Opportunities for Africans",
+   "relais": true,
+   "date": "2027-01-31",
+   "langue": "en",
+   "resume": "Application Deadline: January 31st, 2027 Applications are now open for the 2027 West Africa Regional Public Health Emergency Management (PHEM) Intermediate Training Program. The program is designed for mid-career public…",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "fae3e64fe2c3",
+   "genre": "emploi",
+   "rubrique": "offres",
+   "titre": "The Experience Paradox: How Young Professionals Can Build Job-Ready Skills Before Their First Job",
+   "lien": "https://opportunitydesk.org/2026/12/29/the-experience-paradox-how-young-professionals-can-build-job-ready-skills-before-their-first-job/",
+   "source": "Opportunity Desk",
+   "relais": true,
+   "langue": "en",
+   "resume": "For many young professionals, entering the workforce comes with a frustrating challenge: employers want candidates with experience, but candidates need a job to gain that experience. This situation, often called the experience paradox, can make the transition from education to employment …",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "1af907ba06ab",
+   "genre": "jeunes",
+   "rubrique": "offres",
+   "titre": "The Public Health Emergency Preparedness, Response and Recovery (PHEPRR) Fellowship Program 2027 for public health professionals (Fully Funded)",
+   "lien": "https://www.opportunitiesforafricans.com/the-public-health-emergency-preparedness-response-and-recovery-pheprr-fellowship-program-2027/",
+   "source": "Opportunities for Africans",
+   "relais": true,
+   "date": "2027-01-31",
+   "langue": "en",
+   "resume": "Application Deadline: 31 January 2027 Applications are now open for the 2027 Public Health Emergency Preparedness, Response and Recovery (PHEPRR) Fellowship Program. The PHEPRR Fellowship is a 6-month training program…",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "0f6f639766f9",
+   "genre": "emploi",
+   "rubrique": "offres",
+   "titre": "Employé de Ménage",
+   "lien": "https://fnecm.org/offre/NET-OE-2026-009465",
+   "source": "FNE (Cameroun)",
+   "date": "2027-01-03",
+   "pays": [
+    "CM"
+   ],
+   "langue": "fr",
+   "resume": "/ Tâches Entretien des espaces de vie, nettoyage de la cuisine, des sanitaires, gestion du linge, des chambre des déchets et autres tâches au besoin. Profil du candidat recherché TRAVAIL DE 7H00 à 17H, Ponctualité, rigueur, propreté, disponibilité immédiate. Compétences requises Langues requises …",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "a8500048be5a",
+   "genre": "emploi",
+   "rubrique": "offres",
+   "titre": "Agents Gate",
+   "lien": "https://www.acpe.cg/details-offre-emplois/5118",
+   "source": "ACPE (Congo)",
+   "date": "2027-01-12",
+   "pays": [
+    "CG"
+   ],
+   "langue": "fr",
+   "resume": "Agent Gate (H/F) Entreprise: KAC CONGO Lieu: Pointe-Noire Type de contrat : CDD Description du poste: Les agents auront pour mission principale d’assurer le contrôle, la réception et le suivi des flux de véhicules et de conteneurs aux points d’entrée et de sortie. Ils veilleront également à …",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "3bc4790979c2",
+   "genre": "emploi",
+   "rubrique": "offres",
+   "titre": "Référent technique SDSN régional (Afrique du nord et de l’ouest) TOGO - (H/F/X)",
+   "lien": "https://reliefweb.int/job/4244701/referent-technique-sdsn-regional-afrique-du-nord-et-de-louest-togo-hfx",
+   "source": "ReliefWeb (ONU et ONG)",
+   "organisation": "Croix-Rouge Française",
+   "date": "2027-01-31",
+   "pays": [
+    "TG"
+   ],
+   "langue": "fr",
+   "resume": "Acteur majeur de l’économie sociale et solidaire, la Croix-Rouge française pilote un réseau de plus de 600 établissements et services dans les secteurs de la santé, du médico-social et de la formation. Elle est à la tête également de 12 instituts régionaux de formation sanitaire et sociale. A …",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "9076e581daff",
+   "genre": "emploi",
+   "rubrique": "offres",
+   "titre": "Communications Coordinator",
+   "lien": "https://reliefweb.int/job/4244676/communications-coordinator",
+   "source": "ReliefWeb (ONU et ONG)",
+   "organisation": "Danish Refugee Council",
+   "date": "2027-01-18",
+   "pays": [
+    "SD"
+   ],
+   "langue": "en",
+   "resume": "Overall Purpose The Communications Coordinator supports the implementation of the EU Youth Livelihoods Programme within the Consortium Management Unit (CMU) in Sudan, which aims to strengthen the protection, inclusion and socio-economic opportunities of conflict-affected youth. Positioned at …",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "a5ceb4679b8c",
+   "genre": "emploi",
+   "rubrique": "offres",
+   "titre": "Climate Assessment Specialist for East Africa, based in Nairobi",
+   "lien": "https://reliefweb.int/job/4244654/climate-assessment-specialist-east-africa-based-nairobi",
+   "source": "ReliefWeb (ONU et ONG)",
+   "organisation": "IMPACT Initiatives",
+   "date": "2027-01-31",
+   "pays": [
+    "KE"
+   ],
+   "langue": "en",
+   "resume": "BACKGROUND ON IMPACT AND REACH IMPACT Initiatives is a humanitarian NGO, based in Geneva, Switzerland. The organisation manages several initiatives, including the REACH Initiative. The IMPACT team comprises specialists in data collection, management and analysis and GIS. IMPACT was launched at the …",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "e39b18da429a",
+   "genre": "emploi",
+   "rubrique": "offres",
+   "titre": "Técnico/a Sanitario/a. Campamentos Saharauis",
+   "lien": "https://reliefweb.int/job/4243758/tecnicoa-sanitarioa-campamentos-saharauis",
+   "source": "ReliefWeb (ONU et ONG)",
+   "organisation": "Médicos del Mundo",
+   "date": "2027-02-01",
+   "pays": [
+    "DZ"
+   ],
+   "langue": "en",
+   "resume": "Misión El puesto tiene por objeto apoyar en el diseño, desarrollo y supervisión de las acciones en apoyo a los programas de salud sexual y reproductiva (PNSR) y salud infantil (PISIS) de los proyectos que la organización desarrolla en los Campamentos de personas Refugiadas Saharauis enTindouf …",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "c8a254ad1ff0",
+   "genre": "emploi",
+   "rubrique": "offres",
+   "titre": "Chief of Party, USDA Food for Peace Non-Emergency Program",
+   "lien": "https://reliefweb.int/job/4241114/chief-party-usda-food-peace-non-emergency-program",
+   "source": "ReliefWeb (ONU et ONG)",
+   "organisation": "World Vision",
+   "date": "2027-02-28",
+   "pays": [
+    "AO"
+   ],
+   "langue": "en",
+   "resume": "With 75 years of experience, our focus is on helping the most vulnerable children overcome poverty and experience fullness of life. We help children of all backgrounds, even in the most dangerous places, inspired by our Christian faith. Come join our 33,000+ staff working in nearly 100 countries …",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "05b308fd0247",
+   "genre": "emploi",
+   "rubrique": "offres",
+   "titre": "Senior programme lead – Conflict sensitive conservation and green economy",
+   "lien": "https://reliefweb.int/job/4243897/senior-programme-lead-conflict-sensitive-conservation-and-green-economy",
+   "source": "ReliefWeb (ONU et ONG)",
+   "organisation": "Saferworld",
+   "date": "2027-01-11",
+   "pays": [
+    "CI",
+    "BJ",
+    "GH"
+   ],
+   "langue": "en",
+   "resume": "The Senior Programme Lead sits within Saferworld's Conflict Advisory Unit (CAU). The CAU provides high-quality advisory and technical support to a range of actors across the humanitarian, development, peacebuilding and environmental sectors, including donor institutions, UN agencies, international …",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "67fed7236840",
+   "genre": "emploi",
+   "rubrique": "offres",
+   "titre": "Consultancy - Three National Evaluators – Mali, Burkina Faso or Niger",
+   "lien": "https://reliefweb.int/job/4243484/consultancy-three-national-evaluators-mali-burkina-faso-or-niger",
+   "source": "ReliefWeb (ONU et ONG)",
+   "organisation": "International Development Law Organization",
+   "date": "2027-01-05",
+   "pays": [
+    "BF",
+    "NE",
+    "ML"
+   ],
+   "langue": "en",
+   "resume": "Présentation générale et responsabilités L’évaluation a pour objectif d’examiner le Programme de soutien intégré aux systèmes de justice pénale du Mali, du Burkina Faso et du Niger au regard des résultats et des réalisations prévus au 31 octobre 2026, date à laquelle la mise en œuvre a pris fin. Il …",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "0a104f84d186",
+   "genre": "emploi",
+   "rubrique": "offres",
+   "titre": "Data Specialist",
+   "lien": "https://reliefweb.int/job/4244130/data-specialist",
+   "source": "ReliefWeb (ONU et ONG)",
+   "organisation": "CORUS International",
+   "date": "2027-03-22",
+   "pays": [
+    "BI"
+   ],
+   "langue": "en",
+   "resume": "Position Summary The Data Specialist will manage technical project tasks in database management, data quality assurance, and personal data protection. The Data Specialist will provide day-to-day technical support, ensuring activities are delivered on time and within scope, and aligned with the …",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "fd2ecfd2e490",
+   "genre": "emploi",
+   "rubrique": "offres",
+   "titre": "République Centrafricaine : Volontaire Sécurité Pays - Bangui",
+   "lien": "https://reliefweb.int/job/4244262/republique-centrafricaine-volontaire-securite-pays-bangui",
+   "source": "ReliefWeb (ONU et ONG)",
+   "organisation": "Agency for Technical Cooperation and Development",
+   "date": "2027-01-23",
+   "pays": [
+    "CF"
+   ],
+   "langue": "en",
+   "resume": "CEV | 6 mois | ASAP Acted Qui sommes-nous Acted travaille avec 19 millions de personnes dans 43 pays au carrefour de l’humanitaire, du développement, et des programmes climatiques et environnementaux. Grâce à une connaissance poussée des contextes et l’adoption de technologies émergentes, nous …",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "9736b8b986e3",
+   "genre": "emploi",
+   "rubrique": "offres",
+   "titre": "Specialist, Programs – Budget Monitoring, Compliance & Deliverables",
+   "lien": "https://reliefweb.int/job/4244592/specialist-programs-budget-monitoring-compliance-deliverables",
+   "source": "ReliefWeb (ONU et ONG)",
+   "organisation": "International Medical Corps",
+   "date": "2027-01-15",
+   "pays": [
+    "CD"
+   ],
+   "langue": "en",
+   "resume": "JOB SUMMARY The Specialist, Programs – Budget Monitoring, Compliance & Deliverables ensures effective budget planning, expenditure monitoring, compliance oversight, and timely achievement of organizational and project deliverables. The role serves as a key coordination point between finance …",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "7eb1cb96ecff",
+   "genre": "emploi",
+   "rubrique": "offres",
+   "titre": "Project Manager, UNHCR - Livelihood (Alexandria)",
+   "lien": "https://reliefweb.int/job/4243741/project-manager-unhcr-livelihood-alexandria",
+   "source": "ReliefWeb (ONU et ONG)",
+   "organisation": "Plan International",
+   "date": "2027-01-04",
+   "pays": [
+    "EG"
+   ],
+   "langue": "en",
+   "resume": "THE ORGANISATION Plan International is an independent development and humanitarian organisation that advances children’s rights and equality for girls. We believe in the power and potential of every child but know this is often suppressed by poverty, violence, exclusion and discrimination. And it …",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "e71cb008a541",
+   "genre": "emploi",
+   "rubrique": "offres",
+   "titre": "Ethiopia Backcheck Team Coordinator",
+   "lien": "https://reliefweb.int/job/4244383/ethiopia-backcheck-team-coordinator",
+   "source": "ReliefWeb (ONU et ONG)",
+   "organisation": "One Acre Fund",
+   "date": "2027-01-25",
+   "pays": [
+    "ET"
+   ],
+   "langue": "en",
+   "resume": "About One Acre Fund Founded in 2006, One Acre Fund equips 5.5 million smallholder farmers to make their farms more productive. Across nine countries that together are home to two-thirds of Africa's farmers, we provide high-quality farm supplies, tree seedlings, accessible credit, modern agronomic …",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "db65c082611e",
+   "genre": "emploi",
+   "rubrique": "offres",
+   "titre": "Site manager - loango national park",
+   "lien": "https://reliefweb.int/job/4241907/site-manager-loango-national-park",
+   "source": "ReliefWeb (ONU et ONG)",
+   "organisation": "Wildlife Conservation Society",
+   "date": "2027-01-07",
+   "pays": [
+    "GA"
+   ],
+   "langue": "en",
+   "resume": "Location : Loango National Park, Gabon Reports to: Protected Areas Lead, under the overall supervision of the Technical Director Overseen by: Project Coordination Committee Position type: Full-time Background WCS’s work in Gabon began in 1985 with the first national forest elephant survey. In …",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "2ea01f3f4f59",
+   "genre": "emploi",
+   "rubrique": "offres",
+   "titre": "Assistant Manager, Grants and Operations",
+   "lien": "https://reliefweb.int/job/4244097/assistant-manager-grants-and-operations",
+   "source": "ReliefWeb (ONU et ONG)",
+   "organisation": "BaoBab",
+   "date": "2027-01-15",
+   "pays": [
+    "SN",
+    "KE"
+   ],
+   "langue": "en",
+   "resume": "Job title Assistant Manager, Grants and Operations Organizational home Baobab Institute - Fiscal Sponsor operational function Reports to Grants and Operations Manager Location Nairobi, Kenya or Dakar, Senegal Travel Occasional, as required for partner support, governance, and team meetings. How to …",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "f34de81f99f3",
+   "genre": "emploi",
+   "rubrique": "offres",
+   "titre": "Formative Research Consultant",
+   "lien": "https://reliefweb.int/job/4242421/formative-research-consultant",
+   "source": "ReliefWeb (ONU et ONG)",
+   "organisation": "Evidence Action",
+   "date": "2026-12-31",
+   "pays": [
+    "LR"
+   ],
+   "langue": "en",
+   "resume": "About Evidence Action is a global nonprofit organization with an approach distinctive in international development – we exclusively scale interventions that are backed by strong evidence and can be delivered with exceptional cost-effectiveness. Since our founding in 2013, we have reached over 515 …",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "5ce200a249e3",
+   "genre": "emploi",
+   "rubrique": "offres",
+   "titre": "Call for Expressions of Interest (EOI); Partnerships with Libya-Based Consultancy Firms",
+   "lien": "https://reliefweb.int/job/4242462/call-expressions-interest-eoi-partnerships-libya-based-consultancy-firms",
+   "source": "ReliefWeb (ONU et ONG)",
+   "organisation": "TRUST Consultancy & Development",
+   "date": "2026-12-31",
+   "pays": [
+    "LY"
+   ],
+   "langue": "en",
+   "resume": "1. About Trust Consultancy & Development Trust Consultancy & Development (TCD) is an independent consultancy established in Türkiye in 2016, specializing in Third-Party Monitoring (TPM), evaluations, research, assessments, data collection, and capacity development. Trust works with UN agencies …",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "346175393785",
+   "genre": "emploi",
+   "rubrique": "offres",
+   "titre": "Head of Programmes",
+   "lien": "https://reliefweb.int/job/4244233/head-programmes",
+   "source": "ReliefWeb (ONU et ONG)",
+   "organisation": "SEED Madagascar",
+   "date": "2027-01-08",
+   "pays": [
+    "MG"
+   ],
+   "langue": "en",
+   "resume": "The Head of Programmes will play a key role in shaping and strengthening SEED’s programme portfolio, providing leadership, management oversight and technical guidance to our international Programme Managers. The role will support teams to develop and deliver high-quality, impactful programmes that …",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "bab78fa2006b",
+   "genre": "emploi",
+   "rubrique": "offres",
+   "titre": "Malawi Case Investigation & Compliance Specialist (Fixed-Term)",
+   "lien": "https://reliefweb.int/job/4242447/malawi-case-investigation-compliance-specialist-fixed-term",
+   "source": "ReliefWeb (ONU et ONG)",
+   "organisation": "One Acre Fund",
+   "date": "2027-01-22",
+   "pays": [
+    "MW"
+   ],
+   "langue": "en",
+   "resume": "About One Acre Fund Founded in 2006, One Acre Fund equips 5.5 million smallholder farmers to make their farms more productive. Across nine countries that together are home to two-thirds of Africa's farmers, we provide high-quality farm supplies, tree seedlings, accessible credit, modern agronomic …",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "2db91482054b",
+   "genre": "emploi",
+   "rubrique": "offres",
+   "titre": "Country Program Manager, Mali (f/h/x)",
+   "lien": "https://reliefweb.int/job/4244278/country-program-manager-mali-fhx",
+   "source": "ReliefWeb (ONU et ONG)",
+   "organisation": "Médecins du Monde - Belgique",
+   "date": "2027-01-10",
+   "pays": [
+    "ML"
+   ],
+   "langue": "en",
+   "resume": "QUI SOMMES NOUS ? Médecins du Monde est une ONG internationale de développement médical faisant partie d'un réseau international. Nous fournissons une assistance médicale aux groupes vulnérables, en Belgique et dans le reste du monde. Nous voulons une couverture universelle de santé où chaque …",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "6f24855bc7cb",
+   "genre": "emploi",
+   "rubrique": "offres",
+   "titre": "Senior Associate, Strategic Initiatives Team",
+   "lien": "https://reliefweb.int/job/4241138/senior-associate-strategic-initiatives-team",
+   "source": "ReliefWeb (ONU et ONG)",
+   "organisation": "IDinsight",
+   "date": "2027-01-08",
+   "pays": [
+    "MA",
+    "SN",
+    "ZM",
+    "KE"
+   ],
+   "langue": "en",
+   "resume": "We are hiring a Senior Associate, Strategic Initiatives Team (SIT) . The SIT is a new, small team (three to four people) in the office of the Chief Strategy and Scale Officer (CSSO). It runs short-cycle projects with clearly defined deliverables on IDinsight's most important strategic priorities …",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "3ee13dc4d83a",
+   "genre": "emploi",
+   "rubrique": "offres",
+   "titre": "Mozambique - Head of Human Resources - 2 months capacity building - PEMBA",
+   "lien": "https://reliefweb.int/job/4244095/mozambique-head-human-resources-2-months-capacity-building-pemba",
+   "source": "ReliefWeb (ONU et ONG)",
+   "organisation": "Solidarités International",
+   "date": "2027-01-21",
+   "pays": [
+    "MZ"
+   ],
+   "langue": "en",
+   "resume": "Desired start date: 18/01/2027 Duration of the mission: 2 months Location: PEMBA About us SOLIDARITES INTERNATIONAL (SI) is an international humanitarian aid association which, since more than 40 years, has been providing assistance to populations affected by armed conflicts and natural disasters …",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "5c00e4cc4224",
+   "genre": "emploi",
+   "rubrique": "offres",
+   "titre": "Coordinación de proyecto AECID Níger",
+   "lien": "https://reliefweb.int/job/4244549/coordinacion-de-proyecto-aecid-niger",
+   "source": "ReliefWeb (ONU et ONG)",
+   "organisation": "Save the Children",
+   "date": "2027-01-17",
+   "pays": [
+    "NE"
+   ],
+   "langue": "fr",
+   "resume": "????¿Qué buscamos? Un coordinador o una coordinadora para el proyecto humanitario de la Fundación Save the Children España en Níger financiado por la AECID, asegurando su calidad programática, el cumplimiento de la normativa del donante, la planificación, el seguimiento y la justificación técnica y …",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "250365de6053",
+   "genre": "emploi",
+   "rubrique": "offres",
+   "titre": "Grants Manager - Nigeria - M/F",
+   "lien": "https://reliefweb.int/job/4244396/grants-manager-nigeria-mf",
+   "source": "ReliefWeb (ONU et ONG)",
+   "organisation": "ALIMA",
+   "date": "2027-01-14",
+   "pays": [
+    "NG"
+   ],
+   "langue": "en",
+   "resume": "ALIMA PRESENTATION ALIMA, the international medical NGO with a human face, which puts the co-construction of projects and career paths at the heart of its model ALIMA ETHOS: ALIMA’s purpose is to save lives and provide care for the most vulnerable populations, without any discrimination based on …",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "2cc9412bbd61",
+   "genre": "emploi",
+   "rubrique": "offres",
+   "titre": "Rwanda Procurement Specialist",
+   "lien": "https://reliefweb.int/job/4240833/rwanda-procurement-specialist",
+   "source": "ReliefWeb (ONU et ONG)",
+   "organisation": "One Acre Fund",
+   "date": "2027-02-15",
+   "pays": [
+    "TZ",
+    "NG",
+    "RW"
+   ],
+   "langue": "en",
+   "resume": "About One Acre Fund Founded in 2006, One Acre Fund equips 5.5 million smallholder farmers to make their farms more productive. Across nine countries that together are home to two-thirds of Africa's farmers, we provide high-quality farm supplies, tree seedlings, accessible credit, modern agronomic …",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "9c6c2f1a686e",
+   "genre": "emploi",
+   "rubrique": "offres",
+   "titre": "Senior Project Officer (Onsite - Arua, Uganda)",
+   "lien": "https://reliefweb.int/job/4243468/senior-project-officer-onsite-arua-uganda",
+   "source": "ReliefWeb (ONU et ONG)",
+   "organisation": "Strategic Initiative for Women in the Horn of Africa",
+   "date": "2026-12-31",
+   "pays": [
+    "UG"
+   ],
+   "langue": "en",
+   "resume": "Position: Senior Project Officer Location(s): In-Person - Uganda (Arua, West Nile) Reports to: Uganda Country Coordinator Line Manager of: Regional Project Coordinator Contract Type: Full Time About SIHA The Strategic Initiative for Women in the Horn of Africa (SIHA) Network is a regional feminist …",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "322265ae76b1",
+   "genre": "emploi",
+   "rubrique": "offres",
+   "titre": "Rwanda Legal and Compliance Associate",
+   "lien": "https://reliefweb.int/job/4242457/rwanda-legal-and-compliance-associate",
+   "source": "ReliefWeb (ONU et ONG)",
+   "organisation": "One Acre Fund",
+   "date": "2027-02-10",
+   "pays": [
+    "RW"
+   ],
+   "langue": "en",
+   "resume": "About One Acre Fund Founded in 2006, One Acre Fund equips 5.5 million smallholder farmers to make their farms more productive. Across nine countries that together are home to two-thirds of Africa's farmers, we provide high-quality farm supplies, tree seedlings, accessible credit, modern agronomic …",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "ab7886a07987",
+   "genre": "emploi",
+   "rubrique": "offres",
+   "titre": "CPS Professional in Capacity Development and Peacebuilding (m/f/x) in Sierra Leone",
+   "lien": "https://reliefweb.int/job/4242801/cps-professional-capacity-development-and-peacebuilding-mfx-sierra-leone",
+   "source": "ReliefWeb (ONU et ONG)",
+   "organisation": "Dienste in Übersee",
+   "date": "2027-01-15",
+   "pays": [
+    "SL"
+   ],
+   "langue": "en",
+   "resume": "Background and Partner Organisation The Civil Peace Service (CPS) is a programme for the prevention of violence and the promotion of peace in crisis and conflict regions. As a seconded professional with the CPS, you will be committed to partner organisations that are advocating for social justice …",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "ef7929a5d3c4",
+   "genre": "emploi",
+   "rubrique": "offres",
+   "titre": "24547 Senior Programme Coordinator (Transition and Recovery) (P)",
+   "lien": "https://reliefweb.int/job/4243913/24547-senior-programme-coordinator-transition-and-recovery-p",
+   "source": "ReliefWeb (ONU et ONG)",
+   "organisation": "International Organization for Migration",
+   "date": "2027-01-03",
+   "pays": [
+    "SO"
+   ],
+   "langue": "en",
+   "resume": "Under the direct supervision of the Head of Office in Nairobi, and in cooperation with relevant departments at Headquarters (HQ) and the Regional Office (RO), the Senior Programme Coordinator (Transition and Recovery) will be responsible and accountable for the overall coordination and management …",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "1311536a6dbd",
+   "genre": "emploi",
+   "rubrique": "offres",
+   "titre": "Call for Local Media Experts",
+   "lien": "https://reliefweb.int/job/4243063/call-local-media-experts",
+   "source": "ReliefWeb (ONU et ONG)",
+   "organisation": "Field Production",
+   "date": "2027-01-31",
+   "pays": [
+    "SS",
+    "SD"
+   ],
+   "langue": "en",
+   "resume": "About Field Production Established in 2021 in Istanbul, Turkey, Field Production (FP) is a specialized media and communication company focused on advocacy, peacebuilding, and highlighting communities affected by conflict by providing strategic communication consulting services. FP has worked with …",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "2e6f38ca81b3",
+   "genre": "emploi",
+   "rubrique": "offres",
+   "titre": "Regional Operations Manager",
+   "lien": "https://reliefweb.int/job/4240433/regional-operations-manager",
+   "source": "ReliefWeb (ONU et ONG)",
+   "organisation": "Mercy Ships",
+   "date": "2026-12-29",
+   "pays": [
+    "ZA"
+   ],
+   "langue": "en",
+   "resume": "This is a full-time one-year limited term position requiring both domestic and international travel. This role will be located anywhere in Africa (preferably GMT +2 hours’ time zone) *. Mercy Ships is an international faith-based organization that partners with African nations to strengthen …",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "1137b255ed4a",
+   "genre": "emploi",
+   "rubrique": "offres",
+   "titre": "Supply Chain Officer",
+   "lien": "https://reliefweb.int/job/4242370/supply-chain-officer",
+   "source": "ReliefWeb (ONU et ONG)",
+   "organisation": "Danish Refugee Council",
+   "date": "2027-01-01",
+   "pays": [
+    "TN"
+   ],
+   "langue": "en",
+   "resume": "Danish Refugee Council, one of the world’s leading humanitarian NGOs, is currently looking for a highly qualified Supply Chain Officer. About the job This role main purpose is to provide supply chain support while ensuring compliance to DRC procedures and guidelines within Tunisia Country Office …",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "16613bd1324b",
+   "genre": "emploi",
+   "rubrique": "offres",
+   "titre": "Country Director - Zambia",
+   "lien": "https://reliefweb.int/job/4242184/country-director-zambia",
+   "source": "ReliefWeb (ONU et ONG)",
+   "organisation": "Mary's Meals",
+   "date": "2027-01-05",
+   "pays": [
+    "ZM"
+   ],
+   "langue": "en",
+   "resume": "Salary: (ZMK) 1,380,200 plus benefits The role: We are recruiting for a visionary and impactful Country Director to lead our Mary’s Meals programme in Zambia. Reporting to the Director of Programme Management - MMI, you will lead the continued development and success of our Zambia programme. Based …",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "0af0d708a893",
+   "genre": "emploi",
+   "rubrique": "offres",
+   "titre": "Technical Director, Strategic Research & Evidence",
+   "lien": "https://reliefweb.int/job/4242944/technical-director-strategic-research-evidence",
+   "source": "ReliefWeb (ONU et ONG)",
+   "organisation": "World Vision",
+   "date": "2026-12-31",
+   "pays": [
+    "ZW",
+    "KE"
+   ],
+   "langue": "en",
+   "resume": "With 75 years of experience, our focus is on helping the most vulnerable children overcome poverty and experience fullness of life. We help children of all backgrounds, even in the most dangerous places, inspired by our Christian faith. Come join our 33,000+ staff working in nearly 100 countries …",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "817b468f034b",
+   "genre": "emploi",
+   "rubrique": "offres",
+   "titre": "Cuisinier Domestique",
+   "lien": "https://fnecm.org/offre/NET-OE-2026-009464",
+   "source": "FNE (Cameroun)",
+   "date": "2027-01-03",
+   "pays": [
+    "CM"
+   ],
+   "langue": "fr",
+   "resume": "/ Tâches Planification des menus, approvisionnement, courses, préparation et cuisson des repas, hygiène et entretien de la cuisine, gestion des stocks. Profil du candidat recherché travail de 7h00à 17h30, Ponctualité, intégrité, autonomie Compétences requises Langues requises Français (parlé, lu …",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "cf96a083ac34",
+   "genre": "emploi",
+   "rubrique": "offres",
+   "titre": "Assistant Business Support",
+   "lien": "https://www.acpe.cg/details-offre-emplois/5117",
+   "source": "ACPE (Congo)",
+   "date": "2027-01-14",
+   "pays": [
+    "CG"
+   ],
+   "langue": "fr",
+   "resume": "Assistant Business Support (H/F) Entreprise : Puma International Congo S.A. Lieu : Brazzaville Type de contrat : CDD Description du poste : Apporter un soutien administratif, commercial et analytique à l'équipe commerciale afin de fluidifier le cycle de la commande à l'encaissement et de maintenir …",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "3fe142a91986",
+   "genre": "emploi",
+   "rubrique": "offres",
+   "titre": "WASH Project Manager Sudan Nyala",
+   "lien": "https://reliefweb.int/job/4244663/wash-project-manager-sudan-nyala",
+   "source": "ReliefWeb (ONU et ONG)",
+   "organisation": "Norwegian Refugee Council",
+   "date": "2027-01-09",
+   "pays": [
+    "SD"
+   ],
+   "langue": "en",
+   "resume": "Background: This is the most senior Water, Sanitation and Hygiene (WASH) position in the South and East Darfur area office. The WASH PM will be responsible for managing all WASH related activities in the area office and would work with the area manager and other partners to ensure effective WASH …",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "3672db030590",
+   "genre": "emploi",
+   "rubrique": "offres",
+   "titre": "Associate Director, GEDI",
+   "lien": "https://reliefweb.int/job/4244623/associate-director-gedi",
+   "source": "ReliefWeb (ONU et ONG)",
+   "organisation": "International Rescue Committee",
+   "date": "2027-02-28",
+   "pays": [
+    "KE"
+   ],
+   "langue": "en",
+   "resume": "Application This position is open to candidates with existing work authorization in the location where the position is advertised. Successful candidates will be hired on a local employment contract and according to local salary scale. The Gender, Equality, Diversity and Inclusion (GEDI) Unit is a …",
+   "trouve_le": "2026-12-29"
+  },
+  {
+   "id": "5e0563741650",
+   "genre": "emploi",
+   "rubrique": "offres",
+   "titre": "Coordinación Sanitaria. Campamentos Saharauis",
+   "lien": "https://reliefweb.int/job/4243757/coordinacion-sanitaria-campamentos-saharauis",
+   "source": "ReliefWeb (ONU et ONG)",
+   "organisation": "Médicos del Mundo",
+   "date": "2027-02-01",
+   "pays": [
+    "DZ"
+   ],
+   "langue": "en",
+   "resume": "Misión El puesto tiene por objeto coordinar las acciones sanitarias de los proyectos que la organización desarrolla en los Campamentos de personas Refugiadas Saharauis en Tindouf. Ámbito geográfico de Intervención Campamentos de Población Refugiada Saharaui, Tindouf, Argelia. Organigrama …",
+   "trouve_le": "2026-12-29"
+  },
   {
    "id": "7f093dd3c320",
    "genre": "actualite",
@@ -680,6 +1619,68 @@
   "910b4ae0267d",
   "1e84c99ca336",
   "c26c8a58853c",
-  "eb515041e3b5"
+  "eb515041e3b5",
+  "f3b4fcead05d",
+  "82d54064c378",
+  "fc6e11636ff9",
+  "0ce05f6e2f69",
+  "f22934660485",
+  "47c1c02a8430",
+  "3b6f47192154",
+  "83e8ffb8f333",
+  "96c7f9e5f526",
+  "fbda054cc618",
+  "ddc29c390001",
+  "71db89a71f32",
+  "65c67551957f",
+  "cc243ad31069",
+  "0f2c54b3a85c",
+  "f4ce732f1814",
+  "e911c053fb20",
+  "1922e09c64cb",
+  "6d8ec23b84c6",
+  "e8ecc98c4672",
+  "fae3e64fe2c3",
+  "1af907ba06ab",
+  "0f6f639766f9",
+  "a8500048be5a",
+  "3bc4790979c2",
+  "9076e581daff",
+  "a5ceb4679b8c",
+  "e39b18da429a",
+  "c8a254ad1ff0",
+  "05b308fd0247",
+  "67fed7236840",
+  "0a104f84d186",
+  "fd2ecfd2e490",
+  "9736b8b986e3",
+  "7eb1cb96ecff",
+  "e71cb008a541",
+  "db65c082611e",
+  "2ea01f3f4f59",
+  "f34de81f99f3",
+  "5ce200a249e3",
+  "346175393785",
+  "bab78fa2006b",
+  "2db91482054b",
+  "6f24855bc7cb",
+  "3ee13dc4d83a",
+  "5c00e4cc4224",
+  "250365de6053",
+  "2cc9412bbd61",
+  "9c6c2f1a686e",
+  "322265ae76b1",
+  "ab7886a07987",
+  "ef7929a5d3c4",
+  "1311536a6dbd",
+  "2e6f38ca81b3",
+  "1137b255ed4a",
+  "16613bd1324b",
+  "0af0d708a893",
+  "817b468f034b",
+  "cf96a083ac34",
+  "3fe142a91986",
+  "3672db030590",
+  "5e0563741650"
  ]
 }
