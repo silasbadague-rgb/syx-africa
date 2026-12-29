@@ -5071,6 +5071,410 @@
    "mois_ouverture": 4,
    "mois_cloture": 5,
    "pays_source": "https://tg.diplomatie.gouv.fr/files/tg/files/appel-a-candidature-bourses-france-excellence_2026-27.pdf"
+  },
+  {
+   "nom": "Bourses de la Chine pour les Béninois (DBAU)",
+   "logo": "",
+   "destination_fr": "Chine",
+   "destination_en": "China",
+   "niveaux": [
+    "Licence",
+    "Master",
+    "Doctorat"
+   ],
+   "public_fr": "Béninois : 25 ans au plus en licence, 35 en master, 40 en doctorat, au 31 décembre 2027",
+   "public_en": "Beninese: at most 25 for a bachelor's, 35 for a master's, 40 for a PhD, on 31 December 2027",
+   "texte_fr": "Sept places pour 2027-2028 : robotique, énergies propres et hydraulique en licence, intelligence artificielle et énergies en master, intelligence artificielle pour l'agriculture en doctorat. Il faut une lettre de préadmission, un niveau de chinois ou d'anglais, et le test CSCA pour la licence. Dossier au bureau des bourses avant 12 h 30, avec 5 000 F CFA de frais.",
+   "texte_en": "Seven places for 2027-2028: robotics, clean energy and hydraulics for bachelor's, artificial intelligence and energy for master's, artificial intelligence for farming for a PhD. You need a pre-admission letter, a Chinese or English level, and the CSCA test for bachelor's. Hand the file in at the scholarships office before 12.30 pm, with a 5,000 CFA franc fee.",
+   "lien": "https://bourses.enseignementsuperieur.gouv.bj/bourse-chinoise-2027-2028/",
+   "periode_fr": "Jusqu'au 12 janvier 2027",
+   "periode_en": "Until 12 January 2027",
+   "domaines": [
+    "sci",
+    "agri"
+   ],
+   "financement": "v",
+   "pays_eligibles": [
+    "BJ"
+   ],
+   "date_limite": "2027-01-12",
+   "lien_date_limite": "https://bourses.enseignementsuperieur.gouv.bj/bourse-chinoise-2027-2028/",
+   "cloturee": false,
+   "mois_ouverture": 11,
+   "mois_cloture": 1,
+   "pays_verifie_le": "2026-12-29",
+   "pays_source": "https://bourses.enseignementsuperieur.gouv.bj/bourse-chinoise-2027-2028/"
+  },
+  {
+   "nom": "Allocations universitaires dans les universités publiques du Bénin",
+   "logo": "",
+   "destination_fr": "Bénin",
+   "destination_en": "Benin",
+   "niveaux": [
+    "Licence",
+    "Master"
+   ],
+   "public_fr": "Étudiants allocataires déjà inscrits dans une université publique du Bénin",
+   "public_en": "Grant-holding students already enrolled at a public university in Benin",
+   "texte_fr": "La demande se fait en ligne sur bourses.enseignementsuperieur.bj. Sans demande dans les délais, pas d'allocation, même si vous y avez droit. Ceux qui ont manqué 2025-2026 peuvent se rattraper cette année.",
+   "texte_en": "Apply online at bourses.enseignementsuperieur.bj. Without a request in time there is no payment, even if you qualify. Those who missed 2025-2026 can catch up this year.",
+   "lien": "https://bourses.enseignementsuperieur.gouv.bj/ouverture-des-demandes-en-ligne-des-allocations-universitaires-au-titre-de-2025-2026/",
+   "periode_fr": "Du 5 octobre 2026 au 5 février 2027",
+   "periode_en": "From 5 October 2026 to 5 February 2027",
+   "domaines": [
+    "*"
+   ],
+   "financement": "p",
+   "pays_eligibles": [
+    "BJ"
+   ],
+   "date_limite": "2027-02-05",
+   "lien_date_limite": "https://bourses.enseignementsuperieur.gouv.bj/ouverture-des-demandes-en-ligne-des-allocations-universitaires-au-titre-de-2025-2026/",
+   "cloturee": false,
+   "mois_ouverture": 10,
+   "mois_cloture": 2,
+   "pays_verifie_le": "2026-12-29",
+   "pays_source": "https://bourses.enseignementsuperieur.gouv.bj/ouverture-des-demandes-en-ligne-des-allocations-universitaires-au-titre-de-2025-2026/"
+  },
+  {
+   "nom": "Bourses du Maroc pour les Béninois (DBAU)",
+   "logo": "",
+   "destination_fr": "Maroc",
+   "destination_en": "Morocco",
+   "niveaux": [
+    "Licence",
+    "Master",
+    "Doctorat"
+   ],
+   "public_fr": "Bacheliers béninois avec mention Bien ou Très bien, et diplômés pour le master, le doctorat ou la spécialisation médicale",
+   "public_en": "Beninese bac holders with a Bien or Très bien grade, and graduates for master's, PhD or medical specialisation",
+   "texte_fr": "80 places en 2026-2027 : 65 en licence, 3 en master, 2 en doctorat et 10 en spécialisation médicale. Le Maroc choisit la filière. La famille s'engage à envoyer 50 000 F CFA par mois. Dossier : 5 000 F CFA.",
+   "texte_en": "80 places in 2026-2027: 65 for bachelor's, 3 for master's, 2 for PhDs and 10 for medical specialisation. Morocco chooses the course. The family commits to sending 50,000 CFA francs a month. File fee: 5,000 CFA francs.",
+   "lien": "https://enseignementsuperieur.gouv.bj/uploads/document_actualite/75ac6449c39b982717088ee38870ab68.pdf",
+   "periode_fr": "Clôture le 12 juin en 2026",
+   "periode_en": "Closed on 12 June in 2026",
+   "domaines": [
+    "*"
+   ],
+   "financement": "p",
+   "pays_eligibles": [
+    "BJ"
+   ],
+   "date_limite": "",
+   "lien_date_limite": "",
+   "cloturee": true,
+   "mois_ouverture": 5,
+   "mois_cloture": 6,
+   "pays_verifie_le": "2026-12-29",
+   "pays_source": "https://enseignementsuperieur.gouv.bj/uploads/document_actualite/75ac6449c39b982717088ee38870ab68.pdf"
+  },
+  {
+   "nom": "Bourses de l'Algérie pour les bacheliers béninois (DBAU)",
+   "logo": "",
+   "destination_fr": "Algérie",
+   "destination_en": "Algeria",
+   "niveaux": [
+    "Licence"
+   ],
+   "public_fr": "Béninois avec un bac de l'année ou de l'année d'avant, non boursiers dans une université publique",
+   "public_en": "Beninese with a bac from this year or last, without a grant at a public university",
+   "texte_fr": "70 places en 2026-2027 dans quinze filières : informatique, développement web, hydrocarbures, énergies renouvelables, génie maritime ou mécanique. Il faut 12 sur 20 au bac pour l'architecture et les sciences vétérinaires. La famille s'engage à envoyer 50 000 F CFA par mois.",
+   "texte_en": "70 places in 2026-2027 across fifteen courses: computing, web development, oil and gas, renewable energy, marine or mechanical engineering. Architecture and veterinary science require 12 out of 20 in the bac. The family commits to sending 50,000 CFA francs a month.",
+   "lien": "https://bourses.enseignementsuperieur.gouv.bj/bourse-algerienne-2026-2027_formation-universitaire/",
+   "periode_fr": "Appel début septembre, clôture le 17 septembre en 2026",
+   "periode_en": "Call in early September, closed on 17 September in 2026",
+   "domaines": [
+    "sci",
+    "sante"
+   ],
+   "financement": "p",
+   "pays_eligibles": [
+    "BJ"
+   ],
+   "date_limite": "",
+   "lien_date_limite": "",
+   "cloturee": true,
+   "mois_ouverture": 9,
+   "mois_cloture": 9,
+   "pays_verifie_le": "2026-12-29",
+   "pays_source": "https://bourses.enseignementsuperieur.gouv.bj/bourse-algerienne-2026-2027_formation-universitaire/"
+  },
+  {
+   "nom": "Bourses de l'Algérie en formation professionnelle pour les Béninois",
+   "logo": "",
+   "destination_fr": "Algérie",
+   "destination_en": "Algeria",
+   "niveaux": [
+    "Licence"
+   ],
+   "public_fr": "Béninois de 18 à 30 ans, avec un bac général ou professionnel de l'année ou de l'année d'avant",
+   "public_en": "Beninese aged 18 to 30, with a general or vocational bac from this year or last",
+   "texte_fr": "18 places de niveau bac+2 en 2026-2027, dont 8 pour les filles : travaux publics, hôtellerie, tourisme, recyclage, développement web, électricité, textile, architecture d'intérieur.",
+   "texte_en": "18 two-year places in 2026-2027, 8 of them for girls: public works, hotels, tourism, recycling, web development, electricity, textiles, interior design.",
+   "lien": "https://bourses.enseignementsuperieur.gouv.bj/bourse-algerienne-2026-2027_formation-professionnelle/",
+   "periode_fr": "Appel début septembre, clôture le 17 septembre en 2026",
+   "periode_en": "Call in early September, closed on 17 September in 2026",
+   "domaines": [
+    "*"
+   ],
+   "financement": "p",
+   "pays_eligibles": [
+    "BJ"
+   ],
+   "date_limite": "",
+   "lien_date_limite": "",
+   "cloturee": true,
+   "mois_ouverture": 9,
+   "mois_cloture": 9,
+   "pays_verifie_le": "2026-12-29",
+   "pays_source": "https://bourses.enseignementsuperieur.gouv.bj/bourse-algerienne-2026-2027_formation-professionnelle/"
+  },
+  {
+   "nom": "Master à l'École de la sécurité sociale d'Alger, pour les Béninois",
+   "logo": "",
+   "destination_fr": "Algérie",
+   "destination_en": "Algeria",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Béninois avec une licence, un diplôme d'ingénieur ou un master dans le domaine",
+   "public_en": "Beninese with a bachelor's, engineering degree or master's in the field",
+   "texte_fr": "Deux places en 2026-2027 : droit de la protection sociale, management, actuariat et finance, ou systèmes d'information. La bourse paie seulement la scolarité. Le voyage, le logement et la vie sur place restent à votre charge.",
+   "texte_en": "Two places in 2026-2027: social protection law, management, actuarial science and finance, or information systems. The grant covers tuition only. Travel, housing and living costs are yours.",
+   "lien": "https://bourses.enseignementsuperieur.gouv.bj/bourse-algerienne-2026-2027_master-professionnel/",
+   "periode_fr": "Appel début septembre, clôture le 17 septembre en 2026",
+   "periode_en": "Call in early September, closed on 17 September in 2026",
+   "domaines": [
+    "eco",
+    "sci"
+   ],
+   "financement": "p",
+   "pays_eligibles": [
+    "BJ"
+   ],
+   "date_limite": "",
+   "lien_date_limite": "",
+   "cloturee": true,
+   "mois_ouverture": 9,
+   "mois_cloture": 9,
+   "pays_verifie_le": "2026-12-29",
+   "pays_source": "https://bourses.enseignementsuperieur.gouv.bj/bourse-algerienne-2026-2027_master-professionnel/"
+  },
+  {
+   "nom": "Bourses de la Russie pour les Béninois (DBAU)",
+   "logo": "",
+   "destination_fr": "Russie",
+   "destination_en": "Russia",
+   "niveaux": [
+    "Licence",
+    "Master",
+    "Doctorat"
+   ],
+   "public_fr": "Béninois non boursiers dans une université publique, avec le diplôme du niveau précédent",
+   "public_en": "Beninese without a grant at a public university, holding the previous degree",
+   "texte_fr": "On s'inscrit sur education-in-russia.com, puis on dépose le dossier au bureau des bourses. Prévoyez vos propres moyens : le communiqué demande au moins 250 dollars par mois pour vivre, autant pour l'arrivée et autant par an pour l'assurance.",
+   "texte_en": "You register at education-in-russia.com, then hand the file in at the scholarships office. Plan your own funds: the notice asks for at least 250 dollars a month to live, as much for arrival and as much a year for insurance.",
+   "lien": "https://bourses.enseignementsuperieur.gouv.bj/bourse-russe-2026-2027/",
+   "periode_fr": "Appel fin novembre, clôture mi-janvier pour 2026-2027",
+   "periode_en": "Call in late November, closed mid-January for 2026-2027",
+   "domaines": [
+    "*"
+   ],
+   "financement": "p",
+   "pays_eligibles": [
+    "BJ"
+   ],
+   "date_limite": "",
+   "lien_date_limite": "",
+   "cloturee": true,
+   "mois_ouverture": 11,
+   "mois_cloture": 1,
+   "pays_verifie_le": "2026-12-29",
+   "pays_source": "https://bourses.enseignementsuperieur.gouv.bj/bourse-russe-2026-2027/"
+  },
+  {
+   "nom": "Bourses de l'Azerbaïdjan pour les Béninois (DBAU)",
+   "logo": "",
+   "destination_fr": "Azerbaïdjan",
+   "destination_en": "Azerbaijan",
+   "niveaux": [
+    "Licence",
+    "Master",
+    "Doctorat"
+   ],
+   "public_fr": "Béninois de moins de 35 ans en licence, 40 en master et 45 en doctorat",
+   "public_en": "Beninese under 35 for a bachelor's, 40 for a master's and 45 for a PhD",
+   "texte_fr": "Trois places lors de l'appel 2025. La bourse payait la scolarité, l'avion aller-retour, une allocation, l'assurance et le visa. Il fallait un IELTS ou un TOEFL. Nous n'avons pas trouvé d'appel en 2026.",
+   "texte_en": "Three places in the 2025 call. The scholarship covered tuition, return flights, an allowance, insurance and the visa. An IELTS or TOEFL was required. We found no call in 2026.",
+   "lien": "https://enseignementsuperieur.gouv.bj/uploads/document_actualite/156e42d4d691617e4015fa090b0485b2.pdf",
+   "periode_fr": "Dernier appel connu : clôture le 28 avril 2025",
+   "periode_en": "Last known call: closed on 28 April 2025",
+   "domaines": [
+    "*"
+   ],
+   "financement": "c",
+   "pays_eligibles": [
+    "BJ"
+   ],
+   "date_limite": "",
+   "lien_date_limite": "",
+   "cloturee": true,
+   "mois_ouverture": 4,
+   "mois_cloture": 4,
+   "pays_verifie_le": "2026-12-29",
+   "pays_source": "https://enseignementsuperieur.gouv.bj/uploads/document_actualite/156e42d4d691617e4015fa090b0485b2.pdf"
+  },
+  {
+   "nom": "Bourses de la Chine pour les pays de l'OCI",
+   "logo": "",
+   "destination_fr": "Chine",
+   "destination_en": "China",
+   "niveaux": [
+    "Licence",
+    "Master",
+    "Doctorat"
+   ],
+   "public_fr": "Citoyens d'un pays membre de l'Organisation de la coopération islamique : moins de 25 ans en licence, 35 en master, 40 en doctorat",
+   "public_en": "Citizens of an Organisation of Islamic Cooperation member country: under 25 for a bachelor's, 35 for a master's, 40 for a PhD",
+   "texte_fr": "Vingt places pour 2027-2028, à partager entre tous les pays membres. Dossier en ligne sur campuschina.org, catégorie Type A, agence 6821, avec une lettre de préadmission et une preuve de langue. La bourse paie les études, le logement, une allocation et l'assurance, mais pas le voyage. Le communiqué ne donne pas de date limite et conseille de postuler vite. L'étape d'information au ministère des Finances concerne le Bénin : ailleurs, demandez à votre ministère.",
+   "texte_en": "Twenty places for 2027-2028, shared among all member countries. Apply online at campuschina.org, category Type A, agency 6821, with a pre-admission letter and proof of language. The scholarship covers tuition, housing, an allowance and insurance, but not travel. The notice gives no deadline and advises applying quickly. The step of informing the Finance Ministry is for Benin: elsewhere, ask your ministry.",
+   "lien": "https://bourses.enseignementsuperieur.gouv.bj/bourses-du-gouvernement-chinois-pour-les-etats-membres-de-loci-2027-2028/",
+   "periode_fr": "Appel ouvert en décembre 2026, sans date limite annoncée",
+   "periode_en": "Call open in December 2026, no deadline announced",
+   "domaines": [
+    "*"
+   ],
+   "financement": "p",
+   "pays_eligibles": [
+    "DZ",
+    "BJ",
+    "BF",
+    "CM",
+    "KM",
+    "CI",
+    "DJ",
+    "EG",
+    "GA",
+    "GM",
+    "GN",
+    "GW",
+    "LY",
+    "ML",
+    "MA",
+    "MR",
+    "MZ",
+    "NE",
+    "NG",
+    "UG",
+    "SN",
+    "SL",
+    "SO",
+    "SD",
+    "TD",
+    "TG",
+    "TN"
+   ],
+   "date_limite": "",
+   "lien_date_limite": "",
+   "cloturee": false,
+   "mois_ouverture": 12,
+   "pays_verifie_le": "2026-12-29",
+   "pays_source": "https://bourses.enseignementsuperieur.gouv.bj/bourses-du-gouvernement-chinois-pour-les-etats-membres-de-loci-2027-2028/",
+   "mois_cloture": 0
+  },
+  {
+   "nom": "Bourses de la Chine pour les Togolais (DBS)",
+   "logo": "",
+   "destination_fr": "Chine",
+   "destination_en": "China",
+   "niveaux": [
+    "Master",
+    "Doctorat"
+   ],
+   "public_fr": "Togolais de 25 ans au plus pour le master et de 30 ans au plus pour le doctorat",
+   "public_en": "Togolese aged at most 25 for a master's and 30 for a PhD",
+   "texte_fr": "En informatique, santé, ingénierie, environnement, agriculture ou topographie. En 2026, le délai n'a été que de douze jours : préparez tôt vos relevés, votre passeport et une preuve d'anglais ou de chinois.",
+   "texte_en": "In computing, health, engineering, environment, agriculture or surveying. In 2026 the window lasted only twelve days: prepare your transcripts, passport and proof of English or Chinese early.",
+   "lien": "https://afri-carrieres.com/opportunites/bourses-detudes-en-chine-2/",
+   "periode_fr": "Appel vers le 9 janvier, clôture le 21 janvier en 2026",
+   "periode_en": "Call around 9 January, closed on 21 January in 2026",
+   "domaines": [
+    "sci",
+    "sante",
+    "agri"
+   ],
+   "financement": "v",
+   "pays_eligibles": [
+    "TG"
+   ],
+   "date_limite": "",
+   "lien_date_limite": "",
+   "cloturee": true,
+   "mois_ouverture": 1,
+   "mois_cloture": 1,
+   "pays_verifie_le": "2026-12-29",
+   "pays_source": "https://afri-carrieres.com/opportunites/bourses-detudes-en-chine-2/"
+  },
+  {
+   "nom": "Bourses de l'Algérie pour les Togolais (DBS)",
+   "logo": "",
+   "destination_fr": "Algérie",
+   "destination_en": "Algeria",
+   "niveaux": [
+    "Licence"
+   ],
+   "public_fr": "Bacheliers togolais de l'année, 23 ans au plus, mention Bien ou Très bien, bac C, D, E ou professionnel élevage",
+   "public_en": "Togolese bac holders of the year, at most 23, with a Bien or Très bien grade, bac C, D, E or vocational livestock",
+   "texte_fr": "Des formations techniques : routes et réseaux, contrôle qualité alimentaire, eau potable, produits laitiers. Le délai a été de quatre jours en 2026, donc gardez votre dossier prêt dès le bac.",
+   "texte_en": "Technical courses: roads and networks, food quality control, drinking water, dairy. The window lasted four days in 2026, so keep your file ready from the bac onwards.",
+   "lien": "https://afri-carrieres.com/opportunites/bourses-algerie-pour-togolais/",
+   "periode_fr": "Appel le 5 octobre, clôture le 9 octobre en 2026",
+   "periode_en": "Call on 5 October, closed on 9 October in 2026",
+   "domaines": [
+    "sci",
+    "agri"
+   ],
+   "financement": "v",
+   "pays_eligibles": [
+    "TG"
+   ],
+   "date_limite": "",
+   "lien_date_limite": "",
+   "cloturee": true,
+   "mois_ouverture": 10,
+   "mois_cloture": 10,
+   "pays_verifie_le": "2026-12-29",
+   "pays_source": "https://afri-carrieres.com/opportunites/bourses-algerie-pour-togolais/"
+  },
+  {
+   "nom": "Bourses de la Turquie pour les Togolais (DBS)",
+   "logo": "",
+   "destination_fr": "Turquie",
+   "destination_en": "Türkiye",
+   "niveaux": [
+    "Licence"
+   ],
+   "public_fr": "Bacheliers togolais de l'année, 23 ans au plus, bac C, D ou E, mention Bien ou Très bien",
+   "public_en": "Togolese bac holders of the year, at most 23, bac C, D or E, with a Bien or Très bien grade",
+   "texte_fr": "Le dossier se dépose à la Direction des bourses et stages, à Lomé : demande motivée, certificat de nationalité, acte de naissance, relevé et attestation du bac, carte d'identité.",
+   "texte_en": "Hand the file in at the Scholarships and Internships Office in Lomé: a motivated application, nationality certificate, birth certificate, bac transcript and certificate, ID card.",
+   "lien": "https://www.emploitogo.info/bourses-detudes-en-turquie-2026-2027/",
+   "periode_fr": "Clôture le 2 octobre en 2026",
+   "periode_en": "Closed on 2 October in 2026",
+   "domaines": [
+    "*"
+   ],
+   "financement": "v",
+   "pays_eligibles": [
+    "TG"
+   ],
+   "date_limite": "",
+   "lien_date_limite": "",
+   "cloturee": true,
+   "mois_ouverture": 9,
+   "mois_cloture": 10,
+   "pays_verifie_le": "2026-12-29",
+   "pays_source": "https://www.emploitogo.info/bourses-detudes-en-turquie-2026-2027/"
   }
  ]
 }
