@@ -17,7 +17,8 @@
 //  supprimer     supprimer définitivement un ou plusieurs comptes (membre, organisation, ambassadeur) et tout ce qui s'y rattache
 
 import {ensureOrg} from '../organisation/_org.js';
-import {json, ensure, adminCheck, readBody, now, clean, randCode, sendMail, rubriques, CORRECTIONS, canPublish, publishChange, applyProposal, logJ, POSTES, siteUrl, salut, nomComplet, cleanLong, CONTACT, cleanItem, missingFields, effacerTraces, ficheEcole, MAX_CONSULTANTS} from '../_base.js';
+import {json, ensure, adminCheck, readBody, now, clean, randCode, sendMail, rubriques, CORRECTIONS, canPublish, publishChange, applyProposal, logJ, POSTES, siteUrl, salut, nomComplet, cleanLong, ADR_FONDATEUR, cleanItem, missingFields, effacerTraces, ficheEcole, MAX_CONSULTANTS} from '../_base.js';
+import {repondre, dejaRepondu} from '../_messages.js';
 import {lettre} from '../_mail.js';
 import {actionFondateur} from '../equipe/_consultant.js';
 import {bureauFondateur} from '../equipe/_bureau.js';
@@ -361,18 +362,25 @@ export async function onRequestPost({request, env}) {
         await statut('retire'); await J('Mentor retiré', nom);
         return json({ok: true});
       }
-      if (p.statut !== 'nouveau') return json({erreur: 'introuvable'}, 404);
-      if (p.type === 'message' && b.decision === 'repondre') {
-        const reponse = cleanLong(b.reponse, 5000), en = p.langue === 'en', sujet = en ? 'Your message to SYX Africa' : 'Votre message à SYX Africa';
-        if (!reponse) return json({erreur: 'champs', detail: 'écrivez d\'abord votre réponse'}, 400);
-        if (!p.email) return json({erreur: 'contact', detail: 'cette personne n\'a pas laissé d\'e-mail'}, 400);
-        const m = lettre(env, {en, titre: en ? 'Our reply to your message' : 'Notre réponse à votre message', salut: salut(d.nom, en), blocs: [reponse, {petit: `${en ? 'Your message:' : 'Votre message :'}\n${d.message}`}], banniere: false});
-        // Le message n'est marqué « répondu » que si l'e-mail est vraiment parti
-        const parti = await sendMail(env, p.email, sujet, m.text, m.html, CONTACT).catch(() => false);
-        if (!parti) return json({erreur: 'mail', detail: 'l\'e-mail n\'est pas parti. Votre texte est toujours là : réessayez dans un moment.'}, 502);
-        await statut('repondu', reponse); await J('Message répondu', nom);
-        return json({ok: true});
+      if (p.type === 'message') {
+        if (b.decision === 'repondre') {
+          const r = await repondre(env, p, b.reponse, {nom: 'Fondateur', adresse: ADR_FONDATEUR});
+          if (r.ok) await J('Message répondu', nom);
+          return r;
+        }
+        if (b.decision === 'deja_repondu') {
+          const par = clean(b.par, 80) || 'Fondateur', r = await dejaRepondu(env, p, par);
+          if (r.ok) await J('Message noté répondu par e-mail', `${nom} · par ${par}`);
+          return r;
+        }
+        // Une réponse envoyée depuis le site ne se défait pas ; un classement ou une note faite à la main, si
+        if (b.decision === 'rouvrir' && (p.statut === 'classe' || (p.statut === 'repondu' && p.repondu_via === 'mail'))) {
+          await DB.prepare("UPDATE participations SET statut = 'nouveau', message = NULL, decide_le = NULL, repondu_par = NULL, repondu_via = NULL WHERE id = ?").bind(p.id).run();
+          await J('Message remis à répondre', nom);
+          return json({ok: true});
+        }
       }
+      if (p.statut !== 'nouveau') return json({erreur: 'introuvable'}, 404);
       if (p.type === 'mentor' && (b.decision === 'accepter' || b.decision === 'refuser')) {
         const oui = b.decision === 'accepter';
         // Des mineurs utilisent le site : pas d'accord sans vérification déclarée de l'identité et du parcours

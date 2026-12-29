@@ -3,7 +3,8 @@
 // Le membre de l'équipe prépare et donne son avis ; le fondateur garde toujours la décision finale dans /admin.
 // Jamais montrés à l'équipe : revenus, abonnés Premium, montants des partenariats, réglages, journal complet.
 
-import {json, ensure, readBody, readSession, now, clean, cleanLong, POSTES, tachesDe, AVIS, ambRules, FILLEULS_SQL, PENDING_SQL, summarize, logJ} from '../_base.js';
+import {json, ensure, readBody, readSession, now, clean, cleanLong, POSTES, tachesDe, AVIS, ambRules, FILLEULS_SQL, PENDING_SQL, summarize, logJ, expediteur, CONTACT} from '../_base.js';
+import {repondre, dejaRepondu} from '../_messages.js';
 import {ensureOrg} from '../organisation/_org.js';
 import {elements, PROPS_CONSULTANT, sansCoordonnees} from './_consultant.js';
 
@@ -52,6 +53,14 @@ export async function onRequestGet({request, env}) {
 
   // Chargé de communication : son tableau de bord se remplit avec les fichiers publics du site. Rien d'autre à envoyer.
   if (vue === 'communication') return json(out);
+
+  // Seulement les messages de la page Contact : jamais les mentors, écoles, témoignages ni opportunités de la même table
+  if (vue === 'messages') {
+    const r = await DB.prepare("SELECT id, donnees, email, langue, statut, message, repondu_par, repondu_via, cree_le, decide_le FROM participations WHERE type = 'message' AND (statut = 'nouveau' OR (statut = 'repondu' AND decide_le > ?)) ORDER BY (statut = 'nouveau') DESC, COALESCE(decide_le, cree_le) DESC LIMIT 200").bind(t - 60 * 864e5).all();
+    out.messages = r.results.map(({donnees, message, ...x}) => { const d = JSON.parse(donnees || '{}'); return {...x, nom: d.nom, pays: d.pays, texte: d.message, reponse: message}; });
+    out.expediteur = (await expediteur(env, CONTACT)).adresse;
+    return json(out);
+  }
 
   if (vue === 'consultant') {
     // Ses propres missions et échanges, et les fiches en attente sans le nom de qui les envoie ni celui des collègues qui donnent leur avis
@@ -161,6 +170,18 @@ export async function onRequestPost({request, env}) {
     else await DB.prepare('INSERT INTO partenaires (nom, type, contact, email, telephone, pays, statut, prochaine_action, relance, notes, maj, cree_le) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)').bind(...v, t).run();
     await logJ(env, qui, id ? 'Partenaire mis à jour' : 'Partenaire ajouté', `${nom} · ${statut}${b.prochaine_action ? ' · ' + clean(b.prochaine_action, 120) : ''}`);
     return json({ok: true});
+  }
+
+  if (b.quoi === 'message') {
+    if (!eq.taches.includes('messages')) return json({erreur: 'acces'}, 403);
+    const p = Number.isInteger(b.id) ? await DB.prepare("SELECT * FROM participations WHERE id = ? AND type = 'message'").bind(b.id).first() : null;
+    if (!p) return json({erreur: 'introuvable'}, 404);
+    const nom = [me.prenom, me.nom].filter(Boolean).join(' ') || 'Équipe', visiteur = JSON.parse(p.donnees).nom || 'Visiteur';
+    const deja = b.decision === 'deja_repondu';
+    if (!deja && b.decision !== 'repondre') return json({erreur: 'action'}, 400);
+    const r = deja ? await dejaRepondu(env, p, nom) : await repondre(env, p, b.reponse, {nom, adresse: CONTACT});
+    if (r.ok) await logJ(env, qui, deja ? 'Message noté répondu par e-mail' : 'Message répondu', visiteur);
+    return r;
   }
   return json({erreur: 'action'}, 400);
 }

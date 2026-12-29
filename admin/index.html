@@ -1449,7 +1449,7 @@ function mSig() {
 /* Envois de la page Participer : candidatures de mentors, témoignages, opportunités proposées */
 const PARTL = {langues: {fr: 'Français', en: 'Anglais', ar: 'Arabe', pt: 'Portugais'}, dispo: {'1-2': '1 à 2 heures par mois', '3-5': '3 à 5 heures par mois', '5+': 'Plus de 5 heures par mois'},
   aide: {dossier: 'Relecture de CV et de lettres', bourse: 'Candidature à une bourse', orientation: 'Orientation et choix d\'études', entretien: 'Préparation aux entretiens', emploi: 'Recherche de stage ou d\'emploi', projet: 'Projet ou entreprise'},
-  statut: {accepte: ['ok', 'accepté'], refuse: ['', 'refusé'], retire: ['', 'retiré'], publie: ['ok', 'publié'], traite: ['ok', 'ajoutée'], classe: ['', 'classé'], repondu: ['ok', 'répondu']}};
+  statut: {accepte: ['ok', 'accepté'], refuse: ['', 'refusé'], retire: ['', 'retiré'], publie: ['ok', 'publié'], traite: ['ok', 'ajoutée'], classe: ['', 'classé'], repondu: ['ok', 'déjà répondu']}};
 const parts = ty => (MEM.participations || []).filter(x => x.type === ty);
 const qa = rows => `<dl class="qa">${rows.filter(r => r[1]).map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`;
 const lienExt = u => u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(u)}</a>` : '';
@@ -1484,19 +1484,26 @@ function mTemRecus() {
     + partFin(all.filter(x => x.statut !== 'nouveau'), 'Déjà traités', x => `${esc(x.donnees.prenom)} · ${esc(x.donnees.quoi)}`);
   partClic(box => ({texte: box.querySelector('[data-pt]').value, conseil: box.querySelector('[data-pc]').value, annee: box.querySelector('[data-pa]').value}), dec => { if (dec === 'publier') return 'Publié. Le témoignage apparaît sur le site dans une à deux minutes.'; });
 }
-/* Messages de la page Contact : la réponse part avec l'adresse du site (MAIL_FROM), jamais avec l'adresse personnelle */
+/* Messages de la page Contact : la réponse part avec badague@syxafrica.com (ou MAIL_FROM tant que Brevo ne l'a pas confirmée), jamais avec l'adresse personnelle */
 function mMsgRecus() {
-  const all = parts('message'), pend = all.filter(x => x.statut === 'nouveau');
+  const all = parts('message'), pend = all.filter(x => x.statut === 'nouveau'), fini = all.filter(x => x.statut !== 'nouveau');
+  const suivi = x => `Répondu par ${esc(x.repondu_par === 'Fondateur' || !x.repondu_par ? 'vous' : x.repondu_par)}, ${x.repondu_via === 'mail' ? 'par e-mail (noté à la main)' : 'depuis le site'}, le ${dd(x.decide_le)} à ${new Date(x.decide_le).toLocaleTimeString('fr-FR', {hour: '2-digit', minute: '2-digit'})}`;
   const r = MEM.reglages || {}, exp = String(r.expediteur || ''), duSite = /@syxafrica\.com$/i.test(exp);
   const note = !r.email ? 'L\'envoi d\'e-mails n\'est pas encore réglé dans Cloudflare : vous ne pouvez pas répondre d\'ici.'
-    : `Votre réponse part avec <b>${esc(exp)}</b>. Votre adresse personnelle n'apparaît pas. Si la personne répond, son message arrive à <b>contact@syxafrica.com</b>.`;
-  $('#mpane').innerHTML = `<p class="muted sm" style="margin:0 0 12px">${note}</p>${r.email && !duSite ? '<p class="warnb">Attention : cette adresse d\'envoi n\'est pas une adresse syxafrica.com. Changez MAIL_FROM dans Cloudflare avant de répondre.</p>' : ''}`
-    + (pend.length ? pend.map(x => { const d = x.donnees; return `<div class="card mc"><h3>${esc(d.nom || 'Visiteur')}</h3><div class="meta">${d.pays ? esc(country(d.pays)) + ' · ' : ''}reçu le ${dd(x.cree_le)}</div>
+    : `Votre réponse part avec <b>${esc(exp)}</b>. Votre adresse personnelle n'apparaît pas. Si la personne répond, son message arrive à <b>${esc(r.retour || 'contact@syxafrica.com')}</b>.`;
+  $('#mpane').innerHTML = `<p class="muted sm" style="margin:0 0 12px">${note}</p>${r.email && !duSite ? '<p class="warnb">Attention : cette adresse d\'envoi n\'est pas une adresse syxafrica.com. Changez MAIL_FROM dans Cloudflare avant de répondre.</p>' : ''}${r.email && duSite && !r.expediteur_fondateur ? '<p class="warnb">Vos réponses ne partent pas encore avec badague@syxafrica.com, car Brevo n\'a pas confirmé cette adresse. Dans Brevo, ouvrez « Expéditeurs, domaines » et authentifiez le domaine syxafrica.com, ou ajoutez cette adresse.</p>' : ''}
+    <p class="muted sm" style="margin:0 0 12px">Ces messages viennent de la page Contact. Le site ne voit pas les réponses envoyées depuis une messagerie : notez-les ici avec « Déjà répondu par e-mail », pour que personne ne réponde deux fois.</p>
+    <p class="muted sm" style="margin:0 0 12px">Pour laisser quelqu'un répondre à votre place, ouvrez <a href="${adresse(VUES.equipe)}">Équipe et accès</a> et cochez « Répondre aux messages reçus ». Ses réponses partent avec <b>${esc(r.expediteur_equipe || 'contact@syxafrica.com')}</b>.</p>`
+    + (pend.length ? pend.map(x => { const d = x.donnees; return `<div class="card mc"><h3>${esc(d.nom || 'Visiteur')} <span class="pill warn">Pas encore répondu</span></h3><div class="meta">${d.pays ? esc(country(d.pays)) + ' · ' : ''}reçu le ${dd(x.cree_le)}</div>
       ${qa([['E-mail', esc(x.email)], ['Message', `<span style="white-space:pre-wrap">${esc(d.message)}</span>`]])}
       ${r.email ? `<div class="dec"><textarea data-rep rows="5" maxlength="5000" aria-label="Votre réponse" style="flex-basis:100%" placeholder="${x.langue === 'en' ? 'Votre réponse, en anglais de préférence : cette personne utilise le site en anglais.' : 'Votre réponse'}"></textarea></div><p class="muted sm" style="margin:6px 0 0">« ${x.langue === 'en' ? 'Dear' : 'Bonjour'}${d.nom ? ' ' + esc(d.nom) : ''} » et la signature de l'équipe s'ajoutent tout seuls.</p>` : ''}
-      <div class="dec">${r.email ? `<button class="btn ok" data-pd="repondre" data-id="${x.id}">Envoyer la réponse</button>` : ''}<button class="btn line" data-pd="classer" data-id="${x.id}">Classer sans répondre</button><button class="btn no" data-pd="effacer" data-id="${x.id}">Effacer</button></div></div>`; }).join('') : '<div class="card empty" style="padding:22px">Aucun message à lire.</div>')
-    + partFin(all.filter(x => x.statut !== 'nouveau'), 'Déjà traités', x => `<b>${esc(x.donnees.nom || 'Visiteur')}</b> · ${esc(x.email || '')}<br><span class="sm">${esc(String(x.donnees.message || '').slice(0, 140))}</span>`);
-  partClic(box => ({reponse: (box.querySelector('[data-rep]') || {}).value || ''}), dec => dec === 'repondre' ? 'Réponse envoyée' : undefined);
+      <div class="dec">${r.email ? `<button class="btn ok" data-pd="repondre" data-id="${x.id}">Envoyer la réponse</button>` : ''}<button class="btn line" data-pd="classer" data-id="${x.id}">Classer sans répondre</button><button class="btn no" data-pd="effacer" data-id="${x.id}">Effacer</button></div>
+      <details style="margin-top:12px"><summary class="sm" style="cursor:pointer;font-weight:700">Déjà répondu par e-mail ?</summary><div class="dec"><input class="i" data-par maxlength="80" aria-label="Qui a répondu ?" placeholder="Qui a répondu ? (vide : vous)" style="flex:1 1 200px"><button class="btn line" data-pd="deja_repondu" data-id="${x.id}">Noter comme répondu</button></div></details></div>`; }).join('') : '<div class="card empty" style="padding:22px">Aucun message à lire.</div>')
+    + (fini.length ? `<h3 style="margin:22px 0 10px;font-size:16px">Déjà répondus ou classés</h3>` + fini.slice(0, 100).map(x => `<div class="card mc"><h3>${esc(x.donnees.nom || 'Visiteur')} <span class="pill ${x.statut === 'repondu' ? 'ok' : ''}">${x.statut === 'repondu' ? 'Déjà répondu' : 'Classé sans réponse'}</span></h3>
+      <div class="meta">${esc(x.email || '')}<br>${x.statut === 'repondu' ? suivi(x) : 'Classé le ' + dd(x.decide_le)}</div><p class="sm" style="margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere">${esc(x.donnees.message || '')}</p>
+      ${x.message ? `<details class="sm"><summary style="cursor:pointer;font-weight:700">Lire la réponse</summary><div style="white-space:pre-wrap;overflow-wrap:anywhere;margin-top:6px">${esc(x.message)}</div></details>` : ''}
+      <div class="dec">${x.statut === 'classe' || x.repondu_via === 'mail' ? `<button class="btn line" data-pd="rouvrir" data-id="${x.id}">Remettre à répondre</button>` : ''}<button class="btn no" data-pd="effacer" data-id="${x.id}">Effacer</button></div></div>`).join('') : '');
+  partClic(box => ({reponse: (box.querySelector('[data-rep]') || {}).value || '', par: (box.querySelector('[data-par]') || {}).value || ''}), (dec, j) => dec === 'repondre' ? 'Réponse envoyée avec ' + j.expediteur : dec === 'deja_repondu' ? 'Noté comme répondu' : undefined);
 }
 /* Opportunités : la fiche de la rubrique choisie est préremplie avec l'envoi du visiteur */
 const GENRES = {bourse: ['Bourse d\'études', 'bourses'], stage: ['Stage', 'offres'], emploi: ['Emploi', 'offres'], jeunes: ['Programme pour jeunes', 'offres'], concours: ['Concours ou prix', 'concours'], formation: ['Formation gratuite', 'formations'], evenement: ['Événement', 'evenements'], autre: ['Autre', '']};
@@ -1567,6 +1574,7 @@ function mAvis() {
     if (b.dataset.ave && confirm('Effacer cet avis de votre liste ? S\'il est publié, retirez-le aussi dans Contenus du site, rubrique Témoignages.')) act({quoi: 'avis_site', id: +b.dataset.ave, decision: 'effacer'}); };
 }
 const POSTE_D = {communication: 'Publie sur la chaîne WhatsApp et la page Facebook : échéances et actualités avec texte, lien et image prêts. Ne voit ni les membres, ni leurs coordonnées, ni les signalements, ni les revenus. Laissez les rubriques décochées pour que cette personne ne modifie pas le site.',
+  messages: 'Répond aux messages de la page Contact avec contact@syxafrica.com. Vous voyez dans « Messages reçus » qui a répondu, quand, et le texte envoyé. Ne voit ni les membres, ni les revenus. Laissez les rubriques décochées pour que cette personne ne modifie pas le site.',
   contenus: 'Tient à jour bourses, offres, concours, journées : voit les dates dépassées, les fiches à revérifier, et donne son avis sur les propositions reçues.',
   community: 'Prépare les textes à partager sur WhatsApp, Facebook et LinkedIn, suit les chiffres de la communauté et les témoignages.',
   partenariats: 'Suit les entreprises, écoles et sponsors (sans voir les montants), prépare les relances, donne son avis sur les organisations et les demandes « À la une ».',
@@ -1578,7 +1586,7 @@ function rubChecks(sel) {
   return `<div class="rubs"><label><input type="checkbox" value="*" ${sel.includes('*') ? 'checked' : ''}> <b>Toutes les rubriques</b></label>${all.map(([k, l]) => `<label><input type="checkbox" value="${k}" ${sel.includes(k) ? 'checked' : ''}> ${esc(l)}</label>`).join('')}</div>`;
 }
 // Le nom de chaque tâche à cocher (une tâche ouvre l'écran du poste correspondant)
-const TACHE_N = {contenus: 'Relire les contenus du site', communication: 'Partager les échéances et les actualités', community: 'Animer la communauté', partenariats: 'Suivre les partenariats', ambassadeurs: 'Suivre les ambassadeurs', moderation: 'Vérifier les offres et les signalements', consultant: 'Conseiller le fondateur'};
+const TACHE_N = {messages: 'Répondre aux messages reçus', contenus: 'Relire les contenus du site', communication: 'Partager les échéances et les actualités', community: 'Animer la communauté', partenariats: 'Suivre les partenariats', ambassadeurs: 'Suivre les ambassadeurs', moderation: 'Vérifier les offres et les signalements', consultant: 'Conseiller le fondateur'};
 function mEquipe() {
   const E = MEM.equipe;
   $('#mpane').innerHTML = `<form class="card mc" id="eq-f"><h3>Donner un accès</h3><p class="meta">La personne doit d'abord avoir créé son compte (avec son e-mail) sur la page « Mon espace » du site. Choisissez son poste, puis cochez ou décochez ce qui lui est permis : elle trouve ses écrans dans « Mon poste ». Elle ne voit jamais vos revenus, vos réglages ni le code, et chaque décision finale reste la vôtre.</p>
