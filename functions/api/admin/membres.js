@@ -54,7 +54,7 @@ export async function onRequestGet({request, env}) {
     }
     ambassadeurs.push(x);
   }
-  return json({etat: 'ok', reglages: {email: canMail(env), publication: canPublish(env), admin_email: !!env.ADMIN_EMAIL},
+  return json({etat: 'ok', reglages: {email: canMail(env), expediteur: env.MAIL_FROM || '', publication: canPublish(env), admin_email: !!env.ADMIN_EMAIL},
     total: tot.results[0] || {}, categories: cats.results, pays: pays.results, comptes: recents.results, ambassadeurs,
     contributions: contribs.results, attestations: atts.results, attestations_equipe: atteq.results, cartes_equipe: carteq.results, niveaux: rules.niveaux || [],
     equipe: equipe.results.map(e => ({...e, rubriques: JSON.parse(e.rubriques || '[]'), taches: tachesDe(e)})), propositions: props.results,
