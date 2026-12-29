@@ -1857,6 +1857,8 @@ body.lite .mos svg>*{animation:none!important}
 <style>
 /* Ni pastille au-dessus des titres de page, ni flèche après les liens */
 .view .pagehead .kick,.tools3 a::after{display:none!important}
+/* Téléphone : la première ligne du titre laisse la place au rond de la rubrique */
+@media (max-width:820px){.view .pagehead:not(.haspic) h1::before{content:"";float:right;width:50px;height:36px}}
 </style>
 <style>
 /* Bas de page : sur téléphone, chaque groupe de liens s'ouvre quand on touche son titre */
