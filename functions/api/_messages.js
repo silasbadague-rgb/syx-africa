@@ -1,6 +1,6 @@
 // Réponses aux messages de la page Contact, pour le fondateur (/admin) et pour l'équipe (tâche « messages » de /espace).
 // qui : {nom, adresse} — le nom gardé avec la réponse, et l'adresse d'envoi voulue (FONDATEUR ou CONTACT).
-import {json, now, clean, cleanLong, sendMail, salut, expediteur} from './_base.js';
+import {json, now, clean, cleanLong, sendMail, salut, nomComplet, expediteur, tachesDe, siteUrl, limite, JOUR} from './_base.js';
 import {lettre} from './_mail.js';
 
 const DEJA = {erreur: 'deja', detail: 'ce message a déjà été traité. Rechargez la page.'};
@@ -32,4 +32,20 @@ export const dejaRepondu = async (env, p, par) => {
   if (p.statut !== 'nouveau') return json(DEJA, 409);
   await fini(env, p.id, clean(par, 80), 'mail', null);
   return json({ok: true});
+};
+
+/* Un nouveau message : un e-mail à chaque personne de l'équipe qui a la tâche « messages ».
+   Ni le nom ni le texte du visiteur n'y sont écrits : ils se lisent dans l'espace, tant que l'accès est ouvert.
+   Vingt e-mails par jour et par personne au plus, pour garder l'envoi gratuit de Brevo aux codes de connexion. */
+const AVIS_PAR_JOUR = 20;
+export const prevenirEquipe = async env => {
+  const r = await env.DB.prepare('SELECT e.poste, e.taches, c.id, c.prenom, c.nom, c.email, c.langue, c.civilite FROM equipe e JOIN comptes c ON c.id = e.compte_id').all();
+  await Promise.all(r.results.filter(x => x.email && tachesDe(x).includes('messages')).map(async c => {
+    if (await limite(env, 'avis-message', String(c.id), AVIS_PAR_JOUR, JOUR)) return;
+    const en = c.langue === 'en', lien = siteUrl(env) + '/espace/#poste';
+    const m = lettre(env, {en, banniere: false, titre: en ? 'A new message is waiting' : 'Un nouveau message vous attend', salut: salut(nomComplet(c), en, c.civilite), blocs: [
+      en ? 'Someone has just written to SYX Africa from the Contact page. You can read the message and reply from your space, under "My role".' : 'Une personne vient d\u2019écrire à SYX Africa depuis la page Contact. Vous pouvez lire son message et lui répondre depuis votre espace, dans « Mon poste ».',
+      {bouton: [en ? 'Read the message' : 'Lire le message', lien]}]});
+    await sendMail(env, c.email, en ? 'New message on SYX Africa' : 'Nouveau message sur SYX Africa', m.text, m.html).catch(() => {});
+  }));
 };
