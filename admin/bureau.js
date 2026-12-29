@@ -1,4 +1,4 @@
-/* Espace fondateur, « Membres et équipe » > « Rapports et tâches » : ce que l'équipe vous envoie (rapports, cahiers des charges)
+/* Espace fondateur, « Vie de l'équipe » > « Rapports et tâches » : ce que l'équipe vous envoie (rapports, cahiers des charges)
    et ce que vous lui confiez (tâches, cahiers des charges). Chargé par admin/index.html, dont il utilise les outils (MEM, madmin, esc, dd…).
    Les documents sont dessinés par ../espace/document.js, le même moteur que dans l'espace des membres. */
 'use strict';

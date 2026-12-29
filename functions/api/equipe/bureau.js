@@ -23,5 +23,5 @@ export async function onRequestPost({request, env}) {
   const [b, err] = await readBody(request, 6e5); if (err) return err;
   const [me, eq, non] = await entree(request, env); if (non) return non;
   if (await limite(env, 'bureau', String(me.id), 3000, JOUR) || (b.op === 'envoyer' && await limite(env, 'bureau-envoi', String(me.id), 20, JOUR))) return json({erreur: 'trop'}, 429);
-  return actionMembre({env, me, b, poste: (POSTES[eq.poste] || {label: 'Équipe'}).label, prevenir: (sujet, texte) => notify(env, 'propositions', sujet, `${texte}\n\nOuvrir : ${siteUrl(env)}/admin/#membres/bureau`)});
+  return actionMembre({env, me, b, poste: (POSTES[eq.poste] || {label: 'Équipe'}).label, prevenir: (sujet, texte) => notify(env, 'propositions', sujet, `${texte}\n\nOuvrir : ${siteUrl(env)}/admin/#discussions/bureau`)});
 }

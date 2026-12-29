@@ -14,6 +14,6 @@ export async function onRequestPost({request, env}) {
   if (!droits.equipe && !Object.keys(droits.groupes).length) return json({erreur: 'acces'}, 403);
   if (await limite(env, 'fil', String(me.id), 4000, JOUR)) return json({erreur: 'trop'}, 429);
   // Au plus 12 e-mails par jour au fondateur pour les discussions : le reste l'attend dans son espace
-  const prevenir = async (sujet, texte, h) => { if (!await limite(env, 'fil-mail', 'fondateur', 12, JOUR)) await notify(env, 'propositions', sujet, `${texte}\n\nOuvrir : ${siteUrl(env)}/admin/#membres/${h}`); };
+  const prevenir = async (sujet, texte, h) => { if (!await limite(env, 'fil-mail', 'fondateur', 12, JOUR)) await notify(env, 'propositions', sujet, `${texte}\n\nOuvrir : ${siteUrl(env)}/admin/#discussions/${h}`); };
   return actionFil({env, moi: me, droits, b, prevenir});
 }

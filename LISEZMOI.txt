@@ -240,13 +240,13 @@ Sécurité : règles à garder
 
 ESPACE DE TRAVAIL DE L'ÉQUIPE (/espace, rubriques Tâches, Notes, Rapports, Cahier des charges)
 Ouvert à toute personne qui a un poste ou des tâches. Le code : espace/bureau.js et bureau.css (écrans), espace/document.js (couverture, PDF, Word),
-functions/api/equipe/bureau.js et _bureau.js (enregistrement), admin/bureau.js (« Membres et équipe » > « Rapports et tâches »).
+functions/api/equipe/bureau.js et _bureau.js (enregistrement), admin/bureau.js (« Vie de l'équipe » > « Rapports et tâches »).
 Vous y lisez les rapports et les cahiers des charges envoyés, et vous confiez des tâches. Les notes, les brouillons et les tâches personnelles n'y sont pas montrés.
 Tout est dans la table « bureau », comprise dans la sauvegarde. Les polices du PDF (lib/archivo-titre.ttf, inter-texte.ttf, inter-gras.ttf) sont Archivo et Inter, licence SIL Open Font 1.1.
 
 VIE DE L'ÉQUIPE ET DES AMBASSADEURS (/espace, rubriques Discussions, Objectifs, Calendrier, Annuaire et documents)
 Deux groupes séparés : l'équipe (toute personne qui a un poste) et les ambassadeurs acceptés, avec leur coordinateur. Aucun des deux ne voit l'autre.
-Vous gérez tout dans /admin › Membres et équipe › « Discussions » et « Vie de l'équipe » : annonces, retrait d'une publication, invitations, animation confiée à une personne.
+Vous gérez tout dans /admin › Vie de l'équipe : annonces, retrait d'une publication, invitations, animation confiée à une personne.
 Le code : espace/commun.js et commun.css (les mêmes écrans pour l'équipe et pour vous), functions/api/equipe/fil.js et _fil.js (enregistrement et droits), admin/equipe.js.
 Une annonce part aussi par e-mail si vous le cochez, à 40 personnes au plus (MAX_MAILS dans _fil.js), pour ne pas dépasser le nombre d'e-mails par jour.
 Modifier le texte de l'engagement demande à chaque membre de l'accepter de nouveau.
