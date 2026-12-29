@@ -629,6 +629,7 @@ html.dark .hero{background:linear-gradient(135deg,#142037,#0f1520)}
 html.dark .nav a.on{background:#18243d}
 </style>
 <script src="../vert.js"></script>
+<script src="../compteurs.js"></script>
 <script src="../espace/attestation-equipe.js" defer></script>
 <script src="consultants.js" defer></script>
 <script src="../espace/document.js" defer></script>
@@ -1015,7 +1016,7 @@ entete();
 
 /* Chargement des contenus publiés */
 const FILES = ['bourses', 'offres', 'agriculture', 'concours', 'evenements', 'formations', 'ecoles', 'emplois', 'employeurs', 'actualites',
-  'actualites-brouillons', 'citations', 'gagnants', 'temoignages', 'lexique-actualites', 'ia-actualites', 'ambassadeurs', 'site', 'filieres', 'sponsors', 'premium'];
+  'actualites-brouillons', 'citations', 'gagnants', 'temoignages', 'lexique-actualites', 'ia-actualites', 'ambassadeurs', 'site', 'filieres', 'sponsors', 'premium', 'ecoles-liste', 'ecoles-fiches', 'masques'];
 let CONTENUS = {}; // dernière lecture réussie, gardée si une relecture échoue (connexion coupée à minuit, par exemple)
 const lireContenus = () => Promise.all(FILES.map(f => fetch(`../data/${f}.json`, {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).catch(() => null)))
   .then(rs => { const D = {}; FILES.forEach((f, i) => D[f] = rs[i] || CONTENUS[f] || null); CONTENUS = D; render(D); });
@@ -1055,11 +1056,10 @@ function render(D) {
 
   const B = L(D, 'bourses'), O = L(D, 'offres'), A = L(D, 'agriculture'), N = L(D, 'actualites'), E = L(D, 'ecoles');
   const isOpenOffer = x => x.en_continu || (parse(x.date_limite) ? days(parse(x.date_limite)) >= 0 : true);
-  const bOpen = B.filter(x => !x.cloturee);
-  const oOpen = O.filter(isOpenOffer);
-  const aOpen = A.filter(isOpenOffer);
   const news30 = N.filter(x => { const d = parse(x.date_iso); return d && days(d) >= -30; });
-  const countries = new Set(E.map(x => x.pays).filter(p => p && p !== 'XX'));
+  /* Les nombres affichés viennent de compteurs.js, comme ceux du site : ce que voit un visiteur, sans les doublons ni les fiches mises de côté.
+     B, O, A et E, plus haut, gardent tout : ils servent aux listes « à vérifier ». */
+  const V = SYX_COMPTE.listes(D, todayIso), countries = SYX_COMPTE.paysDe(V.ecoles);
 
   /* Dernière mise à jour */
   const lastNews = N.map(x => parse(x.date_iso)).filter(Boolean).sort((a, b) => b - a)[0];
@@ -1114,7 +1114,6 @@ function render(D) {
   add('info', 'Fiches sans lien officiel', 'Les visiteurs ne peuvent pas vérifier ni postuler depuis ces fiches.', noLink.map(([t, c]) => [t, c, edit(c)]));
   if (!L(D, 'temoignages').length) add('info', 'Aucun témoignage publié', 'Un ou deux témoignages réels rassurent beaucoup les nouveaux visiteurs.', [['Ajouter un témoignage', 'avec l\'accord de la personne', edit('temoignages')]]);
   if (!L(D, 'gagnants').length) add('info', 'Aucune lettre ou CV gagnant', 'La rubrique est vide pour le moment.', [['Ajouter un document', 'anonymisé, avec accord écrit', edit('gagnants')]]);
-  if (D['ia-actualites'] && !D['ia-actualites'].actif) add('info', 'L\'IA des actualités est en pause', `${(D['ia-actualites'].flux || []).length} sources sont prêtes. Activez-la pour recevoir chaque matin des propositions d'actualités à valider.`, [['Réglages de l\'IA des actualités', 'désactivée', edit('ia_actualites', 'ia')]]);
 
   const sevOrder = {bad: 0, warn: 1, info: 2};
   const live = C.filter(c => c.items.length).sort((a, b) => sevOrder[a.sev] - sevOrder[b.sev]);
@@ -1135,13 +1134,13 @@ function render(D) {
 
   /* Indicateurs */
   const K = [
-    ['i-grad', bOpen.length, 'Bourses ouvertes', `sur ${nf(B.length)} bourses référencées`, edit('bourses')],
-    ['i-brief', oOpen.length, 'Offres en cours', `stages, emplois, jeunes diplômés`, edit('offres')],
-    ['i-school', E.length, 'Écoles et universités', `dans ${countries.size} pays`, edit('ecoles')],
+    ['i-grad', V.suivies.length, 'Bourses suivies', `non clôturées, sur ${nf(V.bourses.length)} référencées`, edit('bourses')],
+    ['i-brief', V.offresOuvertes.length, 'Offres en cours', `stages, emplois, jeunes diplômés`, edit('offres')],
+    ['i-school', V.ecoles.length, 'Écoles et universités', `dans ${countries.size} pays`, edit('ecoles')],
     ['i-news', news30.length, 'Actualités du mois', `${nf(N.length)} publiées au total`, edit('actualites')],
-    ['i-book', L(D, 'formations').length, 'Formations gratuites', 'certificats et cours en ligne', edit('formations')],
-    ['i-leaf', aOpen.length, 'Opportunités agricoles', `sur ${A.length} vérifiées`, edit('agriculture')],
-    ['i-users', L(D, 'employeurs').length, 'Employeurs', `et ${L(D, 'emplois').length} sites d'emploi`, edit('employeurs')],
+    ['i-book', V.formations.length, 'Formations gratuites', 'certificats et cours en ligne', edit('formations')],
+    ['i-leaf', V.agricultureOuverte.length, 'Opportunités agricoles', `ouvertes, sur ${V.agriculture.length} vérifiées`, edit('agriculture')],
+    ['i-users', V.employeurs.length, 'Employeurs', `et ${V.emplois.length} sites d'emploi`, edit('employeurs')],
     ['i-globe', (D.filieres && D.filieres.filieres || []).length, 'Filières d\'orientation', `${L(D, 'citations').length} citations du jour`, '../#filieres']
   ];
   $('#kpis').innerHTML = K.map(([ic, n, l, s, u]) => `<a class="card kpi" href="${u}"><span class="ic">${ico(ic)}</span><b>${nf(n)}</b><span class="l">${l}</span><span class="s">${s}</span></a>`).join('');
@@ -1149,21 +1148,21 @@ function render(D) {
   /* Contenus */
   const G = [
     ['Opportunités', [
-      ['bourses', 'Bourses', 'i-grad', B.length, 'Ajouter, modifier ou clôturer une bourse.'],
-      ['offres', 'Offres datées', 'i-brief', O.length, 'Stages, jeunes diplômés et emplois avec date limite.'],
-      ['concours', 'Concours et prix', 'i-trophy', L(D, 'concours').length, 'Concours d\'entrepreneuriat et prix.'],
-      ['agriculture', 'Agriculture', 'i-leaf', A.length, 'Opportunités agricoles vérifiées.'],
+      ['bourses', 'Bourses', 'i-grad', V.bourses.length, 'Ajouter, modifier ou clôturer une bourse.'],
+      ['offres', 'Offres datées', 'i-brief', V.offres.length, 'Stages, jeunes diplômés et emplois avec date limite.'],
+      ['concours', 'Concours et prix', 'i-trophy', V.concours.length, 'Concours d\'entrepreneuriat et prix.'],
+      ['agriculture', 'Agriculture', 'i-leaf', V.agriculture.length, 'Opportunités agricoles vérifiées.'],
       ['evenements', 'Journées et portes ouvertes', 'i-cal', L(D, 'evenements').length, 'Journées internationales et nationales, portes ouvertes des écoles et des organisations.'],
-      ['formations', 'Formations gratuites', 'i-book', L(D, 'formations').length, 'Cours en ligne et certificats.']]],
+      ['formations', 'Formations gratuites', 'i-book', V.formations.length, 'Cours en ligne et certificats.']]],
     ['Orientation et emploi', [
-      ['ecoles', 'Écoles et universités', 'i-school', E.length, `Annuaire de ${countries.size} pays.`],
-      ['employeurs', 'Annuaire des employeurs', 'i-users', L(D, 'employeurs').length, 'Entreprises et organismes qui recrutent.'],
-      ['emplois', 'Sites de stages et d\'emploi', 'i-globe', L(D, 'emplois').length, 'Agences et plateformes de recherche d\'emploi.']]],
+      ['ecoles', 'Écoles et universités', 'i-school', V.ecoles.length, `Annuaire de ${countries.size} pays : ${plural(E.length, 'fiche détaillée', 'fiches détaillées')}, à modifier ici, et ${plural(V.ecoles.length - E.length, 'école', 'écoles')} en version courte (listes officielles des ministères).`],
+      ['employeurs', 'Annuaire des employeurs', 'i-users', V.employeurs.length, 'Entreprises et organismes qui recrutent.'],
+      ['emplois', 'Sites de stages et d\'emploi', 'i-globe', V.emplois.length, 'Agences et plateformes de recherche d\'emploi.']]],
     ['Actualités', [
       ['actualites', 'Actualités publiées', 'i-news', N.length, 'Les nouvelles affichées sur le site.'],
       ['actualites_brouillons', 'Actualités à valider', 'i-msg', drafts.length, 'Propositions en attente de votre accord.'],
       ['lexique_actualites', 'Lexique de l\'actualité', 'i-book', L(D, 'lexique-actualites').length, 'Mots expliqués dans les articles.'],
-      ['ia_actualites', 'IA des actualités', 'i-gear', (D['ia-actualites'] && D['ia-actualites'].flux || []).length, 'Sources suivies et réglages.', 'ia']]],
+      ['ia_actualites', 'IA des actualités', 'i-gear', (D['ia-actualites'] && D['ia-actualites'].flux || []).length, 'Sources et réglages préparés. Aucun programme ne les utilise encore : les activer ne lance rien.', 'ia']]],
     ['Communauté et site', [
       ['citations', 'Citations du jour', 'i-quote', L(D, 'citations').length, 'Une citation différente chaque jour.'],
       ['temoignages', 'Témoignages', 'i-msg', L(D, 'temoignages').length, 'Témoignages réels, avec accord.'],
@@ -1178,15 +1177,15 @@ function render(D) {
 
   /* Répartition : une seule série par graphique, une seule couleur */
   const tally = (arr, key) => { const m = new Map(); arr.forEach(x => [].concat(key(x)).forEach(k => k && m.set(k, (m.get(k) || 0) + 1))); return [...m].sort((a, b) => b[1] - a[1]); };
-  const eByC = tally(E, x => x.pays).map(([c, n]) => [country(c), n]);
+  const eByC = tally(V.ecoles.filter(x => x.pays !== 'XX'), x => x.pays).map(([c, n]) => [country(c), n]);
   const RUB = {eco: 'Économie', finance: 'Finance et actuariat', sante: 'Santé', tech: 'Technologie', sciences: 'Sciences', educ: 'Éducation', entrep: 'Entrepreneuriat', env: 'Environnement et énergie', agri: 'Agriculture', culture: 'Culture et sport', arnaques: 'Arnaques', concours: 'Concours', resultats: 'Résultats', bourses: 'Bourses', emplois: 'Emplois'};
   $('#charts').innerHTML =
     chart('Écoles par pays', `Les 10 pays les mieux couverts sur ${countries.size}. Les moins couverts : ${eByC.slice(-3).map(x => esc(x[0])).join(', ')}.`, eByC.slice(0, 10), ['école', 'écoles']) +
-    chart('Bourses par niveau', `Une bourse peut viser plusieurs niveaux.`, tally(B, x => x.niveaux), ['bourse', 'bourses']) +
-    chart('Offres par type', `${oOpen.length} offres encore ouvertes sur ${O.length}.`, tally(O, x => ({stage: 'Stages', emploi: 'Emplois', jeunes: 'Jeunes diplômés'}[x.type] || x.type)), ['offre', 'offres']) +
-    chart('Offres par pays', 'Pays cités dans les offres (une offre peut en viser plusieurs).', tally(O, x => x.pays || []).slice(0, 8).map(([c, n]) => [country(c), n]), ['offre', 'offres']) +
+    chart('Bourses par niveau', `Une bourse peut viser plusieurs niveaux.`, tally(V.bourses, x => x.niveaux), ['bourse', 'bourses']) +
+    chart('Offres par type', `${V.offresOuvertes.length} offres encore ouvertes sur ${V.offres.length}.`, tally(V.offres, x => ({stage: 'Stages', emploi: 'Emplois', jeunes: 'Jeunes diplômés'}[x.type] || x.type)), ['offre', 'offres']) +
+    chart('Offres par pays', 'Pays cités dans les offres (une offre peut en viser plusieurs).', tally(V.offres, x => x.pays || []).slice(0, 8).map(([c, n]) => [country(c), n]), ['offre', 'offres']) +
     chart('Actualités par rubrique', `${news30.length} publiées ces 30 derniers jours.`, tally(N, x => RUB[x.rubrique] || x.rubrique), ['actualité', 'actualités']) +
-    chart('Bourses par financement', 'Complet, partiel ou variable selon le programme.', tally(B, x => ({c: 'Complet', p: 'Partiel', v: 'Variable'}[x.financement] || 'Non précisé')), ['bourse', 'bourses']);
+    chart('Bourses par financement', 'Complet, partiel ou variable selon le programme.', tally(V.bourses, x => ({c: 'Complet', p: 'Partiel', v: 'Variable'}[x.financement] || 'Non précisé')), ['bourse', 'bourses']);
 
   /* Ambassadeurs */
   const AM = D.ambassadeurs || {};
@@ -2159,15 +2158,16 @@ const eSi = Q => { const v = Q.si && Q.si.q2; if (!v) return Q.sauf && Q.sauf.q3
 const ePays = v => v ? eLab(eQs().find(z => z.id === 'q1'), v) : '';
 const ENQ_MSG = 'Bonjour ! Merci d\'avoir répondu à l\'enquête SYX Africa. Comme promis, voici le lien du site : bourses, écoles, emplois et test d\'orientation pour les jeunes d\'Afrique. ' + location.origin + '/';
 const waNum = n => String(n || '').replace(/[^\d]/g, '');
-/* Écoles citées par les étudiants, rapprochées de l'annuaire du site (data/ecoles.json) */
+/* Écoles citées par les étudiants, rapprochées de tout l'annuaire du site (compteurs.js) */
 let ANNU = null;
 const enorm = v => String(v || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 const ESTOP = new Set(['de', 'du', 'des', 'la', 'le', 'les', 'et', 'd', 'l', 'of', 'the', 'and', 'universite', 'university', 'ecole', 'institut', 'institute', 'school', 'superieur', 'superieure', 'nationale', 'national']);
 function enqAnnuaire() {
   if (ANNU) return;
   ANNU = [];
-  fetch('../data/ecoles.json', {cache: 'no-cache'}).then(r => r.json()).then(j => {
-    ANNU = (j.liste || []).map(e => { const n = enorm(e.nom_fr) + ' ' + enorm(e.nom_en); return {n, sigle: enorm(String(e.nom_fr || '').split(/[,(]/)[0]), mots: new Set(n.split(' ').filter(w => w.length > 2 && !ESTOP.has(w)))}; });
+  const F = ['ecoles', 'ecoles-liste', 'ecoles-fiches'];
+  Promise.all(F.map(f => fetch(`../data/${f}.json`, {cache: 'no-cache'}).then(r => r.json()))).then(rs => {
+    ANNU = SYX_COMPTE.listes(Object.fromEntries(F.map((f, i) => [f, rs[i]])), todayIso).ecoles.map(e => { const n = enorm(e.nom_fr) + ' ' + enorm(e.nom_en); return {n, sigle: enorm(String(e.nom_fr || '').split(/[,(]/)[0]), mots: new Set(n.split(' ').filter(w => w.length > 2 && !ESTOP.has(w)))}; });
     if (ENQ) drawEnq();
   }).catch(() => {});
 }
