@@ -13,10 +13,11 @@
 //  signalement   clore un signalement d'offre (traité : l'offre a été corrigée ou retirée ; classé : sans suite)
 //  avis_site     publier l'avis d'un visiteur dans les témoignages (seulement avec son accord), le garder sans le publier, ou l'effacer
 //  participation accepter ou refuser un mentor, publier un témoignage, publier la fiche envoyée par une école, classer une opportunité proposée, ou effacer l'envoi
+//                répondre par e-mail à un message de la page Contact (envoyé avec l'adresse du site)
 //  supprimer     supprimer définitivement un ou plusieurs comptes (membre, organisation, ambassadeur) et tout ce qui s'y rattache
 
 import {ensureOrg} from '../organisation/_org.js';
-import {json, ensure, adminCheck, readBody, now, clean, randCode, sendMail, rubriques, CORRECTIONS, canPublish, publishChange, applyProposal, logJ, POSTES, siteUrl, salut, nomComplet, cleanLong, cleanItem, missingFields, effacerTraces, ficheEcole, MAX_CONSULTANTS} from '../_base.js';
+import {json, ensure, adminCheck, readBody, now, clean, randCode, sendMail, rubriques, CORRECTIONS, canPublish, publishChange, applyProposal, logJ, POSTES, siteUrl, salut, nomComplet, cleanLong, CONTACT, cleanItem, missingFields, effacerTraces, ficheEcole, MAX_CONSULTANTS} from '../_base.js';
 import {lettre} from '../_mail.js';
 import {actionFondateur} from '../equipe/_consultant.js';
 import {bureauFondateur} from '../equipe/_bureau.js';
@@ -361,6 +362,17 @@ export async function onRequestPost({request, env}) {
         return json({ok: true});
       }
       if (p.statut !== 'nouveau') return json({erreur: 'introuvable'}, 404);
+      if (p.type === 'message' && b.decision === 'repondre') {
+        const reponse = cleanLong(b.reponse, 5000), en = p.langue === 'en', sujet = en ? 'Your message to SYX Africa' : 'Votre message à SYX Africa';
+        if (!reponse) return json({erreur: 'champs', detail: 'écrivez d\'abord votre réponse'}, 400);
+        if (!p.email) return json({erreur: 'contact', detail: 'cette personne n\'a pas laissé d\'e-mail'}, 400);
+        const m = lettre(env, {en, titre: en ? 'Our reply to your message' : 'Notre réponse à votre message', salut: salut(d.nom, en), blocs: [reponse, {petit: `${en ? 'Your message:' : 'Votre message :'}\n${d.message}`}], banniere: false});
+        // Le message n'est marqué « répondu » que si l'e-mail est vraiment parti
+        const parti = await sendMail(env, p.email, sujet, m.text, m.html, CONTACT).catch(() => false);
+        if (!parti) return json({erreur: 'mail', detail: 'l\'e-mail n\'est pas parti. Votre texte est toujours là : réessayez dans un moment.'}, 502);
+        await statut('repondu', reponse); await J('Message répondu', nom);
+        return json({ok: true});
+      }
       if (p.type === 'mentor' && (b.decision === 'accepter' || b.decision === 'refuser')) {
         const oui = b.decision === 'accepter';
         // Des mineurs utilisent le site : pas d'accord sans vérification déclarée de l'identité et du parcours

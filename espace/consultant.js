@@ -25,7 +25,7 @@ const cVide = s => `<div class="card pad empty">${s}</div>`;
 const cRep = x => x.reponse ? `<div class="sub"><b class="sm">${t('Réponse du fondateur', 'Founder’s reply')}</b>${cPara(x.reponse)}</div>` : '';
 
 const cErr = j => ({lien: t('Le lien doit commencer par https://', 'The link must start with https://'), texte: t('Écrivez quelques mots de plus.', 'Please write a few more words.')})[j.erreur] || errText(j);
-const cEnvoi = async body => { const r = await api('equipe/consultant', body); if (r.s !== 200) { alert(cErr(r.j)); return false; } await redraw(); return true; };
+const cEnvoi = async body => { const r = await api('equipe/consultant', body); if (r.s !== 200) { alert(cErr(r.j)); return false; } if (body.op !== 'livrables') fait(); await redraw(); return true; };
 
 /* Une fenêtre de saisie commune. champs : [nom, libellé, genre, {opts, aide, requis, max}] */
 function cSaisie(titre, champs, val, envoyer, bouton) {
@@ -41,7 +41,7 @@ function cSaisie(titre, champs, val, envoyer, bouton) {
   d.querySelector('form').onsubmit = async e => { e.preventDefault(); const b = d.querySelector('.btn.gold'); b.disabled = true;
     const r = await api('equipe/consultant', envoyer(Object.fromEntries(new FormData(e.target)))); b.disabled = false;
     if (r.s !== 200) return say(d.querySelector('.msg'), 'bad', cErr(r.j));
-    d.close(); redraw(); };
+    fait(); d.close(); redraw(); };
 }
 const cChoixMission = () => [['', t('Aucune en particulier', 'None in particular')]].concat(cEl('mission').filter(x => x.statut !== 'annulee').map(x => [x.id, x.donnees.titre]));
 const cId = x => x ? {id: x.id} : {};

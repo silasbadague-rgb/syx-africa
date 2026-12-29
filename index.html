@@ -16,6 +16,7 @@
 <meta property="og:image" content="https://syxafrica.com/img/partage.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <script src="jeunes.js" defer></script>
 <script src="entreprises.js" defer></script>
+<script src="vert.js" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script>(function(){var l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@85..90,700..800&display=swap";document.head.appendChild(l)})()</script><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@85..90,700..800&display=swap"></noscript>
 <style>
@@ -2959,8 +2960,8 @@ body.lite .mos svg>*{animation:none!important}
  <div class="w sec page">
   <aside class="prose">
    <h4><span class="fr">Ce que nous faisons ensuite</span><span class="en">What we do next</span></h4>
-   <ol class="fr"><li>Nous lisons chaque signalement.</li><li>Nous ouvrons la page officielle de l'organisme pour comparer.</li><li>Nous corrigeons, marquons comme expirée ou retirons la fiche, et la correction apparaît dans <a href="#resultats">Nos résultats</a>.</li><li>Si vous laissez votre e-mail, nous vous répondons pour vous dire ce qui a été fait.</li></ol>
-   <ol class="en"><li>We read every report.</li><li>We open the organisation's official page to compare.</li><li>We correct, mark as expired or remove the listing, and the correction appears in <a href="#resultats">Our results</a>.</li><li>If you leave your email, we reply to tell you what was done.</li></ol>
+   <ol class="fr"><li>Nous lisons chaque signalement.</li><li>Nous ouvrons la page officielle de l'organisme pour comparer.</li><li>Nous corrigeons, marquons comme expirée ou retirons la fiche, et la correction apparaît dans <a href="#resultats">Nos résultats</a>.</li></ol>
+   <ol class="en"><li>We read every report.</li><li>We open the organisation's official page to compare.</li><li>We correct, mark as expired or remove the listing, and the correction appears in <a href="#resultats">Our results</a>.</li></ol>
    <p class="note sm warn"><span class="fr">Si quelqu'un vous a déjà demandé de l'argent, ne payez rien et gardez les preuves (captures, numéros).</span><span class="en">If someone has already asked you for money, pay nothing and keep the evidence (screenshots, numbers).</span></p>
   </aside>
   <form class="pf alf" data-k="sig">
@@ -2973,7 +2974,7 @@ body.lite .mos svg>*{animation:none!important}
    <label><span class="fr">Quelle fiche ou quelle annonce ?</span><span class="en">Which listing or announcement?</span><input class="si" name="fiche" required></label>
    <label><span class="fr">Lien concerné (facultatif)</span><span class="en">Related link (optional)</span><input class="si" name="lien" type="url"></label>
    <label><span class="fr">Ce qui ne va pas</span><span class="en">What is wrong</span><textarea class="si" name="details" rows="5" required></textarea></label>
-   <label><span class="fr">Votre e-mail, pour recevoir une réponse (facultatif)</span><span class="en">Your email, to get a reply (optional)</span><input class="si" name="email" type="email"></label>
+   <label><span class="fr">Votre e-mail, si nous avons une question (facultatif)</span><span class="en">Your email, in case we have a question (optional)</span><input class="si" name="email" type="email"></label>
    <button class="btn" type="submit"><span class="fr">Envoyer le signalement</span><span class="en">Send the report</span></button>
    <div class="pf-out" aria-live="polite"></div>
   </form>
@@ -3530,7 +3531,7 @@ body.lite .mos svg>*{animation:none!important}
    <button type="submit"><span class="fr">Envoyer la demande</span><span class="en">Send the request</span></button><div class="muted pf-out" role="status"></div></form>
   <div class="prose">
    <h2 style="margin-top:0"><span class="fr">Ce qui se passe ensuite</span><span class="en">What happens next</span></h2>
-   <ol class="steps2"><li><span class="fr">Nous vous répondons sous 3 jours ouvrés avec une proposition adaptée.</span><span class="en">We reply within 3 working days with a tailored proposal.</span></li><li><span class="fr">Nous vérifions votre organisation, comme pour chaque offre du site.</span><span class="en">We check your organisation, as we do for every offer on the site.</span></li><li><span class="fr">Vous envoyez votre logo et votre lien, et votre visibilité commence le jour même.</span><span class="en">You send your logo and link, and your visibility starts the same day.</span></li><li><span class="fr">Chaque mois, vous recevez le nombre de vues et de clics.</span><span class="en">Each month, you receive the number of views and clicks.</span></li></ol>
+   <ol class="steps2"><li><span class="fr">Nous vérifions votre organisation, comme pour chaque offre du site.</span><span class="en">We check your organisation, as we do for every offer on the site.</span></li><li><span class="fr">Vous envoyez votre logo et votre lien, et votre visibilité commence le jour même.</span><span class="en">You send your logo and link, and your visibility starts the same day.</span></li><li><span class="fr">Chaque mois, vous recevez le nombre de vues et de clics.</span><span class="en">Each month, you receive the number of views and clicks.</span></li></ol>
    <div class="note"><span class="fr">Vous préférez soutenir directement des jeunes ? La formule Premium solidaire finance des abonnements <a href="#premium">Premium</a> pour ceux qui ne peuvent pas payer.</span><span class="en">Prefer to support young people directly? Sponsored Premium funds <a href="#premium">Premium</a> subscriptions for those who cannot pay.</span></div>
   </div>
  </div>
@@ -4152,10 +4153,11 @@ const mapEcole = x => {
 };
 ECOLES.length = 0;
 /* Écoles : chargées à part (data/ecoles.json une fois hébergé, sinon data/ecoles-data.js), pour alléger la page. */
-/* Nombres affichés pendant le chargement, avant l'arrivée des listes à jour. Le navigateur garde ensuite les derniers nombres vus. */
-let CPT = {suivies: 119, bourses: 135, ecoles: 2339, concours: 140}, dataOk = false;
+/* Nombres affichés pendant le chargement, avant l'arrivée des listes à jour : aucun n'est écrit ici, data/compte.json les donne tout de suite
+   (« … » en attendant). Le navigateur garde ensuite les derniers nombres vus. */
+let CPT = {suivies: '…', bourses: '…', ecoles: '…', concours: '…'}, dataOk = false;
 try { const c = JSON.parse(localStorage.getItem('syx-compte') || 'null'); if (c && Date.now() - c.le < 2592e5) CPT = Object.assign(CPT, c.n); } catch (e) {}
-/* Nombre d'écoles : compté par le site dans les fichiers publiés (functions/data/compte.json.js), sans attendre tout l'annuaire. */
+/* Nombres comptés par le site dans les fichiers publiés (functions/data/compte.json.js), sans attendre les listes ni tout l'annuaire. */
 let ECOLES_N = CPT.ecoles;
 const MINI = [], nbEcoles = () => ECOLES.length ? ECOLES.length + MINI.length : ECOLES_N;
 const mapMini = (c, d, [n, s, v, t, doms]) => { const nom = n + (s && s !== n ? ' (' + s + ')' : ''), lieu = (x, i) => (x ? x + ', ' : '') + paysName(c)[i], ve = v.replace(/^Région (?:du |de la |de l'|des )(.+) \(chef-lieu (.+)\)$/, '$1 region (main town $2)'); return {mini: 1, n: [nom, nom], l: [lieu(v, 0), lieu(ve, 1)], t: d.t, u: t === 'g' && d.g || d.u, pays: c, type: 'prive', doms, adm: ['dossier'], ville: v, vs: v ? v.split(', ') : [], ti: d.titre, le: d.le, f: {}}; };
@@ -4168,8 +4170,8 @@ const sansPiege = x => typeof x === 'string' ? (/^[\s\u0000-\u001f]*(javascript|
 const isHosted = () => /^https?:$/.test(location.protocol) && !window.claude && window.top === window && typeof fetch === 'function';
 const afterEcoles = () => { try { mkSECTIONS(); mkDATA(); mkALL(); } catch (e) {} try { render(); } catch (e) {} try { route(false); } catch (e) {} };
 const compteEcoles = () => fetch('data/compte.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).then(j => {
-  const n = j && j.ecoles; if (!Number.isInteger(n) || n < 1 || ecState === 2 || n === ECOLES_N) return;
-  ECOLES_N = CPT.ecoles = n; gardeCompte(); mkSECTIONS(); render();
+  const n = Object.keys(CPT).filter(k => j && Number.isInteger(j[k]) && j[k] > 0 && j[k] !== CPT[k] && !(k === 'ecoles' ? ecState === 2 : dataOk)); if (!n.length) return;
+  n.forEach(k => CPT[k] = j[k]); ECOLES_N = CPT.ecoles; gardeCompte(); mkSECTIONS(); render();
 }).catch(() => {});
 const needEcoles = () => {
   if (ecState === 1 || ecState === 2) return; ecState = 1; clearTimeout(ecTimer);
@@ -5835,11 +5837,13 @@ const sendMail = (subject, body, out, extra = '') => {
   const gm = `https://mail.google.com/mail/?view=cm&fs=1&to=${MAILTO}&su=${su}&body=${bo}`;
   out.innerHTML = `<div class="mailbox"><p><b>${en ? 'Your message is ready.' : 'Votre message est prêt.'}</b> ${en ? 'Choose how to send it.' : 'Choisissez comment l’envoyer.'}${extra}</p><p class="mb-btns"><a class="btn" href="${esc(gm)}" target="_blank" rel="noopener">${en ? 'Send with Gmail' : 'Envoyer avec Gmail'}</a><a class="btn ghost" href="${esc(mt)}" target="_blank" rel="noopener">${en ? 'Open my email app' : 'Ouvrir ma messagerie'}</a></p><p class="sm">${en ? 'Neither works? Copy the message and send it from your own mailbox to' : 'Aucun ne marche ? Copiez le message et envoyez-le depuis votre boîte mail à'} <b>${MAILTO}</b>.</p><p class="mb-btns"><button type="button" class="btn ghost cpy" data-t="${esc(subject + '\n\n' + body)}">${en ? 'Copy the message' : 'Copier le message'}</button><button type="button" class="btn ghost cpy" data-t="${MAILTO}">${en ? 'Copy the address' : 'Copier l’adresse'}</button></p></div>`;
 };
+// Envoi réussi : le bouton passe au vert (vert.js)
+const auVert = b => { if (window.SYXVert) SYXVert.bouton(b); setTimeout(() => { const m = b.form && b.form.querySelector('.syx-ok'); if (m) m.scrollIntoView({block: 'nearest', behavior: 'smooth'}); }, 50); };
 document.querySelectorAll('.pf').forEach(f => f.addEventListener('submit', e => {
   e.preventDefault();
   const k = f.dataset.k, sub = {op: ['Opportunité proposée', 'Suggested opportunity'], tem: ['Témoignage', 'Success story'], men: ['Proposition de mentorat', 'Mentoring offer'], rec: ['Offre proposée par une organisation', 'Offer submitted by an organisation'], sig: ['Signalement', 'Report'], gag: ['Lettre ou CV gagnant à publier', 'Winning letter or CV to publish'], amb: ['Candidature ambassadeur', 'Ambassador application'], spo: ['Demande de sponsoring', 'Sponsorship request']}[k];
   const body = [...new FormData(f).entries()].filter(([a, v]) => !['men', 'op'].includes(k) || (a !== 'contact' && a !== 'indicatif' && v)).map(([a, v]) => ['men', 'op'].includes(k) && a === 'numero' ? `telephone: ${f.elements.indicatif.value} ${v}` : `${a}: ${v}`).join('\n');
-  const en = lang === 'en', extra = k === 'gag' ? (en ? ' Before sending, attach your letter or CV and the proof of your success (admission or award letter) to the email. We reply within a week and publish nothing without your final approval.' : ' Avant d’envoyer, joignez à l’e-mail votre lettre ou votre CV et la preuve de votre réussite (lettre d’admission ou d’attribution). Nous répondons dans la semaine et ne publions rien sans votre accord final.') : k === 'sig' ? (en ? ' We read every report within a week. If the problem is confirmed, the sheet is corrected or removed and the correction is listed on the Our results page. We reply to you by email if you left an address.' : ' Nous lisons chaque signalement dans la semaine. Si le problème est confirmé, la fiche est corrigée ou retirée, et la correction est listée sur la page Nos résultats. Nous vous répondons par e-mail si vous avez laissé une adresse.') : '';
+  const en = lang === 'en', extra = k === 'gag' ? (en ? ' Before sending, attach your letter or CV and the proof of your success (admission or award letter) to the email. We publish nothing without your final approval.' : ' Avant d’envoyer, joignez à l’e-mail votre lettre ou votre CV et la preuve de votre réussite (lettre d’admission ou d’attribution). Nous ne publions rien sans votre accord final.') : k === 'sig' ? (en ? ' If the problem is confirmed, the sheet is corrected or removed and the correction is listed on the Our results page.' : ' Si le problème est confirmé, la fiche est corrigée ou retirée, et la correction est listée sur la page Nos résultats.') : '';
   const out = f.querySelector('.pf-out'), parMail = () => sendMail(NOM + ', ' + T(sub), body, out, extra), type = {op: 'opportunite', tem: 'temoignage', men: 'mentor'}[k];
   if (type === 'mentor' && ['langues', 'aide'].some(n => !f.querySelector(`[name=${n}]:checked`))) { out.textContent = en ? 'Tick at least one language and one type of help.' : 'Cochez au moins une langue et un type d’aide.'; return; }
   if (!type || !isHosted()) return parMail();
@@ -5848,7 +5852,7 @@ document.querySelectorAll('.pf').forEach(f => f.addEventListener('submit', e => 
   new FormData(f).forEach((v, a) => { if (a === 'langues' || a === 'aide') (d[a] = d[a] || []).push(v); else d[a] = v; });
   btn.disabled = true; out.textContent = en ? 'Sending…' : 'Envoi en cours…';
   fetch('api/participer', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify(d)}).then(async r => {
-    if (r.ok) { f.reset(); f.querySelectorAll('[name=contact]:checked').forEach(x => x.dispatchEvent(new Event('change'))); out.innerHTML = `<p class="syx-ok">${{opportunite: en ? 'Thank you. We check the official source before adding it to the site.' : 'Merci. Nous vérifions la source officielle avant de l’ajouter au site.', temoignage: en ? 'Thank you, your story has been received. We will write to you to check it before publishing.' : 'Merci, votre témoignage est bien reçu. Nous vous écrirons pour le vérifier avant de le publier.', mentor: en ? 'Thank you, your application has been received. We will study it, then contact you with the details you gave.' : 'Merci, votre candidature est bien reçue. Nous l’étudions, puis nous vous contactons avec les coordonnées indiquées.'}[type]}</p>`; }
+    if (r.ok) { f.reset(); auVert(btn); f.querySelectorAll('[name=contact]:checked').forEach(x => x.dispatchEvent(new Event('change'))); out.innerHTML = `<p class="syx-ok">${{opportunite: en ? 'Opportunity sent. Thank you.' : 'Opportunité envoyée. Merci.', temoignage: en ? 'Story sent. Thank you.' : 'Témoignage envoyé. Merci.', mentor: en ? 'Application sent. Thank you.' : 'Candidature envoyée. Merci.'}[type]}</p>`; }
     else if (r.status === 429) out.textContent = en ? 'Too many messages today. Please try again tomorrow.' : 'Trop d’envois aujourd’hui. Réessayez demain.';
     else if (r.status === 400) { const j = await r.json().catch(() => ({})); out.textContent = j.erreur === 'contact' ? (en ? 'Please check your email address or phone number.' : 'Vérifiez votre adresse e-mail ou votre numéro.') : (en ? 'Please check the fields of the form.' : 'Vérifiez les champs du formulaire.'); }
     else parMail();
@@ -5870,7 +5874,7 @@ fef.addEventListener('submit', e => {
   if (!isHosted()) return parMail();
   btn.disabled = true; out.textContent = en ? 'Sending…' : 'Envoi en cours…';
   fetch('api/participer', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify(d)}).then(async r => {
-    if (r.ok) { fef.reset(); feChoix = null; feRemplir(); out.innerHTML = `<p class="syx-ok">${en ? 'Thank you, your information has been received. We will contact the school to check it before publishing.' : 'Merci, vos informations sont bien reçues. Nous contacterons l’école pour les vérifier avant de les publier.'}</p>`; }
+    if (r.ok) { fef.reset(); auVert(btn); feChoix = null; feRemplir(); out.innerHTML = `<p class="syx-ok">${en ? 'Information sent. Thank you.' : 'Informations envoyées. Merci.'}</p>`; }
     else if (r.status === 429) out.textContent = en ? 'Too many messages today. Please try again tomorrow.' : 'Trop d’envois aujourd’hui. Réessayez demain.';
     else if (r.status === 400) { const j = await r.json().catch(() => ({})); out.textContent = j.erreur === 'contact' ? (en ? 'Please check your email address.' : 'Vérifiez votre adresse e-mail.') : (en ? 'Please check the fields of the form.' : 'Vérifiez les champs du formulaire.'); }
     else parMail();
@@ -5887,7 +5891,7 @@ $('#avf').addEventListener('submit', e => {
   btn.disabled = true; out.textContent = L2('Envoi en cours…', 'Sending…');
   fetch('api/avis', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({prenom: v('prenom'), pays: v('pays'), avis: v('avis'), accord, langue: lang === 'en' ? 'en' : 'fr', site: v('site')})})
     .then(r => {
-      if (r.ok) { f.reset(); out.innerHTML = `<p class="syx-ok">${accord ? L2('Merci, votre avis est bien reçu. Nous le lisons avant toute publication.', 'Thank you, we have received your opinion. We read it before publishing anything.') : L2('Merci, votre avis est bien reçu. Il ne sera pas publié.', 'Thank you, we have received your opinion. It will not be published.')}</p>`; }
+      if (r.ok) { f.reset(); auVert(btn); out.innerHTML = `<p class="syx-ok">${accord ? L2('Avis envoyé. Merci.', 'Opinion sent. Thank you.') : L2('Avis envoyé. Merci. Il ne sera pas publié.', 'Opinion sent. Thank you. It will not be published.')}</p>`; }
       else if (r.status === 429) out.textContent = L2('Vous avez déjà envoyé plusieurs avis aujourd’hui. Réessayez demain.', 'You have already sent several opinions today. Please try again tomorrow.');
       else if (r.status === 400) out.textContent = L2('Vérifiez votre prénom, votre pays et votre avis.', 'Please check your first name, country and opinion.');
       else parMail();
@@ -5939,7 +5943,7 @@ $('#f').addEventListener('submit', e => {
   // Le message arrive dans l'espace fondateur (/api/participer). La messagerie reste la solution de secours.
   btn.disabled = true; out.textContent = en ? 'Sending…' : 'Envoi en cours…';
   fetch('api/participer', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({type: 'message', langue: en ? 'en' : 'fr', nom, email: mail, pays: pp, message: msg, site: $('#f-site').value})}).then(async r => {
-    if (r.ok) { f.reset(); out.innerHTML = `<p class="syx-ok">${en ? 'Thank you, your message has been received. We will reply by email.' : 'Merci, votre message est bien reçu. Nous vous répondrons par e-mail.'}</p>`; }
+    if (r.ok) { f.reset(); auVert(btn); out.innerHTML = `<p class="syx-ok">${en ? 'Message sent. Thank you.' : 'Message envoyé. Merci.'}</p>`; }
     else if (r.status === 429) out.textContent = en ? 'Too many messages today. Please try again tomorrow.' : 'Trop d’envois aujourd’hui. Réessayez demain.';
     else if (r.status === 400) out.textContent = en ? 'Please check your email address and your message.' : 'Vérifiez votre adresse e-mail et votre message.';
     else parMail();
@@ -6648,7 +6652,7 @@ addEventListener('hashchange', () => setTimeout(() => badgeAnim(), 60));
 const drawHero = () => {
   const en = lang === 'en';
   const open = dataOk ? BOURSES.filter(bOuv).length : 0;
-  const suiv = nbSuivies(); $('#h-open').innerHTML = en ? `<b>${suiv}</b> scholarships tracked${open ? `, <b>${open}</b> open right now` : ''}` : `<b>${suiv}</b> bourses suivies${open ? `, dont <b>${open}</b> ouverte${open > 1 ? 's' : ''} en ce moment` : ''}`; $('#hbadge').style.visibility = ''; badgeAnim();
+  const suiv = nbSuivies(); $('#h-open').innerHTML = !+suiv ? (en ? 'Scholarships tracked' : 'Bourses suivies') : en ? `<b>${suiv}</b> scholarships tracked${open ? `, <b>${open}</b> open right now` : ''}` : `<b>${suiv}</b> bourses suivies${open ? `, dont <b>${open}</b> ouverte${open > 1 ? 's' : ''} en ce moment` : ''}`; $('#hbadge').style.visibility = ''; badgeAnim();
   const next = BOURSES.filter(b => b.dl && daysLeft(b.dl) >= 0).sort((a, b) => a.dl.localeCompare(b.dl)).slice(0, 4);
   $('#h-dl').innerHTML = next.map(b => { const n = daysLeft(b.dl); return `<li><a href="${esc(b.dlu || b.u)}" target="_blank" rel="noopener"><span>${esc(bNom(b))}<small>${esc(fmtDate(b.dl))}</small></span><i>${n === 0 ? (en ? 'today' : "aujourd'hui") : (en ? n + ' days' : n + ' jours')}</i></a></li>`; }).join('');
   $('#hq').placeholder = en ? 'Scholarship, internship, course, keyword…' : 'Bourse, stage, formation, mot-clé…';
@@ -6750,7 +6754,7 @@ const appsPdf = async () => {
   } catch (e) { m.textContent = en ? 'The PDF could not be prepared. Check your connection and try again.' : 'Le PDF n’a pas pu être préparé. Vérifiez votre connexion et réessayez.'; }
 };
 $('#app-pdf').addEventListener('click', appsPdf);
-$('#app-add').addEventListener('submit', e => { e.preventDefault(); const n = $('#app-n').value.trim(); if (!n) return; addApp(n, $('#app-u').value.trim(), ''); $('#app-n').value = ''; $('#app-u').value = ''; drawApps(); });
+$('#app-add').addEventListener('submit', e => { e.preventDefault(); const n = $('#app-n').value.trim(); if (!n) return; addApp(n, $('#app-u').value.trim(), ''); auVert(e.target.querySelector('button')); $('#app-n').value = ''; $('#app-u').value = ''; drawApps(); });
 /* logos réels : icône officielle du site de l'organisme, sinon le monogramme */
 document.addEventListener('error', e => { const i = e.target; if (!(i instanceof HTMLImageElement) || !i.classList.contains('lg')) return; if (!i.dataset.s) { i.dataset.s = 1; i.src = `https://${i.dataset.h}/favicon.ico`; } else i.remove(); }, true);
 document.addEventListener('load', e => { const i = e.target; if (!(i instanceof HTMLImageElement) || !i.classList.contains('lg')) return; if (i.naturalWidth < 2) { i.remove(); return; } i.classList.add('ok'); if (i.naturalWidth < 32) i.classList.add('sm'); i.parentNode.classList.add('haslg'); }, true);
@@ -7891,7 +7895,7 @@ try { drawLex(); } catch (e) {}
     const off = $('#sp-offers');
     if (off) off.innerHTML = (SP.offres || []).map(o => `<article class="pm-plan${o.id === 'partenaire' ? ' best' : ''}"><h3>${esc(two(o, 'nom'))}</h3><p class="pm-price"><b>${esc(two(o, 'prix'))}</b></p><ul>${(o[en_ ? 'avantages_en' : 'avantages_fr'] || o.avantages_fr || []).map(a => `<li>${esc(a)}</li>`).join('')}</ul><a class="btn ghost" href="#sp-form" data-spo="${esc(o.id)}">${L('Choisir', 'Choose')}</a></article>`).join('');
     const sel = $('#sp-sel'); if (sel) { const c = sel.value; sel.innerHTML = (SP.offres || []).map(o => `<option>${esc(two(o, 'nom'))}</option>`).join('') + `<option>${L('Je ne sais pas encore', 'Not sure yet')}</option>`; if (c) sel.value = c; }
-    const n1 = $('#sp-n1'); if (n1) { n1.textContent = fmt(nbSuivies() + FORMATIONS.length + nbConcours() + EMPLOIS.length); $('#sp-n2').textContent = fmt(nbEcoles()); }
+    const n1 = $('#sp-n1'); if (n1) { const s = nbSuivies() + FORMATIONS.length + nbConcours() + EMPLOIS.length, e = nbEcoles(); n1.textContent = +s ? fmt(s) : '…'; $('#sp-n2').textContent = +e ? fmt(e) : '…'; }
     /* bandeau de la page d'accueil */
     const home = $('#v-accueil'); let band = $('#sp-band');
     if (home && !band) { band = document.createElement('div'); band.id = 'sp-band'; band.className = 'w sp-band'; home.appendChild(band); }
@@ -7922,7 +7926,7 @@ try { drawLex(); } catch (e) {}
     const subj = sol ? 'Demande de place solidaire Premium' : m === 'preinscription' ? 'Préinscription Premium' : 'Abonnement Premium';
     const link = m === 'lien' && !sol && p && safeUrl(p.lien_paiement);
     const extra = link ? ` ${L('Puis payez sur la page sécurisée :', 'Then pay on the secure page:')} <a class="btn gold" href="${esc(link)}" target="_blank" rel="noopener">${esc(L('Payer ', 'Pay ') + prix(p))}</a>`
-      : m === 'preinscription' || sol ? ` ${L('Vous ne payez rien aujourd’hui. Nous vous répondons sur WhatsApp.', 'You pay nothing today. We will reply on WhatsApp.')}` : ` ${L('Votre accès Premium est activé dès la validation de votre paiement.', 'Your Premium access is activated as soon as your payment is validated.')}`;
+      : m === 'preinscription' || sol ? ` ${L('Vous ne payez rien aujourd’hui.', 'You pay nothing today.')}` : ` ${L('Votre accès Premium est activé dès la validation de votre paiement.', 'Your Premium access is activated as soon as your payment is validated.')}`;
     const wa = (PM.paiement.whatsapp_confirmation || '').replace(/[^\d]/g, '');
     const viaMail = () => sendMail(NOM + ', ' + subj, body, out, extra + (wa && m === 'manuel' && !sol ? ` <a href="https://wa.me/${wa}?text=${encodeURIComponent(subj + '\n' + body)}" target="_blank" rel="noopener">${L('Ou envoyer par WhatsApp', 'Or send by WhatsApp')}</a>` : ''));
     /* d'abord l'enregistrement dans l'espace fondateur (/admin > Revenus) ; sinon, envoi par e-mail comme avant */
@@ -7942,7 +7946,7 @@ try { drawLex(); } catch (e) {}
         if (s === 200 && j.ok) {
           const em = String(fd.get('email') || '').trim();
           const ok = document.createElement('div'); ok.className = 'pm-ok'; ok.setAttribute('role', 'status'); ok.tabIndex = -1;
-          ok.innerHTML = `<div class="pm-ok-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h3>${esc(sol ? L('Demande de place solidaire enregistrée', 'Sponsored place request saved') : m === 'preinscription' ? L('Préinscription enregistrée', 'Pre-registration saved') : L('Merci, votre paiement est en cours de vérification', 'Thank you, your payment is being checked'))}</h3><p>${esc(L(`Merci ${fd.get('nom')}, votre demande${p ? ' pour ' + two(p, 'nom') : ''} est bien arrivée chez nous.`, `Thank you ${fd.get('nom')}, your request${p ? ' for ' + two(p, 'nom') : ''} has reached us.`))}${extra}</p>${j.mail && em ? `<p class="sm">${esc(L(`Une confirmation vient d’être envoyée à ${em}. Pensez à regarder dans les courriers indésirables.`, `A confirmation has just been sent to ${em}. Check your spam folder too.`))}</p>` : ''}<p><button type="button" class="btn ghost" data-pm-again>${esc(L('Faire une autre demande', 'Make another request'))}</button></p>`;
+          ok.innerHTML = `<div class="pm-ok-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h3>${esc(sol ? L('Demande de place solidaire enregistrée', 'Sponsored place request saved') : m === 'preinscription' ? L('Préinscription enregistrée', 'Pre-registration saved') : L('Merci, votre paiement est en cours de vérification', 'Thank you, your payment is being checked'))}</h3><p>${esc(L(`Merci ${fd.get('nom')}, votre demande${p ? ' pour ' + two(p, 'nom') : ''} est envoyée.`, `Thank you ${fd.get('nom')}, your request${p ? ' for ' + two(p, 'nom') : ''} has been sent.`))}${extra}</p>${j.mail && em ? `<p class="sm">${esc(L(`Une confirmation vient d’être envoyée à ${em}. Pensez à regarder dans les courriers indésirables.`, `A confirmation has just been sent to ${em}. Check your spam folder too.`))}</p>` : ''}<p><button type="button" class="btn ghost" data-pm-again>${esc(L('Faire une autre demande', 'Make another request'))}</button></p>`;
           f.style.display = 'none'; f.after(ok); ok.scrollIntoView({behavior: 'smooth', block: 'center'}); setTimeout(() => ok.focus({preventScroll: true}), 400);
           ok.querySelector('[data-pm-again]').addEventListener('click', () => { ok.remove(); f.reset(); f.style.display = ''; updBtn(); f.scrollIntoView({block: 'start'}); });
         } else if (s === 400 && j.erreur === 'reference') { out.innerHTML = `<p class="pm-err" role="alert">${esc(L(REFMSG[0], REFMSG[1]))}</p>`; const r = $('#pm-ref'); if (r) r.focus();

@@ -53,6 +53,9 @@ sw.js / manifest.webmanifest / icons/
 jeunes.js
   Les liens directs vers une offre partagée, la fiche qui s'ouvre à l'arrivée, les alertes personnalisées, le bloc « Pour vous » et les témoignages de l'accueil, l'installation de l'application et le bandeau « hors connexion ».
 
+vert.js
+  Le bouton qui passe au vert (« ✓ Envoyé ») et le message vert en bas de l'écran, après une validation réussie. Utilisé par le site, Mon espace, Organisations et l'espace fondateur.
+
 img/partage*.jpg
   Les images d'aperçu montrées par WhatsApp, Facebook et LinkedIn quand un jeune partage une offre.
 
@@ -93,7 +96,8 @@ Fichiers propres à l'hébergement :
   404.html  la page « introuvable », affichée quand une adresse n'existe pas
   functions/_pages.js  les pages lues par Google : une par rubrique (/bourses, /concours, /emplois, /formations, /ecoles, /filieres, /agriculture, /agenda, /actualites), une par bourse et par concours (/bourses/nom-de-la-bourse), les mêmes en anglais sous /en/, et le plan du site /sitemap.xml. Elles sont fabriquées à partir de data/ : rien à refaire quand un contenu change
   data/ecoles-fiches.json  les informations envoyées par les écoles (bouton « C'est votre école ? ») et publiées après vérification depuis l'espace fondateur
-  functions/data/compte.json.js  le nombre d'écoles affiché sur l'accueil : le site le compte tout seul dans data/ecoles.json et data/ecoles-liste.json, il n'y a rien à changer à la main
+  compteurs.js  tous les chiffres (écoles, bourses, concours, offres…), comptés dans data/ avec une seule règle pour le site, l'espace fondateur et le rapport du mois : il n'y a rien à changer à la main
+  functions/data/compte.json.js  l'adresse data/compte.json, qui donne ces mêmes chiffres à l'accueil avant que les listes soient chargées
   functions/api/alertes/  les inscriptions aux alertes (base D1 liée sous le nom DB) et leur envoi depuis /admin/alertes.html
 
 Les alertes personnalisées
