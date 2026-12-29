@@ -5617,6 +5617,772 @@
    "mois_cloture": 10,
    "pays_verifie_le": "2026-12-29",
    "pays_source": "https://www.emploitogo.info/bourses-detudes-en-turquie-2026-2027/"
+  },
+  {
+   "nom": "Bourse d'excellence africaine de l'Université de Glasgow",
+   "nom_en": "University of Glasgow African Excellence Award",
+   "logo": "",
+   "destination_fr": "Royaume-Uni",
+   "destination_en": "United Kingdom",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Citoyens des pays africains",
+   "public_en": "Citizens of African countries",
+   "texte_fr": "Une remise de 75 % sur les frais d'un master d'un an à Glasgow, pour la rentrée de septembre 2027. Le logement et la vie sur place restent à votre charge.",
+   "texte_en": "A 75% discount on the fees of a one-year master's in Glasgow, starting September 2027. Housing and living costs are up to you.",
+   "lien": "https://www.gla.ac.uk/scholarships/universityofglasgowafricanexcellenceaward/",
+   "periode_fr": "Rentrée 2027 : jusqu'au 31 mars 2027",
+   "periode_en": "2027 entry: until 31 March 2027",
+   "domaines": [
+    "*"
+   ],
+   "financement": "p",
+   "date_limite": "2027-03-31",
+   "lien_date_limite": "https://www.gla.ac.uk/scholarships/universityofglasgowafricanexcellenceaward/",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 3,
+   "pays_verifie_le": "2026-12-29",
+   "pays_source": "https://www.gla.ac.uk/scholarships/universityofglasgowafricanexcellenceaward/"
+  },
+  {
+   "nom": "Bartlett Promise Afrique subsaharienne (UCL, Londres)",
+   "nom_en": "Bartlett Promise Sub-Saharan Africa Master's Scholarship (UCL)",
+   "logo": "",
+   "destination_fr": "Royaume-Uni",
+   "destination_en": "United Kingdom",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Ressortissants d'Afrique subsaharienne aux revenus modestes, sans études hors de la région",
+   "public_en": "Sub-Saharan African nationals on a low income who have not studied outside the region",
+   "texte_fr": "Pour un master en architecture, urbanisme ou construction à Londres. Les frais, le vol, le visa et une allocation de 18 348 livres sont pris en charge. Le Cameroun et le Soudan ne sont pas acceptés pour le moment.",
+   "texte_en": "For a master's in architecture, planning or construction in London. It covers fees, flight, visa and a stipend of £18,348. Cameroon and Sudan are not accepted for now.",
+   "lien": "https://www.ucl.ac.uk/bartlett/study/scholarships-and-funding/bartlett-promise-scholarship/bartlett-promise-sub-saharan-africa-masters-scholarship",
+   "periode_fr": "Du 15 février au 31 mars 2027",
+   "periode_en": "15 February to 31 March 2027",
+   "domaines": [
+    "sci",
+    "dev"
+   ],
+   "financement": "c",
+   "pays_exclus": [
+    "CM",
+    "SD"
+   ],
+   "date_limite": "2027-03-31",
+   "lien_date_limite": "https://www.ucl.ac.uk/bartlett/study/scholarships-and-funding/bartlett-promise-scholarship/bartlett-promise-sub-saharan-africa-masters-scholarship",
+   "cloturee": false,
+   "mois_ouverture": 2,
+   "mois_cloture": 3,
+   "pays_verifie_le": "2026-12-29",
+   "pays_source": "https://www.ucl.ac.uk/bartlett/study/scholarships-and-funding/bartlett-promise-scholarship/bartlett-promise-sub-saharan-africa-masters-scholarship",
+   "date_ouverture": "2027-02-15"
+  },
+  {
+   "nom": "Bourses Hyundai Motor Group à SOAS (Londres)",
+   "nom_en": "Hyundai Motor Group Scholarship at SOAS",
+   "logo": "",
+   "destination_fr": "Royaume-Uni",
+   "destination_en": "United Kingdom",
+   "niveaux": [
+    "Master",
+    "Doctorat"
+   ],
+   "public_fr": "Ressortissants africains qui vivent en Afrique",
+   "public_en": "African nationals living in Africa",
+   "texte_fr": "Six bourses pour étudier à SOAS, à Londres. Pour un master d'un an, l'aide est de 30 000 livres. Il faut déposer la demande avant 11 h 59, heure de Londres.",
+   "texte_en": "Six awards to study at SOAS in London. A one-year master's receives £30,000. Apply before 11:59 am London time.",
+   "lien": "https://www.soas.ac.uk/study/student-life/finance/scholarships/hyundai-motor-group-scholarship",
+   "periode_fr": "Jusqu'au 5 mars 2027",
+   "periode_en": "Until 5 March 2027",
+   "domaines": [
+    "*"
+   ],
+   "financement": "v",
+   "date_limite": "2027-03-05",
+   "lien_date_limite": "https://www.soas.ac.uk/study/student-life/finance/scholarships/hyundai-motor-group-scholarship",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 3,
+   "pays_verifie_le": "2026-12-29",
+   "pays_source": "https://www.soas.ac.uk/study/student-life/finance/scholarships/hyundai-motor-group-scholarship"
+  },
+  {
+   "nom": "Bourses CAMHRA de master à SOAS (Londres)",
+   "nom_en": "CAMHRA Masters Scholarships at SOAS",
+   "logo": "",
+   "destination_fr": "Royaume-Uni",
+   "destination_en": "United Kingdom",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Étudiants internationaux",
+   "public_en": "International students",
+   "texte_fr": "Trois places pour les étudiants étrangers, en anthropologie médicale et santé mentale ou en anthropologie sociale. Seuls les frais d'études sont couverts.",
+   "texte_en": "Three places for overseas students, in medical anthropology and mental health or social anthropology. Only tuition fees are covered.",
+   "lien": "https://www.soas.ac.uk/study/student-life/finance/scholarships/camhra-masters-scholarships",
+   "periode_fr": "Jusqu'au 26 mars 2027, 11 h 59 à Londres",
+   "periode_en": "Until 26 March 2027, 11:59 am in London",
+   "domaines": [
+    "sante",
+    "dev"
+   ],
+   "financement": "p",
+   "date_limite": "2027-03-26",
+   "lien_date_limite": "https://www.soas.ac.uk/study/student-life/finance/scholarships/camhra-masters-scholarships",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 3,
+   "pays_verifie_le": "2026-12-29",
+   "pays_source": "https://www.soas.ac.uk/study/student-life/finance/scholarships/camhra-masters-scholarships"
+  },
+  {
+   "nom": "Programme de bourses Afrique de Wageningen",
+   "nom_en": "Wageningen Africa Scholarship Programme",
+   "logo": "",
+   "destination_fr": "Pays-Bas",
+   "destination_en": "Netherlands",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Étudiants africains avec une moyenne d'au moins 80 %",
+   "public_en": "African students with an average of at least 80%",
+   "texte_fr": "Une bourse complète pour un master dans l'une des grandes universités d'agronomie et d'environnement. L'appel est fermé ; le prochain est à surveiller à l'automne.",
+   "texte_en": "A full scholarship for a master's at a leading university for agriculture and the environment. The call is closed; watch for the next one in the autumn.",
+   "lien": "https://www.wur.nl/en/education-programmes/master/practical-information-masters/scholarships/africa-scholarship-programme.htm",
+   "periode_fr": "Appel fermé le 1er décembre 2026",
+   "periode_en": "Call closed on 1 December 2026",
+   "domaines": [
+    "agri",
+    "sci"
+   ],
+   "financement": "c",
+   "date_limite": "",
+   "lien_date_limite": "",
+   "cloturee": true,
+   "mois_ouverture": 0,
+   "mois_cloture": 12,
+   "pays_verifie_le": "2026-12-29",
+   "pays_source": "https://www.wur.nl/en/education-programmes/master/practical-information-masters/scholarships/africa-scholarship-programme.htm"
+  },
+  {
+   "nom": "Bourses GREAT du British Council",
+   "nom_en": "GREAT Scholarships (British Council)",
+   "logo": "",
+   "destination_fr": "Royaume-Uni",
+   "destination_en": "United Kingdom",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Ressortissants d'Égypte, du Ghana, du Kenya et du Nigeria",
+   "public_en": "Nationals of Egypt, Ghana, Kenya and Nigeria",
+   "texte_fr": "Au moins 10 000 livres de réduction sur les frais d'un master d'un an, pour 2027-2028. Chaque université partenaire fixe sa propre date limite et sa liste de formations.",
+   "texte_en": "At least £10,000 off the fees of a one-year master's in 2027-28. Each partner university sets its own deadline and list of courses.",
+   "lien": "https://study-uk.britishcouncil.org/scholarships/great-scholarships",
+   "periode_fr": "La date dépend de l'université",
+   "periode_en": "The deadline depends on the university",
+   "domaines": [
+    "*"
+   ],
+   "financement": "p",
+   "pays_eligibles": [
+    "EG",
+    "GH",
+    "KE",
+    "NG"
+   ],
+   "date_limite": "",
+   "lien_date_limite": "",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 0,
+   "pays_verifie_le": "2026-12-29",
+   "pays_source": "https://study-uk.britishcouncil.org/scholarships/great-scholarships"
+  },
+  {
+   "nom": "Bourses Reine Elizabeth du Commonwealth",
+   "nom_en": "Queen Elizabeth Commonwealth Scholarships",
+   "logo": "",
+   "destination_fr": "Eswatini, Ghana, Kenya, Lesotho, Ouganda et autres pays du Commonwealth",
+   "destination_en": "Eswatini, Ghana, Kenya, Lesotho, Uganda and other Commonwealth countries",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Citoyens des pays du Commonwealth, avec une bonne licence",
+   "public_en": "Citizens of Commonwealth countries with a good bachelor's degree",
+   "texte_fr": "Un master de deux ans, entièrement financé, dans un autre pays du Commonwealth que le vôtre. Les universités d'accueil sont au Ghana, au Kenya, en Ouganda, au Lesotho et en Eswatini, mais aussi en Jamaïque et au Sri Lanka.",
+   "texte_en": "A fully funded two-year master's in a Commonwealth country other than your own. Host universities are in Ghana, Kenya, Uganda, Lesotho and Eswatini, as well as Jamaica and Sri Lanka.",
+   "lien": "https://www.acu.ac.uk/funding-opportunities/for-students/scholarships/queen-elizabeth-commonwealth-scholarships/",
+   "periode_fr": "Du 26 novembre 2026 au 13 janvier 2027, 15 h UTC",
+   "periode_en": "26 November 2026 to 13 January 2027, 3 pm UTC",
+   "domaines": [
+    "*"
+   ],
+   "financement": "c",
+   "pays_eligibles": [
+    "BW",
+    "CM",
+    "GA",
+    "GH",
+    "GM",
+    "KE",
+    "LS",
+    "MU",
+    "MW",
+    "MZ",
+    "NA",
+    "NG",
+    "RW",
+    "SC",
+    "SL",
+    "SZ",
+    "TG",
+    "TZ",
+    "UG",
+    "ZA",
+    "ZM"
+   ],
+   "date_limite": "2027-01-13",
+   "lien_date_limite": "https://www.acu.ac.uk/funding-opportunities/for-students/scholarships/queen-elizabeth-commonwealth-scholarships/",
+   "cloturee": false,
+   "mois_ouverture": 11,
+   "mois_cloture": 1,
+   "pays_verifie_le": "2026-12-29",
+   "pays_source": "https://www.acu.ac.uk/funding-opportunities/for-students/scholarships/queen-elizabeth-commonwealth-scholarships/"
+  },
+  {
+   "nom": "Bourse VUFP de la Vrije Universiteit Amsterdam",
+   "nom_en": "VU Amsterdam Fellowship Programme (VUFP)",
+   "logo": "",
+   "destination_fr": "Pays-Bas",
+   "destination_en": "Netherlands",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Étudiants hors Union européenne avec d'excellents résultats",
+   "public_en": "Non-EU students with excellent grades",
+   "texte_fr": "Elle couvre les frais d'études d'un master, sans allocation pour vivre. Il faut d'abord être admis au master ; l'université conseillait de postuler avant le 1er décembre.",
+   "texte_en": "It covers the tuition of a master's, with no living allowance. You must first be admitted to the master's; the university advised applying by 1 December.",
+   "lien": "https://vu.nl/en/education/more-about/incoming-master-scholarships?slug=vufellowship",
+   "periode_fr": "Jusqu'au 1er février 2027",
+   "periode_en": "Until 1 February 2027",
+   "domaines": [
+    "*"
+   ],
+   "financement": "p",
+   "date_limite": "2027-02-01",
+   "lien_date_limite": "https://vu.nl/en/education/more-about/incoming-master-scholarships?slug=vufellowship",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 2,
+   "pays_verifie_le": "2026-12-29",
+   "pays_source": "https://vu.nl/en/education/more-about/incoming-master-scholarships?slug=vufellowship"
+  },
+  {
+   "nom": "Bourses de l'ambassade de France au Sénégal 2027",
+   "nom_en": "French Embassy in Senegal scholarships 2027",
+   "logo": "",
+   "destination_fr": "France",
+   "destination_en": "France",
+   "niveaux": [
+    "Master",
+    "Doctorat"
+   ],
+   "public_fr": "Étudiants et chercheurs du Sénégal",
+   "public_en": "Students and researchers from Senegal",
+   "texte_fr": "Deux bourses au choix. Pour un master, il faut une licence obtenue au Sénégal et être né à partir du 1er janvier 2002 ; l'aide est d'environ 900 euros par mois, avec le vol. Pour un séjour de recherche de quatre mois au plus, il faut être né à partir du 1er janvier 1996.",
+   "texte_en": "Two options. For a master's, you need a bachelor's from Senegal and to be born on or after 1 January 2002; support is about EUR 900 a month, plus the flight. For a research stay of up to four months, you must be born on or after 1 January 1996.",
+   "lien": "https://bourses.franceausenegal.com/",
+   "periode_fr": "Du 15 décembre 2026 au 29 janvier 2027, 12 h GMT",
+   "periode_en": "15 December 2026 to 29 January 2027, 12 noon GMT",
+   "domaines": [
+    "*"
+   ],
+   "financement": "c",
+   "pays_eligibles": [
+    "SN"
+   ],
+   "date_limite": "2027-01-29",
+   "lien_date_limite": "https://bourses.franceausenegal.com/",
+   "cloturee": false,
+   "mois_ouverture": 12,
+   "mois_cloture": 1,
+   "pays_verifie_le": "2026-12-29",
+   "pays_source": "https://bourses.franceausenegal.com/"
+  },
+  {
+   "nom": "Bourses France-Mozambique 2027-2028",
+   "nom_en": "France-Mozambique scholarships 2027-28",
+   "logo": "",
+   "destination_fr": "France",
+   "destination_en": "France",
+   "niveaux": [
+    "Master",
+    "Doctorat"
+   ],
+   "public_fr": "Mozambicains en master ou doctorat, et citoyens d'Eswatini en master",
+   "public_en": "Mozambicans for a master's or PhD, and citizens of Eswatini for a master's",
+   "texte_fr": "Le voyage, une allocation, les frais d'études et la santé sont pris en charge pendant les études en France.",
+   "texte_en": "Travel, an allowance, tuition and health cover are paid for during your studies in France.",
+   "lien": "https://www.bolsasparafranca.com/",
+   "periode_fr": "Du 1er décembre 2026 au 1er février 2027, 17 h à Maputo",
+   "periode_en": "1 December 2026 to 1 February 2027, 5 pm in Maputo",
+   "domaines": [
+    "*"
+   ],
+   "financement": "c",
+   "pays_eligibles": [
+    "MZ",
+    "SZ"
+   ],
+   "date_limite": "2027-02-01",
+   "lien_date_limite": "https://www.bolsasparafranca.com/",
+   "cloturee": false,
+   "mois_ouverture": 12,
+   "mois_cloture": 2,
+   "pays_verifie_le": "2026-12-29",
+   "pays_source": "https://www.bolsasparafranca.com/"
+  },
+  {
+   "nom": "Bourse Global Excellence de Warwick 2027",
+   "nom_en": "Warwick Global Excellence Scholarship 2027",
+   "logo": "",
+   "destination_fr": "Royaume-Uni",
+   "destination_en": "United Kingdom",
+   "niveaux": [
+    "Licence",
+    "Master"
+   ],
+   "public_fr": "Étudiants internationaux",
+   "public_en": "International students",
+   "texte_fr": "Jusqu'à 15 000 livres de réduction sur les frais. En licence, la demande se fait avant le 28 février 2027 ; en master, avant le 30 avril, après une candidature à la formation avant le 31 mars.",
+   "texte_en": "Up to £15,000 off tuition fees. Undergraduates apply by 28 February 2027; master's students by 30 April, after applying for the course by 31 March.",
+   "lien": "https://warwick.ac.uk/study/scholarships-and-bursaries/global-excellence-2027/",
+   "periode_fr": "Licence : 28 février 2027. Master : 30 avril 2027",
+   "periode_en": "Undergraduate: 28 February 2027. Master's: 30 April 2027",
+   "domaines": [
+    "*"
+   ],
+   "financement": "p",
+   "date_limite": "2027-04-30",
+   "lien_date_limite": "https://warwick.ac.uk/study/scholarships-and-bursaries/global-excellence-2027/",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 4,
+   "pays_verifie_le": "2026-12-29",
+   "pays_source": "https://warwick.ac.uk/study/scholarships-and-bursaries/global-excellence-2027/"
+  },
+  {
+   "nom": "Bourses Think Big de l'Université de Bristol",
+   "nom_en": "Think Big Scholarships, University of Bristol",
+   "logo": "",
+   "destination_fr": "Royaume-Uni",
+   "destination_en": "United Kingdom",
+   "niveaux": [
+    "Licence",
+    "Master"
+   ],
+   "public_fr": "Étudiants internationaux",
+   "public_en": "International students",
+   "texte_fr": "Une réduction sur les frais d'une licence ou d'un master d'un an à Bristol. Le reste des frais et la vie sur place sont à prévoir.",
+   "texte_en": "A discount on the fees of a bachelor's or a one-year master's in Bristol. You need to plan for the remaining fees and living costs.",
+   "lien": "https://www.bristol.ac.uk/students/support/finances/scholarships/think-big-scholarships/",
+   "periode_fr": "Jusqu'au 19 mars 2027, 13 h à Londres",
+   "periode_en": "Until 19 March 2027, 1 pm in London",
+   "domaines": [
+    "*"
+   ],
+   "financement": "p",
+   "date_limite": "2027-03-19",
+   "lien_date_limite": "https://www.bristol.ac.uk/students/support/finances/scholarships/think-big-scholarships/",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 3,
+   "pays_verifie_le": "2026-12-29",
+   "pays_source": "https://www.bristol.ac.uk/students/support/finances/scholarships/think-big-scholarships/"
+  },
+  {
+   "nom": "Bourse internationale d'excellence de Leeds (licence) 2027",
+   "nom_en": "Leeds Undergraduate International Excellence Scholarships 2027",
+   "logo": "",
+   "destination_fr": "Royaume-Uni",
+   "destination_en": "United Kingdom",
+   "niveaux": [
+    "Licence"
+   ],
+   "public_fr": "Étudiants internationaux",
+   "public_en": "International students",
+   "texte_fr": "De 3 000 à 16 000 livres de réduction sur les frais de la première année de licence à Leeds.",
+   "texte_en": "Between £3,000 and £16,000 off the first-year fees of a bachelor's in Leeds.",
+   "lien": "https://www.leeds.ac.uk/scholarship/15/undergraduate-international-excellence-scholarships-2027",
+   "periode_fr": "Jusqu'au 11 avril 2027",
+   "periode_en": "Until 11 April 2027",
+   "domaines": [
+    "*"
+   ],
+   "financement": "p",
+   "date_limite": "2027-04-11",
+   "lien_date_limite": "https://www.leeds.ac.uk/scholarship/15/undergraduate-international-excellence-scholarships-2027",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 4,
+   "pays_verifie_le": "2026-12-29",
+   "pays_source": "https://www.leeds.ac.uk/scholarship/15/undergraduate-international-excellence-scholarships-2027"
+  },
+  {
+   "nom": "Bourse Creating Better Futures de Loughborough",
+   "nom_en": "Loughborough Creating Better Futures Scholarship",
+   "logo": "",
+   "destination_fr": "Royaume-Uni",
+   "destination_en": "United Kingdom",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Étudiants qui vivent en Afrique",
+   "public_en": "Students living in Africa",
+   "texte_fr": "6 000 livres de réduction sur un master à plein temps en 2027. Elle est attribuée automatiquement avec l'admission, sans dossier à part.",
+   "texte_en": "£6,000 off a full-time master's in 2027. It comes automatically with admission, with no separate application.",
+   "lien": "https://www.lboro.ac.uk/study/postgraduate/fees-funding/masters-funding/creating-better-futures-scholarship/",
+   "periode_fr": "Pas de date limite, rentrées de janvier et septembre 2027",
+   "periode_en": "No closing date, January and September 2027 entry",
+   "domaines": [
+    "*"
+   ],
+   "financement": "p",
+   "date_limite": "",
+   "lien_date_limite": "",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 0,
+   "pays_verifie_le": "2026-12-29",
+   "pays_source": "https://www.lboro.ac.uk/study/postgraduate/fees-funding/masters-funding/creating-better-futures-scholarship/"
+  },
+  {
+   "nom": "Bourses de l'Université Hamad Bin Khalifa (Qatar)",
+   "nom_en": "Hamad Bin Khalifa University graduate scholarships (Qatar)",
+   "logo": "",
+   "destination_fr": "Qatar",
+   "destination_en": "Qatar",
+   "niveaux": [
+    "Master",
+    "Doctorat"
+   ],
+   "public_fr": "Étudiants internationaux",
+   "public_en": "International students",
+   "texte_fr": "Selon la formation, 60 à 100 % des frais sont supprimés. Une allocation est possible : 7 000 riyals par mois en master, 9 000 en doctorat. Elle n'est pas garantie.",
+   "texte_en": "Depending on the programme, 60 to 100% of fees are waived. A stipend is possible: 7,000 riyals a month for a master's, 9,000 for a PhD. It is not guaranteed.",
+   "lien": "https://www.hbku.edu.qa/en/scholarship",
+   "periode_fr": "Rentrée 2027 : jusqu'au 1er février 2027",
+   "periode_en": "2027 entry: until 1 February 2027",
+   "domaines": [
+    "*"
+   ],
+   "financement": "v",
+   "date_limite": "2027-02-01",
+   "lien_date_limite": "https://www.hbku.edu.qa/en/graduate-admissions",
+   "cloturee": false,
+   "mois_ouverture": 10,
+   "mois_cloture": 2,
+   "pays_verifie_le": "2026-12-29",
+   "pays_source": "https://www.hbku.edu.qa/en/scholarship"
+  },
+  {
+   "nom": "Bourses TaiwanICDF 2027",
+   "nom_en": "TaiwanICDF Scholarship Program 2027",
+   "logo": "",
+   "destination_fr": "Taïwan",
+   "destination_en": "Taiwan",
+   "niveaux": [
+    "Licence",
+    "Master",
+    "Doctorat"
+   ],
+   "public_fr": "Ressortissants des pays partenaires ; la licence est réservée à l'Eswatini",
+   "public_en": "Nationals of partner countries; the bachelor's is for Eswatini only",
+   "texte_fr": "Une bourse complète pour un master ou un doctorat enseigné à Taïwan. Attention, certaines universités ferment leurs admissions avant le 15 mars.",
+   "texte_en": "A full scholarship for a master's or PhD taught in Taiwan. Note that some universities close their admissions before 15 March.",
+   "lien": "https://www.icdf.org.tw/wSite/ct?xItem=69338&ctNode=31566&mp=2",
+   "periode_fr": "Du 1er décembre 2026 au 15 mars 2027",
+   "periode_en": "1 December 2026 to 15 March 2027",
+   "domaines": [
+    "*"
+   ],
+   "financement": "c",
+   "pays_eligibles": [
+    "CI",
+    "DJ",
+    "SZ",
+    "ET",
+    "KE",
+    "SN",
+    "ZA",
+    "TZ",
+    "UG"
+   ],
+   "date_limite": "2027-03-15",
+   "lien_date_limite": "https://www.icdf.org.tw/wSite/ct?xItem=69338&ctNode=31566&mp=2",
+   "cloturee": false,
+   "mois_ouverture": 12,
+   "mois_cloture": 3,
+   "pays_verifie_le": "2026-12-29",
+   "pays_source": "https://www.icdf.org.tw/wSite/ct?xItem=69338&ctNode=31566&mp=2"
+  },
+  {
+   "nom": "Bourses de doctorat INPhINIT Incoming (Fondation la Caixa)",
+   "nom_en": "INPhINIT Incoming doctoral fellowships (la Caixa Foundation)",
+   "logo": "",
+   "destination_fr": "Espagne et Portugal",
+   "destination_en": "Spain and Portugal",
+   "niveaux": [
+    "Doctorat"
+   ],
+   "public_fr": "Jeunes chercheurs de toute nationalité",
+   "public_en": "Early-stage researchers of any nationality",
+   "texte_fr": "Trente bourses pour faire un doctorat en sciences, technologie, ingénierie ou mathématiques dans un centre de recherche en Espagne ou au Portugal.",
+   "texte_en": "Thirty fellowships for a PhD in science, technology, engineering or mathematics at a research centre in Spain or Portugal.",
+   "lien": "https://lacaixafoundation.org/en/doctoral-inphinit-fellowships-incoming-call",
+   "periode_fr": "Jusqu'au 12 janvier 2027, 14 h à Madrid",
+   "periode_en": "Until 12 January 2027, 2 pm in Madrid",
+   "domaines": [
+    "sci"
+   ],
+   "financement": "c",
+   "date_limite": "2027-01-12",
+   "lien_date_limite": "https://lacaixafoundation.org/en/doctoral-inphinit-fellowships-incoming-call",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 1,
+   "pays_verifie_le": "2026-12-29",
+   "pays_source": "https://lacaixafoundation.org/en/doctoral-inphinit-fellowships-incoming-call"
+  },
+  {
+   "nom": "Bourses Mastercard Foundation à Sciences Po (master)",
+   "nom_en": "Mastercard Foundation Scholars at Sciences Po (master's)",
+   "logo": "",
+   "destination_fr": "France",
+   "destination_en": "France",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Citoyens africains de moins de 35 ans",
+   "public_en": "African citizens under 35",
+   "texte_fr": "Une bourse complète pour un master de deux ans à Paris. Il ne faut pas avoir déjà un master. L'appel pour la rentrée 2027 est fermé.",
+   "texte_en": "A full scholarship for a two-year master's in Paris. You must not already hold a master's. The call for 2027 entry is closed.",
+   "lien": "https://www.sciencespo.fr/students/fr/financer/bourses-aides-financieres/bourses-mastercard-foundation/niveau-master/",
+   "periode_fr": "Appel fermé en décembre 2026",
+   "periode_en": "Call closed in December 2026",
+   "domaines": [
+    "dev",
+    "eco"
+   ],
+   "financement": "c",
+   "date_limite": "",
+   "lien_date_limite": "",
+   "cloturee": true,
+   "mois_ouverture": 0,
+   "mois_cloture": 12,
+   "pays_verifie_le": "2026-12-29",
+   "pays_source": "https://www.sciencespo.fr/students/fr/financer/bourses-aides-financieres/bourses-mastercard-foundation/niveau-master/"
+  },
+  {
+   "nom": "Bourse Émile Boutmy de Sciences Po",
+   "nom_en": "Émile Boutmy Scholarship (Sciences Po)",
+   "logo": "",
+   "destination_fr": "France",
+   "destination_en": "France",
+   "niveaux": [
+    "Licence",
+    "Master"
+   ],
+   "public_fr": "Étudiants de pays hors Espace économique européen",
+   "public_en": "Students from outside the European Economic Area",
+   "texte_fr": "En licence, elle couvre tous les frais ou donne 9 500 euros par an. En licence, la demande se fait avant le 13 janvier 2027 par la voie internationale, ou le 1er avril par Parcoursup. En master (18 500 euros par an), l'appel est déjà passé.",
+   "texte_en": "For a bachelor's, it covers all fees or gives EUR 9,500 a year. Bachelor's applicants apply by 13 January 2027 through the international route, or 1 April through Parcoursup. For a master's (EUR 18,500 a year), the call has already closed.",
+   "lien": "https://www.sciencespo.fr/students/fr/financer/bourses-aides-financieres/bourse-emile-boutmy/",
+   "periode_fr": "Licence : 13 janvier 2027, ou 1er avril par Parcoursup",
+   "periode_en": "Bachelor's: 13 January 2027, or 1 April through Parcoursup",
+   "domaines": [
+    "dev",
+    "eco"
+   ],
+   "financement": "v",
+   "date_limite": "2027-01-13",
+   "lien_date_limite": "https://www.sciencespo.fr/students/fr/financer/bourses-aides-financieres/bourse-emile-boutmy/",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 1,
+   "pays_verifie_le": "2026-12-29",
+   "pays_source": "https://www.sciencespo.fr/students/fr/financer/bourses-aides-financieres/bourse-emile-boutmy/"
+  },
+  {
+   "nom": "Bourses d'excellence de master de l'EPFL (Lausanne)",
+   "nom_en": "EPFL Master Excellence Fellowships",
+   "logo": "",
+   "destination_fr": "Suisse",
+   "destination_en": "Switzerland",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Diplômés avec un excellent dossier",
+   "public_en": "Graduates with an excellent record",
+   "texte_fr": "10 000 francs suisses par semestre pour un master en sciences ou en ingénierie. Pour les candidats extérieurs, la date est passée : préparez-vous pour décembre prochain.",
+   "texte_en": "CHF 10,000 per semester for a master's in science or engineering. The date has passed for external applicants: get ready for next December.",
+   "lien": "https://www.epfl.ch/education/master/master-excellence-fellowships/how-to-apply/",
+   "periode_fr": "Candidats extérieurs : jusqu'au 15 décembre",
+   "periode_en": "External applicants: until 15 December",
+   "domaines": [
+    "sci"
+   ],
+   "financement": "v",
+   "date_limite": "",
+   "lien_date_limite": "",
+   "cloturee": true,
+   "mois_ouverture": 0,
+   "mois_cloture": 12,
+   "pays_verifie_le": "2026-12-29",
+   "pays_source": "https://www.epfl.ch/education/master/master-excellence-fellowships/how-to-apply/"
+  },
+  {
+   "nom": "Bourse d'excellence de l'ETH Zurich (ESOP)",
+   "nom_en": "ETH Zurich Excellence Scholarship (ESOP)",
+   "logo": "",
+   "destination_fr": "Suisse",
+   "destination_en": "Switzerland",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Étudiants parmi les 10 % meilleurs de leur licence",
+   "public_en": "Students in the top 10% of their bachelor's",
+   "texte_fr": "13 500 francs suisses par semestre et les frais d'études supprimés, pour un master à Zurich. La demande se fait en novembre, en même temps que l'admission.",
+   "texte_en": "CHF 13,500 per semester plus a fee waiver, for a master's in Zurich. Apply in November, together with admission.",
+   "lien": "https://ethz.ch/students/en/studies/financial/scholarships/excellencescholarship.html",
+   "periode_fr": "Du 1er au 30 novembre",
+   "periode_en": "1 to 30 November",
+   "domaines": [
+    "sci"
+   ],
+   "financement": "c",
+   "date_limite": "",
+   "lien_date_limite": "",
+   "cloturee": true,
+   "mois_ouverture": 11,
+   "mois_cloture": 11,
+   "pays_verifie_le": "2026-12-29",
+   "pays_source": "https://ethz.ch/students/en/studies/financial/scholarships/excellencescholarship.html"
+  },
+  {
+   "nom": "Bourse LEGITS de l'Université d'Utrecht",
+   "nom_en": "Utrecht LEG International Talent Scholarship (LEGITS)",
+   "logo": "",
+   "destination_fr": "Pays-Bas",
+   "destination_en": "Netherlands",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Étudiants internationaux",
+   "public_en": "International students",
+   "texte_fr": "Elle paie les frais d'études d'un master en droit, en économie ou en gouvernance à Utrecht.",
+   "texte_en": "It pays the tuition of a master's in law, economics or governance in Utrecht.",
+   "lien": "https://www.uu.nl/en/masters/general-information/application-and-admission/scholarships-and-grants/law-economics-and-governance-international-talent-scholarship",
+   "periode_fr": "Avant le 1er février 2027",
+   "periode_en": "Before 1 February 2027",
+   "domaines": [
+    "eco",
+    "dev"
+   ],
+   "financement": "p",
+   "date_limite": "2027-01-31",
+   "lien_date_limite": "https://www.uu.nl/en/masters/general-information/application-and-admission/scholarships-and-grants/law-economics-and-governance-international-talent-scholarship",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 1,
+   "pays_verifie_le": "2026-12-29",
+   "pays_source": "https://www.uu.nl/en/masters/general-information/application-and-admission/scholarships-and-grants/law-economics-and-governance-international-talent-scholarship"
+  },
+  {
+   "nom": "Master Erasmus Mundus en biotechnologie marine (EU-CONEXUS)",
+   "nom_en": "EU-CONEXUS Erasmus Mundus master's in Marine Biotechnology",
+   "logo": "",
+   "destination_fr": "Plusieurs pays d'Europe",
+   "destination_en": "Several European countries",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Étudiants internationaux",
+   "public_en": "International students",
+   "texte_fr": "Un master commun à plusieurs universités européennes. Les bourses se demandent avant le 31 janvier ; ensuite, jusqu'au 30 avril, on peut seulement demander une dispense de frais.",
+   "texte_en": "A joint master's run by several European universities. Apply for scholarships by 31 January; after that, until 30 April, only a fee waiver can be requested.",
+   "lien": "https://apply.eu-conexus.eu/courses/course/11-msc-eu-conexus-joint-master-programme-marine-biotechnology-erasmus-mundus-programme",
+   "periode_fr": "Bourses : jusqu'au 31 janvier 2027",
+   "periode_en": "Scholarships: until 31 January 2027",
+   "domaines": [
+    "sci"
+   ],
+   "financement": "v",
+   "date_limite": "2027-01-31",
+   "lien_date_limite": "https://apply.eu-conexus.eu/courses/course/11-msc-eu-conexus-joint-master-programme-marine-biotechnology-erasmus-mundus-programme",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 1,
+   "pays_verifie_le": "2026-12-29",
+   "pays_source": "https://apply.eu-conexus.eu/courses/course/11-msc-eu-conexus-joint-master-programme-marine-biotechnology-erasmus-mundus-programme"
+  },
+  {
+   "nom": "Global UGRAD, un semestre aux États-Unis",
+   "nom_en": "Global UGRAD exchange programme",
+   "logo": "",
+   "destination_fr": "États-Unis",
+   "destination_en": "United States",
+   "niveaux": [
+    "Licence"
+   ],
+   "public_fr": "Étudiants en cours de licence ; la liste des pays est à vérifier auprès de l'ambassade des États-Unis",
+   "public_en": "Current undergraduates; check the list of countries with the US embassy",
+   "texte_fr": "Un semestre d'échange dans une université américaine, sans diplôme à la clé. Demandez à l'ambassade des États-Unis de votre pays si elle participe et quelle date elle fixe.",
+   "texte_en": "An exchange semester at a US university, without a degree. Ask the US embassy in your country whether it takes part and which date it sets.",
+   "lien": "https://worldlearning.org/program/global-undergraduate-exchange-program",
+   "periode_fr": "2027-2028 : jusqu'au 11 janvier 2027",
+   "periode_en": "2027-28: until 11 January 2027",
+   "domaines": [
+    "*"
+   ],
+   "financement": "c",
+   "date_limite": "2027-01-11",
+   "lien_date_limite": "https://worldlearning.org/program/global-undergraduate-exchange-program",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 1,
+   "pays_a_verifier": true
+  },
+  {
+   "nom": "Bourses Mastercard Foundation à l'Université d'Édimbourg",
+   "nom_en": "Mastercard Foundation Scholars Program, University of Edinburgh",
+   "logo": "",
+   "destination_fr": "Royaume-Uni",
+   "destination_en": "United Kingdom",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Citoyens et résidents d'un pays africain, ou réfugiés dans un pays africain",
+   "public_en": "Citizens and residents of an African country, or refugees in one",
+   "texte_fr": "Pour un master sur place ou en ligne, avec un programme sur le leadership climatique. Il faut l'équivalent d'une licence britannique avec mention et ne pas déjà avoir un master. L'appel 2027 est fermé.",
+   "texte_en": "For a master's on campus or online, with a climate leadership programme. You need the equivalent of a UK upper second-class degree and must not already hold a master's. The 2027 call is closed.",
+   "lien": "https://edinburgh-global.ed.ac.uk/mastercard-foundation-scholars-program/apply-for-a-scholarship",
+   "periode_fr": "Appel fermé le 19 novembre 2026",
+   "periode_en": "Call closed on 19 November 2026",
+   "domaines": [
+    "*"
+   ],
+   "financement": "v",
+   "date_limite": "",
+   "lien_date_limite": "",
+   "cloturee": true,
+   "mois_ouverture": 0,
+   "mois_cloture": 11,
+   "pays_verifie_le": "2026-12-29",
+   "pays_source": "https://edinburgh-global.ed.ac.uk/mastercard-foundation-scholars-program/apply-for-a-scholarship"
   }
  ]
 }
