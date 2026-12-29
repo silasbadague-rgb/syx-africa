@@ -325,12 +325,15 @@ export const adminCheck = (request, env) => {
 
 /* E-mails, envoyés avec Brevo (BREVO_API_KEY et MAIL_FROM réglés dans Cloudflare) */
 export const canMail = env => !!(env.BREVO_API_KEY && env.MAIL_FROM);
-export const sendMail = async (env, to, subject, text, html) => {
+// Adresse qui reçoit les réponses des visiteurs
+export const CONTACT = 'contact@syxafrica.com';
+// repondreA : adresse qui reçoit la réponse de la personne (facultatif ; sinon MAIL_FROM)
+export const sendMail = async (env, to, subject, text, html, repondreA) => {
   if (!canMail(env)) return false;
   const r = await fetch('https://api.brevo.com/v3/smtp/email', {
     method: 'POST',
     headers: {'api-key': env.BREVO_API_KEY, 'content-type': 'application/json', accept: 'application/json'},
-    body: JSON.stringify({sender: {email: env.MAIL_FROM, name: 'SYX Africa'}, to: [{email: to}], subject, textContent: text, htmlContent: (html || mailHtml(text, null, /^Hello\b/.test(String(text)))).replace(/\{\{SITE\}\}/g, siteUrl(env))})
+    body: JSON.stringify({sender: {email: env.MAIL_FROM, name: 'SYX Africa'}, to: [{email: to}], ...(repondreA ? {replyTo: {email: repondreA, name: 'SYX Africa'}} : {}), subject, textContent: text, htmlContent: (html || mailHtml(text, null, /^Hello\b/.test(String(text)))).replace(/\{\{SITE\}\}/g, siteUrl(env))})
   });
   return r.ok;
 };

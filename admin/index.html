@@ -1430,7 +1430,7 @@ function mSig() {
 /* Envois de la page Participer : candidatures de mentors, témoignages, opportunités proposées */
 const PARTL = {langues: {fr: 'Français', en: 'Anglais', ar: 'Arabe', pt: 'Portugais'}, dispo: {'1-2': '1 à 2 heures par mois', '3-5': '3 à 5 heures par mois', '5+': 'Plus de 5 heures par mois'},
   aide: {dossier: 'Relecture de CV et de lettres', bourse: 'Candidature à une bourse', orientation: 'Orientation et choix d\'études', entretien: 'Préparation aux entretiens', emploi: 'Recherche de stage ou d\'emploi', projet: 'Projet ou entreprise'},
-  statut: {accepte: ['ok', 'accepté'], refuse: ['', 'refusé'], retire: ['', 'retiré'], publie: ['ok', 'publié'], traite: ['ok', 'ajoutée'], classe: ['', 'classé']}};
+  statut: {accepte: ['ok', 'accepté'], refuse: ['', 'refusé'], retire: ['', 'retiré'], publie: ['ok', 'publié'], traite: ['ok', 'ajoutée'], classe: ['', 'classé'], repondu: ['ok', 'répondu']}};
 const parts = ty => (MEM.participations || []).filter(x => x.type === ty);
 const qa = rows => `<dl class="qa">${rows.filter(r => r[1]).map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`;
 const lienExt = u => u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(u)}</a>` : '';
@@ -1439,6 +1439,7 @@ const partFin = (list, titre, nom, plus = () => '') => list.length ? `<h3 style=
 const partClic = (envoi, ok) => { $('#mpane').onclick = e => { const b = e.target.closest('[data-pd]'); if (!b) return; const dec = b.dataset.pd, box = b.closest('.mc');
   const q = {effacer: 'Effacer définitivement cet envoi ?', refuser: 'Refuser cette candidature ?', retirer: 'Retirer cette personne des mentors ?', publier: 'Publier sur le site ?'}[dec]; if (q && !confirm(q)) return;
   const v = box && box.querySelector('[data-pv]'); if ((dec === 'accepter' || dec === 'publier') && !(v && v.checked)) return alert('Cochez d\'abord la case de vérification.');
+  if (dec === 'repondre' && !box.querySelector('[data-rep]').value.trim()) return alert('Écrivez d\'abord votre réponse.');
   b.disabled = true; act({quoi: 'participation', id: +b.dataset.id, decision: dec, verifie: !!(v && v.checked), ...(box ? envoi(box) : {})}, j => ok && ok(dec, j)).finally(() => { b.disabled = false; }); }; };
 const verif = t => `<label class="sm" style="display:flex;gap:8px;align-items:flex-start;margin-top:12px"><input type="checkbox" data-pv style="margin-top:3px"> <span>${t}</span></label>`;
 function mMentors() {
@@ -1464,15 +1465,19 @@ function mTemRecus() {
     + partFin(all.filter(x => x.statut !== 'nouveau'), 'Déjà traités', x => `${esc(x.donnees.prenom)} · ${esc(x.donnees.quoi)}`);
   partClic(box => ({texte: box.querySelector('[data-pt]').value, conseil: box.querySelector('[data-pc]').value, annee: box.querySelector('[data-pa]').value}), dec => { if (dec === 'publier') return 'Publié. Le témoignage apparaît sur le site dans une à deux minutes.'; });
 }
-/* Messages de la page Contact : la réponse part de votre messagerie */
+/* Messages de la page Contact : la réponse part avec l'adresse du site (MAIL_FROM), jamais avec l'adresse personnelle */
 function mMsgRecus() {
   const all = parts('message'), pend = all.filter(x => x.statut === 'nouveau');
-  $('#mpane').innerHTML = `<p class="muted sm" style="margin:0 0 12px">Répondez par e-mail, puis classez le message.</p>`
+  const r = MEM.reglages || {}, exp = String(r.expediteur || ''), duSite = /@syxafrica\.com$/i.test(exp);
+  const note = !r.email ? 'L\'envoi d\'e-mails n\'est pas encore réglé dans Cloudflare : vous ne pouvez pas répondre d\'ici.'
+    : `Votre réponse part avec <b>${esc(exp)}</b>. Votre adresse personnelle n'apparaît pas. Si la personne répond, son message arrive à <b>contact@syxafrica.com</b>.`;
+  $('#mpane').innerHTML = `<p class="muted sm" style="margin:0 0 12px">${note}</p>${r.email && !duSite ? '<p class="warnb">Attention : cette adresse d\'envoi n\'est pas une adresse syxafrica.com. Changez MAIL_FROM dans Cloudflare avant de répondre.</p>' : ''}`
     + (pend.length ? pend.map(x => { const d = x.donnees; return `<div class="card mc"><h3>${esc(d.nom || 'Visiteur')}</h3><div class="meta">${d.pays ? esc(country(d.pays)) + ' · ' : ''}reçu le ${dd(x.cree_le)}</div>
-      ${qa([['E-mail', contactHtml(x)], ['Message', `<span style="white-space:pre-wrap">${esc(d.message)}</span>`]])}
-      <div class="dec"><a class="btn ok" href="mailto:${esc(x.email)}?subject=${encodeURIComponent(x.langue === 'en' ? 'Your message to SYX Africa' : 'Votre message à SYX Africa')}">Répondre</a><button class="btn line" data-pd="classer" data-id="${x.id}">Classer</button><button class="btn no" data-pd="effacer" data-id="${x.id}">Effacer</button></div></div>`; }).join('') : '<div class="card empty" style="padding:22px">Aucun message à lire.</div>')
-    + partFin(all.filter(x => x.statut !== 'nouveau'), 'Déjà classés', x => `<b>${esc(x.donnees.nom || 'Visiteur')}</b><br><span class="sm">${esc(String(x.donnees.message || '').slice(0, 140))}</span>`);
-  partClic(() => ({}));
+      ${qa([['E-mail', esc(x.email)], ['Message', `<span style="white-space:pre-wrap">${esc(d.message)}</span>`]])}
+      ${r.email ? `<div class="dec"><textarea data-rep rows="5" maxlength="5000" aria-label="Votre réponse" style="flex-basis:100%" placeholder="${x.langue === 'en' ? 'Votre réponse, en anglais de préférence : cette personne utilise le site en anglais.' : 'Votre réponse'}"></textarea></div><p class="muted sm" style="margin:6px 0 0">« ${x.langue === 'en' ? 'Dear' : 'Bonjour'}${d.nom ? ' ' + esc(d.nom) : ''} » et la signature de l'équipe s'ajoutent tout seuls.</p>` : ''}
+      <div class="dec">${r.email ? `<button class="btn ok" data-pd="repondre" data-id="${x.id}">Envoyer la réponse</button>` : ''}<button class="btn line" data-pd="classer" data-id="${x.id}">Classer sans répondre</button><button class="btn no" data-pd="effacer" data-id="${x.id}">Effacer</button></div></div>`; }).join('') : '<div class="card empty" style="padding:22px">Aucun message à lire.</div>')
+    + partFin(all.filter(x => x.statut !== 'nouveau'), 'Déjà traités', x => `<b>${esc(x.donnees.nom || 'Visiteur')}</b> · ${esc(x.email || '')}<br><span class="sm">${esc(String(x.donnees.message || '').slice(0, 140))}</span>`);
+  partClic(box => ({reponse: (box.querySelector('[data-rep]') || {}).value || ''}), dec => dec === 'repondre' ? 'Réponse envoyée' : undefined);
 }
 /* Opportunités : la fiche de la rubrique choisie est préremplie avec l'envoi du visiteur */
 const GENRES = {bourse: ['Bourse d\'études', 'bourses'], stage: ['Stage', 'offres'], emploi: ['Emploi', 'offres'], jeunes: ['Programme pour jeunes', 'offres'], concours: ['Concours ou prix', 'concours'], formation: ['Formation gratuite', 'formations'], evenement: ['Événement', 'evenements'], autre: ['Autre', '']};
