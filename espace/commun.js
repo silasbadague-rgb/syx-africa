@@ -22,11 +22,15 @@ window.SYXCommun = o => {
 
   /* ===== Emojis : réagir, et en glisser dans un texte ===== */
   const RXS = {merci: ['❤️', 'J’aime', 'Love it'], pouce: ['👍', 'D’accord', 'Agree'], rire: ['😂', 'Drôle', 'Funny'], bravo: ['👏', 'Bravo', 'Well done'], feu: ['🔥', 'Excellent', 'Great'], oh: ['😮', 'Étonnant', 'Surprising'], triste: ['😢', 'Triste', 'Sad'], prie: ['🙏', 'Merci', 'Thank you']};
-  const EMO = '😀 😂 🤣 😅 😊 😍 😎 🤩 😉 🙂 😇 🤗 🤔 🤫 😮 😴 😢 😭 😡 🥳 👍 👎 👏 🙌 🙏 💪 🤝 👋 ✌️ 👌 ❤️ 💙 💛 💚 🔥 ⭐ ✨ 🎉 🎂 🏆 🎯 🚀 💡 📚 🎓 💼 📅 ✅ ❌ ⚠️ ❓ 🌍 ☕ ⚽ 🎶'.split(' ');
-  const puces = rx => Object.keys(RXS).filter(k => rx.t[k]).map(k => `<button type="button" class="cem" data-rx="${k}" aria-pressed="${rx.m === k}" title="${t(RXS[k][1], RXS[k][2])}" aria-label="${t(RXS[k][1], RXS[k][2])} : ${rx.t[k]}"><span>${RXS[k][0]}</span>${rx.t[k]}</button>`).join('');
-  const choix = m => `<div class="cmp" role="group" aria-label="${t('Choisir une réaction', 'Choose a reaction')}">${Object.entries(RXS).map(([k, r]) => `<button type="button" data-rx="${k}" aria-pressed="${m === k}" title="${t(r[1], r[2])}" aria-label="${t(r[1], r[2])}">${r[0]}</button>`).join('')}</div>`;
+  const EMO = '😀 😃 😄 😁 😆 😅 😂 🤣 😊 😇 🙂 🙃 😉 😌 😍 🥰 😘 😋 😜 🤪 😎 🤩 🥳 😏 🤗 🤭 🤫 🤔 🤨 😐 🙄 😬 😴 😪 😮 😲 😳 🥺 😢 😭 😤 😡 😱 😰 🤯 🥱 🤒 🤓 👍 👎 👏 🙌 🙏 🤝 💪 👋 ✌️ 🤞 👌 👊 👀 🫶 💃 🕺 ❤️ 🧡 💛 💚 💙 💜 🖤 💔 💯 🔥 ⭐ ✨ 🎉 🎊 🎂 🎁 🏆 🥇 🎯 🚀 💡 📚 🎓 📝 💼 💻 📱 📅 ⏰ 📌 💰 ✅ ❌ ⚠️ ❓ ❗ 🌍 ☀️ 🌙 🌧️ 🌹 ☕ 🍽️ 🍗 🥭 🍍 ⚽ 🏀 🎶 🥁 🦁 🐘 ✈️ 🏠'.split(' ');
+  const rxn = k => RXS[k] || [k, k, k]; // une autre réaction est l'emoji lui-même
+  const puces = rx => [...Object.keys(RXS).filter(k => rx.t[k]), ...Object.keys(rx.t).filter(k => !RXS[k])].map(k => `<button type="button" class="cem" data-rx="${esc(k)}" aria-pressed="${rx.m === k}" title="${esc(t(rxn(k)[1], rxn(k)[2]))}" aria-label="${esc(t(rxn(k)[1], rxn(k)[2]))} : ${rx.t[k]}"><span>${esc(rxn(k)[0])}</span>${rx.t[k]}</button>`).join('');
+  const choix = m => `<div class="cmp" role="group" aria-label="${t('Choisir une réaction', 'Choose a reaction')}">${Object.entries(RXS).map(([k, r]) => `<button type="button" data-rx="${k}" aria-pressed="${m === k}" title="${t(r[1], r[2])}" aria-label="${t(r[1], r[2])}">${r[0]}</button>`).join('')}<button type="button" class="cpl" data-tous title="${t('Plus d’emojis', 'More emojis')}" aria-label="${t('Plus d’emojis', 'More emojis')}">${ic('plus', 20)}</button></div>`;
   const fermer = () => document.querySelectorAll('.cmp,.cmg').forEach(z => z.remove());
-  document.addEventListener('click', e => { if (!e.target.closest('.cmp,.cmg,[data-ouvre]')) fermer(); });
+  // Le « + » remplace les huit réactions par la grande liste ; un emoji qui a déjà un nom garde ce nom
+  document.addEventListener('click', e => { const p = e.target.closest('[data-tous]');
+    if (p) { const nom = Object.fromEntries(Object.entries(RXS).map(([k, r]) => [r[0], k])); p.closest('.cmp').outerHTML = `<div class="cmg gau" role="group" aria-label="Emojis">${EMO.map(z => `<button type="button" data-rx="${nom[z] || z}" aria-label="${z}">${z}</button>`).join('')}</div>`; return; }
+    if (e.target.isConnected && !e.target.closest('.cmp,.cmg,[data-ouvre]')) fermer(); });
   document.addEventListener('keydown', e => { const z = e.key === 'Escape' && document.querySelector('.cmp,.cmg'); if (z) { e.preventDefault(); fermer(); } });
   // Ouvre les réactions juste au-dessus du bouton
   const ouvrir = (b, html) => { const deja = b.parentElement.querySelector('.cmp,.cmg'); fermer(); if (!deja) b.insertAdjacentHTML('afterend', html); };

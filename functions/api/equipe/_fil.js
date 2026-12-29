@@ -11,6 +11,8 @@ import {lettre} from '../_mail.js';
 export const GROUPES = ['equipe', 'ambassadeurs'];
 // Réactions : une seule par personne sur chaque publication ou réponse (une réponse est notée avec son numéro en négatif). 0 = le fondateur
 export const REACTIONS = ['merci', 'pouce', 'rire', 'bravo', 'feu', 'oh', 'triste', 'prie'];
+// Les huit premières ont un nom ; toute autre réaction est l'emoji lui-même, et rien d'autre qu'un emoji
+const estReaction = v => typeof v === 'string' && (REACTIONS.includes(v) || (v.length <= 16 && /^\p{Extended_Pictographic}[\p{Extended_Pictographic}\p{Emoji_Modifier}\u200d\ufe0f]*$/u.test(v)));
 const GENRES = ['message', 'annonce', 'souci', 'idee'], PAR_PAGE = 15, MAX_MAILS = 40;
 export const FONDATEUR = {id: null, fondateur: true};
 const jour = v => { const s = String(v || ''); return /^\d{4}-\d{2}-\d{2}$/.test(s) && !isNaN(Date.parse(s)) ? s : null; };
@@ -115,7 +117,7 @@ export const actionFil = async ({env, moi, droits, b, prevenir, ecrire}) => {
       let cle = null;
       if (b.reponse) { const r = Number.isInteger(b.reponse) ? await DB.prepare('SELECT * FROM fil_reponses WHERE id = ?').bind(b.reponse).first() : null; if (r && (r.cible === 'fil' ? await post(r.cible_id) : await duBureau(r.cible_id))) cle = -r.id; }
       else { const x = await post(b.id); if (x) cle = x.id; }
-      if (!cle) return non('introuvable', 404); if (b.champ && !REACTIONS.includes(b.champ)) return non('champs');
+      if (!cle) return non('introuvable', 404); if (b.champ && !estReaction(b.champ)) return non('champs');
       await DB.batch([DB.prepare("DELETE FROM fil_marques WHERE fil_id = ? AND compte_id = ? AND quoi != 'lu'").bind(cle, moiId), ...(b.champ ? [DB.prepare('INSERT OR IGNORE INTO fil_marques (fil_id, compte_id, quoi, cree_le) VALUES (?, ?, ?, ?)').bind(cle, moiId, b.champ, t)] : [])]);
       return ok({rx: (await reactions([cle]))[cle] || {t: {}, m: ''}});
     }
