@@ -184,6 +184,7 @@ svg.ch1{width:100%;height:auto;display:block}
 <main class="doc" id="doc"><div class="sheet msg">Préparation du rapport…</div></main>
 
 <script src="afrique.js"></script>
+<script src="../compteurs.js"></script>
 <script>
 'use strict';
 const $ = s => document.querySelector(s);
@@ -269,7 +270,7 @@ const mosaique = (cols, rows, graine, cls) => {
 function load() {
   if (!key()) return gate();
   $('#doc').innerHTML = '<div class="sheet msg">Préparation du rapport…</div>'; DATA = null;
-  const FILES = ['bourses', 'offres', 'ecoles', 'formations', 'actualites', 'concours'], m = M;
+  const FILES = SYX_COMPTE.FICHIERS, m = M;
   Promise.all([
     fetch('../api/admin/rapport?mois=' + M, {headers: {'x-cle-admin': key()}, cache: 'no-store'}).then(r => r.json()).catch(() => ({etat: 'absent'})),
     ...FILES.map(f => fetch(`../data/${f}.json`, {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).catch(() => null))
@@ -277,7 +278,9 @@ function load() {
     if (m !== M) return; // un autre mois a été choisi entre-temps
     if (R.etat === 'refuse') { try { localStorage.removeItem(KK); } catch (e) {} return gate('Cette clé n\'est pas la bonne.'); }
     if (R.etat !== 'ok') { $('#doc').innerHTML = '<div class="sheet msg"><h2>Le rapport n\'est pas disponible ici</h2><p class="prose">Il fonctionne sur syxafrica.com, où la base de données est liée au site. Si vous y êtes déjà, vérifiez votre connexion, puis rechargez la page.</p></div>'; return; }
-    const D = {}; FILES.forEach((f, i) => D[f] = fs[i] && Array.isArray(fs[i].liste) ? fs[i].liste : []);
+    // Mêmes listes et mêmes nombres que le site et l'espace fondateur (compteurs.js)
+    const n = new Date(), jour = [n.getFullYear(), String(n.getMonth() + 1).padStart(2, '0'), String(n.getDate()).padStart(2, '0')].join('-');
+    const D = SYX_COMPTE.listes(Object.fromEntries(FILES.map((f, i) => [f, fs[i]])), jour);
     DATA = [R, D]; draw(R, D);
   });
 }
@@ -343,8 +346,8 @@ function draw(R, D) {
   const today = new Date(); today.setHours(0, 0, 0, 0);
   const ouverte = x => !x.cloturee && (x.en_continu || !x.date_limite || new Date(x.date_limite) >= today);
   // Comme sur la page Bourses : sans date limite annoncée, l'appel n'est pas encore ouvert
-  const bOpen = D.bourses.filter(x => x.date_limite && ouverte(x)).length, oOpen = D.offres.filter(ouverte).length;
-  const pays = new Set(D.ecoles.map(x => x.pays).filter(x => x && x !== 'XX')).size;
+  const bOpen = D.bourses.filter(x => x.date_limite && ouverte(x)).length, oOpen = D.offresOuvertes.length;
+  const pays = SYX_COMPTE.paysDe(D.ecoles).size;
   const newsM = D.actualites.filter(x => x.date_iso && String(x.date_iso).slice(0, 7) === M).length;
   const S = saved(), A = window.AFRIQUE || {};
   // Le document peut sortir de l'équipe : prénom et initiale seulement, comme sur les pages de vérification

@@ -318,6 +318,7 @@ table.kv td:first-child{color:var(--soft);font-size:13px;width:34%;vertical-alig
 <script src="bureau.js" defer></script>
 <script src="partage.js" defer></script>
 <script src="../vert.js"></script>
+<script src="../compteurs.js"></script>
 <script src="connexion.js"></script>
 </head>
 <body>
@@ -504,9 +505,9 @@ const ico = (k, s = 20) => `<svg class="ico" width="${s}" height="${s}" viewBox=
 const sansPiege = x => typeof x === 'string' ? (/^[\s\u0000-\u001f]*(javascript|data|vbscript)[\s\u0000-\u001f]*:/i.test(x) ? '' : x) : Array.isArray(x) ? x.map(sansPiege) : x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, sansPiege(v)])) : x;
 /* Catalogue des opportunités : lu dans data/, comme le site */
 let CAT = null, catP = null;
-const loadCat = () => catP || (catP = Promise.all(['bourses', 'offres'].map(f => fetch('../data/' + f + '.json', {cache: 'no-cache'}).then(r => r.json().then(sansPiege)).then(j => j.liste || []).catch(() => [])))
-  .then(([B, O]) => {
-    const td = isoToday();
+const loadCat = () => catP || (catP = Promise.all(['bourses', 'offres', 'masques'].map(f => fetch('../data/' + f + '.json', {cache: 'no-cache'}).then(r => r.json().then(sansPiege)).then(j => j.liste || []).catch(() => [])))
+  .then(([bourses, offres, masques]) => {
+    const td = isoToday(), {bourses: B, offres: O} = SYX_COMPTE.listes({bourses, offres, masques}, td); // sans les doublons ni les fiches mises de côté
     const b = B.map(x => ({p: 'bourses', kind: t('Bourse', 'Scholarship'), n: x.nom, alt: [x.nom], u: x.lien, org: lang === 'en' ? x.destination_en : x.destination_fr, desc: lang === 'en' ? x.texte_en : x.texte_fr, who: lang === 'en' ? x.public_en : x.public_fr, per: lang === 'en' ? x.periode_en : x.periode_fr,
       dl: x.date_limite || '', pays: x.pays_eligibles || [], niv: x.niveaux || [], dom: x.domaines || ['*'], fin: x.financement, open: !x.cloturee && (!x.date_limite || x.date_limite >= td)}));
     const o = O.map(x => ({p: 'emplois', kind: x.type === 'stage' ? t('Stage', 'Internship') : x.type === 'jeunes' ? t('Programme jeunes', 'Youth programme') : t('Emploi', 'Job'), n: lang === 'en' ? x.nom_en || x.nom_fr : x.nom_fr, alt: [x.nom_fr, x.nom_en].filter(Boolean), u: x.lien, org: x.organisme, desc: lang === 'en' ? x.conditions_en : x.conditions_fr,

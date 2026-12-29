@@ -31,6 +31,9 @@
 /vert.js
   Cache-Control: no-cache
 
+/compteurs.js
+  Cache-Control: no-cache
+
 /entreprises/*
   Cache-Control: no-cache
 

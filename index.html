@@ -4153,10 +4153,11 @@ const mapEcole = x => {
 };
 ECOLES.length = 0;
 /* Écoles : chargées à part (data/ecoles.json une fois hébergé, sinon data/ecoles-data.js), pour alléger la page. */
-/* Nombres affichés pendant le chargement, avant l'arrivée des listes à jour. Le navigateur garde ensuite les derniers nombres vus. */
-let CPT = {suivies: 119, bourses: 135, ecoles: 2339, concours: 140}, dataOk = false;
+/* Nombres affichés pendant le chargement, avant l'arrivée des listes à jour : aucun n'est écrit ici, data/compte.json les donne tout de suite
+   (« … » en attendant). Le navigateur garde ensuite les derniers nombres vus. */
+let CPT = {suivies: '…', bourses: '…', ecoles: '…', concours: '…'}, dataOk = false;
 try { const c = JSON.parse(localStorage.getItem('syx-compte') || 'null'); if (c && Date.now() - c.le < 2592e5) CPT = Object.assign(CPT, c.n); } catch (e) {}
-/* Nombre d'écoles : compté par le site dans les fichiers publiés (functions/data/compte.json.js), sans attendre tout l'annuaire. */
+/* Nombres comptés par le site dans les fichiers publiés (functions/data/compte.json.js), sans attendre les listes ni tout l'annuaire. */
 let ECOLES_N = CPT.ecoles;
 const MINI = [], nbEcoles = () => ECOLES.length ? ECOLES.length + MINI.length : ECOLES_N;
 const mapMini = (c, d, [n, s, v, t, doms]) => { const nom = n + (s && s !== n ? ' (' + s + ')' : ''), lieu = (x, i) => (x ? x + ', ' : '') + paysName(c)[i], ve = v.replace(/^Région (?:du |de la |de l'|des )(.+) \(chef-lieu (.+)\)$/, '$1 region (main town $2)'); return {mini: 1, n: [nom, nom], l: [lieu(v, 0), lieu(ve, 1)], t: d.t, u: t === 'g' && d.g || d.u, pays: c, type: 'prive', doms, adm: ['dossier'], ville: v, vs: v ? v.split(', ') : [], ti: d.titre, le: d.le, f: {}}; };
@@ -4169,8 +4170,8 @@ const sansPiege = x => typeof x === 'string' ? (/^[\s\u0000-\u001f]*(javascript|
 const isHosted = () => /^https?:$/.test(location.protocol) && !window.claude && window.top === window && typeof fetch === 'function';
 const afterEcoles = () => { try { mkSECTIONS(); mkDATA(); mkALL(); } catch (e) {} try { render(); } catch (e) {} try { route(false); } catch (e) {} };
 const compteEcoles = () => fetch('data/compte.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).then(j => {
-  const n = j && j.ecoles; if (!Number.isInteger(n) || n < 1 || ecState === 2 || n === ECOLES_N) return;
-  ECOLES_N = CPT.ecoles = n; gardeCompte(); mkSECTIONS(); render();
+  const n = Object.keys(CPT).filter(k => j && Number.isInteger(j[k]) && j[k] > 0 && j[k] !== CPT[k] && !(k === 'ecoles' ? ecState === 2 : dataOk)); if (!n.length) return;
+  n.forEach(k => CPT[k] = j[k]); ECOLES_N = CPT.ecoles; gardeCompte(); mkSECTIONS(); render();
 }).catch(() => {});
 const needEcoles = () => {
   if (ecState === 1 || ecState === 2) return; ecState = 1; clearTimeout(ecTimer);
@@ -6651,7 +6652,7 @@ addEventListener('hashchange', () => setTimeout(() => badgeAnim(), 60));
 const drawHero = () => {
   const en = lang === 'en';
   const open = dataOk ? BOURSES.filter(bOuv).length : 0;
-  const suiv = nbSuivies(); $('#h-open').innerHTML = en ? `<b>${suiv}</b> scholarships tracked${open ? `, <b>${open}</b> open right now` : ''}` : `<b>${suiv}</b> bourses suivies${open ? `, dont <b>${open}</b> ouverte${open > 1 ? 's' : ''} en ce moment` : ''}`; $('#hbadge').style.visibility = ''; badgeAnim();
+  const suiv = nbSuivies(); $('#h-open').innerHTML = !+suiv ? (en ? 'Scholarships tracked' : 'Bourses suivies') : en ? `<b>${suiv}</b> scholarships tracked${open ? `, <b>${open}</b> open right now` : ''}` : `<b>${suiv}</b> bourses suivies${open ? `, dont <b>${open}</b> ouverte${open > 1 ? 's' : ''} en ce moment` : ''}`; $('#hbadge').style.visibility = ''; badgeAnim();
   const next = BOURSES.filter(b => b.dl && daysLeft(b.dl) >= 0).sort((a, b) => a.dl.localeCompare(b.dl)).slice(0, 4);
   $('#h-dl').innerHTML = next.map(b => { const n = daysLeft(b.dl); return `<li><a href="${esc(b.dlu || b.u)}" target="_blank" rel="noopener"><span>${esc(bNom(b))}<small>${esc(fmtDate(b.dl))}</small></span><i>${n === 0 ? (en ? 'today' : "aujourd'hui") : (en ? n + ' days' : n + ' jours')}</i></a></li>`; }).join('');
   $('#hq').placeholder = en ? 'Scholarship, internship, course, keyword…' : 'Bourse, stage, formation, mot-clé…';
@@ -7894,7 +7895,7 @@ try { drawLex(); } catch (e) {}
     const off = $('#sp-offers');
     if (off) off.innerHTML = (SP.offres || []).map(o => `<article class="pm-plan${o.id === 'partenaire' ? ' best' : ''}"><h3>${esc(two(o, 'nom'))}</h3><p class="pm-price"><b>${esc(two(o, 'prix'))}</b></p><ul>${(o[en_ ? 'avantages_en' : 'avantages_fr'] || o.avantages_fr || []).map(a => `<li>${esc(a)}</li>`).join('')}</ul><a class="btn ghost" href="#sp-form" data-spo="${esc(o.id)}">${L('Choisir', 'Choose')}</a></article>`).join('');
     const sel = $('#sp-sel'); if (sel) { const c = sel.value; sel.innerHTML = (SP.offres || []).map(o => `<option>${esc(two(o, 'nom'))}</option>`).join('') + `<option>${L('Je ne sais pas encore', 'Not sure yet')}</option>`; if (c) sel.value = c; }
-    const n1 = $('#sp-n1'); if (n1) { n1.textContent = fmt(nbSuivies() + FORMATIONS.length + nbConcours() + EMPLOIS.length); $('#sp-n2').textContent = fmt(nbEcoles()); }
+    const n1 = $('#sp-n1'); if (n1) { const s = nbSuivies() + FORMATIONS.length + nbConcours() + EMPLOIS.length, e = nbEcoles(); n1.textContent = +s ? fmt(s) : '…'; $('#sp-n2').textContent = +e ? fmt(e) : '…'; }
     /* bandeau de la page d'accueil */
     const home = $('#v-accueil'); let band = $('#sp-band');
     if (home && !band) { band = document.createElement('div'); band.id = 'sp-band'; band.className = 'w sp-band'; home.appendChild(band); }
