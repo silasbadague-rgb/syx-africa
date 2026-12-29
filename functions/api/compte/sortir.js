@@ -7,6 +7,8 @@ export async function onRequestPost({request, env}) {
   const [b, err] = await readBody(request); if (err) return err;
   await ensure(env.DB);
   const me = await readSession(request, env);
+  // Sans connexion valable, rien ne serait supprimé : le dire au lieu de répondre « ok »
+  if (!me && b && b.supprimer === true) return json({connecte: false}, 401);
   const m = /(?:^|;\s*)syx_s=([a-f0-9]{64})/.exec(request.headers.get('cookie') || '');
   if (m) await env.DB.prepare('DELETE FROM sessions WHERE hash = ?').bind(await sha(m[1])).run();
   if (me && b && b.supprimer === true) {

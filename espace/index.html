@@ -234,7 +234,7 @@ fieldset{border:0;padding:0;margin:16px 0 0}legend{font-weight:600;font-size:14p
 .ck input:checked+span{color:var(--soft);text-decoration:line-through}
 .emptybox{text-align:center;padding:40px 20px}.emptybox .ico{color:var(--gold);margin-bottom:8px}.emptybox p{max-width:460px;margin:8px auto 16px}
 /* Candidatures */
-.dout{border:0;border-radius:18px;max-width:480px;width:calc(100% - 28px);box-sizing:border-box}.dout::backdrop{background:rgba(10,24,56,.55)}.dout h2{margin-top:0}.dout-b{display:grid;gap:10px;margin-top:14px}.dout-b .btn{justify-content:center;width:100%}.dout-b .lnk{justify-self:center;padding:8px}
+.dout{border:0;border-radius:18px;max-width:480px;width:calc(100% - 28px);box-sizing:border-box}.dout::backdrop{background:rgba(10,24,56,.55)}.dout h2{margin-top:0}.dout-b{display:grid;gap:10px;margin-top:14px}.dout-b .btn{justify-content:center;width:100%}.dout-b .lnk{justify-self:center;padding:8px}.dout{color:var(--ink);max-height:92vh;overflow:auto}.dout p{margin:10px 0 0}.dout-l{margin:6px 0 0;padding-left:20px}.dout-c{text-align:left;font:inherit;color:inherit;background:var(--card);border:1.5px solid var(--rule);border-radius:14px;padding:13px 15px;cursor:pointer}.dout-c:hover,.dout-c:focus-visible{border-color:var(--gold)}.dout-c:disabled{opacity:.55}.dout-c b,.dout-c span{display:block}.dout-c span{font-size:13.5px;color:var(--soft);margin-top:3px}
 .stages{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-bottom:14px}
 .stages button{border:1px solid var(--rule);background:var(--card);border-radius:14px;padding:12px 8px;cursor:pointer;text-align:center;font:inherit;color:inherit;border-bottom:4px solid var(--sc,var(--navy))}
 .stages button b{display:block;font-family:var(--disp);font-size:24px;color:var(--sc,var(--navy))}.stages button span{font-size:12px;color:var(--soft);line-height:1.2;display:block}
@@ -389,25 +389,44 @@ const themeBtn = () => { const b = $('#theme'), l = sombre() ? t('Mode clair', '
 const themeMettre = on => { document.documentElement.classList.toggle('sombre', on); try { localStorage.setItem('syx-espace-theme', on ? 'sombre' : 'clair'); } catch (e) {} themeBtn(); document.querySelectorAll('[data-th]').forEach(b => b.classList.toggle('on', (b.dataset.th === 'sombre') === on)); };
 $('#theme').onclick = () => themeMettre(!sombre());
 $('#lang').onclick = () => { SYXConnexion.retenir(); lang = lang === 'en' ? 'fr' : 'en'; CAT = null; catP = null; try { localStorage.setItem('lang', lang); } catch (e) {} try { regionNames = new Intl.DisplayNames([lang], {type: 'region'}); } catch (e) {} chrome(); render(); };
-/* Déconnexion : sur un appareil partagé, la personne suivante verrait les favoris et candidatures gardés ici. On propose de les effacer, après les avoir enregistrés dans le compte. */
-const LOCAL = ['syx-fav', 'syx-apps', 'syx-steps', 'syx-alerte-profil', 'syx-sync-base', 'syx-aiprof', 'syx-elig', 'syx-plan', 'syx-amb-form', 'syx-amb-photo', 'syx-bureau-secours'];
-const sortir = async () => { if (window.SYXBureau) await SYXBureau.fermer(); await api('compte/sortir', {}); ME = null; STATE = 'out'; render(); };
+/* Déconnexion : le travail est d'abord enregistré dans le compte. Sur un appareil partagé, on l'efface ensuite de l'appareil, jamais du compte. */
+const LOCAL = ['syx-fav', 'syx-apps', 'syx-steps', 'syx-alerte-profil', 'syx-sync-base', 'syx-aiprof', 'syx-elig', 'syx-plan', 'syx-amb-form', 'syx-amb-photo', 'syx-equipe-photo'];
+const effacerIci = () => { LOCAL.forEach(k => { try { localStorage.removeItem(k); } catch (x) {} }); CPHOTO = undefined; };
+const sortir = async () => {
+  clearTimeout(pushT); if (window.SYXBureau && aBureau()) await SYXBureau.enregistrer();
+  let r; try { r = await api('compte/sortir', {}); } catch (e) { return false; }
+  if (r.s !== 200) return false; // toujours connecté : l'espace de travail reste ouvert
+  if (window.SYXBureau) await SYXBureau.fermer();
+  ME = null; STATE = 'out'; SYNC = {t: null, ok: null, lu: false}; CPHOTO = undefined; return true;
+};
 $('#out').onclick = () => {
   const old = $('#dlg-out'); if (old) old.remove();
+  const photo = ['syx-amb-photo', 'syx-equipe-photo'].some(k => { try { return localStorage.getItem(k); } catch (e) { return false; } });
+  const garde = [t('vos favoris, vos candidatures et vos alertes', 'your saved items, applications and alerts'), t('votre plan d’action et vos réponses au questionnaire', 'your action plan and questionnaire answers'),
+    ME.ambassadeur && ME.ambassadeur.statut === 'accepte' && t('vos filleuls, vos points et vos attestations', 'your referrals, points and certificates'),
+    ME.equipe && t('votre travail dans l’équipe : documents, notes et propositions', 'your team work: documents, notes and proposals')].filter(Boolean);
   const d = document.createElement('dialog'); d.id = 'dlg-out'; d.className = 'card pad dout'; d.setAttribute('aria-labelledby', 'dlg-out-t');
-  d.innerHTML = `<h2 class="s" id="dlg-out-t">${t('Effacer aussi vos informations de cet appareil ?', 'Also erase your information from this device?')}</h2>
-    <p>${t('Au cybercafé ou sur le téléphone d’une autre personne, choisissez « Effacer ». Vos favoris et vos candidatures restent dans votre compte.', 'In a cybercafé or on someone else’s phone, choose “Erase”. Your favourites and applications stay in your account.')}</p>
-    <p class="muted sm">${t('Votre plan d’action et vos réponses au questionnaire, gardés seulement sur cet appareil, seront perdus.', 'Your action plan and questionnaire answers, kept only on this device, will be lost.')}</p>
-    <div class="dout-b"><button type="button" class="btn gold" data-o="effacer">${t('Effacer et me déconnecter', 'Erase and sign out')}</button><button type="button" class="btn line" data-o="garder">${t('Garder et me déconnecter', 'Keep and sign out')}</button><button type="button" class="lnk" data-o="">${t('Annuler', 'Cancel')}</button></div><p class="alert hide" id="dlg-out-m" role="status"></p>`;
+  d.innerHTML = `<h2 class="s" id="dlg-out-t">${t('Se déconnecter', 'Sign out')}</h2>
+    <p class="dout-ok"><b>${t('Votre compte n’est pas supprimé.', 'Your account is not deleted.')}</b> ${t('Vous retrouverez tout à votre prochaine connexion :', 'You will find everything next time you sign in:')}</p>
+    <ul class="dout-l">${garde.map(x => `<li>${x}</li>`).join('')}</ul>
+    <p><b>${t('Quel appareil utilisez-vous ?', 'Which device are you using?')}</b></p>
+    <div class="dout-b"><button type="button" class="dout-c" data-o="garder"><b>${t('Je suis sur mon appareil', 'I am on my own device')}</b><span>${t('Me déconnecter, sans rien effacer.', 'Sign me out, without erasing anything.')}</span></button>
+    <button type="button" class="dout-c" data-o="effacer"><b>${t('Appareil partagé : tout effacer d’ici', 'Shared device: erase everything from here')}</b><span>${t('Cybercafé ou téléphone d’une autre personne. Votre travail est enregistré dans votre compte, puis effacé de cet appareil seulement.', 'Cybercafé or someone else’s phone. Your work is saved to your account, then erased from this device only.')}${photo ? ' ' + t('Seule la photo de votre carte sera à remettre.', 'Only the photo on your card will need to be added again.') : ''}</span></button>
+    <button type="button" class="lnk" data-o="">${t('Annuler et rester connecté', 'Cancel and stay signed in')}</button></div><p class="alert hide" id="dlg-out-m" role="status"></p>`;
   document.body.appendChild(d);
   d.onclick = async e => { const b = e.target.closest('[data-o]'); if (!b) return; if (!b.dataset.o) return d.close();
-    d.querySelectorAll('button').forEach(x => { x.disabled = true; });
-    clearTimeout(pushT); try { await push(); } catch (x) { SYNC.ok = false; }
-    if (b.dataset.o === 'effacer') {
-      if (!SYNC.ok) { d.querySelectorAll('button').forEach(x => { x.disabled = false; }); const m = $('#dlg-out-m'); m.classList.remove('hide'); m.textContent = t('Connexion trop faible : vos candidatures n’ont pas pu être enregistrées dans votre compte. Réessayez avant d’effacer.', 'Weak connection: your applications could not be saved to your account. Try again before erasing.'); return; }
-      LOCAL.forEach(k => { try { localStorage.removeItem(k); } catch (x) {} });
+    const bs = d.querySelectorAll('button'), m = $('#dlg-out-m'), stop = texte => { bs.forEach(x => { x.disabled = false; }); m.classList.remove('hide'); m.textContent = texte; };
+    bs.forEach(x => { x.disabled = true; }); m.classList.add('hide');
+    const effacer = b.dataset.o === 'effacer';
+    clearTimeout(pushT); let s = 0; try { s = await syncPull(); } catch (x) { SYNC.ok = false; }
+    if (effacer) {
+      if (s === 401) return stop(t('Votre session est terminée : votre travail n’a pas pu être enregistré, donc rien n’a été effacé. Touchez « Je suis sur mon appareil », reconnectez-vous, puis recommencez.', 'Your session has ended: your work could not be saved, so nothing was erased. Tap “I am on my own device”, sign in again, then retry.'));
+      if (!SYNC.ok) return stop(t('Connexion trop faible : votre travail n’a pas pu être enregistré dans votre compte, donc rien n’a été effacé. Réessayez dans un moment.', 'Weak connection: your work could not be saved to your account, so nothing was erased. Try again in a moment.'));
+      if (window.SYXBureau && aBureau() && !await SYXBureau.enregistrer()) return stop(t('Votre document ouvert n’est pas encore enregistré, donc rien n’a été effacé. Vérifiez qu’il a un titre, puis réessayez.', 'Your open document is not saved yet, so nothing was erased. Check that it has a title, then try again.'));
     }
-    d.close(); await sortir(); };
+    if (!await sortir()) return stop(t('Connexion trop faible : vous êtes encore connecté. Réessayez dans un moment.', 'Weak connection: you are still signed in. Try again in a moment.'));
+    if (effacer) effacerIci();
+    d.close(); render(); if (effacer) fait(t('C’est effacé de cet appareil. Votre compte est intact.', 'Erased from this device. Your account is intact.')); };
   d.showModal();
 };
 
@@ -541,15 +560,32 @@ const toggleFav = (n, u, p) => { let F = favs(); F = F.some(f => f.n === n) ? F.
 const addApp = (n, u, p, dl) => { const A = apps(); if (A.some(a => a.n === n)) return; A.push({n, u: u || '', p: p || '', s: 'rep', dl: dl || '', rl: '', note: '', t: Date.now(), m: Date.now()}); store.set('syx-apps', A); pushSoon(); };
 
 /* Synchronisation avec le compte : fusion à trois (téléphone, compte, dernier état commun) pour ne perdre ni ajout ni suppression */
-let SYNC = {t: null, ok: null}, pushT = null;
+let SYNC = {t: null, ok: null, lu: false}, pushT = null;
 const merge3 = (L, S, base, pick) => {
   const B = base ? new Set(base) : null, mL = new Map(L.map(x => [x.n, x])), mS = new Map(S.map(x => [x.n, x])), out = [];
   mL.forEach((x, k) => { if (mS.has(k)) out.push(pick(x, mS.get(k))); else if (!(B && B.has(k))) out.push(x); });
   mS.forEach((x, k) => { if (!mL.has(k) && !(B && B.has(k))) out.push(x); });
   return out;
 };
+/* Fiches uniques (questionnaire, plan, profil de l'assistant, brouillon ambassadeur) : la plus récente gagne, d'après sa date t.
+   Seules les réponses partent vers le compte : la liste des bourses trouvées se recalcule. */
+const FICHES = {elig: ['syx-elig', ['pays', 'niv', 'dom', 'age', 'exp', 't']], plan: ['syx-plan', ['t']], aiprof: ['syx-aiprof', ['pays', 'niv', 'dom', 'bud', 'lg', 'obj', 't']],
+  amb: ['syx-amb-form', ['nom', 'pays', 'communaute', 'reseaux', 'telephone', 'motivation', 'promotion', 'disponibilite', 'langue_documents', 't']]};
+const ficheDe = k => { const [cle, champs] = FICHES[k], x = store.get(cle, null); return x && typeof x === 'object' ? Object.fromEntries(champs.filter(c => x[c] !== undefined).map(c => [c, x[c]])) : null; };
+const oter = k => { try { localStorage.removeItem(k); } catch (e) {} };
+/* Une autre personne se connecte sur cet appareil : ce qui est déjà dans le compte de la précédente ne passe pas dans le sien */
+const changerDePersonne = () => {
+  const B = store.get('syx-sync-base', null); if (!B || !B.qui || B.qui === ME.compte.email) return;
+  const F = new Set(B.fav || []), A = new Set(B.apps || []), st = steps();
+  store.set('syx-fav', favs().filter(x => !F.has(x.n))); store.set('syx-apps', apps().filter(x => !A.has(x.n)));
+  (B.steps || []).forEach(k => { delete st[k]; }); store.set('syx-steps', st);
+  if (alerte() && alerte().contact === B.alerte) oter('syx-alerte-profil');
+  Object.keys(FICHES).forEach(k => { const x = ficheDe(k); if (x && (x.t || 0) === (B.fiches || {})[k]) oter(FICHES[k][0]); });
+  oter('syx-amb-photo'); oter('syx-equipe-photo'); oter('syx-sync-base');
+};
 const syncPull = async () => {
-  const r = await api('compte/donnees'); if (r.s !== 200) { SYNC.ok = false; return; }
+  const r = await api('compte/donnees'); if (r.s !== 200) { SYNC.ok = false; return r.s; }
+  if (!ME) return 401; changerDePersonne(); SYNC.lu = true;
   const S = r.j.donnees;
   if (S) {
     const base = store.get('syx-sync-base', null) || {};
@@ -558,15 +594,19 @@ const syncPull = async () => {
     store.set('syx-apps', merge3(apps(), Array.isArray(S.apps) ? S.apps : [], base.apps, newer));
     const st = steps(); Object.entries(S.steps || {}).forEach(([k, v]) => { if (Array.isArray(v)) st[k] = [...new Set([...(st[k] || []), ...v])].sort((a, b) => a - b); }); store.set('syx-steps', st);
     if (!alerte() && S.alerte) store.set('syx-alerte-profil', S.alerte);
+    Object.keys(FICHES).forEach(k => { const x = ficheDe(k), y = S[k], vu = (base.fiches || {})[k], cle = FICHES[k][0], d = v => v.t || 0;
+      if (y && (x ? d(y) > d(x) : vu !== d(y))) store.set(cle, y); // plus récente ailleurs, ou pas encore sur cet appareil
+      else if (!y && x && vu === d(x)) oter(cle); }); // effacée sur un autre appareil
   }
-  await push();
+  await push(); return SYNC.ok ? 200 : 0;
 };
 const push = async () => {
   const d = {fav: favs(), apps: apps(), steps: steps(), alerte: alerte()};
+  Object.keys(FICHES).forEach(k => { d[k] = ficheDe(k); });
   const r = await api('compte/donnees', {donnees: d});
-  SYNC.ok = r.s === 200; if (SYNC.ok) { SYNC.t = Date.now(); store.set('syx-sync-base', {fav: d.fav.map(x => x.n), apps: d.apps.map(x => x.n)}); }
+  SYNC.ok = r.s === 200; if (SYNC.ok) { SYNC.t = Date.now(); if (ME) store.set('syx-sync-base', {qui: ME.compte.email, fav: d.fav.map(x => x.n), apps: d.apps.map(x => x.n), steps: Object.keys(d.steps), alerte: d.alerte ? d.alerte.contact : undefined, fiches: Object.fromEntries(Object.keys(FICHES).filter(k => d[k]).map(k => [k, d[k].t || 0]))}); }
 };
-const pushSoon = () => { clearTimeout(pushT); pushT = setTimeout(push, 800); };
+const pushSoon = () => { clearTimeout(pushT); pushT = setTimeout(() => (SYNC.lu ? push() : syncPull()).catch(() => { SYNC.ok = false; }), 800); }; // jamais d'envoi avant d'avoir lu le compte : il serait écrasé
 
 /* Navigation */
 const NAV = () => {
@@ -895,7 +935,7 @@ function paneParam() {
     <div class="card pad" id="sx"></div>
     <div class="card pad"><h2 class="s">${t('Langue', 'Language')}</h2><div class="chips" style="margin-top:10px"><button type="button" data-l="fr" class="${lang === 'fr' ? 'on' : ''}">Français</button><button type="button" data-l="en" class="${lang === 'en' ? 'on' : ''}">English</button></div></div>
     <div class="card pad"><h2 class="s">${t('Apparence', 'Appearance')}</h2><div class="chips" style="margin-top:10px"><button type="button" data-th="clair" class="${sombre() ? '' : 'on'}">${t('Mode clair', 'Light mode')}</button><button type="button" data-th="sombre" class="${sombre() ? 'on' : ''}">${t('Mode sombre', 'Dark mode')}</button></div></div>
-    <div class="card pad"><h2 class="s">${t('Sur tous mes appareils', 'On all my devices')}</h2><p class="muted sm">${t('Vos favoris, candidatures, étapes cochées et alertes sont gardés sur ce téléphone et recopiés sur votre compte à chaque ouverture de votre espace. Connectez-vous sur un autre appareil pour les retrouver.', 'Your saved items, applications, ticked steps and alerts are kept on this phone and copied to your account each time you open your space. Sign in on another device to find them there.')}</p>
+    <div class="card pad"><h2 class="s">${t('Sur tous mes appareils', 'On all my devices')}</h2><p class="muted sm">${t('Vos favoris, candidatures, étapes cochées, alertes, votre plan d’action, vos réponses au questionnaire et votre profil pour l’assistant sont gardés sur cet appareil et recopiés sur votre compte à chaque ouverture de votre espace. Connectez-vous sur un autre appareil pour les retrouver.', 'Your saved items, applications, ticked steps, alerts, action plan, questionnaire answers and assistant profile are kept on this device and copied to your account each time you open your space. Sign in on another device to find them there.')}</p>
       <p class="sm">${SYNC.ok ? `<span class="pill ok">${t('À jour', 'Up to date')}</span> ${t('dernière copie à', 'last copy at')} ${new Date(SYNC.t).toLocaleTimeString(lang === 'en' ? 'en-GB' : 'fr-FR', {hour: '2-digit', minute: '2-digit'})}` : SYNC.ok === false ? `<span class="pill warn">${t('Pas encore copié', 'Not copied yet')}</span>` : '…'}</p><button class="btn line" id="sy">${t('Copier maintenant', 'Copy now')}</button></div></div>
     <div class="col"><div class="card pad"><h2 class="s">${t('Mes données', 'My data')}</h2><p class="muted sm">${t('Compte créé le', 'Account created on')} ${fmtD(c.cree_le)}. ${t('Nous ne gardons que votre profil et ce que vous enregistrez dans cet espace. Rien n’est vendu ni partagé.', 'We only keep your profile and what you save in this space. Nothing is sold or shared.')}</p><button class="btn line" id="exp">${t('Télécharger mes données', 'Download my data')}</button></div>
     <div class="card pad danger"><h2 class="s">${t('Supprimer mon compte', 'Delete my account')}</h2><p class="muted sm">${t('Votre compte et toutes vos données sont effacés tout de suite, y compris vos alertes et votre abonnement Premium si vous en avez un. Cette action est définitive.', 'Your account and all your data are erased immediately, including your alerts and your Premium subscription if you have one. This cannot be undone.')}</p><button class="btn red" type="button" id="del">${t('Supprimer définitivement', 'Delete permanently')}</button></div></div></div>`;
@@ -903,8 +943,8 @@ function paneParam() {
   document.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { if (b.dataset.l !== lang) $('#lang').click(); });
   document.querySelectorAll('[data-th]').forEach(b => b.onclick = () => themeMettre(b.dataset.th === 'sombre'));
   $('#sy').onclick = async () => { $('#sy').disabled = true; await syncPull(); paneParam(); };
-  $('#exp').onclick = () => { const blob = new Blob([JSON.stringify({compte: c, favoris: favs(), candidatures: apps(), etapes: steps(), alertes: alerte(), ...(aBureau() ? {equipe: SYXBureau.tout()} : {})}, null, 2)], {type: 'application/json'}); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'SYX-Africa-mes-donnees.json'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 3000); };
-  $('#del').onclick = async () => { if (!confirm(t('Supprimer définitivement votre compte et toutes vos données ?', 'Permanently delete your account and all your data?'))) return; const o = alerte(); await api('compte/sortir', {supprimer: true}); if (o && o.canal === 'whatsapp') await api('alertes', {action: 'desinscrire', canal: o.canal, contact: o.contact}); ['syx-fav', 'syx-apps', 'syx-steps', 'syx-alerte-profil', 'syx-sync-base'].forEach(k => { try { localStorage.removeItem(k); } catch (e) {} }); ME = null; STATE = 'out'; render(); };
+  $('#exp').onclick = () => { const blob = new Blob([JSON.stringify({compte: c, favoris: favs(), candidatures: apps(), etapes: steps(), alertes: alerte(), questionnaire: ficheDe('elig'), plan: ficheDe('plan'), profil_assistant: ficheDe('aiprof'), brouillon_ambassadeur: ficheDe('amb'), ...(aBureau() ? {equipe: SYXBureau.tout()} : {})}, null, 2)], {type: 'application/json'}); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'SYX-Africa-mes-donnees.json'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 3000); };
+  $('#del').onclick = async () => { if (!confirm(t('Supprimer définitivement votre compte et toutes vos données ?', 'Permanently delete your account and all your data?'))) return; const o = alerte(); clearTimeout(pushT); const s = await api('compte/sortir', {supprimer: true}).catch(() => ({s: 0})); if (s.s !== 200) return alert(s.s === 401 ? t('Votre session est terminée : rien n’a été supprimé. Reconnectez-vous, puis recommencez.', 'Your session has ended: nothing was deleted. Sign in again, then retry.') : t('Connexion trop faible : votre compte n’a pas été supprimé. Réessayez.', 'Weak connection: your account was not deleted. Try again.')); if (o && o.canal === 'whatsapp') await api('alertes', {action: 'desinscrire', canal: o.canal, contact: o.contact}); effacerIci(); oter('syx-bureau-secours'); ME = null; STATE = 'out'; SYNC = {t: null, ok: null, lu: false}; render(); };
 }
 
 function paneAmbWrap() {
@@ -928,7 +968,7 @@ function paneAmb(sel = '#pane') {
       <label class="chkl"><input type="checkbox" name="reglement" value="oui" required> <span>${t('J\'ai lu et j\'accepte le règlement du programme Ambassadeurs.', 'I have read and accept the Ambassador programme rules.')}</span></label>
       <button class="btn gold" style="margin-top:16px">${t('Envoyer ma candidature', 'Send my application')}</button><div class="msg" id="af-m"></div></form>`;
     $('#af').onsubmit = async e => { e.preventDefault(); const d = Object.fromEntries(new FormData(e.target)); const r = await api('ambassadeur/candidature', d);
-      if (r.s === 200) { try { localStorage.removeItem('syx-amb-form'); } catch (x) {} fait(); load(); } else say($('#af-m'), 'bad', errText(r.j)); };
+      if (r.s === 200) { try { localStorage.removeItem('syx-amb-form'); } catch (x) {} pushSoon(); fait(); load(); } else say($('#af-m'), 'bad', errText(r.j)); };
     return;
   }
   if (a.statut === 'candidature') { P.innerHTML = `<div class="card pad" style="max-width:720px"><span class="pill warn">${t('En cours d\'étude', 'Under review')}</span><h2 class="s" style="margin-top:10px">${t('Candidature envoyée le', 'Application sent on')} ${fmtD(a.candidate_le)}</h2><p class="muted">${t('Le fondateur lit chaque candidature et peut vous proposer un court échange. Vous recevrez sa réponse par e-mail.', 'The founder reads every application and may suggest a short call. You will receive the answer by e-mail.')}</p></div>`; return; }
