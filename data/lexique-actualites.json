@@ -310,6 +310,18 @@
    "definition_en": "Artificial intelligence refers to computer programs that can carry out tasks that usually need human reasoning, such as understanding text, recognising an image or making a forecast. They learn from large amounts of data rather than only following hand-written rules. It is used, for example, to translate, detect plant diseases or assess insurance risks.",
    "origine": "claude",
    "masquer": false
+  },
+  {
+   "terme_fr": "Obligation",
+   "terme_en": "Bond",
+   "variantes": [
+    "obligation",
+    "obligations"
+   ],
+   "definition_fr": "Une obligation est un titre de dette : en l'achetant, un investisseur prête de l'argent à un État ou à une entreprise, qui s'engage à lui verser des intérêts puis à rembourser la somme à une date fixée. Une euro-obligation est une obligation émise sur les marchés internationaux, souvent en dollars ou en euros.",
+   "definition_en": "A bond is a debt security: by buying it, an investor lends money to a government or a company, which promises to pay interest and then repay the amount on a set date. A eurobond is a bond issued on international markets, often in dollars or euros.",
+   "origine": "claude",
+   "masquer": false
   }
  ]
 }

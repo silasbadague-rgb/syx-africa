@@ -35,6 +35,41 @@
    "nom": "Formations agricoles du Centre Songhaï",
    "raison": "Page introuvable, pas de remplaçant officiel.",
    "depuis": "2026-12-28"
+  },
+  {
+   "lien": "https://www.cameroondesks.com/2026/08/concours-polytechnique-yaounde-site-meyomessala-con.html",
+   "prefixe": false,
+   "nom": "Concours de Polytechnique Yaoundé, site de Meyomessala (page source)",
+   "raison": "Page introuvable (Jojo), aucune page de remplacement lue.",
+   "depuis": "2026-12-29"
+  },
+  {
+   "lien": "https://ensea.ed.ci/document-category/annales-concours/annales-ise/",
+   "prefixe": false,
+   "nom": "Annales ISE de l'ENSEA (lien de la fiche école)",
+   "raison": "Page introuvable (Jojo et mon contrôle). La fiche reste.",
+   "depuis": "2026-12-29"
+  },
+  {
+   "lien": "https://www.mesrsi.gov.bf/fileadmin/user_upload/storage/fichiers/Arre__te___2025-246_Carte",
+   "prefixe": true,
+   "nom": "Arrêté 2025-246 sur la carte universitaire (MESRSI Burkina)",
+   "raison": "Document introuvable (Jojo). Les fiches des universités restent.",
+   "depuis": "2026-12-29"
+  },
+  {
+   "lien": "https://www.mesrsi.gov.bf/fileadmin/user_upload/storage/fichiers/Declaration_liminaire__Orientation_2025__.pdf",
+   "prefixe": false,
+   "nom": "Déclaration sur l'orientation 2025 (MESRSI Burkina)",
+   "raison": "Document introuvable (Jojo). La fiche reste.",
+   "depuis": "2026-12-29"
+  },
+  {
+   "lien": "http://e-soratra.univ-antananarivo.mg",
+   "prefixe": true,
+   "nom": "Inscription en ligne de l'Université d'Antananarivo",
+   "raison": "Adresse inconnue (Jojo). La fiche reste.",
+   "depuis": "2026-12-29"
   }
  ]
 }

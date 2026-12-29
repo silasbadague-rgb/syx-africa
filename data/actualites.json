@@ -1745,6 +1745,177 @@
    ],
    "date_iso": "2026-12-20",
    "date_limite": ""
+  },
+  {
+   "date_fr": "28 décembre 2026",
+   "date_en": "28 December 2026",
+   "secteur_fr": "Dette publique",
+   "secteur_en": "Public debt",
+   "titre_fr": "Éthiopie : la dette en euro-obligations restructurée, Fitch relève la note à CCC+",
+   "titre_en": "Ethiopia: eurobond debt restructured, Fitch raises the rating to CCC+",
+   "texte_fr": "Près de trois ans après son défaut de paiement, l'Éthiopie a bouclé l'échange de son euro-obligation d'un milliard de dollars, accepté par 98,46 % des créanciers. Le pays a émis 897,54 millions de dollars de nouvelles obligations, et l'agence Fitch a fait passer sa note de RD, qui signifie défaut partiel, à CCC+, une note qui reste très risquée mais sort du défaut.",
+   "texte_en": "Nearly three years after its default, Ethiopia has completed the exchange of its one-billion-dollar eurobond, accepted by 98.46% of creditors. The country issued $897.54 million in new bonds, and Fitch moved its rating from RD, meaning restricted default, to CCC+, a rating that remains very risky but is out of default.",
+   "source": "Financial Afrik",
+   "lien": "https://www.financialafrik.com/en/2026/12/28/ethiopia-eurobond-exchange-completed-fitch-upgrades-rating-to-ccc/",
+   "rubrique": "finance",
+   "pays": [
+    "ET"
+   ],
+   "date_iso": "2026-12-28",
+   "date_limite": ""
+  },
+  {
+   "date_fr": "28 décembre 2026",
+   "date_en": "28 December 2026",
+   "secteur_fr": "Assurance",
+   "secteur_en": "Insurance",
+   "titre_fr": "Égypte : Misr Life et Amenli préparent six assurances souscrites entièrement en ligne",
+   "titre_en": "Egypt: Misr Life and Amenli prepare six insurance products bought fully online",
+   "texte_fr": "L'assureur public Misr Life Insurance s'associe au courtier numérique Amenli pour proposer six produits d'assurance dont le choix, le devis, la souscription et le paiement de la prime se feront sur une plateforme en ligne. L'accord ouvre d'abord une phase d'intégration technique, et les produits ne sont pas encore commercialisés.",
+   "texte_en": "State insurer Misr Life Insurance is teaming up with digital broker Amenli to offer six insurance products whose selection, quote, subscription and premium payment will all happen on an online platform. The agreement first opens a technical integration phase, and the products are not yet on sale.",
+   "source": "Financial Afrik",
+   "lien": "https://www.financialafrik.com/en/2026/12/28/egypt-misr-life-and-amenli-prepare-six-100-digital-insurance-products/",
+   "rubrique": "finance",
+   "pays": [
+    "EG"
+   ],
+   "date_iso": "2026-12-28",
+   "date_limite": ""
+  },
+  {
+   "date_fr": "28 décembre 2026",
+   "date_en": "28 December 2026",
+   "secteur_fr": "Mobile Money",
+   "secteur_en": "Mobile money",
+   "titre_fr": "Mobile Money : l'arnaque au transfert « envoyé par erreur »",
+   "titre_en": "Mobile money: the “sent by mistake” transfer scam",
+   "texte_fr": "Un faux SMS annonce un dépôt, puis un inconnu appelle en disant s'être trompé de destinataire et réclame le remboursement, alors qu'aucun argent n'a été reçu, si bien que la victime envoie son propre argent. Wave conseille de vérifier soi-même l'historique dans l'application officielle, de ne jamais renvoyer l'argent directement, de ne jamais donner ses codes et de signaler l'escroquerie à la police.",
+   "texte_en": "A fake text message announces a deposit, then a stranger calls claiming to have sent money to the wrong person and asks for a refund, although no money was received, so the victim sends their own money. Wave advises checking the history yourself in the official app, never sending money back directly, never sharing your codes and reporting the scam to the police.",
+   "source": "Sika Finance",
+   "lien": "https://www.sikafinance.com/marches/tribune-wave-comment-eviter-larnaque-aux-transferts-pretendument-envoyes-par-erreur_66588",
+   "rubrique": "arnaques",
+   "pays": [
+    "SN",
+    "CI"
+   ],
+   "date_iso": "2026-12-28",
+   "date_limite": ""
+  },
+  {
+   "date_fr": "28 décembre 2026",
+   "date_en": "28 December 2026",
+   "secteur_fr": "Données et paiements",
+   "secteur_en": "Data and payments",
+   "titre_fr": "Nigeria : les données de paiement devront être hébergées dans le pays dès le 1er janvier 2027",
+   "titre_en": "Nigeria: payment data must be hosted in the country from 1 January 2027",
+   "texte_fr": "La Banque centrale du Nigeria inspecte depuis le 22 décembre les centres de données du pays, car une circulaire de juin impose aux banques et fintechs de traiter et conserver leurs données de paiement au Nigeria à partir du 1er janvier 2027. Selon une enquête d'octobre auprès de 44 institutions, 57 % se disent prêtes mais seulement 18 % ont commencé à migrer leurs données.",
+   "texte_en": "Since 22 December the Central Bank of Nigeria has been inspecting the country's data centres, because a June circular requires banks and fintechs to process and store their payment data in Nigeria from 1 January 2027. According to an October survey of 44 institutions, 57% say they are ready but only 18% have started moving their data.",
+   "source": "Sika Finance",
+   "lien": "https://www.sikafinance.com/marches/nigeria-les-datacenters-passes-au-crible-avant-lecheance-de-janvier-2027-sur-lhebergement-local-des-donnees-de-paiement_66586",
+   "rubrique": "tech",
+   "pays": [
+    "NG"
+   ],
+   "date_iso": "2026-12-28",
+   "date_limite": ""
+  },
+  {
+   "date_fr": "27 décembre 2026",
+   "date_en": "27 December 2026",
+   "secteur_fr": "Cybersécurité",
+   "secteur_en": "Cybersecurity",
+   "titre_fr": "La BOAD confirme une cyberattaque par rançongiciel",
+   "titre_en": "BOAD confirms a ransomware cyberattack",
+   "texte_fr": "La Banque ouest-africaine de développement a annoncé le 26 décembre à Lomé avoir été victime d'un rançongiciel, un logiciel qui bloque ou vole des données pour exiger une rançon, avec une divulgation de données repérée sur des sources externes. La banque dit maintenir ses activités essentielles, ne précise pas la nature des données touchées et appelle à se méfier des sollicitations inhabituelles.",
+   "texte_en": "The West African Development Bank announced on 26 December in Lomé that it had been hit by ransomware, software that locks or steals data to demand a ransom, with data disclosure spotted on outside sources. The bank says it is keeping essential operations running, does not say what data was affected and urges caution with unusual requests.",
+   "source": "Financial Afrik",
+   "lien": "https://www.financialafrik.com/en/2026/12/27/boad-the-bank-confirms-a-ransomware-cyberattack/",
+   "rubrique": "tech",
+   "pays": [
+    "TG",
+    "BJ",
+    "BF",
+    "CI",
+    "GW",
+    "ML",
+    "NE",
+    "SN"
+   ],
+   "date_iso": "2026-12-27",
+   "date_limite": ""
+  },
+  {
+   "date_fr": "28 décembre 2026",
+   "date_en": "28 December 2026",
+   "secteur_fr": "Croissance",
+   "secteur_en": "Growth",
+   "titre_fr": "Togo : une croissance de 6 % à 6,3 % annoncée pour 2026",
+   "titre_en": "Togo: growth of 6% to 6.3% announced for 2026",
+   "texte_fr": "Dans un communiqué du 26 décembre, le gouvernement togolais annonce une croissance de 6 % à 6,3 % en 2026, malgré une hausse d'environ 32 % des prix du pétrole, et une inflation d'environ 1,3 % en novembre. Le déficit budgétaire est passé de 3 % à 3,4 % du PIB à cause des subventions aux carburants, et le budget 2027 atteint 2 684,1 milliards de FCFA.",
+   "texte_en": "In a statement on 26 December, Togo's government announced growth of 6% to 6.3% in 2026, despite oil prices rising by about 32%, and inflation of about 1.3% in November. The budget deficit rose from 3% to 3.4% of GDP because of fuel subsidies, and the 2027 budget reaches 2,684.1 billion CFA francs.",
+   "source": "Sika Finance",
+   "lien": "https://www.sikafinance.com/marches/togo-malgre-les-turbulences-economiques-mondiales-lome-maintient-sa-croissance-economique-a-plus-de-6_66587",
+   "rubrique": "eco",
+   "pays": [
+    "TG"
+   ],
+   "date_iso": "2026-12-28",
+   "date_limite": ""
+  },
+  {
+   "date_fr": "28 décembre 2026",
+   "date_en": "28 December 2026",
+   "secteur_fr": "Télécoms",
+   "secteur_en": "Telecoms",
+   "titre_fr": "Bénin : Maroc Telecom et l'État s'allient pour un opérateur de plus de 11 millions d'abonnements",
+   "titre_en": "Benin: Maroc Telecom and the State team up for an operator with over 11 million subscriptions",
+   "texte_fr": "Moov Africa Bénin, filiale de Maroc Telecom, va racheter la SBIN, l'opérateur public qui exploite la marque Celtiis, avant de fusionner les deux sociétés. Maroc Telecom détiendra 61 % de l'ensemble et l'État béninois 39 %, pour plus de 11 millions d'abonnements mobiles, mais l'opération attend encore les autorisations réglementaires et le prix n'a pas été publié.",
+   "texte_en": "Moov Africa Benin, a Maroc Telecom subsidiary, is to buy SBIN, the state operator behind the Celtiis brand, before merging the two companies. Maroc Telecom will hold 61% of the combined company and the Beninese State 39%, for more than 11 million mobile subscriptions, but the deal still awaits regulatory approval and the price has not been published.",
+   "source": "Sika Finance",
+   "lien": "https://www.sikafinance.com/marches/benin-maroc-telecom-sallie-a-letat-pour-creer-un-geant-des-telecommunications-de-plus-de-11-millions-dabonnements_66580",
+   "rubrique": "eco",
+   "pays": [
+    "BJ",
+    "MA"
+   ],
+   "date_iso": "2026-12-28",
+   "date_limite": ""
+  },
+  {
+   "date_fr": "26 décembre 2026",
+   "date_en": "26 December 2026",
+   "secteur_fr": "Arachide",
+   "secteur_en": "Groundnuts",
+   "titre_fr": "Sénégal : les transformateurs d'arachide réclament une ligne de crédit pour acheter la récolte",
+   "titre_en": "Senegal: groundnut processors call for a credit line to buy the harvest",
+   "texte_fr": "Plus de 170 décortiqueurs, huiliers et commerçants de Touba demandent un crédit disponible avant chaque campagne, car seuls les acheteurs agréés qui prouvent disposer des fonds peuvent désormais acheter directement aux paysans. Au prix plancher de 305 FCFA le kilo, 1 000 tonnes coûtent 305 millions de FCFA, et le 13 décembre seuls 11 % des 1 106 points de collecte autorisés fonctionnaient.",
+   "texte_en": "More than 170 shellers, oil makers and traders in Touba are asking for credit available before each buying season, because only licensed buyers who prove they have the funds may now buy directly from farmers. At the floor price of 305 CFA francs per kilo, 1,000 tonnes cost 305 million CFA francs, and on 13 December only 11% of the 1,106 authorised buying points were operating.",
+   "source": "Agence Ecofin",
+   "lien": "https://www.ecofinagency.com/news-agriculture/2612-62118-senegal-peanut-processors-seek-credit-to-lock-in-supply",
+   "rubrique": "agri",
+   "pays": [
+    "SN"
+   ],
+   "date_iso": "2026-12-26",
+   "date_limite": ""
+  },
+  {
+   "date_fr": "28 décembre 2026",
+   "date_en": "28 December 2026",
+   "secteur_fr": "Prévention des épidémies",
+   "secteur_en": "Epidemic preparedness",
+   "titre_fr": "Sénégal : le ministère de la Santé appelle à mieux se préparer aux épidémies",
+   "titre_en": "Senegal: the Health Ministry calls for better epidemic preparedness",
+   "texte_fr": "À l'occasion de la Journée internationale de la préparation aux épidémies, le 27 décembre, le ministère sénégalais de la Santé et de l'Hygiène publique a fait de la surveillance des maladies, des capacités de riposte et de l'engagement des communautés ses priorités. Il demande aux habitants de signaler toute situation sanitaire inhabituelle au centre de santé le plus proche et de s'informer auprès des sources officielles plutôt que de relayer des rumeurs.",
+   "texte_en": "For the International Day of Epidemic Preparedness on 27 December, Senegal's Ministry of Health and Public Hygiene made disease surveillance, response capacity and community engagement its priorities. It asks residents to report any unusual health situation to the nearest health centre and to rely on official sources rather than spreading rumours.",
+   "source": "PressAfrik",
+   "lien": "https://www.pressafrik.com/Journee-internationale-de-la-preparation-aux-epidemies-le-ministere-de-la-Sante-appelle-a-l-anticipation-et-a-la_a316773.html",
+   "rubrique": "sante",
+   "pays": [
+    "SN"
+   ],
+   "date_iso": "2026-12-28",
+   "date_limite": ""
   }
  ]
 }
