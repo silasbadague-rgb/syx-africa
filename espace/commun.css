@@ -98,4 +98,4 @@ html.sombre .svi,html.dark .svi{--cb:#7eaaff;--cbs:#1c2b4a;--k-annonce:#f2c25a;-
 
 /* Joindre : le mot est écrit à côté du trombone */
 .ctr{gap:6px;align-items:center;font-size:14px;font-weight:600;color:var(--cb)!important;background:var(--cbs);padding:8px 12px!important}
-.cfj{margin-top:14px}.cfj small{display:block;margin-top:6px}.cdl .cfj .ctr{display:flex;justify-content:center;border:1.5px dashed var(--cb);padding:16px 14px!important;margin:0;font-size:15px}
+.cfj{margin-top:14px}.cfj small{display:block;margin-top:6px}.cdl .cfj .ctr{display:flex!important;justify-content:center;border:1.5px dashed var(--cb);padding:16px 14px!important;margin:0;font-size:15px}

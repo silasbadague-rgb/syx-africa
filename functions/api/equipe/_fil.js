@@ -261,7 +261,7 @@ export const actionFil = async ({env, moi, droits, b, prevenir}) => {
       const x = b.id ? await DB.prepare("SELECT * FROM equipe_commun WHERE id = ? AND genre = 'document'").bind(b.id).first() : null; if (b.id && !x) return non('introuvable', 404);
       if (b.suppr === true) { if (x) await DB.batch([...effaceFichiers(DB, "cible = 'commun' AND cible_id = ?", x.id), DB.prepare('DELETE FROM equipe_commun WHERE id = ?').bind(x.id)]); return ok(); }
       const lien = lienSur(clean(b.lien, 600)), d = {titre: clean(b.titre, 160), rayon: parmi(b.rayon, ['guide', 'modele', 'image', 'autre']), detail: cleanLong(b.detail, 400), texte: cleanLong(b.texte, 20000), lien: lien.startsWith('#') ? '' : lien};
-      const docs = await aJoindre(DB, moi.id, b.fichiers); if (!docs) return non('fichiers');
+      const docs = await aJoindre(DB, moiId, b.fichiers); if (!docs) return non('fichiers');
       const oter = (Array.isArray(b.oter) ? b.oter : []).filter(Number.isInteger), restent = x ? ((await fichiersDe(DB, 'commun', [x.id]))[x.id] || []).filter(f => !oter.includes(f.id)).length : 0;
       if (!d.titre || (!d.lien && !d.texte && !docs.length && !restent)) return non('champs');
       if (x) for (const f of oter.slice(0, 20)) await DB.batch(effaceFichiers(DB, "cible = 'commun' AND cible_id = ? AND id = ?", x.id, f));
