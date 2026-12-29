@@ -21,6 +21,7 @@ import {lettre} from '../_mail.js';
 import {actionFondateur} from '../equipe/_consultant.js';
 import {bureauFondateur} from '../equipe/_bureau.js';
 import {actionFil, FONDATEUR} from '../equipe/_fil.js';
+import {enregistrePhoto} from '../equipe/_fichiers.js';
 
 // Rubriques où le fondateur peut publier une opportunité proposée par un visiteur
 const RUB_OPP = ['bourses', 'offres', 'concours', 'formations', 'evenements'];
@@ -269,7 +270,9 @@ export async function onRequestPost({request, env}) {
     }
     case 'consultant': return actionFondateur({env, b, compte, ecrire, J});
     case 'bureau': return bureauFondateur({env, b, compte, ecrire, J});
-    case 'fil': return actionFil({env, moi: FONDATEUR, droits: {groupes: {}, equipe: true}, b, ecrire, prevenir: async () => {}});
+    case 'fil': return actionFil({env, moi: FONDATEUR, droits: {groupes: {}, equipe: true}, b, prevenir: async () => {}});
+    // La photo du fondateur, ou le retrait de celle d'un membre
+    case 'photo': if (Number.isInteger(b.compte_id) && b.compte_id > 0) { await J('Photo de profil retirée', `compte ${b.compte_id}`); return enregistrePhoto(DB, b.compte_id, null); } return enregistrePhoto(DB, 0, b.image);
     case 'proposition': {
       const p = await DB.prepare('SELECT * FROM propositions WHERE id = ?').bind(b.id).first();
       if (!p || p.statut !== 'en_attente') return json({erreur: 'introuvable'}, 404);

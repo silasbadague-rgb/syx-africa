@@ -2,7 +2,7 @@
 // (filleuls par état et par catégorie, points, niveaux, contributions et attestations).
 // GET pour lire, POST pour modifier son profil.
 
-import {resumeFil} from '../equipe/_fil.js';
+import {resumeFil, nonLus} from '../equipe/_fil.js';
 import {json, ensure, readBody, readSession, now, today, clean, CATEGORIES, ambRules, FILLEULS_SQL, PENDING_SQL, summarize, tachesDe, POSTES, civilite, nomSansLien} from '../_base.js';
 
 export async function onRequestGet({request, env}) {
@@ -48,8 +48,9 @@ export async function onRequestGet({request, env}) {
     const props = await env.DB.prepare('SELECT id, rubrique, action, apres, texte, statut, cree_le, decide_le, message FROM propositions WHERE compte_id = ? ORDER BY cree_le DESC LIMIT 60').bind(me.id).all();
     out.equipe = {poste: POSTES[eq.poste] ? eq.poste : null, poste_label: POSTES[eq.poste] ? POSTES[eq.poste].label : null, taches: tachesDe(eq).map(k => ({cle: k, label: POSTES[k].label})), role: eq.role, rubriques: JSON.parse(eq.rubriques || '[]'), mode: eq.mode, pays: eq.pays || null, propositions: props.results};
   }
+  { const p = await env.DB.prepare('SELECT jeton FROM photos WHERE compte_id = ?').bind(me.id).first(); if (p) out.compte.photo = p.jeton; }
   // Discussions : seulement les groupes où la personne a sa place
-  try { const fil = await resumeFil(env.DB, me.id); if (fil.length) out.fil = fil; } catch (e) {}
+  try { const fil = await resumeFil(env.DB, me.id); if (fil.length) { out.fil = fil; out.courrier = await nonLus(env.DB, me.id); } } catch (e) {}
   return json(out);
 }
 
