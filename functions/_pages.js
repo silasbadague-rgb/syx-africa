@@ -38,6 +38,8 @@ const RUB = {
     dek: ['Concours, bourses, résultats et économie africaine, expliqués simplement, avec la source de chaque article.', 'Exams, scholarships, results and the African economy, explained simply, with the source of every article.']}
 };
 const PLAN = 'plan-du-site', APROPOS = 'a-propos';
+// Page du fondateur masquée à sa demande (29 décembre 2026). Pour la remettre : true, et rétablir les photos retirées de img/.
+const FONDATEUR_VISIBLE = false;
 
 const PAYS = {ZA: ['Afrique du Sud', 'South Africa'], DZ: ['Algérie', 'Algeria'], AO: ['Angola', 'Angola'], BJ: ['Bénin', 'Benin'], BW: ['Botswana', 'Botswana'], BF: ['Burkina Faso', 'Burkina Faso'], BI: ['Burundi', 'Burundi'], CM: ['Cameroun', 'Cameroon'], CV: ['Cap-Vert', 'Cabo Verde'], CF: ['Centrafrique', 'Central African Republic'], KM: ['Comores', 'Comoros'], CG: ['Congo', 'Congo'], CI: ['Côte d’Ivoire', 'Côte d’Ivoire'], DJ: ['Djibouti', 'Djibouti'], EG: ['Égypte', 'Egypt'], ER: ['Érythrée', 'Eritrea'], SZ: ['Eswatini', 'Eswatini'], ET: ['Éthiopie', 'Ethiopia'], GA: ['Gabon', 'Gabon'], GM: ['Gambie', 'The Gambia'], GH: ['Ghana', 'Ghana'], GN: ['Guinée', 'Guinea'], GQ: ['Guinée équatoriale', 'Equatorial Guinea'], GW: ['Guinée-Bissau', 'Guinea-Bissau'], KE: ['Kenya', 'Kenya'], LS: ['Lesotho', 'Lesotho'], LR: ['Liberia', 'Liberia'], LY: ['Libye', 'Libya'], MG: ['Madagascar', 'Madagascar'], MW: ['Malawi', 'Malawi'], ML: ['Mali', 'Mali'], MA: ['Maroc', 'Morocco'], MU: ['Maurice', 'Mauritius'], MR: ['Mauritanie', 'Mauritania'], MZ: ['Mozambique', 'Mozambique'], NA: ['Namibie', 'Namibia'], NE: ['Niger', 'Niger'], NG: ['Nigeria', 'Nigeria'], UG: ['Ouganda', 'Uganda'], CD: ['RD Congo', 'DR Congo'], RW: ['Rwanda', 'Rwanda'], ST: ['Sao Tomé-et-Principe', 'São Tomé and Príncipe'], SN: ['Sénégal', 'Senegal'], SC: ['Seychelles', 'Seychelles'], SL: ['Sierra Leone', 'Sierra Leone'], SO: ['Somalie', 'Somalia'], SD: ['Soudan', 'Sudan'], SS: ['Soudan du Sud', 'South Sudan'], TZ: ['Tanzanie', 'Tanzania'], TD: ['Tchad', 'Chad'], TG: ['Togo', 'Togo'], TN: ['Tunisie', 'Tunisia'], ZM: ['Zambie', 'Zambia'], ZW: ['Zimbabwe', 'Zimbabwe'], XX: ['Autres pays d’Afrique', 'Other African countries']};
 const NIVEAUX = {Licence: ['Licence', 'Bachelor’s'], Master: ['Master', 'Master’s'], Doctorat: ['Doctorat', 'PhD'], Leadership: ['Leadership', 'Leadership'], 'Lycée': ['Lycée', 'Secondary school']};
@@ -221,7 +223,7 @@ function page({en, parts, rub, titre, desc, fil, corps, tete, img, suite = '', d
 <nav class="m" aria-label="${en ? 'Sections' : 'Rubriques'}"><div class="w">${Object.keys(RUB).map(k => `<a href="${chemin(en, k)}"${k === rub ? ' aria-current="page"' : ''}>${esc(T(RUB[k].nom))}</a>`).join('')}</div></nav>
 ${tete && BANDEAU[rub] ? `<div class="ba" style="--b:${BANDEAU[rub][0]}"><div class="w"><div>${ariane}${tete}</div>${icone(BANDEAU[rub][1])}</div></div>` : ''}<main class="w"${BANDEAU[rub] ? ` style="--b:${BANDEAU[rub][0]}"` : ''}>${!tete ? ariane : BANDEAU[rub] ? '' : `<div class="tt">${ariane}${tete}</div>`}
 ${corps}</main>
-<footer><div class="w"><p>${en ? 'SYX Africa lists scholarships, schools, jobs and courses for young Africans. All the information is free, with the link to its source.' : 'SYX Africa réunit bourses, écoles, emplois et formations pour les jeunes d’Afrique. Toutes les informations sont gratuites, avec le lien vers leur source.'}</p><p><a href="${app(en, 'alertes')}">${en ? 'Get alerts' : 'Recevoir les alertes'}</a> · <a href="${chemin(en, APROPOS)}">${en ? 'About' : 'À propos'}</a> · <a href="${chemin(en, PLAN)}">${en ? 'Site map' : 'Plan du site'}</a> · <a href="${app(en, 'contact')}">Contact</a></p>${reseaux.length ? `<p>${en ? 'Follow us:' : 'Suivez-nous :'} ${reseaux.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${n}</a>`).join(' · ')}</p>` : ''}</div></footer>
+<footer><div class="w"><p>${en ? 'SYX Africa lists scholarships, schools, jobs and courses for young Africans. All the information is free, with the link to its source.' : 'SYX Africa réunit bourses, écoles, emplois et formations pour les jeunes d’Afrique. Toutes les informations sont gratuites, avec le lien vers leur source.'}</p><p><a href="${app(en, 'alertes')}">${en ? 'Get alerts' : 'Recevoir les alertes'}</a> · <a href="${FONDATEUR_VISIBLE ? chemin(en, APROPOS) : app(en, 'apropos')}">${en ? 'About' : 'À propos'}</a> · <a href="${chemin(en, PLAN)}">${en ? 'Site map' : 'Plan du site'}</a> · <a href="${app(en, 'contact')}">Contact</a></p>${reseaux.length ? `<p>${en ? 'Follow us:' : 'Suivez-nous :'} ${reseaux.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${n}</a>`).join(' · ')}</p>` : ''}</div></footer>
 ${absente ? '' : compteur(parts[0] === APROPOS ? 'apropos' : parts[0], en)}</body></html>`;
 }
 
@@ -581,7 +583,7 @@ async function rendre({request, env}, parts, en) {
   const absente = async () => reponse(request, pg({en, parts: R ? [rub] : [PLAN], rub, absente: true, titre: (en ? 'Page not found' : 'Page introuvable') + ' · SYX Africa', desc: '', fil: [[en ? 'Page not found' : 'Page introuvable', '']],
     corps: `<h1>${en ? 'This page no longer exists' : 'Cette page n’existe plus'}</h1><p class="dek">${en ? 'The listing may have been removed or renamed.' : 'L’annonce a peut-être été retirée ou renommée.'}</p><div class="ac"><a class="bt" href="${R ? chemin(en, rub) : chemin(en, PLAN)}">${R ? esc(T(R.h1)) : en ? 'See all sections' : 'Voir toutes les rubriques'}</a></div>`}), 404);
 
-  if (rub === APROPOS && parts.length === 1) {
+  if (FONDATEUR_VISIBLE && rub === APROPOS && parts.length === 1) {
     const nom = en ? 'About' : 'À propos';
     return reponse(request, pg({en, parts, ...aPropos(en), img: SITE + PARTAGE_FD, fil: [[nom, chemin(en, APROPOS)]]}), 200);
   }
@@ -590,7 +592,7 @@ async function rendre({request, env}, parts, en) {
     const col = (k, l) => `<section class="pa"><details><summary><h2>${esc(T(RUB[k].nom))} (${l.length})</h2></summary><ul class="cp">${l.map(o => `<li><a href="${chemin(en, k, o.slug)}">${esc(nomDe(o.x, en))}</a></li>`).join('')}</ul></details></section>`;
     const nom = en ? 'Site map' : 'Plan du site';
     return reponse(request, pg({en, parts, titre: nom + ' · SYX Africa', desc: en ? 'All the sections, scholarships and competitions on SYX Africa.' : 'Toutes les rubriques, les bourses et les concours de SYX Africa.', img: await image(env, origin, 'partage'), fil: [[nom, chemin(en, PLAN)]],
-      corps: `<h1 style="margin-bottom:28px">${nom}</h1><section class="pa"><h2>${en ? 'Sections' : 'Rubriques'}</h2><ul class="cp">${Object.keys(RUB).map(k => `<li><a href="${chemin(en, k)}">${esc(T(RUB[k].nom))}</a></li>`).join('')}<li><a href="${chemin(en, APROPOS)}">${en ? 'About' : 'À propos'}</a></li></ul></section>${col('bourses', bs)}${col('concours', cs)}`}), 200);
+      corps: `<h1 style="margin-bottom:28px">${nom}</h1><section class="pa"><h2>${en ? 'Sections' : 'Rubriques'}</h2><ul class="cp">${Object.keys(RUB).map(k => `<li><a href="${chemin(en, k)}">${esc(T(RUB[k].nom))}</a></li>`).join('')}<li><a href="${FONDATEUR_VISIBLE ? chemin(en, APROPOS) : app(en, 'apropos')}">${en ? 'About' : 'À propos'}</a></li></ul></section>${col('bourses', bs)}${col('concours', cs)}`}), 200);
   }
   if (!R || parts.length > 2 || (parts.length === 2 && !R.fiches && rub !== 'actualites')) return absente();
 
@@ -634,7 +636,7 @@ export async function plan({request, env}) {
   const origin = new URL(request.url).origin, l = [];
   const deux = (...p) => { const fr = SITE + chemin(false, ...p), en = SITE + chemin(true, ...p), alt = `<xhtml:link rel="alternate" hreflang="fr" href="${fr}"/><xhtml:link rel="alternate" hreflang="en" href="${en}"/>`; l.push(`<url><loc>${fr}</loc>${alt}</url>`, `<url><loc>${en}</loc>${alt}</url>`); };
   l.push(`<url><loc>${SITE}/</loc></url>`);
-  deux(APROPOS);
+  if (FONDATEUR_VISIBLE) deux(APROPOS);
   for (const k of Object.keys(RUB)) {
     deux(k);
     if (k === 'ecoles') for (const c of await paysEcoles(env, origin)) if (c !== PAYS_ECOLES) deux(k + '?pays=' + c);
