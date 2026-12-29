@@ -409,15 +409,13 @@
    "nom": "Concours de l'IFORD, démographie (Yaoundé)",
    "nom_en": "IFORD demography exam (Yaoundé)",
    "type": "ecole",
-   "date_limite": "2026-12-31",
-   "date_epreuves": "2027-02-23",
    "texte_fr": "L'institut africain de démographie forme en master des spécialistes de la population, pour les instituts de statistique, les ministères et les agences des Nations unies.",
    "texte_en": "Africa's demography institute trains population specialists at master's level, for statistics offices, ministries and United Nations agencies.",
-   "periode_fr": "Session 2027 : inscription jusqu'au 31 décembre 2026, épreuves les 23 et 24 février 2027",
-   "periode_en": "2027 session: registration until 31 December 2026, exams on 23 and 24 February 2027",
+   "periode_fr": "Session de février 2027 : l'IFORD annonce le 31 décembre 2026, mais votre pays peut fixer une autre date limite.",
+   "periode_en": "February 2027 session: IFORD announces 31 December 2026, but your country may set a different deadline.",
    "annee_dates": 2027,
    "lien": "https://iford-cm.org/",
-   "lien_communique": "https://infosconcourseducation.com/arrete-concours-iford-2026/",
+   "lien_communique": "https://iford-cm.org/images/concours_2026/affiche_con_2026.jpeg",
    "commun": true,
    "fiche": {
     "membres": [
@@ -425,8 +423,8 @@
      "IFORD has 23 member countries in French-speaking Africa, but each decides whether to hold the exam that year. Ask your national statistics office."
     ],
     "dates": [
-     "31 décembre 2026 : dernier jour d'inscription.\n23 et 24 février 2027 : épreuves.\nCes dates viennent de l'avis camerounais. Vérifiez la clôture dans votre pays.",
-     "31 December 2026: last day to register.\n23 and 24 February 2027: exams.\nThese dates come from the Cameroonian notice. Check the deadline in your country."
+     "L'affiche officielle de l'IFORD annonce une inscription jusqu'au 31 décembre 2026 et des épreuves les 23 et 24 février 2027.\nChaque pays organise le concours et peut fixer une autre date. Confirmez la vôtre auprès de votre direction nationale de la statistique, ou de l'institution désignée par votre pays.\nCameroun : nous n'avons pas trouvé d'avis du ministère de la Fonction publique (MINFOPRA) pour 2027. Un communiqué de l'Université de Bertoua du 19 novembre 2026, relayé par la presse, reprend les dates de l'IFORD. Avant de préparer votre dossier, demandez confirmation au MINFOPRA ou à l'IFORD, au (237) 222 23 29 47.",
+     "IFORD's official poster announces registration until 31 December 2026 and exams on 23 and 24 February 2027.\nEach country runs the exam and may set a different date. Confirm yours with your national statistics office, or the institution your country has appointed.\nCameroon: we have not found a 2027 notice from the Ministry of Public Service (MINFOPRA). A University of Bertoua notice of 19 November 2026, published by the press, repeats IFORD's dates. Before preparing your file, check with MINFOPRA or IFORD, on (237) 222 23 29 47."
     ],
     "dos": [
      "Au Cameroun, le dossier spécial se retire au ministère de la Fonction publique (MINFOPRA), à la direction du développement des ressources humaines de l'État. Ailleurs, à la direction de la statistique ou à l'institution choisie par le pays. On compose dans son pays de résidence.",
@@ -480,20 +478,27 @@
     ],
     "src": [
      [
+      "IFORD, affiche du concours de février 2027",
+      "https://iford-cm.org/images/concours_2026/affiche_con_2026.jpeg"
+     ],
+     [
+      "IFORD, lancement de la session 2027",
+      "https://iford-cm.org/index.php?option=com_content&view=article&id=323&Itemid=920"
+     ],
+     [
       "IFORD, master professionnel",
       "https://iford-cm.org/index.php?Itemid=1098&id=207&option=com_content&view=article"
      ],
      [
-      "Communiqué du 19 novembre 2026",
-      "https://infosconcourseducation.com/arrete-concours-iford-2026/"
-     ],
-     [
-      "Kamerpower, organisation du concours",
-      "https://kamerpower.com/fr/concours-iford-2015-lancement-du-concours-dentree-en-iford/"
+      "Communiqué de l'Université de Bertoua, relayé par Cameroon Desks (presse)",
+      "https://www.cameroondesks.com/2026/11/concours-iford-2026-con.html"
      ]
     ],
-    "le": "2026-12-28"
-   }
+    "le": "2026-12-29"
+   },
+   "date_limite": "2026-12-31",
+   "date_epreuves": "2027-02-23",
+   "date_a_confirmer": true
   },
   {
    "nom": "Concours de l'IEF, finances publiques (Libreville)",
@@ -507,12 +512,11 @@
     "GQ",
     "TD"
    ],
-   "date_limite": "2026-05-29",
    "date_epreuves": "2026-06-20",
    "texte_fr": "Le pôle régional de l'Institut de l'économie et des finances forme les cadres des douanes, des impôts et du Trésor de toute l'Afrique centrale.",
    "texte_en": "The regional arm of the Institute of Economics and Finance trains customs, tax and Treasury officers for the whole of Central Africa.",
-   "periode_fr": "Neuvième promotion : dossiers jusqu'au 29 mai 2026, épreuves en juin et juillet 2026 selon le pays",
-   "periode_en": "Ninth class: files until 29 May 2026, exams in June and July 2026 depending on the country",
+   "periode_fr": "Neuvième promotion (2026) : chaque pays a publié son avis. Cameroun : dossiers jusqu'au 29 mai, épreuves le 20 juin. Gabon : épreuves le 4 juillet.",
+   "periode_en": "Ninth class (2026): each country published its own notice. Cameroon: files until 29 May, exams on 20 June. Gabon: exams on 4 July.",
    "annee_dates": 2026,
    "lien": "https://www.minfopra.gov.cm/images/2026/DDRHE/40_Auditeurs_IEF_PR_2026_Fr.pdf",
    "lien_communique": "https://gabonmediatime.com/libreville-lancement-officiel-du-concours-de-la-9e-promotion-de-lief-pr/",
@@ -1009,7 +1013,6 @@
    "nom": "Concours de l'ESMT, télécommunications (Dakar)",
    "nom_en": "ESMT telecommunications exam (Dakar)",
    "type": "ecole",
-   "date_limite": "2026-05-09",
    "date_epreuves": "2026-05-16",
    "texte_fr": "Fondée par sept États d'Afrique de l'Ouest, l'École supérieure multinationale des télécommunications recrute en licence, en master et en cycle ingénieur.",
    "texte_en": "Founded by seven West African States, the multinational telecommunications school recruits for bachelor's, master's and engineering programmes.",
@@ -4658,7 +4661,8 @@
    "periode_fr": "Session 2026 : inscriptions du 4 mars 2026 au 24 avril 2026",
    "periode_en": "2026 session: registration 4 March 2026 to 24 April 2026",
    "annee_dates": 2026,
-   "lien": "https://fr.allafrica.com/stories/202603060553.html"
+   "lien": "https://defense.gouv.ci/defense/ecoles_militaires",
+   "lien_communique": "https://fr.allafrica.com/stories/202603060553.html"
   },
   {
    "nom": "Concours national commun (CNC), écoles d'ingénieurs du Maroc",
@@ -5004,7 +5008,7 @@
    "periode_fr": "Session 2026 : inscriptions du 27 avril 2026 au 11 mai 2026, épreuves à partir du 20 juin 2026",
    "periode_en": "2026 session: registration 27 April 2026 to 11 May 2026, exams from 20 June 2026",
    "annee_dates": 2026,
-   "lien": "https://lanouvelletribune.info/2026/04/benin-recrutement-de-100-agents-pour-la-justice/",
+   "lien": "https://www.gouv.bj/opportunite/169/avis-recrutement-cent-auditeurs-justice-eleves-greffiers-profit-ministere-justice-legislation/",
    "fiche": {
     "cond": [
      "Auditeur de justice : master en droit et 21 à 35 ans au 1er janvier. Greffier : licence en droit et 18 à 38 ans au 31 décembre. Être béninois.",
@@ -5067,7 +5071,8 @@
      ]
     ],
     "le": "2026-12-29"
-   }
+   },
+   "lien_communique": "https://lanouvelletribune.info/2026/04/benin-recrutement-de-100-agents-pour-la-justice/"
   },
   {
    "nom": "Concours des Eaux, Forêts et Chasse (Bénin)",
@@ -5923,7 +5928,7 @@
    "periode_fr": "Session 2026 : inscriptions du 11 mai 2026 au 20 mai 2026, épreuves à partir du 4 juillet 2026",
    "periode_en": "2026 session: registration 11 May 2026 to 20 May 2026, exams from 4 July 2026",
    "annee_dates": 2026,
-   "lien": "https://www.sidwaya.info/2026/07/06/concours-directs-2026-plus-de-2-millions-de-candidatures-pour-7-545-postes/",
+   "lien": "https://www.econcours.gov.bf/",
    "lien_communique": "https://www.laborpresse.net/concours-directs-niveau-bac-de-ladministration-publique-du-burkina-faso-inscription-en-ligne-du-11-au-20-mai-2026/",
    "fiche": {
     "savoir": [
@@ -6102,7 +6107,7 @@
    "periode_fr": "Session 2026 : dossiers du 7 au 25 septembre, résultats le 9 octobre 2026",
    "periode_en": "2026 session: files from 7 to 25 September, results on 9 October 2026",
    "annee_dates": 2026,
-   "lien": "https://www.emploitogo.info/concours-dentree-a-la-faculte-des-sciences-de-la-sante-fss-2026-2027/",
+   "lien": "https://univ-lome.tg/wp-content/uploads/2026/07/COMMUNIQUE_FSS-1.pdf",
    "fiche": {
     "cond": [
      "Bac C ou D, ou équivalent, de l'année ou de l'année d'avant.",
@@ -6168,7 +6173,8 @@
      ]
     ],
     "le": "2026-12-29"
-   }
+   },
+   "lien_communique": "https://www.emploitogo.info/concours-dentree-a-la-faculte-des-sciences-de-la-sante-fss-2026-2027/"
   },
   {
    "nom": "Entrée à l'ESTBA, biologie et alimentation (Lomé)",
@@ -6183,7 +6189,7 @@
    "periode_fr": "Session 2026 : dossiers du 7 au 25 septembre, résultats le 9 octobre 2026",
    "periode_en": "2026 session: files from 7 to 25 September, results on 9 October 2026",
    "annee_dates": 2026,
-   "lien": "https://www.emploitogo.info/concours-dentree-a-lecole-superieure-des-techniques-biologiques-et-alimentaires-estba/",
+   "lien": "https://univ-lome.tg/wp-content/uploads/2026/07/COMMUNIQUE_ESTBA-1.pdf",
    "fiche": {
     "cond": [
      "Bac C ou D, ou équivalent, de l'année ou de l'année d'avant.",
@@ -6255,7 +6261,8 @@
       ]
      }
     ]
-   }
+   },
+   "lien_communique": "https://www.emploitogo.info/concours-dentree-a-lecole-superieure-des-techniques-biologiques-et-alimentaires-estba/"
   },
   {
    "nom": "Concours de l'INJS, sport et jeunesse (Lomé)",
@@ -6271,7 +6278,7 @@
    "periode_fr": "Session 2026 : dossiers du 7 au 25 septembre, épreuves du 30 septembre au 6 octobre 2026",
    "periode_en": "2026 session: files from 7 to 25 September, trials from 30 September to 6 October 2026",
    "annee_dates": 2026,
-   "lien": "https://yutina.com/togo-ouverture-du-concours-dentree-a-linjs-universite-de-lome-pour-lannee-2026-2027",
+   "lien": "https://univ-lome.tg/wp-content/uploads/2026/07/COMMUNIQUE_INJS-1.pdf",
    "fiche": {
     "cond": [
      "25 ans au plus au 31 décembre. Bac A, C ou D pour l'éducation physique, tout bac pour la filière jeunesse.",
@@ -6346,7 +6353,8 @@
      ]
     ],
     "le": "2026-12-29"
-   }
+   },
+   "lien_communique": "https://yutina.com/togo-ouverture-du-concours-dentree-a-linjs-universite-de-lome-pour-lannee-2026-2027"
   },
   {
    "nom": "Concours de l'ESAAd, assistants administratifs (Lomé)",
@@ -6362,7 +6370,7 @@
    "periode_fr": "Session 2026 : dossiers du 7 au 25 septembre, examen entre le 28 septembre et le 6 octobre 2026",
    "periode_en": "2026 session: files from 7 to 25 September, exam between 28 September and 6 October 2026",
    "annee_dates": 2026,
-   "lien": "https://www.emploitogo.info/concours-dentree-a-lecole-superieure-des-assistants-administratifs-esaad-2026-2027/",
+   "lien": "https://univ-lome.tg/wp-content/uploads/2026/07/COMMUNIQUE_ESAAd-2.pdf",
    "fiche": {
     "cond": [
      "Bac A4, C, D, G1, G2 ou G3. Avec un bac d'avant 2024, il faut justifier les années écoulées.",
@@ -6395,7 +6403,8 @@
      ]
     ],
     "le": "2026-12-29"
-   }
+   },
+   "lien_communique": "https://www.emploitogo.info/concours-dentree-a-lecole-superieure-des-assistants-administratifs-esaad-2026-2027/"
   },
   {
    "nom": "Concours de l'ISICA, journalisme et communication (Lomé)",
@@ -6410,7 +6419,7 @@
    "periode_fr": "Session 2026 : dossiers du 7 au 25 septembre, résultats le 9 octobre 2026",
    "periode_en": "2026 session: files from 7 to 25 September, results on 9 October 2026",
    "annee_dates": 2026,
-   "lien": "https://24heureinfo.com/education/universite-de-lome-le-guide-complet-des-concours-et-appels-a-candidatures-pour-lannee-2026-2027/",
+   "lien": "https://univ-lome.tg/wp-content/uploads/2026/07/COMMUNIQUE_ISICA-1.pdf",
    "fiche": {
     "cond": [
      "Bac A4, C, D, G1 ou G3.",
@@ -6443,7 +6452,8 @@
      ]
     ],
     "le": "2026-12-29"
-   }
+   },
+   "lien_communique": "https://24heureinfo.com/education/universite-de-lome-le-guide-complet-des-concours-et-appels-a-candidatures-pour-lannee-2026-2027/"
   },
   {
    "nom": "Entrée en psychologie appliquée (Université de Lomé)",
@@ -6458,7 +6468,7 @@
    "periode_fr": "Session 2026 : dossiers du 7 au 25 septembre, résultats le 9 octobre 2026",
    "periode_en": "2026 session: files from 7 to 25 September, results on 9 October 2026",
    "annee_dates": 2026,
-   "lien": "https://www.emploitogo.info/concours-dentree-a-la-faculte-des-sciences-de-lhomme-et-de-la-societe-fshs-2026-2027/",
+   "lien": "https://univ-lome.tg/wp-content/uploads/2026/07/COMMUNIQUE_FSHS_Psycho-1.pdf",
    "fiche": {
     "cond": [
      "Bac C, D ou A4 des deux dernières sessions.",
@@ -6495,7 +6505,8 @@
      "Le tri se fait sur les notes de français, de mathématiques et de SVT aux deux bacs.",
      "Selection uses your marks in French, mathematics and life sciences in both bacs."
     ]
-   }
+   },
+   "lien_communique": "https://www.emploitogo.info/concours-dentree-a-la-faculte-des-sciences-de-lhomme-et-de-la-societe-fshs-2026-2027/"
   },
   {
    "nom": "Entrée à l'INSE, sciences de l'éducation (Lomé)",
@@ -6510,7 +6521,7 @@
    "periode_fr": "Session 2026 : dossiers du 7 au 25 septembre, résultats le 9 octobre 2026",
    "periode_en": "2026 session: files from 7 to 25 September, results on 9 October 2026",
    "annee_dates": 2026,
-   "lien": "https://www.emploitogo.info/concours-dentree-a-linstitut-national-des-sciences-de-leducation-inse-2026-2027/",
+   "lien": "https://univ-lome.tg/wp-content/uploads/2026/07/COMMUNIQUE_INSE-1.pdf",
    "fiche": {
     "cond": [
      "Bac A4, C ou D.",
@@ -6543,7 +6554,8 @@
      ]
     ],
     "le": "2026-12-29"
-   }
+   },
+   "lien_communique": "https://www.emploitogo.info/concours-dentree-a-linstitut-national-des-sciences-de-leducation-inse-2026-2027/"
   },
   {
    "nom": "Concours de l'IUT de gestion (Lomé)",
@@ -6558,7 +6570,7 @@
    "periode_fr": "Session 2026 : dossiers du 7 au 25 septembre, résultats le 9 octobre 2026",
    "periode_en": "2026 session: files from 7 to 25 September, results on 9 October 2026",
    "annee_dates": 2026,
-   "lien": "https://24heureinfo.com/education/universite-de-lome-le-guide-complet-des-concours-et-appels-a-candidatures-pour-lannee-2026-2027/",
+   "lien": "https://univ-lome.tg/wp-content/uploads/2026/07/COMMUNIQUE_IUT-G-1.pdf",
    "fiche": {
     "cond": [
      "Bac C, D, G2 ou G3 pour la licence en journée. Une licence en comptabilité et fiscalité, le soir, vise les personnes qui travaillent.",
@@ -6587,7 +6599,8 @@
      ]
     ],
     "le": "2026-12-29"
-   }
+   },
+   "lien_communique": "https://24heureinfo.com/education/universite-de-lome-le-guide-complet-des-concours-et-appels-a-candidatures-pour-lannee-2026-2027/"
   },
   {
    "nom": "Entrée à l'Institut Confucius, langue chinoise (Lomé)",
@@ -6602,7 +6615,7 @@
    "periode_fr": "Session 2026 : dossiers du 7 au 25 septembre, résultats le 9 octobre 2026",
    "periode_en": "2026 session: files from 7 to 25 September, results on 9 October 2026",
    "annee_dates": 2026,
-   "lien": "https://24heureinfo.com/education/universite-de-lome-le-guide-complet-des-concours-et-appels-a-candidatures-pour-lannee-2026-2027/",
+   "lien": "https://univ-lome.tg/wp-content/uploads/2026/07/COMMUNIQUE_Institut-CONFUCIUS.pdf",
    "fiche": {
     "cond": [
      "Tout bac de l'année ou de l'année d'avant.",
@@ -6631,7 +6644,8 @@
      ]
     ],
     "le": "2026-12-29"
-   }
+   },
+   "lien_communique": "https://24heureinfo.com/education/universite-de-lome-le-guide-complet-des-concours-et-appels-a-candidatures-pour-lannee-2026-2027/"
   },
   {
    "nom": "Études de droit sans le bac (Université de Lomé)",
@@ -6646,7 +6660,7 @@
    "periode_fr": "Session 2026 : dossiers du 7 au 25 septembre, résultats le 9 octobre 2026",
    "periode_en": "2026 session: files from 7 to 25 September, results on 9 October 2026",
    "annee_dates": 2026,
-   "lien": "https://24heureinfo.com/education/universite-de-lome-le-guide-complet-des-concours-et-appels-a-candidatures-pour-lannee-2026-2027/",
+   "lien": "https://univ-lome.tg/wp-content/uploads/2026/08/COMMUNIQUE_Capa_Droit_FDD.pdf",
    "fiche": {
     "dates": [
      "Session 2026 : dossiers du 7 au 25 septembre, résultats le 9 octobre.",
@@ -6697,7 +6711,8 @@
      ]
     ],
     "le": "2026-12-29"
-   }
+   },
+   "lien_communique": "https://24heureinfo.com/education/universite-de-lome-le-guide-complet-des-concours-et-appels-a-candidatures-pour-lannee-2026-2027/"
   },
   {
    "nom": "Concours de l'ENAM, infirmiers et techniciens de santé (Togo)",
@@ -7099,7 +7114,7 @@
    "periode_fr": "Session 2026 : dossiers du 30 mars au 30 avril, écrit le 22 juin 2026",
    "periode_en": "2026 session: files from 30 March to 30 April, written exam on 22 June 2026",
    "annee_dates": 2026,
-   "lien": "https://www.emploitogo.info/concours-de-recrutement-de-fonctionnaires-du-ministere-de-lenvironnement-2026/",
+   "lien": "https://fonctionpublique.gouv.tg/actualites/concours-de-recrutement-de-fonctionnaires-pour-le-ministere-charge-de-lenvironnement",
    "fiche": {
     "cond": [
      "Être togolais, avoir 28 ans au plus pour les techniciens supérieurs et 25 ans pour les adjoints techniques, et le diplôme de la spécialité.",
@@ -7169,7 +7184,8 @@
      ]
     ],
     "le": "2026-12-29"
-   }
+   },
+   "lien_communique": "https://www.emploitogo.info/concours-de-recrutement-de-fonctionnaires-du-ministere-de-lenvironnement-2026/"
   },
   {
    "nom": "Concours des élèves officiers, EFOFAT (Togo)",
@@ -11318,7 +11334,7 @@
    "periode_fr": "Session 2026 : inscriptions jusqu'au 23 juin 2026, épreuves à partir du 7 juillet 2026",
    "periode_en": "2026 session: registration until 23 June 2026, exams from 7 July 2026",
    "annee_dates": 2026,
-   "lien": "https://kamerpower.com/fr/events/date-concours-iia-cameroun-yaounde/",
+   "lien": "https://www.iiayaounde.com",
    "fiche": {
     "cond": [
      "Être ressortissant d'un pays membre de la CIMA, avoir de 18 à 45 ans à la date du concours et être présenté par son État.\nDiplôme : MST-A de l'institut ou équivalent, licence professionnelle en assurances avec un an d'expérience, maîtrise ou master 1.",
@@ -11384,7 +11400,8 @@
     "SN",
     "TD",
     "TG"
-   ]
+   ],
+   "lien_communique": "https://kamerpower.com/fr/events/date-concours-iia-cameroun-yaounde/"
   },
   {
    "nom": "Concours de l'ENASTIC (Tchad)",
@@ -12853,6 +12870,227 @@
    "annee_dates": 2027,
    "lien": "https://www.worldpressphoto.org/contest/2027",
    "lien_communique": "https://www.worldpressphoto.org/contest/2027"
+  },
+  {
+   "nom": "Examen UTME du JAMB, entrée à l'université (Nigeria)",
+   "nom_en": "JAMB UTME, university entrance exam (Nigeria)",
+   "type": "ecole",
+   "pays": [
+    "NG"
+   ],
+   "ouverture": "2026-12-03",
+   "date_limite": "2027-01-15",
+   "date_epreuves": "2027-03-15",
+   "texte_fr": "L'examen national pour entrer à l'université, dans un institut polytechnique ou une école normale au Nigeria. Les épreuves ont lieu du 15 au 26 mars 2027.",
+   "texte_en": "The national exam to enter a university, polytechnic or college of education in Nigeria. It runs from 15 to 26 March 2027.",
+   "periode_fr": "Session 2027 : inscriptions du 3 décembre 2026 au 15 janvier 2027, 18 h",
+   "periode_en": "2027 session: registration from 3 December 2026 to 15 January 2027, 6 pm",
+   "annee_dates": 2027,
+   "lien": "https://www.jamb.gov.ng/",
+   "lien_communique": "https://www.jamb.gov.ng/"
+  },
+  {
+   "nom": "Qualcomm Make in Africa 2027",
+   "nom_en": "Qualcomm Make in Africa 2027",
+   "type": "prix",
+   "date_limite": "2027-01-24",
+   "texte_fr": "Pour les jeunes entreprises africaines qui créent des produits connectés, matériel compris. Jusqu'à dix sont retenues et reçoivent 5 000 dollars.",
+   "texte_en": "For early-stage African startups building connected products, hardware included. Up to ten are selected and receive US$5,000.",
+   "periode_fr": "Session 2027 : candidatures jusqu'au 24 janvier 2027",
+   "periode_en": "2027 session: applications until 24 January 2027",
+   "annee_dates": 2027,
+   "lien": "https://www.qualcomm.com/company/locations/africa/qualcomm-make-in-africa",
+   "lien_communique": "https://www.qualcomm.com/company/locations/africa/qualcomm-make-in-africa"
+  },
+  {
+   "nom": "Prix des femmes entrepreneures de la Fondation Bayer 2027",
+   "nom_en": "Bayer Foundation Women Entrepreneurs Award 2027",
+   "type": "prix",
+   "date_limite": "2027-01-25",
+   "texte_fr": "Pour les fondatrices d'entreprises de santé ou d'alimentation en Afrique, créées au plus tard le 1er décembre 2025. Le prix est de 25 000 euros.",
+   "texte_en": "For women founders of health or food businesses in Africa, incorporated by 1 December 2025. The award is EUR 25,000.",
+   "periode_fr": "Session 2027 : candidatures jusqu'au 25 janvier 2027",
+   "periode_en": "2027 session: applications until 25 January 2027",
+   "annee_dates": 2027,
+   "lien": "https://bayerfoundation-wea.com/",
+   "lien_communique": "https://bayerfoundation-wea.com/"
+  },
+  {
+   "nom": "Prix Africa AiPreneur 2027 (Cassava)",
+   "nom_en": "Africa AiPreneur Prize 2027 (Cassava)",
+   "type": "prix",
+   "ouverture": "2026-12-15",
+   "date_limite": "2027-01-22",
+   "texte_fr": "Pour les entreprises africaines enregistrées dont le produit repose sur l'intelligence artificielle. Le gagnant reçoit 200 000 dollars et 100 000 dollars de puissance de calcul. La finale est à Kigali le 22 mars.",
+   "texte_en": "For registered African companies whose product is built on artificial intelligence. The winner receives US$200,000 plus US$100,000 in computing power. The final is in Kigali on 22 March.",
+   "periode_fr": "Session 2027 : candidatures du 15 décembre 2026 au 22 janvier 2027",
+   "periode_en": "2027 session: applications from 15 December 2026 to 22 January 2027",
+   "annee_dates": 2027,
+   "lien": "https://www.cassavatechnologies.com/africa-aipreneur-competition/",
+   "lien_communique": "https://www.cassavatechnologies.com/africa-aipreneur-competition/"
+  },
+  {
+   "nom": "Merck Innovation Cup 2027",
+   "nom_en": "Merck KGaA (EMD) Innovation Cup 2027",
+   "type": "prix",
+   "date_limite": "2027-01-31",
+   "texte_fr": "Pour les étudiants de master et de doctorat en sciences de la vie. Les équipes travaillent une semaine près de Francfort, du 14 au 20 août, et la meilleure gagne 25 000 euros.",
+   "texte_en": "For postgraduate and PhD students in life sciences. Teams work for a week near Frankfurt, 14 to 20 August, and the best one wins EUR 25,000.",
+   "periode_fr": "Session 2027 : candidatures jusqu'au 31 janvier 2027",
+   "periode_en": "2027 session: applications until 31 January 2027",
+   "annee_dates": 2027,
+   "lien": "https://www.emdgroup.com/en/research/open-innovation/innovation-cup.html",
+   "lien_communique": "https://www.emdgroup.com/en/research/open-innovation/innovation-cup.html"
+  },
+  {
+   "nom": "Prix UNESCO-Kalinga de vulgarisation scientifique 2027",
+   "nom_en": "UNESCO Kalinga Prize for the Popularization of Science 2027",
+   "type": "prix",
+   "date_limite": "2027-01-31",
+   "texte_fr": "Pour les personnes ou les associations qui font connaître la science au public. Le prix est de 40 000 dollars. On ne postule pas seul : il faut le soutien de sa commission nationale pour l'UNESCO ou d'une ONG partenaire.",
+   "texte_en": "For people or organisations that bring science to the public. The prize is US$40,000. You cannot apply alone: you need the backing of your National Commission for UNESCO or a partner NGO.",
+   "periode_fr": "Session 2027 : candidatures jusqu'au 31 janvier 2027",
+   "periode_en": "2027 session: applications until 31 January 2027",
+   "annee_dates": 2027,
+   "lien": "https://www.unesco.org/en/articles/2026/2027-call-applications-unesco-kalinga-prize-popularization-science",
+   "lien_communique": "https://www.unesco.org/en/articles/2026/2027-call-applications-unesco-kalinga-prize-popularization-science"
+  },
+  {
+   "nom": "Prix d'essai sur les droits humains 2027 (American University)",
+   "nom_en": "Human Rights Essay Award 2027 (American University)",
+   "type": "savoir",
+   "date_limite": "2027-02-03",
+   "texte_fr": "Réservé aux avocats en exercice : les étudiants en droit ne peuvent pas participer. L'essai, en anglais ou en espagnol, porte sur la démocratie, les droits humains et la participation.",
+   "texte_en": "Only for licensed lawyers: law students cannot enter. The essay, in English or Spanish, is about democracy, human rights and participation.",
+   "periode_fr": "Session 2027 : textes jusqu'au 3 février 2027",
+   "periode_en": "2027 session: essays until 3 February 2027",
+   "annee_dates": 2027,
+   "lien": "https://www.american.edu/wcl/impact/initiatives-programs/hracademy/news/The-Call-for-Submissions-for-the-2027-Human-Rights-Essay-Award-Is-Now-Open.cfm",
+   "lien_communique": "https://www.american.edu/wcl/impact/initiatives-programs/hracademy/news/The-Call-for-Submissions-for-the-2027-Human-Rights-Essay-Award-Is-Now-Open.cfm"
+  },
+  {
+   "nom": "Slingshot Challenge 2027 (National Geographic)",
+   "nom_en": "National Geographic Slingshot Challenge 2027",
+   "type": "savoir",
+   "date_limite": "2027-02-05",
+   "texte_fr": "Pour les jeunes de 13 à 18 ans : une vidéo d'une minute qui propose une idée pour l'environnement. Jusqu'à 10 000 dollars à gagner.",
+   "texte_en": "For young people aged 13 to 18: a one-minute video with an idea for the environment. Up to US$10,000 to win.",
+   "periode_fr": "Session 2027 : vidéos jusqu'au 5 février 2027",
+   "periode_en": "2027 session: videos until 5 February 2027",
+   "annee_dates": 2027,
+   "lien": "https://nationalgeographic.org/explore/programs/slingshot",
+   "lien_communique": "https://nationalgeographic.org/explore/programs/slingshot"
+  },
+  {
+   "nom": "The Earth Prize 2027",
+   "nom_en": "The Earth Prize 2027",
+   "type": "savoir",
+   "date_limite": "2027-01-10",
+   "texte_fr": "Pour les élèves de 13 à 19 ans qui ont un projet pour l'environnement. Sept lauréats régionaux reçoivent 10 000 dollars chacun. Après l'inscription, le projet se dépose avant le 31 janvier.",
+   "texte_en": "For students aged 13 to 19 with a project for the environment. Seven regional winners receive US$10,000 each. After registering, submit the project by 31 January.",
+   "periode_fr": "Session 2027 : inscriptions jusqu'au 10 janvier 2027",
+   "periode_en": "2027 session: registration until 10 January 2027",
+   "annee_dates": 2027,
+   "lien": "https://www.theearthprize.org/competition",
+   "lien_communique": "https://www.theearthprize.org/competition"
+  },
+  {
+   "nom": "Diamond Challenge 2027, entrepreneuriat au lycée",
+   "nom_en": "Diamond Challenge 2027, high school entrepreneurship",
+   "type": "savoir",
+   "date_limite": "2027-01-14",
+   "texte_fr": "Pour les lycéens de 14 à 18 ans, en équipe de deux à quatre avec un adulte. Ils présentent un projet d'entreprise et visent une part des 100 000 dollars de prix.",
+   "texte_en": "For high school students aged 14 to 18, in teams of two to four with an adult. They pitch a business idea for a share of US$100,000 in prizes.",
+   "periode_fr": "Session 2027 : projets jusqu'au 14 janvier 2027, 17 h à New York",
+   "periode_en": "2027 session: entries until 14 January 2027, 5 pm in New York",
+   "annee_dates": 2027,
+   "lien": "https://horn.udel.edu/deadlines2627",
+   "lien_communique": "https://horn.udel.edu/deadlines2627"
+  },
+  {
+   "nom": "Blue Ocean, concours d'entrepreneuriat des lycéens 2027",
+   "nom_en": "Blue Ocean Student Entrepreneur Competition 2027",
+   "type": "savoir",
+   "date_limite": "2027-02-21",
+   "texte_fr": "Gratuit et en anglais, pour les lycéens du monde entier. On présente une idée d'entreprise, avec jusqu'à 1 000 dollars à gagner.",
+   "texte_en": "Free and in English, for high school students worldwide. Pitch a business idea, with up to US$1,000 to win.",
+   "periode_fr": "Session 2027 : projets jusqu'au 21 février 2027",
+   "periode_en": "2027 session: entries until 21 February 2027",
+   "annee_dates": 2027,
+   "lien": "https://blueoceancompetition.org/compete/",
+   "lien_communique": "https://blueoceancompetition.org/compete/"
+  },
+  {
+   "nom": "Prix des médias de la SADC 2027",
+   "nom_en": "SADC Media Awards 2027",
+   "type": "prix",
+   "pays": [
+    "AO",
+    "BW",
+    "KM",
+    "CD",
+    "SZ",
+    "LS",
+    "MG",
+    "MW",
+    "MU",
+    "MZ",
+    "NA",
+    "SC",
+    "ZA",
+    "TZ",
+    "ZM",
+    "ZW"
+   ],
+   "date_limite": "2027-02-28",
+   "texte_fr": "Pour les journalistes des pays de la SADC, en photo, presse écrite, télévision ou radio. Le premier prix est de 2 500 dollars et le second de 1 000. Le dossier se dépose auprès du coordonnateur des médias de votre pays.",
+   "texte_en": "For journalists in SADC countries, in photo, print, television or radio. First prize is US$2,500 and second US$1,000. Submit your entry to the media coordinator in your country.",
+   "periode_fr": "Session 2027 : dossiers jusqu'au 28 février 2027",
+   "periode_en": "2027 session: entries until 28 February 2027",
+   "annee_dates": 2027,
+   "lien": "https://www.sadc.int/competitions/official-launch-2027-sadc-media-awards-competition",
+   "lien_communique": "https://www.sadc.int/competitions/official-launch-2027-sadc-media-awards-competition"
+  },
+  {
+   "nom": "Concours international d'essais scolaires TSL 2027",
+   "nom_en": "TSL International Schools Essay Competition 2027",
+   "type": "savoir",
+   "date_limite": "2027-03-01",
+   "texte_fr": "Pour les élèves du primaire et du secondaire, sur le thème du phénomène El Niño. Le grand prix est de 1 000 livres, et les meilleurs participent à un débat en juillet.",
+   "texte_en": "For primary and secondary pupils, on the theme of El Niño. The grand prize is £1,000, and the best join a debate in July.",
+   "periode_fr": "Session 2027 : textes jusqu'au 1er mars 2027",
+   "periode_en": "2027 session: essays until 1 March 2027",
+   "annee_dates": 2027,
+   "lien": "https://trustforsustainableliving.org/take-part/international-schools-essay-competition-and-debate/how-to-enter",
+   "lien_communique": "https://trustforsustainableliving.org/take-part/international-schools-essay-competition-and-debate/how-to-enter"
+  },
+  {
+   "nom": "Technovation Girls 2027",
+   "nom_en": "Technovation Girls 2027",
+   "type": "savoir",
+   "ouverture": "2026-10-12",
+   "date_limite": "2027-03-11",
+   "texte_fr": "Pour les filles de 18 ans au plus, qui créent en équipe une application ou un projet d'intelligence artificielle utile à leur communauté. Le projet se dépose avant le 5 mai.",
+   "texte_en": "For girls aged 18 or under who work in teams on an app or AI project that helps their community. Projects are due by 5 May.",
+   "periode_fr": "Session 2027 : inscriptions jusqu'au 11 mars 2027",
+   "periode_en": "2027 session: registration until 11 March 2027",
+   "annee_dates": 2027,
+   "lien": "https://technovationchallenge.org/program-timeline",
+   "lien_communique": "https://technovationchallenge.org/program-timeline"
+  },
+  {
+   "nom": "Concours d'entrepreneuriat Lee Kuan Yew 2027 (Singapour)",
+   "nom_en": "Lee Kuan Yew Global Business Plan Competition 2027 (Singapore)",
+   "type": "prix",
+   "ouverture": "2026-10-27",
+   "date_limite": "2027-03-31",
+   "texte_fr": "Pour les jeunes entreprises des villes durables ou de l'environnement. Un fondateur au moins doit être étudiant, ou diplômé depuis moins de cinq ans. L'inscription est gratuite.",
+   "texte_en": "For startups in urban solutions or sustainability. At least one founder must be a student or have graduated in the past five years. Entry is free.",
+   "periode_fr": "Session 2027 : candidatures jusqu'au 31 mars 2027",
+   "periode_en": "2027 session: applications until 31 March 2027",
+   "annee_dates": 2027,
+   "lien": "https://iie.smu.edu.sg/lkygbpc",
+   "lien_communique": "https://iie.smu.edu.sg/lkygbpc"
   }
  ]
 }
