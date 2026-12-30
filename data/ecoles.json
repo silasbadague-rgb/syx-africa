@@ -4626,8 +4626,8 @@
    "texte_fr": "Master professionnel en démographie et doctorat : population, enquêtes, statistique et développement.",
    "texte_en": "Professional master's in demography and doctorate: population, surveys, statistics and development.",
    "lien": "https://iford-cm.org/",
-   "acces_fr": "Concours international, organisé dans votre pays de résidence. L'IFORD annonce une inscription jusqu'au 31 décembre 2026, mais votre pays peut fixer une autre date.",
-   "acces_en": "International exam, held in your country of residence. IFORD announces registration until 31 December 2026, but your country may set a different date.",
+   "acces_fr": "Concours international, organisé dans votre pays de résidence. Épreuves les 23 et 24 février 2027. Chaque pays fixe sa date de dépôt des dossiers : le 25 janvier 2027 au Cameroun.",
+   "acces_en": "International exam, held in your country of residence. Exams on 23 and 24 February 2027. Each country sets its own deadline for files: 25 January 2027 in Cameroon.",
    "liens": [],
    "pays": "CM",
    "type": "intl",
@@ -4643,19 +4643,24 @@
    "tutelle": "États membres, avec l'Université de Yaoundé II",
    "conditions": "Après la licence.",
    "conditions_en": "After the bachelor's degree.",
-   "calendrier": "31 décembre 2026 : fin des inscriptions selon l'affiche de l'IFORD. Votre pays peut fixer une autre date.\n23 et 24 février 2027 : épreuves.",
-   "calendrier_en": "31 December 2026: registration closes, according to IFORD's poster. Your country may set a different date.\n23 and 24 February 2027: exams.",
-   "pieces": "Au Cameroun, le dossier spécial se retire au ministère de la Fonction publique (MINFOPRA), à la direction du développement des ressources humaines de l'État. Ailleurs, à la direction de la statistique ou à l'institution choisie par le pays. On compose dans son pays de résidence.",
-   "pieces_en": "In Cameroon, the special file is collected at the Ministry of Public Service (MINFOPRA), State human resources development department. Elsewhere, at the statistics directorate or the institution chosen by the country. You sit the exam in your country of residence.",
+   "calendrier": "Dépôt des dossiers : chaque pays fixe sa date. L'affiche de l'IFORD indique le 31 décembre 2026 ; au Cameroun, c'est le 25 janvier 2027.\n23 et 24 février 2027 : épreuves.",
+   "calendrier_en": "Handing in files: each country sets its own date. IFORD's poster gives 31 December 2026; in Cameroon, it is 25 January 2027.\n23 and 24 February 2027: exams.",
+   "pieces": "Au Cameroun, deux dossiers à déposer au ministère de la Fonction publique (MINFOPRA), porte 405, et 20 000 F CFA de frais. Ailleurs, à la direction de la statistique ou à l'institution choisie par le pays. On compose dans son pays de résidence.",
+   "pieces_en": "In Cameroon, two files to hand in at the Ministry of Public Service (MINFOPRA), room 405, and a fee of 20,000 CFA francs. Elsewhere, at the statistics directorate or the institution chosen by the country. You sit the exam in your country of residence.",
    "contact": "iford@iford-cm.org ; (237) 222 23 29 47",
    "contact_en": "iford@iford-cm.org ; (237) 222 23 29 47",
-   "a_savoir": "Le détail du concours est dans la rubrique Concours, fiche « Concours de l'IFORD, démographie (Yaoundé) ».",
+   "a_savoir": "Le détail est dans la rubrique Concours : une fiche générale et une fiche pour les candidats du Cameroun.",
    "lien_admission": "https://iford-cm.org/index.php?Itemid=1098&id=207&option=com_content&view=article",
    "sources": [
     {
      "texte_fr": "IFORD, affiche du concours de février 2027",
      "texte_en": "IFORD, poster for the February 2027 exam",
      "lien": "https://iford-cm.org/images/concours_2026/affiche_con_2026.jpeg"
+    },
+    {
+     "texte_fr": "MINFOPRA, arrêté du 30 décembre 2026 pour le Cameroun",
+     "texte_en": "MINFOPRA, order of 30 December 2026 for Cameroon",
+     "lien": "https://www.minfopra.gov.cm/images/2026/CELCOM/DDRHE/IFORD_2027Fr_261230_170939.pdf"
     },
     {
      "texte_fr": "IFORD, master professionnel",
@@ -4673,7 +4678,7 @@
      "lien": "https://kamerpower.com/fr/concours-iford-2015-lancement-du-concours-dentree-en-iford/"
     }
    ],
-   "date_repere": "2026-12-31",
+   "date_repere": "2027-01-25",
    "intitule_a_verifier": false,
    "annee_dates": 2027,
    "lien_communique": "",
@@ -4681,7 +4686,7 @@
    "debouches_en": "Demographer, research officer on population, development or health.",
    "presentation_fr": "Institut commun à 23 pays africains, l'IFORD a formé plus de 1 200 démographes. Il recrute à Yaoundé, sur concours, après une licence.",
    "presentation_en": "Shared by 23 African countries, IFORD has trained more than 1,200 demographers. It recruits in Yaoundé, by competitive exam, after a bachelor's.",
-   "a_savoir_en": "Exam details are in the Exams section, under “IFORD demography exam (Yaoundé)”.",
+   "a_savoir_en": "Details are in the Exams section: a general entry and one for candidates from Cameroon.",
    "formations": [
     {
      "n": [
@@ -5156,8 +5161,8 @@
    "texte_fr": "Formation initiale en trois filières : techniciens supérieurs de la statistique (TSS, 2 ans), analystes statisticiens (AS, 3 ans) et ingénieurs statisticiens économistes (ISE, 3 ans après une licence ou 5 ans après le bac). Licences et masters professionnels en formation continue.",
    "texte_en": "Three initial programmes: senior statistics technicians (TSS, 2 years), statistical analysts (AS, 3 years) and statistician-economist engineers (ISE, 3 years after a bachelor's or 5 years after the baccalaureate). Professional bachelor's and master's degrees in continuing education.",
    "lien": "https://issea-cemac.org",
-   "acces_fr": "Uniquement sur concours pour les trois filières. ISE et AS : concours commun du CAPESA, dossier avant le 29 janvier 2027, épreuves du 5 au 8 avril 2027. Au Cameroun, le dossier se dépose à l'ISSEA. TSS : concours séparé, dates à suivre sur le site de l'ISSEA. Licences et masters professionnels sur dossier.",
-   "acces_en": "By competitive exam only for the three programmes. ISE and AS: joint CAPESA exam, file by 29 January 2027, exams 5 to 8 April 2027. In Cameroon, files are submitted to ISSEA. TSS: separate exam, dates on the ISSEA website. Professional bachelor's and master's degrees by application file.",
+   "acces_fr": "Uniquement sur concours pour les trois filières. ISE et AS : concours commun du CAPESA, dossier avant le 29 janvier 2027, épreuves du 5 au 8 avril 2027. Au Cameroun, les dossiers ISE en trois ans et AS se déposent au MINFOPRA, porte 405. TSS : concours séparé, dates à suivre sur le site de l'ISSEA. Licences et masters professionnels sur dossier.",
+   "acces_en": "By competitive exam only for the three programmes. ISE and AS: joint CAPESA exam, file by 29 January 2027, exams 5 to 8 April 2027. In Cameroon, three-year ISE and AS files are handed in at MINFOPRA, room 405. TSS: separate exam, dates on the ISSEA website. Professional bachelor's and master's degrees by application file.",
    "liens": [
     {
      "texte_fr": "Brochure 2027, ISE option mathématiques",
@@ -5196,8 +5201,8 @@
    "tutelle": "CEMAC",
    "conditions": "Après le bac (ISE en cinq ans, AS) : bac S, C, D, E, SM ou SE, ou terminale, né après le 31 décembre 2004. Après une licence de mathématiques ou d'économie (ISE en trois ans) : né après le 31 décembre 2000.",
    "conditions_en": "After the bac (five-year ISE, AS): bac S, C, D, E, SM or SE, or final year, born after 31 December 2004. After a mathematics or economics degree (three-year ISE): born after 31 December 2000.",
-   "calendrier": "Session 2027 : dossier jusqu'au 29 janvier 2027 au centre d'examen de votre pays de résidence (l'ISSEA pour le Cameroun) ; écrits ISE cycle long et AS les 5 et 6 avril 2027, ISE cycle court les 7 et 8 avril 2027.",
-   "calendrier_en": "2027 session: file by 29 January 2027 at the exam centre of your country of residence (ISSEA for Cameroon); ISE long track and AS written exams on 5 and 6 April 2027, ISE short track on 7 and 8 April 2027.",
+   "calendrier": "Session 2027 : dossier jusqu'au 29 janvier 2027 au centre d'examen de votre pays de résidence (au Cameroun, dépôt au MINFOPRA pour l'ISE en trois ans et l'AS) ; écrits ISE cycle long et AS les 5 et 6 avril 2027, ISE cycle court les 7 et 8 avril 2027.",
+   "calendrier_en": "2027 session: file by 29 January 2027 at the exam centre of your country of residence (in Cameroon, hand in at MINFOPRA for the three-year ISE and the AS); ISE long track and AS written exams on 5 and 6 April 2027, ISE short track on 7 and 8 April 2027.",
    "pieces": "Pour le concours : dossier du CAPESA, déposé au centre d'examen de votre pays et non au CAPESA.\nPour l'inscription, une fois admis : copie certifiée des diplômes, acte de naissance, pièce d'identité ou passeport, deux photos 4x4, certificat médical de moins de trois mois et récépissé du concours. Pour l'ISE, ajoutez un CV et le relevé de notes de troisième année.",
    "pieces_en": "For the exam: CAPESA file, handed in at your country's exam centre and not to CAPESA.\nTo enrol once admitted: certified copies of diplomas, birth certificate, ID or passport, two 4x4 photos, a medical certificate less than three months old and the exam receipt. For the ISE, add a CV and your third-year transcript.",
    "frais": "Les frais de scolarité ne sont pas affichés sur le site. L'école y indique 3 000 F CFA pour le comité des étudiants et 85 000 F CFA par an d'assurance maladie, sauf si vous êtes déjà couvert. Les étudiants venus d'un pays hors CEMAC présentent une prise en charge des frais de scolarité. Montants à confirmer auprès de l'école.",
@@ -5239,6 +5244,11 @@
      "texte_fr": "Licences et masters 2026-2027, ISSEA",
      "texte_en": "2026-27 bachelor's and master's, ISSEA",
      "lien": "https://issea-cemac.org/issea/fr/blog/post/appel-candidature-2026-2027-des-licence-et-master-professionnels"
+    },
+    {
+     "texte_fr": "MINFOPRA, ouverture des concours 2027",
+     "texte_en": "MINFOPRA, 2027 exams open",
+     "lien": "https://www.minfopra.gov.cm/index.php/fr/publications/2419-les-concours-d-entree-au-capesa-et-a-l-iford-sont-ouverts"
     }
    ],
    "date_repere": "2027-01-29",
