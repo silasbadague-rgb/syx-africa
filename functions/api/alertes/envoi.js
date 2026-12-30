@@ -21,7 +21,7 @@ const JOURS_ENVOI = [2, 5], ECART_MIN = 2.5 * 864e5;
 const debutTour = t => { const d = new Date(t); d.setUTCHours(0, 0, 0, 0); while (!JOURS_ENVOI.includes(d.getUTCDay())) d.setUTCDate(d.getUTCDate() - 1); return d.getTime(); };
 export const aServir = (dernier, t) => !dernier || (dernier < debutTour(t) && t - dernier >= ECART_MIN);
 
-const fmt = (iso, en) => { const d = new Date(String(iso).slice(0, 10) + 'T12:00:00Z'); return isNaN(d) ? '' : d.toLocaleDateString(en ? 'en-GB' : 'fr-FR', {day: 'numeric', month: 'long', timeZone: 'UTC'}); };
+const fmt = (iso, en) => { const d = new Date(String(iso).slice(0, 10) + 'T12:00:00Z'); return isNaN(d) ? '' : d.toLocaleDateString(en ? 'en-GB' : 'fr-FR', {day: 'numeric', month: 'long', timeZone: 'UTC'}).replace(/^1 (?=\D)/, en ? '1 ' : '1er '); };
 const escHtml = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 
 // Retient la date d'arrivée de chaque opportunité. La toute première fois, tout le catalogue compte comme « déjà là ».
