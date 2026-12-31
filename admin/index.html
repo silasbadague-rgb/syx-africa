@@ -168,11 +168,22 @@ html.dark .cc .top .ic{color:var(--gold)}
 .chart h3{font-size:17px;font-weight:750}
 .chart .sub{font-size:13px;color:var(--soft);margin:2px 0 14px}
 .bars{display:grid;gap:6px}
-.bar{display:grid;grid-template-columns:minmax(90px,150px) 1fr 40px;gap:10px;align-items:center;font-size:13px;padding:2px 0;border-radius:6px}
+.gp,html.pct .gn{display:none}html.pct .gp{display:inline}
+.gx{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid var(--rule)}.gx .gxe{margin-left:auto}.gx .seg button{padding:5px 10px;font-size:12.5px}
+.gxe{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--rule);background:var(--card);color:var(--ink);border-radius:10px;padding:7px 11px;font:600 12.5px system-ui,sans-serif;cursor:pointer}.gxe:hover{border-color:var(--bar)}.gxe svg{width:15px;height:15px}
+.kdlg.gxd{max-width:760px}.gxd[open]{display:grid;gap:14px}.gxh{display:flex;justify-content:space-between;align-items:center;gap:10px}.gxh h3{font-size:19px}.gxd canvas{display:block;width:auto;max-width:100%;max-height:52vh;margin:0 auto;border:1px solid var(--rule);border-radius:12px;background:#fff}.gxo,.gxa{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.gxd .gxo label{margin:0;display:flex;gap:8px;align-items:center;font-weight:500}.gxd .gxo input{width:auto;margin:0}.gxd p{margin:0;min-height:1.4em}
+.dra{width:24px;height:18px;border-radius:4px;object-fit:cover;box-shadow:0 1px 4px rgba(10,20,50,.3);display:inline-block;vertical-align:-3px;margin-right:9px;flex:none}span.dra{box-shadow:none}
+/* Relief : un cylindre éclairé du haut (barres) ou de la gauche (colonnes). Le bout est centré sur la valeur exacte. */
+.bar .fl,.eb i{display:block;position:relative;border-radius:99px;background:linear-gradient(180deg,var(--k2) 0,var(--k1) 24%,var(--k2) 54%,var(--k3) 100%);box-shadow:0 4px 8px -3px rgba(8,18,48,.4)}
+.bar .fl:after{content:"";position:absolute;right:0;top:0;height:100%;width:7px;border-radius:50%;background:color-mix(in srgb,var(--k1) 60%,#fff)}
+.k3{background:linear-gradient(135deg,var(--k1),var(--k2) 60%,var(--k3))!important;box-shadow:0 2px 4px -1px rgba(8,18,48,.4)}
+.hrs i[style^="height:0.0%"],.wk i[style^="height:0.0%"]{background:var(--rule);min-height:2px;border-radius:2px}.hrs i[style^="height:0.0%"]:before,.wk i[style^="height:0.0%"]:before{content:none}html.dark .gc .big b{color:var(--ink)}
+.hrs{--k1:#7cb8ff;--k2:#2b7cf0;--k3:#1549a8}.hrs .fort{--k1:#ffb37a;--k2:#f5702a;--k3:#b8450c}
+.bar{display:grid;grid-template-columns:minmax(90px,150px) 1fr 50px;gap:10px;align-items:center;font-size:13px;padding:2px 0;border-radius:6px}
 .bar:hover{background:var(--tint)}
 .bar .lb{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bar .tr{height:14px;background:var(--tint);border-radius:4px;overflow:hidden}
-.bar .fl{height:100%;background:var(--bar);border-radius:0 4px 4px 0;min-width:2px}
+.bar .tr{height:18px;background:var(--tint);border-radius:99px}
+.bar .fl{height:100%;min-width:9px}
 .bar .v{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
 
 /* Ambassadeurs */
@@ -272,7 +283,7 @@ html.dark .cc .top .ic{color:var(--gold)}
 .alist li em{font-style:normal;font-weight:700;font-variant-numeric:tabular-nums}
 .alist li small{display:block;color:var(--soft);font-size:12px}
 .alist.wide{grid-column:1/-1}
-.eb{display:block;height:6px;border-radius:99px;background:var(--rule);margin-top:5px;overflow:hidden}.eb i{display:block;height:100%;background:linear-gradient(90deg,#2457c5,#22b8a6);border-radius:99px}
+.eb{display:block;height:11px;border-radius:99px;background:var(--tint);margin-top:6px}.eb i{height:100%}
 .etm{padding:12px 6px;border-bottom:1px dashed var(--rule);font-size:14px}.etm:last-child{border-bottom:0}.etm p{margin:0 0 4px;white-space:pre-wrap}.etm small{color:var(--soft)}
 .etag{display:inline-block;font-size:11px;font-weight:700;border-radius:99px;padding:1px 8px;margin-left:6px;background:var(--gold-soft);color:#8a5d0c}.etag.no{background:#eef1f6;color:var(--soft)}
 .efl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 12px}.efl select{border:1px solid var(--rule);border-radius:10px;padding:8px 10px;background:var(--card,#fff);font:inherit;font-size:14px}
@@ -461,7 +472,7 @@ html.dark .topm{background:#0f1520}
 .matin{margin-top:24px;position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:18px;overflow:hidden}.matin[hidden]{display:none}
 .matin>div{flex:1 1 250px;min-width:0;background:var(--card);padding:16px 18px}.matin h3{font-size:16px;font-weight:750;display:flex;align-items:center;gap:8px;color:var(--ink)}.matin ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px;font-size:14px;color:var(--soft);line-height:1.4}.matin li{overflow-wrap:anywhere}.matin b{color:var(--ink)}.matin a{color:var(--info);text-decoration:none}.matin a:hover{text-decoration:underline}
 .hrg{display:grid;grid-template-columns:auto 1fr;gap:10px;margin-top:30px}.hry{display:flex;flex-direction:column;justify-content:space-between;font-size:12px;line-height:1;color:var(--soft);text-align:right;transform:translateY(-6px);height:172px}.hrs{display:flex;align-items:flex-end;gap:3px;height:160px;border-bottom:1px solid var(--rule);background:linear-gradient(var(--rule),var(--rule)) 0 0/100% 1px no-repeat,linear-gradient(var(--rule),var(--rule)) 0 50%/100% 1px no-repeat}
-.hrl{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:13px;color:var(--soft)}.hrl span{display:flex;align-items:center;gap:7px}.hrl i{width:12px;height:12px;border-radius:3px;background:var(--hr2)}.hrl i.f{background:var(--bar)}.hrs div{flex:1;height:100%;display:flex;align-items:flex-end}.hrg{--hr2:color-mix(in srgb,var(--bar) 45%,var(--card))}.hrl{--hr2:color-mix(in srgb,var(--bar) 45%,var(--card))}.hrs i{display:block;position:relative;width:100%;min-height:2px;border-radius:4px 4px 0 0;background:var(--hr2)}.hrs div.fort i{background:var(--bar)}.hrs div:hover i{filter:brightness(.92)}.hrs em{position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);font:700 12px system-ui,sans-serif;color:var(--ink);white-space:nowrap}.hrx{display:flex;justify-content:space-between;font-size:12px;color:var(--soft);margin-top:6px}
+.hrl{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:13px;color:var(--soft)}.hrl span{display:flex;align-items:center;gap:7px}.hrl i{width:14px;height:14px;border-radius:4px;background:linear-gradient(135deg,#7cb8ff,#2b7cf0 60%,#1549a8)}.hrl i.f{background:linear-gradient(135deg,#ffb37a,#f5702a 60%,#b8450c)}.hrs div{flex:1;height:100%;display:flex;align-items:flex-end}.hrg{--hr2:color-mix(in srgb,var(--bar) 45%,var(--card))}.hrl{--hr2:color-mix(in srgb,var(--bar) 45%,var(--card))}.hrs i,.wk i{position:relative;display:block;width:100%;min-height:3px;background:linear-gradient(90deg,var(--k2) 0,var(--k1) 26%,var(--k2) 58%,var(--k3) 100%);border-radius:0 0 50%/0 0 3px}.hrs i:before,.wk i:before{content:"";position:absolute;left:0;top:-4px;width:100%;height:8px;border-radius:50%;background:linear-gradient(135deg,color-mix(in srgb,var(--k1) 55%,#fff),var(--k2))}.hrs div:hover i{filter:brightness(.92)}.hrs em{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);font:700 12px system-ui,sans-serif;color:var(--ink);white-space:nowrap}.hrx{display:flex;justify-content:space-between;font-size:12px;color:var(--soft);margin-top:6px}
 .lkc{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin-top:12px}.lkc button{display:flex;justify-content:space-between;gap:10px;align-items:center;text-align:left;background:var(--tint);border:1px solid var(--rule);border-radius:12px;padding:11px 13px;font:600 14px system-ui,sans-serif;color:var(--ink);cursor:pointer}.lkc small{color:var(--info);font-weight:600}
 .jour{margin-top:24px;position:relative;z-index:1}
 .jour .jh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
@@ -498,24 +509,21 @@ html.dark .jt a.on b{color:var(--ink)}
 .delta.down{background:var(--badbg);color:var(--bad)}
 .wk{display:flex;align-items:flex-end;gap:4px;height:110px;margin-top:28px;border-bottom:1px solid var(--rule);position:relative}
 .wk div{flex:1;min-width:0;position:relative;height:100%;display:flex;align-items:flex-end}
-.wk i{display:block;width:100%;background:var(--c,var(--bar));border-radius:4px 4px 0 0;min-height:2px;opacity:.9;transition:opacity .15s}
-.wk div:hover i{opacity:1;filter:brightness(1.08)}
-.wk div:last-child i{opacity:.45;background:repeating-linear-gradient(135deg,var(--c,var(--bar)) 0 4px,transparent 4px 7px);border:1px solid var(--c,var(--bar));border-bottom:0}
-.wk em{position:absolute;bottom:calc(var(--h) + 4px);left:50%;transform:translateX(-50%);font-style:normal;font-size:11px;font-weight:750;color:var(--ink);white-space:nowrap}
+.wk div:hover i{filter:brightness(1.1)}
+.wk div:last-child i{opacity:.6}
+.wk em{position:absolute;bottom:calc(var(--h) + 8px);left:50%;transform:translateX(-50%);font-style:normal;font-size:11px;font-weight:750;color:var(--ink);white-space:nowrap}
 .wkx{display:flex;justify-content:space-between;font-size:11px;color:var(--soft);margin-top:6px}
 .tip{position:fixed;z-index:50;pointer-events:none;background:var(--navy2);color:#fff;font-size:12px;line-height:1.4;padding:7px 10px;border-radius:10px;box-shadow:0 8px 20px -8px rgba(0,0,0,.4);max-width:240px;display:none}
 .tip b{display:block;font-size:13px}
 html.dark .tip{background:#eef1f6;color:#0f1b33}
 
 /* Carte de l'Afrique */
-.afr{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;max-width:420px;margin:12px auto 0}
-.afr span{aspect-ratio:1;border-radius:7px;display:grid;place-items:center;font-size:10px;font-weight:750;color:var(--soft);background:var(--tint);border:1px solid var(--rule);cursor:default}
-.afr span.v{color:#fff;border-color:transparent}
-.afr span.v.l{color:#0f2a55}
-.afr span.me{outline:2px solid var(--gold);outline-offset:1px}
+.afr{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:center;margin-top:12px}.afr svg{display:block;width:100%;max-width:470px;margin:0 auto;height:auto;filter:drop-shadow(0 14px 16px rgba(8,18,48,.24))}
+.afr path,.afr circle{fill:#e3e9f3;stroke:var(--card);stroke-width:1.2;stroke-linejoin:round}.afr .v{cursor:default}.afr svg>path:hover,.afr svg>circle:hover{filter:brightness(1.1)}.afr .bas path{fill:#a9b5ca;stroke:none}html.dark .afr path,html.dark .afr circle{fill:#2b3854}html.dark .afr .bas path{fill:#121a2b}
+.top{list-style:none;margin:0;padding:0;display:grid;gap:14px}.top li{display:grid;grid-template-columns:auto 1fr auto;align-items:center;font-size:15px;font-weight:600}.top b{font:800 19px var(--disp)}.top .eb{grid-column:2/-1;margin-top:3px}
+@media (max-width:640px){.afr{grid-template-columns:1fr}}
 .scale{display:flex;align-items:center;gap:6px;justify-content:center;font-size:12px;color:var(--soft);margin-top:12px}
 .scale i{width:22px;height:10px;border-radius:3px;display:inline-block}
-.world{margin-top:12px;font-size:13px;color:var(--soft);text-align:center}
 
 /* ===== Revenus ===== */
 .rk{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
@@ -525,8 +533,8 @@ html.dark .tip{background:#eef1f6;color:#0f1b33}
 .rk .hl{border-color:#cdddfc;background:linear-gradient(180deg,var(--blue-soft),var(--card))}
 .stk{display:flex;align-items:flex-end;gap:8px;height:190px;margin-top:16px;border-bottom:1px solid var(--rule)}
 .stk>div{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;cursor:default}
-.stk>div i{display:block;width:100%;min-height:2px}
-.stk>div i:first-child{border-radius:4px 4px 0 0}
+.stk>div i{display:block;width:100%;min-height:3px;position:relative;background:linear-gradient(90deg,var(--k2) 0,var(--k1) 26%,var(--k2) 58%,var(--k3) 100%)}.stk>div i:first-child:before{content:"";position:absolute;left:0;top:-6px;width:100%;height:12px;border-radius:50%;background:linear-gradient(135deg,color-mix(in srgb,var(--k1) 55%,#fff),var(--k2))}
+
 .stk>div:hover{filter:brightness(1.06)}
 .stkx{display:flex;gap:8px;margin-top:6px}
 .stkx span{flex:1;min-width:0;text-align:center;font-size:11px;color:var(--soft);text-transform:capitalize}
@@ -668,6 +676,7 @@ html.dark .nav a.on{background:#18243d}
 <script src="../espace/guides.js?v=125" defer></script>
 <script src="guides.js?v=125" defer></script>
 <script src="../espace/partage.js?v=125"></script>
+<script src="graphiques.js?v=2"></script>
 </head>
 <body>
 <div class="app">
@@ -1107,11 +1116,13 @@ document.addEventListener('click', e => {
 
 const L = (D, f) => (D[f] && Array.isArray(D[f].liste)) ? D[f].liste : [];
 
-const CAT = ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac', '#008a17', '#6a4ce2', '#ec4647'];
-const chart = (title, sub, rows, unit) => {
-  const max = Math.max(1, ...rows.map(r => r[1]));
-  return `<div class="card chart"><h3>${title}</h3><div class="sub">${sub}</div><div class="bars" role="table">${rows.map(([l, v], i) =>
-    `<div class="bar" role="row" title="${esc(l)} : ${plural(v, unit[0], unit[1])}"><span class="lb" role="cell">${esc(l)}</span><span class="tr" role="cell"><span class="fl" style="width:${(v / max * 100).toFixed(1)}%;display:block;background:${CAT[i % CAT.length]}"></span></span><span class="v" role="cell">${nf(v)}</span></div>`).join('')}</div></div>`;
+/* Trois tons d'une même couleur, pour le relief : --k1 clair, --k2 plein, --k3 sombre */
+const teinte = t => { const [a, b, c] = Array.isArray(t) ? t : SYXGraph.nuance(t); return `--k1:${a};--k2:${b};--k3:${c}`; };
+/* base : le total qui sert aux pourcentages (le nombre de fiches, quand une fiche peut compter dans plusieurs lignes) */
+const chart = (title, sub, rows, unit, base, sous) => {
+  const max = Math.max(1, ...rows.map(r => r[1])), tot = base || rows.reduce((t, r) => t + r[1], 0);
+  return `<div class="card chart"><h3>${title}</h3><div class="sub">${sub}</div><div class="bars" role="table">${rows.map(([l, v, k], i) =>
+    `<div class="bar" role="row" title="${esc(l)} : ${plural(v, unit[0], unit[1])}"><span class="lb" role="cell">${SYXGraph.drapeauHtml(k)}${esc(l)}</span><span class="tr" role="cell"><span class="fl" style="width:${(v / max * 100).toFixed(1)}%;${teinte(i)}"></span></span><span class="v" role="cell">${SYXGraph.val(v, tot)}</span></div>`).join('')}</div>${rows.length ? SYXGraph.outils('b-' + title, {type: 'barres', titre: title, sous: sous || `Contenus de SYX Africa au ${fmtD(TODAY)}`, unite: unit, rows, base: tot}) : ''}</div>`;
 };
 
 function render(D) {
@@ -1241,13 +1252,13 @@ function render(D) {
 
   /* Répartition : une seule série par graphique, une seule couleur */
   const tally = (arr, key) => { const m = new Map(); arr.forEach(x => [].concat(key(x)).forEach(k => k && m.set(k, (m.get(k) || 0) + 1))); return [...m].sort((a, b) => b[1] - a[1]); };
-  const eByC = tally(V.ecoles.filter(x => x.pays !== 'XX'), x => x.pays).map(([c, n]) => [country(c), n]);
+  const eByC = tally(V.ecoles.filter(x => x.pays !== 'XX'), x => x.pays).map(([c, n]) => [country(c), n, c]);
   const RUB = {eco: 'Économie', finance: 'Finance et actuariat', sante: 'Santé', tech: 'Technologie', sciences: 'Sciences', educ: 'Éducation', entrep: 'Entrepreneuriat', env: 'Environnement et énergie', agri: 'Agriculture', culture: 'Culture et sport', arnaques: 'Arnaques', concours: 'Concours', resultats: 'Résultats', bourses: 'Bourses', emplois: 'Emplois'};
   $('#charts').innerHTML =
-    chart('Écoles par pays', `Les 10 pays les mieux couverts sur ${countries.size}. Les moins couverts : ${eByC.slice(-3).map(x => esc(x[0])).join(', ')}.`, eByC.slice(0, 10), ['école', 'écoles']) +
-    chart('Bourses par niveau', `Une bourse peut viser plusieurs niveaux.`, tally(V.bourses, x => x.niveaux), ['bourse', 'bourses']) +
+    chart('Écoles par pays', `Les 10 pays les mieux couverts sur ${countries.size}. Les moins couverts : ${eByC.slice(-3).map(x => esc(x[0])).join(', ')}.`, eByC.slice(0, 10), ['école', 'écoles'], V.ecoles.length) +
+    chart('Bourses par niveau', `Une bourse peut viser plusieurs niveaux.`, tally(V.bourses, x => x.niveaux), ['bourse', 'bourses'], V.bourses.length) +
     chart('Offres par type', `${V.offresOuvertes.length} offres encore ouvertes sur ${V.offres.length}.`, tally(V.offres, x => ({stage: 'Stages', emploi: 'Emplois', jeunes: 'Jeunes diplômés'}[x.type] || x.type)), ['offre', 'offres']) +
-    chart('Offres par pays', 'Pays cités dans les offres (une offre peut en viser plusieurs).', tally(V.offres, x => x.pays || []).slice(0, 8).map(([c, n]) => [country(c), n]), ['offre', 'offres']) +
+    chart('Offres par pays', 'Pays cités dans les offres (une offre peut en viser plusieurs).', tally(V.offres, x => x.pays || []).slice(0, 8).map(([c, n]) => [country(c), n, c]), ['offre', 'offres'], V.offres.length) +
     chart('Actualités par rubrique', `${news30.length} publiées ces 30 derniers jours.`, tally(N, x => RUB[x.rubrique] || x.rubrique), ['actualité', 'actualités']) +
     chart('Bourses par financement', 'Complet, partiel ou variable selon le programme.', tally(V.bourses, x => ({c: 'Complet', p: 'Partiel', v: 'Variable'}[x.financement] || 'Non précisé')), ['bourse', 'bourses']);
 
@@ -1320,10 +1331,16 @@ const palier = m => { if (m <= 4) return 1; const b = 10 ** Math.floor(Math.log1
 const trace = P => { const n = P.length; if (n < 3) return P.map((p, i) => (i ? 'L' : 'M') + p.map(v => v.toFixed(1))).join('');
   const s = P.slice(1).map((p, i) => (p[1] - P[i][1]) / (p[0] - P[i][0])), m = P.map((p, i) => i === 0 ? s[0] : i === n - 1 ? s[n - 2] : s[i - 1] * s[i] <= 0 ? 0 : 2 * s[i - 1] * s[i] / (s[i - 1] + s[i]));
   return P.map((p, i) => { if (!i) return `M${p[0].toFixed(1)},${p[1].toFixed(1)}`; const q = P[i - 1], d = (p[0] - q[0]) / 3; return `C${(q[0] + d).toFixed(1)},${(q[1] + m[i - 1] * d).toFixed(1)} ${(p[0] - d).toFixed(1)},${(p[1] - m[i] * d).toFixed(1)} ${p[0].toFixed(1)},${p[1].toFixed(1)}`; }).join(''); };
-const courbeHtml = (id, titre, sub, v) => `<div class="card alist wide" data-v="${v}"><h3>${ico('i-chart')}${titre}</h3><div class="sub">${sub}</div><div id="${id}"></div></div>`;
+const duAu = (a, b) => { const A = new Date(a + 'T12:00:00'), Z = new Date(b + 'T12:00:00'), an = A.getFullYear() === Z.getFullYear(); return `Du ${fmtD(A, an && A.getMonth() === Z.getMonth() ? {day: 'numeric'} : an ? {day: 'numeric', month: 'long'} : undefined)} au ${fmtD(Z)}`; };
+const surPeriode = j => { const D = joursDe(j); return duAu(D[0], D[D.length - 1]); };
+const courbeHtml = (id, titre, sub, v) => `<div class="card alist wide" data-v="${v}"><h3>${ico('i-chart')}${titre}</h3><div class="sub">${sub}</div><div id="${id}"></div>${SYXGraph.outils(id, () => EXPC[id] && EXPC[id](), {choix: false})}</div>`;
+const EXPC = {}; // ce que chaque courbe montre au moment de l'export
 function courbe(id, D, series, note = '') {
   const box = $('#' + id); if (!box) return;
   const E = CB[id] = CB[id] || {k: series[0].k, cumul: false, jour: null}, n = D.length;
+  EXPC[id] = () => { const s = series.find(x => x.k === E.k) || series[0]; let c = 0; const V = E.cumul ? s.vals.map(x => c += x) : s.vals;
+    return {type: 'courbe', sansPct: true, titre: E.cumul ? `${s.nom}, total cumulé` : `${s.nom} par jour`, sous: duAu(D[0], D[n - 1]), unite: s.unite, rows: D.map((d, k) => [fjc(d), V[k]]),
+      table: [['Jour', ...series.map(q => q.nom)], ...D.map((d, k) => [d, ...series.map(q => q.vals[k])])]}; };
   const dessine = garde => {
     const s = series.find(x => x.k === E.k) || series[0]; let i = D.indexOf(E.jour); if (i < 0) i = n - 1;
     let c = 0; const V = E.cumul ? s.vals.map(x => c += x) : s.vals, pas = palier(Math.max(...V, 0)), max = pas * Math.max(1, Math.ceil(Math.max(...V, 0) / pas));
@@ -1338,7 +1355,7 @@ function courbe(id, D, series, note = '') {
       <div class="cb-g" tabindex="0" role="slider" aria-label="${esc(s.nom)}, jour choisi. Les touches gauche et droite du clavier changent de jour." aria-valuemin="0" aria-valuemax="${n - 1}" aria-valuenow="${i}" aria-valuetext="${fjl(D[i])} : ${plural(V[i], ...s.unite)}"><svg viewBox="0 0 ${W} ${H}" aria-hidden="true">
         ${Array.from({length: max / pas + 1}, (_, k) => `<line class="gr" x1="${L}" x2="${W - R}" y1="${y(k * pas)}" y2="${y(k * pas)}"/><text x="${L - 8}" y="${y(k * pas) + 4}" text-anchor="end">${nf(k * pas)}</text>`).join('')}
         ${reps.map(k => `<text x="${x(k)}" y="${H - 6}" text-anchor="${n < 2 ? 'middle' : k === 0 ? 'start' : k === n - 1 ? 'end' : 'middle'}">${fjc(D[k])}</text>`).join('')}
-        ${n > 1 ? `<defs><linearGradient id="${id}-f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--bar)" stop-opacity=".28"/><stop offset="1" stop-color="var(--bar)" stop-opacity=".02"/></linearGradient></defs><path d="${plein}L${x(n - 1)},${y(0)}L${x(0)},${y(0)}Z" fill="url(#${id}-f)"/><path d="${plein}" fill="none" stroke="var(--bar)" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>` : ''}
+        ${n > 1 ? `<defs>${[['f', .3], ['t', 1]].map(([q, op]) => `<linearGradient id="${id}-${q}" gradientUnits="userSpaceOnUse" x1="${x(0)}" y1="0" x2="${x(n - 1)}" y2="0">${[[0, '#12a9c0'], [.4, '#2b7cf0'], [.75, '#7a52ea'], [1, '#ea5b9c']].map(([a, k]) => `<stop offset="${a}" stop-color="${k}" stop-opacity="${op}"/>`).join('')}</linearGradient>`).join('')}</defs><path d="${plein}L${x(n - 1)},${y(0)}L${x(0)},${y(0)}Z" fill="url(#${id}-f)"/><path d="${plein}" transform="translate(0 5)" fill="none" stroke="url(#${id}-t)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" style="filter:brightness(.6)"/><path d="${plein}" fill="none" stroke="url(#${id}-t)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>` : ''}
         <circle cx="${x(i)}" cy="${y(V[i])}" r="6" fill="var(--gold)" stroke="var(--card)" stroke-width="2.5"/>
         <g class="cb-s" visibility="hidden"><line y1="${haut}" y2="${y(0)}" stroke="var(--soft)" stroke-width="1" stroke-dasharray="3 4"/><circle r="6" fill="var(--bar)" stroke="var(--card)" stroke-width="2.5"/></g></svg><div class="cb-b" hidden></div></div>
       <div class="cb-j"><div aria-live="polite"><h4>${fjl(D[i])}${i === n - 1 ? ' <small>(journée en cours)</small>' : ''}</h4><div class="cb-v">${series.map(z => `<div><b>${nf(z.vals[i])}</b><span>${z.vals[i] > 1 ? z.unite[1] : z.unite[0]}</span>${ecart(z.vals)}</div>`).join('')}</div>
@@ -1367,14 +1384,17 @@ function courbe(id, D, series, note = '') {
   if (window.ResizeObserver) (box.obs = new ResizeObserver(() => { if (box.clientWidth && Math.abs(box.clientWidth - l) > 8) { l = box.clientWidth; dessine(); } })).observe(box);
 }
 /* Camembert : quelques parts seulement (cinq, puis « Autres »), chiffres écrits à côté */
-const PARTS = () => DARK() ? ['#338ced', '#e76624', '#00a888', '#d28e05', '#e24d8b', '#7d879a'] : ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac', '#8791a5'];
-function camembert(titre, ic, sub, rows, unite, v) {
-  const L = rows.filter(r => r[1] > 0).sort((a, b) => b[1] - a[1]), parts = L.length > 6 ? L.slice(0, 5).concat([['Autres', L.slice(5).reduce((s, r) => s + r[1], 0)]]) : L, tot = parts.reduce((s, r) => s + r[1], 0), C = PARTS();
+function camembert(titre, ic, sub, rows, unite, v, sous, titreImage) {
+  const L = rows.filter(r => r[1] > 0).sort((a, b) => b[1] - a[1]), parts = L.length > 6 ? L.slice(0, 5).concat([['Autres', L.slice(5).reduce((s, r) => s + r[1], 0)]]) : L, tot = parts.reduce((s, r) => s + r[1], 0), C = parts.map((r, k) => k === 5 && L.length > 6 ? SYXGraph.GRIS : SYXGraph.nuance(k)), idg = 'gr' + (camembert.n = (camembert.n || 0) + 1), D = [];
   const pc = x => { const p = x / tot * 100; return p > 0 && p < 1 ? 'moins de 1 %' : Math.round(p) + ' %'; };
   let a = -Math.PI / 2; const arc = (x, k) => { const f = x / tot, b = a + f * 2 * Math.PI, g = parts.length > 1 ? .012 : 0, pt = (r, t) => `${(80 + r * Math.cos(t)).toFixed(2)} ${(80 + r * Math.sin(t)).toFixed(2)}`, d = a + Math.min(g, f), e = b - Math.min(g, f), G = e - d > Math.PI ? 1 : 0; a = b;
-    return f > .9999 ? `<circle cx="80" cy="80" r="61" fill="none" stroke="${C[k]}" stroke-width="30"/>` : `<path d="M${pt(76, d)}A76 76 0 ${G} 1 ${pt(76, e)}L${pt(46, e)}A46 46 0 ${G} 0 ${pt(46, d)}Z" fill="${C[k]}" data-tip="<b>${esc(parts[k][0])}</b>${plural(x, ...unite)}, ${pc(x)}"/>`; };
-  return `<div class="card alist" data-v="${v}"><h3>${ico(ic)}${titre}</h3><div class="sub">${sub}</div>${tot ? `<div class="dn"><svg viewBox="0 0 160 160" role="img" aria-label="${esc(titre)} : ${esc(parts.map(r => r[0] + ' ' + pc(r[1])).join(', '))}">${parts.map((r, k) => arc(r[1], k)).join('')}<text x="80" y="82" text-anchor="middle" style="font:800 24px var(--disp)">${nf(tot)}</text><text x="80" y="98" text-anchor="middle" style="font:500 11px system-ui,sans-serif;fill:var(--soft)">${tot > 1 ? unite[1] : unite[0]}</text></svg>
-    <ul>${parts.map((r, k) => `<li><i style="background:${C[k]}"></i><span>${esc(r[0])}</span><b>${nf(r[1])} <small>${pc(r[1])}</small></b></li>`).join('')}</ul></div>` : '<p class="muted sm">Rien pour cette période.</p>'}</div>`;
+    const tip = `data-tip="<b>${esc(parts[k][0])}</b>${plural(x, ...unite)}, ${pc(x)}"`, forme = f > .9999 ? (dy, c) => `<circle cx="80" cy="${80 + dy}" r="61" fill="none" stroke="${c}" stroke-width="30"/>` : null, chemin = f > .9999 ? '' : `M${pt(76, d)}A76 76 0 ${G} 1 ${pt(76, e)}L${pt(46, e)}A46 46 0 ${G} 0 ${pt(46, d)}Z`;
+    // L'épaisseur : la même part, plus sombre, répétée un peu plus bas. La face garde les angles exacts.
+    for (let q = 11; q > 0; q--) (D[q] = D[q] || []).push(forme ? forme(q, C[k][2]) : `<path transform="translate(0 ${q})" d="${chemin}" fill="${C[k][2]}"/>`);
+    return forme ? `<g ${tip}>${forme(0, `url(#${idg}-${k})`)}</g>` : `<path d="${chemin}" fill="url(#${idg}-${k})" ${tip}/>`; };
+  const faces = parts.map((r, k) => arc(r[1], k)).join(''), relief = `<defs>${C.map((c, k) => `<radialGradient id="${idg}-${k}" gradientUnits="userSpaceOnUse" cx="52" cy="38" r="112"><stop offset="0" stop-color="${c[0]}"/><stop offset=".6" stop-color="${c[1]}"/><stop offset="1" stop-color="${SYXGraph.melange(c[1], c[2], .4)}"/></radialGradient>`).join('')}</defs>${D.filter(Boolean).reverse().map(x => x.join('')).join('')}`;
+  return `<div class="card alist" data-v="${v}"><h3>${ico(ic)}${titre}</h3><div class="sub">${sub}</div>${tot ? `<div class="dn"><svg viewBox="0 0 160 174" class="vol" role="img" aria-label="${esc(titre)} : ${esc(parts.map(r => r[0] + ' ' + pc(r[1])).join(', '))}">${relief}${faces}<text x="80" y="84" text-anchor="middle" style="font:800 24px var(--disp)">${nf(tot)}</text><text x="80" y="100" text-anchor="middle" style="font:500 11px system-ui,sans-serif;fill:var(--soft)">${tot > 1 ? unite[1] : unite[0]}</text></svg>
+    <ul>${parts.map((r, k) => `<li><i class="k3" style="${teinte(C[k])}"></i><span>${SYXGraph.drapeauHtml(r[2])}${esc(r[0])}</span><b>${SYXGraph.val(r[1], tot)}</b></li>`).join('')}</ul></div>${SYXGraph.outils('c-' + titre, {type: 'anneau', titre: titreImage || titre, sous, unite, rows: parts, base: tot, toutes: L})}` : '<p class="muted sm">Rien pour cette période.</p>'}</div>`;
 }
 /* « À ajouter au site » : recherches sans résultat et questions restées sans réponse, les plus demandées d'abord */
 function drawManques(j) {
@@ -1400,7 +1420,7 @@ function heuresHtml(j) {
   const pas = 10 ** Math.floor(Math.log10(max || 1)), haut = Math.max(2, [1, 2, 3, 4, 5, 6, 8, 10].map(k => k * pas).find(v => v >= max && v % 2 === 0) || 10 * pas); // sommet de l'échelle : un nombre rond et pair
   let b = 0; for (let i = 1; i < 22; i++) if (H[i] + H[i + 1] + H[i + 2] > H[b] + H[b + 1] + H[b + 2]) b = i;
   return `<div class="card alist wide" data-v="canaux"><h3>${ico('i-clock')}À quelle heure ils viennent</h3><div class="sub">Heure de Douala et de N'Djamena, sur les ${periode()}. ${tot >= 50 ? `Le meilleur moment pour publier : <b style="color:var(--ink)">un peu avant ${b} h</b>, car c'est entre ${b} h et ${b + 3} h que l'on vient le plus.` : 'Il faut encore quelques visites pour vous conseiller une heure.'}</div>
-    ${tot ? `<div class="hrg"><div class="hry" aria-hidden="true">${[haut, haut / 2, 0].map(v => `<span>${nf(v)}</span>`).join('')}</div><div><div class="hrs" role="img" aria-label="Visites par heure. Le plus fort : de ${b} h à ${b + 3} h.">${H.map((n, h) => `<div class="${tot >= 50 && h >= b && h < b + 3 ? 'fort' : ''}" data-tip="<b>De ${h} h à ${h + 1} h</b>${plural(n, 'visite', 'visites')}"><i style="height:${(n / haut * 100).toFixed(1)}%">${n === max && H.indexOf(max) === h ? `<em>${nf(n)}</em>` : ''}</i></div>`).join('')}</div><div class="hrx"><span>0 h</span><span>6 h</span><span>12 h</span><span>18 h</span><span>24 h</span></div></div></div>${tot >= 50 ? '<div class="hrl"><span><i class="f"></i>Les 3 heures les plus fortes</span><span><i></i>Les autres heures</span></div>' : ''}` : '<p class="muted sm">Rien pour cette période.</p>'}</div>`;
+    ${tot ? `<div class="hrg"><div class="hry" aria-hidden="true">${[haut, haut / 2, 0].map(v => `<span><span class="gn">${nf(v)}</span><span class="gp">${(v / tot * 100).toLocaleString('fr-FR', {maximumFractionDigits: 1})} %</span></span>`).join('')}</div><div><div class="hrs" role="img" aria-label="Visites par heure. Le plus fort : de ${b} h à ${b + 3} h.">${H.map((n, h) => `<div class="${tot >= 50 && h >= b && h < b + 3 ? 'fort' : ''}" data-tip="<b>De ${h} h à ${h + 1} h</b>${plural(n, 'visite', 'visites')}"><i style="height:${(n / haut * 100).toFixed(1)}%">${n === max && H.indexOf(max) === h ? `<em>${SYXGraph.val(n, tot)}</em>` : ''}</i></div>`).join('')}</div><div class="hrx"><span>0 h</span><span>6 h</span><span>12 h</span><span>18 h</span><span>24 h</span></div></div></div>${tot >= 50 ? '<div class="hrl"><span><i class="f"></i>Les 3 heures les plus fortes</span><span><i></i>Les autres heures</span></div>' : ''}${SYXGraph.outils('heures', {type: 'colonnes', titre: 'À quelle heure viennent les visiteurs', sous: `${surPeriode(j)}, heure de Douala et de N'Djamena`, unite: ['visite', 'visites'], rows: H.map((n, h) => [h + ' h', n]), base: tot, colonne: 'Heure', ...(tot >= 50 ? {fortes: [b, b + 1, b + 2], legende: [['', 'Les 3 heures les plus fortes'], ['', 'Les autres heures']]} : {})})}` : '<p class="muted sm">Rien pour cette période.</p>'}</div>`;
 }
 function drawAud(j) {
   if (aDays >= 7) AUDJ = j;
@@ -1420,24 +1440,25 @@ function drawAud(j) {
       <div class="card"><b>${n(t.questions)}</b><span>questions à l'assistant</span></div>
       <div class="card"><b>${n(t.sans_resultat)}</b><span>recherches sans résultat</span></div>
     </div>
+    <div data-v="pays" id="afr-ici" style="margin-bottom:14px"></div>
     <div class="agrid">
       ${courbeHtml('cb-aud', 'Jour après jour', 'Passez le curseur ou le doigt sur la courbe : la date et les chiffres du jour s\'affichent. Un clic garde le jour en dessous. Une visite = un visiteur sur une journée.', 'audience')}
-      ${camembert('Pays des visiteurs', 'i-globe', `Les cinq premiers pays, sur les ${per}.`, (j.pays || []).map(x => [paysV(x.pays), x.confirmees]), ['visite', 'visites'], 'audience pays')}
-      ${camembert('D\'où ils viennent', 'i-share', 'Le canal d\'arrivée. « Accès direct » : adresse tapée, favori, ou lien ouvert dans une application qui ne dit pas son nom, ce que fait souvent WhatsApp.', (j.canaux || []).map(x => [CANL[x.source] || x.source, x.n]), ['visite', 'visites'], 'audience canaux')}
-      ${camembert('Langue de lecture', 'i-msg', 'La langue choisie par les visiteurs.', [['Français', langs.fr || 0], ['Anglais', langs.en || 0]], ['visite', 'visites'], 'audience')}
+      ${camembert('Pays des visiteurs', 'i-globe', `Les cinq premiers pays, sur les ${per}.`, (j.pays || []).map(x => [paysV(x.pays), x.confirmees, x.pays]), ['visite', 'visites'], 'audience pays', surPeriode(j))}
+      ${camembert('D\'où ils viennent', 'i-share', 'Le canal d\'arrivée. « Accès direct » : adresse tapée, favori, ou lien ouvert dans une application qui ne dit pas son nom, ce que fait souvent WhatsApp.', (j.canaux || []).map(x => [CANL[x.source] || x.source, x.n]), ['visite', 'visites'], 'audience canaux', surPeriode(j), 'Par où arrivent les visiteurs')}
+      ${camembert('Langue de lecture', 'i-msg', 'La langue choisie par les visiteurs.', [['Français', langs.fr || 0], ['Anglais', langs.en || 0]], ['visite', 'visites'], 'audience', surPeriode(j))}
       <div class="card alist wide" data-v="audience"><h3>${ico('i-users')}De vraies personnes ?</h3><div class="sub">Une visite est confirmée quand la personne touche l'écran, bouge la souris ou tape au clavier.</div>
         <div class="fia"><div><b>${n(F.confirmees)}</b><span>visites confirmées par un geste</span></div><div><b>${n(F.sans_geste)}</b><span>pages ouvertes sans aucun geste, non comptées</span></div><div><b>${nf(ecartes)}</b><span>robots et serveurs écartés</span></div></div>
         <p>${F.depuis ? `Compteur remis à zéro le ${fmtD(new Date(F.depuis + 'T00:00:00'))}. ` : 'Le comptage commencera à la prochaine visite. '}Un robot très élaboré peut imiter un geste : ces chiffres sont fiables, pas infaillibles.</p></div>
       <div class="card alist wide" data-v="pays"><h3>${ico('i-globe')}Pays des visiteurs</h3><div class="sub">Tous les pays des ${per}, d'après la connexion. Un nouveau pays s'ajoute tout seul dès sa première visite. Un VPN peut afficher un autre pays que le vrai.</div>
-        ${j.pays && j.pays.length ? `<ol class="pays">${j.pays.map(x => `<li><span>${esc(paysV(x.pays))}<small>${detail(x)}</small></span><em>${nf(x.confirmees)}</em></li>`).join('')}</ol>` : '<p class="muted sm">Rien pour cette période.</p>'}</div>
-      <div class="card alist" data-v="canaux"><h3>${ico('i-chart')}Le détail</h3><div class="sub">Tous les canaux de la période.</div>${(j.canaux || []).length ? `<ol>${j.canaux.map(x => `<li><span>${esc(CANL[x.source] || x.source)}</span><em>${nf(x.n)}</em></li>`).join('')}</ol>` : '<p class="muted sm">La mesure commence à la mise en ligne de cette page.</p>'}</div>
+        ${j.pays && j.pays.length ? `<ol class="pays">${j.pays.map(x => `<li><span>${SYXGraph.drapeauHtml(x.pays)}${esc(paysV(x.pays))}<small>${detail(x)}</small></span><em>${SYXGraph.val(x.confirmees, j.pays.reduce((s, c) => s + c.confirmees, 0))}</em></li>`).join('')}</ol>` : '<p class="muted sm">Rien pour cette période.</p>'}</div>
+      <div class="card alist" data-v="canaux"><h3>${ico('i-chart')}Le détail</h3><div class="sub">Tous les canaux de la période.</div>${(j.canaux || []).length ? `<ol>${j.canaux.map(x => `<li><span>${esc(CANL[x.source] || x.source)}</span><em>${SYXGraph.val(x.n, j.canaux.reduce((s, c) => s + c.n, 0))}</em></li>`).join('')}</ol>` : '<p class="muted sm">La mesure commence à la mise en ligne de cette page.</p>'}</div>
       <div class="card alist wide" data-v="canaux"><h3>${ico('i-share')}Vos liens à partager</h3><div class="sub">Utilisez le lien qui correspond à l'endroit où vous publiez : vous saurez exactement combien de personnes viennent de là. Pour le visiteur, c'est le même site.</div><div class="lkc" id="lkc">${LIENS_CANAL.map(c => `<button type="button" data-lk="${c}">${CANL[c]}<small>Copier le lien</small></button>`).join('')}</div></div>
       ${heuresHtml(j)}
       ${list('Introuvables : à ajouter au site', 'i-alert', 'Recherches qui n\'ont donné aucun résultat. Ce sont les manques à combler en priorité.', j.introuvables, x => `<li><span>${esc(x.texte)}<small>dernière fois le ${fd(x.jour)}</small></span><em>${x.n}×</em></li>`, 'recherches')}
       ${list('Recherches les plus fréquentes', 'i-search', 'Ce que les visiteurs tapent le plus souvent, avec le nombre moyen de résultats.', j.recherches, x => `<li><span>${esc(x.texte)}<small>${x.resultats == null ? '' : plural(x.resultats, 'résultat', 'résultats') + ' en moyenne'}</small></span><em>${x.n}×</em></li>`, 'recherches')}
       ${list('Questions fréquentes à l\'assistant', 'i-msg', 'Les questions posées plusieurs fois. De bonnes idées de pages ou de guides.', j.questionsFrequentes, x => `<li><span>${esc(x.texte)}</span><em>${x.n}×</em></li>`, 'questions')}
       ${list('Recherches rares', 'i-search', 'Tapées une seule fois : des besoins de niche ou des fautes de frappe.', j.rares, x => `<li><span>${esc(x.texte)}<small>${fd(x.jour)}${x.resultats === 0 ? ' · aucun résultat' : ''}</small></span><em>1×</em></li>`, 'recherches')}
-      <div data-v="audience">${chart('Pages les plus vues', 'Les rubriques qui attirent le plus.', (j.pages || []).map(x => [pageName(x.page), x.n]), ['page vue', 'pages vues'])}</div>
+      <div data-v="audience">${chart('Pages les plus vues', 'Les rubriques qui attirent le plus.', (j.pages || []).map(x => [pageName(x.page), x.n]), ['page vue', 'pages vues'], t.vues, surPeriode(j))}</div>
       ${list('Robots écartés', 'i-alert', 'Reconnus à leur signature ou à leur réseau. Ils ne comptent dans aucun chiffre.', j.robots, x => `<li><span>${esc(x.nom)}</span><em>${nf(x.n)}</em></li>`, 'audience')}
       ${list('Dernières questions à l\'assistant', 'i-msg', 'Les 40 plus récentes, sans nom ni e-mail. Celles posées depuis vos appareils portent la mention « Vous » et ne comptent pas dans les chiffres.', j.questions, x => `<li><span>${esc(x.texte)}<small>${x.moi ? '<b>Vous</b> · ' : ''}${when(x.ts)}${x.pays ? ' · ' + esc(paysV(x.pays)) : ''}</small></span><em>${x.langue === 'en' ? 'EN' : 'FR'}</em></li>`, 'questions', 'wide')}
     </div>
@@ -1993,6 +2014,7 @@ const DARK = () => document.documentElement.classList.contains('dark');
 const SRC = {premium: ['Abonnements Premium', '#257de0', '#338ced'], sponsor: ['Sponsors', '#f47230', '#e76624'], don: ['Dons', '#00b894', '#00a888'],
   service: ['Services', '#f2a600', '#d28e05'], subvention: ['Subventions', '#ee7fac', '#e24d8b'], autre: ['Autres', '#008a17', '#0aac23']};
 const srcC = k => (SRC[k] || SRC.autre)[DARK() ? 2 : 1];
+const srcT = k => SYXGraph.nuance({premium: 0, sponsor: 1, don: 2, service: 3, subvention: 4}[k] ?? 8);
 const ETAPES = [['a_contacter', 'À contacter', '#94a3b8'], ['contacte', 'Contacté', '#257de0'], ['repondu', 'A répondu', '#6a4ce2'], ['discussion', 'En discussion', '#f2a600'], ['signe', 'Signé', '#1e7a46'], ['refuse', 'Refusé', '#b42318']];
 const PTYPES = {ecole: 'École ou université', employeur: 'Employeur', sponsor: 'Sponsor', media: 'Média', institution: 'Institution publique', ong: 'ONG ou fondation', autre: 'Autre'};
 const PSTAT = {preinscrit: ['Préinscrit', 'warn'], actif: ['Actif', 'ok'], expire: ['Expiré', ''], annule: ['Annulé', 'bad']};
@@ -2138,32 +2160,28 @@ function evoChart(title, ic, j, rows, avant, unit, color) {
   return `<div class="card gc"><h3>${ico(ic)}${title}</h3>
     <div class="big"><b>${nf(tot)}</b>${ecart == null ? '' : `<span class="delta ${ecart > 0 ? 'up' : ecart < 0 ? 'down' : ''}">${ecart > 0 ? '+' : ''}${ecart} %</span>`}</div>
     <div class="sub">${periode()}${avant == null ? '' : ` · ${nf(avant)} sur la période d'avant`}</div>
-    <div class="wk" role="img" aria-label="${esc(title)}, ${periode()}"${v.length > 20 ? ' style="gap:2px"' : ''}>${v.map((x, i) => `<div data-tip="<b>${plural(x, unit[0], unit[1])}</b>${quand(B[i])}" style="--h:${(x / max * 100).toFixed(1)}%"><i style="height:${(x / max * 100).toFixed(1)}%;--c:${color}"></i>${i === haut ? `<em>${nf(x)}</em>` : ''}</div>`).join('')}</div>
-    <div class="wkx"><span>${fj(D[0])}</span><span>aujourd'hui</span></div></div>`;
+    <div class="wk" role="img" aria-label="${esc(title)}, ${periode()}"${v.length > 20 ? ' style="gap:2px"' : ''}>${v.map((x, i) => `<div data-tip="<b>${plural(x, unit[0], unit[1])}</b>${quand(B[i])}" style="--h:${(x / max * 100).toFixed(1)}%"><i style="height:${(x / max * 100).toFixed(1)}%;${teinte(color)}"></i>${i === haut ? `<em>${nf(x)}</em>` : ''}</div>`).join('')}</div>
+    <div class="wkx"><span>${fj(D[0])}</span><span>aujourd'hui</span></div>${SYXGraph.outils('e-' + title, {type: 'colonnes', sansPct: true, titre: title, sous: `${surPeriode(j)}${pas > 1 ? ', par tranche de 7 jours' : ''}. Total : ${plural(tot, ...unit)}.`, unite: unit, rows: v.map((x, i) => [fj(B[i][0]), x]), couleur: color, colonne: pas > 1 ? 'À partir du' : 'Jour'}, {choix: false})}</div>`;
 }
-const AFR = 'EH00 MA01 DZ02 TN03 LY04 EG05 CV10 MR11 ML12 NE13 TD14 SD15 ER16 SN20 GM21 BF22 NG23 CF24 SS25 ET26 DJ27 GW30 GN31 CI32 GH33 TG34 BJ35 KE36 SO37 SL40 LR41 ST42 CM43 CD44 UG45 RW46 GQ52 GA53 CG54 BI55 TZ56 SC57 AO63 ZM64 MW65 MZ66 KM67 NA73 ZW74 SZ75 MG77 MU78 BW83 ZA84 LS85'
-  .split(' ').map(s => [s.slice(0, 2), +s[2], +s[3]]);
-const SEQ = ['#cce3fd', '#84b9f3', '#338ced', '#1b64be', '#0e3d7e'];
-function mapAfr(rows) {
-  const m = new Map(rows.map(r => [r.pays, r.n])), af = new Set(AFR.map(a => a[0]));
-  const vals = AFR.map(a => m.get(a[0]) || 0).filter(Boolean), max = Math.max(1, ...vals);
-  const step = n => n ? Math.min(4, Math.floor(Math.sqrt(n / max) * 5 - 1e-9)) : -1;
-  const cells = []; for (let r = 0; r < 9; r++) for (let c = 0; c < 9; c++) cells.push(null);
-  AFR.forEach(([k, r, c]) => cells[r * 9 + c] = k);
-  const outside = rows.filter(r => !af.has(r.pays));
-  const totAf = rows.filter(r => af.has(r.pays)).reduce((s, r) => s + r.n, 0), tot = rows.reduce((s, r) => s + r.n, 0);
-  return `<div class="card gc"><h3>${ico('i-globe')}D'où viennent vos visiteurs</h3><div class="sub">${tot ? `${Math.round(totAf / tot * 100)} % des visites des ${periode()} viennent d'Afrique.` : `Aucune visite sur les ${periode()}.`}</div>
-    <div class="afr" role="img" aria-label="Carte des visites par pays d'Afrique">${cells.map(k => { if (!k) return '<i></i>'; const n = m.get(k) || 0, s = step(n);
-      return `<span class="${n ? 'v' + (s < 2 ? ' l' : '') : ''}" style="${n ? `background:${SEQ[s]}` : ''}" data-tip="<b>${esc(country(k))}</b>${plural(n, 'visite', 'visites')}">${k}</span>`; }).join('')}</div>
-    <div class="scale"><span>moins</span>${SEQ.map(c => `<i style="background:${c}"></i>`).join('')}<span>plus</span></div>
-    ${outside.length ? `<div class="world">Hors d'Afrique : ${outside.map(r => `${esc(paysV(r.pays))} (${nf(r.n)})`).join(', ')}</div>` : ''}</div>`;
+/* Vraie carte d'Afrique (contours de data/carte-afrique.json), en relief, avec le classement des pays à côté */
+function mapAfr(rows, sous) {
+  const L = rows.slice().sort((a, b) => b.n - a.n), tot = L.reduce((s, r) => s + r.n, 0), max = Math.max(1, ...L.map(r => r.n)), m = new Map(L.map(r => [r.pays, r.n]));
+  SYXGraph.carte().then(P => { const box = $('#afr-m'); if (!box) return; if (!P) { box.remove(); return; }
+    const totAf = L.filter(r => P[r.pays]).reduce((s, r) => s + r.n, 0), mx = Math.max(1, ...Object.keys(P).map(k => m.get(k) || 0)), R = DARK() ? SYXGraph.RAMPE.slice().reverse() : SYXGraph.RAMPE, ton = n => R[Math.min(4, Math.floor(Math.sqrt(n / mx) * 5 - 1e-9))], E = Object.entries(P);
+    if (tot) $('#afr-s').textContent = `${Math.round(totAf / tot * 100)} % des visites des ${periode()} viennent d'Afrique.`;
+    const terre = E.filter(([, p]) => p.d).map(([k, p]) => `<path d="${p.d}"/>`).join('');
+    box.innerHTML = `<svg viewBox="-12 -8 590 632" role="img" aria-label="Carte des visites par pays d'Afrique">${[12, 9, 6, 3].map(d => `<g class="bas" transform="translate(0 ${d})">${terre}</g>`).join('')}${E.map(([k, p]) => { const n = m.get(k) || 0, at = `class="${n ? 'v' : ''}" style="${n ? `fill:${ton(n)}` : ''}" data-tip="<b>${esc(country(k))}</b>${plural(n, 'visite', 'visites')}"`; return p.d ? `<path d="${p.d}" ${at}/>` : p.p ? `<circle cx="${p.p[0]}" cy="${p.p[1]}" r="${n ? 7 : 4.5}" ${at}/>` : ''; }).join('')}</svg>
+      <div class="scale"><span>moins</span>${R.map(c => `<i style="background:${c}"></i>`).join('')}<span>plus</span></div>`; });
+  return `<div class="card gc"><h3>${ico('i-globe')}D'où viennent vos visiteurs</h3><div class="sub" id="afr-s">${tot ? '' : `Aucune visite sur les ${periode()}.`}</div>
+    <div class="afr"><div id="afr-m"></div>${L.length ? `<ol class="top">${L.slice(0, 8).map((r, i) => `<li>${SYXGraph.drapeauHtml(r.pays) || '<span class="dra"></span>'}<span>${esc(paysV(r.pays))}</span><b>${SYXGraph.val(r.n, tot)}</b><i class="eb"><i style="width:${(r.n / max * 100).toFixed(1)}%;${teinte(i)}"></i></i></li>`).join('')}</ol>` : ''}</div>
+    ${tot ? SYXGraph.outils('carte', {type: 'carte', titre: 'Visites par pays', sous, unite: ['visite', 'visites'], rows: L.slice(0, 12).map(r => [paysV(r.pays), r.n, r.pays]), toutes: L.map(r => [paysV(r.pays), r.n]), tous: Object.fromEntries(m), base: tot, colonne: 'Pays'}) : ''}</div>`;
 }
 function drawEvo(j) {
-  const F = j.fiabilite || {}, P = j.precedent || {}, sombre = DARK();
+  const F = j.fiabilite || {}, P = j.precedent || {};
   const filtre = F.depuis && F.depuis > j.debut ? `<p class="muted sm" data-v="croissance" style="margin:0 0 12px">Le compteur de visites est parti de zéro le ${fmtD(new Date(F.depuis + 'T00:00:00'))}. Les jours d'avant sont donc vides.</p>` : '';
-  $('#evo').innerHTML = `${filtre}<div class="g3" data-v="croissance">${evoChart('Visites', 'i-eye', j, j.parJour.map(d => ({jour: d.jour, n: d.visiteurs})), P.visites, ['visite', 'visites'], 'var(--bar)')}${evoChart('Nouveaux membres', 'i-users', j, j.comptesParJour, P.comptes, ['membre', 'membres'], sombre ? '#00a888' : '#00b894')}${evoChart('Nouveaux ambassadeurs', 'i-star', j, j.ambassadeursParJour, P.ambassadeurs, ['ambassadeur', 'ambassadeurs'], sombre ? '#d28e05' : '#f2a600')}</div>
-    <div class="agrid" data-v="croissance">${courbeHtml('cb-evo', 'La croissance jour après jour', 'Passez le curseur ou le doigt sur la courbe pour lire chaque jour. « Cumulé » additionne depuis le début de la période.', 'croissance')}</div>
-    <div data-v="pays" style="margin-top:14px">${mapAfr(j.pays.map(x => ({pays: x.pays, n: x.confirmees})).filter(x => x.n))}</div>`;
+  $('#evo').innerHTML = `${filtre}<div class="g3" data-v="croissance">${evoChart('Visites', 'i-eye', j, j.parJour.map(d => ({jour: d.jour, n: d.visiteurs})), P.visites, ['visite', 'visites'], SYXGraph.TEINTES[0])}${evoChart('Nouveaux membres', 'i-users', j, j.comptesParJour, P.comptes, ['membre', 'membres'], SYXGraph.TEINTES[2])}${evoChart('Nouveaux ambassadeurs', 'i-star', j, j.ambassadeursParJour, P.ambassadeurs, ['ambassadeur', 'ambassadeurs'], SYXGraph.TEINTES[3])}</div>
+    <div class="agrid" data-v="croissance">${courbeHtml('cb-evo', 'La croissance jour après jour', 'Passez le curseur ou le doigt sur la courbe pour lire chaque jour. « Cumulé » additionne depuis le début de la période.', 'croissance')}</div>`;
+  const ici = $('#afr-ici'); if (ici) ici.innerHTML = mapAfr(j.pays.map(x => ({pays: x.pays, n: x.confirmees})).filter(x => x.n), surPeriode(j));
   const D = joursDe(j), par = (L, c) => { const m = new Map((L || []).map(x => [x.jour, x[c]])); return D.map(d => m.get(d) || 0); };
   courbe('cb-evo', D, [{k: 'membres', nom: 'Nouveaux membres', unite: ['nouveau membre', 'nouveaux membres'], vals: par(j.comptesParJour, 'n')}, {k: 'amb', nom: 'Nouveaux ambassadeurs', unite: ['nouvel ambassadeur', 'nouveaux ambassadeurs'], vals: par(j.ambassadeursParJour, 'n')}, {k: 'visites', nom: 'Visites', unite: ['visite', 'visites'], vals: par(j.parJour, 'visiteurs')}]);
 }
@@ -2180,10 +2198,10 @@ function drawRev() {
   const ending = sponsorsEnding(30);
   const cur = sumM(cm), prev = sumM(pm), d = prev ? Math.round((cur - prev) / prev * 100) : null;
   const used = Object.keys(SRC).filter(k => byM.some(x => (SRC[x.source] ? x.source : 'autre') === k));
-  const max = Math.max(1, ...Ms.map(sumM));
+  const max = Math.max(1, ...Ms.map(sumM)), duMois = (m, k) => byM.filter(x => x.mois === m && (SRC[x.source] ? x.source : 'autre') === k).reduce((s, x) => s + x.montant, 0);
   const bars = Ms.map(m => { const parts = Object.keys(SRC).map(k => [k, byM.filter(x => x.mois === m && (SRC[x.source] ? x.source : 'autre') === k).reduce((s, x) => s + x.montant, 0)]).filter(p => p[1]);
     const tip = `<b>${moisL(m, {month: 'long', year: 'numeric'})} : ${money(sumM(m))}</b>${parts.map(([k, v]) => `${SRC[k][0]} : ${money(v)}`).join('<br>')}`;
-    return `<div data-tip="${esc(tip)}">${parts.reverse().map(([k, v]) => `<i style="height:${(v / max * 100).toFixed(2)}%;background:${srcC(k)}"></i>`).join('')}</div>`; }).join('');
+    return `<div data-tip="${esc(tip)}">${parts.reverse().map(([k, v]) => `<i style="height:${(v / max * 100).toFixed(2)}%;${teinte(srcT(k))}"></i>`).join('')}</div>`; }).join('');
   const prices = Object.fromEntries(((PREMF && PREMF.formules) || []).map(f => [f.id, f]));
   $('#rev').innerHTML = `<div class="rk" data-v="revenus">
       <div class="card hl"><b>${money(cur)}</b><span>encaissés depuis le 1<sup>er</sup> ${moisL(cm, {month: 'long'})} · ${money(prev)} en ${moisL(pm, {month: 'long'})}</span></div>
@@ -2193,7 +2211,7 @@ function drawRev() {
       <div class="card gc" data-v="revenus" style="margin-top:14px"><h3>${ico('i-chart')}Encaissements par mois</h3><div class="sub">Les 12 derniers mois, par source de revenu.</div>
         <div class="stk" role="img" aria-label="Encaissements par mois et par source">${bars}</div>
         <div class="stkx">${Ms.map(m => `<span>${moisL(m)}</span>`).join('')}</div>
-        ${used.length > 1 ? `<div class="leg">${used.map(k => `<span><i style="background:${srcC(k)}"></i>${SRC[k][0]}</span>`).join('')}</div>` : used.length ? `<div class="leg"><span><i style="background:${srcC(used[0])}"></i>${SRC[used[0]][0]}</span></div>` : '<p class="muted sm" style="margin-top:10px">Aucun encaissement noté pour l\'instant. Ajoutez le premier avec le formulaire.</p>'}</div>
+        ${used.length > 1 ? `<div class="leg">${used.map(k => `<span><i class="k3" style="${teinte(srcT(k))}"></i>${SRC[k][0]}</span>`).join('')}</div>` : used.length ? `<div class="leg"><span><i class="k3" style="${teinte(srcT(used[0]))}"></i>${SRC[used[0]][0]}</span></div>` : '<p class="muted sm" style="margin-top:10px">Aucun encaissement noté pour l\'instant. Ajoutez le premier avec le formulaire.</p>'}${used.length ? SYXGraph.outils('revenus', {type: 'colonnes', sansPct: true, titre: 'Encaissements par mois', sous: `De ${moisL(Ms[0], {month: 'long', year: 'numeric'})} à ${moisL(cm, {month: 'long', year: 'numeric'})}`, unite: ['F', 'F'], ecrire: money, rows: Ms.map(m => [moisL(m), sumM(m), used.map(k => [srcT(k), duMois(m, k)]).filter(x => x[1])]), legende: used.map(k => [srcT(k), SRC[k][0]]), table: [['Mois', ...used.map(k => SRC[k][0]), 'Total'], ...Ms.map(m => [m, ...used.map(k => duMois(m, k)), sumM(m)])]}, {choix: false}) : ''}</div>
     <div class="g2 g2r" data-v="encaissements" style="margin-top:0"><div class="card sbox"><h3>${ico('i-coin')}Derniers encaissements</h3><div id="r-enc"></div></div>
       <form class="card sbox" id="r-f" style="align-self:start"><h3>${ico('i-plus')}Noter un encaissement</h3><div class="sub">Un abonnement payé, un sponsor, un don… Il compte aussitôt dans les chiffres.</div>
         <div class="ff"><label>Date<input type="date" name="jour" value="${todayIso}" required></label>
@@ -2329,9 +2347,9 @@ function drawEnq() {
     if (Q.type !== 'scale') rows.sort((a, b) => b[1] - a[1]);
     const max = Math.max(1, ...rows.map(r => r[1]));
     // Pourcentages calculés sur les personnes qui ont répondu à cette question (certaines ne sont posées qu'aux étudiants)
-    const base = R.filter(x => x.r[id] !== undefined && !(Array.isArray(x.r[id]) && !x.r[id].length)).length, pq = n => base ? Math.round(n / base * 100) : 0;
+    const base = R.filter(x => x.r[id] !== undefined && !(Array.isArray(x.r[id]) && !x.r[id].length)).length;
     return `<div class="card alist" data-v="${v}"><h3>${ico('i-chart')}${num(id)}. ${esc(Q.fr)}</h3><div class="sub">${Q.si || Q.sauf ? `Posée à une partie des répondants (${esc(eSi(Q))}) : ${plural(base, 'réponse', 'réponses')}. ` : ''}${Q.type === 'check' ? 'Plusieurs réponses possibles : le total dépasse 100 %.' : 'Une réponse par personne.'}</div>
-      <ol>${rows.map(([l, n]) => `<li><span>${esc(l)}<i class="eb"><i style="width:${(n / max * 100).toFixed(1)}%"></i></i></span><em>${nf(n)} · ${pq(n)} %</em></li>`).join('')}</ol></div>`;
+      <ol>${rows.map(([l, n], k) => `<li><span>${esc(l)}<i class="eb"><i style="width:${(n / max * 100).toFixed(1)}%;${teinte(k)}"></i></i></span><em>${SYXGraph.val(n, base)}</em></li>`).join('')}</ol>${base ? SYXGraph.outils('q-' + id, {type: 'barres', titre: Q.fr, sous: `Enquête étudiants de SYX Africa : ${plural(base, 'personne a répondu', 'personnes ont répondu')} à cette question.${Q.type === 'check' ? ' Plusieurs réponses possibles.' : ''}`, unite: ['réponse', 'réponses'], rows, base}) : ''}</div>`;
   };
   const num = id => Qs.findIndex(x => x.id === id) + 1;
   // Profils : chez les étudiants satisfaits (4 ou 5) qui referaient le même choix, ce qui revient le plus dans chaque domaine
@@ -2357,8 +2375,8 @@ function drawEnq() {
     </div>
     <div class="agrid">
       ${(() => { const dist = id => { const Q = q(id); if (!Q) return ''; const m = count(id), b = R.filter(x => x.r[id] !== undefined).length;
-          return `<li><span><b>${esc({q1: 'Pays', q37: 'Âge', q34: 'Genre', q35: 'Lieu de vie', q2: 'Situation', q36: 'Canal de réception'}[id])}</b><small>${b ? Q.options.map(o => [o.fr, m.get(o.v) || 0]).filter(r => r[1]).sort((x, y) => id === 'q37' ? 0 : y[1] - x[1]).map(([l, n]) => `${esc(l)} ${Math.round(n / b * 100)} %`).join(' · ') : 'Pas encore de réponse.'}</small></span><em>${nf(b)}</em></li>`; };
-        return `<div class="card alist wide" data-v="enquete"><h3>${ico('i-users')}Qui a répondu</h3><div class="sub">Pour repérer les biais : si un groupe domine (un seul pays, une seule tranche d'âge, surtout des garçons, surtout la capitale, un seul canal), partagez l'enquête là où il manque des réponses avant de tirer des conclusions.</div><ol>${['q1', 'q37', 'q34', 'q35', 'q2', 'q36'].map(dist).join('')}</ol></div>`; })()}
+          return `<li><span><b>${esc({q1: 'Pays', q37: 'Âge', q34: 'Genre', q35: 'Lieu de vie', q2: 'Situation', q36: 'Canal de réception'}[id])}</b><small>${b ? Q.options.map(o => [o.fr, m.get(o.v) || 0]).filter(r => r[1]).sort((x, y) => id === 'q37' ? 0 : y[1] - x[1]).map(([l, n]) => `${esc(l)} ${SYXGraph.val(n, b)}`).join(' · ') : 'Pas encore de réponse.'}</small></span><em>${nf(b)}</em></li>`; };
+        return `<div class="card alist wide" data-v="enquete"><h3>${ico('i-users')}Qui a répondu</h3><div class="sub">Pour repérer les biais : si un groupe domine (un seul pays, une seule tranche d'âge, surtout des garçons, surtout la capitale, un seul canal), partagez l'enquête là où il manque des réponses avant de tirer des conclusions.</div><ol>${['q1', 'q37', 'q34', 'q35', 'q2', 'q36'].map(dist).join('')}</ol>${SYXGraph.outils('repondants', () => ({type: 'barres', sansPct: false, ...(() => { const Q = q('q1'), m = count('q1'), rows = Q.options.map(o => [o.fr, m.get(o.v) || 0]).filter(r => r[1]).sort((a, b) => b[1] - a[1]); return {titre: 'Pays des personnes qui ont répondu', sous: 'Enquête étudiants de SYX Africa', unite: ['réponse', 'réponses'], rows, base: R.filter(x => x.r.q1 !== undefined).length}; })()}))}</div>`; })()}
       <div class="card alist wide" data-v="eprofil"><h3>${ico('i-users')}Profils qui réussissent, par domaine</h3><div class="sub">Parmi les étudiants satisfaits (4 ou 5 sur 5) qui referaient le même choix : leurs matières et activités préférées, et ce qui compte pour eux. C'est la base des futurs profils du test d'orientation. Fiable à partir d'une dizaine de réponses par domaine.</div>
         <ol>${prof.map(p => `<li><span><b>${esc(p.o.fr)}</b><small>${p.g.length ? `Matières : ${esc(top(p.g, 'q5').join(', '))} · Aime : ${esc(top(p.g, 'q6').join(', '))} · Compte : ${esc(top(p.g, 'q7', 2).join(', '))}` : 'Pas encore d\'étudiant satisfait dans ce domaine.'}</small></span><em>${nf(p.g.length)} / ${nf(p.tot.length)} satisfaits</em></li>`).join('')}</ol></div>
       ${EVUES.map(([v, ids]) => ids.filter(id => q(id)).map(id => card(id, v)).join('')).join('')}
