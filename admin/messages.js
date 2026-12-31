@@ -89,7 +89,7 @@ const FONDS = [['hero-afrique', 'Horizon'], ['groupe-ordinateur', 'Équipe'], ['
 const para = (c, t, l) => { const w = wrap(c, t, l); return w.length > 1 && c.measureText(w[w.length - 1]).width < l * .24 ? balanced(c, t, l) : w; };
 /* ---- Composition : cherche la plus grande taille de texte qui tient ---- */
 function composer(c, z, u, m, p, f, rond) {
-  const large = z.r - z.l, piedH = (rond === 'icone' && (m.nom || m.role) ? 30 : 58) * u, sigH = m.nom || m.role ? (rond ? 104 : 84) * u : 0;
+  const large = z.r - z.l, piedH = 30 * u, sigH = m.nom || m.role ? (rond ? 104 : 84) * u : 0;
   const dispo = z.b - z.t - piedH - 34 * u - (sigH ? sigH + 40 * u : 0), corps = m.texte ? typo(m.texte.replace(/\n{2,}/g, '\u0001')).split('\u0001').map(b => b.split('\n').map(typo).filter(Boolean)).filter(b => b.length) : [];
   const court = m.texte.length < 130, max = (m.texte ? (court ? 78 : 58) : 40) * u * (f.long ? .8 : 1);
   let k;
@@ -112,17 +112,20 @@ function ecrire(c, z, u, m, p, k, rond, page) {
     else { c.fillStyle = p.acc; c.fillRect(x, sy, 64 * u, 4 * u); sy += 6 * u; }
     const lg = z.r - x, ajuste = (t, poids, px) => { do { c.font = `${poids} ${px}px ${SANS}`; px -= .5 * u; } while (c.measureText(t).width > lg && px > 10 * u); };
     c.fillStyle = p.ink; ajuste(m.nom, 700, 30 * u); c.fillText(m.nom, x, sy + 36 * u); c.fillStyle = p.soft; ajuste(m.role, 500, 23 * u); c.fillText(m.role, x, sy + 68 * u); }
-  const py = z.b - k.piedH;
-  /* L'icône est déjà près du nom : en bas, l'adresse suffit */
-  if (rond === 'icone' && k.sigH) { c.fillStyle = p.soft; c.font = `600 ${21 * u}px ${SANS}`; c.fillText(m.url, z.l, z.b - 6 * u); return; }
-  drawLogo(c, z.l, py, k.piedH, p.lb, p.lf); c.fillStyle = p.ink; c.font = `800 ${25 * u}px ${SANS}`; c.fillText('SYX Africa', z.l + k.piedH + 14 * u, py + k.piedH / 2 + 9 * u);
-  c.fillStyle = p.soft; c.font = `600 ${20 * u}px ${SANS}`; c.textAlign = 'right'; c.fillText(page ? page : m.url, z.r, py + k.piedH / 2 + 8 * u); c.textAlign = 'left';
+  /* En haut, le logo comme un en-tête de lettre ; en bas, l'adresse */
+  if (z.logo != null) { const d = 58 * u; c.font = `800 ${25 * u}px ${SANS}`; const lx = z.bas ? z.r - d - 14 * u - c.measureText('SYX Africa').width : z.l; /* sur une photo, à droite : les visages sont à gauche */ drawLogo(c, lx, z.logo, d, p.lb, p.lf); c.fillStyle = p.ink; c.fillText('SYX Africa', lx + d + 14 * u, z.logo + d / 2 + 9 * u); }
+  c.fillStyle = p.soft; c.font = `600 ${21 * u}px ${SANS}`; c.fillText(m.url, z.l, z.b - 6 * u);
+  if (page) { c.textAlign = 'right'; c.fillText(page, z.r, z.b - 6 * u); c.textAlign = 'left'; }
 }
 async function dessiner(cv, o, scale = 1, encore = () => true) {
   const [W, H] = FMTS[o.fmt], st = STYLES[o.style], p = (st.tons[o.ton] || st.tons[0])[2], u = Math.sqrt(W * H) / 1080 * (H / W > 1.5 ? .86 : 1), f = {long: W / H > 1.4, haut: H / W > 1.1};
   await pret; const im = st.photo ? await charger(st.photo === 'moi' ? o.moi : o.fond) : null, rond = o.signe === 'icone' ? 'icone' : o.signe === 'photo' && !st.sansRond ? await charger(o.moi) : null; if (!encore()) return null;
   cv.width = Math.round(W * scale); cv.height = Math.round(H * scale); const c = cv.getContext('2d'); c.scale(scale, scale); c.imageSmoothingQuality = 'high';
-  let z = st.fond(c, W, H, u, p, f, im); const k = composer(c, z, u, o, p, f, rond); if (z.bas) st.fond(c, W, H, u, p, f, im, k.haut);
+  let z = st.fond(c, W, H, u, p, f, im);
+  /* Pas de logo en haut quand l'icône est déjà près du nom. Sur un statut, WhatsApp couvre le haut de l'image : le logo descend */
+  if (rond !== 'icone' || !(o.nom || o.role)) { z.logo = Math.max(z.bas ? z.l : z.t, H / W > 1.5 ? H * .11 : 0); z.t = Math.max(z.t, z.logo + 84 * u); }
+  const k = composer(c, z, u, o, p, f, rond); if (z.bas) { st.fond(c, W, H, u, p, f, im, k.haut);
+    if (z.logo != null) { const g = c.createLinearGradient(0, 0, 0, z.logo + 190 * u); g.addColorStop(0, `rgba(${p.v},.62)`); g.addColorStop(.55, `rgba(${p.v},.42)`); g.addColorStop(1, `rgba(${p.v},0)`); c.fillStyle = g; c.fillRect(0, 0, W, z.logo + 190 * u); } }
   ecrire(c, z, u, o, p, k, rond, o.page); return {tient: k.tient, px: k.s / u, lisible: k.tient && k.s * 1080 / W >= (f.long ? 26 : 27)};
 }
 
