@@ -15,6 +15,7 @@
     "SN",
     "TG"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Le stage est réservé aux ressortissants des huit pays de l'UEMOA âgés de 26 ans au plus et inscrits en Master 2 (Bac+5). Il dure de trois à six mois, au siège à Dakar ou dans une agence nationale, et la candidature se fait uniquement en ligne, avant le 31 décembre à 13 h, heure de Dakar.",
    "conditions_en": "Open to nationals of the eight WAEMU countries aged 26 or under and enrolled in a second-year master's (Bac+5). It lasts three to six months, at the Dakar headquarters or a national branch, and applications are online only, before 1 pm Dakar time on 31 December.",
    "date_limite": "2026-12-31",
@@ -62,6 +63,7 @@
    "pays": [
     "ZA"
    ],
+   "langue_travail": "en",
    "conditions_fr": "Ces programmes de gestion d'actifs se déroulent en Afrique du Sud. Vérifiez sur l'annonce les conditions de nationalité et de permis de travail avant de postuler.",
    "conditions_en": "These asset-management graduate programmes are based in South Africa. Check the nationality and work-permit conditions on the posting before applying.",
    "date_limite": "2027-01-31",
@@ -77,6 +79,7 @@
    "organisme": "Fonds monétaire international (Washington)",
    "type": "jeunes",
    "pays": [],
+   "langue_travail": "en",
    "conditions_fr": "Le programme recrute des titulaires récents d'une licence ou d'un master dans une discipline quantitative, avec une moyenne d'au moins 3,5 sur 4. C'est un contrat de deux ans à Washington, ouvert à toutes les nationalités. La page officielle n'affiche pas de date limite : vérifiez-la avant de postuler.",
    "conditions_en": "Recruits recent bachelor's or master's graduates in a quantitative field with a GPA of at least 3.5/4. It is a two-year contract in Washington, open to all nationalities. The official page shows no deadline, so check it before applying.",
    "date_limite": "",
@@ -124,6 +127,7 @@
    "pays": [
     "GH"
    ],
+   "langue_travail": "en",
    "conditions_fr": "Le programme recrute des titulaires d'un MBA ayant au plus deux ans d'expérience après leur diplôme, prêts à travailler dans plusieurs pays de la région. Le poste est basé à Accra et la prise de fonction est prévue en juillet 2027.",
    "conditions_en": "The programme recruits MBA holders with up to two years of post-qualification experience who are willing to work across the region. It is based in Accra, with a July 2027 start.",
    "date_limite": "2027-01-31",
@@ -171,6 +175,7 @@
    "pays": [
     "ZA"
    ],
+   "langue_travail": "en",
    "conditions_fr": "Ce programme de formation de deux mois, qui commence mi-février 2027, vise les diplômés de licence des trois dernières années, dans le meilleur quart de leur promotion et sans emploi stable. L'annonce n'affiche pas de date limite, il vaut donc mieux postuler tôt.",
    "conditions_en": "This two-month training programme, starting mid-February 2027, targets bachelor's graduates of the last three years in the top quartile of their class and without a permanent job. The posting shows no deadline, so apply early.",
    "date_limite": "",
@@ -188,6 +193,7 @@
    "pays": [
     "MA"
    ],
+   "langue_travail": "en",
    "conditions_fr": "La formation se déroule en ligne à partir de mi-mars 2027 et s'adresse aux diplômés au moins de niveau licence en gestion ou dans un domaine proche, sans emploi stable et à l'aise en anglais. Il faut avoir le droit de travailler au Maroc, et l'annonce n'affiche pas de date limite.",
    "conditions_en": "The training runs online from mid-March 2027 for graduates with at least a bachelor's in business or a related field, without a permanent job and fluent in English. You must have the right to work in Morocco, and the posting shows no deadline.",
    "date_limite": "",
@@ -218,6 +224,7 @@
    "organisme": "HCR (UNHCR)",
    "type": "stage",
    "pays": [],
+   "langue_travail": "en",
    "conditions_fr": "Les stages s'adressent aux étudiants et aux diplômés depuis moins de deux ans, avec au moins deux années d'études et un bon niveau d'anglais. Une allocation mensuelle est versée, et de nouvelles offres sont publiées régulièrement, y compris dans les bureaux africains.",
    "conditions_en": "Internships are for students and graduates of less than two years, with at least two years of study and good English. A monthly allowance is paid, and new offers are posted regularly, including in African offices.",
    "date_limite": "",
@@ -248,6 +255,7 @@
    "organisme": "PAM (WFP)",
    "type": "stage",
    "pays": [],
+   "langue_travail": "en",
    "conditions_fr": "Il faut être inscrit à l'université avec au moins deux années d'études, ou diplômé depuis moins de six mois, et parler anglais. Le PAM verse une allocation qui peut atteindre 1 000 dollars par mois selon le lieu.",
    "conditions_en": "You must be enrolled at university with at least two years of study, or have graduated within six months, and speak English. WFP pays a stipend of up to 1,000 dollars a month depending on the location.",
    "date_limite": "",
@@ -265,6 +273,7 @@
    "pays": [
     "TD"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
    "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
    "date_limite": "2026-12-16",
@@ -282,6 +291,7 @@
    "pays": [
     "TD"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
    "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
    "date_limite": "2026-12-18",
@@ -299,6 +309,7 @@
    "pays": [
     "TD"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
    "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
    "date_limite": "2026-12-18",
@@ -316,6 +327,7 @@
    "pays": [
     "TD"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
    "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
    "date_limite": "2026-12-18",
@@ -333,6 +345,7 @@
    "pays": [
     "TD"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
    "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
    "date_limite": "2026-12-20",
@@ -350,6 +363,7 @@
    "pays": [
     "TD"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
    "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
    "date_limite": "2026-12-18",
@@ -367,6 +381,7 @@
    "pays": [
     "TD"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
    "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
    "date_limite": "2026-12-18",
@@ -384,6 +399,7 @@
    "pays": [
     "TD"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
    "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
    "date_limite": "2026-12-18",
@@ -401,6 +417,7 @@
    "pays": [
     "TD"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
    "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
    "date_limite": "2026-12-18",
@@ -418,6 +435,7 @@
    "pays": [
     "TD"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
    "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
    "date_limite": "2026-12-18",
@@ -435,6 +453,7 @@
    "pays": [
     "TD"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
    "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
    "date_limite": "2026-12-18",
@@ -452,6 +471,7 @@
    "pays": [
     "TD"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
    "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
    "date_limite": "2026-12-18",
@@ -469,6 +489,7 @@
    "pays": [
     "TD"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
    "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
    "date_limite": "2026-12-18",
@@ -486,6 +507,7 @@
    "pays": [
     "TD"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
    "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
    "date_limite": "2026-12-18",
@@ -503,6 +525,7 @@
    "pays": [
     "TD"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
    "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
    "date_limite": "2026-12-31",
@@ -520,6 +543,7 @@
    "pays": [
     "TD"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
    "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
    "date_limite": "2026-12-31",
@@ -537,6 +561,7 @@
    "pays": [
     "TD"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
    "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
    "date_limite": "2026-12-16",
@@ -554,6 +579,7 @@
    "pays": [
     "TD"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
    "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
    "date_limite": "2026-12-17",
@@ -571,6 +597,7 @@
    "pays": [
     "TD"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
    "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
    "date_limite": "2026-12-17",
@@ -588,6 +615,7 @@
    "pays": [
     "TD"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
    "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
    "date_limite": "2026-12-17",
@@ -605,6 +633,7 @@
    "pays": [
     "TD"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
    "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
    "date_limite": "2026-12-17",
@@ -622,6 +651,7 @@
    "pays": [
     "TD"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
    "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
    "date_limite": "2026-12-18",
@@ -639,6 +669,7 @@
    "pays": [
     "TD"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
    "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
    "date_limite": "2026-12-18",
@@ -656,6 +687,7 @@
    "pays": [
     "TD"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
    "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
    "date_limite": "2026-12-20",
@@ -673,6 +705,7 @@
    "pays": [
     "TD"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
    "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
    "date_limite": "2026-12-23",
@@ -690,6 +723,7 @@
    "pays": [
     "TD"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
    "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
    "date_limite": "2026-12-23",
@@ -707,6 +741,7 @@
    "pays": [
     "TD"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
    "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
    "date_limite": "2026-12-27",
@@ -724,6 +759,7 @@
    "pays": [
     "TD"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Ce CDD de six mois demande une licence en finance, comptabilité ou gestion, un à trois ans d'expérience dans un contexte humanitaire et une bonne maîtrise d'Excel. L'arabe est souhaité, et le dossier comprend la carte ONAPE et une pièce d'identité.",
    "conditions_en": "This six-month fixed-term job requires a bachelor's in finance, accounting or management, one to three years of humanitarian experience and good Excel skills. Arabic is desirable, and the file includes the ONAPE card and an ID.",
    "date_limite": "2026-12-17",
@@ -741,6 +777,7 @@
    "pays": [
     "CM"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Ce CDI demande une licence professionnelle en gestion des ressources humaines, droit social ou administration du personnel, et au moins deux ans d'expérience en RH. Il faut créer un compte candidat sur le site du FNE pour postuler.",
    "conditions_en": "This permanent job requires a professional bachelor's in HR, social law or personnel administration and at least two years of HR experience. Create a candidate account on the FNE site to apply.",
    "date_limite": "2027-01-22",
@@ -758,6 +795,7 @@
    "pays": [
     "CM"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Offre publiée par le Fonds national de l'emploi (FNE) du Cameroun. Pour postuler, il faut créer un compte candidat sur le site du FNE, et l'annonce détaille le profil recherché.",
    "conditions_en": "Offer published by Cameroon's National Employment Fund (FNE). To apply, create a candidate account on the FNE site; the posting details the profile sought.",
    "date_limite": "2027-01-22",
@@ -775,6 +813,7 @@
    "pays": [
     "CM"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Ce CDD demande au moins douze mois d'expérience et une bonne maîtrise du français. La candidature se fait sur le site du FNE après création d'un compte.",
    "conditions_en": "This fixed-term job requires at least twelve months of experience and good French. Apply on the FNE site after creating an account.",
    "date_limite": "2027-01-31",
@@ -792,6 +831,7 @@
    "pays": [
     "CM"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Offre publiée par le Fonds national de l'emploi (FNE) du Cameroun. Pour postuler, il faut créer un compte candidat sur le site du FNE, et l'annonce détaille le profil recherché.",
    "conditions_en": "Offer published by Cameroon's National Employment Fund (FNE). To apply, create a candidate account on the FNE site; the posting details the profile sought.",
    "date_limite": "2027-01-31",
@@ -809,6 +849,7 @@
    "pays": [
     "CM"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Offre publiée par le Fonds national de l'emploi (FNE) du Cameroun. Pour postuler, il faut créer un compte candidat sur le site du FNE, et l'annonce détaille le profil recherché.",
    "conditions_en": "Offer published by Cameroon's National Employment Fund (FNE). To apply, create a candidate account on the FNE site; the posting details the profile sought.",
    "date_limite": "2026-12-31",
@@ -826,6 +867,7 @@
    "pays": [
     "CM"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Ce CDI ne fixe pas de diplôme minimum, mais deux ans d'expérience sont souhaités. La candidature se fait sur le site du FNE après création d'un compte.",
    "conditions_en": "This permanent job sets no minimum diploma, but two years of experience are preferred. Apply on the FNE site after creating an account.",
    "date_limite": "2027-01-09",
@@ -843,6 +885,7 @@
    "pays": [
     "CM"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Ce stage au sein d'une jeune équipe ne fixe pas de diplôme minimum, et six mois d'expérience sont souhaités sans être obligatoires. La candidature se fait sur le site du FNE après création d'un compte.",
    "conditions_en": "This internship in a young team sets no minimum diploma, and six months of experience are preferred but not required. Apply on the FNE site after creating an account.",
    "date_limite": "2026-12-25",
@@ -860,6 +903,7 @@
    "pays": [
     "CM"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Ce CDI demande un bachelor de chef comptable, et deux ans d'expérience sont souhaités. La candidature se fait sur le site du FNE après création d'un compte.",
    "conditions_en": "This permanent job requires a chief accountant bachelor's degree, and two years of experience are preferred. Apply on the FNE site after creating an account.",
    "date_limite": "2026-12-17",
@@ -877,6 +921,7 @@
    "pays": [
     "CM"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Offre publiée par le Fonds national de l'emploi (FNE) du Cameroun. Pour postuler, il faut créer un compte candidat sur le site du FNE, et l'annonce détaille le profil recherché.",
    "conditions_en": "Offer published by Cameroon's National Employment Fund (FNE). To apply, create a candidate account on the FNE site; the posting details the profile sought.",
    "date_limite": "2026-12-17",
@@ -894,6 +939,7 @@
    "pays": [
     "CM"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Offre publiée par le Fonds national de l'emploi (FNE) du Cameroun. Pour postuler, il faut créer un compte candidat sur le site du FNE, et l'annonce détaille le profil recherché.",
    "conditions_en": "Offer published by Cameroon's National Employment Fund (FNE). To apply, create a candidate account on the FNE site; the posting details the profile sought.",
    "date_limite": "2026-12-17",
@@ -911,6 +957,7 @@
    "pays": [
     "CM"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Ce CDI demande un master en ressources humaines, management ou administration des affaires, et dix à quinze ans d'expérience en RH. La candidature se fait sur le site du FNE après création d'un compte.",
    "conditions_en": "This permanent job requires a master's in HR, management or business administration and ten to fifteen years of HR experience. Apply on the FNE site after creating an account.",
    "date_limite": "2027-01-30",
@@ -928,6 +975,7 @@
    "pays": [
     "CM"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Offre publiée par le Fonds national de l'emploi (FNE) du Cameroun. Pour postuler, il faut créer un compte candidat sur le site du FNE, et l'annonce détaille le profil recherché.",
    "conditions_en": "Offer published by Cameroon's National Employment Fund (FNE). To apply, create a candidate account on the FNE site; the posting details the profile sought.",
    "date_limite": "2027-01-30",
@@ -945,6 +993,7 @@
    "pays": [
     "ZA"
    ],
+   "langue_travail": "en",
    "conditions_fr": "Le programme s'adresse aux étudiants sud-africains en dernière année d'ingénierie, de commerce, d'économie, de mathématiques, de statistique ou de sciences actuarielles, avec au moins 75 % de moyenne. Il commence le 1er janvier 2028 et dure de 18 à 24 mois, et la candidature se fait par e-mail avec le CV, le certificat du bac et les relevés de notes.",
    "conditions_en": "The programme is for South African final-year students in engineering, commerce, economics, mathematics, statistics or actuarial science with an average of at least 75%. It starts on 1 January 2028 and lasts 18 to 24 months, and applications are sent by email with a CV, matric certificate and transcripts.",
    "date_limite": "2027-03-12",
@@ -962,6 +1011,7 @@
    "pays": [
     "TD"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Le poste est un CDD de huit mois à Liwa, dans la province du Lac. Il demande un Bac+4 ou un master en génie de l'eau et de l'assainissement, en génie civil ou en développement rural, ainsi que plusieurs années d'expérience de terrain en ONG.",
    "conditions_en": "The post is an eight-month fixed-term contract in Liwa, Lac province. It requires a four-year degree or master's in water and sanitation engineering, civil engineering or rural development, and several years of field experience in an NGO.",
    "date_limite": "2026-12-21",
@@ -977,6 +1027,7 @@
    "organisme": "UNESCO",
    "type": "stage",
    "pays": [],
+   "langue_travail": "choix",
    "conditions_fr": "Les candidats doivent avoir au moins 20 ans et être en dernière année de licence, en master ou en doctorat, ou diplômés depuis moins de douze mois, avec un excellent anglais ou français. Le stage dure de un à six mois au siège ou dans un bureau régional, mais il n'est pas rémunéré, et la candidature entre dans une réserve valable six mois.",
    "conditions_en": "Applicants must be at least 20 and in the final year of a bachelor's, in a master's or PhD, or have graduated within the last twelve months, with excellent English or French. The internship lasts one to six months at headquarters or a field office, but it is unpaid, and the application joins a pool valid for six months.",
    "date_limite": "2026-12-31",
@@ -992,6 +1043,7 @@
    "organisme": "FIDA (Fonds international de développement agricole)",
    "type": "stage",
    "pays": [],
+   "langue_travail": "en",
    "conditions_fr": "Le programme s'adresse aux moins de 30 ans inscrits à l'université avec au moins deux ans d'études, ou diplômés depuis moins de deux ans, qui parlent couramment anglais. Le stage dure six mois et donne droit à une allocation mensuelle, plus élevée pour les stagiaires venant de pays en développement.",
    "conditions_en": "The programme is for people under 30 enrolled at university with at least two years of study, or who graduated within the last two years, and who speak fluent English. The internship lasts six months and comes with a monthly allowance, higher for interns from developing countries.",
    "date_limite": "",
@@ -1007,6 +1059,7 @@
    "organisme": "OIT (Organisation internationale du travail)",
    "type": "stage",
    "pays": [],
+   "langue_travail": "choix",
    "conditions_fr": "Il faut être en dernière année de master ou diplômé depuis moins d'un an, et maîtriser l'anglais, le français ou l'espagnol, sans limite d'âge. Le stage dure de trois à six mois, et l'OIT verse une allocation aux stagiaires sans financement de leur université. Les candidatures s'ouvrent en général deux fois par an, en avril et en octobre.",
    "conditions_en": "Applicants must be in the final year of a master's or have graduated within the past year, and have a working knowledge of English, French or Spanish, with no age limit. The internship lasts three to six months, and the ILO pays a stipend to interns without funding from their university. Applications usually open twice a year, in April and October.",
    "date_limite": "",
@@ -1024,6 +1077,7 @@
    "pays": [
     "TD"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
    "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
    "date_limite": "2026-12-27",
@@ -1041,6 +1095,7 @@
    "pays": [
     "TD"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
    "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
    "date_limite": "2026-12-29",
@@ -1058,6 +1113,7 @@
    "pays": [
     "TD"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
    "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
    "date_limite": "2026-12-27",
@@ -1075,6 +1131,7 @@
    "pays": [
     "TD"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
    "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
    "date_limite": "2026-12-29",
@@ -1092,6 +1149,7 @@
    "pays": [
     "TD"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
    "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
    "date_limite": "2026-12-27",
@@ -1109,6 +1167,7 @@
    "pays": [
     "TD"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
    "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
    "date_limite": "2026-12-28",
@@ -1126,6 +1185,7 @@
    "pays": [
     "TD"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
    "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
    "date_limite": "2026-12-21",
@@ -1143,6 +1203,7 @@
    "pays": [
     "TD"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
    "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
    "date_limite": "2026-12-25",
@@ -1160,6 +1221,7 @@
    "pays": [
     "TD"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
    "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
    "date_limite": "2026-12-28",
@@ -1177,6 +1239,7 @@
    "pays": [
     "TD"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
    "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
    "date_limite": "2026-12-28",
@@ -1194,6 +1257,7 @@
    "pays": [
     "TD"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
    "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
    "date_limite": "2026-12-27",
@@ -1211,6 +1275,7 @@
    "pays": [
     "TD"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
    "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
    "date_limite": "2026-12-24",
@@ -1228,6 +1293,7 @@
    "pays": [
     "TD"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
    "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
    "date_limite": "2026-12-21",
@@ -1245,6 +1311,7 @@
    "pays": [
     "TD"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
    "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
    "date_limite": "2026-12-20",
@@ -1262,6 +1329,7 @@
    "pays": [
     "TD"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
    "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
    "date_limite": "2026-12-21",
@@ -1279,6 +1347,7 @@
    "pays": [
     "CM"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Le poste est en CDI à Douala et demande au moins 24 mois d'expérience en atelier de couture, avec la maîtrise de la coupe, de la finition et de la broderie. L'annonce précise un profil féminin, et un diplôme dans le domaine est un atout sans être exigé.",
    "conditions_en": "The permanent post in Douala requires at least 24 months of experience in a sewing workshop, with skills in cutting, finishing and embroidery. The posting specifies a female profile, and a related diploma is an asset but not required.",
    "date_limite": "2027-01-01",
@@ -1296,6 +1365,7 @@
    "pays": [
     "CM"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Les quatre postes en CDI sont répartis entre Yaoundé, Douala, Garoua et Maroua et concernent l'accueil, le courrier, l'archivage et la saisie de données. Les candidats doivent avoir entre 18 et 40 ans, et six mois d'expérience sont souhaités.",
    "conditions_en": "The four permanent posts are spread across Yaoundé, Douala, Garoua and Maroua and cover reception, mail, filing and data entry. Applicants must be aged 18 to 40, and six months of experience is preferred.",
    "date_limite": "2026-12-31",
@@ -1311,6 +1381,7 @@
    "organisme": "OIM",
    "type": "stage",
    "pays": [],
+   "langue_travail": "choix",
    "conditions_fr": "Les stages sont ouverts aux 19 à 36 ans en dernière année de licence, en master ou diplômés depuis moins d'un an, avec une bonne maîtrise de l'anglais, du français ou de l'espagnol. Ils durent de deux à six mois, la plupart des stagiaires reçoivent une allocation mensuelle, et on postule toute l'année auprès des bureaux de pays.",
    "conditions_en": "Internships are open to people aged 19 to 36 in the final year of a bachelor's, in a master's or graduated less than a year ago, with a working knowledge of English, French or Spanish. They last two to six months, most interns receive a monthly allowance, and applications are accepted year-round through country offices.",
    "date_limite": "",
@@ -1343,6 +1414,7 @@
    "pays": [
     "TD"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
    "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
    "date_limite": "2026-12-23",
@@ -1360,6 +1432,7 @@
    "pays": [
     "TD"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
    "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
    "date_limite": "2026-12-27",
@@ -1377,6 +1450,7 @@
    "pays": [
     "TD"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
    "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
    "date_limite": "2026-12-23",
@@ -1394,6 +1468,7 @@
    "pays": [
     "TD"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
    "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
    "date_limite": "2026-12-27",
@@ -1424,6 +1499,7 @@
    "organisme": "UNFPA (Fonds des Nations unies pour la population)",
    "type": "stage",
    "pays": [],
+   "langue_travail": "choix",
    "conditions_fr": "La réserve s'adresse aux étudiants de licence ayant terminé au moins une année, aux étudiants de master et aux jeunes diplômés depuis moins d'un an, qui parlent anglais ou français. Les stagiaires sans autre financement reçoivent une allocation mensuelle, et les bureaux de l'UNFPA puisent dans cette réserve pour recruter.",
    "conditions_en": "The roster is for bachelor's students who have completed at least one year, master's students and graduates of less than a year, who speak English or French. Interns without other funding receive a monthly stipend, and UNFPA offices draw on this roster to recruit.",
    "date_limite": "2026-12-31",
@@ -1441,6 +1517,7 @@
    "pays": [
     "TD"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
    "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
    "date_limite": "2026-12-21",
@@ -1458,6 +1535,7 @@
    "pays": [
     "TD"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
    "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
    "date_limite": "2027-01-02",
@@ -1475,6 +1553,7 @@
    "pays": [
     "TD"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
    "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
    "date_limite": "2027-01-02",
@@ -1492,6 +1571,7 @@
    "pays": [
     "TD"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
    "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
    "date_limite": "2027-01-02",
@@ -1509,6 +1589,7 @@
    "pays": [
     "TD"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
    "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
    "date_limite": "",
@@ -1526,6 +1607,7 @@
    "pays": [
     "TD"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
    "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
    "date_limite": "2026-12-23",
@@ -1543,6 +1625,7 @@
    "pays": [
     "CM"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Le contrat est un CDD pour sept postes à Yaoundé. Il faut le baccalauréat, une expérience de 24 mois est souhaitée et l'âge demandé va de 22 à 40 ans. La candidature passe par le Fonds national de l'emploi.",
    "conditions_en": "This is a fixed-term contract for seven posts in Yaoundé. Applicants need the baccalauréat, 24 months of experience is preferred and the age range is 22 to 40. Applications go through the National Employment Fund (FNE).",
    "date_limite": "2026-12-23",
@@ -1560,6 +1643,7 @@
    "pays": [
     "CM"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Le contrat est un CDD pour deux postes à Yaoundé. Il faut le baccalauréat et 12 mois d'expérience, et la candidature passe par le Fonds national de l'emploi.",
    "conditions_en": "This is a fixed-term contract for two posts in Yaoundé. Applicants need the baccalauréat and 12 months of experience, and applications go through the National Employment Fund (FNE).",
    "date_limite": "2026-12-23",
@@ -1577,6 +1661,7 @@
    "pays": [
     "CM"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Le poste est un CDI à Yaoundé. Il faut 18 mois d'expérience dans l'animation de réseaux sociaux et avoir entre 22 et 35 ans, et la candidature passe par le Fonds national de l'emploi.",
    "conditions_en": "This is a permanent contract in Yaoundé. Applicants need 18 months of experience running social media accounts and must be aged 22 to 35, and applications go through the National Employment Fund (FNE).",
    "date_limite": "2026-12-21",
@@ -1594,6 +1679,7 @@
    "pays": [
     "CM"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Le poste est un CDI à Yaoundé, pour l'entretien des routes, des ouvrages et de la signalisation. Il faut au moins 60 mois d'expérience et avoir entre 25 et 48 ans, et la candidature passe par le Fonds national de l'emploi.",
    "conditions_en": "This is a permanent contract in Yaoundé, maintaining roads, structures and signage. Applicants need at least 60 months of experience and must be aged 25 to 48, and applications go through the National Employment Fund (FNE).",
    "date_limite": "2026-12-31",
@@ -1611,6 +1697,7 @@
    "pays": [
     "CM"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Le poste est un CDI à Yaoundé pour donner les cours de code et de conduite. Il faut au moins 60 mois d'expérience et avoir entre 24 et 40 ans, et la candidature passe par le Fonds national de l'emploi.",
    "conditions_en": "This is a permanent contract in Yaoundé teaching theory and driving lessons. Applicants need at least 60 months of experience and must be aged 24 to 40, and applications go through the National Employment Fund (FNE).",
    "date_limite": "2026-12-31",
@@ -1628,6 +1715,7 @@
    "pays": [
     "CM"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Le poste est un CDI à Yaoundé. Il faut un baccalauréat de technicien, 24 mois d'expérience sont souhaités et l'âge demandé va de 25 à 35 ans, et la candidature passe par le Fonds national de l'emploi.",
    "conditions_en": "This is a permanent contract in Yaoundé. Applicants need a technical baccalauréat, 24 months of experience is preferred and the age range is 25 to 35, and applications go through the National Employment Fund (FNE).",
    "date_limite": "2026-12-22",
@@ -1645,6 +1733,7 @@
    "pays": [
     "SN"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Les concours directs recrutent des inspecteurs, contrôleurs, agents administratifs, surveillants et surveillantes de prison, avec un diplôme allant du CFEE au master selon le corps. Il faut être Sénégalais, avoir entre 20 et 30 ans au 1er janvier 2026 et remplir des conditions physiques (taille, vue), et l'inscription se fait en ligne avec des frais de 5 000 ou 10 000 FCFA. Vérifiez les pièces à fournir sur la plateforme officielle avant le dépôt.",
    "conditions_en": "The direct exams recruit inspectors, controllers, administrative officers and male and female prison guards, with a diploma ranging from the primary certificate to a master's depending on the grade. Applicants must be Senegalese, aged 20 to 30 on 1 January 2026 and meet physical requirements (height, eyesight), and registration is online with a fee of 5,000 or 10,000 CFA francs. Check the documents required on the official platform before applying.",
    "date_limite": "2027-01-03",
@@ -1662,6 +1751,7 @@
    "pays": [
     "CI"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Le concours ouvre la formation d'instituteur adjoint dans les CAFOP, les centres qui forment les enseignants du primaire. Il faut être Ivoirien, avoir entre 18 et 38 ans au 31 décembre 2026 et le BEPC ou un diplôme équivalent, et les frais d'inscription sont de 10 000 FCFA. La préinscription en ligne va jusqu'au 19 février 2027 et l'inscription définitive jusqu'au 15 mars 2027.",
    "conditions_en": "The exam opens assistant primary teacher training in the CAFOP, the centres that train primary school teachers. Applicants must be Ivorian, aged 18 to 38 on 31 December 2026 and hold the BEPC or an equivalent diploma, and the registration fee is 10,000 CFA francs. Online pre-registration runs until 19 February 2027 and final registration until 15 March 2027.",
    "date_limite": "2027-03-15",
@@ -1713,6 +1803,7 @@
    "pays": [
     "TD"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
    "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
    "date_limite": "2027-01-05",
@@ -1730,6 +1821,7 @@
    "pays": [
     "TD"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
    "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
    "date_limite": "2027-01-06",
@@ -1781,6 +1873,7 @@
    "pays": [
     "TD"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
    "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
    "date_limite": "2027-01-03",
@@ -1815,6 +1908,7 @@
    "pays": [
     "TD"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
    "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
    "date_limite": "2026-12-28",
@@ -1849,6 +1943,7 @@
    "pays": [
     "TD"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
    "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
    "date_limite": "2027-01-06",
@@ -1866,6 +1961,7 @@
    "pays": [
     "TD"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
    "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
    "date_limite": "2027-01-06",
@@ -1883,6 +1979,7 @@
    "pays": [
     "TD"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
    "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
    "date_limite": "2026-12-27",
@@ -1900,6 +1997,7 @@
    "pays": [
     "TD"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
    "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
    "date_limite": "2027-01-08",
@@ -1917,6 +2015,7 @@
    "pays": [
     "TD"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Offre publiée par l'ONAPE, l'Office national pour la promotion de l'emploi du Tchad. Le diplôme, l'expérience et les pièces à fournir sont détaillés sur l'annonce, et la carte ONAPE fait souvent partie du dossier.",
    "conditions_en": "Offer published by ONAPE, Chad's national employment agency. The diploma, experience and documents required are on the posting, and the ONAPE card is often part of the file.",
    "date_limite": "2027-01-08",
@@ -1934,6 +2033,7 @@
    "pays": [
     "CM"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Le poste est un CDI à Yaoundé pour vendre des services de cybersécurité, de la prospection à la négociation. Une expérience de 48 mois est souhaitée. La candidature passe par le Fonds national de l'emploi.",
    "conditions_en": "This is a permanent contract in Yaoundé selling cybersecurity services, from prospecting to negotiation. 48 months of experience is preferred. Applications go through the National Employment Fund (FNE).",
    "date_limite": "2027-01-08",
@@ -1951,6 +2051,7 @@
    "pays": [
     "CM"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Le poste est un CDI à Yaoundé pour l'accueil, la saisie et le traitement des documents, avec un salaire annoncé de 45 000 FCFA. Six mois d'expérience sont souhaités et l'annonce vise une femme. La candidature passe par le Fonds national de l'emploi.",
    "conditions_en": "This is a permanent contract in Yaoundé covering reception, typing and document processing, with an advertised salary of 45,000 CFA francs. Six months of experience is preferred and the posting is aimed at women. Applications go through the National Employment Fund (FNE).",
    "date_limite": "2027-01-04",
@@ -1968,6 +2069,7 @@
    "pays": [
     "CM"
    ],
+   "langue_travail": "deux",
    "conditions_fr": "Le poste est un CDI à Douala pour l'accueil des visiteurs et le standard, avec un salaire annoncé de 100 000 FCFA. Il faut parler français et anglais, et l'annonce vise une femme de 25 ans au plus. La candidature passe par le Fonds national de l'emploi.",
    "conditions_en": "This is a permanent contract in Douala welcoming visitors and handling calls, with an advertised salary of 100,000 CFA francs. Applicants must speak French and English, and the posting is aimed at women aged 25 or under. Applications go through the National Employment Fund (FNE).",
    "date_limite": "2027-01-23",
@@ -1985,6 +2087,7 @@
    "pays": [
     "CM"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Le poste est un CDI à Douala pour l'accueil, la gestion administrative et le suivi du personnel. L'annonce vise une femme de 25 ans au plus. La candidature passe par le Fonds national de l'emploi.",
    "conditions_en": "This is a permanent contract in Douala covering reception, administration and staff follow-up. The posting is aimed at women aged 25 or under. Applications go through the National Employment Fund (FNE).",
    "date_limite": "2027-01-16",
@@ -2002,6 +2105,7 @@
    "pays": [
     "CM"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Le poste est un CDI à Douala pour la réception des marchandises, le suivi des stocks et les inventaires. Il faut un Bac+2 ou Bac+3 en logistique, gestion des stocks ou comptabilité, au moins 36 mois d'expérience et avoir entre 24 et 28 ans. La candidature passe par le Fonds national de l'emploi.",
    "conditions_en": "This is a permanent contract in Douala receiving goods, tracking stock and running inventories. Applicants need two or three years of higher education in logistics, stock management or accounting, at least 36 months of experience and must be aged 24 to 28. Applications go through the National Employment Fund (FNE).",
    "date_limite": "2026-12-31",
@@ -2026,6 +2130,7 @@
     "TG",
     "GW"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Les 18 postes sont surtout à Dakar, mais aussi à Abidjan, Niamey et Cotonou, en communication, informatique, intelligence artificielle, assistanat de direction et maintenance des caisses. Il faut être ressortissant d'un des huit pays de l'UMOA, avoir entre 18 et 40 ans, le diplôme du poste et au moins deux ans d'expérience hors stages. La candidature est gratuite et se fait uniquement sur le portail officiel, en remplissant le questionnaire de chaque poste.",
    "conditions_en": "The 18 posts are mainly in Dakar, but also in Abidjan, Niamey and Cotonou, in communication, IT, artificial intelligence, executive assistance and cash-machine maintenance. Applicants must be nationals of one of the eight WAMU countries, aged 18 to 40, hold the diploma for the post and have at least two years of experience excluding internships. Applying is free and is done only on the official portal, by completing each post's questionnaire.",
    "date_limite": "2026-12-28",
@@ -2043,6 +2148,7 @@
    "pays": [
     "CM"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Le poste est un CDI à Yaoundé pour développer les ventes et suivre un portefeuille de clients, avec un salaire annoncé de 70 000 FCFA. Aucune expérience n'est exigée. La candidature passe par le Fonds national de l'emploi.",
    "conditions_en": "This is a permanent contract in Yaoundé growing sales and managing a client portfolio, with an advertised salary of 70,000 CFA francs. No experience is required. Applications go through the National Employment Fund (FNE).",
    "date_limite": "2027-01-10",
@@ -2060,6 +2166,7 @@
    "pays": [
     "CM"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Le poste est un CDI à Yaoundé pour conduire un véhicule léger de transport de personnes et assurer son entretien courant, avec un salaire annoncé de 75 000 FCFA. Il faut au moins 24 mois d'expérience. La candidature passe par le Fonds national de l'emploi.",
    "conditions_en": "This is a permanent contract in Yaoundé driving a light passenger vehicle and handling its routine upkeep, with an advertised salary of 75,000 CFA francs. At least 24 months of experience is required. Applications go through the National Employment Fund (FNE).",
    "date_limite": "2027-01-10",
@@ -2077,6 +2184,7 @@
    "pays": [
     "CM"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Le poste est un CDI à Yaoundé pour conduire un véhicule léger de transport de personnes et assurer son entretien courant. Il faut au moins 24 mois d'expérience. La candidature passe par le Fonds national de l'emploi.",
    "conditions_en": "This is a permanent contract in Yaoundé driving a light passenger vehicle and handling its routine upkeep. At least 24 months of experience is required. Applications go through the National Employment Fund (FNE).",
    "date_limite": "2027-01-10",
@@ -2094,6 +2202,7 @@
    "pays": [
     "CM"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Le poste est un CDI à Yaoundé pour prospecter et présenter les produits de l'entreprise. Il faut au moins 24 mois d'expérience et avoir entre 20 et 45 ans. La candidature passe par le Fonds national de l'emploi.",
    "conditions_en": "This is a permanent contract in Yaoundé prospecting and presenting the company's products. At least 24 months of experience is required and applicants must be aged 20 to 45. Applications go through the National Employment Fund (FNE).",
    "date_limite": "2027-01-06",
@@ -2111,6 +2220,7 @@
    "pays": [
     "MU"
    ],
+   "langue_travail": "en",
    "conditions_fr": "Le poste s'adresse aux candidats rodriguais titulaires d'une licence, à l'aise en informatique et en anglais, et âgés de moins de 45 ans à la date limite s'ils ne sont pas déjà fonctionnaires. Le salaire de départ annoncé pour 2026 est de 36 248 roupies par mois, et le formulaire PSC Form 7 doit arriver à Port Mathurin avant le 11 janvier 2027 à 15 h.",
    "conditions_en": "The post is open to Rodriguan candidates holding a degree, comfortable with computers and English, and under 45 at the closing date if not already civil servants. The advertised 2026 starting salary is Rs 36,248 a month, and PSC Form 7 must reach Port Mathurin before 3 pm on 11 January 2027.",
    "date_limite": "2027-01-11",
@@ -2128,6 +2238,7 @@
    "pays": [
     "MU"
    ],
+   "langue_travail": "en",
    "conditions_fr": "Il faut deux matières au niveau A-Level et une licence en droit, savoir utiliser l'informatique et avoir moins de 45 ans à la date limite si l'on n'est pas déjà fonctionnaire. Le salaire de départ annoncé pour 2026 est de 35 353 roupies par mois, et le formulaire PSC Form 7 doit être déposé avant le 5 janvier 2027 à 15 h.",
    "conditions_en": "Applicants need two A-Level subjects and a law degree, must be computer literate and under 45 at the closing date if not already civil servants. The advertised 2026 starting salary is Rs 35,353 a month, and PSC Form 7 must be submitted before 3 pm on 5 January 2027.",
    "date_limite": "2027-01-05",
@@ -2160,6 +2271,7 @@
    "organisme": "Afreximbank (Banque africaine d'import-export)",
    "type": "stage",
    "pays": [],
+   "langue_travail": "choix",
    "conditions_fr": "Il faut avoir de 20 à 32 ans dans l'année, être de préférence inscrit à l'université, venir d'un pays membre, et parler couramment français ou anglais avec des bases dans l'autre langue. Le stage dure de trois à six mois, avec une allocation mensuelle, une aide au logement pour ceux qui viennent d'un autre pays et le billet d'avion. L'économie, la finance, la statistique, le droit et l'ingénierie sont recherchés.",
    "conditions_en": "You must be aged 20 to 32 in the year, preferably enrolled at university, come from a member state, and speak fluent French or English with a working knowledge of the other. The internship lasts three to six months, with a monthly stipend, a housing allowance for interns coming from another country, and airfare. Economics, finance, statistics, law and engineering are sought.",
    "date_limite": "",
@@ -2177,6 +2289,7 @@
    "pays": [
     "CM"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Le poste est un CDI à Yaoundé pour développer les ventes et accueillir les clients, avec un salaire annoncé de 120 000 FCFA. Douze mois d'expérience sont souhaités et l'annonce vise des femmes. La candidature passe par le Fonds national de l'emploi.",
    "conditions_en": "This is a permanent contract in Yaoundé growing sales and serving customers, with an advertised salary of 120,000 CFA francs. Twelve months of experience is preferred and the posting is aimed at women. Applications go through the National Employment Fund (FNE).",
    "date_limite": "2027-01-07",
@@ -2194,6 +2307,7 @@
    "pays": [
     "CM"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Le poste est un CDI à Yaoundé pour conduire un véhicule de transport de personnes et assurer son entretien courant, avec un salaire annoncé de 100 000 FCFA. Vingt-quatre mois d'expérience sont souhaités. La candidature passe par le Fonds national de l'emploi.",
    "conditions_en": "This is a permanent contract in Yaoundé driving a passenger vehicle and handling its routine upkeep, with an advertised salary of 100,000 CFA francs. Twenty-four months of experience is preferred. Applications go through the National Employment Fund (FNE).",
    "date_limite": "2027-01-07",
@@ -2211,6 +2325,7 @@
    "pays": [
     "CM"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Le poste est un CDI à Yaoundé pour conduire un véhicule de transport de personnes et tenir les documents de bord, avec un salaire annoncé de 100 000 FCFA. Vingt-quatre mois d'expérience sont souhaités. La candidature passe par le Fonds national de l'emploi.",
    "conditions_en": "This is a permanent contract in Yaoundé driving a passenger vehicle and keeping the logbook, with an advertised salary of 100,000 CFA francs. Twenty-four months of experience is preferred. Applications go through the National Employment Fund (FNE).",
    "date_limite": "2027-01-07",
@@ -2228,6 +2343,7 @@
    "pays": [
     "CM"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Le poste est un CDI dans un hôtel de luxe de Yaoundé pour accueillir, informer et conseiller les clients, avec un salaire annoncé de 100 000 FCFA. Il faut au moins 24 mois d'expérience et avoir entre 29 et 39 ans. La candidature passe par le Fonds national de l'emploi.",
    "conditions_en": "This is a permanent contract in a luxury hotel in Yaoundé welcoming, informing and advising guests, with an advertised salary of 100,000 CFA francs. At least 24 months of experience is required and applicants must be aged 29 to 39. Applications go through the National Employment Fund (FNE).",
    "date_limite": "2027-01-06",
@@ -2245,6 +2361,7 @@
    "pays": [
     "CM"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Le poste est un CDI à Mbalmayo pour assembler des pièces métalliques au chalumeau ou à l'arc à partir de plans, avec un salaire annoncé de 200 000 FCFA. Aucune expérience n'est exigée. La candidature passe par le Fonds national de l'emploi.",
    "conditions_en": "This is a permanent contract in Mbalmayo joining metal parts by torch or arc welding from drawings, with an advertised salary of 200,000 CFA francs. No experience is required. Applications go through the National Employment Fund (FNE).",
    "date_limite": "2027-01-07",
@@ -2262,6 +2379,7 @@
    "pays": [
     "CM"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Le poste est un CDI à Yaoundé pour livrer les produits de l'entreprise et faire les courses, avec un salaire annoncé de 80 000 à 100 000 FCFA. Il faut au moins 12 mois d'expérience et avoir entre 25 et 45 ans. La candidature passe par le Fonds national de l'emploi.",
    "conditions_en": "This is a permanent contract in Yaoundé delivering the company's products and running errands, with an advertised salary of 80,000 to 100,000 CFA francs. At least 12 months of experience is required and applicants must be aged 25 to 45. Applications go through the National Employment Fund (FNE).",
    "date_limite": "2027-01-06",
@@ -2279,6 +2397,7 @@
    "pays": [
     "CM"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Le poste est un CDI à Yaoundé pour prospecter et présenter les produits aux clients, avec un salaire annoncé de 60 000 FCFA. Aucune expérience n'est exigée. La candidature passe par le Fonds national de l'emploi.",
    "conditions_en": "This is a permanent contract in Yaoundé prospecting and presenting products to customers, with an advertised salary of 60,000 CFA francs. No experience is required. Applications go through the National Employment Fund (FNE).",
    "date_limite": "2027-01-07",
@@ -2296,6 +2415,7 @@
    "pays": [
     "CM"
    ],
+   "langue_travail": "deux",
    "conditions_fr": "Le contrat est un CDD à Douala pour prospecter, négocier et fidéliser des clients, avec un salaire annoncé de 80 000 FCFA et une prime selon les objectifs. Le poste est ouvert aux débutants de 20 à 27 ans qui parlent français et anglais. La candidature passe par le Fonds national de l'emploi.",
    "conditions_en": "This is a fixed-term contract in Douala prospecting, negotiating and retaining clients, with an advertised salary of 80,000 CFA francs plus a target bonus. It is open to beginners aged 20 to 27 who speak French and English. Applications go through the National Employment Fund (FNE).",
    "date_limite": "2027-02-28",
@@ -2313,6 +2433,7 @@
    "pays": [
     "CM"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Le stage à Yaoundé porte sur la saisie comptable, le suivi des comptes clients et fournisseurs, les rapprochements bancaires et les clôtures. Il faut parler et écrire le français. La candidature passe par le Fonds national de l'emploi.",
    "conditions_en": "The internship in Yaoundé covers bookkeeping, client and supplier accounts, bank reconciliations and period-end closings. Applicants must speak and write French. Applications go through the National Employment Fund (FNE).",
    "date_limite": "2027-07-30",
@@ -2330,6 +2451,7 @@
    "pays": [
     "CM"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Le contrat est un CDD à Douala pour la gestion administrative du personnel. Il faut au moins 36 mois d'expérience et avoir entre 28 et 50 ans. La candidature passe par le Fonds national de l'emploi.",
    "conditions_en": "This is a fixed-term contract in Douala handling staff administration. At least 36 months of experience is required and applicants must be aged 28 to 50. Applications go through the National Employment Fund (FNE).",
    "date_limite": "2027-10-04",
@@ -2347,6 +2469,7 @@
    "pays": [
     "CM"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Le poste est un CDI à Douala qui couvre la comptabilité, la trésorerie, la fiscalité et l'administration, avec un salaire annoncé de 1,5 à 2 millions de FCFA. Il faut un Bac+5 en finance ou comptabilité, plus de cinq ans d'expérience et avoir entre 35 et 50 ans. La candidature passe par le Fonds national de l'emploi.",
    "conditions_en": "This is a permanent contract in Douala covering accounting, treasury, tax and administration, with an advertised salary of 1.5 to 2 million CFA francs. Applicants need a five-year degree in finance or accounting, more than five years of experience and must be aged 35 to 50. Applications go through the National Employment Fund (FNE).",
    "date_limite": "2026-12-31",
@@ -2364,6 +2487,7 @@
    "pays": [
     "CM"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Le poste est un CDI à Douala pour tenir la comptabilité, déclarer la TVA, l'IRPP et la CNPS et répondre aux redressements fiscaux, avec un salaire annoncé de 100 000 FCFA. Il faut au moins 24 mois d'expérience et avoir entre 25 et 40 ans. La candidature passe par le Fonds national de l'emploi.",
    "conditions_en": "This is a permanent contract in Douala keeping the accounts, filing VAT, income tax and social security returns and answering tax reassessments, with an advertised salary of 100,000 CFA francs. At least 24 months of experience is required and applicants must be aged 25 to 40. Applications go through the National Employment Fund (FNE).",
    "date_limite": "2027-08-04",
@@ -2381,6 +2505,7 @@
    "pays": [
     "CM"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Le poste est un CDI à Douala pour suivre la comptabilité, les salaires et le stock de l'entreprise, avec un salaire annoncé de 100 000 FCFA. Il faut au moins 24 mois d'expérience. La candidature passe par le Fonds national de l'emploi.",
    "conditions_en": "This is a permanent contract in Douala handling the company's accounts, payroll and stock, with an advertised salary of 100,000 CFA francs. At least 24 months of experience is required. Applications go through the National Employment Fund (FNE).",
    "date_limite": "2027-08-04",
@@ -2398,6 +2523,7 @@
    "pays": [
     "CM"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Le poste est un CDI à Yaoundé pour diriger l'administration, la réception et la cuisine d'un hôtel, avec un salaire annoncé de 200 000 FCFA. Il faut au moins 24 mois d'expérience et avoir entre 25 et 45 ans. La candidature passe par le Fonds national de l'emploi.",
    "conditions_en": "This is a permanent contract in Yaoundé running a hotel's administration, reception and kitchen, with an advertised salary of 200,000 CFA francs. At least 24 months of experience is required and applicants must be aged 25 to 45. Applications go through the National Employment Fund (FNE).",
    "date_limite": "2027-03-06",
@@ -2415,6 +2541,7 @@
    "pays": [
     "CM"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Le poste est un CDI à Yaoundé pour animer le service juridique, suivre les litiges et gérer les documents, avec un salaire annoncé de 150 000 à 200 000 FCFA. Il faut au moins 24 mois d'expérience et avoir entre 22 et 35 ans, et l'annonce vise des femmes. La candidature passe par le Fonds national de l'emploi.",
    "conditions_en": "This is a permanent contract in Yaoundé running the legal department, handling disputes and managing documents, with an advertised salary of 150,000 to 200,000 CFA francs. At least 24 months of experience is required, applicants must be aged 22 to 35, and the posting is aimed at women. Applications go through the National Employment Fund (FNE).",
    "date_limite": "2027-02-28",
@@ -2432,6 +2559,7 @@
    "pays": [
     "CM"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Le poste est un CDI à Yaoundé pour la prospection et la vente, avec un salaire annoncé de 60 000 FCFA. Six mois d'expérience sont souhaités et il faut avoir entre 22 et 40 ans. La candidature passe par le Fonds national de l'emploi.",
    "conditions_en": "This is a permanent contract in Yaoundé prospecting and selling, with an advertised salary of 60,000 CFA francs. Six months of experience is preferred and applicants must be aged 22 to 40. Applications go through the National Employment Fund (FNE).",
    "date_limite": "2027-02-28",
@@ -2449,6 +2577,7 @@
    "pays": [
     "CG"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Le poste est un CDI à Pointe-Noire pour diriger le service après-vente d'un distributeur automobile. Il faut un Bac+3 à Bac+5 en mécanique automobile et trois à cinq ans d'expérience à la tête d'un service après-vente. La candidature se fait en ligne sur le portail de l'Agence congolaise pour l'emploi (ACPE), avec un compte ACPE.",
    "conditions_en": "This is a permanent contract in Pointe-Noire running a car distributor's after-sales department. Applicants need a three- to five-year degree in automotive mechanics and three to five years of experience leading an after-sales service. Applications are made online on the Congolese Employment Agency (ACPE) portal, with an ACPE account.",
    "date_limite": "2027-01-07",
@@ -2466,6 +2595,7 @@
    "pays": [
     "CG"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Le poste est un CDI à Pointe-Noire pour organiser les opérations maritimes et suivre leurs coûts et leurs recettes. Il faut un Bac+5 en transport maritime, commerce international ou logistique et au moins dix ans d'expérience dans le secteur. La candidature se fait en ligne sur le portail de l'Agence congolaise pour l'emploi (ACPE), avec un compte ACPE.",
    "conditions_en": "This is a permanent contract in Pointe-Noire organising shipping operations and monitoring their costs and revenue. Applicants need a five-year degree in maritime transport, international trade or logistics and at least ten years in the sector. Applications are made online on the Congolese Employment Agency (ACPE) portal, with an ACPE account.",
    "date_limite": "2027-01-07",
@@ -2483,6 +2613,7 @@
    "pays": [
     "CG"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Le poste est un CDI à Brazzaville pour définir la politique de sécurité informatique, piloter les audits et répondre aux incidents. Il faut un Bac+5 en informatique, réseaux ou cybersécurité et au moins cinq ans d'expérience en sécurité de l'information. La candidature se fait en ligne sur le portail de l'Agence congolaise pour l'emploi (ACPE), avec un compte ACPE.",
    "conditions_en": "This is a permanent contract in Brazzaville setting the IT security policy, leading audits and responding to incidents. Applicants need a five-year degree in computing, networks or cybersecurity and at least five years in information security. Applications are made online on the Congolese Employment Agency (ACPE) portal, with an ACPE account.",
    "date_limite": "2027-01-14",
@@ -2500,6 +2631,7 @@
    "pays": [
     "CG"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Le contrat est un CDD à Brazzaville pour conseiller les clients et vendre des produits agricoles et d'élevage. Le baccalauréat est demandé et le poste est ouvert aux débutants. La candidature se fait en ligne sur le portail de l'Agence congolaise pour l'emploi (ACPE), avec un compte ACPE.",
    "conditions_en": "This is a fixed-term contract in Brazzaville advising customers and selling farm and livestock products. The baccalauréat is required and the post is open to beginners. Applications are made online on the Congolese Employment Agency (ACPE) portal, with an ACPE account.",
    "date_limite": "2027-01-12",
@@ -2517,6 +2649,7 @@
    "pays": [
     "CG"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Le contrat est un CDD à Brazzaville pour tenir la caisse, encaisser les paiements et clôturer la caisse chaque jour. Il faut le baccalauréat, une formation en gestion de caisse et au moins deux ans d'expérience. La candidature se fait en ligne sur le portail de l'Agence congolaise pour l'emploi (ACPE), avec un compte ACPE.",
    "conditions_en": "This is a fixed-term contract in Brazzaville running the till, taking payments and closing the register each day. Applicants need the baccalauréat, cash-handling training and at least two years of experience. Applications are made online on the Congolese Employment Agency (ACPE) portal, with an ACPE account.",
    "date_limite": "2027-01-14",
@@ -2534,6 +2667,7 @@
    "pays": [
     "KE"
    ],
+   "langue_travail": "en",
    "conditions_fr": "La Commission de la fonction publique du Kenya a publié le 15 décembre 2026 une annonce de postes dans les ministères, les départements d'État et des universités publiques, dont 964 postes d'entrée. Chaque poste précise ses diplômes et son expérience dans l'annonce officielle, et la candidature se fait sur le portail de la Commission. La presse kényane annonce une clôture le 12 janvier 2027 à 17 h, à vérifier dans l'annonce.",
    "conditions_en": "Kenya's Public Service Commission published on 15 December 2026 an advert for posts in ministries, state departments and public universities, including 964 entry-level posts. Each post lists its required qualifications and experience in the official advert, and applications go through the Commission's portal. Kenyan media report a closing date of 12 January 2027 at 5 pm, to be checked in the advert.",
    "date_limite": "",
@@ -2551,6 +2685,7 @@
    "pays": [
     "TD"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Ce CDD de six mois à N'Djamena demande un Bac+4 en gestion, finance ou comptabilité et au moins trois ans d'expérience en ONG. Le dossier en un seul PDF comprend la lettre, le CV avec trois références, le diplôme authentifié et la carte ONAPE, à envoyer par e-mail ou sur dem.onape.td.",
    "conditions_en": "This six-month fixed-term job in N'Djamena requires a four-year degree in management, finance or accounting and at least three years of NGO experience. The single-PDF application includes a letter, a CV with three references, an authenticated diploma and the ONAPE card, sent by email or on dem.onape.td.",
    "date_limite": "2027-01-05",
@@ -2568,6 +2703,7 @@
    "pays": [
     "TD"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "MSF Espagne recrute cinq chauffeurs en CDD de six mois dans le Ouaddaï, avec un permis valide, au moins deux ans de conduite et une bonne connaissance des routes de la région. Le dossier se dépose sous pli fermé au bureau MSF de Metché ou d'Adré, ou en ligne sur dem.onape.td.",
    "conditions_en": "MSF Spain is hiring five drivers on six-month contracts in Ouaddaï, with a valid licence, at least two years of driving and good knowledge of the region's roads. Applications are handed in sealed at the MSF office in Metché or Adré, or online on dem.onape.td.",
    "date_limite": "2026-12-31",
@@ -2585,6 +2721,7 @@
    "pays": [
     "TD"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Ce CDD de six mois à N'Djamena est réservé aux Tchadiens titulaires d'une licence en communication ou en gestion de projet, avec une expérience de un à trois ans. Le dossier en un seul PDF, avec la carte ONAPE, s'envoie par e-mail ou par le lien de candidature de la fiche.",
    "conditions_en": "This six-month fixed-term job in N'Djamena is reserved for Chadian nationals with a bachelor's in communication or project management and one to three years of experience. The single-PDF application, including the ONAPE card, is sent by email or through the application link on the listing.",
    "date_limite": "2027-01-03",
@@ -2602,6 +2739,7 @@
    "pays": [
     "CM"
    ],
+   "langue_travail": "deux",
    "conditions_fr": "Cette jeune entreprise du numérique cherche un commercial pour vendre ses services et du matériel informatique à Garoua, avec un salaire de base de 60 000 FCFA plus 10 % de commission. Il faut au moins douze mois d'expérience en vente, un smartphone et parler français et anglais.",
    "conditions_en": "This young digital company is looking for a sales agent to sell its services and IT equipment in Garoua, with a base salary of 60,000 CFA francs plus a 10% commission. At least twelve months of sales experience, a smartphone and spoken French and English are required.",
    "date_limite": "2027-01-04",
@@ -2619,6 +2757,7 @@
    "pays": [
     "CM"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Il s'agit d'un stage de trois mois payé 45 000 FCFA, qui peut déboucher sur un emploi, pour le secrétariat, la bureautique et l'accueil, avec au moins le baccalauréat et une bonne maîtrise de Word, Excel et PowerPoint. La fiche indique le 2 janvier 2027 comme date limite dans son texte et le 5 janvier comme date de validité, d'où la date la plus proche ici.",
    "conditions_en": "This is a three-month internship paid 45,000 CFA francs, which may lead to a job, covering secretarial work, office software and reception, with at least the baccalaureate and a good command of Word, Excel and PowerPoint. The listing gives 2 January 2027 as the deadline in its text and 5 January as its validity date, so the earlier date is shown here.",
    "date_limite": "2027-01-02",
@@ -2636,6 +2775,7 @@
    "pays": [
     "CG"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Ce CDD à Pointe-Noire demande un Bac+3 en ressources humaines, gestion ou droit social et deux ans d'expérience. La candidature se fait depuis son compte ACPE, avec un certificat de travail et un récépissé ACPE.",
    "conditions_en": "This fixed-term job in Pointe-Noire requires a three-year degree in human resources, management or labour law and two years of experience. Applications are made from your ACPE account, with a work certificate and an ACPE receipt.",
    "date_limite": "2027-01-19",
@@ -2653,6 +2793,7 @@
    "pays": [
     "CG"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Ce CDD à Brazzaville demande un Bac+3 ou Bac+4 en finance ou comptabilité, plus de cinq ans d'expérience sur un poste similaire et une bonne connaissance des normes IFRS. La candidature se fait depuis son compte ACPE.",
    "conditions_en": "This fixed-term job in Brazzaville requires a three- or four-year degree in finance or accounting, more than five years in a similar role and good knowledge of IFRS standards. Applications are made from your ACPE account.",
    "date_limite": "2027-01-19",
@@ -2670,6 +2811,7 @@
    "pays": [
     "CG"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Cette fintech cherche un commercial en CDD avec au moins cinq ans d'expérience dans la fintech, le Mobile Money, les télécoms ou la banque, et un Bac+3. La candidature se fait depuis son compte ACPE, avec un CV.",
    "conditions_en": "This fintech is looking for a sales representative on a fixed-term contract with at least five years of experience in fintech, mobile money, telecoms or banking, and a three-year degree. Applications are made from your ACPE account, with a CV.",
    "date_limite": "2027-01-15",
@@ -2687,6 +2829,7 @@
    "pays": [
     "CG"
    ],
+   "langue_travail": "fr",
    "conditions_fr": "Ce CDD est réservé aux Congolais titulaires d'un Bac+2 ou Bac+3 en comptabilité ou gestion des stocks, avec trois ans d'expérience sur un poste similaire. La candidature se fait depuis son compte ACPE.",
    "conditions_en": "This fixed-term job is reserved for Congolese nationals with a two- or three-year degree in accounting or stock management and three years in a similar role. Applications are made from your ACPE account.",
    "date_limite": "2027-01-15",

@@ -1,0 +1,36 @@
+# Le contrôle de l'historique, chaque dimanche. Il rouvre les pages des opportunités passées et note celles qui ont changé.
+# Il écrit seulement admin/historique-controle.json, lu par l'espace fondateur (« Contenus du site », « Historique »).
+name: Contrôle de l'historique
+
+on:
+  schedule:
+    - cron: '40 4 * * 0' # le dimanche à 4 h 40 UTC (5 h 40 à Yaoundé et N'Djamena)
+  workflow_dispatch: {}
+
+concurrency:
+  group: historique
+
+permissions:
+  contents: write
+
+jobs:
+  controler:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rouvrir les pages passées
+        run: python3 outils/historique.py | tee -a "$GITHUB_STEP_SUMMARY"; exit "${PIPESTATUS[0]}"
+      - name: Ranger le contrôle
+        run: |
+          cp admin/historique-controle.json /tmp/h.json
+          git config user.name "Robot de l'historique" && git config user.email "actions@users.noreply.github.com"
+          for essai in 1 2 3; do
+            git fetch -q --depth 1 origin main && git checkout -qf -B main FETCH_HEAD
+            cp /tmp/h.json admin/historique-controle.json && git add admin/historique-controle.json
+            git diff --cached --quiet && exit 0
+            git commit -qm "Contrôle de l'historique du $(date -u +%d/%m/%Y)"
+            git push -q origin main && exit 0
+            sleep 5
+          done
+          echo "::error::Le contrôle n'a pas pu être enregistré."; exit 1

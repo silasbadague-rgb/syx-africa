@@ -17,7 +17,8 @@
     "lien": "https://reliefweb.int/job/4242451/learning-and-development-intern",
     "source": "officielle",
     "ajoute_le": "2026-12-31",
-    "verifie_le": "2026-12-31"
+    "verifie_le": "2026-12-31",
+    "langue_travail": "en"
    }
   },
   "98499da67ab6": {
@@ -35,7 +36,8 @@
     "lien": "https://reliefweb.int/job/4243637/research-officer",
     "source": "officielle",
     "ajoute_le": "2026-12-31",
-    "verifie_le": "2026-12-31"
+    "verifie_le": "2026-12-31",
+    "langue_travail": "en"
    },
    "note": "Le poste est dans une zone sensible, sans la famille. Je n'ai rien réservé à un pays, car l'annonce accueille du personnel international."
   },
@@ -54,7 +56,8 @@
     "lien": "https://reliefweb.int/job/4244130/data-specialist",
     "source": "officielle",
     "ajoute_le": "2026-12-31",
-    "verifie_le": "2026-12-31"
+    "verifie_le": "2026-12-31",
+    "langue_travail": "deux"
    }
   },
   "fd2ecfd2e490": {
@@ -72,7 +75,8 @@
     "lien": "https://reliefweb.int/job/4244262/republique-centrafricaine-volontaire-securite-pays-bangui",
     "source": "officielle",
     "ajoute_le": "2026-12-31",
-    "verifie_le": "2026-12-31"
+    "verifie_le": "2026-12-31",
+    "langue_travail": "deux"
    },
    "note": "L'annonce ne précise pas si les 300 dollars sont versés chaque mois. La mission est liée à la sécurité, en Centrafrique."
   },
@@ -91,7 +95,8 @@
     "lien": "https://reliefweb.int/job/4242457/rwanda-legal-and-compliance-associate",
     "source": "officielle",
     "ajoute_le": "2026-12-31",
-    "verifie_le": "2026-12-31"
+    "verifie_le": "2026-12-31",
+    "langue_travail": "en"
    }
   },
   "77828ebe4f5a": {
@@ -109,7 +114,8 @@
     "lien": "https://www.acpe.cg/details-offre-emplois/5114",
     "source": "officielle",
     "ajoute_le": "2026-12-31",
-    "verifie_le": "2026-12-31"
+    "verifie_le": "2026-12-31",
+    "langue_travail": "fr"
    }
   },
   "cf96a083ac34": {
@@ -127,7 +133,8 @@
     "lien": "https://www.acpe.cg/details-offre-emplois/5117",
     "source": "officielle",
     "ajoute_le": "2026-12-31",
-    "verifie_le": "2026-12-31"
+    "verifie_le": "2026-12-31",
+    "langue_travail": "fr"
    }
   },
   "a8500048be5a": {
@@ -145,7 +152,8 @@
     "lien": "https://www.acpe.cg/details-offre-emplois/5118",
     "source": "officielle",
     "ajoute_le": "2026-12-31",
-    "verifie_le": "2026-12-31"
+    "verifie_le": "2026-12-31",
+    "langue_travail": "fr"
    }
   },
   "c8e530b43d5a": {
@@ -163,7 +171,8 @@
     "lien": "https://www.acpe.cg/details-offre-emplois/5115",
     "source": "officielle",
     "ajoute_le": "2026-12-31",
-    "verifie_le": "2026-12-31"
+    "verifie_le": "2026-12-31",
+    "langue_travail": "fr"
    },
    "note": "La page officielle affiche le 5 décembre 2027 comme date limite. C'est sans doute une erreur : l'offre voisine de la même entreprise ferme le 12 janvier 2027. J'ai laissé la date vide."
   },
@@ -182,7 +191,8 @@
     "lien": "https://www.acpe.cg/details-offre-emplois/5121",
     "source": "officielle",
     "ajoute_le": "2026-12-31",
-    "verifie_le": "2026-12-31"
+    "verifie_le": "2026-12-31",
+    "langue_travail": "fr"
    }
   },
   "352e6f13451f": {
@@ -200,7 +210,8 @@
     "lien": "https://idicestartupbridge.ng/founders-lab/",
     "source": "officielle",
     "ajoute_le": "2026-12-31",
-    "verifie_le": "2026-12-31"
+    "verifie_le": "2026-12-31",
+    "langue_travail": "en"
    },
    "note": "La date du 7 février vient d'Opportunity Desk. La page officielle ne donne pas de date."
   },
@@ -219,7 +230,8 @@
     "lien": "https://renaissanceafrica.com/siwes-programme/",
     "source": "officielle",
     "ajoute_le": "2026-12-31",
-    "verifie_le": "2026-12-31"
+    "verifie_le": "2026-12-31",
+    "langue_travail": "en"
    },
    "note": "La page officielle que j'ai lue montrait encore la session 2026 (moyenne de 3,5 demandée). La date du 17 janvier vient d'un site d'annonces : ouvrez la page officielle avant de publier."
   },
@@ -257,9 +269,257 @@
     "lien": "https://opportunitydesk.org/2026/12/29/commonwealth-young-leaders-fellowship-2027/",
     "source": "relais",
     "ajoute_le": "2026-12-31",
-    "verifie_le": "2026-12-31"
+    "verifie_le": "2026-12-31",
+    "langue_travail": "en"
    },
    "note": "Ferme le 5 janvier. Je n'ai pas trouvé la page officielle : le lien est celui d'Opportunity Desk et la source est notée « Relais »."
+  },
+  "45804fb31dbd": {
+   "rubrique": "offres",
+   "fiche": {
+    "nom_fr": "Chargé des ressources humaines chez DRC (Tunis)",
+    "nom_en": "HR Officer at DRC (Tunis)",
+    "organisme": "Danish Refugee Council (DRC)",
+    "type": "emploi",
+    "pays": "TN",
+    "conditions_fr": "CDI à Tunis, aux conditions du personnel national. Il faut au moins trois ans d'expérience en ressources humaines ou en administration, et parler couramment anglais, arabe et français. Déposez en ligne un CV de quatre pages au plus et une lettre, en anglais.",
+    "conditions_en": "Open-ended contract in Tunis, on national staff terms. You need at least three years' experience in HR or administration and full proficiency in English, Arabic and French. Upload a CV of four pages at most and a cover letter, in English.",
+    "date_limite": "2027-01-01",
+    "en_continu": false,
+    "lien": "https://reliefweb.int/job/4242369/hr-officer",
+    "source": "officielle",
+    "ajoute_le": "2026-12-31",
+    "verifie_le": "2026-12-31",
+    "langue_travail": "deux"
+   }
+  },
+  "1137b255ed4a": {
+   "rubrique": "offres",
+   "fiche": {
+    "nom_fr": "Chargé des achats et de la logistique chez DRC (Tunis)",
+    "nom_en": "Supply Chain Officer at DRC (Tunis)",
+    "organisme": "Danish Refugee Council (DRC)",
+    "type": "emploi",
+    "pays": "TN",
+    "conditions_fr": "CDI à Tunis, aux conditions du personnel national. Il faut une licence en gestion, comptabilité ou logistique, au moins trois ans dans un poste semblable, et parler couramment anglais, arabe et français. Déposez en ligne un CV de quatre pages au plus et une lettre, en anglais.",
+    "conditions_en": "Open-ended contract in Tunis, on national staff terms. You need a bachelor's degree in business, accounting or supply chain, at least three years in a similar post, and full proficiency in English, Arabic and French. Upload a CV of four pages at most and a cover letter, in English.",
+    "date_limite": "2027-01-01",
+    "en_continu": false,
+    "lien": "https://reliefweb.int/job/4242370/supply-chain-officer",
+    "source": "officielle",
+    "ajoute_le": "2026-12-31",
+    "verifie_le": "2026-12-31",
+    "langue_travail": "deux"
+   }
+  },
+  "c961fa02ea32": {
+   "rubrique": "offres",
+   "fiche": {
+    "nom_fr": "Chef d'équipe du projet de pêche SAFish (Monrovia)",
+    "nom_en": "Team Leader, SAFish fisheries project (Monrovia)",
+    "organisme": "Expertise France",
+    "type": "emploi",
+    "pays": "",
+    "conditions_fr": "Pour un profil très expérimenté : master, dix ans de gestion de projets de développement et cinq ans de direction d'équipe. L'anglais est indispensable, le français est un atout. Joignez un CV, une lettre et trois références professionnelles.",
+    "conditions_en": "For a very experienced profile: master's degree, ten years managing development projects and five years leading teams. English is essential, French is an asset. Attach a CV, a cover letter and three professional references.",
+    "date_limite": "2027-01-03",
+    "en_continu": false,
+    "lien": "https://reliefweb.int/job/4241803/team-leader-safish-project-liberia",
+    "source": "officielle",
+    "ajoute_le": "2026-12-31",
+    "verifie_le": "2026-12-31",
+    "langue_travail": "en"
+   }
+  },
+  "c669dd33e411": {
+   "rubrique": "offres",
+   "fiche": {
+    "nom_fr": "Coordinateur des ressources humaines pour le Sahel chez Médecins du Monde",
+    "nom_en": "Sahel Human Resources Coordinator at Médecins du Monde",
+    "organisme": "Médecins du Monde Belgique",
+    "type": "emploi",
+    "pays": "",
+    "conditions_fr": "CDD de 12 mois, basé à Bamako, Niamey ou N'Djamena. Il faut un diplôme universitaire en gestion, droit, économie ou ressources humaines, au moins cinq ans de coordination administrative et RH, et une expérience d'expatriation dans une ONG. Français parfait et bon anglais.",
+    "conditions_en": "12-month contract based in Bamako, Niamey or N'Djamena. You need a university degree in management, law, economics or HR, at least five years coordinating administration and HR, and expatriate experience with an NGO. Perfect French and good English.",
+    "date_limite": "2027-01-03",
+    "en_continu": false,
+    "lien": "https://reliefweb.int/job/4244253/coordinateurtrice-des-ressources-humaines-sahelfhx",
+    "source": "officielle",
+    "ajoute_le": "2026-12-31",
+    "verifie_le": "2026-12-31",
+    "langue_travail": "deux"
+   }
+  },
+  "ef7929a5d3c4": {
+   "rubrique": "offres",
+   "fiche": {
+    "nom_fr": "Coordinateur principal de programme à l'OIM, transition et relèvement (Somalie)",
+    "nom_en": "Senior Programme Coordinator, Transition and Recovery, at IOM (Somalia)",
+    "organisme": "OIM (Organisation internationale pour les migrations)",
+    "type": "emploi",
+    "pays": "",
+    "conditions_fr": "Pour un profil très expérimenté : master et sept ans d'expérience, ou licence et neuf ans, avec une solide pratique de la gestion d'équipe et des zones de conflit. L'anglais courant est obligatoire. La candidature se fait seulement sur le site de recrutement de l'OIM.",
+    "conditions_en": "For a very experienced profile: master's degree with seven years' experience, or bachelor's with nine, with solid team management and work in conflict areas. Fluent English is required. Apply only through IOM's recruitment site.",
+    "date_limite": "2027-01-03",
+    "en_continu": false,
+    "lien": "https://reliefweb.int/job/4243913/24547-senior-programme-coordinator-transition-and-recovery-p",
+    "source": "officielle",
+    "ajoute_le": "2026-12-31",
+    "verifie_le": "2026-12-31",
+    "langue_travail": "en"
+   }
+  },
+  "0f6f639766f9": {
+   "rubrique": "offres",
+   "fiche": {
+    "nom_fr": "Employé de ménage (Douala, Logbaba)",
+    "nom_en": "Housekeeper (Douala, Logbaba)",
+    "organisme": "Employeur via le Fonds national de l'emploi (FNE)",
+    "type": "emploi",
+    "pays": "CM",
+    "conditions_fr": "CDI, de 7 h à 17 h, payé de 70 000 à 75 000 F CFA. L'annonce demande au moins 24 mois d'expérience, un âge de 35 à 45 ans et le français. La candidature se fait avec un compte FNE.",
+    "conditions_en": "Permanent contract, 7 am to 5 pm, paid CFA 70,000 to 75,000. The ad asks for at least 24 months' experience, an age of 35 to 45 and French. Apply with an FNE account.",
+    "date_limite": "2027-01-03",
+    "en_continu": false,
+    "lien": "https://fnecm.org/offre/NET-OE-2026-009465",
+    "source": "officielle",
+    "ajoute_le": "2026-12-31",
+    "verifie_le": "2026-12-31",
+    "langue_travail": "fr"
+   }
+  },
+  "817b468f034b": {
+   "rubrique": "offres",
+   "fiche": {
+    "nom_fr": "Cuisinier à domicile (Douala, Logbaba)",
+    "nom_en": "Private cook (Douala, Logbaba)",
+    "organisme": "Employeur via le Fonds national de l'emploi (FNE)",
+    "type": "emploi",
+    "pays": "CM",
+    "conditions_fr": "CDI, de 7 h à 17 h 30, payé de 90 000 à 100 000 F CFA. L'annonce demande au moins 24 mois d'expérience, un âge de 35 à 45 ans, le français et l'anglais. La candidature se fait avec un compte FNE.",
+    "conditions_en": "Permanent contract, 7 am to 5:30 pm, paid CFA 90,000 to 100,000. The ad asks for at least 24 months' experience, an age of 35 to 45, French and English. Apply with an FNE account.",
+    "date_limite": "2027-01-03",
+    "en_continu": false,
+    "lien": "https://fnecm.org/offre/NET-OE-2026-009464",
+    "source": "officielle",
+    "ajoute_le": "2026-12-31",
+    "verifie_le": "2026-12-31",
+    "langue_travail": "deux"
+   }
+  },
+  "c6e8b9d68175": {
+   "rubrique": "offres",
+   "fiche": {
+    "nom_fr": "Commercial en produits de santé, débutant accepté (Douala, Bonanjo)",
+    "nom_en": "Health products sales representative, beginners welcome (Douala, Bonanjo)",
+    "organisme": "Employeur via le Fonds national de l'emploi (FNE)",
+    "type": "emploi",
+    "pays": "CM",
+    "conditions_fr": "CDD ouvert aux débutants, payé de 50 000 à 75 000 F CFA, avec transport, téléphone et prime sur objectifs. Vous visitez pharmacies, cliniques et professionnels de santé. Il faut parler et écrire le français. La candidature se fait avec un compte FNE.",
+    "conditions_en": "Fixed-term contract open to beginners, paid CFA 50,000 to 75,000, plus transport, phone and a bonus on targets. You visit pharmacies, clinics and health professionals. Spoken and written French required. Apply with an FNE account.",
+    "date_limite": "2027-01-04",
+    "en_continu": false,
+    "lien": "https://fnecm.org/offre/NET-OE-2026-009458",
+    "source": "officielle",
+    "ajoute_le": "2026-12-31",
+    "verifie_le": "2026-12-31",
+    "langue_travail": "fr"
+   }
+  },
+  "a9c301c3cf4b": {
+   "rubrique": "offres",
+   "fiche": {
+    "nom_fr": "Chef de projet protection de l'enfance chez Plan International (Le Caire)",
+    "nom_en": "Child Protection Project Manager at Plan International (Cairo)",
+    "organisme": "Plan International Égypte",
+    "type": "emploi",
+    "pays": "EG",
+    "conditions_fr": "Réservé aux Égyptiens. Il faut trois à cinq ans de gestion de projet, une expérience de la protection de l'enfance et parler couramment anglais et arabe. La candidature se fait en anglais.",
+    "conditions_en": "Open to Egyptian nationals only. You need three to five years in project management, child protection experience and fluent English and Arabic. Apply in English.",
+    "date_limite": "2027-01-04",
+    "en_continu": false,
+    "lien": "https://reliefweb.int/job/4243740/unhcr-child-protection-project-manager-cairo",
+    "source": "officielle",
+    "ajoute_le": "2026-12-31",
+    "verifie_le": "2026-12-31",
+    "langue_travail": "en"
+   }
+  },
+  "7eb1cb96ecff": {
+   "rubrique": "offres",
+   "fiche": {
+    "nom_fr": "Chef de projet moyens de subsistance chez Plan International (Alexandrie)",
+    "nom_en": "Livelihood Project Manager at Plan International (Alexandria)",
+    "organisme": "Plan International Égypte",
+    "type": "emploi",
+    "pays": "EG",
+    "conditions_fr": "Réservé aux Égyptiens. Il faut trois à cinq ans de gestion de projet, dont la conduite d'une équipe et le suivi d'un budget. La candidature se fait en anglais.",
+    "conditions_en": "Open to Egyptian nationals only. You need three to five years in project management, including leading a team and tracking a budget. Apply in English.",
+    "date_limite": "2027-01-04",
+    "en_continu": false,
+    "lien": "https://reliefweb.int/job/4243741/project-manager-unhcr-livelihood-alexandria",
+    "source": "officielle",
+    "ajoute_le": "2026-12-31",
+    "verifie_le": "2026-12-31",
+    "langue_travail": "en"
+   }
+  },
+  "fa67fda8f8a4": {
+   "rubrique": "offres",
+   "fiche": {
+    "nom_fr": "Chef de projet formation en cuisine chez Plan International (Le Caire)",
+    "nom_en": "Culinary Training Project Manager at Plan International (Cairo)",
+    "organisme": "Plan International Égypte",
+    "type": "emploi",
+    "pays": "EG",
+    "conditions_fr": "Réservé aux Égyptiens. Il faut au moins sept ans de gestion de projets de cuisine, une formation en cuisine ou hôtellerie et l'habitude de suivre des partenaires. La candidature se fait en anglais.",
+    "conditions_en": "Open to Egyptian nationals only. You need at least seven years managing culinary projects, a culinary or hospitality training background and experience overseeing partners. Apply in English.",
+    "date_limite": "2027-01-04",
+    "en_continu": false,
+    "lien": "https://reliefweb.int/job/4243739/project-manager-cairo-culinary-training-programme-dapp",
+    "source": "officielle",
+    "ajoute_le": "2026-12-31",
+    "verifie_le": "2026-12-31",
+    "langue_travail": "en"
+   }
+  },
+  "068202edc46f": {
+   "rubrique": "offres",
+   "fiche": {
+    "nom_fr": "Conseiller en protection de la faune chez WCS (Ouganda)",
+    "nom_en": "Conservation Law Enforcement Advisor at WCS (Uganda)",
+    "organisme": "Wildlife Conservation Society (WCS)",
+    "type": "emploi",
+    "pays": "",
+    "conditions_fr": "Pour un profil très expérimenté, au parc Queen Elizabeth : au moins dix ans à diriger ou conseiller des opérations dans un parc, l'armée ou la police. L'anglais est obligatoire, le swahili est un atout. Les candidatures sont étudiées au fil de l'eau.",
+    "conditions_en": "For a very experienced profile, in Queen Elizabeth park: at least ten years leading or advising operations in a park, the army or the police. English is required, Swahili is an asset. Applications are reviewed as they arrive.",
+    "date_limite": "2027-01-05",
+    "en_continu": false,
+    "lien": "https://reliefweb.int/job/4243269/conservation-law-enforcement-advisor",
+    "source": "officielle",
+    "ajoute_le": "2026-12-31",
+    "verifie_le": "2026-12-31",
+    "langue_travail": "en"
+   }
+  },
+  "16613bd1324b": {
+   "rubrique": "offres",
+   "fiche": {
+    "nom_fr": "Directeur pays de Mary's Meals en Zambie (Chipata)",
+    "nom_en": "Country Director at Mary's Meals, Zambia (Chipata)",
+    "organisme": "Mary's Meals",
+    "type": "emploi",
+    "pays": "",
+    "conditions_fr": "Pour un profil très expérimenté, qui a déjà dirigé un pays ou un grand programme de développement. La préférence va aux candidats autorisés à vivre et travailler en Zambie. Envoyez un CV et une lettre d'une page au plus. L'offre peut fermer plus tôt.",
+    "conditions_en": "For a very experienced profile who has already led a country office or a large development programme. Preference goes to candidates with the right to live and work in Zambia. Send a CV and a letter of one page at most. The post may close early.",
+    "date_limite": "2027-01-05",
+    "en_continu": false,
+    "lien": "https://reliefweb.int/job/4242184/country-director-zambia",
+    "source": "officielle",
+    "ajoute_le": "2026-12-31",
+    "verifie_le": "2026-12-31",
+    "langue_travail": "en"
+   }
   },
   "c43fe139ff65": {
    "rubrique": "bourses",
@@ -476,29 +736,16 @@
   "5c00e4cc4224": "Poste de direction ou de coordination, pour des profils très expérimentés",
   "70fba4cb008c": "Marché pour cabinet ou consultant",
   "67fed7236840": "Marché pour cabinet ou consultant",
-  "d4b4025b86b4": "Ferme dans cinq jours ou moins : trop tard pour préparer un dossier",
-  "bfa48943d50f": "Ferme dans cinq jours ou moins : trop tard pour préparer un dossier",
-  "4ebc29b4d41c": "Ferme dans cinq jours ou moins : trop tard pour préparer un dossier",
-  "dd239ebb421d": "Ferme dans cinq jours ou moins : trop tard pour préparer un dossier",
-  "af5aebe3880a": "Ferme dans cinq jours ou moins : trop tard pour préparer un dossier",
-  "d181d6876740": "Ferme dans cinq jours ou moins : trop tard pour préparer un dossier",
-  "f34de81f99f3": "Ferme dans cinq jours ou moins : trop tard pour préparer un dossier",
-  "5ce200a249e3": "Ferme dans cinq jours ou moins : trop tard pour préparer un dossier",
-  "9c6c2f1a686e": "Ferme dans cinq jours ou moins : trop tard pour préparer un dossier",
-  "0af0d708a893": "Ferme dans cinq jours ou moins : trop tard pour préparer un dossier",
-  "45804fb31dbd": "Ferme dans cinq jours ou moins : trop tard pour préparer un dossier",
-  "1137b255ed4a": "Ferme dans cinq jours ou moins : trop tard pour préparer un dossier",
-  "c961fa02ea32": "Ferme dans cinq jours ou moins : trop tard pour préparer un dossier",
-  "c669dd33e411": "Ferme dans cinq jours ou moins : trop tard pour préparer un dossier",
-  "ef7929a5d3c4": "Ferme dans cinq jours ou moins : trop tard pour préparer un dossier",
-  "0f6f639766f9": "Ferme dans cinq jours ou moins : trop tard pour préparer un dossier",
-  "817b468f034b": "Ferme dans cinq jours ou moins : trop tard pour préparer un dossier",
-  "c6e8b9d68175": "Ferme dans cinq jours ou moins : trop tard pour préparer un dossier",
-  "a9c301c3cf4b": "Ferme dans cinq jours ou moins : trop tard pour préparer un dossier",
-  "fa67fda8f8a4": "Ferme dans cinq jours ou moins : trop tard pour préparer un dossier",
-  "7eb1cb96ecff": "Ferme dans cinq jours ou moins : trop tard pour préparer un dossier",
-  "068202edc46f": "Ferme dans cinq jours ou moins : trop tard pour préparer un dossier",
-  "16613bd1324b": "Ferme dans cinq jours ou moins : trop tard pour préparer un dossier",
+  "d4b4025b86b4": "Ferme aujourd'hui, 31 décembre",
+  "bfa48943d50f": "Ferme aujourd'hui, 31 décembre",
+  "4ebc29b4d41c": "Ferme aujourd'hui, 31 décembre",
+  "dd239ebb421d": "Ferme aujourd'hui, 31 décembre",
+  "af5aebe3880a": "Ferme aujourd'hui, 31 décembre",
+  "d181d6876740": "Ferme aujourd'hui, 31 décembre",
+  "f34de81f99f3": "Ferme aujourd'hui, 31 décembre",
+  "5ce200a249e3": "Ferme aujourd'hui, 31 décembre",
+  "9c6c2f1a686e": "Ferme aujourd'hui, 31 décembre",
+  "0af0d708a893": "Ferme aujourd'hui, 31 décembre",
   "fae3e64fe2c3": "C'est un article de conseils, pas une offre",
   "5e61a6ca78c1": "Vie locale ou sport : peu utile à vos lecteurs",
   "b87d2fb5c556": "Vie locale ou sport : peu utile à vos lecteurs",

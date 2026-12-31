@@ -1,7 +1,7 @@
 // Les trouvailles du robot (admin/nouveautes.json, écrit par outils/nouveautes.py) : le fondateur publie ou écarte. Réservé : clé ADMIN_KEY.
-//   GET                                                   {decisions: {id: 'publie' | 'ecarte'}, publication, cherche_le}
+//   GET                                                   {decisions: {id: 'publie' | 'ecarte' | 'revoir'}, dates: {id: quand}, publication, cherche_le}
 //   POST {quoi: 'publier', id, rubrique, fiche, verifie}  ajoute la fiche relue dans data/ (GITHUB_TOKEN)
-//   POST {quoi: 'ecarter' | 'remettre', id, titre}
+//   POST {quoi: 'ecarter' | 'remettre' | 'revoir', id, titre}   « revoir » : une fiche de l'historique revient dans « À valider ». Les décisions sont gardées pour l'historique.
 //   POST {quoi: 'chercher'}                               lance le robot tout de suite, une fois toutes les 15 minutes au plus
 
 import {json, ensure, adminCheck, readBody, now, clean, rubriques, cleanItem, missingFields, canPublish, publishChange, logJ} from '../_base.js';
@@ -17,16 +17,15 @@ async function base(env) { await ensure(env.DB); await env.DB.prepare(TABLE).run
 export async function onRequestGet({request, env}) {
   const deny = adminCheck(request, env); if (deny) return deny;
   const DB = await base(env);
-  const [d, c] = await DB.batch([DB.prepare('SELECT id, decision FROM nouveautes'), DB.prepare('SELECT valeur FROM reglages WHERE cle = ?').bind(CLE)]);
-  return json({etat: 'ok', decisions: Object.fromEntries(d.results.map(x => [x.id, x.decision])), publication: canPublish(env), cherche_le: c.results[0] ? Number(c.results[0].valeur) || null : null});
+  const [d, c] = await DB.batch([DB.prepare('SELECT id, decision, le FROM nouveautes'), DB.prepare('SELECT valeur FROM reglages WHERE cle = ?').bind(CLE)]);
+  return json({etat: 'ok', decisions: Object.fromEntries(d.results.map(x => [x.id, x.decision])), dates: Object.fromEntries(d.results.map(x => [x.id, x.le])), publication: canPublish(env), cherche_le: c.results[0] ? Number(c.results[0].valeur) || null : null});
 }
 
 export async function onRequestPost({request, env}) {
   const deny = adminCheck(request, env); if (deny) return deny;
   const [b, err] = await readBody(request); if (err) return err;
   const DB = await base(env), t = now(), id = idSur(b.id);
-  const decide = decision => DB.batch([DB.prepare('INSERT INTO nouveautes (id, decision, le) VALUES (?, ?, ?) ON CONFLICT(id) DO UPDATE SET decision = excluded.decision, le = excluded.le').bind(id, decision, t),
-    DB.prepare('DELETE FROM nouveautes WHERE le < ?').bind(t - 60 * 864e5)]); // le robot n'attend une décision que 14 jours
+  const decide = decision => DB.prepare('INSERT INTO nouveautes (id, decision, le) VALUES (?, ?, ?) ON CONFLICT(id) DO UPDATE SET decision = excluded.decision, le = excluded.le').bind(id, decision, t).run();
 
   if (b.quoi === 'chercher') {
     if (!canPublish(env)) return json({erreur: 'sans-github', detail: 'GITHUB_TOKEN manque dans Cloudflare'}, 503);
@@ -40,6 +39,7 @@ export async function onRequestPost({request, env}) {
   }
   if (!id) return json({erreur: 'id'}, 400);
   if (b.quoi === 'ecarter') { await decide('ecarte'); return json({ok: true}); }
+  if (b.quoi === 'revoir') { await decide('revoir'); return json({ok: true}); }
   if (b.quoi === 'remettre') { await DB.prepare("DELETE FROM nouveautes WHERE id = ? AND decision = 'ecarte'").bind(id).run(); return json({ok: true}); }
   if (b.quoi === 'publier') {
     if (b.verifie !== true) return json({erreur: 'a-verifier', detail: 'cochez d\'abord la vérification'}, 400);

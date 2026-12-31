@@ -5,15 +5,21 @@
   const GN = {actualite: 'Actualité', emploi: 'Emploi', stage: 'Stage', jeunes: 'Programme pour jeunes', bourse: 'Bourse', concours: 'Concours ou prix', formation: 'Formation'};
   const RN = ['actualites', 'offres', 'bourses', 'concours', 'formations', 'evenements', 'agriculture'];
   const FILTRES = [['', 'Tout'], ['actualites', 'Actualités'], ['offres', 'Stages et emplois'], ['bourses', 'Bourses'], ['autres', 'Autres']];
-  let J = null, S = null, G = {pretes: {}, ecarter: {}}, groupe = null, filtre = '', long = 15, attente = 0, occupe = false;
+  const LG = {fr: 'Travail en français', en: 'Travail en anglais', deux: 'Français et anglais', choix: 'Français ou anglais'};
+  let J = null, S = null, G = {pretes: {}, ecarter: {}}, R0 = [], groupe = null, filtre = '', long = 15, attente = 0, occupe = false;
   const box = $('#avalider-l'), dit = $('#avalider-dit');
   const api = body => fetch('../api/admin/nouveautes', {method: body ? 'POST' : 'GET', cache: 'no-store', headers: {'content-type': 'application/json', 'x-cle-admin': getKey()}, ...(body ? {body: JSON.stringify(body)} : {})})
     .then(async r => [r.status, await r.json().catch(() => ({}))]).catch(() => [0, {detail: 'pas de connexion'}]);
-  const encore = () => J ? J.liste.filter(x => !(S && S.decisions && S.decisions[x.id]) && (!x.date || x.date >= todayIso)) : [];
+  const revu = x => S && S.decisions && S.decisions[x.id] === 'revoir'; // remise ici depuis l'historique
+  const dateDe = x => { const p = G.pretes[x.id]; return (p ? p.fiche.date_limite : x.date) || ''; };
+  const reste = x => { const d = dateDe(x); return d >= todayIso ? Math.round((parse(d) - parse(todayIso)) / 864e5) : null; };
+  const bientot = x => { const n = reste(x); return n !== null && n <= 5; };
+  // Ce qui ferme dans cinq jours ou moins passe en premier
+  const encore = () => J ? [...J.liste, ...R0].filter(x => revu(x) || (!(S && S.decisions && S.decisions[x.id]) && (!x.date || x.date >= todayIso))).map(x => revu(x) && x.date && x.date < todayIso ? {...x, date: ''} : x).map((x, i) => [bientot(x) ? reste(x) : 99, i, x]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(x => x[2]) : [];
   const dans = l => l.filter(x => !filtre || (filtre === 'autres' ? !['actualites', 'offres', 'bourses'].includes(x.rubrique) : x.rubrique === filtre));
   // Trois groupes : prêtes à publier, à compléter, à écarter (conseil)
   const GROUPES = [['prete', 'Prêtes à publier'], ['suite', 'À compléter'], ['non', 'À écarter']];
-  const groupeDe = x => G.pretes[x.id] ? 'prete' : G.ecarter[x.id] ? 'non' : 'suite';
+  const groupeDe = x => G.pretes[x.id] ? 'prete' : G.ecarter[x.id] && !revu(x) ? 'non' : 'suite';
   const quand = iso => { const d = new Date(iso); return d.toLocaleDateString('fr-FR', {weekday: 'long', day: 'numeric', month: 'long'}) + ' à ' + d.toLocaleTimeString('fr-FR', {hour: '2-digit', minute: '2-digit'}); };
 
   /* Fiche préremplie. Les textes anglais vont dans les champs anglais : le français reste à écrire. */
@@ -45,8 +51,8 @@
   /* Réponse du serveur en mots simples */
   const raison = (st, j) => { const d = String(j.detail || j.erreur || ''); return st === 401 ? 'Entrez d\'abord votre clé dans la rubrique « Audience ».' : st === 0 ? 'Pas de connexion. Vérifiez Internet, puis réessayez : votre texte est toujours là.'
     : /GitHub 40[134]/.test(d) ? `GitHub refuse la publication (${d}). L'autorisation GITHUB_TOKEN réglée dans Cloudflare a expiré ou n'a pas le droit d'écrire.` : /GitHub 409/.test(d) ? 'Une autre publication était en cours. Attendez quelques secondes, puis réessayez.' : 'Publication impossible : ' + (d || 'réponse ' + st) + '.'; };
-  const carte = x => { const pr = G.pretes[x.id], non = G.ecarter[x.id], f = pr && pr.fiche, titre = f ? f.titre_fr || f.nom_fr || f.nom : x.titre, date = f ? f.date_limite || '' : x.date, rub = pr ? pr.rubrique : x.rubrique, lien = f ? f.lien : x.lien, texte = f ? f.texte_fr || f.conditions_fr : '';
-    return `<div class="card mc" data-nv="${x.id}"><h3>${esc(titre)}</h3><div class="meta">${pr ? '<span class="pill ok">Prête</span> ' : ''}${esc(GN[x.genre] || 'Autre')} · ${esc(x.source)}${(x.pays || []).length ? ' · ' + x.pays.map(p => esc(country(p))).join(', ') : ''}${date ? ' · <b>date limite : ' + esc(fmtD(parse(date))) + '</b>' : x.genre === 'actualite' ? '' : f && f.en_continu ? ' · toute l\'année' : ' · date limite non trouvée'}</div>
+  const carte = x => { const pr = G.pretes[x.id], non = !revu(x) && G.ecarter[x.id], n = reste(x), f = pr && pr.fiche, titre = f ? f.titre_fr || f.nom_fr || f.nom : x.titre, date = f ? f.date_limite || '' : x.date, rub = pr ? pr.rubrique : x.rubrique, lien = f ? f.lien : x.lien, texte = f ? f.texte_fr || f.conditions_fr : '';
+    return `<div class="card mc" data-nv="${x.id}"><h3>${esc(titre)}</h3><div class="meta">${bientot(x) ? `<span class="pill bad">Dernière chance : ${n === 0 ? 'ferme aujourd\'hui' : n === 1 ? 'ferme demain' : 'plus que ' + n + ' jours'}</span> ` : ''}${pr ? '<span class="pill ok">Prête</span> ' : ''}${revu(x) ? '<span class="pill mute">Remise depuis l\'historique</span> ' : ''}${f && LG[f.langue_travail] ? `<span class="pill mute">${LG[f.langue_travail]}</span> ` : ''}${esc(GN[x.genre] || 'Autre')} · ${esc(x.source)}${(x.pays || []).length ? ' · ' + x.pays.map(p => esc(country(p))).join(', ') : ''}${date ? ' · <b>date limite : ' + esc(fmtD(parse(date))) + '</b>' : x.genre === 'actualite' ? '' : f && f.en_continu ? ' · toute l\'année' : ' · date limite non trouvée'}</div>
     ${non ? `<p class="warnb"><b>Je conseille d'écarter.</b> ${esc(non)}.</p>` : ''}${x.organisation && !f ? `<p class="sm" style="margin:6px 0 0"><b>${esc(x.organisation)}</b></p>` : ''}${texte ? `<p class="sm" style="margin:6px 0 0">${esc(texte)}</p>` : x.resume ? `<p class="sm" style="margin:6px 0 0">« ${esc(x.resume)} »</p>` : ''}<p class="sm" style="margin:6px 0 0;overflow-wrap:anywhere">${lienExt(lien)}</p>
     ${pr && pr.note ? `<p class="warnb"><b>À vérifier.</b> ${esc(pr.note)}</p>` : ''}
     ${x.relais && !pr && !non ? '<p class="warnb">Ce lien est un site d\'annonces, pas la source officielle. Ouvrez-le, cherchez la page de l\'organisme et mettez son lien dans la fiche.</p>' : ''}
@@ -70,7 +76,7 @@
       ${src.length ? `<details class="card" style="padding:14px 18px;margin-top:16px"><summary style="cursor:pointer;font-weight:700">Sources du robot : ${src.length - nl.length} lues sur ${src.length}</summary><ul class="sm">${src.map(s => `<li>${esc(s.nom)} : ${s.lue ? plural(s.nouveautes, 'nouveauté', 'nouveautés') : '<b>non lue</b> (' + esc(s.raison || '') + ')'}</li>`).join('')}</ul>
         ${ps.length ? `<p class="sm"><b>Pays sans offre d'emploi propre au pays (${ps.length}) :</b> ${ps.map(p => esc(country(p))).join(', ')}.</p>` : ''}</details>` : ''}`;
   }
-  const trouve = e => J.liste.find(x => x.id === e.closest('[data-nv]').dataset.nv);
+  const trouve = e => encore().find(x => x.id === e.closest('[data-nv]').dataset.nv);
   // La fiche n'est dessinée qu'à l'ouverture : la page reste légère
   box.addEventListener('toggle', e => { const d = e.target; if (d.matches && d.matches('.opd') && d.open && !d.dataset.fait) { d.dataset.fait = 1; const c = d.closest('[data-nv]'), x = trouve(d); dessine(c, x); c.querySelector('[data-rub]').onchange = () => dessine(c, x); } }, true);
   box.addEventListener('input', e => { const c = e.target.closest('[data-nv]'); if (c && e.target.closest('[data-fiche]')) marquer(c); });
@@ -106,6 +112,9 @@
     if (!RUBS) await fetch('../espace/rubriques.json', {cache: 'no-cache'}).then(r => r.json()).then(j => { if (!RUBS) RUBS = j; }).catch(() => {});
     await fetch('nouveautes-preparees.json?x=' + Date.now(), {cache: 'no-store'}).then(r => r.ok ? r.json() : null).then(j => { if (j && j.pretes && j.ecarter) G = j; }).catch(() => {});
     const [, r] = await Promise.all([lire(), getKey() ? api() : [0, {}]]); if (r[0] === 200) S = r[1];
+    // Fiches remises depuis l'historique : si le robot ne les a plus dans sa liste, on les relit dans leur mois
+    const V = new Set(Object.entries((S && S.decisions) || {}).filter(([id, d]) => d === 'revoir' && J && !J.liste.some(x => x.id === id)).map(x => x[0])); R0 = [];
+    if (V.size) for (const m of await fetch('historique/index.json', {cache: 'no-store'}).then(r => r.json()).catch(() => [])) { if (R0.length >= V.size) break; R0.push(...(await fetch(`historique/${m}.json`, {cache: 'no-cache'}).then(r => r.json()).catch(() => [])).filter(x => V.has(x.id))); }
     montrer();
   }
   /* « Chercher maintenant » : lance le robot chez GitHub, puis attend sa nouvelle liste (deux à quatre minutes) */

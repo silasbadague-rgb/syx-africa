@@ -3,13 +3,14 @@
 # (« Contenus du site », « À valider »), puis le publie ou l'écarte.
 # Sans IA et gratuit : il ne vérifie pas, ne résume pas et ne traduit pas. Il copie le titre, le lien, la date limite et un court extrait.
 # Il met aussi à jour data/agri-chiffres.json quand la Banque mondiale publie de nouveaux chiffres.
+# Chaque opportunité trouvée reste aussi, pour toujours, dans admin/historique/ (un fichier par mois). Rien n'y est effacé.
 # Pour ajouter une source : une ligne dans MEDIAS, OPPORTUNITES ou EMPLOIS.
 import hashlib, html, json, os, re, sys, time, unicodedata, urllib.parse, urllib.request
 import xml.etree.ElementTree as X
 from datetime import date, datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 
-SORTIE, AGRI = 'admin/nouveautes.json', 'data/agri-chiffres.json'
+SORTIE, AGRI, HISTO = 'admin/nouveautes.json', 'data/agri-chiffres.json', 'admin/historique'
 MAX = {'actualites': 15, 'opportunites': 12, 'emplois': 40}   # nouveautés gardées à chaque passage
 MAX_PAYS = 3          # offres d'emploi par pays et par passage : aucun pays ne prend toute la place
 GARDE = 14            # jours pendant lesquels un élément attend une décision
@@ -250,6 +251,22 @@ def meme(a, b):
     a, b = mots(a), mots(b)
     return min(len(a), len(b)) >= 4 and len(a & b) >= 0.85 * min(len(a), len(b))
 
+def archiver(liste):
+    """Garde chaque opportunité dans le fichier de son mois. Les actualités n'y vont pas."""
+    os.makedirs(HISTO, exist_ok=True)
+    mois = {}
+    for x in liste:
+        if x['genre'] != 'actualite': mois.setdefault(x['trouve_le'][:7], []).append({k: (court(v, 200) if k == 'resume' else v) for k, v in x.items() if v not in ('', [], None) and k not in ('sujet', 'date_iso')})
+    connus = {json.loads(l.rstrip(',\n'))['id'] for f in os.listdir(HISTO) if re.fullmatch(r'20\d\d-\d\d\.json', f) for l in open(f'{HISTO}/{f}', encoding='utf-8') if l.startswith('{')}
+    for m, L in mois.items():
+        f = f'{HISTO}/{m}.json'
+        avant = json.load(open(f, encoding='utf-8')) if os.path.exists(f) else []
+        for x in L:
+            if x['id'] not in connus: connus.add(x['id']); avant.append(x)
+        # une ligne par fiche : le fichier reste facile à relire
+        open(f, 'w', encoding='utf-8').write('[\n' + ',\n'.join(json.dumps(x, ensure_ascii=False) for x in avant) + '\n]\n')
+    json.dump(sorted((f[:7] for f in os.listdir(HISTO) if re.fullmatch(r'20\d\d-\d\d\.json', f)), reverse=True), open(f'{HISTO}/index.json', 'w'))
+
 def chercher():
     try: avant = json.load(open(SORTIE, encoding='utf-8'))
     except FileNotFoundError: avant = {}
@@ -275,6 +292,7 @@ def chercher():
     out = {'passe_le': datetime.now(timezone.utc).isoformat(timespec='seconds'), 'nouveautes': len(prises), 'sources': sources, 'pays_sans_offre': sorted(set(PAYS) - couverts),
         'liste': prises + reste, 'vus': (vus + [x['id'] for x in prises])[-MAX_VUS:]}
     json.dump(out, open(SORTIE, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    archiver(out['liste'])
     print(f"{len(prises)} nouveauté(s), {len(out['liste'])} à valider, {sum(s['lue'] for s in sources)}/{len(sources)} sources lues, {len(out['pays_sans_offre'])} pays sans offre")
 
 SERIES = {'agpib': ('NV.AGR.TOTL.ZS', 1), 'emp': ('SL.AGR.EMPL.ZS', 1), 'rdt': ('AG.YLD.CREL.KG', 0), 'arable': ('AG.LND.ARBL.ZS', 1), 'engrais': ('AG.CON.FERT.ZS', 1), 'rural': ('SP.RUR.TOTL.ZS', 1)}

@@ -1,5 +1,5 @@
 # Le robot des nouveautés, chaque matin et quand le fondateur touche « Chercher maintenant » dans son espace.
-# Il lit des flux et des pages publics et range ses trouvailles dans admin/nouveautes.json. Il ne publie rien.
+# Il lit des flux et des pages publics et range ses trouvailles dans admin/nouveautes.json et admin/historique/. Il ne publie rien.
 # Une fois par jour : dans un dépôt privé, GitHub offre un nombre limité de minutes par mois.
 name: Nouveautés à valider
 
@@ -26,12 +26,12 @@ jobs:
         run: python3 outils/nouveautes.py | tee -a "$GITHUB_STEP_SUMMARY"; exit "${PIPESTATUS[0]}"
       - name: Ranger la liste
         run: |
-          mkdir /tmp/r && cp admin/nouveautes.json data/agri-chiffres.json /tmp/r/
+          mkdir /tmp/r && cp -r admin/nouveautes.json admin/historique data/agri-chiffres.json /tmp/r/
           git config user.name "Robot des nouveautés" && git config user.email "actions@users.noreply.github.com"
           # Repartir de la dernière version à chaque essai, si le site a changé pendant la recherche
           for essai in 1 2 3; do
             git fetch -q --depth 1 origin main && git checkout -qf -B main FETCH_HEAD
-            cp /tmp/r/nouveautes.json admin/ && cp /tmp/r/agri-chiffres.json data/ && git add admin/nouveautes.json data/agri-chiffres.json
+            cp -r /tmp/r/nouveautes.json /tmp/r/historique admin/ && cp /tmp/r/agri-chiffres.json data/ && git add admin/nouveautes.json admin/historique data/agri-chiffres.json
             git diff --cached --quiet && exit 0
             git commit -qm "Nouveautés à valider du $(date -u +%d/%m/%Y)"
             git push -q origin main && exit 0

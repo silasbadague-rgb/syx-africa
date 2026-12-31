@@ -255,6 +255,7 @@ collections:
               - {name: organisme, label: "Organisme", widget: string}
               - {name: type, label: "Type", widget: select, default: stage, options: [{label: "Stage", value: "stage"}, {label: "Programme jeunes diplômés", value: "jeunes"}, {label: "Emploi", value: "emploi"}]}
               - {name: pays, label: "Pays réservés (codes à deux lettres). Vide = toute l'Afrique", widget: list, required: false}
+              - {name: langue_travail, label: "Langue de travail", widget: select, required: false, hint: "La langue demandée dans l'annonce, ou celle de l'annonce. Laissez vide si vous ne savez pas.", options: [{label: "Français", value: "fr"}, {label: "Anglais", value: "en"}, {label: "Français et anglais, les deux sont demandés", value: "deux"}, {label: "Français ou anglais, au choix", value: "choix"}]}
               - {name: conditions_fr, label: "Conditions (français)", widget: text}
               - {name: conditions_en, label: "Conditions (anglais)", widget: text, required: false}
               - {name: date_limite, label: "Date limite (vide si en continu ou inconnue)", widget: datetime, format: YYYY-MM-DD, date_format: YYYY-MM-DD, time_format: false, required: false}
