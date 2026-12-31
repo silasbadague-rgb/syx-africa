@@ -1,6 +1,24 @@
 {
  "liste": [
   {
+   "nom_fr": "Chargé des ressources humaines chez DRC (Tunis)",
+   "nom_en": "HR Officer at DRC (Tunis)",
+   "organisme": "Danish Refugee Council (DRC)",
+   "type": "emploi",
+   "pays": [
+    "TN"
+   ],
+   "langue_travail": "deux",
+   "conditions_fr": "CDI à Tunis, aux conditions du personnel national. Il faut au moins trois ans d'expérience en ressources humaines ou en administration, et parler couramment anglais, arabe et français. Déposez en ligne un CV de quatre pages au plus et une lettre, en anglais.",
+   "conditions_en": "Open-ended contract in Tunis, on national staff terms. You need at least three years' experience in HR or administration and full proficiency in English, Arabic and French. Upload a CV of four pages at most and a cover letter, in English.",
+   "date_limite": "2027-01-01",
+   "en_continu": false,
+   "lien": "https://reliefweb.int/job/4242369/hr-officer",
+   "source": "officielle",
+   "ajoute_le": "2026-12-31",
+   "verifie_le": "2026-12-31"
+  },
+  {
    "nom_fr": "Programme de stages 2027 de la BCEAO",
    "nom_en": "BCEAO 2027 internship programme",
    "organisme": "BCEAO (Banque centrale des États de l'Afrique de l'Ouest)",
