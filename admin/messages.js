@@ -45,6 +45,20 @@ const mosaique = (c, x, y, w, h, t, pal) => { c.save(); c.beginPath(); c.rect(x,
     c.save(); c.translate(x + i * t, y + j * t); c.fillStyle = p[0]; c.fillRect(0, 0, t + 1, t + 1); c.translate(t / 2, t / 2); c.rotate(r * Math.PI / 2); c.translate(-t / 2, -t / 2); c.fillStyle = c.strokeStyle = p[1]; CARREAUX[k](c, t); c.restore(); }
   c.restore(); };
 
+/* Bande de tissu, inspirée du bogolan : des signes simples, tracés au trait, séparés par des filets */
+const SIGNES = [
+  (c, t) => { for (let k = 0; k < 3; k++) { const y = t * (.2 + k * .22); c.beginPath(); for (let i = 0; i <= 4; i++) c.lineTo(t * i / 4, y + (i % 2 ? t * .16 : 0)); c.stroke(); } },
+  (c, t) => { [[.28, .28], [.72, .28], [.28, .72], [.72, .72]].forEach(([x, y]) => { const a = t * .12; c.beginPath(); c.moveTo(x * t - a, y * t - a); c.lineTo(x * t + a, y * t + a); c.moveTo(x * t + a, y * t - a); c.lineTo(x * t - a, y * t + a); c.stroke(); }); },
+  (c, t) => { [.4, .22].forEach(a => { c.beginPath(); c.moveTo(t / 2, t * (.5 - a)); c.lineTo(t * (.5 + a), t / 2); c.lineTo(t / 2, t * (.5 + a)); c.lineTo(t * (.5 - a), t / 2); c.closePath(); c.stroke(); }); c.beginPath(); c.arc(t / 2, t / 2, t * .055, 0, 7); c.fill(); },
+  (c, t) => { for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) { c.beginPath(); c.arc(t * (.22 + i * .28), t * (.22 + j * .28), t * .055, 0, 7); c.fill(); } },
+  (c, t) => { [.2, .4, .6, .8].forEach((x, i) => { c.beginPath(); c.moveTo(t * x, t * (i % 2 ? .3 : .14)); c.lineTo(t * x, t * (i % 2 ? .86 : .7)); c.stroke(); }); }
+];
+const tissu = (c, x, y, long, t, p, debout, d = 0) => { c.save(); c.translate(x, y); if (debout) { c.translate(t, 0); c.rotate(Math.PI / 2); } c.fillStyle = p.tissu; c.fillRect(0, 0, long, t); const n = Math.max(1, Math.round(long / t)), e = long / n;
+  c.strokeStyle = c.fillStyle = p.trait; c.lineWidth = t * .055; c.lineCap = c.lineJoin = 'round';
+  for (let i = 0; i < n; i++) { c.save(); c.translate(i * e + (e - t * .8) / 2, t * .1); SIGNES[(i + d) % 5](c, t * .8); c.restore(); if (i) c.fillRect(i * e - t * .015, t * .06, t * .03, t * .88); }
+  c.restore(); };
+const uni = (c, W, H, p) => { c.fillStyle = p.bg; c.fillRect(0, 0, W, H); };
+
 /* ---- Styles. `tons` : [nom, pastille, couleurs]. `fond` dessine et rend la zone du texte {l, r, t, b}. ---- */
 const N = '#102653', OR = '#DDA52B', CREME = '#FBF7EE';
 const STYLES = {
@@ -81,7 +95,61 @@ const STYLES = {
     fond(c, W, H, u, p, f, im, plein) { c.fillStyle = `rgb(${p.v})`; c.fillRect(0, 0, W, H); couvrir(c, im, 0, 0, W, H, S.cadre / 100, .3);
       /* Le voile suit le texte : plus le message est long, plus il monte */
       const m = (f.long ? 60 : 80) * u, haut = plein == null ? 0 : Math.max(0, plein - 150 * u), g = c.createLinearGradient(0, haut, 0, Math.min(H, haut + 210 * u));
-      c.fillStyle = `rgba(${p.v},.16)`; c.fillRect(0, 0, W, H); g.addColorStop(0, `rgba(${p.v},0)`); g.addColorStop(1, `rgba(${p.v},.86)`); c.fillStyle = g; c.fillRect(0, haut, W, H - haut); return {l: m, r: W - m, t: f.long ? H * .16 : H * .33, b: H - m, bas: true}; }}
+      c.fillStyle = `rgba(${p.v},.16)`; c.fillRect(0, 0, W, H); g.addColorStop(0, `rgba(${p.v},0)`); g.addColorStop(1, `rgba(${p.v},.86)`); c.fillStyle = g; c.fillRect(0, haut, W, H - haut); return {l: m, r: W - m, t: f.long ? H * .16 : H * .33, b: H - m, bas: true}; }},
+  magazine: {nom: 'Magazine', dit: 'Une photo entière, le texte à part', photo: 'fond', tons: [
+      ['Blanc', '#ffffff', {bg: '#ffffff', ink: N, soft: '#56627a', acc: '#c4501f', lb: N, lf: '#ffffff'}],
+      ['Bleu nuit', '#0f2350', {bg: '#0f2350', ink: '#fbf7ee', soft: '#c3cce0', acc: '#e3b04b', lb: '#fbf7ee', lf: '#0f2350'}],
+      ['Or', '#f3bf4c', {bg: '#f3bf4c', ink: N, soft: '#544a33', acc: '#b5411c', lb: N, lf: '#f3bf4c'}]],
+    fond(c, W, H, u, p, f, im) { uni(c, W, H, p); const m = (f.long ? 54 : 74) * u;
+      if (f.long) { const w = W * .4; couvrir(c, im, 0, 0, w, H, S.cadre / 100, .3); return {l: w + m, r: W - m, t: m * .9, b: H - m * .9}; }
+      const h = H * (f.haut ? .38 : .34); couvrir(c, im, 0, 0, W, h, S.cadre / 100, .22); return {l: m, r: W - m, t: h + m * .7, b: H - m * .8}; }},
+  affiche: {nom: 'Affiche', dit: 'Un grand titre et des couleurs franches, pour une annonce', sans: true, tons: [
+      ['Orange', '#f2703a', {bg: '#f2703a', ink: '#0d1f47', soft: '#0d1f47', acc: '#0d1f47', lb: '#0d1f47', lf: '#f2703a', bande: '#0d1f47', bi: '#ffffff', bs: '#c9d3ea', ba: '#f2a03a'}],
+      ['Bleu vif', '#2450c8', {bg: '#2450c8', ink: '#ffffff', soft: '#ffffff', acc: '#ffc845', lb: '#ffffff', lf: '#2450c8', bande: '#ffc845', bi: '#0d1f47', bs: '#3d3a2c', ba: '#0d1f47'}],
+      ['Jaune', '#ffc845', {bg: '#ffc845', ink: '#0d1f47', soft: '#0d1f47', acc: '#0d1f47', lb: '#0d1f47', lf: '#ffc845', bande: '#0f4a39', bi: '#ffffff', bs: '#cfe4da', ba: '#ffc845'}],
+      ['Vert', '#0c7a55', {bg: '#0c7a55', ink: '#ffffff', soft: '#ffffff', acc: '#ffc845', lb: '#ffffff', lf: '#0c7a55', bande: '#ffffff', bi: '#0d3b2c', bs: '#4c665b', ba: '#0c7a55'}]],
+    fond(c, W, H, u, p, f) { uni(c, W, H, p); const m = (f.long ? 54 : 76) * u; return {l: m, r: W - m, t: m, b: H - m * .7, sans: true, W, H}; }},
+  cadre: {nom: 'Cadre', dit: 'Centré dans un cadre fin, comme une invitation', tons: [
+      ['Émeraude', '#0d3f38', {bg: '#0d3f38', ink: '#f8f3e6', soft: '#bcd3cb', acc: '#d9b15a', lb: '#f8f3e6', lf: '#0d3f38'}],
+      ['Blanc', '#ffffff', {bg: '#ffffff', ink: N, soft: '#56627a', acc: '#b98a1e', lb: N, lf: '#ffffff'}],
+      ['Noir', '#17181b', {bg: '#17181b', ink: '#f5f1e8', soft: '#bdbab2', acc: '#d9b15a', lb: '#f5f1e8', lf: '#17181b'}],
+      ['Bleu nuit', '#0f2350', {bg: '#0f2350', ink: '#fbf7ee', soft: '#c3cce0', acc: '#e3b04b', lb: '#fbf7ee', lf: '#0f2350'}]],
+    fond(c, W, H, u, p, f) { uni(c, W, H, p); c.strokeStyle = p.acc;
+      const trace = (a, k, e) => { c.lineWidth = e; c.beginPath(); [[a + k, a], [W - a - k, a], [W - a - k, a + k], [W - a, a + k], [W - a, H - a - k], [W - a - k, H - a - k], [W - a - k, H - a], [a + k, H - a], [a + k, H - a - k], [a, H - a - k], [a, a + k], [a + k, a + k]].forEach(([x, y]) => c.lineTo(x, y)); c.closePath(); c.stroke(); };
+      const a = (f.long ? 26 : 40) * u; trace(a, 30 * u, 3.5 * u); trace(a + 13 * u, 30 * u, 1.3 * u);
+      const mx = (f.long ? 120 : 112) * u, my = (f.long ? 68 : 96) * u; return {l: mx, r: W - mx, t: my, b: H - my * .95, centre: true}; }},
+  citation: {nom: 'Citation', dit: 'De grands guillemets en fond, pour une phrase forte', guillemets: true, tons: [
+      ['Lilas', '#e3daf6', {bg: '#e3daf6', x: '#d3c5ef', ink: '#2c1c55', soft: '#5c4d84', acc: '#7a4fc9', lb: '#2c1c55', lf: '#e3daf6'}],
+      ['Canard', '#0d4b57', {bg: '#0d4b57', x: '#155b68', ink: '#f6f4ec', soft: '#bbd6da', acc: '#f0b45a', lb: '#f6f4ec', lf: '#0d4b57'}],
+      ['Brique', '#8c2f1f', {bg: '#8c2f1f', x: '#9c3b29', ink: '#fff5ec', soft: '#f0cfc2', acc: '#f3bf4c', lb: '#fff5ec', lf: '#8c2f1f'}]],
+    fond(c, W, H, u, p, f) { uni(c, W, H, p); const h = (f.long ? .72 : .5) * Math.min(W, H), l = h * .62, y = -h * .06; c.fillStyle = p.x;
+      [W - l * 1.62, W - l * .86].forEach(x => { c.beginPath(); [[x + l * .62, y], [x + l, y], [x + l * .38, y + h / 2], [x + l, y + h], [x + l * .62, y + h], [x, y + h / 2]].forEach(q => c.lineTo(...q)); c.closePath(); c.fill(); });
+      const m = (f.long ? 60 : 88) * u; return {l: m, r: W - m, t: m, b: H - m}; }},
+  bogolan: {nom: 'Bogolan', dit: 'Une bande inspirée du tissu bogolan', tons: [
+      ['Brun', '#2a1b14', {bg: '#f4ead8', tissu: '#2a1b14', trait: '#f4ead8', ink: '#2a1b14', soft: '#6b5546', acc: '#a8501f', lb: '#2a1b14', lf: '#f4ead8'}],
+      ['Nuit', '#1b1613', {bg: '#1b1613', tissu: '#a8501f', trait: '#f6e6cf', ink: '#f6ecdc', soft: '#cdbba5', acc: '#d98a4b', lb: '#f6ecdc', lf: '#1b1613'}],
+      ['Indigo', '#22306b', {bg: '#22306b', tissu: '#f1ead9', trait: '#22306b', ink: '#ffffff', soft: '#cdd5f0', acc: '#e9b44c', lb: '#ffffff', lf: '#22306b'}]],
+    fond(c, W, H, u, p, f) { uni(c, W, H, p); const m = (f.long ? 54 : 74) * u;
+      if (f.haut) { const t = 104 * u; tissu(c, 0, 0, W, t, p); tissu(c, 0, H - t, W, t, p, false, 2); return {l: m, r: W - m, t: t + m * .75, b: H - t - m * .6}; }
+      const t = 128 * u; tissu(c, 0, 0, H, t, p, true); return {l: t + m * .85, r: W - m * .85, t: m, b: H - m * .9}; }},
+  soleil: {nom: 'Soleil', dit: 'Un lever de soleil, pour des vœux ou un nouveau départ', tons: [
+      ['Aube', '#ffd9bd', {bg: '#ffe1ca', bg2: '#ffc79f', sol: '#ee6a35', c1: '#e79a6c', c2: '#b9573a', c3: '#5e2439', ink: '#4a1a30', soft: '#7a4550', acc: '#c9481c', lb: '#4a1a30', lf: '#ffe1ca'}],
+      ['Matin', '#cfe6f5', {bg: '#e4f1fa', bg2: '#bfdff2', sol: '#ffc23d', c1: '#8cc0b4', c2: '#3f8f7c', c3: '#155445', ink: '#0f3550', soft: '#42617a', acc: '#d98a10', lb: '#0f3550', lf: '#e4f1fa'}],
+      ['Nuit', '#151f4d', {bg: '#101a42', bg2: '#2b3a7c', sol: '#f7ecc9', c1: '#33448a', c2: '#1f2c66', c3: '#0b1230', ink: '#ffffff', soft: '#ccd5f2', acc: '#f0c04c', lb: '#ffffff', lf: '#101a42'}]],
+    fond(c, W, H, u, p, f) { const g = c.createLinearGradient(0, 0, 0, H * .85); g.addColorStop(0, p.bg); g.addColorStop(1, p.bg2); c.fillStyle = g; c.fillRect(0, 0, W, H);
+      const h = (f.long ? 118 : f.haut ? 250 : 190) * u, y = H - h, m = (f.long ? 60 : 84) * u; c.fillStyle = p.sol; c.beginPath(); c.arc(W * .8, y + h * .34, h * (f.long ? .72 : .5), 0, 7); c.fill();
+      [[p.c1, .3, .16, .4], [p.c2, .52, .14, 2.3], [p.c3, .76, .1, 4.4]].forEach(([col, b, a, d]) => { c.fillStyle = col; c.beginPath(); c.moveTo(0, H); for (let i = 0; i <= 60; i++) c.lineTo(W * i / 60, y + h * (b + a * Math.sin(i / 60 * 5.2 + d))); c.lineTo(W, H); c.closePath(); c.fill(); });
+      return {l: m, r: W - m, t: m * .9, b: y + h * .06}; }},
+  fete: {nom: 'Fête', dit: 'Des confettis autour du message, pour féliciter ou célébrer', tons: [
+      ['Bleu nuit', '#0f2350', {bg: '#0f2350', ink: '#ffffff', soft: '#c3cce0', acc: '#f0b432', lb: '#ffffff', lf: '#0f2350', pal: ['#f0b432', '#ee6a35', '#ffc9b0', '#5b8def', '#ffffff']}],
+      ['Blanc', '#ffffff', {bg: '#ffffff', ink: N, soft: '#56627a', acc: '#d9532c', lb: N, lf: '#ffffff', pal: ['#f0b432', '#d9532c', '#2f5fc4', '#17704f', N]}],
+      ['Prune', '#4b1c4a', {bg: '#4b1c4a', ink: '#fff6ee', soft: '#e3c6dd', acc: '#f3bf4c', lb: '#fff6ee', lf: '#4b1c4a', pal: ['#f3bf4c', '#f08a6b', '#e8b7dc', '#ffffff', '#9c5bd0']}]],
+    fond(c, W, H, u, p, f) { uni(c, W, H, p); const m = (f.long ? 92 : 124) * u, z = {l: m, r: W - m, t: m, b: H - m, centre: true}; let g = 7; const h = () => (g = (g * 16807) % 2147483647) / 2147483647, pas = 62 * u;
+      for (let y = pas * .3; y < H + pas; y += pas) for (let x = pas * .3; x < W + pas; x += pas) { const a = x + (h() - .5) * pas * .7, b = y + (h() - .5) * pas * .7, t = (11 + h() * 13) * u, col = p.pal[Math.floor(h() * 5)], q = Math.floor(h() * 5), rot = h() * 6.3, saute = h() < .22, j = 34 * u;
+        if (saute || (a > z.l - j && a < z.r + j && b > z.t - j && b < z.b + j)) continue; c.save(); c.translate(a, b); c.rotate(rot); c.fillStyle = c.strokeStyle = col; c.lineWidth = 5 * u; c.lineCap = 'round'; c.beginPath();
+        if (q === 0) { c.arc(0, 0, t * .55, 0, 7); c.fill(); } else if (q === 1) { c.fillRect(-t, -t * .32, t * 2, t * .64); } else if (q === 2) { c.moveTo(0, -t); c.lineTo(t * .9, t * .7); c.lineTo(-t * .9, t * .7); c.fill(); } else if (q === 3) { c.arc(0, 0, t * .7, 0, Math.PI * 1.2); c.stroke(); } else { c.moveTo(-t * .7, 0); c.lineTo(t * .7, 0); c.moveTo(0, -t * .7); c.lineTo(0, t * .7); c.stroke(); }
+        c.restore(); }
+      return z; }}
 };
 const FONDS = [['hero-afrique', 'Horizon'], ['groupe-ordinateur', 'Équipe'], ['campus', 'Campus'], ['forum-emploi', 'Rencontre'], ['etudier', 'Étude'], ['agriculture', 'Agriculture']];
 
@@ -90,37 +158,45 @@ const para = (c, t, l) => { const w = wrap(c, t, l); return w.length > 1 && c.me
 /* ---- Composition : cherche la plus grande taille de texte qui tient ---- */
 function composer(c, z, u, m, p, f, rond) {
   const large = z.r - z.l, piedH = 30 * u, sigH = m.nom || m.role ? (rond ? 104 : 84) * u : 0;
-  const dispo = z.b - z.t - piedH - 34 * u - (sigH ? sigH + 40 * u : 0), corps = m.texte ? typo(m.texte.replace(/\n{2,}/g, '\u0001')).split('\u0001').map(b => b.split('\n').map(typo).filter(Boolean)).filter(b => b.length) : [];
-  const court = m.texte.length < 130, max = (m.texte ? (court ? 78 : 58) : 40) * u * (f.long ? .8 : 1);
+  const PT = z.sans ? `800 {}px ${SANS}` : `500 {}px ${SERIF}`, PX = z.sans ? `500 {}px ${SANS}` : `400 {}px ${SERIF}`, F = (P, t) => P.replace('{}', t);
+  const dispo = z.b - z.t - (z.sans ? 44 * u : 0) - piedH - 34 * u - (sigH ? sigH + 40 * u : 0), corps = m.texte ? typo(m.texte.replace(/\n{2,}/g, '\u0001')).split('\u0001').map(b => b.split('\n').map(typo).filter(Boolean)).filter(b => b.length) : [];
+  const court = m.texte.length < 130, max = (m.texte ? (court ? 78 : 58) : 40) * u * (f.long ? .8 : 1) * (z.sans ? .82 : 1);
   let k;
   for (let s = max; ; s -= u) {
-    const ts = Math.min(s * (court ? 1.45 : 2.1), 128 * u * (f.long ? .72 : 1), large * .17), lh = s * 1.36, sp = s * .72; let h = 0;
-    c.font = `500 ${ts}px ${SERIF}`; const T = m.titre ? balanced(c, typo(m.titre), large) : [], trop = T.some(l => c.measureText(l).width > large); if (T.length) h += T.length * ts * 1.04 + s * .9;
-    c.font = `400 ${s}px ${SERIF}`; const B = corps.map(b => b.flatMap(l => court ? balanced(c, l, large) : para(c, l, large))); B.forEach((b, i) => { h += b.length * lh + (i ? sp : 0); });
+    const ts = Math.min(s * (court ? 1.45 : 2.1) * (z.sans ? 1.4 : 1), 128 * u * (f.long ? .72 : 1), large * .17), lh = s * 1.36, sp = s * .72; let h = 0;
+    c.font = F(PT, ts); const T = m.titre ? balanced(c, typo(m.titre), large) : [], trop = T.some(l => c.measureText(l).width > large); if (T.length) h += T.length * ts * 1.04 + s * .9;
+    c.font = F(PX, s); const B = corps.map(b => b.flatMap(l => court || z.centre ? balanced(c, l, large) : para(c, l, large))); B.forEach((b, i) => { h += b.length * lh + (i ? sp : 0); });
     const mot = B.flat().some(l => c.measureText(l).width > large * 1.01);
     k = {s, ts, lh, sp, T, B, h}; if ((h <= dispo && !trop && !mot) || s <= 13 * u) break;
   }
-  k.tient = k.h <= dispo + u; k.dispo = dispo; k.sigH = sigH; k.piedH = piedH; k.haut = z.bas ? z.b - piedH - 34 * u - (sigH ? sigH + 40 * u : 0) - k.h : z.t + Math.max(0, (dispo - k.h) * .42); return k;
+  k.tient = k.h <= dispo + u; k.dispo = dispo; k.sigH = sigH; k.piedH = piedH; k.pt = F(PT, k.ts); k.px = F(PX, k.s); k.haut = z.bas ? z.b - piedH - 34 * u - (sigH ? sigH + 40 * u : 0) - k.h : z.t + Math.max(0, (dispo - k.h) * .42); return k;
 }
 function ecrire(c, z, u, m, p, k, rond, page) {
-  c.textBaseline = 'alphabetic'; c.textAlign = 'left'; let y = k.haut;
-  c.fillStyle = p.ink; c.font = `500 ${k.ts}px ${SERIF}`; k.T.forEach(l => { y += k.ts * 1.04; c.fillText(l, z.l - k.ts * .02, y - k.ts * .22); }); if (k.T.length) y += k.s * .9;
-  c.font = `400 ${k.s}px ${SERIF}`; k.B.forEach((b, i) => { if (i) y += k.sp; b.forEach(l => { y += k.lh; c.fillText(l, z.l, y - k.lh * .3); }); });
-  if (k.sigH) { const libre = z.b - k.piedH - 34 * u - k.sigH; let sy = Math.min(libre, y + 40 * u), x = z.l;
-    if (rond === 'icone') { const d = 92 * u; drawLogo(c, x, sy, d, p.lb, p.lf); x += d + 20 * u; sy += 6 * u; }
-    else if (rond) { const d = 100 * u; c.save(); c.beginPath(); c.arc(x + d / 2, sy + d / 2, d / 2, 0, 7); c.clip(); couvrir(c, rond, x, sy, d, d, .5, .3); c.restore(); c.strokeStyle = p.acc; c.lineWidth = 3 * u; c.beginPath(); c.arc(x + d / 2, sy + d / 2, d / 2, 0, 7); c.stroke(); x += d + 22 * u; sy += 10 * u; }
-    else { c.fillStyle = p.acc; c.fillRect(x, sy, 64 * u, 4 * u); sy += 6 * u; }
-    const lg = z.r - x, ajuste = (t, poids, px) => { do { c.font = `${poids} ${px}px ${SANS}`; px -= .5 * u; } while (c.measureText(t).width > lg && px > 10 * u); };
-    c.fillStyle = p.ink; ajuste(m.nom, 700, 30 * u); c.fillText(m.nom, x, sy + 36 * u); c.fillStyle = p.soft; ajuste(m.role, 500, 23 * u); c.fillText(m.role, x, sy + 68 * u); }
+  const mi = (z.l + z.r) / 2, cen = z.centre, X = cen ? mi : z.l, cote = () => { c.textAlign = cen ? 'center' : 'left'; };
+  c.textBaseline = 'alphabetic'; cote(); let y = k.haut;
+  c.fillStyle = p.ink; c.font = k.pt; k.T.forEach(l => { y += k.ts * 1.04; c.fillText(l, X - (cen ? 0 : k.ts * .02), y - k.ts * .22); }); if (k.T.length) y += k.s * .9;
+  c.font = k.px; k.B.forEach((b, i) => { if (i) y += k.sp; b.forEach(l => { y += k.lh; c.fillText(l, X, y - k.lh * .3); }); });
+  const libre = z.b - k.piedH - 34 * u - k.sigH; let q = p;
+  if (z.sans) { c.fillStyle = p.bande; c.fillRect(0, libre - 36 * u, z.W, z.H); q = {...p, ink: p.bi, soft: p.bs, acc: p.ba, lb: p.bi, lf: p.bande}; }
+  if (k.sigH) { let sy = z.sans ? libre : Math.min(libre, y + 40 * u), x = z.l; const d = rond === 'icone' ? 92 * u : 100 * u, dec = rond ? d + (rond === 'icone' ? 20 : 22) * u : 0, lg = z.r - z.l - dec;
+    const ajuste = (t, poids, px) => { do { c.font = `${poids} ${px}px ${SANS}`; px -= .5 * u; } while (c.measureText(t).width > lg && px > 10 * u); return c.measureText(t).width; };
+    if (cen && rond) x = mi - (dec + Math.max(ajuste(m.nom, 700, 30 * u), ajuste(m.role, 500, 23 * u))) / 2;
+    if (rond === 'icone') { drawLogo(c, x, sy, d, q.lb, q.lf); x += dec; sy += 6 * u; }
+    else if (rond) { c.save(); c.beginPath(); c.arc(x + d / 2, sy + d / 2, d / 2, 0, 7); c.clip(); couvrir(c, rond, x, sy, d, d, .5, .3); c.restore(); c.strokeStyle = q.acc; c.lineWidth = 3 * u; c.beginPath(); c.arc(x + d / 2, sy + d / 2, d / 2, 0, 7); c.stroke(); x += dec; sy += 10 * u; }
+    else { c.fillStyle = q.acc; c.fillRect(cen ? mi - 32 * u : x, sy, 64 * u, 4 * u); sy += 6 * u; if (cen) x = mi; }
+    c.textAlign = cen && !rond ? 'center' : 'left';
+    c.fillStyle = q.ink; ajuste(m.nom, 700, 30 * u); c.fillText(m.nom, x, sy + 36 * u); c.fillStyle = q.soft; ajuste(m.role, 500, 23 * u); c.fillText(m.role, x, sy + 68 * u); }
   /* En haut, le logo comme un en-tête de lettre ; en bas, l'adresse */
-  if (z.logo != null) { const d = 58 * u; c.font = `800 ${25 * u}px ${SANS}`; const lx = z.bas ? z.r - d - 14 * u - c.measureText('SYX Africa').width : z.l; /* sur une photo, à droite : les visages sont à gauche */ drawLogo(c, lx, z.logo, d, p.lb, p.lf); c.fillStyle = p.ink; c.fillText('SYX Africa', lx + d + 14 * u, z.logo + d / 2 + 9 * u); }
-  c.fillStyle = p.soft; c.font = `600 ${21 * u}px ${SANS}`; c.fillText(m.url, z.l, z.b - 6 * u);
-  if (page) { c.textAlign = 'right'; c.fillText(page, z.r, z.b - 6 * u); c.textAlign = 'left'; }
+  if (z.logo != null) { const d = 58 * u; c.font = `800 ${25 * u}px ${SANS}`; const w = d + 14 * u + c.measureText('SYX Africa').width, lx = cen ? mi - w / 2 : z.bas ? z.r - w : z.l; /* sur une photo, à droite : les visages sont à gauche */
+    drawLogo(c, lx, z.logo, d, p.lb, p.lf); c.textAlign = 'left'; c.fillStyle = p.ink; c.fillText('SYX Africa', lx + d + 14 * u, z.logo + d / 2 + 9 * u); }
+  cote(); c.fillStyle = q.soft; c.font = `600 ${21 * u}px ${SANS}`; c.fillText(cen && page ? `${m.url}   ${page}` : m.url, X, z.b - 6 * u);
+  if (page && !cen) { c.textAlign = 'right'; c.fillText(page, z.r, z.b - 6 * u); } c.textAlign = 'left';
 }
 async function dessiner(cv, o, scale = 1, encore = () => true) {
   const [W, H] = FMTS[o.fmt], st = STYLES[o.style], p = (st.tons[o.ton] || st.tons[0])[2], u = Math.sqrt(W * H) / 1080 * (H / W > 1.5 ? .86 : 1), f = {long: W / H > 1.4, haut: H / W > 1.1};
   await pret; const im = st.photo ? await charger(st.photo === 'moi' ? o.moi : o.fond) : null, rond = o.signe === 'icone' ? 'icone' : o.signe === 'photo' && !st.sansRond ? await charger(o.moi) : null; if (!encore()) return null;
   cv.width = Math.round(W * scale); cv.height = Math.round(H * scale); const c = cv.getContext('2d'); c.scale(scale, scale); c.imageSmoothingQuality = 'high';
+  if (st.guillemets) o = {...o, texte: o.texte.replace(/^\s*«\s*([^»]*?)\s*»/, '$1')}; // les guillemets sont déjà dans le fond
   let z = st.fond(c, W, H, u, p, f, im);
   /* Pas de logo en haut quand l'icône est déjà près du nom. Sur un statut, WhatsApp couvre le haut de l'image : le logo descend */
   if (rond !== 'icone' || !(o.nom || o.role)) { z.logo = Math.max(z.bas ? z.l : z.t, H / W > 1.5 ? H * .11 : 0); z.t = Math.max(z.t, z.logo + 84 * u); }
@@ -226,14 +302,14 @@ box.addEventListener('input', e => { const k = {'mg-ti': 'titre', 'mg-tx': 'text
 const css = document.createElement('style'); css.textContent = `
 #msg-box [hidden]{display:none!important}
 /* L'image, les pages et les styles restent ensemble à l'écran : l'image ne passe plus par-dessus les styles */
-.mg-g{position:sticky;top:20px}.mg-g .qx-prev{position:static}.mg-g .qx-prev canvas{max-height:max(260px,calc(100vh - 270px))}
+.mg-g{position:sticky;top:20px}.mg-g .qx-prev{position:static}.mg-g .qx-prev canvas{max-height:max(260px,calc(100vh - 350px))}
 @media(max-width:980px){.mg-g{position:static}.mg-g .qx-prev canvas{max-height:72vh}}
-.mg-st{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:14px}.mg-st button{border:0;background:none;padding:0;cursor:pointer;font:600 13px system-ui,sans-serif;color:var(--ink);display:grid;gap:6px;justify-items:center}.mg-st canvas{width:100%;height:auto;display:block;border-radius:8px;outline:1px solid var(--rule);outline-offset:0}.mg-st .on canvas{outline:3px solid var(--gold);outline-offset:2px}
+.mg-st{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:9px;margin-top:12px}.mg-st button{border:0;background:none;padding:0;cursor:pointer;font:600 12px system-ui,sans-serif;color:var(--ink);display:grid;gap:4px;align-content:start;justify-items:center}.mg-st canvas{width:100%;height:auto;display:block;border-radius:8px;outline:1px solid var(--rule);outline-offset:0}.mg-st .on canvas{outline:3px solid var(--gold);outline-offset:2px}
 .mg-ty{display:flex;flex-wrap:wrap;gap:7px}.mg-ty button{font:600 13.5px system-ui,sans-serif;padding:8px 13px;border-radius:999px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer}.mg-ty .on{background:var(--navy);border-color:var(--navy);color:#fff}html.dark .mg-ty .on{background:var(--gold);border-color:var(--gold);color:#102653}
 #msg-box textarea{width:100%;font:inherit;font-size:15px;line-height:1.5;padding:10px 12px;border-radius:10px;border:1px solid var(--rule);background:var(--card);color:var(--ink);resize:vertical}
 .mg-si{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mg-im{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.mg-im button{padding:0;border:0;border-radius:8px;overflow:hidden;cursor:pointer;aspect-ratio:4/3;background:var(--tint);color:var(--ink);font:600 12.5px system-ui,sans-serif}.mg-im img{width:100%;height:100%;object-fit:cover;display:block}.mg-im .on{outline:3px solid var(--gold);outline-offset:1px}
 .mg-cd{display:flex;gap:10px;align-items:center;font-size:13.5px;margin-top:10px}.mg-cd input{flex:1}
-@media(max-width:560px){.mg-si{grid-template-columns:1fr}.mg-st{gap:6px}.mg-st button{font-size:12px}}`; document.head.appendChild(css);
+@media(max-width:560px){.mg-si{grid-template-columns:1fr}.mg-st{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}}`; document.head.appendChild(css);
 window.SYXMessages = {dessiner, options}; // essais
 let monte = false; new IntersectionObserver(E => { if (!monte && E.some(e => e.isIntersecting)) { monte = true; monter(); } }).observe(document.querySelector('#messages-img'));
 })();
