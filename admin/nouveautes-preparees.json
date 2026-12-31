@@ -1,0 +1,520 @@
+{
+ "_note": "Fiches préparées à l'avance pour admin/nouveautes.js. Rien n'est publié sans le bouton du fondateur. Le robot ne modifie pas ce fichier.",
+ "prepare_le": "2026-12-31",
+ "pretes": {
+  "b7c0bbaf20be": {
+   "rubrique": "offres",
+   "fiche": {
+    "nom_fr": "Stage en formation et développement chez One Acre Fund",
+    "nom_en": "Learning and Development internship at One Acre Fund",
+    "organisme": "One Acre Fund (Kigali et Nairobi)",
+    "type": "stage",
+    "pays": "RW, KE",
+    "conditions_fr": "Stage rémunéré pour citoyens ou résidents permanents du Rwanda et du Kenya. Il faut une licence, au moins un an d'expérience en animation de formation ou équivalent, des bases en analyse de données et savoir tenir un tableau Excel ou Google Sheets. Les candidatures sont étudiées au fil de l'eau : postulez tôt.",
+    "conditions_en": "Paid internship for citizens or permanent residents of Rwanda and Kenya. You need a bachelor's degree, at least one year's experience in training facilitation or similar, basic data analysis and the ability to keep Excel or Google Sheets trackers. Applications are reviewed as they arrive, so apply early.",
+    "date_limite": "2027-03-01",
+    "en_continu": false,
+    "lien": "https://reliefweb.int/job/4242451/learning-and-development-intern",
+    "source": "officielle",
+    "ajoute_le": "2026-12-31",
+    "verifie_le": "2026-12-31"
+   }
+  },
+  "98499da67ab6": {
+   "rubrique": "offres",
+   "fiche": {
+    "nom_fr": "Chargé de recherche débutant chez Consilient (Hargeisa)",
+    "nom_en": "Entry-level Research Officer at Consilient (Hargeisa)",
+    "organisme": "Consilient",
+    "type": "emploi",
+    "pays": "",
+    "conditions_fr": "Poste pour débutants, à plein temps à Hargeisa (Somaliland). Il faut une licence, une première expérience de recherche en sciences sociales, savoir utiliser Stata ou R et parler couramment anglais. Le français est un atout. Le personnel international est logé, assuré et son voyage est payé.",
+    "conditions_en": "Entry-level, full-time post in Hargeisa (Somaliland). You need a bachelor's degree, some social science research experience, working knowledge of Stata or R and fluent English. French is an asset. International staff get housing, health insurance and paid travel.",
+    "date_limite": "2027-01-18",
+    "en_continu": false,
+    "lien": "https://reliefweb.int/job/4243637/research-officer",
+    "source": "officielle",
+    "ajoute_le": "2026-12-31",
+    "verifie_le": "2026-12-31"
+   },
+   "note": "Le poste est dans une zone sensible, sans la famille. Je n'ai rien réservé à un pays, car l'annonce accueille du personnel international."
+  },
+  "0a104f84d186": {
+   "rubrique": "offres",
+   "fiche": {
+    "nom_fr": "Spécialiste des données chez Corus International (Bujumbura)",
+    "nom_en": "Data Specialist at Corus International (Bujumbura)",
+    "organisme": "Corus International",
+    "type": "emploi",
+    "pays": "BI",
+    "conditions_fr": "Gestion de la base des bénéficiaires d'un projet pour les jeunes réfugiés et leurs communautés d'accueil. Il faut au moins trois ans d'expérience en bases de données, qualité et protection des données, le français et l'anglais. Le recrutement dépend de l'attribution du projet, prévu à partir de mai 2027.",
+    "conditions_en": "Manage the beneficiary database of a project for young refugees and host communities. You need at least three years' experience in databases, data quality and data protection, plus French and English. Hiring depends on the project being awarded, with a start planned in May 2027.",
+    "date_limite": "2027-03-22",
+    "en_continu": false,
+    "lien": "https://reliefweb.int/job/4244130/data-specialist",
+    "source": "officielle",
+    "ajoute_le": "2026-12-31",
+    "verifie_le": "2026-12-31"
+   }
+  },
+  "fd2ecfd2e490": {
+   "rubrique": "offres",
+   "fiche": {
+    "nom_fr": "Volontaire sécurité chez Acted (Bangui), 6 mois",
+    "nom_en": "Security volunteer at Acted (Bangui), 6 months",
+    "organisme": "Acted",
+    "type": "stage",
+    "pays": "",
+    "conditions_fr": "Mission de six mois à plein temps pour étudiants ou diplômés de niveau bac+4 ou bac+5 (relations internationales, sciences politiques, commerce ou similaire), avec un excellent anglais. La convention de stage n'est pas obligatoire. Acted verse une indemnité de 300 dollars et prend en charge logement, nourriture, assurance, visa et voyage.",
+    "conditions_en": "Six-month full-time assignment for students or graduates with four or five years of higher education (international relations, political science, business or similar) and excellent English. An internship agreement is not required. Acted pays a 300-dollar living allowance and covers housing, food, insurance, visa and travel.",
+    "date_limite": "2027-01-23",
+    "en_continu": false,
+    "lien": "https://reliefweb.int/job/4244262/republique-centrafricaine-volontaire-securite-pays-bangui",
+    "source": "officielle",
+    "ajoute_le": "2026-12-31",
+    "verifie_le": "2026-12-31"
+   },
+   "note": "L'annonce ne précise pas si les 300 dollars sont versés chaque mois. La mission est liée à la sécurité, en Centrafrique."
+  },
+  "322265ae76b1": {
+   "rubrique": "offres",
+   "fiche": {
+    "nom_fr": "Juriste conformité chez One Acre Fund (Kigali)",
+    "nom_en": "Legal and Compliance Associate at One Acre Fund (Kigali)",
+    "organisme": "One Acre Fund (Tubura)",
+    "type": "emploi",
+    "pays": "RW",
+    "conditions_fr": "Poste réservé aux citoyens ou résidents permanents du Rwanda. Il faut une licence en droit, un diplôme de pratique juridique (ILPD ou équivalent), trois à cinq ans d'expérience et parler couramment anglais et kinyarwanda. Les candidatures sont étudiées au fil de l'eau.",
+    "conditions_en": "Open only to citizens or permanent residents of Rwanda. You need an LLB, a Diploma in Legal Practice (ILPD or equivalent), three to five years' experience and fluent English and Kinyarwanda. Applications are reviewed as they arrive.",
+    "date_limite": "2027-02-10",
+    "en_continu": false,
+    "lien": "https://reliefweb.int/job/4242457/rwanda-legal-and-compliance-associate",
+    "source": "officielle",
+    "ajoute_le": "2026-12-31",
+    "verifie_le": "2026-12-31"
+   }
+  },
+  "77828ebe4f5a": {
+   "rubrique": "offres",
+   "fiche": {
+    "nom_fr": "Technicien support informatique junior (Brazzaville)",
+    "nom_en": "Junior IT Support (Brazzaville)",
+    "organisme": "Puma International Congo S.A.",
+    "type": "emploi",
+    "pays": "CG",
+    "conditions_fr": "CDI ouvert aux jeunes diplômés de niveau bac+2 ou bac+3 en informatique, réseaux ou systèmes d'information. Une première expérience est appréciée, stage ou alternance compris. Joignez CV, lettre de motivation et récépissé ACPE. La candidature se fait avec un compte ACPE.",
+    "conditions_en": "Permanent contract for young graduates with two or three years of higher education in IT, networks or information systems. Some experience is welcome, including an internship. Attach CV, cover letter and ACPE receipt. Apply with an ACPE account.",
+    "date_limite": "2027-01-14",
+    "en_continu": false,
+    "lien": "https://www.acpe.cg/details-offre-emplois/5114",
+    "source": "officielle",
+    "ajoute_le": "2026-12-31",
+    "verifie_le": "2026-12-31"
+   }
+  },
+  "cf96a083ac34": {
+   "rubrique": "offres",
+   "fiche": {
+    "nom_fr": "Assistant support commercial (Brazzaville)",
+    "nom_en": "Business Support Assistant (Brazzaville)",
+    "organisme": "Puma International Congo S.A.",
+    "type": "emploi",
+    "pays": "CG",
+    "conditions_fr": "CDD pour un bac+3 en gestion, commerce ou administration, avec deux à trois ans d'expérience en administration des ventes et une bonne maîtrise d'Excel. Joignez CV, lettre de motivation et récépissé ACPE. La candidature se fait avec un compte ACPE.",
+    "conditions_en": "Fixed-term contract for a three-year degree in management, business or administration, with two to three years in sales administration and good Excel skills. Attach CV, cover letter and ACPE receipt. Apply with an ACPE account.",
+    "date_limite": "2027-01-14",
+    "en_continu": false,
+    "lien": "https://www.acpe.cg/details-offre-emplois/5117",
+    "source": "officielle",
+    "ajoute_le": "2026-12-31",
+    "verifie_le": "2026-12-31"
+   }
+  },
+  "a8500048be5a": {
+   "rubrique": "offres",
+   "fiche": {
+    "nom_fr": "18 agents de contrôle des conteneurs au port (Pointe-Noire)",
+    "nom_en": "18 gate agents for container control (Pointe-Noire)",
+    "organisme": "Kouilou Assistance Conseils Congo (KAC)",
+    "type": "emploi",
+    "pays": "CG",
+    "conditions_fr": "CDD, 18 postes. Il faut un bac+2 en transport, logistique ou commerce international et une expérience des opérations maritimes ou de conteneurs. L'anglais est un atout. Joignez CV, lettre, diplôme et certificat de travail. La candidature se fait avec un compte ACPE.",
+    "conditions_en": "Fixed-term contracts, 18 posts. You need two years of higher education in transport, logistics or international trade and experience of maritime or container operations. English is an asset. Attach CV, letter, diploma and work certificate. Apply with an ACPE account.",
+    "date_limite": "2027-01-12",
+    "en_continu": false,
+    "lien": "https://www.acpe.cg/details-offre-emplois/5118",
+    "source": "officielle",
+    "ajoute_le": "2026-12-31",
+    "verifie_le": "2026-12-31"
+   }
+  },
+  "c8e530b43d5a": {
+   "rubrique": "offres",
+   "fiche": {
+    "nom_fr": "9 agents de suivi des conteneurs (Pointe-Noire)",
+    "nom_en": "9 dispatch agents for containers (Pointe-Noire)",
+    "organisme": "Kouilou Assistance Conseils Congo (KAC)",
+    "type": "emploi",
+    "pays": "CG",
+    "conditions_fr": "CDD, 9 postes. Il faut un bac+2 en transport, logistique ou commerce international et une expérience des opérations portuaires. L'anglais est un atout. Joignez CV, lettre, diplôme et certificat de travail. La candidature se fait avec un compte ACPE.",
+    "conditions_en": "Fixed-term contracts, 9 posts. You need two years of higher education in transport, logistics or international trade and experience of port operations. English is an asset. Attach CV, letter, diploma and work certificate. Apply with an ACPE account.",
+    "date_limite": "",
+    "en_continu": false,
+    "lien": "https://www.acpe.cg/details-offre-emplois/5115",
+    "source": "officielle",
+    "ajoute_le": "2026-12-31",
+    "verifie_le": "2026-12-31"
+   },
+   "note": "La page officielle affiche le 5 décembre 2027 comme date limite. C'est sans doute une erreur : l'offre voisine de la même entreprise ferme le 12 janvier 2027. J'ai laissé la date vide."
+  },
+  "1e84c99ca336": {
+   "rubrique": "offres",
+   "fiche": {
+    "nom_fr": "Commercial en services aux entreprises (Pointe-Noire)",
+    "nom_en": "Business services sales representative (Pointe-Noire)",
+    "organisme": "Kouilou Assistance Conseils Congo (KAC)",
+    "type": "emploi",
+    "pays": "CG",
+    "conditions_fr": "CDD pour un bac+3 à bac+5 en commerce, marketing ou gestion, avec une expérience confirmée de la vente aux entreprises. Le CV suffit. La candidature se fait avec un compte ACPE.",
+    "conditions_en": "Fixed-term contract for three to five years of higher education in business, marketing or management, with proven business-to-business sales experience. Only a CV is needed. Apply with an ACPE account.",
+    "date_limite": "2027-01-12",
+    "en_continu": false,
+    "lien": "https://www.acpe.cg/details-offre-emplois/5121",
+    "source": "officielle",
+    "ajoute_le": "2026-12-31",
+    "verifie_le": "2026-12-31"
+   }
+  },
+  "352e6f13451f": {
+   "rubrique": "offres",
+   "fiche": {
+    "nom_fr": "iDICE Founders Lab 2027, pour lancer une entreprise au Nigeria",
+    "nom_en": "iDICE Startup Bridge Founders Lab 2027 (Nigeria)",
+    "organisme": "iDICE Startup Bridge",
+    "type": "jeunes",
+    "pays": "NG",
+    "conditions_fr": "Programme de 12 semaines pour porteurs de projet de 18 à 35 ans, au stade de l'idée ou du premier test, dont l'activité sera au Nigeria. Ceux qui remplissent toutes les conditions peuvent recevoir jusqu'à 10 millions de nairas, sans céder de parts. Ce financement n'est pas garanti.",
+    "conditions_en": "12-week programme for founders aged 18 to 35 at idea or market validation stage, with a business that will operate in Nigeria. Those who meet every requirement may receive up to 10 million naira without giving up equity. Funding is not guaranteed.",
+    "date_limite": "2027-02-07",
+    "en_continu": false,
+    "lien": "https://idicestartupbridge.ng/founders-lab/",
+    "source": "officielle",
+    "ajoute_le": "2026-12-31",
+    "verifie_le": "2026-12-31"
+   },
+   "note": "La date du 7 février vient d'Opportunity Desk. La page officielle ne donne pas de date."
+  },
+  "e911c053fb20": {
+   "rubrique": "offres",
+   "fiche": {
+    "nom_fr": "Stage 2027 de Renaissance Africa Energy pour étudiants nigérians",
+    "nom_en": "Renaissance Africa Energy 2027 internship for Nigerian students",
+    "organisme": "Renaissance Africa Energy Company Limited",
+    "type": "stage",
+    "pays": "NG",
+    "conditions_fr": "Réservé aux Nigérians inscrits à plein temps en premier cycle dans une université ou une école polytechnique reconnue, et disponibles en 2027. Filières : ingénierie, géosciences, informatique, sciences, sciences sociales, commerce et gestion. L'entreprise ne demande aucun paiement.",
+    "conditions_en": "Open to Nigerian citizens enrolled full-time in an undergraduate programme at a recognised university or polytechnic and available in 2027. Fields: engineering, geosciences, IT, sciences, social sciences, business and management. The company never asks for payment.",
+    "date_limite": "2027-01-17",
+    "en_continu": false,
+    "lien": "https://renaissanceafrica.com/siwes-programme/",
+    "source": "officielle",
+    "ajoute_le": "2026-12-31",
+    "verifie_le": "2026-12-31"
+   },
+   "note": "La page officielle que j'ai lue montrait encore la session 2026 (moyenne de 3,5 demandée). La date du 17 janvier vient d'un site d'annonces : ouvrez la page officielle avant de publier."
+  },
+  "c9607737ed00": {
+   "rubrique": "offres",
+   "fiche": {
+    "nom_fr": "Stages de l'OCDE à Paris, toute l'année",
+    "nom_en": "OECD internships in Paris, all year",
+    "organisme": "OCDE",
+    "type": "stage",
+    "pays": "",
+    "conditions_fr": "Pour les étudiants inscrits à plein temps en licence, master ou doctorat pendant toute la durée du stage, dans un domaine lié au travail de l'OCDE. Il faut être disponible au moins un mois. Une indemnité de 1 000 euros par mois est prévue pour un stage à plein temps. La candidature est ouverte toute l'année.",
+    "conditions_en": "For students enrolled full-time in a bachelor's, master's or PhD for the whole internship, in a field linked to the OECD's work. You must be available for at least one month. Full-time interns receive an allowance of 1,000 euros a month. Applications are open all year.",
+    "date_limite": "",
+    "en_continu": true,
+    "lien": "https://www.oecd.org/en/about/careers/internships.html",
+    "source": "officielle",
+    "ajoute_le": "2026-12-31",
+    "verifie_le": "2026-12-31"
+   },
+   "note": "L'OCDE dit tenir compte de la nationalité pour garder un équilibre. Le site officiel propose un test d'éligibilité."
+  },
+  "44983a02e0ae": {
+   "rubrique": "offres",
+   "fiche": {
+    "nom_fr": "Commonwealth Young Leaders Fellowship 2027",
+    "nom_en": "Commonwealth Young Leaders Fellowship 2027",
+    "organisme": "Commonwealth Leaders Academy",
+    "type": "jeunes",
+    "pays": "CM, GA, TG, GM, SL, GH, NG, KE, UG, TZ, RW, MW, ZM, MZ, BW, NA, ZA, LS, SZ, MU, SC",
+    "conditions_fr": "Programme de six mois, de mars à août 2027, pour les moins de 35 ans d'un pays du Commonwealth engagés dans leur communauté. Une semaine à Londres à partir du 8 mars est obligatoire. L'aide au voyage est partielle et n'est pas garantie : vérifiez votre budget avant de postuler.",
+    "conditions_en": "Six-month programme, March to August 2027, for people under 35 from a Commonwealth country who are active in their community. A week in London from 8 March is compulsory. Travel support is partial and not guaranteed, so check your budget before applying.",
+    "date_limite": "2027-01-05",
+    "en_continu": false,
+    "lien": "https://opportunitydesk.org/2026/12/29/commonwealth-young-leaders-fellowship-2027/",
+    "source": "relais",
+    "ajoute_le": "2026-12-31",
+    "verifie_le": "2026-12-31"
+   },
+   "note": "Ferme le 5 janvier. Je n'ai pas trouvé la page officielle : le lien est celui d'Opportunity Desk et la source est notée « Relais »."
+  },
+  "c43fe139ff65": {
+   "rubrique": "bourses",
+   "fiche": {
+    "nom": "Bourses d'Illinois Wesleyan University",
+    "destination_fr": "États-Unis",
+    "destination_en": "United States",
+    "niveaux": [
+     "Licence"
+    ],
+    "public_fr": "Étudiants internationaux qui entrent en première année de licence",
+    "public_en": "International students entering the first year of a bachelor's degree",
+    "texte_fr": "Bourses au mérite pour une licence dans l'Illinois, jusqu'à 38 000 dollars par an, renouvelables jusqu'à quatre ans. Elles sont étudiées automatiquement avec la demande d'admission. Elles ne couvrent pas tous les frais : l'université demande aussi une part à la famille.",
+    "texte_en": "Merit scholarships for a bachelor's degree in Illinois, up to 38,000 dollars a year, renewable for up to four years. They are considered automatically with the admission application. They do not cover all costs: the university also expects a family contribution.",
+    "lien": "https://iwu.edu/international/scholarships.html",
+    "financement": "p",
+    "date_limite": "2027-03-15"
+   },
+   "note": "La date du 15 mars vient d'EducationUSA. La page de l'université donne seulement le 1er mars pour le dossier d'aide financière."
+  },
+  "3f8241197082": {
+   "rubrique": "actualites",
+   "fiche": {
+    "date_fr": "29 décembre 2026",
+    "date_en": "29 December 2026",
+    "secteur_fr": "Finance",
+    "secteur_en": "Finance",
+    "titre_fr": "Le Sénégal affiche son premier excédent courant",
+    "titre_en": "Senegal records its first current account surplus",
+    "texte_fr": "En 2025, le Sénégal a gagné plus de devises qu'il n'en a dépensé avec l'étranger, avec un solde positif de 46,6 milliards de FCFA. C'est la BCEAO qui l'annonce. Près de 70 % de l'argent envoyé par la diaspora arrive désormais par mobile money.",
+    "texte_en": "In 2025, Senegal earned more from abroad than it spent, with a surplus of CFA 46.6 billion, according to the BCEAO. Nearly 70% of money sent home by the diaspora now arrives through mobile money.",
+    "source": "Socialnetlink",
+    "lien": "https://www.socialnetlink.org/2026/12/29/senegal-excedent-courant-2025-mobile-money-diaspora/",
+    "rubrique": "finance",
+    "pays": "SN",
+    "date_iso": "2026-12-29"
+   }
+  },
+  "50230ddaad8d": {
+   "rubrique": "actualites",
+   "fiche": {
+    "date_fr": "30 décembre 2026",
+    "date_en": "30 December 2026",
+    "secteur_fr": "Mines",
+    "secteur_en": "Mining",
+    "titre_fr": "L'or artisanal prend de la valeur au Burkina Faso",
+    "titre_en": "Artisanal gold gains value in Burkina Faso",
+    "texte_fr": "L'institut national de la statistique évalue la production artisanale à 32,5 tonnes en 2025, pour 1 877 milliards de FCFA. Sa valeur a bondi de près de moitié en un an. Une société d'État, Faso SANU, est chargée d'aider le secteur à sortir de l'informel.",
+    "texte_en": "The national statistics office puts artisanal output at 32.5 tonnes in 2025, worth CFA 1,877 billion. Its value rose by almost half in a year. A state company, Faso SANU, is to help bring the sector into the formal economy.",
+    "source": "Financial Afrik",
+    "lien": "https://www.financialafrik.com/2026/12/30/burkina-faso-or-artisanal-1877-milliards-fcfa-2025-formalisation/",
+    "rubrique": "eco",
+    "pays": "BF",
+    "date_iso": "2026-12-30"
+   }
+  },
+  "7ee45c4d7cce": {
+   "rubrique": "actualites",
+   "fiche": {
+    "date_fr": "28 décembre 2026",
+    "date_en": "28 December 2026",
+    "secteur_fr": "Finance",
+    "secteur_en": "Finance",
+    "titre_fr": "Cameroun : une première note souveraine avec une perspective négative",
+    "titre_en": "Cameroon: a first sovereign rating with a negative outlook",
+    "texte_fr": "GIC Rating, première agence de notation agréée par le régulateur financier de l'Afrique centrale, vient de noter la dette du Cameroun. Elle s'inquiète de l'évolution de sa capacité à rembourser. Une perspective négative signifie que la note pourrait baisser.",
+    "texte_en": "GIC Rating, the first rating agency licensed by Central Africa's financial regulator, has rated Cameroon's debt. It is concerned about the country's future ability to repay. A negative outlook means the rating could be lowered.",
+    "source": "Investir au Cameroun",
+    "lien": "https://www.investiraucameroun.com/gestion-publique/2812-24300-pour-sa-premiere-notation-financiere-gic-rating-assortit-la-note-souveraine-du-cameroun-d-une-perspective-negative",
+    "rubrique": "finance",
+    "pays": "CM",
+    "date_iso": "2026-12-28"
+   }
+  },
+  "fbda054cc618": {
+   "rubrique": "actualites",
+   "fiche": {
+    "date_fr": "29 décembre 2026",
+    "date_en": "29 December 2026",
+    "secteur_fr": "Économie africaine",
+    "secteur_en": "African economy",
+    "titre_fr": "Nigeria : la dette pèse lourd dans le budget 2027",
+    "titre_en": "Nigeria: debt weighs heavily on the 2027 budget",
+    "texte_fr": "Le président Tinubu propose un budget de 69 400 milliards de nairas. Rembourser la dette prendrait près de la moitié des recettes fédérales. L'essentiel des investissements des ministères irait à des projets déjà lancés.",
+    "texte_en": "President Tinubu has proposed a budget of 69.4 trillion naira. Debt repayments would take almost half of federal revenue. Most ministry investment would go to projects already under way.",
+    "source": "Bénin Web TV",
+    "lien": "https://beninwebtv.com/nigeria-tinubu-propose-budget-69400-milliards-nairas-2027/",
+    "rubrique": "eco",
+    "pays": "NG",
+    "date_iso": "2026-12-29"
+   }
+  },
+  "65c67551957f": {
+   "rubrique": "actualites",
+   "fiche": {
+    "date_fr": "29 décembre 2026",
+    "date_en": "29 December 2026",
+    "secteur_fr": "Énergie",
+    "secteur_en": "Energy",
+    "titre_fr": "Le Cameroun mise sur le solaire pour éviter les pénuries d'électricité",
+    "titre_en": "Cameroon turns to solar to avoid power shortages",
+    "texte_fr": "Le pays prévoit 154,5 milliards de FCFA pour un programme solaire d'urgence, dont 36,2 milliards dès 2027. Le but est d'empêcher que le manque d'électricité s'aggrave.",
+    "texte_en": "The country plans CFA 154.5 billion for an emergency solar programme, including CFA 36.2 billion in 2027. The aim is to keep the power shortage from getting worse.",
+    "source": "Investir au Cameroun",
+    "lien": "https://www.investiraucameroun.com/gestion-publique/2912-24302-electricite-le-cameroun-programme-154-5-milliards-de-fcfa-pour-son-programme-solaire-d-urgence-dont-36-2-milliards-des-2027",
+    "rubrique": "env",
+    "pays": "CM",
+    "date_iso": "2026-12-29"
+   }
+  },
+  "96c7f9e5f526": {
+   "rubrique": "actualites",
+   "fiche": {
+    "date_fr": "29 décembre 2026",
+    "date_en": "29 December 2026",
+    "secteur_fr": "Finance",
+    "secteur_en": "Finance",
+    "titre_fr": "BGFI Holding ouvre un peu plus son capital à la Bourse d'Afrique centrale",
+    "titre_en": "BGFI Holding opens more of its capital on the Central African exchange",
+    "texte_fr": "La BVMAC a accepté 1 260 444 nouvelles actions du groupe bancaire, après une levée de 100,8 milliards de FCFA. La part du capital que le public peut échanger atteint ainsi 10 %, le minimum demandé dans son compartiment.",
+    "texte_en": "The BVMAC has admitted 1,260,444 new shares in the banking group, after it raised CFA 100.8 billion. The share of capital the public can trade now reaches 10%, the minimum for its segment.",
+    "source": "Socialnetlink",
+    "lien": "https://www.socialnetlink.org/2026/12/29/bvmac-bgfi-holding-flottant-10-pourcent/",
+    "rubrique": "finance",
+    "pays": "",
+    "date_iso": "2026-12-29"
+   }
+  },
+  "3b6f47192154": {
+   "rubrique": "actualites",
+   "fiche": {
+    "date_fr": "29 décembre 2026",
+    "date_en": "29 December 2026",
+    "secteur_fr": "Transport",
+    "secteur_en": "Transport",
+    "titre_fr": "Plus de 2 000 motos électriques Spiro au Cameroun",
+    "titre_en": "More than 2,000 Spiro electric motorbikes in Cameroon",
+    "texte_fr": "Un an après son arrivée, le fabricant annonce plus de 2 000 motos en circulation et une trentaine de stations où l'on échange sa batterie vide contre une pleine. Ces chiffres viennent de l'entreprise.",
+    "texte_en": "One year after its arrival, the maker reports more than 2,000 motorbikes on the road and some 30 stations where riders swap an empty battery for a full one. The figures come from the company.",
+    "source": "Investir au Cameroun",
+    "lien": "https://www.investiraucameroun.com/gestion-publique/2912-24303-mobilite-electrique-spiro-revendique-plus-de-2-000-motos-deployees-au-cameroun-en-un-an",
+    "rubrique": "eco",
+    "pays": "CM",
+    "date_iso": "2026-12-29"
+   }
+  },
+  "f9426c32f495": {
+   "rubrique": "actualites",
+   "fiche": {
+    "date_fr": "30 décembre 2026",
+    "date_en": "30 December 2026",
+    "secteur_fr": "Santé",
+    "secteur_en": "Health",
+    "titre_fr": "Paludisme : le Sénégal veut vacciner dans quatre districts dès 2027",
+    "titre_en": "Malaria: Senegal aims to vaccinate in four districts from 2027",
+    "texte_fr": "Le calendrier annoncé à Dakar va plus vite que le plan national. Il dépend encore de la part payée par l'État et de l'accord de Gavi, l'alliance qui finance des vaccins.",
+    "texte_en": "The schedule announced in Dakar is faster than the national plan. It still depends on the State's contribution and on approval from Gavi, the alliance that funds vaccines.",
+    "source": "Bénin Web TV",
+    "lien": "https://beninwebtv.com/senegal-vaccination-paludisme-quatre-districts-2027/",
+    "rubrique": "sante",
+    "pays": "SN",
+    "date_iso": "2026-12-30"
+   }
+  },
+  "71db89a71f32": {
+   "rubrique": "actualites",
+   "fiche": {
+    "date_fr": "28 décembre 2026",
+    "date_en": "28 December 2026",
+    "secteur_fr": "Technologie",
+    "secteur_en": "Technology",
+    "titre_fr": "MTN Nigeria rachète les fréquences 5G de Mafab",
+    "titre_en": "MTN Nigeria buys Mafab's 5G spectrum",
+    "texte_fr": "L'opérateur va payer jusqu'à 754 milliards de nairas, environ 540 millions de dollars. Il y a cinq ans, toutes deux avaient remporté des fréquences lors de la première vente 5G du pays.",
+    "texte_en": "The operator will pay up to 754 billion naira, about 540 million dollars. The two companies both won the country's first 5G spectrum auction five years ago.",
+    "source": "TechCabal",
+    "lien": "https://techcabal.com/2026/12/28/mtn-nigeria-acquires-mafab-spectrum/",
+    "rubrique": "tech",
+    "pays": "NG",
+    "date_iso": "2026-12-28"
+   }
+  }
+ },
+ "ecarter": {
+  "279958e3b69a": "Déjà sur votre site",
+  "9f54356c3b2e": "Déjà sur votre site",
+  "6d8ec23b84c6": "Déjà sur votre site",
+  "cd32ead27d5b": "Déjà sur votre site",
+  "7f0824426f74": "Déjà sur votre site",
+  "c5fe86fcb543": "Déjà sur votre site",
+  "1fda658a043e": "Pas ouvert aux Africains",
+  "1922e09c64cb": "Pas ouvert aux Africains",
+  "2b028ed27468": "Pas ouvert aux Africains",
+  "e1c1277c0d32": "Pour des professionnels confirmés, pas pour les jeunes",
+  "f4ce732f1814": "Pour des professionnels confirmés, pas pour les jeunes",
+  "1af907ba06ab": "Pour des professionnels confirmés, pas pour les jeunes",
+  "e8ecc98c4672": "Pour des professionnels confirmés, pas pour les jeunes",
+  "084ef7ae525e": "Pour des professionnels confirmés, pas pour les jeunes",
+  "2d227b885925": "Pour des professionnels confirmés, pas pour les jeunes",
+  "dcb4bef53fd2": "Ferme le 31 décembre 2026 sur le site officiel, et non en décembre 2027",
+  "c8a254ad1ff0": "Poste de direction ou de coordination, pour des profils très expérimentés",
+  "9049ac715131": "Poste de direction ou de coordination, pour des profils très expérimentés",
+  "30249b065cea": "Poste de direction ou de coordination, pour des profils très expérimentés",
+  "fb04a04e4169": "Poste de direction ou de coordination, pour des profils très expérimentés",
+  "090b628d3bc7": "Poste de direction ou de coordination, pour des profils très expérimentés",
+  "c50117c35d4c": "Poste de direction ou de coordination, pour des profils très expérimentés",
+  "3672db030590": "Poste de direction ou de coordination, pour des profils très expérimentés",
+  "346175393785": "Poste de direction ou de coordination, pour des profils très expérimentés",
+  "2db91482054b": "Poste de direction ou de coordination, pour des profils très expérimentés",
+  "3f72e426d5fe": "Poste de direction ou de coordination, pour des profils très expérimentés",
+  "db65c082611e": "Poste de direction ou de coordination, pour des profils très expérimentés",
+  "05b308fd0247": "Poste de direction ou de coordination, pour des profils très expérimentés",
+  "5e0563741650": "Poste de direction ou de coordination, pour des profils très expérimentés",
+  "5c00e4cc4224": "Poste de direction ou de coordination, pour des profils très expérimentés",
+  "70fba4cb008c": "Marché pour cabinet ou consultant",
+  "67fed7236840": "Marché pour cabinet ou consultant",
+  "d4b4025b86b4": "Ferme dans cinq jours ou moins : trop tard pour préparer un dossier",
+  "bfa48943d50f": "Ferme dans cinq jours ou moins : trop tard pour préparer un dossier",
+  "4ebc29b4d41c": "Ferme dans cinq jours ou moins : trop tard pour préparer un dossier",
+  "dd239ebb421d": "Ferme dans cinq jours ou moins : trop tard pour préparer un dossier",
+  "af5aebe3880a": "Ferme dans cinq jours ou moins : trop tard pour préparer un dossier",
+  "d181d6876740": "Ferme dans cinq jours ou moins : trop tard pour préparer un dossier",
+  "f34de81f99f3": "Ferme dans cinq jours ou moins : trop tard pour préparer un dossier",
+  "5ce200a249e3": "Ferme dans cinq jours ou moins : trop tard pour préparer un dossier",
+  "9c6c2f1a686e": "Ferme dans cinq jours ou moins : trop tard pour préparer un dossier",
+  "0af0d708a893": "Ferme dans cinq jours ou moins : trop tard pour préparer un dossier",
+  "45804fb31dbd": "Ferme dans cinq jours ou moins : trop tard pour préparer un dossier",
+  "1137b255ed4a": "Ferme dans cinq jours ou moins : trop tard pour préparer un dossier",
+  "c961fa02ea32": "Ferme dans cinq jours ou moins : trop tard pour préparer un dossier",
+  "c669dd33e411": "Ferme dans cinq jours ou moins : trop tard pour préparer un dossier",
+  "ef7929a5d3c4": "Ferme dans cinq jours ou moins : trop tard pour préparer un dossier",
+  "0f6f639766f9": "Ferme dans cinq jours ou moins : trop tard pour préparer un dossier",
+  "817b468f034b": "Ferme dans cinq jours ou moins : trop tard pour préparer un dossier",
+  "c6e8b9d68175": "Ferme dans cinq jours ou moins : trop tard pour préparer un dossier",
+  "a9c301c3cf4b": "Ferme dans cinq jours ou moins : trop tard pour préparer un dossier",
+  "fa67fda8f8a4": "Ferme dans cinq jours ou moins : trop tard pour préparer un dossier",
+  "7eb1cb96ecff": "Ferme dans cinq jours ou moins : trop tard pour préparer un dossier",
+  "068202edc46f": "Ferme dans cinq jours ou moins : trop tard pour préparer un dossier",
+  "16613bd1324b": "Ferme dans cinq jours ou moins : trop tard pour préparer un dossier",
+  "fae3e64fe2c3": "C'est un article de conseils, pas une offre",
+  "5e61a6ca78c1": "Vie locale ou sport : peu utile à vos lecteurs",
+  "b87d2fb5c556": "Vie locale ou sport : peu utile à vos lecteurs",
+  "c62d47e23a4f": "Vie locale ou sport : peu utile à vos lecteurs",
+  "fb874d70bb20": "Vie locale ou sport : peu utile à vos lecteurs",
+  "ac65cddea9a3": "Vie locale ou sport : peu utile à vos lecteurs",
+  "69272e3e6d85": "Vie locale ou sport : peu utile à vos lecteurs",
+  "7f093dd3c320": "Vie locale ou sport : peu utile à vos lecteurs",
+  "0ce05f6e2f69": "Ne concerne pas l'Afrique",
+  "0f2c54b3a85c": "Ne concerne pas l'Afrique",
+  "bdb411b46e1e": "Doublon d'une actualité préparée",
+  "fc6e11636ff9": "Doublon d'une actualité préparée",
+  "ddc29c390001": "Doublon d'une actualité préparée",
+  "cc243ad31069": "Doublon d'une actualité préparée",
+  "816ba5c6a120": "Doublon d'une actualité préparée",
+  "d926f1b4560a": "Doublon de la version française",
+  "1546959747ad": "Campagne électorale : votre site reste neutre"
+ }
+}
