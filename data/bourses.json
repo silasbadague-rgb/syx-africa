@@ -4241,6 +4241,119 @@
    "mois_cloture": 2
   },
   {
+   "nom": "PhD Track en mathématiques ou en économie, Institut Polytechnique de Paris",
+   "nom_en": "PhD Track in mathematics or economics, Institut Polytechnique de Paris",
+   "logo": "",
+   "destination_fr": "France",
+   "destination_en": "France",
+   "niveaux": [
+    "Master",
+    "Doctorat"
+   ],
+   "public_fr": "Titulaires d'une licence ou d'un diplôme équivalent en trois ans, avec un excellent dossier",
+   "public_en": "Holders of a bachelor's or an equivalent three-year degree, with an excellent record",
+   "texte_fr": "Un parcours de cinq ans après la licence : deux années de master avec un travail en laboratoire, puis trois années de doctorat. Les frais sont de 255 euros par an en master et de 398 euros en doctorat. Une bourse d'excellence est possible pour les meilleurs dossiers, mais elle n'est pas garantie.",
+   "texte_en": "A five-year route after the bachelor's: two years of master's study with lab work, then three years of PhD. Fees are 255 euros a year at master's level and 398 euros at PhD level. An excellence scholarship is possible for the best applicants, but it is not guaranteed.",
+   "lien": "https://www.ip-paris.fr/en/education/phd-track",
+   "periode_fr": "Jusqu'au 14 janvier 2027",
+   "periode_en": "Until 14 January 2027",
+   "domaines": [
+    "sci",
+    "eco"
+   ],
+   "financement": "p",
+   "pays_eligibles": [],
+   "date_limite": "2027-01-14",
+   "lien_date_limite": "https://www.ip-paris.fr/en/education/phd-track",
+   "cloturee": false,
+   "mois_ouverture": 10,
+   "mois_cloture": 1
+  },
+  {
+   "nom": "Doctorat en finance mathématique, Université de l'Alberta",
+   "nom_en": "PhD in mathematical finance, University of Alberta",
+   "logo": "",
+   "destination_fr": "Canada",
+   "destination_en": "Canada",
+   "niveaux": [
+    "Doctorat"
+   ],
+   "public_fr": "Titulaires d'un master en mathématiques, statistique ou physique, avec une moyenne d'au moins 3,3 sur 4",
+   "public_en": "Holders of a master's in mathematical, statistical or physical sciences, with a GPA of at least 3.3 out of 4",
+   "texte_fr": "La plupart des doctorants sont financés par un poste d'assistant d'enseignement ou de recherche, avec parfois des bourses. Le montant figure dans la lettre d'offre. Le dossier coûte 135 dollars canadiens. Il faut un test d'anglais et trois lettres de recommandation, qui doivent arriver avant la date limite.",
+   "texte_en": "Most PhD students are funded through teaching or research assistantships, sometimes with awards. The amount is stated in the offer letter. The application costs CA$135. You need an English test and three reference letters, which must arrive before the deadline.",
+   "lien": "https://www.ualberta.ca/en/graduate-programs/doctor-of-philosophy-with-a-specialization-in-mathematical-finance-mathematical-and-statistical-sciences.html",
+   "periode_fr": "Jusqu'au 15 janvier 2027",
+   "periode_en": "Until 15 January 2027",
+   "domaines": [
+    "sci",
+    "eco"
+   ],
+   "financement": "p",
+   "pays_eligibles": [],
+   "date_limite": "2027-01-15",
+   "lien_date_limite": "https://www.ualberta.ca/en/mathematical-and-statistical-sciences/graduate-studies/admissions/how-to-apply.html",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 1
+  },
+  {
+   "nom": "Doctorat en mathématiques, option actuariat et mathématiques financières, Université de Montréal",
+   "nom_en": "PhD in mathematics, actuarial science and financial mathematics option, Université de Montréal",
+   "logo": "",
+   "destination_fr": "Canada",
+   "destination_en": "Canada",
+   "niveaux": [
+    "Doctorat"
+   ],
+   "public_fr": "Bons profils en mathématiques, statistique ou actuariat, le master n'est pas obligatoire",
+   "public_en": "Strong profiles in mathematics, statistics or actuarial science, a master's is not compulsory",
+   "texte_fr": "Les meilleurs dossiers reçoivent un financement garanti de 20 000 dollars canadiens par an. Attention : les frais pour étrangers étaient d'environ 10 300 dollars par trimestre en 2025-2026. Demandez la bourse d'exemption avant de vous engager. Il faut un CV, deux lettres de recommandation et le formulaire sur vos intérêts de recherche.",
+   "texte_en": "The best applicants receive guaranteed funding of CA$20,000 a year. Take care: international fees were about $10,300 a term in 2025-2026. Ask about the exemption bursary before you commit. You need a CV, two reference letters and the form on your research interests.",
+   "lien": "https://admission.umontreal.ca/programmes/doctorat-en-mathematiques/",
+   "periode_fr": "Jusqu'au 1er février 2027",
+   "periode_en": "Until 1 February 2027",
+   "domaines": [
+    "sci",
+    "eco"
+   ],
+   "financement": "p",
+   "pays_eligibles": [],
+   "date_limite": "2027-02-01",
+   "lien_date_limite": "https://admission.umontreal.ca/programmes/doctorat-en-mathematiques/presentation/",
+   "cloturee": false,
+   "mois_ouverture": 8,
+   "mois_cloture": 2
+  },
+  {
+   "nom": "Doctorat en mathématiques financé, Université d'État de Caroline du Nord (NC State)",
+   "nom_en": "Funded PhD in mathematics, North Carolina State University",
+   "logo": "",
+   "destination_fr": "États-Unis",
+   "destination_en": "United States",
+   "niveaux": [
+    "Doctorat"
+   ],
+   "public_fr": "Titulaires d'une licence en mathématiques ou dans un domaine proche, avec une moyenne d'au moins 3 sur 4",
+   "public_en": "Holders of a bachelor's in mathematics or a close field, with a GPA of at least 3 out of 4",
+   "texte_fr": "Les offres de doctorat garantissent cinq ans de soutien si le travail avance bien : allocation, frais de scolarité et assurance santé, contre vingt heures d'enseignement par semaine. Certains frais étudiants restent à payer. Le GRE n'est pas demandé, mais il faut un test d'anglais (TOEFL 80, IELTS 6,5 ou Duolingo 110). Le premier tour a fermé le 15 décembre : postulez tôt.",
+   "texte_en": "PhD offers guarantee five years of support with satisfactory progress: stipend, tuition and health insurance, in return for twenty hours of teaching a week. Some student fees remain payable. The GRE is not required, but you need an English test (TOEFL 80, IELTS 6.5 or Duolingo 110). The first round closed on 15 December, so apply early.",
+   "lien": "https://math.sciences.ncsu.edu/graduate/how-to-apply/",
+   "periode_fr": "Jusqu'au 1er mars 2027 pour les offres financées",
+   "periode_en": "Until 1 March 2027 for funded offers",
+   "domaines": [
+    "sci",
+    "eco"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "2027-03-01",
+   "lien_date_limite": "https://math.sciences.ncsu.edu/graduate/how-to-apply/",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 3
+  },
+  {
    "nom": "Doctorat à HEC Paris, finance, économie et gestion",
    "nom_en": "PhD at HEC Paris, finance, economics and management",
    "logo": "",
