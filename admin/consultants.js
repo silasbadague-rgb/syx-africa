@@ -1,4 +1,4 @@
-/* Espace fondateur, « Membres et équipe » > « Consultants » : les places, puis le travail de chaque consultant.
+/* Espace fondateur, « Équipe » > « Consultants » : les places, puis le travail de chaque consultant.
    Chargé par admin/index.html, dont il utilise les outils (MEM, act, esc, dd…). Les décisions passent par /api/admin/action (quoi : consultant). */
 'use strict';
 const K_ST = {

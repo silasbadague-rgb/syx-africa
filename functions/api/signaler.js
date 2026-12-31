@@ -1,5 +1,5 @@
 // Un visiteur signale une offre douteuse : arnaque, argent demandé, lien cassé, offre expirée ou information fausse.
-// Le signalement arrive chez le modérateur de l'équipe (espace « Mon poste ») et chez le fondateur (/admin › Membres et équipe › Signalements).
+// Le signalement arrive chez le modérateur de l'équipe (espace « Mon poste ») et chez le fondateur (/admin › Boîte de réception › Offres signalées).
 // POST /api/signaler {page, titre, lien, motif, detail, contact}
 
 import {json, ensure, readBody, now, empreinteVisiteur, clean, cleanLong, validEmail, MOTIFS, notify, logJ} from './_base.js';

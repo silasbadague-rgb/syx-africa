@@ -5891,7 +5891,7 @@ document.querySelectorAll('.pf').forEach(f => f.addEventListener('submit', e => 
     else parMail();
   }).catch(parMail).finally(() => { btn.disabled = false; });
 }));
-/* « C'est votre école ? » : le formulaire s'ouvre avec le nom de l'école choisie dans l'annuaire, puis arrive dans l'espace fondateur (Membres et équipe › Fiches d'écoles). */
+/* « C'est votre école ? » : le formulaire s'ouvre avec le nom de l'école choisie dans l'annuaire, puis arrive dans l'espace fondateur (Boîte de réception › Fiches d'écoles). */
 const fef = $('#fef'); let feChoix = null;
 const feRemplir = () => { const n = fef.elements.ecole, p = fef.elements.pays; if (!feChoix) { n.readOnly = false; $('#fe-aide').style.display = ''; return; }
   n.value = feChoix[1]; n.readOnly = true; p.value = feChoix[0]; $('#fe-aide').style.display = 'none';
@@ -5913,7 +5913,7 @@ fef.addEventListener('submit', e => {
     else parMail();
   }).catch(parMail).finally(() => { btn.disabled = false; });
 });
-/* Avis sur le site : envoyé à /api/avis, puis lu par le fondateur dans /admin (Membres et équipe › Avis sur le site).
+/* Avis sur le site : envoyé à /api/avis, puis lu par le fondateur dans /admin (Boîte de réception › Avis sur le site).
    Si l'envoi direct n'est pas possible (aperçu, base absente, pas de réponse), le message est préparé pour la messagerie, comme les autres formulaires. */
 $('#avf').addEventListener('submit', e => {
   e.preventDefault();

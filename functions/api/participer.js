@@ -1,6 +1,6 @@
 // Page Participer : candidature de mentor, témoignage de réussite ou opportunité proposée par un visiteur. Page Compléter la fiche de mon école : informations envoyées par une école.
 // Page Contact : message d'un visiteur.
-// Tout arrive chez le fondateur (/admin › Membres et équipe). Rien n'est publié ni transmis à un jeune sans sa décision.
+// Tout arrive chez le fondateur (/admin › Boîte de réception). Rien n'est publié ni transmis à un jeune sans sa décision.
 // POST /api/participer {type: 'mentor' | 'temoignage' | 'opportunite' | 'ecole' | 'message', langue, …champs du formulaire}
 
 import {json, ensure, ficheEcole, readBody, now, empreinteVisiteur, clean, cleanLong, validEmail, notify, logJ} from './_base.js';

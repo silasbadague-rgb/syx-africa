@@ -1,5 +1,5 @@
 // Un visiteur donne son avis sur le site (page Participer, « Donner votre avis »).
-// L'avis arrive chez le fondateur (/admin › Membres et équipe › Avis sur le site). Rien n'est publié sans l'accord du visiteur et sa validation.
+// L'avis arrive chez le fondateur (/admin › Boîte de réception › Avis sur le site). Rien n'est publié sans l'accord du visiteur et sa validation.
 // POST /api/avis {prenom, pays, avis, accord, langue}
 
 import {json, ensure, readBody, now, empreinteVisiteur, clean, cleanLong, notify, logJ} from './_base.js';

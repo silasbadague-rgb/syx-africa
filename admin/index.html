@@ -460,7 +460,8 @@ html.dark .topm{background:#0f1520}
 /* ===== Votre journée ===== */
 .matin{margin-top:24px;position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:18px;overflow:hidden}.matin[hidden]{display:none}
 .matin>div{flex:1 1 250px;min-width:0;background:var(--card);padding:16px 18px}.matin h3{font-size:16px;font-weight:750;display:flex;align-items:center;gap:8px;color:var(--ink)}.matin ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px;font-size:14px;color:var(--soft);line-height:1.4}.matin li{overflow-wrap:anywhere}.matin b{color:var(--ink)}.matin a{color:var(--info);text-decoration:none}.matin a:hover{text-decoration:underline}
-.hrs{display:flex;align-items:flex-end;gap:3px;height:140px;border-bottom:1px solid var(--rule);margin-top:14px}.hrs div{flex:1;height:100%;display:flex;align-items:flex-end}.hrs i{display:block;width:100%;min-height:2px;border-radius:4px 4px 0 0;background:var(--bar);opacity:.45}.hrs div.fort i{opacity:1}.hrs div:hover i{opacity:.8}.hrx{display:flex;justify-content:space-between;font-size:12px;color:var(--soft);margin-top:6px}
+.hrg{display:grid;grid-template-columns:auto 1fr;gap:10px;margin-top:30px}.hry{display:flex;flex-direction:column;justify-content:space-between;font-size:12px;line-height:1;color:var(--soft);text-align:right;transform:translateY(-6px);height:172px}.hrs{display:flex;align-items:flex-end;gap:3px;height:160px;border-bottom:1px solid var(--rule);background:linear-gradient(var(--rule),var(--rule)) 0 0/100% 1px no-repeat,linear-gradient(var(--rule),var(--rule)) 0 50%/100% 1px no-repeat}
+.hrl{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:13px;color:var(--soft)}.hrl span{display:flex;align-items:center;gap:7px}.hrl i{width:12px;height:12px;border-radius:3px;background:var(--hr2)}.hrl i.f{background:var(--bar)}.hrs div{flex:1;height:100%;display:flex;align-items:flex-end}.hrg{--hr2:color-mix(in srgb,var(--bar) 45%,var(--card))}.hrl{--hr2:color-mix(in srgb,var(--bar) 45%,var(--card))}.hrs i{display:block;position:relative;width:100%;min-height:2px;border-radius:4px 4px 0 0;background:var(--hr2)}.hrs div.fort i{background:var(--bar)}.hrs div:hover i{filter:brightness(.92)}.hrs em{position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);font:700 12px system-ui,sans-serif;color:var(--ink);white-space:nowrap}.hrx{display:flex;justify-content:space-between;font-size:12px;color:var(--soft);margin-top:6px}
 .lkc{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin-top:12px}.lkc button{display:flex;justify-content:space-between;gap:10px;align-items:center;text-align:left;background:var(--tint);border:1px solid var(--rule);border-radius:12px;padding:11px 13px;font:600 14px system-ui,sans-serif;color:var(--ink);cursor:pointer}.lkc small{color:var(--info);font-weight:600}
 .jour{margin-top:24px;position:relative;z-index:1}
 .jour .jh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
@@ -716,7 +717,7 @@ html.dark .nav a.on{background:#18243d}
    </section>
 
    <section class="blk" id="membres">
-    <div class="sh"><div><h2><span class="dot"></span>Membres et équipe</h2><p>Comptes, candidatures d'ambassadeurs, classement et filleuls, propositions de mise à jour du site, et accès de votre équipe. Tout passe par vous.</p></div>
+    <div class="sh"><div><h2><span class="dot"></span>Membres et ambassadeurs</h2><p>Comptes, candidatures d'ambassadeurs, classement et filleuls, propositions de mise à jour du site, et accès de votre équipe. Tout passe par vous.</p></div>
      <button class="btn line" type="button" id="m-reload"><svg class="i"><use href="#i-clock"/></svg>Actualiser</button></div>
     <div id="mem"><div class="card load">Chargement…</div></div>
    </section>
@@ -771,7 +772,7 @@ html.dark .nav a.on{background:#18243d}
    </section>
 
    <section class="blk" id="ambassadeurs">
-    <div class="sh"><div><h2><span class="dot"></span>Règles du programme Ambassadeurs</h2><p>Le barème et les niveaux, tels qu'ils sont publiés sur le site. Le suivi de chaque ambassadeur est dans « Membres et équipe ».</p></div><a class="btn line" href="contenus.html#/collections/site/entries/ambassadeurs"><svg class="i"><use href="#i-edit"/></svg>Modifier le barème</a></div>
+    <div class="sh"><div><h2><span class="dot"></span>Règles du programme Ambassadeurs</h2><p>Le barème et les niveaux, tels qu'ils sont publiés sur le site. Le suivi de chaque ambassadeur est dans « Membres et ambassadeurs ».</p></div><a class="btn line" href="contenus.html#/collections/site/entries/ambassadeurs"><svg class="i"><use href="#i-edit"/></svg>Modifier le barème</a></div>
     <div class="amb" id="amb"></div>
    </section>
 
@@ -847,6 +848,8 @@ html.dark .nav a.on{background:#18243d}
  <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6v2M12 16v2"/></symbol>
  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+ <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M3 13h5l2 3h4l2-3h5M3 13l3-8h12l3 8v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+ <symbol id="i-badge" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 16c.4-1.6 1.5-2.3 3-2.3s2.6.7 3 2.3M14.5 10H18M14.5 14H18"/></symbol>
  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
@@ -893,6 +896,14 @@ html.dark .nav a.on{background:#18243d}
    Dans une section, un bloc marqué data-v="clé" ne s'affiche que dans cette sous-rubrique ; un bloc sans marque s'affiche partout. */
 const TABS = [
   ['accueil', 'Aujourd\'hui', 'i-home', [['accueil', '', 'accueil chiffres']]],
+  ['msgrecus', 'Boîte de réception', 'i-inbox', [
+    ['msgrecus', 'Messages reçus', 'membres', 'Les messages envoyés depuis la page Contact du site.'],
+    ['propositions', 'Propositions à valider', 'membres', 'Les mises à jour du site préparées par votre équipe et les organisations.'],
+    ['signalements', 'Offres signalées', 'membres', 'Les offres que des visiteurs jugent fausses, expirées ou douteuses.'],
+    ['opportunites', 'Opportunités proposées', 'membres', 'Les bourses, stages et concours signalés par les visiteurs.'],
+    ['fichesecoles', 'Fiches d\'écoles', 'membres', 'Les informations envoyées par les écoles pour compléter leur fiche. Vous vérifiez, puis vous publiez.'],
+    ['temrecus', 'Témoignages reçus', 'membres', 'Les parcours de réussite envoyés par les visiteurs, à vérifier avant de les publier.'],
+    ['avis', 'Avis sur le site', 'membres', 'Ce que les visiteurs pensent du site. Vous choisissez ce qui est publié.']]],
   ['audience', 'Audience et croissance', 'i-eye', [
     ['audience', 'Vue d\'ensemble', 'audience', 'Combien de personnes viennent, et ce qu\'elles regardent. Mesure anonyme, sans cookie, robots écartés.'],
     ['pays', 'Pays', 'audience croissance', 'D\'où viennent vos visiteurs, sur la période choisie.'],
@@ -902,26 +913,20 @@ const TABS = [
     ['questions', 'Questions à l\'assistant', 'audience', 'Ce que les visiteurs demandent à l\'assistant, sans nom ni e-mail.'],
     ['croissance', 'Croissance', 'audience croissance', 'Visites, nouveaux membres et nouveaux ambassadeurs, sur la période choisie.'],
     ['compteur', 'Remise à zéro', 'audience', 'Repartir d\'un compteur vide, et régler la mesure sur cet appareil. Rien n\'est jamais effacé.']]],
-  ['membres', 'Membres et équipe', 'i-users', [
+  ['membres', 'Membres et ambassadeurs', 'i-users', [
     ['membres', 'Vue d\'ensemble', 'membres', 'Les comptes du site et ce qui attend votre décision.'],
-    ['candidatures', 'Candidatures', 'membres', 'Les personnes qui veulent devenir ambassadeurs.'],
-    ['propositions', 'Propositions à valider', 'membres', 'Les mises à jour du site préparées par votre équipe et les organisations.'],
-    ['contributions', 'Actions déclarées', 'membres', 'Ce que les ambassadeurs disent avoir fait, à vérifier avant de donner les points.'],
-    ['signalements', 'Offres signalées', 'membres', 'Les offres que des visiteurs jugent fausses, expirées ou douteuses.'],
-    ['mentors', 'Mentors', 'membres', 'Les personnes qui proposent de guider un jeune. Vous vérifiez, puis vous décidez.'],
-    ['temrecus', 'Témoignages reçus', 'membres', 'Les parcours de réussite envoyés par les visiteurs, à vérifier avant de les publier.'],
-    ['msgrecus', 'Messages reçus', 'membres', 'Les messages envoyés depuis la page Contact du site.'],
-    ['opportunites', 'Opportunités proposées', 'membres', 'Les bourses, stages et concours signalés par les visiteurs.'],
-    ['fichesecoles', 'Fiches d\'écoles', 'membres', 'Les informations envoyées par les écoles pour compléter leur fiche. Vous vérifiez, puis vous publiez.'],
-    ['avis', 'Avis sur le site', 'membres', 'Ce que les visiteurs pensent du site. Vous choisissez ce qui est publié.'],
-    ['classement', 'Classement', 'membres', 'Les ambassadeurs, leurs points et leurs filleuls.'],
     ['comptes', 'Comptes', 'membres', 'Toutes les personnes et organisations inscrites.'],
+    ['candidatures', 'Candidatures', 'membres', 'Les personnes qui veulent devenir ambassadeurs.'],
+    ['contributions', 'Actions déclarées', 'membres', 'Ce que les ambassadeurs disent avoir fait, à vérifier avant de donner les points.'],
+    ['classement', 'Classement', 'membres', 'Les ambassadeurs, leurs points et leurs filleuls.'],
+    ['mentors', 'Mentors', 'membres', 'Les personnes qui proposent de guider un jeune. Vous vérifiez, puis vous décidez.'],
+    ['attestations', 'Attestations ambassadeurs', 'membres', 'Les attestations délivrées aux ambassadeurs.'],
+    ['regles', 'Règles du programme', 'ambassadeurs', 'Le barème et les niveaux du programme Ambassadeurs, tels qu\'ils sont publiés sur le site.']]],
+  ['equipe', 'Équipe', 'i-badge', [
     ['equipe', 'Équipe et accès', 'membres', 'Qui peut faire quoi sur le site.'],
     ['consultants', 'Consultants', 'membres', 'Vos consultants : missions, recommandations, rendez-vous et temps passé.'],
     ['attequipe', 'Attestations d\'équipe', 'membres', 'Les attestations de fonction de votre équipe.'],
-    ['carteequipe', 'Cartes d\'équipe', 'membres', 'Les cartes de membre de votre équipe.'],
-    ['attestations', 'Attestations ambassadeurs', 'membres', 'Les attestations délivrées aux ambassadeurs.'],
-    ['regles', 'Règles du programme', 'ambassadeurs', 'Le barème et les niveaux du programme Ambassadeurs, tels qu\'ils sont publiés sur le site.']]],
+    ['carteequipe', 'Cartes d\'équipe', 'membres', 'Les cartes de membre de votre équipe.']]],
   ['discussions', 'Vie de l\'équipe', 'i-msg', [
     ['discussions', 'Discussions', 'membres', 'Les échanges de l\'équipe et des ambassadeurs : vos annonces, leurs questions, leurs soucis.'],
     ['messages', 'Messages', 'membres', 'Vos échanges privés avec l\'équipe et les ambassadeurs, avec des documents si besoin.'],
@@ -958,7 +963,7 @@ const TABS = [
 ];
 /* Chaque clé est unique : #croissance ou #images, les adresses d'avant, ouvrent toujours la bonne page */
 const VUES = {}; TABS.forEach(t => t[3].forEach(v => VUES[v[0]] = {tab: t[0], cle: v[0], titre: v[1], sections: v[2].split(' '), texte: v[3]}));
-VUES.ambassadeurs = VUES.regles;
+VUES.ambassadeurs = VUES.regles; VUES.reception = VUES.msgrecus;
 const adresse = v => '#' + (v.tab === v.cle ? v.tab : v.tab + '/' + v.cle);
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
@@ -1392,9 +1397,10 @@ const CANL = {whatsapp: 'WhatsApp', facebook: 'Facebook', linkedin: 'LinkedIn', 
 const LIENS_CANAL = ['whatsapp', 'facebook', 'linkedin', 'instagram', 'tiktok', 'telegram', 'youtube', 'affiche'];
 function heuresHtml(j) {
   const H = Array.from({length: 24}, (_, h) => ((j.heures || []).find(x => x.h === h) || {}).n || 0), max = Math.max(...H), tot = H.reduce((a, b) => a + b, 0);
+  const pas = 10 ** Math.floor(Math.log10(max || 1)), haut = Math.max(2, [1, 2, 3, 4, 5, 6, 8, 10].map(k => k * pas).find(v => v >= max && v % 2 === 0) || 10 * pas); // sommet de l'échelle : un nombre rond et pair
   let b = 0; for (let i = 1; i < 22; i++) if (H[i] + H[i + 1] + H[i + 2] > H[b] + H[b + 1] + H[b + 2]) b = i;
   return `<div class="card alist wide" data-v="canaux"><h3>${ico('i-clock')}À quelle heure ils viennent</h3><div class="sub">Heure de Douala et de N'Djamena, sur les ${periode()}. ${tot >= 50 ? `Le meilleur moment pour publier : <b style="color:var(--ink)">un peu avant ${b} h</b>, car c'est entre ${b} h et ${b + 3} h que l'on vient le plus.` : 'Il faut encore quelques visites pour vous conseiller une heure.'}</div>
-    ${tot ? `<div class="hrs" role="img" aria-label="Visites par heure. Le plus fort : de ${b} h à ${b + 3} h.">${H.map((n, h) => `<div class="${tot >= 50 && h >= b && h < b + 3 ? 'fort' : ''}" data-tip="<b>De ${h} h à ${h + 1} h</b>${plural(n, 'visite', 'visites')}"><i style="height:${(n / max * 100).toFixed(1)}%"></i></div>`).join('')}</div><div class="hrx"><span>0 h</span><span>6 h</span><span>12 h</span><span>18 h</span><span>24 h</span></div>` : '<p class="muted sm">Rien pour cette période.</p>'}</div>`;
+    ${tot ? `<div class="hrg"><div class="hry" aria-hidden="true">${[haut, haut / 2, 0].map(v => `<span>${nf(v)}</span>`).join('')}</div><div><div class="hrs" role="img" aria-label="Visites par heure. Le plus fort : de ${b} h à ${b + 3} h.">${H.map((n, h) => `<div class="${tot >= 50 && h >= b && h < b + 3 ? 'fort' : ''}" data-tip="<b>De ${h} h à ${h + 1} h</b>${plural(n, 'visite', 'visites')}"><i style="height:${(n / haut * 100).toFixed(1)}%">${n === max && H.indexOf(max) === h ? `<em>${nf(n)}</em>` : ''}</i></div>`).join('')}</div><div class="hrx"><span>0 h</span><span>6 h</span><span>12 h</span><span>18 h</span><span>24 h</span></div></div></div>${tot >= 50 ? '<div class="hrl"><span><i class="f"></i>Les 3 heures les plus fortes</span><span><i></i>Les autres heures</span></div>' : ''}` : '<p class="muted sm">Rien pour cette période.</p>'}</div>`;
 }
 function drawAud(j) {
   if (aDays >= 7) AUDJ = j;
@@ -1454,7 +1460,7 @@ loadAud();
 setTimeout(loadMem, 0);
 
 
-/* Membres et équipe : lu et décidé avec la même clé que l'audience */
+/* Boîte de réception, membres et ambassadeurs, équipe : lus et décidé avec la même clé que l'audience */
 let MEM = null, MTAB = 'membres', RUBS = null;
 const CATL = {lyceen: 'Lycéen ou élève', etudiant: 'Étudiant', diplome: 'Jeune diplômé', emploi: 'En recherche d\'emploi', entrepreneur: 'Porteur de projet', autre: 'Autre'};
 const CORRL = {filieres: 'Filières et métiers', rentree: 'Rentrée et inscriptions', pages: 'Autres pages du site'};
@@ -1499,7 +1505,7 @@ function drawMem() {
   $('#mem').innerHTML = '<div id="mpane"></div>';
   ({membres: accueil, candidatures: () => mCand(cand), classement: () => mAmb(ambs), propositions: () => mProps(j.propositions), contributions: () => mContr(j.contributions), signalements: mSig, avis: mAvis, mentors: mMentors, temrecus: mTemRecus, msgrecus: mMsgRecus, opportunites: mOppor, fichesecoles: mFichesEc, equipe: mEquipe, consultants: () => mConsultants(), bureau: () => mBureau(), discussions: () => mDiscussions(), messages: () => mVie('messages'), engagements: () => mVie('engagements'), guides: () => mGuides(), calendrier: () => mVie('calendrier'), annuaire: () => mVie('equipe'), comptes: mComptes, attequipe: mAttEq, carteequipe: mCarteEq, attestations: mAtt})[MTAB]();
 }
-/* Seule la sous-rubrique choisie est dessinée dans « Membres et équipe » */
+/* Seule la sous-rubrique choisie est dessinée dans la section « membres », partagée par ces rubriques */
 surVue = v => { if (v.sections[0] === 'membres' && v.cle !== MTAB) { MTAB = v.cle; if (MEM) drawMem(); } };
 surVue(vue);
 const act = async (body, ok) => { const [st, j] = await madmin(body); if (st === 200) { const m = ok && ok(j); if (window.SYXVert) typeof m === 'string' ? SYXVert.info(m) : SYXVert.fait(); loadMem(); } else alert('Action impossible : ' + (j.detail || j.erreur || st)); };
