@@ -159,9 +159,9 @@ const para = (c, t, l) => { const w = wrap(c, t, l); return w.length > 1 && c.me
 function composer(c, z, u, m, p, f, rond) {
   const large = z.r - z.l, sigH = m.nom || m.role ? (rond ? 104 : 84) * u : 0;
   /* L'adresse va à droite, sur la ligne de la signature. Style centré ou colonne trop étroite : elle reste dessous */
-  const lt = (t, poids, px) => { c.font = `${poids} ${px * u}px ${SANS}`; return c.measureText(t).width; }, droite = !z.centre && sigH > 0 && (rond ? 122 * u : 0) + Math.max(lt(m.nom, 700, 30), lt(m.role, 500, 23)) + lt(m.url, 600, 23) + 36 * u <= large, pied = droite ? 0 : 64 * u;
+  const lt = (t, poids, px) => { c.font = `${poids} ${px * u}px ${SANS}`; return c.measureText(t).width; }, droite = !z.centre && sigH > 0 && (rond ? 122 * u : 0) + Math.max(lt(m.nom, 700, 30), lt(m.role, 500, 23)) + lt(m.url, 600, 23) + 36 * u <= large, pied = droite || !(m.url || m.page) ? 0 : 64 * u;
   const PT = z.sans ? `800 {}px ${SANS}` : `500 {}px ${SERIF}`, PX = z.sans ? `500 {}px ${SANS}` : `400 {}px ${SERIF}`, F = (P, t) => P.replace('{}', t);
-  const dispo = z.b - z.t - (z.sans ? 44 * u : 0) - pied - (sigH ? sigH + 40 * u : 0), corps = m.texte ? typo(m.texte.replace(/\n{2,}/g, '\u0001')).split('\u0001').map(b => b.split('\n').map(typo).filter(Boolean)).filter(b => b.length) : [];
+  const dispo = z.b - z.t - (z.sans ? (sigH ? 44 : pied ? 80 : 0) * u : 0) - pied - (sigH ? sigH + 40 * u : 0), corps = m.texte ? typo(m.texte.replace(/\n{2,}/g, '\u0001')).split('\u0001').map(b => b.split('\n').map(typo).filter(Boolean)).filter(b => b.length) : [];
   const court = m.texte.length < 130, max = (m.texte ? (court ? 78 : 58) : 40) * u * (f.long ? .8 : 1) * (z.sans ? .82 : 1);
   let k;
   for (let s = max; ; s -= u) {
@@ -179,7 +179,7 @@ function ecrire(c, z, u, m, p, k, rond, page) {
   c.fillStyle = p.ink; c.font = k.pt; k.T.forEach(l => { y += k.ts * 1.04; c.fillText(l, X - (cen ? 0 : k.ts * .02), y - k.ts * .22); }); if (k.T.length) y += k.s * .9;
   c.font = k.px; k.B.forEach((b, i) => { if (i) y += k.sp; b.forEach(l => { y += k.lh; c.fillText(l, X, y - k.lh * .3); }); });
   const libre = z.b - k.pied - k.sigH; let ligne = z.b - 6 * u; let q = p;
-  if (z.sans) { c.fillStyle = p.bande; c.fillRect(0, libre - 36 * u, z.W, z.H); q = {...p, ink: p.bi, soft: p.bs, acc: p.ba, lb: p.bi, lf: p.bande}; }
+  if (z.sans && (k.sigH || k.pied)) { c.fillStyle = p.bande; c.fillRect(0, libre - 36 * u, z.W, z.H); q = {...p, ink: p.bi, soft: p.bs, acc: p.ba, lb: p.bi, lf: p.bande}; }
   if (k.sigH) { let sy = z.sans || k.droite ? libre : Math.min(libre, y + 40 * u), x = z.l; const d = rond === 'icone' ? 92 * u : 100 * u, dec = rond ? d + (rond === 'icone' ? 20 : 22) * u : 0, lg = z.r - z.l - dec;
     const ajuste = (t, poids, px) => { do { c.font = `${poids} ${px}px ${SANS}`; px -= .5 * u; } while (c.measureText(t).width > lg && px > 10 * u); return c.measureText(t).width; };
     if (cen && rond) x = mi - (dec + Math.max(ajuste(m.nom, 700, 30 * u), ajuste(m.role, 500, 23 * u))) / 2;
@@ -191,7 +191,7 @@ function ecrire(c, z, u, m, p, k, rond, page) {
   /* En haut, le logo comme un en-tête de lettre ; en bas, l'adresse */
   if (z.logo != null) { const d = 58 * u; c.font = `800 ${25 * u}px ${SANS}`; const w = d + 14 * u + c.measureText('SYX Africa').width, lx = cen ? mi - w / 2 : z.bas ? z.r - w : z.l; /* sur une photo, à droite : les visages sont à gauche */
     drawLogo(c, lx, z.logo, d, p.lb, p.lf); c.textAlign = 'left'; c.fillStyle = p.ink; c.fillText('SYX Africa', lx + d + 14 * u, z.logo + d / 2 + 9 * u); }
-  cote(); c.fillStyle = q.soft; c.font = `600 ${(k.droite ? 23 : 21) * u}px ${SANS}`; if (k.droite) c.textAlign = 'right'; c.fillText(cen && page ? `${m.url}   ${page}` : m.url, k.droite ? z.r : X, ligne);
+  cote(); c.fillStyle = q.soft; c.font = `600 ${(k.droite ? 23 : 21) * u}px ${SANS}`; if (k.droite) c.textAlign = 'right'; c.fillText(cen && page ? `${m.url}   ${page}`.trim() : m.url, k.droite ? z.r : X, ligne);
   if (page && !cen) { c.textAlign = 'right'; c.fillText(page, z.r, z.b - 6 * u); } c.textAlign = 'left';
 }
 async function dessiner(cv, o, scale = 1, encore = () => true) {
@@ -213,14 +213,14 @@ const couper = t => { const fins = [...t.matchAll(/\n{2,}|[.!?…]\s+/g)].map(x 
 
 /* ---- L'atelier ---- */
 const MOI = '../img/silas-badague-yingmon-900.webp';
-const DEF = {type: 'merci', titre: TYPES.merci[1], texte: TYPES.merci[2], nom: 'Silas Badagué Yingmon', role: 'Fondateur', url: 'syxafrica.com', fmt: 'carre', style: 'officiel', tons: {}, signe: 'photo', deux: false, fond: FONDS[0][0], cadre: 50};
+const DEF = {type: 'merci', titre: TYPES.merci[1], texte: TYPES.merci[2], nom: 'Silas Badagué Yingmon', role: 'Fondateur', url: 'syxafrica.com', fmt: 'carre', style: 'officiel', tons: {}, signe: 'photo', site: true, deux: false, fond: FONDS[0][0], cadre: 50};
 let S = {...DEF, ...(garde('syx-messages') || {})}, page = 0, tour = 0, perso = {moi: '', fond: ''}, opps = null;
 if (!S.maj2) { S.maj2 = 1; if (S.role === 'Fondateur de SYX Africa') S.role = 'Fondateur'; S.texte = S.texte.replace('Ce site est aussi le vôtre.', 'Cette plateforme est aussi la vôtre.'); } // une seule fois : anciens textes par défaut
 if (S.rond === false) S.signe = 'nom'; delete S.rond; // ancien réglage : une case à cocher
-if (!['photo', 'icone', 'nom'].includes(S.signe)) S.signe = 'photo'; if (!STYLES[S.style]) S.style = 'officiel'; if (!FMTS[S.fmt]) S.fmt = 'carre'; if (!TYPES[S.type]) S.type = 'libre';
+if (!['photo', 'icone', 'nom', 'rien'].includes(S.signe)) S.signe = 'photo'; if (!STYLES[S.style]) S.style = 'officiel'; if (!FMTS[S.fmt]) S.fmt = 'carre'; if (!TYPES[S.type]) S.type = 'libre';
 const sauver = () => garde('syx-messages', S);
 const parties = () => (S.deux && couper(S.texte)) || [S.texte];
-const options = (i, style = S.style) => { const P = parties(), n = P.length; return {...S, style, ton: S.tons[style] || 0, texte: P[i] || '', titre: i ? '' : S.titre, nom: i === n - 1 ? (S.type === 'citation' && S.nom ? 'Partagée par ' + S.nom : S.nom) : '', role: i === n - 1 ? S.role : '', page: n > 1 && i < n - 1 ? 'À suivre (1/2)' : '', moi: perso.moi || MOI, fond: S.fond === 'perso' && perso.fond ? perso.fond : `../img/${S.fond === 'perso' ? FONDS[0][0] : S.fond}-1200.webp`}; };
+const options = (i, style = S.style) => { const P = parties(), n = P.length; return {...S, style, ton: S.tons[style] || 0, texte: P[i] || '', titre: i ? '' : S.titre, url: S.site ? S.url : '', nom: i === n - 1 && S.signe !== 'rien' ? (S.type === 'citation' && S.nom ? 'Partagée par ' + S.nom : S.nom) : '', role: i === n - 1 && S.signe !== 'rien' ? S.role : '', page: n > 1 && i < n - 1 ? 'À suivre (1/2)' : '', moi: perso.moi || MOI, fond: S.fond === 'perso' && perso.fond ? perso.fond : `../img/${S.fond === 'perso' ? FONDS[0][0] : S.fond}-1200.webp`}; };
 const mots = () => S.texte.trim().split(/\s+/).filter(Boolean).length;
 
 function vignettes() { box.querySelectorAll('[data-vs]').forEach(b => { const cv = b.querySelector('canvas'); dessiner(cv, {...options(Math.min(page, parties().length - 1), b.dataset.vs), fmt: 'carre'}, .2); }); }
@@ -237,7 +237,7 @@ const on = (sel, cond) => box.querySelectorAll(sel).forEach(b => { const v = con
 function etat() {
   on('[data-ty]', b => b.dataset.ty === S.type); on('[data-vs]', b => b.dataset.vs === S.style); on('[data-fm]', b => b.dataset.fm === S.fmt); on('[data-im]', b => b.dataset.im === S.fond);
   const st = STYLES[S.style]; $('#mg-tons').innerHTML = st.tons.map(([n, col], i) => `<button type="button" data-tn="${i}" class="${i === (S.tons[S.style] || 0) ? 'on' : ''}" aria-pressed="${i === (S.tons[S.style] || 0)}"><span style="background:${col}"></span>${n}</button>`).join('');
-  $('#mg-fonds').hidden = st.photo !== 'fond'; on('[data-sg]', b => b.dataset.sg === S.signe); $('#mg-sp').hidden = !st.sansRond || S.signe !== 'photo'; $('#mg-src').hidden = !['opportunite', 'citation'].includes(S.type); $('#mg-moi').hidden = st.photo !== 'moi' && S.signe !== 'photo';
+  $('#mg-fonds').hidden = st.photo !== 'fond'; on('[data-sg]', b => b.dataset.sg === S.signe); $('.mg-si').hidden = S.signe === 'rien'; $('#mg-sp').hidden = !st.sansRond || S.signe !== 'photo'; $('#mg-src').hidden = !['opportunite', 'citation'].includes(S.type); $('#mg-moi').hidden = st.photo !== 'moi' && S.signe !== 'photo';
 }
 const remplir = () => { $('#mg-ti').value = S.titre; $('#mg-tx').value = S.texte; $('#mg-no').value = S.nom; $('#mg-ro').value = S.role; };
 
@@ -267,7 +267,7 @@ function monter() {
       <label class="mg-cd">Déplacer l'image <input type="range" id="mg-cd" min="0" max="100" value="${S.cadre}"></label></div>
     <div><span class="lb">Format</span><div class="qx-f">${Object.entries(FMTS).map(([k, [w, h, n, use]]) => { const s = taille / Math.max(w, h); return `<button type="button" data-fm="${k}"><i style="width:${Math.round(w * s)}px;height:${Math.round(h * s)}px"></i><b>${n}</b><small>${use}</small></button>`; }).join('')}</div></div>
     <div><span class="lb">Signature</span><div class="mg-si"><input type="text" id="mg-no" maxlength="60" aria-label="Nom" placeholder="Nom"><input type="text" id="mg-ro" maxlength="60" aria-label="Fonction" placeholder="Fonction"></div>
-      <div class="qx-row" style="margin-top:8px"><div class="mg-ty" role="group" aria-label="À côté du nom"><button type="button" data-sg="photo">Ma photo</button><button type="button" data-sg="icone">Icône SYX Africa</button><button type="button" data-sg="nom">Nom seul</button></div><button class="btn line" type="button" id="mg-moi">Changer ma photo</button></div><p class="muted sm" id="mg-sp" style="margin:8px 0 0" hidden>Dans ce style, votre photo est déjà en grand : elle n'est pas répétée près du nom.</p></div>
+      <div class="qx-row" style="margin-top:8px"><div class="mg-ty" role="group" aria-label="À côté du nom"><button type="button" data-sg="photo">Ma photo</button><button type="button" data-sg="icone">Icône SYX Africa</button><button type="button" data-sg="nom">Nom seul</button><button type="button" data-sg="rien">Sans signature</button></div><button class="btn line" type="button" id="mg-moi">Changer ma photo</button></div><p class="muted sm" id="mg-sp" style="margin:8px 0 0" hidden>Dans ce style, votre photo est déjà en grand : elle n'est pas répétée près du nom.</p><label class="mg-ad"><input type="checkbox" id="mg-ad"${S.site ? ' checked' : ''}> Afficher syxafrica.com en bas</label></div>
     <div class="qx-acts"><button class="btn gold" type="button" id="mg-dl">Télécharger l'image</button><button class="btn navy" type="button" id="mg-sh">Partager</button></div>
     <p class="muted sm qx-msg" id="mg-msg" role="status">L'image est fabriquée sur votre appareil. Rien n'est publié.</p>
     <input type="file" id="mg-fi" accept="image/*" hidden>
@@ -298,7 +298,7 @@ box.addEventListener('click', async e => {
   if (b.id === 'mg-sh') { const L = await fichiers(); if (navigator.canShare && navigator.canShare({files: L})) navigator.share({files: L}).catch(() => {}); else { await telecharger(); dire('Votre navigateur ne partage pas les images : elle est téléchargée, joignez-la à votre message.'); } }
 });
 let pour = 'moi'; const choisir = q => { pour = q; $('#mg-fi').value = ''; $('#mg-fi').click(); };
-box.addEventListener('change', e => { if (e.target.id === 'mg-fi' && e.target.files[0]) { const u = URL.createObjectURL(e.target.files[0]); charger(u).then(i => { if (!i) return dire('Cette photo ne s\'ouvre pas. Essayez une image JPEG ou PNG.'); perso[pour] = u; if (pour === 'fond') S.fond = 'perso'; etat(); maj(); dire('Votre photo sert à cette image. Elle n\'est pas envoyée sur le site, et il faudra la choisir à nouveau la prochaine fois.'); }); }
+box.addEventListener('change', e => { if (e.target.id === 'mg-ad') { S.site = e.target.checked; return maj(); } if (e.target.id === 'mg-fi' && e.target.files[0]) { const u = URL.createObjectURL(e.target.files[0]); charger(u).then(i => { if (!i) return dire('Cette photo ne s\'ouvre pas. Essayez une image JPEG ou PNG.'); perso[pour] = u; if (pour === 'fond') S.fond = 'perso'; etat(); maj(); dire('Votre photo sert à cette image. Elle n\'est pas envoyée sur le site, et il faudra la choisir à nouveau la prochaine fois.'); }); }
 });
 box.addEventListener('input', e => { const k = {'mg-ti': 'titre', 'mg-tx': 'texte', 'mg-no': 'nom', 'mg-ro': 'role', 'mg-cd': 'cadre'}[e.target.id]; if (!k) return; S[k] = k === 'cadre' ? +e.target.value : e.target.value; if (k === 'texte' && S.deux && !couper(S.texte)) S.deux = false; maj(false); });
 
@@ -311,6 +311,7 @@ const css = document.createElement('style'); css.textContent = `
 .mg-ty{display:flex;flex-wrap:wrap;gap:7px}.mg-ty button{font:600 13.5px system-ui,sans-serif;padding:8px 13px;border-radius:999px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer}.mg-ty .on{background:var(--navy);border-color:var(--navy);color:#fff}html.dark .mg-ty .on{background:var(--gold);border-color:var(--gold);color:#102653}
 #msg-box textarea{width:100%;font:inherit;font-size:15px;line-height:1.5;padding:10px 12px;border-radius:10px;border:1px solid var(--rule);background:var(--card);color:var(--ink);resize:vertical}
 .mg-si{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mg-im{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.mg-im button{padding:0;border:0;border-radius:8px;overflow:hidden;cursor:pointer;aspect-ratio:4/3;background:var(--tint);color:var(--ink);font:600 12.5px system-ui,sans-serif}.mg-im img{width:100%;height:100%;object-fit:cover;display:block}.mg-im .on{outline:3px solid var(--gold);outline-offset:1px}
+.mg-ad{display:flex;gap:9px;align-items:center;font-size:14px;margin-top:12px;cursor:pointer}.mg-ad input{width:18px;height:18px;margin:0;accent-color:var(--navy)}
 .mg-cd{display:flex;gap:10px;align-items:center;font-size:13.5px;margin-top:10px}.mg-cd input{flex:1}
 @media(max-width:560px){.mg-si{grid-template-columns:1fr}.mg-st{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}}`; document.head.appendChild(css);
 window.SYXMessages = {dessiner, options}; // essais
