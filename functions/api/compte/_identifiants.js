@@ -64,6 +64,14 @@ export const compterEssai = async (env, id) => {
     WHERE compte_id = ? AND (essais < ? OR fenetre < ?)`).bind(debut, debut, t, id, ESSAIS, debut).run();
   return r.meta.changes > 0;
 };
+/* Garde la trace d'un mauvais mot de passe (quoi : 'mdp') ou d'un code demandé ('codes'), pour l'alerte de l'espace fondateur */
+export const noterEssai = async (env, id, quoi) => {
+  const c = quoi === 'codes' ? 'codes' : 'mdp', t = now();
+  try {
+    await env.DB.prepare(`INSERT INTO essais_mdp (compte_id, jour, ${c}, dernier) VALUES (?, ?, 1, ?) ON CONFLICT (compte_id, jour) DO UPDATE SET ${c} = ${c} + 1, dernier = excluded.dernier`).bind(id, today(t), t).run();
+    if (Math.random() < 0.02) await env.DB.prepare('DELETE FROM essais_mdp WHERE jour < ?').bind(today(t - 60 * 864e5)).run();
+  } catch (e) {}
+};
 export const oublierEssais = (env, id) => env.DB.prepare('UPDATE identifiants SET essais = 0 WHERE compte_id = ?').bind(id).run();
 export const poserMdp = async (env, id, mdp) => env.DB.prepare(`INSERT INTO identifiants (compte_id, mdp, mdp_le) VALUES (?, ?, ?)
   ON CONFLICT (compte_id) DO UPDATE SET mdp = excluded.mdp, mdp_le = excluded.mdp_le, essais = 0`).bind(id, await hacher(mdp), now()).run();
@@ -110,6 +118,9 @@ export const userCode = async (env, email) => (await env.DB.prepare('UPDATE code
 /* ----- Ouverture de la session, à la fin de chacun des trois parcours ----- */
 export const ouvrirSession = async (env, id, corps = {}) => {
   const token = randToken(), t = now();
+  // Dit seulement ici, une fois le mot de passe ou le code vérifié : personne d'autre n'apprend qu'un compte est suspendu
+  const s = await env.DB.prepare('SELECT jusqu, motif FROM suspensions WHERE compte_id = ? AND jusqu > ?').bind(id, t).first();
+  if (s) return json({erreur: 'suspendu', jusqu: s.jusqu, motif: s.motif}, 403);
   await env.DB.batch([
     env.DB.prepare('INSERT INTO sessions (hash, compte_id, expire) VALUES (?, ?, ?)').bind(await sha(token), id, t + SESSION_DAYS * 864e5),
     env.DB.prepare('INSERT OR IGNORE INTO visites (compte_id, jour) VALUES (?, ?)').bind(id, today(t)),

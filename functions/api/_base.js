@@ -42,6 +42,12 @@ const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS identifiants (
     compte_id INTEGER PRIMARY KEY, telephone TEXT, tel_cle TEXT UNIQUE, mdp TEXT, mdp_le INTEGER,
     essais INTEGER NOT NULL DEFAULT 0, fenetre INTEGER NOT NULL DEFAULT 0)`,
+  // Compte suspendu par le fondateur, jusqu'à une date : la connexion est refusée, puis le compte se rouvre tout seul
+  'CREATE TABLE IF NOT EXISTS suspensions (compte_id INTEGER PRIMARY KEY, jusqu INTEGER NOT NULL, motif TEXT NOT NULL, cree_le INTEGER NOT NULL)',
+  // Mauvais mots de passe et codes demandés, par compte et par jour : sert à repérer un compte que quelqu'un essaie d'ouvrir
+  'CREATE TABLE IF NOT EXISTS essais_mdp (compte_id INTEGER NOT NULL, jour TEXT NOT NULL, mdp INTEGER NOT NULL DEFAULT 0, codes INTEGER NOT NULL DEFAULT 0, dernier INTEGER NOT NULL, PRIMARY KEY (compte_id, jour))',
+  // « À ajouter au site » : demandes sans réponse que le fondateur a traitées. Une demande revient si quelqu'un la refait après
+  'CREATE TABLE IF NOT EXISTS manques_traites (type TEXT NOT NULL, texte TEXT NOT NULL, le INTEGER NOT NULL, PRIMARY KEY (type, texte))',
   // Codes envoyés par e-mail : confirmation à l'inscription (en attente tant qu'il n'est pas saisi) et mot de passe oublié
   `CREATE TABLE IF NOT EXISTS codes (
     email TEXT PRIMARY KEY, hash TEXT NOT NULL, expire INTEGER NOT NULL, essais INTEGER NOT NULL DEFAULT 0,
@@ -318,6 +324,8 @@ export const effacerTraces = async (DB, c) => {
   const email = String(c.email || '').toLowerCase();
   for (const [sql, ...v] of [
     ['DELETE FROM espace_donnees WHERE compte_id = ?', c.id],
+    ['DELETE FROM suspensions WHERE compte_id = ?', c.id],
+    ['DELETE FROM essais_mdp WHERE compte_id = ?', c.id],
     ['DELETE FROM consultants WHERE compte_id = ?', c.id],
     ["DELETE FROM fichiers_bouts WHERE fichier_id IN (SELECT id FROM fichiers WHERE compte_id = ?1 OR (cible = 'courrier' AND cible_id IN (SELECT id FROM courrier WHERE de = ?1 OR a = ?1)) OR (cible = 'fil' AND cible_id IN (SELECT id FROM fil WHERE compte_id = ?1)) OR (cible = 'rep' AND cible_id IN (SELECT id FROM fil_reponses WHERE (cible = 'fil' AND cible_id IN (SELECT id FROM fil WHERE compte_id = ?1)) OR (cible = 'bureau' AND cible_id IN (SELECT id FROM bureau WHERE compte_id = ?1)))))", c.id],
     ['DELETE FROM fichiers WHERE id NOT IN (SELECT fichier_id FROM fichiers_bouts) AND cree_le < ?', Date.now() - 36e5],

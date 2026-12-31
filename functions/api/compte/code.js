@@ -5,7 +5,7 @@
 
 import {json, ensure, readBody, now, canMail, sendMail, limite, adresseIp, HEURE, JOUR} from '../_base.js';
 import {lettre} from '../_mail.js';
-import {trouver, tropDepuisIp, empreinteCode, USAGES} from './_identifiants.js';
+import {trouver, noterEssai, tropDepuisIp, empreinteCode, USAGES} from './_identifiants.js';
 
 export async function onRequestPost({request, env}) {
   if (!env.DB) return json({erreur: 'sans-base'}, 503);
@@ -22,6 +22,7 @@ export async function onRequestPost({request, env}) {
   // Mot de passe oublié : la réponse est la même que le compte existe ou non
   if (!inscription && !q.compte) return json({ok: true});
   const email = inscription ? q.email : q.compte.email;
+  if (!inscription) await noterEssai(env, q.compte.id, 'codes');
 
   const ref = inscription && /^[A-Z0-9-]{3,32}$/.test(String(b.ref || '').toUpperCase()) ? String(b.ref).toUpperCase() : null;
   const en = b.langue === 'en', t = now();

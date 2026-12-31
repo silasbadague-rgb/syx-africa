@@ -16,8 +16,10 @@ export async function onRequestGet({request, env}) {
     DB.prepare('SELECT categorie, COUNT(*) AS n FROM comptes GROUP BY categorie ORDER BY n DESC'),
     DB.prepare('SELECT pays, COUNT(*) AS n FROM comptes WHERE pays IS NOT NULL GROUP BY pays ORDER BY n DESC LIMIT 15'),
     // Avec le nom de l'organisation et le statut d'ambassadeur, pour les reconnaître dans la liste (et les supprimer au besoin)
-    DB.prepare(`SELECT c.id, c.prenom, c.nom, c.email, c.pays, c.ville, c.categorie, c.ref, c.cree_le, c.derniere_visite, o.nom AS org, o.type AS org_type, a.statut AS amb, a.code AS amb_code
-      FROM comptes c LEFT JOIN organisations o ON o.compte_id = c.id LEFT JOIN ambassadeurs a ON a.compte_id = c.id ORDER BY c.cree_le DESC LIMIT 1000`),
+    DB.prepare(`SELECT c.id, c.prenom, c.nom, c.email, c.pays, c.ville, c.categorie, c.ref, c.cree_le, c.derniere_visite, o.nom AS org, o.type AS org_type, a.statut AS amb, a.code AS amb_code, s.jusqu AS susp_jusqu, s.motif AS susp_motif,
+        (SELECT SUM(mdp) FROM essais_mdp z WHERE z.compte_id = c.id AND z.dernier > ?2) AS essais, (SELECT SUM(codes) FROM essais_mdp z WHERE z.compte_id = c.id AND z.dernier > ?2) AS codes, (SELECT MAX(dernier) FROM essais_mdp z WHERE z.compte_id = c.id AND z.dernier > ?2) AS dernier_essai
+      FROM comptes c LEFT JOIN organisations o ON o.compte_id = c.id LEFT JOIN ambassadeurs a ON a.compte_id = c.id LEFT JOIN suspensions s ON s.compte_id = c.id AND s.jusqu > ?1
+      ORDER BY (s.jusqu IS NOT NULL OR COALESCE(essais, 0) >= 10 OR COALESCE(codes, 0) >= 5) DESC, c.cree_le DESC LIMIT 1000`).bind(t, t - 7 * 864e5),
     DB.prepare('SELECT a.*, c.prenom, c.nom, c.email, c.pays, c.ville FROM ambassadeurs a JOIN comptes c ON c.id = a.compte_id ORDER BY a.candidate_le DESC'),
     DB.prepare('SELECT k.*, c.prenom, c.nom FROM contributions k JOIN comptes c ON c.id = k.compte_id ORDER BY k.cree_le DESC LIMIT 300'),
     DB.prepare('SELECT t.*, c.prenom, c.nom FROM attestations t JOIN comptes c ON c.id = t.compte_id ORDER BY t.delivree_le DESC'),

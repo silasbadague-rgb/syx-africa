@@ -286,6 +286,27 @@ html.dark .cc .top .ic{color:var(--gold)}
 .fia+p{margin:12px 0 0;font-size:13px;color:var(--soft)}
 .alist ol.pays{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));column-gap:24px}
 @media (max-width:700px){.fia{grid-template-columns:repeat(2,1fr)}}
+/* Tableau de bord de l'audience : courbe à toucher, camemberts */
+.cb-t{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:12px 0 4px}
+.cb-m{display:flex;flex-wrap:wrap;gap:6px}.cb-m button{border:1px solid var(--rule);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 13px;font:600 13px system-ui,sans-serif;cursor:pointer}
+.cb-m button.on{border-color:var(--bar);box-shadow:inset 0 0 0 1px var(--bar);color:var(--info)}
+.cb-g{position:relative;margin-top:8px;touch-action:pan-y;cursor:pointer;border-radius:10px}.cb-g svg{display:block;width:100%;height:auto;overflow:visible}
+.cb-g:focus-visible{outline:3px solid var(--bar);outline-offset:4px}
+.cb-g text{fill:var(--soft);font:500 12px system-ui,sans-serif}.cb-g .gr{stroke:var(--rule);stroke-width:1}
+.cb-j{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;margin-top:14px;padding:14px;border-radius:14px;background:var(--tint);border:1px solid var(--rule)}
+.cb-j>button{width:44px;height:44px;border-radius:50%;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer;font-size:20px;line-height:1}.cb-j>button:disabled{opacity:.35;cursor:default}
+.cb-j h4{margin:0 0 8px;font:750 16px var(--disp);text-align:center}.cb-j h4 small{font:500 13px system-ui,sans-serif;color:var(--soft)}
+.cb-v{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px;text-align:center}.cb-v b{display:block;font:800 24px/1.15 var(--disp)}.cb-v span{font-size:13px;color:var(--soft)}.cb-v em{display:block;font-style:normal;font-size:12px;color:var(--soft)}.cb-v em.up{color:var(--ok)}.cb-v em.down{color:var(--bad)}
+.cb-d{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--soft)}.cb-d input{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:7px 9px}
+.dn{display:grid;grid-template-columns:170px 1fr;gap:18px;align-items:center}.dn svg{width:100%;height:auto;display:block}.dn svg text{fill:var(--ink)}
+.dn ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14px}.dn li{display:grid;grid-template-columns:12px 1fr auto;gap:9px;align-items:center}.dn li i{width:12px;height:12px;border-radius:4px}.dn li b{font-variant-numeric:tabular-nums}.dn li small{display:inline;color:var(--soft);font-weight:500;margin-left:4px}.alist .dn li{padding:5px 0;align-items:center;border:0}
+@media (max-width:520px){.dn{grid-template-columns:1fr}.dn svg{max-width:180px;margin:0 auto}.cb-j{padding:12px 8px;gap:4px}.cb-v{grid-template-columns:1fr 1fr}}
+.mq li{grid-template-columns:auto 1fr auto!important;align-items:center!important}.mq li>em{min-width:40px;text-align:center;background:var(--tint);border-radius:10px;padding:6px 8px}
+.susp{border:0;border-radius:18px;padding:22px;max-width:520px;width:calc(100% - 24px);background:var(--card);color:var(--ink);box-shadow:0 24px 70px rgba(10,26,61,.35)}.susp::backdrop{background:rgba(10,26,61,.55)}
+.susp h3{font-size:20px}.susp fieldset{border:0;margin:16px 0 0;padding:0}.susp legend{font-weight:700;padding:0;margin-bottom:8px}.susp .ch{display:flex;flex-wrap:wrap;gap:8px}
+.susp .ch label{border:1px solid var(--rule);border-radius:12px;padding:10px 13px;cursor:pointer;font-size:14px;display:flex;gap:7px;align-items:center}.susp .ch label:has(:checked){border-color:var(--bar);box-shadow:inset 0 0 0 1px var(--bar)}
+.susp input[type=date],.susp textarea,.susp select{font:inherit;color:inherit;background:var(--tint);border:1px solid var(--rule);border-radius:12px;padding:10px 12px;width:100%;margin-top:8px}.susp .bas{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:18px}
+.ctb{display:flex;gap:6px;flex-wrap:wrap}#ct .ctb{min-width:285px;margin-top:8px}.ctb .btn{padding:6px 10px;font-size:13px}
 .cols-x{display:flex;justify-content:space-between;font-size:12px;color:var(--soft);margin-top:6px}
 .gate{padding:22px;display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start}
 .gate .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--navy);color:var(--gold)}
@@ -677,9 +698,10 @@ html.dark .nav a.on{background:#18243d}
 
    <section class="blk" id="audience">
     <div class="sh"><div><h2><span class="dot"></span>Audience</h2><p>Qui vient, ce que les gens cherchent, ce qu'ils demandent à l'assistant, et ce qu'ils n'ont pas trouvé. Mesure anonyme, sans cookie, robots écartés.</p></div>
-     <div class="ract" data-v="audience pays recherches questions croissance"><div class="seg" id="aseg"><button data-d="7">7 jours</button><button data-d="30" class="on">30 jours</button><button data-d="90">3 mois</button></div>
+     <div class="ract" data-v="audience pays manques recherches questions croissance"><div class="seg" id="aseg"><button data-d="7">7 jours</button><button data-d="30" class="on">30 jours</button><button data-d="90">3 mois</button><button data-d="365">1 an</button></div>
      <button class="btn line" type="button" id="a-reload"><svg class="i"><use href="#i-clock"/></svg>Actualiser</button></div></div>
     <div id="aud"><div class="card load">Chargement…</div></div>
+    <div id="manq" data-v="manques"></div>
    </section>
 
    <section class="blk" id="croissance">
@@ -868,6 +890,7 @@ const TABS = [
   ['audience', 'Audience et croissance', 'i-eye', [
     ['audience', 'Vue d\'ensemble', 'audience', 'Combien de personnes viennent, et ce qu\'elles regardent. Mesure anonyme, sans cookie, robots écartés.'],
     ['pays', 'Pays', 'audience croissance', 'D\'où viennent vos visiteurs, sur la période choisie.'],
+    ['manques', 'À ajouter au site', 'audience', 'Ce que les visiteurs ont cherché ou demandé sans trouver de réponse. De quoi renforcer le site.'],
     ['recherches', 'Recherches', 'audience', 'Ce que les gens cherchent sur le site, et ce qu\'ils n\'ont pas trouvé.'],
     ['questions', 'Questions à l\'assistant', 'audience', 'Ce que les visiteurs demandent à l\'assistant, sans nom ni e-mail.'],
     ['croissance', 'Croissance', 'audience croissance', 'Visites, nouveaux membres et nouveaux ambassadeurs, sur la période choisie.'],
@@ -1230,8 +1253,8 @@ function render(D) {
 /* Audience : statistiques anonymes, lues avec la clé de l'espace (ADMIN_KEY réglée dans Cloudflare) */
 const KK = 'syx-fondateur-cle';
 let aDays = 30; // période choisie : elle vaut pour toutes les pages d'« Audience et croissance »
-const periode = () => aDays === 90 ? '3 derniers mois' : `${aDays} derniers jours`;
-const PAGES = {accueil: 'Accueil', bourses: 'Bourses', ecoles: 'Écoles', filieres: 'Filières', offres: 'Offres', emplois: 'Emplois', assistant: 'Assistant', recherche: 'Recherche', ambassadeurs: 'Ambassadeurs', compte: 'Compte', formations: 'Formations', actualites: 'Actualités', concours: 'Concours', agriculture: 'Agriculture'};
+const periode = () => aDays === 365 ? '12 derniers mois' : aDays === 90 ? '3 derniers mois' : `${aDays} derniers jours`;
+const PAGES = {eligibilite: 'À quoi ai-je droit ?', accueil: 'Accueil', bourses: 'Bourses', ecoles: 'Écoles', filieres: 'Filières', offres: 'Offres', emplois: 'Emplois', assistant: 'Assistant', recherche: 'Recherche', ambassadeurs: 'Ambassadeurs', compte: 'Compte', formations: 'Formations', actualites: 'Actualités', concours: 'Concours', agriculture: 'Agriculture'};
 const pageName = p => PAGES[p] || (p ? p.charAt(0).toUpperCase() + p.slice(1).replace(/-/g, ' ') : '—');
 const getKey = () => { try { return localStorage.getItem(KK) || ''; } catch (e) { return ''; } };
 const noStats = () => { try { return localStorage.getItem('syx-no-stats') === '1'; } catch (e) { return false; } };
@@ -1275,14 +1298,84 @@ function loadAud(garder) {
 }
 /* Les jours de la période, comptés depuis le premier jour donné par le serveur */
 const joursDe = j => Array.from({length: j.jours}, (_, i) => new Date(Date.parse(j.debut) + i * 864e5).toISOString().slice(0, 10));
+/* ----- Tableau de bord : une courbe à toucher et des camemberts -----
+   courbeHtml(id, …) donne la place, courbe(id, …) la dessine. series : [{k, nom, unite: [un, plusieurs], vals}], une seule affichée à la fois. */
+const CB = {}; // ce que le fondateur a choisi (mesure, jour, cumul), gardé quand les chiffres s'actualisent
+const fjl = d => fmtD(new Date(d + 'T12:00:00'), {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'});
+const fjc = d => fmtD(new Date(d + 'T12:00:00'), {day: 'numeric', month: 'short'});
+const palier = m => { if (m <= 4) return 1; const b = 10 ** Math.floor(Math.log10(m / 4)); return [1, 2, 5, 10].map(x => x * b).find(x => m / x <= 4); };
+const courbeHtml = (id, titre, sub, v) => `<div class="card alist wide" data-v="${v}"><h3>${ico('i-chart')}${titre}</h3><div class="sub">${sub}</div><div id="${id}"></div></div>`;
+function courbe(id, D, series, note = '') {
+  const box = $('#' + id); if (!box) return;
+  const E = CB[id] = CB[id] || {k: series[0].k, cumul: false, jour: null}, n = D.length;
+  const dessine = garde => {
+    const s = series.find(x => x.k === E.k) || series[0]; let i = D.indexOf(E.jour); if (i < 0) i = n - 1;
+    let c = 0; const V = E.cumul ? s.vals.map(x => c += x) : s.vals, pas = palier(Math.max(...V, 0)), max = pas * Math.max(1, Math.ceil(Math.max(...V, 0) / pas));
+    const W = Math.max(300, Math.round(box.clientWidth || 700)), H = W < 520 ? 210 : 260, L = 14 + String(nf(max)).length * 7.5, R = 14, haut = 16, bas = 26;
+    const x = k => n < 2 ? (L + W - R) / 2 : L + k * (W - L - R) / (n - 1), y = v => haut + (1 - v / max) * (H - haut - bas), P = V.map((v, k) => `${x(k).toFixed(1)},${y(v).toFixed(1)}`);
+    const nx = Math.min(n, W < 520 ? 4 : 7), reps = [...new Set(Array.from({length: nx}, (_, k) => Math.round(k * (n - 1) / Math.max(1, nx - 1))))];
+    const plein = n > 1 ? P.slice(0, -1).join(' ') : '', veille = i ? i - 1 : null;
+    const ecart = v => { if (veille === null || i === n - 1) return ''; // une journée en cours ne se compare pas à une journée entière
+      const d = v[i] - v[veille]; return `<em class="${d > 0 ? 'up' : d < 0 ? 'down' : ''}">${d ? (d > 0 ? '+' : '−') + nf(Math.abs(d)) + ' par rapport à la veille' : 'autant que la veille'}</em>`; };
+    box.innerHTML = `<div class="cb-t"><div class="cb-m" role="group" aria-label="Chiffre affiché">${series.length > 1 ? series.map(z => `<button type="button" data-k="${z.k}" class="${z === s ? 'on' : ''}" aria-pressed="${z === s}">${z.nom}</button>`).join('') : ''}</div>
+        <div class="seg"><button type="button" data-c="0" class="${E.cumul ? '' : 'on'}" aria-pressed="${!E.cumul}">Par jour</button><button type="button" data-c="1" class="${E.cumul ? 'on' : ''}" aria-pressed="${E.cumul}">Cumulé</button></div></div>
+      <div class="cb-g" tabindex="0" role="slider" aria-label="${esc(s.nom)}, jour choisi. Flèches gauche et droite pour changer de jour." aria-valuemin="0" aria-valuemax="${n - 1}" aria-valuenow="${i}" aria-valuetext="${fjl(D[i])} : ${plural(V[i], ...s.unite)}"><svg viewBox="0 0 ${W} ${H}" aria-hidden="true">
+        ${Array.from({length: max / pas + 1}, (_, k) => `<line class="gr" x1="${L}" x2="${W - R}" y1="${y(k * pas)}" y2="${y(k * pas)}"/><text x="${L - 8}" y="${y(k * pas) + 4}" text-anchor="end">${nf(k * pas)}</text>`).join('')}
+        ${reps.map(k => `<text x="${x(k)}" y="${H - 6}" text-anchor="${n < 2 ? 'middle' : k === 0 ? 'start' : k === n - 1 ? 'end' : 'middle'}">${fjc(D[k])}</text>`).join('')}
+        ${n > 1 ? `<polygon points="${x(0)},${y(0)} ${P.join(' ')} ${x(n - 1)},${y(0)}" fill="var(--bar)" opacity=".1"/><polyline points="${plein}" fill="none" stroke="var(--bar)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><polyline points="${P.slice(-2).join(' ')}" fill="none" stroke="var(--bar)" stroke-width="2.4" stroke-dasharray="5 5" stroke-linecap="round"/>` : ''}
+        ${n <= 31 ? V.map((v, k) => `<circle cx="${x(k)}" cy="${y(v)}" r="3.2" fill="var(--bar)"/>`).join('') : ''}
+        <line x1="${x(i)}" x2="${x(i)}" y1="${haut - 6}" y2="${y(0)}" stroke="var(--gold)" stroke-width="2"/><circle cx="${x(i)}" cy="${y(V[i])}" r="7" fill="var(--gold)" stroke="var(--card)" stroke-width="3"/></svg></div>
+      <div class="cb-j"><button type="button" data-p="-1" aria-label="Jour d'avant" ${i ? '' : 'disabled'}>‹</button><div aria-live="polite"><h4>${fjl(D[i])}${i === n - 1 ? ' <small>(journée en cours)</small>' : ''}</h4><div class="cb-v">${series.map(z => `<div><b>${nf(z.vals[i])}</b><span>${z.vals[i] > 1 ? z.unite[1] : z.unite[0]}</span>${ecart(z.vals)}</div>`).join('')}</div>
+        ${E.cumul ? `<p class="sm muted" style="text-align:center;margin:10px 0 0">Depuis le ${fjc(D[0])}, cela fait ${plural(V[i], ...s.unite)} en tout.</p>` : ''}</div><button type="button" data-p="1" aria-label="Jour d'après" ${i < n - 1 ? '' : 'disabled'}>›</button></div>
+      <div class="cb-t"><label class="cb-d">Aller à une date <input type="date" min="${D[0]}" max="${D[n - 1]}" value="${D[i]}"></label><span class="sm muted">${note}</span></div>`;
+    const g = box.querySelector('.cb-g'), aller = k => { E.jour = D[Math.max(0, Math.min(n - 1, k))]; dessine(true); };
+    if (garde) g.focus({preventScroll: true});
+    const vers = e => { const r = g.getBoundingClientRect(); return n < 2 ? 0 : Math.round(((e.clientX - r.left) / r.width * W - L) / (W - L - R) * (n - 1)); };
+    g.onclick = e => aller(vers(e));
+    g.onkeydown = e => { const k = {ArrowLeft: i - 1, ArrowDown: i - 1, ArrowRight: i + 1, ArrowUp: i + 1, Home: 0, End: n - 1}[e.key]; if (k !== undefined) { e.preventDefault(); aller(k); } };
+    box.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { E.k = b.dataset.k; dessine(); });
+    box.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { E.cumul = b.dataset.c === '1'; dessine(); });
+    box.querySelectorAll('[data-p]').forEach(b => b.onclick = () => aller(i + +b.dataset.p));
+    box.querySelector('input').onchange = e => { const k = D.indexOf(e.target.value); if (k >= 0) aller(k); };
+  };
+  dessine();
+  // La largeur n'est connue que lorsque la rubrique s'ouvre : on redessine quand elle change
+  let l = box.clientWidth; if (box.obs) box.obs.disconnect();
+  if (window.ResizeObserver) (box.obs = new ResizeObserver(() => { if (box.clientWidth && Math.abs(box.clientWidth - l) > 8) { l = box.clientWidth; dessine(); } })).observe(box);
+}
+/* Camembert : quelques parts seulement (cinq, puis « Autres »), chiffres écrits à côté */
+const PARTS = () => DARK() ? ['#338ced', '#e76624', '#00a888', '#d28e05', '#e24d8b', '#7d879a'] : ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac', '#8791a5'];
+function camembert(titre, ic, sub, rows, unite, v) {
+  const L = rows.filter(r => r[1] > 0).sort((a, b) => b[1] - a[1]), parts = L.length > 6 ? L.slice(0, 5).concat([['Autres', L.slice(5).reduce((s, r) => s + r[1], 0)]]) : L, tot = parts.reduce((s, r) => s + r[1], 0), C = PARTS();
+  const pc = x => { const p = x / tot * 100; return p > 0 && p < 1 ? 'moins de 1 %' : Math.round(p) + ' %'; };
+  let a = -Math.PI / 2; const arc = (x, k) => { const f = x / tot, b = a + f * 2 * Math.PI, g = parts.length > 1 ? .012 : 0, pt = (r, t) => `${(80 + r * Math.cos(t)).toFixed(2)} ${(80 + r * Math.sin(t)).toFixed(2)}`, d = a + Math.min(g, f), e = b - Math.min(g, f), G = e - d > Math.PI ? 1 : 0; a = b;
+    return f > .9999 ? `<circle cx="80" cy="80" r="61" fill="none" stroke="${C[k]}" stroke-width="30"/>` : `<path d="M${pt(76, d)}A76 76 0 ${G} 1 ${pt(76, e)}L${pt(46, e)}A46 46 0 ${G} 0 ${pt(46, d)}Z" fill="${C[k]}" data-tip="<b>${esc(parts[k][0])}</b>${plural(x, ...unite)}, ${pc(x)}"/>`; };
+  return `<div class="card alist" data-v="${v}"><h3>${ico(ic)}${titre}</h3><div class="sub">${sub}</div>${tot ? `<div class="dn"><svg viewBox="0 0 160 160" role="img" aria-label="${esc(titre)} : ${esc(parts.map(r => r[0] + ' ' + pc(r[1])).join(', '))}">${parts.map((r, k) => arc(r[1], k)).join('')}<text x="80" y="82" text-anchor="middle" style="font:800 24px var(--disp)">${nf(tot)}</text><text x="80" y="98" text-anchor="middle" style="font:500 11px system-ui,sans-serif;fill:var(--soft)">${tot > 1 ? unite[1] : unite[0]}</text></svg>
+    <ul>${parts.map((r, k) => `<li><i style="background:${C[k]}"></i><span>${esc(r[0])}</span><b>${nf(r[1])} <small>${pc(r[1])}</small></b></li>`).join('')}</ul></div>` : '<p class="muted sm">Rien pour cette période.</p>'}</div>`;
+}
+/* « À ajouter au site » : recherches sans résultat et questions restées sans réponse, les plus demandées d'abord */
+function drawManques(j) {
+  const M = j.manques || [], T = j.manquesTraites || [], nom = {recherche: ['info', 'Recherche'], manque: ['warn', 'Assistant']}, box = $('#manq');
+  const quand = x => fmtD(new Date(x), {day: 'numeric', month: 'short'});
+  box.innerHTML = `<div class="card alist wide"><h3>${ico('i-alert')}Ce que les visiteurs n'ont pas trouvé</h3><div class="sub">Les recherches sans résultat, et les questions auxquelles l'assistant n'a pas su répondre. Les plus demandées en premier. Une demande marquée « Traité » revient seulement si quelqu'un la refait.</div>
+      ${M.length ? `<div class="mf"><div class="seg" id="mq-f"><button type="button" data-f="" class="on">Tout (${M.length})</button><button type="button" data-f="recherche">Recherches (${M.filter(x => x.type === 'recherche').length})</button><button type="button" data-f="manque">Assistant (${M.filter(x => x.type === 'manque').length})</button></div><button class="btn line" type="button" id="mq-c">Copier la liste</button></div><ol class="mq" id="mq-l"></ol>` : '<p class="muted">Rien à ajouter pour cette période : chaque demande a trouvé une réponse.</p>'}
+      <p class="muted sm" style="margin:12px 0 0">Les questions sans réponse sont relevées depuis la mise en ligne de cette page. L'assistant peut se tromper : relisez avant d'ajouter.</p></div>
+    ${T.length ? `<details class="card alist" style="margin-top:14px"><summary style="cursor:pointer;font-weight:700">Déjà traités (${T.length})</summary><ol class="mq" style="margin-top:10px">${T.map((x, i) => `<li><span class="pill ${nom[x.type][0]}">${nom[x.type][1]}</span><span>${esc(x.texte)}<small>traité le ${quand(x.le)}</small></span><button class="btn line" type="button" data-r="${i}">Remettre</button></li>`).join('')}</ol></details>` : ''}`;
+  let f = ''; const liste = () => M.filter(x => !f || x.type === f);
+  const draw = () => { $('#mq-l').innerHTML = liste().map(x => `<li><em title="Nombre de demandes">${nf(x.n)}×</em><span>${esc(x.texte)}<small><span class="pill ${nom[x.type][0]}">${nom[x.type][1]}</span> dernière fois le ${quand(x.dernier)}${x.pays ? ' · ' + esc(x.pays.split(',').slice(0, 4).map(paysV).join(', ')) : ''}</small></span><button class="btn ok" type="button" data-t="${M.indexOf(x)}">Traité</button></li>`).join('') || '<li><span class="muted">Rien ici.</span></li>'; };
+  if (M.length) { draw(); $('#mq-f').onclick = e => { const b = e.target.closest('button'); if (!b) return; f = b.dataset.f; document.querySelectorAll('#mq-f button').forEach(x => x.classList.toggle('on', x === b)); draw(); };
+    $('#mq-c').onclick = () => navigator.clipboard.writeText(liste().map(x => `${x.n}× ${x.texte} (${nom[x.type][1].toLowerCase()})`).join('\n')).then(() => toast('Liste copiée.')).catch(() => toast('Copie impossible sur cet appareil.', true)); }
+  box.onclick = async e => { const b = e.target.closest('[data-t],[data-r]'); if (!b) return; const x = b.dataset.t !== undefined ? M[b.dataset.t] : T[b.dataset.r]; b.disabled = true;
+    const [st, r] = await madmin({quoi: 'manque', type: x.type, texte: x.texte, decision: b.dataset.t !== undefined ? 'traite' : 'rouvrir'}).catch(() => [0, {}]);
+    if (st === 200) loadAud(true); else { b.disabled = false; toast('Action impossible : ' + (r.erreur || st), true); } };
+}
 function drawAud(j) {
   const t = j.total || {}, n = v => nf(v || 0);
   const per = periode(), days = joursDe(j);
   const byDay = new Map((j.parJour || []).map(d => [d.jour, d]));
-  const vals = days.map(d => (byDay.get(d) || {}).visiteurs || 0), max = Math.max(1, ...vals);
   const fd = d => fmtD(new Date(d + 'T00:00:00'), {day: 'numeric', month: 'short'});
   const list = (title, ic, sub, rows, fmt, v, cls = '') => `<div class="card alist ${cls}" data-v="${v}"><h3>${ico(ic)}${title}</h3><div class="sub">${sub}</div>${rows && rows.length ? `<ol>${rows.map(fmt).join('')}</ol>` : '<p class="muted sm">Rien pour cette période.</p>'}</div>`;
-  const langs = Object.fromEntries((j.langues || []).map(x => [x.langue, x.n])); const lt = (langs.fr || 0) + (langs.en || 0);
+  const langs = Object.fromEntries((j.langues || []).map(x => [x.langue, x.n]));
   const F = j.fiabilite || {}, ecartes = (F.robots || 0) + (F.serveurs || 0);
   const detail = x => [x.sans_geste && `${nf(x.sans_geste)} sans geste`, (x.robots + x.serveurs) && `${plural(x.robots + x.serveurs, 'robot écarté', 'robots écartés')}`].filter(Boolean).join(' · ');
   $('#aud').innerHTML = `${noStats() ? `<p class="muted sm" data-v="audience pays recherches croissance" style="margin:0 0 12px">Vos propres visites et recherches depuis cet appareil ne sont pas comptées. <a href="${adresse(VUES.compteur)}">Changer ce réglage</a></p>` : ''}
@@ -1294,23 +1387,28 @@ function drawAud(j) {
       <div class="card"><b>${n(t.sans_resultat)}</b><span>recherches sans résultat</span></div>
     </div>
     <div class="agrid">
+      ${courbeHtml('cb-aud', 'Jour après jour', 'Touchez la courbe pour lire les chiffres d\'un jour précis. Une visite = un visiteur sur une journée.', 'audience')}
+      ${camembert('Pays des visiteurs', 'i-globe', `Les cinq premiers pays, sur les ${per}.`, (j.pays || []).map(x => [paysV(x.pays), x.confirmees]), ['visite', 'visites'], 'audience pays')}
+      ${camembert('Langue de lecture', 'i-msg', 'La langue choisie par les visiteurs.', [['Français', langs.fr || 0], ['Anglais', langs.en || 0]], ['visite', 'visites'], 'audience')}
       <div class="card alist wide" data-v="audience"><h3>${ico('i-users')}De vraies personnes ?</h3><div class="sub">Une visite est confirmée quand la personne touche l'écran, bouge la souris ou tape au clavier.</div>
         <div class="fia"><div><b>${n(F.confirmees)}</b><span>visites confirmées par un geste</span></div><div><b>${n(F.sans_geste)}</b><span>pages ouvertes sans aucun geste, non comptées</span></div><div><b>${nf(ecartes)}</b><span>robots et serveurs écartés</span></div></div>
         <p>${F.depuis ? `Compteur remis à zéro le ${fmtD(new Date(F.depuis + 'T00:00:00'))}. ` : 'Le comptage commencera à la prochaine visite. '}Un robot très élaboré peut imiter un geste : ces chiffres sont fiables, pas infaillibles.</p></div>
-      <div class="card alist wide" data-v="audience"><h3>${ico('i-chart')}Visites par jour</h3><div class="sub">Une visite = un visiteur sur une journée.${lt ? ` ${Math.round((langs.fr || 0) / lt * 100)} % en français, ${Math.round((langs.en || 0) / lt * 100)} % en anglais.` : ''}</div>
-        <div class="cols" role="img" aria-label="Visites par jour">${vals.map((v, i) => `<div style="height:${(v / max * 100).toFixed(1)}%" title="${fd(days[i])} : ${plural(v, 'visite', 'visites')}"></div>`).join('')}</div>
-        <div class="cols-x"><span>${fd(days[0])}</span><span>${fd(days[days.length - 1])}</span></div></div>
       <div class="card alist wide" data-v="pays"><h3>${ico('i-globe')}Pays des visiteurs</h3><div class="sub">Tous les pays des ${per}, d'après la connexion. Un nouveau pays s'ajoute tout seul dès sa première visite. Un VPN peut afficher un autre pays que le vrai.</div>
         ${j.pays && j.pays.length ? `<ol class="pays">${j.pays.map(x => `<li><span>${esc(paysV(x.pays))}<small>${detail(x)}</small></span><em>${nf(x.confirmees)}</em></li>`).join('')}</ol>` : '<p class="muted sm">Rien pour cette période.</p>'}</div>
       ${list('Introuvables : à ajouter au site', 'i-alert', 'Recherches qui n\'ont donné aucun résultat. Ce sont les manques à combler en priorité.', j.introuvables, x => `<li><span>${esc(x.texte)}<small>dernière fois le ${fd(x.jour)}</small></span><em>${x.n}×</em></li>`, 'recherches')}
       ${list('Recherches les plus fréquentes', 'i-search', 'Ce que les visiteurs tapent le plus souvent, avec le nombre moyen de résultats.', j.recherches, x => `<li><span>${esc(x.texte)}<small>${x.resultats == null ? '' : plural(x.resultats, 'résultat', 'résultats') + ' en moyenne'}</small></span><em>${x.n}×</em></li>`, 'recherches')}
       ${list('Questions fréquentes à l\'assistant', 'i-msg', 'Les questions posées plusieurs fois. De bonnes idées de pages ou de guides.', j.questionsFrequentes, x => `<li><span>${esc(x.texte)}</span><em>${x.n}×</em></li>`, 'questions')}
       ${list('Recherches rares', 'i-search', 'Tapées une seule fois : des besoins de niche ou des fautes de frappe.', j.rares, x => `<li><span>${esc(x.texte)}<small>${fd(x.jour)}${x.resultats === 0 ? ' · aucun résultat' : ''}</small></span><em>1×</em></li>`, 'recherches')}
-      ${list('Pages les plus vues', 'i-files', 'Les rubriques qui attirent le plus.', j.pages, x => `<li><span>${esc(pageName(x.page))}</span><em>${nf(x.n)}</em></li>`, 'audience')}
+      <div data-v="audience">${chart('Pages les plus vues', 'Les rubriques qui attirent le plus.', (j.pages || []).map(x => [pageName(x.page), x.n]), ['page vue', 'pages vues'])}</div>
       ${list('Robots écartés', 'i-alert', 'Reconnus à leur signature ou à leur réseau. Ils ne comptent dans aucun chiffre.', j.robots, x => `<li><span>${esc(x.nom)}</span><em>${nf(x.n)}</em></li>`, 'audience')}
       ${list('Dernières questions à l\'assistant', 'i-msg', 'Les 40 plus récentes, sans nom ni e-mail. Celles posées depuis vos appareils portent la mention « Vous » et ne comptent pas dans les chiffres.', j.questions, x => `<li><span>${esc(x.texte)}<small>${x.moi ? '<b>Vous</b> · ' : ''}${when(x.ts)}${x.pays ? ' · ' + esc(paysV(x.pays)) : ''}</small></span><em>${x.langue === 'en' ? 'EN' : 'FR'}</em></li>`, 'questions', 'wide')}
     </div>
     <div class="abar" data-v="compteur"><button class="btn line" type="button" id="nostat">${noStats() ? 'Vos visites ne comptent pas ici. Les compter' : 'Ne pas compter mes visites sur cet appareil'}</button><button class="btn line" type="button" id="czero">${ico('i-clock')}Remettre le compteur à zéro</button>${F.zero ? '<button class="btn line" type="button" id="cretour">Afficher de nouveau les anciennes visites</button>' : ''}<button class="btn line" type="button" id="kout">${ico('i-lock')}Me déconnecter de cet appareil</button></div>`;
+  // La courbe part du premier jour compté : pas de longue ligne à zéro avant
+  const D = days.filter(d => !F.depuis || d >= F.depuis), J = D.length ? D : days.slice(-1), de = c => J.map(d => (byDay.get(d) || {})[c] || 0);
+  courbe('cb-aud', J, [{k: 'visiteurs', nom: 'Visites', unite: ['visite', 'visites'], vals: de('visiteurs')}, {k: 'vues', nom: 'Pages vues', unite: ['page vue', 'pages vues'], vals: de('vues')}, {k: 'recherches', nom: 'Recherches', unite: ['recherche', 'recherches'], vals: de('recherches')}, {k: 'questions', nom: 'Questions', unite: ['question', 'questions'], vals: de('questions')}],
+    F.depuis && F.depuis > j.debut ? `Le comptage a commencé le ${fmtD(new Date(F.depuis + 'T12:00:00'))}.` : '');
+  drawManques(j);
   $('#nostat').onclick = () => { try { noStats() ? localStorage.setItem('syx-no-stats', '0') : localStorage.setItem('syx-no-stats', '1'); } catch (e) {} drawAud(j); };
   const compteur = async (quoi, msg) => { const [st, r] = await pfetch({quoi}); if (st === 200) { toast(msg); loadAud(true); } else alert('Action impossible : ' + (r.erreur || r.etat || st)); };
   $('#czero').onclick = () => { if (confirm('Remettre le compteur de visites à zéro ?\n\nLes visites, recherches et questions enregistrées jusqu\'à maintenant ne s\'afficheront plus dans l\'Audience, la Croissance et les rapports, même ceux des mois passés.\n\nRien n\'est effacé : un bouton permettra de les afficher de nouveau.')) compteur('compteur-zero', 'Compteur remis à zéro.'); };
@@ -1353,6 +1451,7 @@ function drawMem() {
     ['contributions', 'i-check', contr.length, 'action déclarée à vérifier', 'actions déclarées à vérifier'], ['signalements', 'i-alert', sigs.length, 'offre signalée', 'offres signalées'],
     ['avis', 'i-msg', (j.avis_site || []).filter(x => x.statut === 'nouveau').length, 'avis à lire', 'avis à lire'],
     ['mentors', 'i-users', partNew('mentor'), 'mentor à examiner', 'mentors à examiner'], ['temrecus', 'i-msg', partNew('temoignage'), 'témoignage à vérifier', 'témoignages à vérifier'], ['msgrecus', 'i-msg', partNew('message'), 'message à lire', 'messages à lire'], ['opportunites', 'i-star', partNew('opportunite'), 'opportunité proposée', 'opportunités proposées'], ['fichesecoles', 'i-edit', partNew('ecole'), 'fiche d\'école à vérifier', 'fiches d\'écoles à vérifier'],
+    ['comptes', 'i-lock', (j.comptes || []).filter(aSurveiller).length, 'compte à surveiller', 'comptes à surveiller'],
     ['consultants', 'i-brief', typeof consultantsAttente === 'function' ? consultantsAttente() : 0, 'envoi de consultant à lire', 'envois de consultants à lire'],
     ['bureau', 'i-files', typeof bureauAttente === 'function' ? bureauAttente() : 0, 'document de l\'équipe à lire', 'documents de l\'équipe à lire'],
     ['discussions', 'i-msg', typeof filAttente === 'function' ? filAttente() : 0, 'nouvelle publication dans les discussions', 'nouvelles publications dans les discussions'],
@@ -1642,19 +1741,47 @@ function delComptes(list) {
 }
 const ORGL = {entreprise: 'Entreprise', ecole: 'École ou université', fondation: 'Fondation', ong: 'ONG ou association', institution: 'Institution publique', autre: 'Organisation'};
 const AMBL = {candidature: 'candidat ambassadeur', accepte: 'ambassadeur', suspendu: 'ambassadeur suspendu', refuse: 'candidature refusée'};
+/* Suspendre un compte jusqu'à une date, ou le protéger quand quelqu'un d'autre essaie d'y entrer */
+const suspLe = ms => new Date(ms).toLocaleString('fr-FR', {timeZone: 'Africa/Douala', day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit'}).replace(/^1 /, '1er ');
+const aSurveiller = x => (x.essais || 0) >= 10 || (x.codes || 0) >= 5;
+const MOTIFS_SUSP = ['Fausse offre ou fausse information publiée', 'Demande d\'argent à des jeunes', 'Manque de respect envers un membre ou l\'équipe', 'Compte utilisé au nom d\'une autre personne'];
+const suiteMail = j => j.envoye === null ? 'La personne n\'a pas été prévenue par e-mail.' : j.envoye ? 'La personne est prévenue par e-mail.' : 'Attention : l\'e-mail n\'a pas pu partir. Prévenez la personne vous-même.';
+function suspendre(x) {
+  const d = document.createElement('dialog'); d.className = 'susp'; d.setAttribute('aria-labelledby', 'su-t'); const demain = isoDay(new Date(+maintenant() + 864e5)), fin = isoDay(new Date(+maintenant() + 365 * 864e5));
+  d.innerHTML = `<form method="dialog"><h3 id="su-t">${x.susp_jusqu ? 'Changer la suspension' : 'Suspendre ce compte'}</h3><p class="muted sm" style="margin:4px 0 0">${esc(fullName(x) || x.email)} · ${esc(x.email)}</p>
+    <fieldset><legend>Pendant combien de temps ?</legend><div class="ch">${[[1, '1 jour'], [7, '7 jours'], [30, '30 jours'], [0, 'Jusqu\'à une date']].map(([n, l]) => `<label><input type="radio" name="su-d" value="${n}" ${n === 7 ? 'checked' : ''}>${l}</label>`).join('')}</div><input type="date" id="su-j" min="${demain}" max="${fin}" value="${demain}" aria-label="Dernier jour de la suspension" hidden></fieldset>
+    <fieldset><legend>Pour quel motif ?</legend><select id="su-m" aria-label="Motif">${MOTIFS_SUSP.map(m => `<option>${esc(m)}</option>`).join('')}<option value="">Autre motif, que j'écris</option></select><textarea id="su-x" rows="2" maxlength="280" placeholder="Écrivez le motif. La personne le lira." aria-label="Motif écrit" hidden></textarea></fieldset>
+    <fieldset><label style="display:flex;gap:8px;align-items:center;cursor:pointer"><input type="checkbox" id="su-p" checked> Prévenir la personne par e-mail</label></fieldset>
+    <p class="sm" id="su-r" style="background:var(--tint);border-radius:12px;padding:10px 12px;margin:16px 0 0"></p><p class="sm" id="su-e" role="alert" style="color:var(--bad);margin:8px 0 0"></p>
+    <div class="bas"><button class="btn line" type="button" id="su-n">Annuler</button><button class="btn no" type="button" id="su-o">Suspendre</button></div></form>`;
+  document.body.appendChild(d); d.showModal(); d.onclose = () => d.remove(); const q = s => d.querySelector(s);
+  // Une date choisie compte jusqu'à la fin de cette journée, à l'heure de Douala
+  const jusqu = () => { const n = +q('[name=su-d]:checked').value; return n ? Date.now() + DECAL + n * 864e5 : Date.parse(q('#su-j').value + 'T23:59:00+01:00'); };
+  const maj = () => { q('#su-j').hidden = q('[name=su-d]:checked').value !== '0'; q('#su-x').hidden = !!q('#su-m').value; const t = jusqu(); q('#su-r').textContent = t ? `Le compte sera fermé jusqu'au ${suspLe(t)}, puis il se rouvrira tout seul. Rien n'est effacé.${x.amb === 'accepte' ? ' Sa carte d\'ambassadeur reste valide : suspendez-la aussi dans « Classement » si besoin.' : ''}` : 'Choisissez une date.'; };
+  if (x.susp_motif) { const m = x.susp_motif.replace(/\.$/, ''); q('#su-m').value = MOTIFS_SUSP.includes(m) ? m : ''; q('#su-x').value = m; }
+  d.oninput = maj; maj(); q('#su-n').onclick = () => d.close();
+  q('#su-o').onclick = async () => { const motif = (q('#su-m').value || q('#su-x').value).trim(), t = jusqu(); if (!t) return q('#su-e').textContent = 'Choisissez une date.'; if (motif.length < 5) return q('#su-e').textContent = 'Écrivez le motif.';
+    q('#su-o').disabled = true; const [st, j] = await madmin({quoi: 'suspendre', id: x.id, jusqu: t, motif, prevenir: q('#su-p').checked}).catch(() => [0, {}]);
+    if (st !== 200) { q('#su-o').disabled = false; return q('#su-e').textContent = 'Action impossible : ' + (j.detail || j.erreur || 'vérifiez votre connexion'); }
+    d.close(); toast(`Compte suspendu jusqu'au ${suspLe(j.jusqu)}. ${suiteMail(j)}`, !j.envoye && j.envoye !== null); loadMem(true); };
+}
+const rouvrir = x => { if (confirm(`Rouvrir maintenant le compte de ${fullName(x) || x.email} ?\n\nLa personne pourra se reconnecter tout de suite, et sera prévenue par e-mail.`)) act({quoi: 'suspendre', id: x.id, decision: 'rouvrir'}, j => 'Compte rouvert. ' + suiteMail(j)); };
+const proteger = x => { if (confirm(`Protéger le compte de ${fullName(x) || x.email} ?\n\nÀ utiliser si quelqu'un d'autre essaie d'y entrer :\n• tous les appareils sont déconnectés ;\n• l'ancien mot de passe ne marche plus ;\n• le propriétaire choisit un nouveau mot de passe avec un code envoyé à ${x.email}.\n\nIl est prévenu par e-mail. Rien n'est effacé.`)) act({quoi: 'proteger', id: x.id}, j => 'Compte protégé. ' + suiteMail(j)); };
 function mComptes() {
   const C = MEM.comptes;
-  $('#mpane').innerHTML = `<div class="charts" style="margin-bottom:14px">${chart('Comptes par catégorie', 'Ce que les membres ont déclaré à l\'inscription.', MEM.categories.map(c => [CATL[c.categorie] || c.categorie || 'Non précisé', c.n]), ['compte', 'comptes'])}${chart('Comptes par pays', 'Les 15 premiers pays.', MEM.pays.map(c => [country(c.pays), c.n]), ['compte', 'comptes'])}</div>
-    <div class="mf"><input id="cq" placeholder="Rechercher un nom, un e-mail, une organisation, un code d'ambassadeur…"><select id="ck"><option value="">Tous les comptes</option><option value="membre">Membres</option><option value="org">Organisations et entreprises</option><option value="amb">Ambassadeurs et candidats</option></select><select id="cc"><option value="">Toutes les catégories</option>${Object.entries(CATL).map(([k, l]) => `<option value="${k}">${esc(l)}</option>`).join('')}</select><button class="btn line" type="button" id="c-csv">Exporter en CSV</button></div>
+  const surv = C.filter(aSurveiller);
+  $('#mpane').innerHTML = `${surv.map(x => `<div class="warnb" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between"><span><b>Compte à surveiller : ${esc(fullName(x) || x.email)}</b><br>${[x.essais && plural(x.essais, 'mauvais mot de passe', 'mauvais mots de passe'), x.codes && plural(x.codes, 'code demandé pour changer de mot de passe', 'codes demandés pour changer de mot de passe')].filter(Boolean).join(' et ')} en 7 jours, dernière fois le ${suspLe(x.dernier_essai)}. C'est peut-être un oubli, ou quelqu'un d'autre.</span><span class="ctb"><button class="btn gold" type="button" data-pr="${x.id}">Protéger</button><button class="btn line" type="button" data-ev="${x.id}">C'est normal</button></span></div>`).join('')}<div class="charts" style="margin-bottom:14px">${chart('Comptes par catégorie', 'Ce que les membres ont déclaré à l\'inscription.', MEM.categories.map(c => [CATL[c.categorie] || c.categorie || 'Non précisé', c.n]), ['compte', 'comptes'])}${chart('Comptes par pays', 'Les 15 premiers pays.', MEM.pays.map(c => [country(c.pays), c.n]), ['compte', 'comptes'])}</div>
+    <div class="mf"><input id="cq" placeholder="Rechercher un nom, un e-mail, une organisation, un code d'ambassadeur…"><select id="ck"><option value="">Tous les comptes</option><option value="membre">Membres</option><option value="org">Organisations et entreprises</option><option value="amb">Ambassadeurs et candidats</option><option value="susp">Comptes suspendus</option></select><select id="cc"><option value="">Toutes les catégories</option>${Object.entries(CATL).map(([k, l]) => `<option value="${k}">${esc(l)}</option>`).join('')}</select><button class="btn line" type="button" id="c-csv">Exporter en CSV</button></div>
     <div class="mf" id="c-sel" style="align-items:center"><span class="muted sm" id="c-n"></span><button class="btn no" type="button" id="c-del" disabled>Supprimer la sélection</button></div>
-    <div class="card" style="padding:6px 10px"><div class="tw"><table class="mt" id="ct"></table></div></div><p class="muted sm">Les 1 000 comptes les plus récents. Pour vider des comptes de test : cochez-les (ou cochez la case du haut après une recherche), puis « Supprimer la sélection ». Pensez à exporter en CSV avant, si vous voulez en garder une trace.</p>`;
+    <div class="card" style="padding:6px 10px"><div class="tw"><table class="mt" id="ct"></table></div></div><p class="muted sm">Les 1 000 comptes les plus récents. Pour vider des comptes de test : cochez-les (ou cochez la case du haut après une recherche), puis « Supprimer la sélection ». Pensez à exporter en CSV avant, si vous voulez en garder une trace.</p><p class="muted sm"><b>Suspendre</b> : la personne a enfreint les règles, son compte est fermé jusqu'à la date choisie. <b>Protéger</b> : quelqu'un d'autre essaie d'entrer dans son compte, le vrai propriétaire choisit un nouveau mot de passe. <b>Supprimer</b> : tout est effacé, pour toujours.</p>`;
   const sel = new Set();
-  const rows = () => { const q = $('#cq').value.toLowerCase(), c = $('#cc').value, k = $('#ck').value; return C.filter(x => (!c || x.categorie === c) && (!k || (k === 'org' ? x.org : k === 'amb' ? x.amb : !x.org && !x.amb)) && (!q || [x.prenom, x.nom, x.email, x.ref, x.ville, x.org, x.amb_code].join(' ').toLowerCase().includes(q))); };
+  const rows = () => { const q = $('#cq').value.toLowerCase(), c = $('#cc').value, k = $('#ck').value; return C.filter(x => (!c || x.categorie === c) && (!k || (k === 'org' ? x.org : k === 'amb' ? x.amb : k === 'susp' ? x.susp_jusqu : !x.org && !x.amb)) && (!q || [x.prenom, x.nom, x.email, x.ref, x.ville, x.org, x.amb_code].join(' ').toLowerCase().includes(q))); };
   const upd = () => { $('#c-n').textContent = sel.size ? plural(sel.size, 'compte sélectionné', 'comptes sélectionnés') : 'Aucun compte sélectionné'; $('#c-del').disabled = !sel.size; };
-  const draw = () => { const R = rows(); $('#ct').innerHTML = `<tr><th><input type="checkbox" id="c-all" title="Tout cocher dans cette liste" ${R.length && R.every(x => sel.has(x.id)) ? 'checked' : ''}></th><th>Nom</th><th>E-mail</th><th>Catégorie</th><th>Pays</th><th>Invité par</th><th>Inscrit le</th><th>Dernière visite</th><th></th></tr>` + R.map(x => `<tr><td><input type="checkbox" data-cs="${x.id}" ${sel.has(x.id) ? 'checked' : ''}></td><td>${esc(fullName(x))}${x.org ? `<br><span class="pill">${esc(ORGL[x.org_type] || 'Organisation')}</span> <span class="sm">${esc(x.org)}</span>` : ''}${x.amb ? `<br><span class="pill${x.amb === 'accepte' ? ' ok' : ''}">${esc(AMBL[x.amb] || x.amb)}${x.amb_code ? ' ' + esc(x.amb_code) : ''}</span>` : ''}</td><td class="sm">${esc(x.email)}</td><td class="sm">${esc(CATL[x.categorie] || '')}</td><td class="sm">${esc(country(x.pays) || '')}</td><td class="sm">${esc(x.ref || '')}</td><td class="sm">${dd(x.cree_le)}</td><td class="sm">${dd(x.derniere_visite)}</td><td><button class="btn no" type="button" style="padding:6px 10px;font-size:13px" data-cx="${x.id}">Supprimer</button></td></tr>`).join(''); upd(); };
+  const draw = () => { const R = rows(); $('#ct').innerHTML = `<tr><th><input type="checkbox" id="c-all" title="Tout cocher dans cette liste" ${R.length && R.every(x => sel.has(x.id)) ? 'checked' : ''}></th><th>Nom</th><th>E-mail</th><th>Catégorie</th><th>Pays</th><th>Invité par</th><th>Inscrit le</th><th>Dernière visite</th></tr>` + R.map(x => `<tr><td><input type="checkbox" data-cs="${x.id}" ${sel.has(x.id) ? 'checked' : ''}></td><td>${esc(fullName(x))}${x.org ? `<br><span class="pill">${esc(ORGL[x.org_type] || 'Organisation')}</span> <span class="sm">${esc(x.org)}</span>` : ''}${x.amb ? `<br><span class="pill${x.amb === 'accepte' ? ' ok' : ''}">${esc(AMBL[x.amb] || x.amb)}${x.amb_code ? ' ' + esc(x.amb_code) : ''}</span>` : ''}${x.susp_jusqu ? `<br><span class="pill bad">suspendu jusqu'au ${suspLe(x.susp_jusqu)}</span><br><span class="sm muted">${esc(x.susp_motif)}</span>` : ''}<div class="ctb">${x.susp_jusqu ? `<button class="btn ok" type="button" data-ro="${x.id}">Rouvrir</button><button class="btn line" type="button" data-su="${x.id}">Modifier</button>` : `<button class="btn line" type="button" data-su="${x.id}">Suspendre</button>`}<button class="btn line" type="button" data-pr="${x.id}">Protéger</button><button class="btn no" type="button" data-cx="${x.id}">Supprimer</button></div></td><td class="sm">${esc(x.email)}</td><td class="sm">${esc(CATL[x.categorie] || '')}</td><td class="sm">${esc(country(x.pays) || '')}</td><td class="sm">${esc(x.ref || '')}</td><td class="sm">${dd(x.cree_le)}</td><td class="sm">${dd(x.derniere_visite)}</td></tr>`).join(''); upd(); };
   $('#cq').oninput = draw; $('#cc').onchange = draw; $('#ck').onchange = draw; draw();
   $('#ct').onchange = e => { const b = e.target; if (b.id === 'c-all') { rows().forEach(x => b.checked ? sel.add(x.id) : sel.delete(x.id)); draw(); } else if (b.dataset.cs) { b.checked ? sel.add(+b.dataset.cs) : sel.delete(+b.dataset.cs); upd(); } };
-  $('#ct').onclick = e => { const b = e.target.closest('[data-cx]'); if (b) delComptes(C.filter(x => x.id === +b.dataset.cx)); };
+  $('#mpane').onclick = e => { const b = e.target.closest('[data-cx],[data-su],[data-ro],[data-pr],[data-ev]'); if (!b) return; const s = b.dataset, x = C.find(z => z.id === +(s.cx || s.su || s.ro || s.pr || s.ev)); if (!x) return;
+    if (s.cx) delComptes([x]); else if (s.su) suspendre(x); else if (s.ro) rouvrir(x); else if (s.pr) proteger(x); else act({quoi: 'essais_vus', id: x.id}, () => 'Le compte n\'est plus signalé. Il le sera de nouveau si cela recommence.'); };
   $('#c-del').onclick = () => delComptes(C.filter(x => sel.has(x.id)));
   $('#c-csv').onclick = () => dl('comptes.csv', [['Prénom', 'Nom', 'E-mail', 'Organisation', 'Ambassadeur', 'Catégorie', 'Pays', 'Ville', 'Invité par', 'Inscrit le', 'Dernière visite']].concat(rows().map(x => [x.prenom, x.nom || '', x.email, x.org || '', x.amb ? (AMBL[x.amb] || x.amb) + (x.amb_code ? ' ' + x.amb_code : '') : '', CATL[x.categorie] || '', x.pays || '', x.ville || '', x.ref || '', dd(x.cree_le), dd(x.derniere_visite)])));
 }
@@ -1983,7 +2110,10 @@ function drawEvo(j) {
   const F = j.fiabilite || {}, P = j.precedent || {}, sombre = DARK();
   const filtre = F.depuis && F.depuis > j.debut ? `<p class="muted sm" data-v="croissance" style="margin:0 0 12px">Le compteur de visites est parti de zéro le ${fmtD(new Date(F.depuis + 'T00:00:00'))}. Les jours d'avant sont donc vides.</p>` : '';
   $('#evo').innerHTML = `${filtre}<div class="g3" data-v="croissance">${evoChart('Visites', 'i-eye', j, j.parJour.map(d => ({jour: d.jour, n: d.visiteurs})), P.visites, ['visite', 'visites'], 'var(--bar)')}${evoChart('Nouveaux membres', 'i-users', j, j.comptesParJour, P.comptes, ['membre', 'membres'], sombre ? '#00a888' : '#00b894')}${evoChart('Nouveaux ambassadeurs', 'i-star', j, j.ambassadeursParJour, P.ambassadeurs, ['ambassadeur', 'ambassadeurs'], sombre ? '#d28e05' : '#f2a600')}</div>
+    <div class="agrid" data-v="croissance">${courbeHtml('cb-evo', 'La croissance jour après jour', 'Touchez la courbe pour lire un jour précis. « Cumulé » additionne depuis le début de la période.', 'croissance')}</div>
     <div data-v="pays" style="margin-top:14px">${mapAfr(j.pays.map(x => ({pays: x.pays, n: x.confirmees})).filter(x => x.n))}</div>`;
+  const D = joursDe(j), par = (L, c) => { const m = new Map((L || []).map(x => [x.jour, x[c]])); return D.map(d => m.get(d) || 0); };
+  courbe('cb-evo', D, [{k: 'membres', nom: 'Nouveaux membres', unite: ['nouveau membre', 'nouveaux membres'], vals: par(j.comptesParJour, 'n')}, {k: 'amb', nom: 'Nouveaux ambassadeurs', unite: ['nouvel ambassadeur', 'nouveaux ambassadeurs'], vals: par(j.ambassadeursParJour, 'n')}, {k: 'visites', nom: 'Visites', unite: ['visite', 'visites'], vals: par(j.parJour, 'visiteurs')}]);
 }
 
 /* Revenus */

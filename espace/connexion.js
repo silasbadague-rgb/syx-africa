@@ -36,6 +36,7 @@ window.SYXConnexion = (() => {
     actuel: ['Votre mot de passe actuel n\'est pas le bon.', 'Your current password is not correct.'],
     'numero-pris': ['Ce numéro est déjà utilisé par un autre compte.', 'This number is already used by another account.'],
     different: ['Les deux mots de passe ne sont pas identiques.', 'The two passwords do not match.'],
+    suspendu: ['Votre compte est suspendu pour une durée limitée.', 'Your account is suspended for a limited time.'],
     prenom: ['Indiquez votre prénom.', 'Please enter your first name.'],
     'sans-base': ['Les comptes ne sont pas encore ouverts. Revenez bientôt.', 'Accounts are not open yet. Please come back soon.'],
     'sans-email': ['L\'envoi des codes n\'est pas encore activé. Revenez bientôt.', 'Sending codes is not enabled yet. Please come back soon.'],
@@ -46,6 +47,12 @@ window.SYXConnexion = (() => {
     expire: ['Ce code a expiré ou a déjà servi. Demandez-en un nouveau.', 'This code has expired or was already used. Ask for a new one.']
   };
   const texte = k => ERR[k] ? t(...ERR[k]) : t('Une erreur est survenue. Vérifiez votre connexion Internet et réessayez.', 'Something went wrong. Check your Internet connection and try again.');
+  // Compte suspendu : la personne lit jusqu'à quand, pourquoi, et à qui écrire
+  const refus = j => {
+    if (j.erreur !== 'suspendu' || !j.jusqu) return texte(j.erreur);
+    const le = new Date(j.jusqu).toLocaleString(O.langue() === 'en' ? 'en-GB' : 'fr-FR', {day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit'});
+    return t(`Votre compte est suspendu jusqu'au ${le}. Motif : ${j.motif} Il se rouvrira tout seul à cette date. Pour toute question : contact@syxafrica.com.`, `Your account is suspended until ${le}. Reason: ${j.motif} It will open again by itself on that date. Any question: contact@syxafrica.com.`);
+  };
   const appel = async (chemin, corps) => { try { return await O.api('compte/' + chemin, corps); } catch (e) { return {s: 0, j: {}}; } };
 
   /* ----- Champs ----- */
@@ -154,7 +161,7 @@ window.SYXConnexion = (() => {
       const q = qui(); if (!q) return dire('bad', texte('numero'));
       const r = await appel('connexion', {...q, mdp: $('#cx-mdp').value});
       if (r.s === 200) return fini();
-      return r.j.erreur === 'sans-mdp' ? premierMdp() : dire('bad', texte(r.j.erreur));
+      return r.j.erreur === 'sans-mdp' ? premierMdp() : dire('bad', refus(r.j));
     }
     const inscription = S.ecran === 'inscription';
     if (S.etape === 1) {
@@ -174,7 +181,7 @@ window.SYXConnexion = (() => {
     const r = await appel(inscription ? 'inscription' : 'mdp', {...(inscription ? inscrit() : qui()), code: S.code, mdp, langue: O.langue()});
     if (r.s === 200) return fini();
     if (['expire', 'code', 'trop-code'].includes(r.j.erreur)) { S.etape = 2; dessiner(true); }
-    r.j.erreur === 'numero-pris' ? numeroPris() : dire('bad', texte(r.j.erreur));
+    r.j.erreur === 'numero-pris' ? numeroPris() : dire('bad', refus(r.j));
   };
 
   function dessiner(focus) {

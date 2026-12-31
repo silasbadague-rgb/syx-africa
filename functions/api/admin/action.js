@@ -14,10 +14,14 @@
 //  avis_site     publier l'avis d'un visiteur dans les témoignages (seulement avec son accord), le garder sans le publier, ou l'effacer
 //  participation accepter ou refuser un mentor, publier un témoignage, publier la fiche envoyée par une école, classer une opportunité proposée, ou effacer l'envoi
 //                répondre par e-mail à un message de la page Contact (envoyé avec l'adresse du site)
+//  suspendre     fermer un compte jusqu'à une date (la personne ne peut plus se connecter), ou le rouvrir avant
+//  proteger      un compte que quelqu'un d'autre essaie d'ouvrir : appareils déconnectés, nouveau mot de passe à choisir avec un code reçu par e-mail
+//  essais_vus    ne plus signaler les mauvais mots de passe d'un compte (le propriétaire s'est trompé)
+//  manque        « À ajouter au site » : demande traitée, ou à remettre dans la liste
 //  supprimer     supprimer définitivement un ou plusieurs comptes (membre, organisation, ambassadeur) et tout ce qui s'y rattache
 
 import {ensureOrg} from '../organisation/_org.js';
-import {json, ensure, adminCheck, readBody, now, clean, randCode, sendMail, rubriques, CORRECTIONS, canPublish, publishChange, applyProposal, logJ, POSTES, siteUrl, salut, nomComplet, cleanLong, ADR_FONDATEUR, cleanItem, missingFields, effacerTraces, ficheEcole, MAX_CONSULTANTS} from '../_base.js';
+import {json, ensure, adminCheck, readBody, now, clean, nomSansLien, HEURE, JOUR, canMail, randCode, sendMail, rubriques, CORRECTIONS, canPublish, publishChange, applyProposal, logJ, POSTES, siteUrl, salut, nomComplet, cleanLong, ADR_FONDATEUR, cleanItem, missingFields, effacerTraces, ficheEcole, MAX_CONSULTANTS} from '../_base.js';
 import {repondre, dejaRepondu} from '../_messages.js';
 import {lettre} from '../_mail.js';
 import {actionFondateur} from '../equipe/_consultant.js';
@@ -300,6 +304,64 @@ export async function onRequestPost({request, env}) {
         } catch (e) { return json({erreur: 'publication', detail: e.message}, 502); }
       }
       break;
+    }
+    case 'suspendre': {
+      const c = await compte(b.id); if (!c) return json({erreur: 'introuvable'}, 404);
+      const nom = `${nomComplet(c) || 'Membre'} (${c.email})`;
+      if (b.decision === 'rouvrir') {
+        const r = await DB.prepare('DELETE FROM suspensions WHERE compte_id = ? AND jusqu > ?').bind(c.id, t).run();
+        if (!r.meta.changes) return json({erreur: 'pas-suspendu'}, 400);
+        await J('Compte rouvert', nom);
+        const envoye = b.prevenir === false ? null : await ecrire(c,
+          {sujet: 'Votre compte SYX Africa est de nouveau ouvert', titre: 'Votre compte est rouvert', apercu: 'Vous pouvez vous reconnecter dès maintenant.', blocs: ['La suspension de votre compte est levée. Vous pouvez vous reconnecter dès maintenant : vos informations n’ont pas changé.', espace().fr]},
+          {sujet: 'Your SYX Africa account is open again', titre: 'Your account is open again', apercu: 'You can sign in again now.', blocs: ['The suspension of your account has been lifted. You can sign in again now: your information has not changed.', espace().en]}).catch(() => false);
+        return json({ok: true, envoye});
+      }
+      const jusqu = Math.round(Number(b.jusqu)), motif = nomSansLien(b.motif, 300).replace(/[\s.]*$/, '') + '.';
+      if (!(jusqu > t + HEURE) || jusqu > t + 366 * JOUR) return json({erreur: 'date', detail: 'choisissez une date de fin dans l’année qui vient'}, 400);
+      if (motif.length < 6) return json({erreur: 'motif', detail: 'écrivez le motif'}, 400);
+      await DB.batch([
+        DB.prepare('INSERT INTO suspensions (compte_id, jusqu, motif, cree_le) VALUES (?, ?, ?, ?) ON CONFLICT (compte_id) DO UPDATE SET jusqu = excluded.jusqu, motif = excluded.motif, cree_le = excluded.cree_le').bind(c.id, jusqu, motif, t),
+        DB.prepare('DELETE FROM sessions WHERE compte_id = ?').bind(c.id)
+      ]);
+      const le = l => new Date(jusqu).toLocaleString(l, {timeZone: 'Africa/Douala', day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit'}).replace(/^1 (?=[a-zé]+ \d{4} à)/, '1er ');
+      await J('Compte suspendu', `${nom} · jusqu'au ${le('fr-FR')} · ${motif}`);
+      const envoye = b.prevenir === false ? null : await ecrire(c,
+        {sujet: 'Votre compte SYX Africa est suspendu', titre: 'Votre compte est suspendu', apercu: `Jusqu’au ${le('fr-FR')} (heure de Douala).`, blocs: ['Votre compte SYX Africa est suspendu pour une durée limitée. Pendant ce temps, vous ne pouvez pas vous connecter à votre espace.',
+          {recap: [['Motif', motif], ['Jusqu’au', `${le('fr-FR')} (heure de Douala)`]]}, 'Le compte se rouvrira tout seul à cette date, sans démarche de votre part. Vos informations sont conservées. Le reste du site reste ouvert, sans connexion.', 'Si vous pensez que c’est une erreur, répondez-nous à contact@syxafrica.com.']},
+        {sujet: 'Your SYX Africa account is suspended', titre: 'Your account is suspended', apercu: `Until ${le('en-GB')} (Douala time).`, blocs: ['Your SYX Africa account is suspended for a limited time. During this period, you cannot sign in to your space.',
+          {recap: [['Reason', motif], ['Until', `${le('en-GB')} (Douala time)`]]}, 'The account will open again by itself on that date, with nothing for you to do. Your information is kept. The rest of the site stays open without signing in.', 'If you think this is a mistake, write to us at contact@syxafrica.com.']}).catch(() => false);
+      return json({ok: true, envoye, jusqu});
+    }
+    case 'proteger': {
+      const c = await compte(b.id); if (!c) return json({erreur: 'introuvable'}, 404);
+      if (!canMail(env)) return json({erreur: 'sans-email', detail: 'les e-mails ne partent pas encore : la personne ne pourrait plus revenir'}, 503);
+      // Sans mot de passe enregistré, la connexion passe forcément par un code envoyé à l'adresse e-mail du compte
+      await DB.batch([
+        DB.prepare('DELETE FROM sessions WHERE compte_id = ?').bind(c.id),
+        DB.prepare('UPDATE identifiants SET mdp = NULL, mdp_le = NULL, essais = 0 WHERE compte_id = ?').bind(c.id),
+        DB.prepare('UPDATE codes SET expire = 0 WHERE email = ?').bind(c.email),
+        DB.prepare('DELETE FROM essais_mdp WHERE compte_id = ?').bind(c.id)
+      ]);
+      await J('Compte protégé', `${nomComplet(c) || 'Membre'} (${c.email})`);
+      const envoye = await ecrire(c,
+        {sujet: 'Nous avons protégé votre compte SYX Africa', titre: 'Votre compte est protégé', apercu: 'Choisissez un nouveau mot de passe à votre prochaine connexion.', blocs: ['Quelqu’un a peut-être essayé d’entrer dans votre compte. Par sécurité, nous avons déconnecté tous les appareils et annulé l’ancien mot de passe. Vos informations n’ont pas changé.',
+          'Pour revenir, ouvrez votre espace, touchez « Mot de passe oublié ? » et indiquez votre adresse e-mail. Un code vous sera envoyé ici, puis vous choisirez un nouveau mot de passe.', espace().fr, {avis: 'Ne communiquez ce code à personne, même à quelqu’un qui dit venir de SYX Africa.', ton: 'alerte'}]},
+        {sujet: 'We have protected your SYX Africa account', titre: 'Your account is protected', apercu: 'Choose a new password the next time you sign in.', blocs: ['Someone may have tried to get into your account. As a precaution, we signed out every device and cancelled the old password. Your information has not changed.',
+          'To come back, open your space, tap "Forgot password?" and enter your email address. A code will be sent here, then you will choose a new password.', espace().en, {avis: 'Never share this code with anyone, not even someone who says they are from SYX Africa.', ton: 'alerte'}]}).catch(() => false);
+      return json({ok: true, envoye});
+    }
+    case 'essais_vus': {
+      const c = await compte(b.id); if (!c) return json({erreur: 'introuvable'}, 404);
+      await DB.prepare('DELETE FROM essais_mdp WHERE compte_id = ?').bind(c.id).run();
+      return json({ok: true});
+    }
+    case 'manque': {
+      const type = b.type === 'manque' ? 'manque' : 'recherche', texte = String(b.texte || '').slice(0, 200);
+      if (!texte) break;
+      if (b.decision === 'rouvrir') await DB.prepare('DELETE FROM manques_traites WHERE type = ? AND texte = ?').bind(type, texte).run();
+      else await DB.prepare('INSERT INTO manques_traites (type, texte, le) VALUES (?, ?, ?) ON CONFLICT (type, texte) DO UPDATE SET le = excluded.le').bind(type, texte, t).run();
+      return json({ok: true});
     }
     case 'supprimer': {
       // Un compte (id) ou plusieurs (ids), 100 au plus à la fois. L'interface demande de taper SUPPRIMER avant d'envoyer.

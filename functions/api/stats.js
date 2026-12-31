@@ -1,6 +1,6 @@
 // Statistiques anonymes de SYX Africa, côté serveur (Cloudflare Pages Functions).
 // Le site envoie ici : une page vue, une recherche (avec son nombre de résultats), une question
-// posée à l'assistant, et « humain » au premier vrai geste (toucher, souris, clavier).
+// posée à l'assistant, une question à laquelle il n'a pas su répondre (« manque »), et « humain » au premier vrai geste (toucher, souris, clavier).
 // Rien ne permet de retrouver une personne : ni adresse IP, ni cookie, ni e-mail. L'appareil tire
 // un code au hasard, remplacé chaque jour, pour qu'une personne ne compte qu'une fois par jour.
 // Une visite n'est comptée que si un geste l'a confirmée et que rien n'indique un robot
@@ -12,7 +12,7 @@
 import {json, ensure, sha} from './_base.js';
 import {nomRobot, nomServeur} from './_robots.js';
 
-const TYPES = ['vue', 'recherche', 'question', 'humain'];
+const TYPES = ['vue', 'recherche', 'question', 'manque', 'humain'];
 const PAGES_MAX = 300;  // au-delà, en un seul jour, ce n'est plus une lecture humaine
 const CODES_MAX = 100;  // codes différents acceptés par heure depuis une même connexion
 const hits = new Map(), codes = new Map(); // limites simples par adresse, gardées en mémoire par chaque serveur
@@ -41,7 +41,7 @@ export async function onRequestPost({request, env}) {
   const type = String(b.t || '');
   if (!TYPES.includes(type)) return json({error: 'type'}, 400);
   const page = String(b.p || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 40) || null;
-  const avecTexte = type === 'recherche' || type === 'question';
+  const avecTexte = type === 'recherche' || type === 'question' || type === 'manque';
   const texte = avecTexte ? String(b.q || '').replace(/\s+/g, ' ').trim().slice(0, 200) || null : null;
   if (avecTexte && !texte) return json({error: 'texte'}, 400);
   const nb = Number.isInteger(b.n) && b.n >= 0 && b.n < 1e5 ? b.n : null;

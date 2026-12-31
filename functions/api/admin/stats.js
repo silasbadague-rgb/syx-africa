@@ -14,7 +14,7 @@ export async function onRequestGet({request, env}) {
   const q = (sql, ...p) => env.DB.prepare(sql).bind(debut, ...p);
   const norm = "lower(trim(texte))";
 
-  const [tot, parJour, pages, pays, rech, rares, introuv, quest, questFreq, langues, robots, comptes, ambassadeurs, prec] = await env.DB.batch([
+  const [tot, parJour, pages, pays, rech, rares, introuv, quest, questFreq, langues, robots, comptes, ambassadeurs, prec, manques, traites] = await env.DB.batch([
     q(`SELECT
          SUM(type='vue') AS vues, COUNT(DISTINCT CASE WHEN type='vue' THEN visiteur || jour END) AS visiteurs,
          SUM(type='recherche') AS recherches, SUM(type='recherche' AND nb=0) AS sans_resultat,
@@ -43,12 +43,17 @@ export async function onRequestGet({request, env}) {
     q(`SELECT date(accepte_le / 1000, 'unixepoch') AS jour, COUNT(*) AS n FROM ambassadeurs WHERE accepte_le IS NOT NULL AND date(accepte_le / 1000, 'unixepoch') >= ? GROUP BY 1`),
     env.DB.prepare(`SELECT (SELECT COUNT(DISTINCT visiteur || jour) FROM visites_confirmees WHERE type = 'vue' AND jour >= ?1 AND jour < ?2) AS visites,
       (SELECT COUNT(*) FROM comptes WHERE jour_inscription >= ?1 AND jour_inscription < ?2) AS comptes,
-      (SELECT COUNT(*) FROM ambassadeurs WHERE date(accepte_le / 1000, 'unixepoch') >= ?1 AND date(accepte_le / 1000, 'unixepoch') < ?2) AS ambassadeurs`).bind(avant, debut)
+      (SELECT COUNT(*) FROM ambassadeurs WHERE date(accepte_le / 1000, 'unixepoch') >= ?1 AND date(accepte_le / 1000, 'unixepoch') < ?2) AS ambassadeurs`).bind(avant, debut),
+    // « À ajouter au site » : recherches sans résultat et questions restées sans réponse. Une demande traitée ne revient que si on la refait après
+    q(`SELECT e.type, lower(trim(e.texte)) AS texte, COUNT(*) AS n, MAX(e.ts) AS dernier, MAX(t.le) AS traite_le, GROUP_CONCAT(DISTINCT e.pays) AS pays
+       FROM visites_confirmees e LEFT JOIN manques_traites t ON t.type = e.type AND t.texte = lower(trim(e.texte))
+       WHERE e.jour >= ? AND ((e.type = 'recherche' AND e.nb = 0) OR e.type = 'manque') AND (t.le IS NULL OR e.ts > t.le) GROUP BY 1, 2 ORDER BY n DESC, dernier DESC LIMIT 200`),
+    env.DB.prepare('SELECT type, texte, le FROM manques_traites ORDER BY le DESC LIMIT 50')
   ]);
   const fiabilite = await debutCompteur(env.DB);
   ['confirmees', 'sans_geste', 'serveurs', 'robots'].forEach(c => fiabilite[c] = pays.results.reduce((s, p) => s + p[c], 0));
   const precedent = prec.results[0];
   if (!fiabilite.depuis || fiabilite.depuis > avant) precedent.visites = null; // compteur parti en cours de route : rien à comparer
   return json({etat: 'ok', jours, debut, comptesParJour: comptes.results, ambassadeursParJour: ambassadeurs.results, precedent, total: tot.results[0] || {}, parJour: parJour.results, pages: pages.results, pays: pays.results, fiabilite, robots: robots.results,
-    recherches: rech.results, rares: rares.results, introuvables: introuv.results, questions: quest.results, questionsFrequentes: questFreq.results, langues: langues.results});
+    recherches: rech.results, rares: rares.results, introuvables: introuv.results, questions: quest.results, questionsFrequentes: questFreq.results, langues: langues.results, manques: manques.results, manquesTraites: traites.results});
 }
