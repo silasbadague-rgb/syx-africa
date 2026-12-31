@@ -758,6 +758,10 @@ html.dark .nav a.on{background:#18243d}
     <div id="jrn"><div class="card load">Chargement…</div></div>
    </section>
 
+   <section class="blk" id="messages-img">
+    <div class="sh"><div><h2><span class="dot"></span>Atelier de messages</h2><p>Écrivez votre message : l'image se compose toute seule et la taille des lettres s'adapte au texte. Choisissez un style, puis téléchargez.</p></div></div>
+    <div id="msg-box"><div class="card load">Chargement…</div></div>
+   </section>
    <section class="blk" id="citations-img">
     <div class="sh"><div><h2><span class="dot"></span>Citations en image</h2><p>Les citations de l'accueil, mises en page en image pour WhatsApp, Facebook, Instagram et LinkedIn. Choisissez la citation, le format et le style, puis téléchargez ou partagez. Le site n'est pas modifié.</p></div><a class="btn line" href="contenus.html#/collections/citations/entries/citations"><svg class="i"><use href="#i-edit"/></svg>Modifier les citations</a></div>
     <div id="qx-box"><div class="card load">Chargement…</div></div>
@@ -919,7 +923,7 @@ const TABS = [
   ['journal', 'Journal et alertes', 'i-clock', [
     ['journal', 'Journal d\'activité', 'journal', 'Qui a fait quoi, et quand, sur le site.'],
     ['alertes', 'Mes alertes', 'journal', 'Ce qui doit vous être signalé dès que ça arrive, par e-mail ou par WhatsApp.']]],
-  ['citations-img', 'Citations et images', 'i-quote', [['citations-img', 'Citations en image', 'citations-img'], ['images', 'Images du site', 'images']]],
+  ['citations-img', 'Citations et images', 'i-quote', [['citations-img', 'Citations en image', 'citations-img'], ['messages-img', 'Atelier de messages', 'messages-img'], ['images', 'Images du site', 'images']]],
   ['carnet', 'Carnet et outils', 'i-note', [['carnet', 'Mon carnet', 'carnet'], ['outils', 'Outils et liens utiles', 'outils']]]
 ];
 /* Chaque clé est unique : #croissance ou #images, les adresses d'avant, ouvrent toujours la bonne page */
@@ -2382,6 +2386,7 @@ drawBlocs(); drawN();
 addEventListener('storage', e => { if (e.key === KT) drawT(); if (e.key === KN2) { drawN(); if (!$('#blocs').contains(document.activeElement)) drawBlocs(); } });
 </script>
 <script src="visuels.js?v=125"></script>
+<script src="messages.js?v=132"></script>
 <script src="nouveautes.js?v=131"></script>
 <script src="historique.js?v=131"></script>
 </body>
