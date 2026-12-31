@@ -1,27 +1,27 @@
 {
- "controle_le": "2026-12-30T12:58:23+00:00",
- "total": 1416,
- "ok": 1229,
+ "controle_le": "2026-12-31T13:16:27+00:00",
+ "total": 1447,
+ "ok": 1271,
  "rubriques": [
   {
    "nom": "Bourses",
-   "total": 179,
+   "total": 180,
    "a_reparer": 0
   },
   {
    "nom": "Stages et emplois",
-   "total": 161,
+   "total": 187,
    "a_reparer": 1
   },
   {
    "nom": "Concours",
-   "total": 118,
+   "total": 122,
    "a_reparer": 0
   },
   {
    "nom": "Écoles",
-   "total": 775,
-   "a_reparer": 8
+   "total": 777,
+   "a_reparer": 7
   },
   {
    "nom": "Formations",
@@ -252,52 +252,6 @@
    ]
   },
   {
-   "url": "https://www.diplomatie.gouv.fr/IMG/pdf/CENTRAFRIQUE_22-8-12_cle05d819.pdf",
-   "etat": "deplace",
-   "raison": "La page n'existe plus : le lien renvoie à l'accueil du site",
-   "arrivee": "https://www.diplomatie.gouv.fr/fr",
-   "fiches": [
-    {
-     "rubrique": "Écoles",
-     "nom": "ENS, École normale supérieure de Bangui",
-     "ou": "Lien principal",
-     "date_limite": ""
-    },
-    {
-     "rubrique": "Écoles",
-     "nom": "ISDR, Institut supérieur de développement rural",
-     "ou": "Lien principal",
-     "date_limite": ""
-    },
-    {
-     "rubrique": "Écoles",
-     "nom": "IST, Institut supérieur de technologie",
-     "ou": "Lien principal",
-     "date_limite": ""
-    },
-    {
-     "rubrique": "Écoles",
-     "nom": "IUGE, Institut universitaire de gestion des entreprises",
-     "ou": "Lien principal",
-     "date_limite": ""
-    }
-   ]
-  },
-  {
-   "url": "https://www.cameroondesks.com/2026/11/concours-iford-2026-con.html",
-   "etat": "verifier",
-   "raison": "Le site refuse le robot ou répond mal (erreur 429)",
-   "arrivee": "https://www.cameroondesks.com/2026/11/concours-iford-2026-con.html",
-   "fiches": [
-    {
-     "rubrique": "Concours",
-     "nom": "Concours de l'IFORD, démographie (Yaoundé)",
-     "ou": "Lien utile",
-     "date_limite": "2026-12-31"
-    }
-   ]
-  },
-  {
    "url": "https://www.ohchr.org/en/special-procedures/sr-sale-of-children/third-youth-human-rights-challenge",
    "etat": "verifier",
    "raison": "Le site refuse le robot ou répond mal (erreur 403)",
@@ -384,6 +338,26 @@
    ]
   },
   {
+   "url": "https://www.ens-lyon.fr/actualite/formation/appel-candidatures-bourses-dexcellence-2027-2028",
+   "etat": "verifier",
+   "raison": "Le site refuse le robot ou répond mal (erreur 403)",
+   "arrivee": "https://www.ens-lyon.fr/actualite/formation/appel-candidatures-bourses-dexcellence-2027-2028",
+   "fiches": [
+    {
+     "rubrique": "Bourses",
+     "nom": "Bourses d'excellence Ampère, ENS de Lyon",
+     "ou": "Lien principal",
+     "date_limite": "2027-01-22"
+    },
+    {
+     "rubrique": "Bourses",
+     "nom": "Bourses d'excellence Ampère, ENS de Lyon",
+     "ou": "Preuve de la date limite",
+     "date_limite": "2027-01-22"
+    }
+   ]
+  },
+  {
    "url": "https://www.bayer-foundation.com/social-innovation/supporting-women-entrepreneurs",
    "etat": "verifier",
    "raison": "Le site refuse le robot ou répond mal (erreur 403)",
@@ -414,6 +388,34 @@
      "nom": "Bourse Reach Oxford, première année d'université",
      "ou": "Preuve de la date limite",
      "date_limite": "2027-01-26"
+    }
+   ]
+  },
+  {
+   "url": "https://www.minfopra.gov.cm/images/2026/CELCOM/DDRHE/CAPESA_Elves_Ingnieurs_Statisticiens_Economistes_261230_164351.pdf",
+   "etat": "verifier",
+   "raison": "Pas de réponse (TimeoutError)",
+   "arrivee": "https://www.minfopra.gov.cm/images/2026/CELCOM/DDRHE/CAPESA_Elves_Ingnieurs_Statisticiens_Economistes_261230_164351.pdf",
+   "fiches": [
+    {
+     "rubrique": "Concours",
+     "nom": "Concours ISE et AS (écoles de statistique)",
+     "ou": "Lien utile",
+     "date_limite": "2027-01-29"
+    }
+   ]
+  },
+  {
+   "url": "https://www.minfopra.gov.cm/images/2026/CELCOM/DDRHE/CAPESA_Elves_Analystes_Statisticiens_2027Fr_261230_164243.pdf",
+   "etat": "verifier",
+   "raison": "Pas de réponse (TimeoutError)",
+   "arrivee": "https://www.minfopra.gov.cm/images/2026/CELCOM/DDRHE/CAPESA_Elves_Analystes_Statisticiens_2027Fr_261230_164243.pdf",
+   "fiches": [
+    {
+     "rubrique": "Concours",
+     "nom": "Concours ISE et AS (écoles de statistique)",
+     "ou": "Lien utile",
+     "date_limite": "2027-01-29"
     }
    ]
   },
@@ -552,34 +554,6 @@
    ]
   },
   {
-   "url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=10000486",
-   "etat": "verifier",
-   "raison": "Le site refuse le robot ou répond mal (erreur 403)",
-   "arrivee": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=10000486",
-   "fiches": [
-    {
-     "rubrique": "Bourses",
-     "nom": "DAAD In-Country/In-Region",
-     "ou": "Lien principal",
-     "date_limite": ""
-    }
-   ]
-  },
-  {
-   "url": "https://www.daad-ghana.org/en/2025/10/02/in-country-in-region-scholarship-programme-2026-27/",
-   "etat": "verifier",
-   "raison": "Le site refuse le robot ou répond mal (erreur 403)",
-   "arrivee": "https://www.daad-ghana.org/en/2025/10/02/in-country-in-region-scholarship-programme-2026-27/",
-   "fiches": [
-    {
-     "rubrique": "Bourses",
-     "nom": "DAAD In-Country/In-Region",
-     "ou": "Source des pays",
-     "date_limite": ""
-    }
-   ]
-  },
-  {
    "url": "https://www.campuschina.org/",
    "etat": "verifier",
    "raison": "Le site refuse le robot ou répond mal (erreur 412)",
@@ -603,40 +577,6 @@
      "rubrique": "Bourses",
      "nom": "Fulbright Foreign Student Program",
      "ou": "Lien principal",
-     "date_limite": ""
-    }
-   ]
-  },
-  {
-   "url": "https://daad.de/epos-info",
-   "etat": "verifier",
-   "raison": "Le site refuse le robot ou répond mal (erreur 403)",
-   "arrivee": "https://daad.de/epos-info",
-   "fiches": [
-    {
-     "rubrique": "Bourses",
-     "nom": "DAAD EPOS",
-     "ou": "Lien principal",
-     "date_limite": ""
-    }
-   ]
-  },
-  {
-   "url": "https://daad.de/en/the-daad/what-we-do/sustainable-development/funding-programmes/funding-programmes-for-students-a-z/leadership-for-africa/scholarship-west-and-central-africa",
-   "etat": "verifier",
-   "raison": "Le site refuse le robot ou répond mal (erreur 403)",
-   "arrivee": "https://daad.de/en/the-daad/what-we-do/sustainable-development/funding-programmes/funding-programmes-for-students-a-z/leadership-for-africa/scholarship-west-and-central-africa",
-   "fiches": [
-    {
-     "rubrique": "Bourses",
-     "nom": "DAAD Leadership for Africa",
-     "ou": "Lien principal",
-     "date_limite": ""
-    },
-    {
-     "rubrique": "Bourses",
-     "nom": "DAAD Leadership for Africa",
-     "ou": "Source des pays",
      "date_limite": ""
     }
    ]
@@ -766,6 +706,20 @@
    ]
   },
   {
+   "url": "https://sfmis.heslgb.mw/",
+   "etat": "verifier",
+   "raison": "Pas de réponse (TimeoutError)",
+   "arrivee": "https://sfmis.heslgb.mw/",
+   "fiches": [
+    {
+     "rubrique": "Bourses",
+     "nom": "HESLGB, prêts et bourses de l'État malawite",
+     "ou": "Deuxième lien",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
    "url": "https://www.inagbe.gov.ao",
    "etat": "verifier",
    "raison": "Pas de réponse (SSLCertVerificationError)",
@@ -774,20 +728,6 @@
     {
      "rubrique": "Bourses",
      "nom": "INAGBE, bourses de l'État angolais",
-     "ou": "Lien principal",
-     "date_limite": ""
-    }
-   ]
-  },
-  {
-   "url": "https://cdn.gulbenkian.pt/wp-content/uploads/2023/03/Regulamento-Palop_2026-v2.pdf",
-   "etat": "verifier",
-   "raison": "Le site refuse le robot ou répond mal (erreur 403)",
-   "arrivee": "https://cdn.gulbenkian.pt/wp-content/uploads/2023/03/Regulamento-Palop_2026-v2.pdf",
-   "fiches": [
-    {
-     "rubrique": "Bourses",
-     "nom": "Bourses Gulbenkian PALOP (master au Portugal)",
      "ou": "Lien principal",
      "date_limite": ""
     }
@@ -837,6 +777,20 @@
      "rubrique": "Bourses",
      "nom": "Bourses GREAT du British Council",
      "ou": "Source des pays",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://www.oecd.org/en/about/careers/internships.html",
+   "etat": "verifier",
+   "raison": "Le site refuse le robot ou répond mal (erreur 403)",
+   "arrivee": "https://www.oecd.org/en/about/careers/internships.html",
+   "fiches": [
+    {
+     "rubrique": "Stages et emplois",
+     "nom": "Stages de l'OCDE à Paris, toute l'année",
+     "ou": "Lien principal",
      "date_limite": ""
     }
    ]
@@ -946,20 +900,6 @@
    ]
   },
   {
-   "url": "https://bank-of-africa.net/en/work-at-boa/",
-   "etat": "verifier",
-   "raison": "Pas de réponse (TimeoutError)",
-   "arrivee": "https://bank-of-africa.net/en/work-at-boa/",
-   "fiches": [
-    {
-     "rubrique": "Stages et emplois",
-     "nom": "Bank of Africa",
-     "ou": "Lien principal",
-     "date_limite": ""
-    }
-   ]
-  },
-  {
    "url": "https://www.nestle-cwa.com/en/jobs/students-graduates",
    "etat": "verifier",
    "raison": "Le site refuse le robot ou répond mal (erreur 403)",
@@ -969,26 +909,6 @@
      "rubrique": "Stages et emplois",
      "nom": "Nestlé Afrique centrale et de l'Ouest",
      "ou": "Lien principal",
-     "date_limite": ""
-    }
-   ]
-  },
-  {
-   "url": "https://www.cameroondesks.com/2026/07/liste-provisoire-concours-enspy.html",
-   "etat": "verifier",
-   "raison": "Le site refuse le robot ou répond mal (erreur 429)",
-   "arrivee": "https://www.cameroondesks.com/2026/07/liste-provisoire-concours-enspy.html",
-   "fiches": [
-    {
-     "rubrique": "Concours",
-     "nom": "Concours de Polytechnique Yaoundé (ENSPY)",
-     "ou": "Communiqué",
-     "date_limite": ""
-    },
-    {
-     "rubrique": "Concours",
-     "nom": "Concours de Polytechnique Yaoundé (ENSPY)",
-     "ou": "Lien utile",
      "date_limite": ""
     }
    ]
@@ -1048,20 +968,6 @@
    ]
   },
   {
-   "url": "https://www.univ-ndere.cm",
-   "etat": "verifier",
-   "raison": "Pas de réponse (ConnectionRefusedError)",
-   "arrivee": "https://www.univ-ndere.cm",
-   "fiches": [
-    {
-     "rubrique": "Écoles",
-     "nom": "UN, Université de Ngaoundéré",
-     "ou": "Lien principal",
-     "date_limite": ""
-    }
-   ]
-  },
-  {
    "url": "https://sekande.univ-maroua.cm",
    "etat": "verifier",
    "raison": "Pas de réponse (SSLCertVerificationError)",
@@ -1090,20 +996,6 @@
     {
      "rubrique": "Écoles",
      "nom": "ENSPM, École Nationale Supérieure Polytechnique de Maroua",
-     "ou": "Lien principal",
-     "date_limite": ""
-    }
-   ]
-  },
-  {
-   "url": "https://www.cameroondesks.com/2026/06/concours-enam-2026-2027.html",
-   "etat": "verifier",
-   "raison": "Le site refuse le robot ou répond mal (erreur 429)",
-   "arrivee": "https://www.cameroondesks.com/2026/06/concours-enam-2026-2027.html",
-   "fiches": [
-    {
-     "rubrique": "Écoles",
-     "nom": "ENAM, École Nationale d'Administration et de Magistrature",
      "ou": "Lien principal",
      "date_limite": ""
     }
@@ -1312,14 +1204,14 @@
    ]
   },
   {
-   "url": "https://www.emig-niger.org",
+   "url": "https://www.univ-agadez.edu.ne",
    "etat": "verifier",
    "raison": "Pas de réponse (TimeoutError)",
-   "arrivee": "https://www.emig-niger.org",
+   "arrivee": "https://www.univ-agadez.edu.ne",
    "fiches": [
     {
      "rubrique": "Écoles",
-     "nom": "EMIG, École des Mines, de l'Industrie et de la Géologie",
+     "nom": "UAZ, Université d'Agadez",
      "ou": "Lien principal",
      "date_limite": ""
     }
@@ -1504,26 +1396,6 @@
    ]
   },
   {
-   "url": "https://ucbukavu.ac.cd",
-   "etat": "verifier",
-   "raison": "Pas de réponse (ConnectionRefusedError)",
-   "arrivee": "https://ucbukavu.ac.cd",
-   "fiches": [
-    {
-     "rubrique": "Écoles",
-     "nom": "UCB, Université Catholique de Bukavu",
-     "ou": "Lien principal",
-     "date_limite": ""
-    },
-    {
-     "rubrique": "Écoles",
-     "nom": "UCB, Université Catholique de Bukavu",
-     "ou": "Page des admissions",
-     "date_limite": ""
-    }
-   ]
-  },
-  {
    "url": "https://www.eamac.ne",
    "etat": "verifier",
    "raison": "Le site refuse le robot ou répond mal (erreur 403)",
@@ -1643,38 +1515,6 @@
      "rubrique": "Écoles",
      "nom": "UDA, Université de Datcha",
      "ou": "Communiqué",
-     "date_limite": ""
-    }
-   ]
-  },
-  {
-   "url": "https://www.lexpress.mg/2025/08/etudes-superieures-lacces-aux.html",
-   "etat": "verifier",
-   "raison": "Le site refuse le robot ou répond mal (erreur 429)",
-   "arrivee": "https://www.lexpress.mg/2025/08/etudes-superieures-lacces-aux.html",
-   "fiches": [
-    {
-     "rubrique": "Écoles",
-     "nom": "UA, Université d'Antananarivo",
-     "ou": "Lien principal",
-     "date_limite": ""
-    },
-    {
-     "rubrique": "Écoles",
-     "nom": "UI, Université d'Itasy",
-     "ou": "Lien principal",
-     "date_limite": ""
-    },
-    {
-     "rubrique": "Écoles",
-     "nom": "UV, Université de Vakinankaratra",
-     "ou": "Lien principal",
-     "date_limite": ""
-    },
-    {
-     "rubrique": "Écoles",
-     "nom": "US, Université de la Sava",
-     "ou": "Lien principal",
      "date_limite": ""
     }
    ]
@@ -2120,20 +1960,6 @@
    ]
   },
   {
-   "url": "https://mubas.ac.mw",
-   "etat": "verifier",
-   "raison": "Pas de réponse (TimeoutError)",
-   "arrivee": "https://mubas.ac.mw",
-   "fiches": [
-    {
-     "rubrique": "Écoles",
-     "nom": "MUBAS, Malawi University of Business and Applied Sciences",
-     "ou": "Lien principal",
-     "date_limite": ""
-    }
-   ]
-  },
-  {
    "url": "https://www.um5.ac.ma",
    "etat": "verifier",
    "raison": "Pas de réponse (SSLCertVerificationError)",
@@ -2260,20 +2086,6 @@
    ]
   },
   {
-   "url": "https://zcasu.edu.zm",
-   "etat": "verifier",
-   "raison": "Le site refuse le robot ou répond mal (erreur 500)",
-   "arrivee": "https://zcasu.edu.zm",
-   "fiches": [
-    {
-     "rubrique": "Écoles",
-     "nom": "ZCASU, ZCAS University",
-     "ou": "Lien principal",
-     "date_limite": ""
-    }
-   ]
-  },
-  {
    "url": "https://www.biust.ac.bw",
    "etat": "verifier",
    "raison": "Pas de réponse (TimeoutError)",
@@ -2282,6 +2094,38 @@
     {
      "rubrique": "Écoles",
      "nom": "BIUST, Botswana International University of Science and Technology",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://www.diplomatie.gouv.fr/IMG/pdf/CENTRAFRIQUE_22-8-12_cle05d819.pdf",
+   "etat": "verifier",
+   "raison": "Pas de réponse (ConnectionRefusedError)",
+   "arrivee": "https://www.diplomatie.gouv.fr/IMG/pdf/CENTRAFRIQUE_22-8-12_cle05d819.pdf",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "ENS, École normale supérieure de Bangui",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "ISDR, Institut supérieur de développement rural",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "IST, Institut supérieur de technologie",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "IUGE, Institut universitaire de gestion des entreprises",
      "ou": "Lien principal",
      "date_limite": ""
     }
@@ -2386,20 +2230,6 @@
    ]
   },
   {
-   "url": "https://injsabidjan.ci",
-   "etat": "verifier",
-   "raison": "Le site refuse le robot ou répond mal (erreur 503)",
-   "arrivee": "https://injsabidjan.ci",
-   "fiches": [
-    {
-     "rubrique": "Écoles",
-     "nom": "INJS, Institut national de la jeunesse et des sports (Abidjan)",
-     "ou": "Lien principal",
-     "date_limite": ""
-    }
-   ]
-  },
-  {
    "url": "https://educours.net/preinscriptions-concours-istc-2026-inscription-en-ligne-jusquau-13-aout/",
    "etat": "verifier",
    "raison": "Pas de réponse (SSLCertVerificationError)",
@@ -2436,20 +2266,6 @@
     {
      "rubrique": "Écoles",
      "nom": "IAMPRO, Institut africain de management des projets et des organisations",
-     "ou": "Lien principal",
-     "date_limite": ""
-    }
-   ]
-  },
-  {
-   "url": "https://be.ambagabon.org/index.php/le-gabon/le-gabon-et-le-tourisme/universites-grandes-ecoles",
-   "etat": "verifier",
-   "raison": "Le site refuse le robot ou répond mal (erreur 503)",
-   "arrivee": "https://be.ambagabon.org/index.php/le-gabon/le-gabon-et-le-tourisme/universites-grandes-ecoles",
-   "fiches": [
-    {
-     "rubrique": "Écoles",
-     "nom": "ENA, École nationale d'administration du Gabon",
      "ou": "Lien principal",
      "date_limite": ""
     }
@@ -2498,6 +2314,20 @@
    ]
   },
   {
+   "url": "https://www.esebat.com",
+   "etat": "verifier",
+   "raison": "Le site refuse le robot ou répond mal (erreur 409)",
+   "arrivee": "https://www.esebat.com",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "ESEBAT, École supérieure d'électricité, du bâtiment et des travaux publics",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
    "url": "https://www.ipd.sn",
    "etat": "verifier",
    "raison": "Le site refuse le robot ou répond mal (erreur 503)",
@@ -2540,20 +2370,6 @@
    ]
   },
   {
-   "url": "https://supinfo.sn",
-   "etat": "verifier",
-   "raison": "Pas de réponse (TimeoutError)",
-   "arrivee": "https://supinfo.sn",
-   "fiches": [
-    {
-     "rubrique": "Écoles",
-     "nom": "Sup'Info, École supérieure d'informatique",
-     "ou": "Lien principal",
-     "date_limite": ""
-    }
-   ]
-  },
-  {
    "url": "https://concours.esp.sn",
    "etat": "verifier",
    "raison": "Pas de réponse (TimeoutError)",
@@ -2563,6 +2379,34 @@
      "rubrique": "Écoles",
      "nom": "ESP Dakar, École supérieure polytechnique",
      "ou": "Page des admissions",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://ensetp.ucad.sn",
+   "etat": "verifier",
+   "raison": "Pas de réponse (TimeoutError)",
+   "arrivee": "https://ensetp.ucad.sn",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "ENSETP, École normale supérieure d'enseignement technique et professionnel",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://ensetp.ucad.sn/sites/default/files/Avis_concours_1ere%20Anne%CC%81e%202025_VMS_0.pdf",
+   "etat": "verifier",
+   "raison": "Pas de réponse (TimeoutError)",
+   "arrivee": "https://ensetp.ucad.sn/sites/default/files/Avis_concours_1ere%20Anne%CC%81e%202025_VMS_0.pdf",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "ENSETP, École normale supérieure d'enseignement technique et professionnel",
+     "ou": "Lien principal",
      "date_limite": ""
     }
    ]
@@ -2688,20 +2532,6 @@
     {
      "rubrique": "Agriculture",
      "nom": "Subvention flexible AFNet pour les femmes de l'agroalimentaire",
-     "ou": "Lien principal",
-     "date_limite": ""
-    }
-   ]
-  },
-  {
-   "url": "https://www.aardo.org/International%20Training.html",
-   "etat": "verifier",
-   "raison": "Pas de réponse (TimeoutError)",
-   "arrivee": "https://www.aardo.org/International%20Training.html",
-   "fiches": [
-    {
-     "rubrique": "Agriculture",
-     "nom": "Formations agricoles de l'AARDO à l'étranger",
      "ou": "Lien principal",
      "date_limite": ""
     }
@@ -2934,20 +2764,6 @@
    ]
   },
   {
-   "url": "https://www.unesco.org/en/education",
-   "etat": "verifier",
-   "raison": "Pas de réponse (ConnectionResetError)",
-   "arrivee": "https://www.unesco.org/en/education",
-   "fiches": [
-    {
-     "rubrique": "Filières",
-     "nom": "Enseignement et éducation",
-     "ou": "Lien utile",
-     "date_limite": ""
-    }
-   ]
-  },
-  {
    "url": "https://www.auf.org/",
    "etat": "verifier",
    "raison": "Le site refuse le robot ou répond mal (erreur 403)",
@@ -2962,10 +2778,10 @@
    ]
   },
   {
-   "url": "https://www.unesco.org/en/digital-education",
+   "url": "https://unevoc.unesco.org/",
    "etat": "verifier",
    "raison": "Pas de réponse (ConnectionResetError)",
-   "arrivee": "https://www.unesco.org/en/digital-education",
+   "arrivee": "https://unevoc.unesco.org/",
    "fiches": [
     {
      "rubrique": "Filières",
