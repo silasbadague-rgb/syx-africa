@@ -1,6 +1,21 @@
 {
  "liste": [
   {
+   "nom": "Bourses d'Illinois Wesleyan University",
+   "destination_fr": "États-Unis",
+   "destination_en": "United States",
+   "niveaux": [
+    "Licence"
+   ],
+   "public_fr": "Étudiants internationaux qui entrent en première année de licence",
+   "public_en": "International students entering the first year of a bachelor's degree",
+   "texte_fr": "Bourses au mérite pour une licence dans l'Illinois, jusqu'à 38 000 dollars par an, renouvelables jusqu'à quatre ans. Elles sont étudiées automatiquement avec la demande d'admission. Elles ne couvrent pas tous les frais : l'université demande aussi une part à la famille. Le dossier d'aide financière est à déposer de préférence avant le 1er mars.",
+   "texte_en": "Merit scholarships for a bachelor's degree in Illinois, up to 38,000 dollars a year, renewable for up to four years. They are considered automatically with the admission application. They do not cover all costs: the university also expects a family contribution. The financial aid form should preferably be filed by 1 March.",
+   "lien": "https://iwu.edu/international/scholarships.html",
+   "financement": "p",
+   "date_limite": "2027-03-15"
+  },
+  {
    "nom": "Mastercard Foundation Scholars Program",
    "logo": "/img/logos/mastercard-foundation.webp",
    "destination_fr": "Afrique et monde",

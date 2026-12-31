@@ -1,6 +1,267 @@
 {
  "liste": [
   {
+   "nom_fr": "Commonwealth Young Leaders Fellowship 2027",
+   "nom_en": "Commonwealth Young Leaders Fellowship 2027",
+   "organisme": "Commonwealth Leaders Academy",
+   "type": "jeunes",
+   "pays": [
+    "CM",
+    "GA",
+    "TG",
+    "GM",
+    "SL",
+    "GH",
+    "NG",
+    "KE",
+    "UG",
+    "TZ",
+    "RW",
+    "MW",
+    "ZM",
+    "MZ",
+    "BW",
+    "NA",
+    "ZA",
+    "LS",
+    "SZ",
+    "MU",
+    "SC"
+   ],
+   "langue_travail": "en",
+   "conditions_fr": "Programme de six mois, de mars à août 2027, pour les moins de 35 ans d'un pays du Commonwealth engagés dans leur communauté. Une semaine à Londres à partir du 8 mars est obligatoire. Le voyage est en principe à votre charge, et une aide partielle est possible sans être garantie. La candidature se fait en ligne avec un compte Internse.",
+   "conditions_en": "Six-month programme, March to August 2027, for people under 35 from a Commonwealth country who are active in their community. A week in London from 8 March is compulsory. You normally pay for your own travel, and partial support is possible but not guaranteed. Apply online with an Internse account.",
+   "date_limite": "2027-01-05",
+   "en_continu": false,
+   "lien": "https://cwlac.org/young-leaders-fellowship/",
+   "source": "officielle",
+   "ajoute_le": "2026-12-31",
+   "verifie_le": "2026-12-31"
+  },
+  {
+   "nom_fr": "18 agents de contrôle des conteneurs au port (Pointe-Noire)",
+   "nom_en": "18 gate agents for container control (Pointe-Noire)",
+   "organisme": "Kouilou Assistance Conseils Congo (KAC)",
+   "type": "emploi",
+   "pays": [
+    "CG"
+   ],
+   "langue_travail": "fr",
+   "conditions_fr": "CDD, 18 postes. Il faut un bac+2 en transport, logistique ou commerce international et une expérience des opérations maritimes ou de conteneurs. L'anglais est un atout. Joignez CV, lettre, diplôme et certificat de travail. La candidature se fait avec un compte ACPE.",
+   "conditions_en": "Fixed-term contracts, 18 posts. You need two years of higher education in transport, logistics or international trade and experience of maritime or container operations. English is an asset. Attach CV, letter, diploma and work certificate. Apply with an ACPE account.",
+   "date_limite": "2027-01-12",
+   "en_continu": false,
+   "lien": "https://www.acpe.cg/details-offre-emplois/5118",
+   "source": "officielle",
+   "ajoute_le": "2026-12-31",
+   "verifie_le": "2026-12-31"
+  },
+  {
+   "nom_fr": "Commercial en services aux entreprises (Pointe-Noire)",
+   "nom_en": "Business services sales representative (Pointe-Noire)",
+   "organisme": "Kouilou Assistance Conseils Congo (KAC)",
+   "type": "emploi",
+   "pays": [
+    "CG"
+   ],
+   "langue_travail": "fr",
+   "conditions_fr": "CDD pour un bac+3 à bac+5 en commerce, marketing ou gestion, avec une expérience confirmée de la vente aux entreprises. Le CV suffit. La candidature se fait avec un compte ACPE.",
+   "conditions_en": "Fixed-term contract for three to five years of higher education in business, marketing or management, with proven business-to-business sales experience. Only a CV is needed. Apply with an ACPE account.",
+   "date_limite": "2027-01-12",
+   "en_continu": false,
+   "lien": "https://www.acpe.cg/details-offre-emplois/5121",
+   "source": "officielle",
+   "ajoute_le": "2026-12-31",
+   "verifie_le": "2026-12-31"
+  },
+  {
+   "nom_fr": "Technicien support informatique junior (Brazzaville)",
+   "nom_en": "Junior IT Support (Brazzaville)",
+   "organisme": "Puma International Congo S.A.",
+   "type": "emploi",
+   "pays": [
+    "CG"
+   ],
+   "langue_travail": "fr",
+   "conditions_fr": "CDI ouvert aux jeunes diplômés de niveau bac+2 ou bac+3 en informatique, réseaux ou systèmes d'information. Une première expérience est appréciée, stage ou alternance compris. Joignez CV, lettre de motivation et récépissé ACPE. La candidature se fait avec un compte ACPE.",
+   "conditions_en": "Permanent contract for young graduates with two or three years of higher education in IT, networks or information systems. Some experience is welcome, including an internship. Attach CV, cover letter and ACPE receipt. Apply with an ACPE account.",
+   "date_limite": "2027-01-14",
+   "en_continu": false,
+   "lien": "https://www.acpe.cg/details-offre-emplois/5114",
+   "source": "officielle",
+   "ajoute_le": "2026-12-31",
+   "verifie_le": "2026-12-31"
+  },
+  {
+   "nom_fr": "Assistant support commercial (Brazzaville)",
+   "nom_en": "Business Support Assistant (Brazzaville)",
+   "organisme": "Puma International Congo S.A.",
+   "type": "emploi",
+   "pays": [
+    "CG"
+   ],
+   "langue_travail": "fr",
+   "conditions_fr": "CDD pour un bac+3 en gestion, commerce ou administration, avec deux à trois ans d'expérience en administration des ventes et une bonne maîtrise d'Excel. Joignez CV, lettre de motivation et récépissé ACPE. La candidature se fait avec un compte ACPE.",
+   "conditions_en": "Fixed-term contract for a three-year degree in management, business or administration, with two to three years in sales administration and good Excel skills. Attach CV, cover letter and ACPE receipt. Apply with an ACPE account.",
+   "date_limite": "2027-01-14",
+   "en_continu": false,
+   "lien": "https://www.acpe.cg/details-offre-emplois/5117",
+   "source": "officielle",
+   "ajoute_le": "2026-12-31",
+   "verifie_le": "2026-12-31"
+  },
+  {
+   "nom_fr": "9 agents de suivi des conteneurs (Pointe-Noire)",
+   "nom_en": "9 dispatch agents for containers (Pointe-Noire)",
+   "organisme": "Kouilou Assistance Conseils Congo (KAC)",
+   "type": "emploi",
+   "pays": [
+    "CG"
+   ],
+   "langue_travail": "fr",
+   "conditions_fr": "CDD, 9 postes. Il faut un bac+2 en transport, logistique ou commerce international et une expérience des opérations portuaires. L'anglais est un atout. Joignez CV, lettre, diplôme et certificat de travail. La candidature se fait avec un compte ACPE. Le site de l'ACPE affiche le 5 décembre 2027 comme date limite, sans doute par erreur : postulez dès maintenant.",
+   "conditions_en": "Fixed-term contracts, 9 posts. You need two years of higher education in transport, logistics or international trade and experience of port operations. English is an asset. Attach CV, letter, diploma and work certificate. Apply with an ACPE account. The ACPE site shows 5 December 2027 as the deadline, probably by mistake: apply now.",
+   "en_continu": false,
+   "lien": "https://www.acpe.cg/details-offre-emplois/5115",
+   "source": "officielle",
+   "ajoute_le": "2026-12-31",
+   "verifie_le": "2026-12-31"
+  },
+  {
+   "nom_fr": "Stage 2027 de Renaissance Africa Energy pour étudiants nigérians",
+   "nom_en": "Renaissance Africa Energy 2027 internship for Nigerian students",
+   "organisme": "Renaissance Africa Energy Company Limited",
+   "type": "stage",
+   "pays": [
+    "NG"
+   ],
+   "langue_travail": "en",
+   "conditions_fr": "Réservé aux Nigérians inscrits à plein temps en premier cycle dans une université ou une école polytechnique reconnue. Il faut une lettre de recommandation SIWES signée par l'établissement. Filières : ingénierie, géosciences, informatique, sciences, sciences sociales, commerce et gestion. Départs en février, juin et septembre 2027. L'entreprise ne demande aucun paiement.",
+   "conditions_en": "Open to Nigerian citizens enrolled full-time in an undergraduate programme at a recognised university or polytechnic. You need a SIWES recommendation letter signed by your institution. Fields: engineering, geosciences, IT, sciences, social sciences, business and management. Intakes in February, June and September 2027. The company never asks for payment.",
+   "date_limite": "2027-01-17",
+   "en_continu": false,
+   "lien": "https://renaissanceafricacom.careers.flair.hr/positions/a2dTY000009LXevYAG",
+   "source": "officielle",
+   "ajoute_le": "2026-12-31",
+   "verifie_le": "2026-12-31"
+  },
+  {
+   "nom_fr": "Chargé de recherche débutant chez Consilient (Hargeisa)",
+   "nom_en": "Entry-level Research Officer at Consilient (Hargeisa)",
+   "organisme": "Consilient",
+   "type": "emploi",
+   "langue_travail": "en",
+   "conditions_fr": "Poste pour débutants, à plein temps à Hargeisa (Somaliland). Il faut une licence, une première expérience de recherche en sciences sociales, savoir utiliser Stata ou R et parler couramment anglais. Le français est un atout. Le personnel international est logé, assuré et son voyage est payé.",
+   "conditions_en": "Entry-level, full-time post in Hargeisa (Somaliland). You need a bachelor's degree, some social science research experience, working knowledge of Stata or R and fluent English. French is an asset. International staff get housing, health insurance and paid travel.",
+   "date_limite": "2027-01-18",
+   "en_continu": false,
+   "lien": "https://reliefweb.int/job/4243637/research-officer",
+   "source": "officielle",
+   "ajoute_le": "2026-12-31",
+   "verifie_le": "2026-12-31"
+  },
+  {
+   "nom_fr": "Volontaire sécurité chez Acted (Bangui), 6 mois",
+   "nom_en": "Security volunteer at Acted (Bangui), 6 months",
+   "organisme": "Acted",
+   "type": "stage",
+   "langue_travail": "deux",
+   "conditions_fr": "Mission de six mois à plein temps pour étudiants ou diplômés de niveau bac+4 ou bac+5 (relations internationales, sciences politiques, commerce ou similaire), avec un excellent anglais. La convention de stage n'est pas obligatoire. Acted verse une indemnité de 300 dollars et prend en charge logement, nourriture, assurance, visa et voyage.",
+   "conditions_en": "Six-month full-time assignment for students or graduates with four or five years of higher education (international relations, political science, business or similar) and excellent English. An internship agreement is not required. Acted pays a 300-dollar living allowance and covers housing, food, insurance, visa and travel.",
+   "date_limite": "2027-01-23",
+   "en_continu": false,
+   "lien": "https://reliefweb.int/job/4244262/republique-centrafricaine-volontaire-securite-pays-bangui",
+   "source": "officielle",
+   "ajoute_le": "2026-12-31",
+   "verifie_le": "2026-12-31"
+  },
+  {
+   "nom_fr": "iDICE Founders Lab 2027, pour lancer une entreprise au Nigeria",
+   "nom_en": "iDICE Startup Bridge Founders Lab 2027 (Nigeria)",
+   "organisme": "iDICE Startup Bridge",
+   "type": "jeunes",
+   "pays": [
+    "NG"
+   ],
+   "langue_travail": "en",
+   "conditions_fr": "Programme de 12 semaines pour porteurs de projet de 18 à 35 ans, au stade de l'idée ou du premier test, dont l'activité sera au Nigeria. Ceux qui remplissent toutes les conditions peuvent recevoir jusqu'à 10 millions de nairas, sans céder de parts. Ce financement n'est pas garanti. La page officielle n'affiche pas de date : celle du 7 février vient d'un site d'annonces, postulez tôt.",
+   "conditions_en": "12-week programme for founders aged 18 to 35 at idea or market validation stage, with a business that will operate in Nigeria. Those who meet every requirement may receive up to 10 million naira without giving up equity. Funding is not guaranteed. The official page shows no date: 7 February comes from a listings site, so apply early.",
+   "date_limite": "2027-02-07",
+   "en_continu": false,
+   "lien": "https://idicestartupbridge.ng/founders-lab/",
+   "source": "officielle",
+   "ajoute_le": "2026-12-31",
+   "verifie_le": "2026-12-31"
+  },
+  {
+   "nom_fr": "Juriste conformité chez One Acre Fund (Kigali)",
+   "nom_en": "Legal and Compliance Associate at One Acre Fund (Kigali)",
+   "organisme": "One Acre Fund (Tubura)",
+   "type": "emploi",
+   "pays": [
+    "RW"
+   ],
+   "langue_travail": "en",
+   "conditions_fr": "Poste réservé aux citoyens ou résidents permanents du Rwanda. Il faut une licence en droit, un diplôme de pratique juridique (ILPD ou équivalent), trois à cinq ans d'expérience et parler couramment anglais et kinyarwanda. Les candidatures sont étudiées au fil de l'eau.",
+   "conditions_en": "Open only to citizens or permanent residents of Rwanda. You need an LLB, a Diploma in Legal Practice (ILPD or equivalent), three to five years' experience and fluent English and Kinyarwanda. Applications are reviewed as they arrive.",
+   "date_limite": "2027-02-10",
+   "en_continu": false,
+   "lien": "https://reliefweb.int/job/4242457/rwanda-legal-and-compliance-associate",
+   "source": "officielle",
+   "ajoute_le": "2026-12-31",
+   "verifie_le": "2026-12-31"
+  },
+  {
+   "nom_fr": "Stage en formation et développement chez One Acre Fund",
+   "nom_en": "Learning and Development internship at One Acre Fund",
+   "organisme": "One Acre Fund (Kigali et Nairobi)",
+   "type": "stage",
+   "pays": [
+    "RW",
+    "KE"
+   ],
+   "langue_travail": "en",
+   "conditions_fr": "Stage rémunéré pour citoyens ou résidents permanents du Rwanda et du Kenya. Il faut une licence, au moins un an d'expérience en animation de formation ou équivalent, des bases en analyse de données et savoir tenir un tableau Excel ou Google Sheets. Les candidatures sont étudiées au fil de l'eau : postulez tôt.",
+   "conditions_en": "Paid internship for citizens or permanent residents of Rwanda and Kenya. You need a bachelor's degree, at least one year's experience in training facilitation or similar, basic data analysis and the ability to keep Excel or Google Sheets trackers. Applications are reviewed as they arrive, so apply early.",
+   "date_limite": "2027-03-01",
+   "en_continu": false,
+   "lien": "https://reliefweb.int/job/4242451/learning-and-development-intern",
+   "source": "officielle",
+   "ajoute_le": "2026-12-31",
+   "verifie_le": "2026-12-31"
+  },
+  {
+   "nom_fr": "Spécialiste des données chez Corus International (Bujumbura)",
+   "nom_en": "Data Specialist at Corus International (Bujumbura)",
+   "organisme": "Corus International",
+   "type": "emploi",
+   "pays": [
+    "BI"
+   ],
+   "langue_travail": "deux",
+   "conditions_fr": "Gestion de la base des bénéficiaires d'un projet pour les jeunes réfugiés et leurs communautés d'accueil. Il faut au moins trois ans d'expérience en bases de données, qualité et protection des données, le français et l'anglais. Le recrutement dépend de l'attribution du projet, prévu à partir de mai 2027.",
+   "conditions_en": "Manage the beneficiary database of a project for young refugees and host communities. You need at least three years' experience in databases, data quality and data protection, plus French and English. Hiring depends on the project being awarded, with a start planned in May 2027.",
+   "date_limite": "2027-03-22",
+   "en_continu": false,
+   "lien": "https://reliefweb.int/job/4244130/data-specialist",
+   "source": "officielle",
+   "ajoute_le": "2026-12-31",
+   "verifie_le": "2026-12-31"
+  },
+  {
+   "nom_fr": "Stages de l'OCDE à Paris, toute l'année",
+   "nom_en": "OECD internships in Paris, all year",
+   "organisme": "OCDE",
+   "type": "stage",
+   "conditions_fr": "Pour les étudiants inscrits à plein temps en licence, master ou doctorat pendant toute la durée du stage, dans un domaine lié au travail de l'OCDE. Il faut être disponible au moins un mois. Une indemnité de 1 000 euros par mois est prévue pour un stage à plein temps. La candidature est ouverte toute l'année.",
+   "conditions_en": "For students enrolled full-time in a bachelor's, master's or PhD for the whole internship, in a field linked to the OECD's work. You must be available for at least one month. Full-time interns receive an allowance of 1,000 euros a month. Applications are open all year.",
+   "en_continu": true,
+   "lien": "https://www.oecd.org/en/about/careers/internships.html",
+   "source": "officielle",
+   "ajoute_le": "2026-12-31",
+   "verifie_le": "2026-12-31"
+  },
+  {
    "nom_fr": "Chef d'équipe du projet de pêche SAFish (Monrovia)",
    "nom_en": "Team Leader, SAFish fisheries project (Monrovia)",
    "organisme": "Expertise France",
