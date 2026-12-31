@@ -13,7 +13,7 @@ const garde = (k, v) => { try { if (v === undefined) return JSON.parse(localStor
 
 /* ---- Modèles de textes : un point de départ, à réécrire ---- */
 const TYPES = {
-  merci: ['Remerciement', 'Merci', 'À ceux qui ont cru en SYX Africa quand ce n\'était encore qu\'une idée. À ceux qui ont partagé leurs réflexions, donné leur avis avec franchise et accompagné le lancement.\n\nChacun de vos retours a rendu ce projet meilleur. Ce site est aussi le vôtre.\n\nLe travail continue, pour que chaque jeune Africain trouve sa place.'],
+  merci: ['Remerciement', 'Merci', 'À ceux qui ont cru en SYX Africa quand ce n\'était encore qu\'une idée. À ceux qui ont partagé leurs réflexions, donné leur avis avec franchise et accompagné le lancement.\n\nChacun de vos retours a rendu ce projet meilleur. Cette plateforme est aussi la vôtre.\n\nLe travail continue, pour que chaque jeune Africain trouve sa place.'],
   annonce: ['Annonce', 'Une nouvelle étape', 'Écrivez ici ce qui change, à partir de quand, et ce que cela apporte à vos lecteurs.'],
   voeux: ['Vœux', 'Bonne année 2027', 'Que cette année vous ouvre les portes que vous attendez, et vous donne le courage de frapper aux autres.\n\nÀ vous, à vos familles et à tous ceux qui construisent leur avenir : mes vœux les plus sincères.'],
   bravo: ['Félicitations', 'Félicitations', 'Écrivez ici le nom de la personne ou de l\'équipe, ce qu\'elle a accompli, et pourquoi cela compte.'],
@@ -139,7 +139,7 @@ const STYLES = {
     fond(c, W, H, u, p, f) { const g = c.createLinearGradient(0, 0, 0, H * .85); g.addColorStop(0, p.bg); g.addColorStop(1, p.bg2); c.fillStyle = g; c.fillRect(0, 0, W, H);
       const h = (f.long ? 118 : f.haut ? 250 : 190) * u, y = H - h, m = (f.long ? 60 : 84) * u; c.fillStyle = p.sol; c.beginPath(); c.arc(W * .8, y + h * .34, h * (f.long ? .72 : .5), 0, 7); c.fill();
       [[p.c1, .3, .16, .4], [p.c2, .52, .14, 2.3], [p.c3, .76, .1, 4.4]].forEach(([col, b, a, d]) => { c.fillStyle = col; c.beginPath(); c.moveTo(0, H); for (let i = 0; i <= 60; i++) c.lineTo(W * i / 60, y + h * (b + a * Math.sin(i / 60 * 5.2 + d))); c.lineTo(W, H); c.closePath(); c.fill(); });
-      return {l: m, r: W - m, t: m * .9, b: y + h * .06}; }},
+      return {l: m, r: W - m, t: m * .9, b: y - h * (f.long ? .44 : .22)}; }},
   fete: {nom: 'Fête', dit: 'Des confettis autour du message, pour féliciter ou célébrer', tons: [
       ['Bleu nuit', '#0f2350', {bg: '#0f2350', ink: '#ffffff', soft: '#c3cce0', acc: '#f0b432', lb: '#ffffff', lf: '#0f2350', pal: ['#f0b432', '#ee6a35', '#ffc9b0', '#5b8def', '#ffffff']}],
       ['Blanc', '#ffffff', {bg: '#ffffff', ink: N, soft: '#56627a', acc: '#d9532c', lb: N, lf: '#ffffff', pal: ['#f0b432', '#d9532c', '#2f5fc4', '#17704f', N]}],
@@ -157,9 +157,11 @@ const FONDS = [['hero-afrique', 'Horizon'], ['groupe-ordinateur', 'Équipe'], ['
 const para = (c, t, l) => { const w = wrap(c, t, l); return w.length > 1 && c.measureText(w[w.length - 1]).width < l * .24 ? balanced(c, t, l) : w; };
 /* ---- Composition : cherche la plus grande taille de texte qui tient ---- */
 function composer(c, z, u, m, p, f, rond) {
-  const large = z.r - z.l, piedH = 30 * u, sigH = m.nom || m.role ? (rond ? 104 : 84) * u : 0;
+  const large = z.r - z.l, sigH = m.nom || m.role ? (rond ? 104 : 84) * u : 0;
+  /* L'adresse va à droite, sur la ligne de la signature. Style centré ou colonne trop étroite : elle reste dessous */
+  const lt = (t, poids, px) => { c.font = `${poids} ${px * u}px ${SANS}`; return c.measureText(t).width; }, droite = !z.centre && sigH > 0 && (rond ? 122 * u : 0) + Math.max(lt(m.nom, 700, 30), lt(m.role, 500, 23)) + lt(m.url, 600, 23) + 36 * u <= large, pied = droite ? 0 : 64 * u;
   const PT = z.sans ? `800 {}px ${SANS}` : `500 {}px ${SERIF}`, PX = z.sans ? `500 {}px ${SANS}` : `400 {}px ${SERIF}`, F = (P, t) => P.replace('{}', t);
-  const dispo = z.b - z.t - (z.sans ? 44 * u : 0) - piedH - 34 * u - (sigH ? sigH + 40 * u : 0), corps = m.texte ? typo(m.texte.replace(/\n{2,}/g, '\u0001')).split('\u0001').map(b => b.split('\n').map(typo).filter(Boolean)).filter(b => b.length) : [];
+  const dispo = z.b - z.t - (z.sans ? 44 * u : 0) - pied - (sigH ? sigH + 40 * u : 0), corps = m.texte ? typo(m.texte.replace(/\n{2,}/g, '\u0001')).split('\u0001').map(b => b.split('\n').map(typo).filter(Boolean)).filter(b => b.length) : [];
   const court = m.texte.length < 130, max = (m.texte ? (court ? 78 : 58) : 40) * u * (f.long ? .8 : 1) * (z.sans ? .82 : 1);
   let k;
   for (let s = max; ; s -= u) {
@@ -169,27 +171,27 @@ function composer(c, z, u, m, p, f, rond) {
     const mot = B.flat().some(l => c.measureText(l).width > large * 1.01);
     k = {s, ts, lh, sp, T, B, h}; if ((h <= dispo && !trop && !mot) || s <= 13 * u) break;
   }
-  k.tient = k.h <= dispo + u; k.dispo = dispo; k.sigH = sigH; k.piedH = piedH; k.pt = F(PT, k.ts); k.px = F(PX, k.s); k.haut = z.bas ? z.b - piedH - 34 * u - (sigH ? sigH + 40 * u : 0) - k.h : z.t + Math.max(0, (dispo - k.h) * .42); return k;
+  k.tient = k.h <= dispo + u; k.dispo = dispo; k.sigH = sigH; k.pied = pied; k.droite = droite; k.pt = F(PT, k.ts); k.px = F(PX, k.s); k.haut = z.bas ? z.b - pied - (sigH ? sigH + 40 * u : 0) - k.h : z.t + Math.max(0, (dispo - k.h) * .42); return k;
 }
 function ecrire(c, z, u, m, p, k, rond, page) {
   const mi = (z.l + z.r) / 2, cen = z.centre, X = cen ? mi : z.l, cote = () => { c.textAlign = cen ? 'center' : 'left'; };
   c.textBaseline = 'alphabetic'; cote(); let y = k.haut;
   c.fillStyle = p.ink; c.font = k.pt; k.T.forEach(l => { y += k.ts * 1.04; c.fillText(l, X - (cen ? 0 : k.ts * .02), y - k.ts * .22); }); if (k.T.length) y += k.s * .9;
   c.font = k.px; k.B.forEach((b, i) => { if (i) y += k.sp; b.forEach(l => { y += k.lh; c.fillText(l, X, y - k.lh * .3); }); });
-  const libre = z.b - k.piedH - 34 * u - k.sigH; let q = p;
+  const libre = z.b - k.pied - k.sigH; let ligne = z.b - 6 * u; let q = p;
   if (z.sans) { c.fillStyle = p.bande; c.fillRect(0, libre - 36 * u, z.W, z.H); q = {...p, ink: p.bi, soft: p.bs, acc: p.ba, lb: p.bi, lf: p.bande}; }
-  if (k.sigH) { let sy = z.sans ? libre : Math.min(libre, y + 40 * u), x = z.l; const d = rond === 'icone' ? 92 * u : 100 * u, dec = rond ? d + (rond === 'icone' ? 20 : 22) * u : 0, lg = z.r - z.l - dec;
+  if (k.sigH) { let sy = z.sans || k.droite ? libre : Math.min(libre, y + 40 * u), x = z.l; const d = rond === 'icone' ? 92 * u : 100 * u, dec = rond ? d + (rond === 'icone' ? 20 : 22) * u : 0, lg = z.r - z.l - dec;
     const ajuste = (t, poids, px) => { do { c.font = `${poids} ${px}px ${SANS}`; px -= .5 * u; } while (c.measureText(t).width > lg && px > 10 * u); return c.measureText(t).width; };
     if (cen && rond) x = mi - (dec + Math.max(ajuste(m.nom, 700, 30 * u), ajuste(m.role, 500, 23 * u))) / 2;
     if (rond === 'icone') { drawLogo(c, x, sy, d, q.lb, q.lf); x += dec; sy += 6 * u; }
     else if (rond) { c.save(); c.beginPath(); c.arc(x + d / 2, sy + d / 2, d / 2, 0, 7); c.clip(); couvrir(c, rond, x, sy, d, d, .5, .3); c.restore(); c.strokeStyle = q.acc; c.lineWidth = 3 * u; c.beginPath(); c.arc(x + d / 2, sy + d / 2, d / 2, 0, 7); c.stroke(); x += dec; sy += 10 * u; }
     else { c.fillStyle = q.acc; c.fillRect(cen ? mi - 32 * u : x, sy, 64 * u, 4 * u); sy += 6 * u; if (cen) x = mi; }
     c.textAlign = cen && !rond ? 'center' : 'left';
-    c.fillStyle = q.ink; ajuste(m.nom, 700, 30 * u); c.fillText(m.nom, x, sy + 36 * u); c.fillStyle = q.soft; ajuste(m.role, 500, 23 * u); c.fillText(m.role, x, sy + 68 * u); }
+    c.fillStyle = q.ink; ajuste(m.nom, 700, 30 * u); c.fillText(m.nom, x, sy + 36 * u); c.fillStyle = q.soft; ajuste(m.role, 500, 23 * u); c.fillText(m.role, x, sy + 68 * u); if (k.droite) ligne = sy + (m.role ? 68 : 36) * u; }
   /* En haut, le logo comme un en-tête de lettre ; en bas, l'adresse */
   if (z.logo != null) { const d = 58 * u; c.font = `800 ${25 * u}px ${SANS}`; const w = d + 14 * u + c.measureText('SYX Africa').width, lx = cen ? mi - w / 2 : z.bas ? z.r - w : z.l; /* sur une photo, à droite : les visages sont à gauche */
     drawLogo(c, lx, z.logo, d, p.lb, p.lf); c.textAlign = 'left'; c.fillStyle = p.ink; c.fillText('SYX Africa', lx + d + 14 * u, z.logo + d / 2 + 9 * u); }
-  cote(); c.fillStyle = q.soft; c.font = `600 ${21 * u}px ${SANS}`; c.fillText(cen && page ? `${m.url}   ${page}` : m.url, X, z.b - 6 * u);
+  cote(); c.fillStyle = q.soft; c.font = `600 ${(k.droite ? 23 : 21) * u}px ${SANS}`; if (k.droite) c.textAlign = 'right'; c.fillText(cen && page ? `${m.url}   ${page}` : m.url, k.droite ? z.r : X, ligne);
   if (page && !cen) { c.textAlign = 'right'; c.fillText(page, z.r, z.b - 6 * u); } c.textAlign = 'left';
 }
 async function dessiner(cv, o, scale = 1, encore = () => true) {
@@ -211,8 +213,9 @@ const couper = t => { const fins = [...t.matchAll(/\n{2,}|[.!?…]\s+/g)].map(x 
 
 /* ---- L'atelier ---- */
 const MOI = '../img/silas-badague-yingmon-900.webp';
-const DEF = {type: 'merci', titre: TYPES.merci[1], texte: TYPES.merci[2], nom: 'Silas Badagué Yingmon', role: 'Fondateur de SYX Africa', url: 'syxafrica.com', fmt: 'carre', style: 'officiel', tons: {}, signe: 'photo', deux: false, fond: FONDS[0][0], cadre: 50};
+const DEF = {type: 'merci', titre: TYPES.merci[1], texte: TYPES.merci[2], nom: 'Silas Badagué Yingmon', role: 'Fondateur', url: 'syxafrica.com', fmt: 'carre', style: 'officiel', tons: {}, signe: 'photo', deux: false, fond: FONDS[0][0], cadre: 50};
 let S = {...DEF, ...(garde('syx-messages') || {})}, page = 0, tour = 0, perso = {moi: '', fond: ''}, opps = null;
+if (!S.maj2) { S.maj2 = 1; if (S.role === 'Fondateur de SYX Africa') S.role = 'Fondateur'; S.texte = S.texte.replace('Ce site est aussi le vôtre.', 'Cette plateforme est aussi la vôtre.'); } // une seule fois : anciens textes par défaut
 if (S.rond === false) S.signe = 'nom'; delete S.rond; // ancien réglage : une case à cocher
 if (!['photo', 'icone', 'nom'].includes(S.signe)) S.signe = 'photo'; if (!STYLES[S.style]) S.style = 'officiel'; if (!FMTS[S.fmt]) S.fmt = 'carre'; if (!TYPES[S.type]) S.type = 'libre';
 const sauver = () => garde('syx-messages', S);
