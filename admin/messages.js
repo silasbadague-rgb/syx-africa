@@ -89,7 +89,7 @@ const FONDS = [['hero-afrique', 'Horizon'], ['groupe-ordinateur', 'Équipe'], ['
 const para = (c, t, l) => { const w = wrap(c, t, l); return w.length > 1 && c.measureText(w[w.length - 1]).width < l * .24 ? balanced(c, t, l) : w; };
 /* ---- Composition : cherche la plus grande taille de texte qui tient ---- */
 function composer(c, z, u, m, p, f, rond) {
-  const large = z.r - z.l, piedH = 58 * u, sigH = m.nom || m.role ? (rond ? 104 : 84) * u : 0;
+  const large = z.r - z.l, piedH = (rond === 'icone' && (m.nom || m.role) ? 30 : 58) * u, sigH = m.nom || m.role ? (rond ? 104 : 84) * u : 0;
   const dispo = z.b - z.t - piedH - 34 * u - (sigH ? sigH + 40 * u : 0), corps = m.texte ? typo(m.texte.replace(/\n{2,}/g, '\u0001')).split('\u0001').map(b => b.split('\n').map(typo).filter(Boolean)).filter(b => b.length) : [];
   const court = m.texte.length < 130, max = (m.texte ? (court ? 78 : 58) : 40) * u * (f.long ? .8 : 1);
   let k;
@@ -107,16 +107,20 @@ function ecrire(c, z, u, m, p, k, rond, page) {
   c.fillStyle = p.ink; c.font = `500 ${k.ts}px ${SERIF}`; k.T.forEach(l => { y += k.ts * 1.04; c.fillText(l, z.l - k.ts * .02, y - k.ts * .22); }); if (k.T.length) y += k.s * .9;
   c.font = `400 ${k.s}px ${SERIF}`; k.B.forEach((b, i) => { if (i) y += k.sp; b.forEach(l => { y += k.lh; c.fillText(l, z.l, y - k.lh * .3); }); });
   if (k.sigH) { const libre = z.b - k.piedH - 34 * u - k.sigH; let sy = Math.min(libre, y + 40 * u), x = z.l;
-    if (rond) { const d = 100 * u; c.save(); c.beginPath(); c.arc(x + d / 2, sy + d / 2, d / 2, 0, 7); c.clip(); couvrir(c, rond, x, sy, d, d, .5, .3); c.restore(); c.strokeStyle = p.acc; c.lineWidth = 3 * u; c.beginPath(); c.arc(x + d / 2, sy + d / 2, d / 2, 0, 7); c.stroke(); x += d + 22 * u; sy += 10 * u; }
+    if (rond === 'icone') { const d = 92 * u; drawLogo(c, x, sy, d, p.lb, p.lf); x += d + 20 * u; sy += 6 * u; }
+    else if (rond) { const d = 100 * u; c.save(); c.beginPath(); c.arc(x + d / 2, sy + d / 2, d / 2, 0, 7); c.clip(); couvrir(c, rond, x, sy, d, d, .5, .3); c.restore(); c.strokeStyle = p.acc; c.lineWidth = 3 * u; c.beginPath(); c.arc(x + d / 2, sy + d / 2, d / 2, 0, 7); c.stroke(); x += d + 22 * u; sy += 10 * u; }
     else { c.fillStyle = p.acc; c.fillRect(x, sy, 64 * u, 4 * u); sy += 6 * u; }
     const lg = z.r - x, ajuste = (t, poids, px) => { do { c.font = `${poids} ${px}px ${SANS}`; px -= .5 * u; } while (c.measureText(t).width > lg && px > 10 * u); };
     c.fillStyle = p.ink; ajuste(m.nom, 700, 30 * u); c.fillText(m.nom, x, sy + 36 * u); c.fillStyle = p.soft; ajuste(m.role, 500, 23 * u); c.fillText(m.role, x, sy + 68 * u); }
-  const py = z.b - k.piedH; drawLogo(c, z.l, py, k.piedH, p.lb, p.lf); c.fillStyle = p.ink; c.font = `800 ${25 * u}px ${SANS}`; c.fillText('SYX Africa', z.l + k.piedH + 14 * u, py + k.piedH / 2 + 9 * u);
+  const py = z.b - k.piedH;
+  /* L'icône est déjà près du nom : en bas, l'adresse suffit */
+  if (rond === 'icone' && k.sigH) { c.fillStyle = p.soft; c.font = `600 ${21 * u}px ${SANS}`; c.fillText(m.url, z.l, z.b - 6 * u); return; }
+  drawLogo(c, z.l, py, k.piedH, p.lb, p.lf); c.fillStyle = p.ink; c.font = `800 ${25 * u}px ${SANS}`; c.fillText('SYX Africa', z.l + k.piedH + 14 * u, py + k.piedH / 2 + 9 * u);
   c.fillStyle = p.soft; c.font = `600 ${20 * u}px ${SANS}`; c.textAlign = 'right'; c.fillText(page ? page : m.url, z.r, py + k.piedH / 2 + 8 * u); c.textAlign = 'left';
 }
 async function dessiner(cv, o, scale = 1, encore = () => true) {
   const [W, H] = FMTS[o.fmt], st = STYLES[o.style], p = (st.tons[o.ton] || st.tons[0])[2], u = Math.sqrt(W * H) / 1080 * (H / W > 1.5 ? .86 : 1), f = {long: W / H > 1.4, haut: H / W > 1.1};
-  await pret; const im = st.photo ? await charger(st.photo === 'moi' ? o.moi : o.fond) : null, rond = o.rond && !st.sansRond ? await charger(o.moi) : null; if (!encore()) return null;
+  await pret; const im = st.photo ? await charger(st.photo === 'moi' ? o.moi : o.fond) : null, rond = o.signe === 'icone' ? 'icone' : o.signe === 'photo' && !st.sansRond ? await charger(o.moi) : null; if (!encore()) return null;
   cv.width = Math.round(W * scale); cv.height = Math.round(H * scale); const c = cv.getContext('2d'); c.scale(scale, scale); c.imageSmoothingQuality = 'high';
   let z = st.fond(c, W, H, u, p, f, im); const k = composer(c, z, u, o, p, f, rond); if (z.bas) st.fond(c, W, H, u, p, f, im, k.haut);
   ecrire(c, z, u, o, p, k, rond, o.page); return {tient: k.tient, px: k.s / u, lisible: k.tient && k.s * 1080 / W >= (f.long ? 26 : 27)};
@@ -128,9 +132,10 @@ const couper = t => { const fins = [...t.matchAll(/\n{2,}|[.!?…]\s+/g)].map(x 
 
 /* ---- L'atelier ---- */
 const MOI = '../img/silas-badague-yingmon-900.webp';
-const DEF = {type: 'merci', titre: TYPES.merci[1], texte: TYPES.merci[2], nom: 'Silas Badagué Yingmon', role: 'Fondateur de SYX Africa', url: 'syxafrica.com', fmt: 'carre', style: 'officiel', tons: {}, rond: true, deux: false, fond: FONDS[0][0], cadre: 50};
+const DEF = {type: 'merci', titre: TYPES.merci[1], texte: TYPES.merci[2], nom: 'Silas Badagué Yingmon', role: 'Fondateur de SYX Africa', url: 'syxafrica.com', fmt: 'carre', style: 'officiel', tons: {}, signe: 'photo', deux: false, fond: FONDS[0][0], cadre: 50};
 let S = {...DEF, ...(garde('syx-messages') || {})}, page = 0, tour = 0, perso = {moi: '', fond: ''}, opps = null;
-if (!STYLES[S.style]) S.style = 'officiel'; if (!FMTS[S.fmt]) S.fmt = 'carre'; if (!TYPES[S.type]) S.type = 'libre';
+if (S.rond === false) S.signe = 'nom'; delete S.rond; // ancien réglage : une case à cocher
+if (!['photo', 'icone', 'nom'].includes(S.signe)) S.signe = 'photo'; if (!STYLES[S.style]) S.style = 'officiel'; if (!FMTS[S.fmt]) S.fmt = 'carre'; if (!TYPES[S.type]) S.type = 'libre';
 const sauver = () => garde('syx-messages', S);
 const parties = () => (S.deux && couper(S.texte)) || [S.texte];
 const options = (i, style = S.style) => { const P = parties(), n = P.length; return {...S, style, ton: S.tons[style] || 0, texte: P[i] || '', titre: i ? '' : S.titre, nom: i === n - 1 ? (S.type === 'citation' && S.nom ? 'Partagée par ' + S.nom : S.nom) : '', role: i === n - 1 ? S.role : '', page: n > 1 && i < n - 1 ? 'À suivre (1/2)' : '', moi: perso.moi || MOI, fond: S.fond === 'perso' && perso.fond ? perso.fond : `../img/${S.fond === 'perso' ? FONDS[0][0] : S.fond}-1200.webp`}; };
@@ -150,9 +155,9 @@ const on = (sel, cond) => box.querySelectorAll(sel).forEach(b => { const v = con
 function etat() {
   on('[data-ty]', b => b.dataset.ty === S.type); on('[data-vs]', b => b.dataset.vs === S.style); on('[data-fm]', b => b.dataset.fm === S.fmt); on('[data-im]', b => b.dataset.im === S.fond);
   const st = STYLES[S.style]; $('#mg-tons').innerHTML = st.tons.map(([n, col], i) => `<button type="button" data-tn="${i}" class="${i === (S.tons[S.style] || 0) ? 'on' : ''}" aria-pressed="${i === (S.tons[S.style] || 0)}"><span style="background:${col}"></span>${n}</button>`).join('');
-  $('#mg-fonds').hidden = st.photo !== 'fond'; $('#mg-rl').hidden = !!st.sansRond; $('#mg-src').hidden = !['opportunite', 'citation'].includes(S.type); $('#mg-moi').hidden = st.photo !== 'moi' && !S.rond;
+  $('#mg-fonds').hidden = st.photo !== 'fond'; on('[data-sg]', b => b.dataset.sg === S.signe); $('#mg-sp').hidden = !st.sansRond || S.signe !== 'photo'; $('#mg-src').hidden = !['opportunite', 'citation'].includes(S.type); $('#mg-moi').hidden = st.photo !== 'moi' && S.signe !== 'photo';
 }
-const remplir = () => { $('#mg-ti').value = S.titre; $('#mg-tx').value = S.texte; $('#mg-no').value = S.nom; $('#mg-ro').value = S.role; $('#mg-rd').checked = S.rond; };
+const remplir = () => { $('#mg-ti').value = S.titre; $('#mg-tx').value = S.texte; $('#mg-no').value = S.nom; $('#mg-ro').value = S.role; };
 
 /* Opportunités encore ouvertes et citations de l'accueil : servent à préremplir */
 async function source() {
@@ -180,7 +185,7 @@ function monter() {
       <label class="mg-cd">Déplacer l'image <input type="range" id="mg-cd" min="0" max="100" value="${S.cadre}"></label></div>
     <div><span class="lb">Format</span><div class="qx-f">${Object.entries(FMTS).map(([k, [w, h, n, use]]) => { const s = taille / Math.max(w, h); return `<button type="button" data-fm="${k}"><i style="width:${Math.round(w * s)}px;height:${Math.round(h * s)}px"></i><b>${n}</b><small>${use}</small></button>`; }).join('')}</div></div>
     <div><span class="lb">Signature</span><div class="mg-si"><input type="text" id="mg-no" maxlength="60" aria-label="Nom" placeholder="Nom"><input type="text" id="mg-ro" maxlength="60" aria-label="Fonction" placeholder="Fonction"></div>
-      <div class="qx-row" style="margin-top:8px"><label class="qx-ck" id="mg-rl"><input type="checkbox" id="mg-rd"> Ma photo près du nom</label><button class="btn line" type="button" id="mg-moi">Changer ma photo</button></div></div>
+      <div class="qx-row" style="margin-top:8px"><div class="mg-ty" role="group" aria-label="À côté du nom"><button type="button" data-sg="photo">Ma photo</button><button type="button" data-sg="icone">Icône SYX Africa</button><button type="button" data-sg="nom">Nom seul</button></div><button class="btn line" type="button" id="mg-moi">Changer ma photo</button></div><p class="muted sm" id="mg-sp" style="margin:8px 0 0" hidden>Dans ce style, votre photo est déjà en grand : elle n'est pas répétée près du nom.</p></div>
     <div class="qx-acts"><button class="btn gold" type="button" id="mg-dl">Télécharger l'image</button><button class="btn navy" type="button" id="mg-sh">Partager</button></div>
     <p class="muted sm qx-msg" id="mg-msg" role="status">L'image est fabriquée sur votre appareil. Rien n'est publié.</p>
     <input type="file" id="mg-fi" accept="image/*" hidden>
@@ -199,6 +204,7 @@ box.addEventListener('click', async e => {
     if ((S.texte.trim() || S.titre.trim()) && !modele && T[2] && !confirm('Remplacer votre texte par le modèle « ' + T[0] + ' » ?')) { S.type = d.ty; etat(); return sauver(); }
     S.type = d.ty; if (T[2] || modele) { S.titre = T[1]; S.texte = T[2]; S.deux = false; } remplir(); etat(); if (!$('#mg-src').hidden) source(); return maj(); }
   if (d.vs) { S.style = d.vs; etat(); return maj(); }
+  if (d.sg) { S.signe = d.sg; etat(); return maj(); }
   if (d.fm) { S.fmt = d.fm; etat(); return maj(); }
   if (d.tn) { S.tons = {...S.tons, [S.style]: +d.tn}; etat(); return maj(); }
   if (d.im) { if (d.im === 'perso' && (!perso.fond || S.fond === 'perso')) { choisir('fond'); return; } S.fond = d.im; etat(); return maj(); }
@@ -211,7 +217,7 @@ box.addEventListener('click', async e => {
 });
 let pour = 'moi'; const choisir = q => { pour = q; $('#mg-fi').value = ''; $('#mg-fi').click(); };
 box.addEventListener('change', e => { if (e.target.id === 'mg-fi' && e.target.files[0]) { const u = URL.createObjectURL(e.target.files[0]); charger(u).then(i => { if (!i) return dire('Cette photo ne s\'ouvre pas. Essayez une image JPEG ou PNG.'); perso[pour] = u; if (pour === 'fond') S.fond = 'perso'; etat(); maj(); dire('Votre photo sert à cette image. Elle n\'est pas envoyée sur le site, et il faudra la choisir à nouveau la prochaine fois.'); }); }
-  if (e.target.id === 'mg-rd') { S.rond = e.target.checked; etat(); maj(); } });
+});
 box.addEventListener('input', e => { const k = {'mg-ti': 'titre', 'mg-tx': 'texte', 'mg-no': 'nom', 'mg-ro': 'role', 'mg-cd': 'cadre'}[e.target.id]; if (!k) return; S[k] = k === 'cadre' ? +e.target.value : e.target.value; if (k === 'texte' && S.deux && !couper(S.texte)) S.deux = false; maj(false); });
 
 const css = document.createElement('style'); css.textContent = `
