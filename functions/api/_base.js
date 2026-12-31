@@ -180,7 +180,7 @@ export const notify = async (env, kind, subject, text) => {
 };
 
 let ready = false;
-const AJOUTS = ['ALTER TABLE equipe ADD COLUMN poste TEXT', 'ALTER TABLE equipe ADD COLUMN pays TEXT', 'ALTER TABLE equipe ADD COLUMN taches TEXT', 'ALTER TABLE cartes_equipe ADD COLUMN nationalite TEXT', 'ALTER TABLE visiteurs ADD COLUMN derniere_vue INTEGER', 'ALTER TABLE comptes ADD COLUMN civilite TEXT', 'ALTER TABLE participations ADD COLUMN repondu_par TEXT', 'ALTER TABLE participations ADD COLUMN repondu_via TEXT', "INSERT OR IGNORE INTO engagements (compte_id, quoi, v, le) SELECT compte_id, 'equipe', engage_v, engage_le FROM equipe_fiches WHERE engage_v IS NOT NULL AND engage_le IS NOT NULL"];
+const AJOUTS = ['ALTER TABLE equipe ADD COLUMN poste TEXT', 'ALTER TABLE equipe ADD COLUMN pays TEXT', 'ALTER TABLE equipe ADD COLUMN taches TEXT', 'ALTER TABLE cartes_equipe ADD COLUMN nationalite TEXT', 'ALTER TABLE visiteurs ADD COLUMN derniere_vue INTEGER', 'ALTER TABLE visiteurs ADD COLUMN source TEXT', 'ALTER TABLE comptes ADD COLUMN civilite TEXT', 'ALTER TABLE participations ADD COLUMN repondu_par TEXT', 'ALTER TABLE participations ADD COLUMN repondu_via TEXT', "INSERT OR IGNORE INTO engagements (compte_id, quoi, v, le) SELECT compte_id, 'equipe', engage_v, engage_le FROM equipe_fiches WHERE engage_v IS NOT NULL AND engage_le IS NOT NULL"];
 // Empreinte de la structure : si la base porte déjà la même, rien n'est refait. Un serveur qui se réveille ne pose alors qu'une question à la base au lieu d'une soixantaine.
 const STRUCTURE = (() => { let h = 5381; for (const c of SCHEMA.concat(AJOUTS).join('|')) h = (h * 33 ^ c.charCodeAt(0)) >>> 0; return h.toString(36); })();
 export const ensure = async db => {

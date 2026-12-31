@@ -3,6 +3,7 @@
    une bourse ou un concours, la page et le plan du site (/sitemap.xml) suivent tout seuls.
    Ce fichier n'exporte aucun gestionnaire de requête : il ne crée donc aucune adresse. */
 
+import {PROVENANCE} from './_provenance.js';
 import {SECURITE} from './_securite.js';
 
 export const SITE = 'https://syxafrica.com';
@@ -188,14 +189,15 @@ const ICONE_CONCOURS = {ecole: 'toque', sante: 'coeur', enseignement: 'livre', a
 /* Compte la visite dans l'audience de l'espace fondateur, avec les mêmes règles que index.html (voir syxLog) :
    code du jour tiré au hasard, premier vrai geste, et rien du tout si le visiteur ou le fondateur l'a refusé.
    Une bourse ou un concours compte pour sa rubrique. */
-const compteur = (p, en) => `<script>(function(){try{
+const compteur = (p, en) => `<script>(function(){${PROVENANCE};try{var src=syxDe(),ad=new URL(location.href);if(ad.searchParams.has('de')){ad.searchParams.delete('de');history.replaceState(null,'',ad.pathname+ad.search+ad.hash)}
+
 if((location.protocol!=='https:'&&location.hostname!=='localhost')||navigator.doNotTrack==='1'||localStorage.getItem('syx-no-stats')==='1')return;
 var j=new Date().toISOString().slice(0,10),c=(localStorage.getItem('syx-code-jour')||'').split(' '),v=c[0]===j&&c[1],g=['pointerdown','pointermove','touchstart','wheel','keydown','click'];
 if(!v){v=[].map.call(crypto.getRandomValues(new Uint8Array(16)),function(x){return x.toString(16).padStart(2,'0')}).join('');localStorage.setItem('syx-code-jour',j+' '+v)}
 var envoi=function(o){o.l='${en ? 'en' : 'fr'}';o.v=v;o.w=navigator.webdriver?1:0;fetch('/api/stats',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(o),keepalive:true}).catch(function(){})};
 var geste=function(e){if(!e.isTrusted)return;g.forEach(function(t){removeEventListener(t,geste,true)});envoi({t:'humain',h:1})};
 g.forEach(function(t){addEventListener(t,geste,{capture:true,passive:true})});
-envoi({t:'vue',p:'${p}',h:0})}catch(e){}})()</script>`;
+envoi({t:'vue',p:'${p}',h:0,s:src||undefined})}catch(e){}})()</script>`;
 
 async function image(env, origin, cle) {
   try { // image de partage remplacée depuis l'espace fondateur
@@ -238,7 +240,7 @@ const logoDe = (x, eager) => { const u = '/' + String(x.logo || '').replace(/^\/
 const ligne = ({titre, url, sous, texte, ext, id, q, logo, en}) => `<li${id ? ` id="${id}"` : ''}>${logo || ''}<h3>${url ? `<a href="${esc(url)}"${ext ? ' target="_blank" rel="noopener"' : ''}>${esc(titre)}</a>` : esc(titre)}</h3>${sous ? `<p class="mu">${esc(sous)}</p>` : ''}${texte ? `<p>${esc(texte)}</p>` : ''}${q ? pied(q, en) : ''}</li>`;
 /* Bouton WhatsApp : le nom et l'adresse à partager */
 const WA = '<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>';
-const whatsapp = (titre, u, en) => `<a class="wa" href="${esc('https://wa.me/?text=' + encodeURIComponent(titre + '\n' + u))}" target="_blank" rel="noopener">${WA}${en ? 'Send on WhatsApp' : 'Envoyer sur WhatsApp'}</a>`;
+const whatsapp = (titre, u, en) => `<a class="wa" href="${esc('https://wa.me/?text=' + encodeURIComponent(titre + '\n' + u + (u.includes('?') ? '&' : '?') + 'de=whatsapp'))}" target="_blank" rel="noopener">${WA}${en ? 'Send on WhatsApp' : 'Envoyer sur WhatsApp'}</a>`;
 const sortie = (u, t, c) => `<a${c ? ` class="${c}"` : ''} href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>`;
 /* Carte blanche, sur le modèle des rubriques du site : logo, icône ou jour à gauche, texte et précisions au milieu, date à droite, boutons en bas.
    `q` comme dans pied() ; `tags` : [texte, couleur] ; `plus` et `boutons` : HTML déjà prêt. */
@@ -480,7 +482,7 @@ function fiche(rub, o, toutes, en) {
   const cle = vivant ? dl || iso(x.date_epreuves) : '', verifier = B && x.pays_a_verifier ? `<p>${en ? 'Country conditions to check' : 'Conditions de pays à vérifier'}</p>` : '', per = champ(x, 'periode', en);
   const quand = (cle ? `<p>${dl ? (en ? 'Deadline' : 'Date limite') : (en ? 'Exams' : 'Épreuves')}</p><p class="j">${esc(fmt(cle, en))}</p><p class="${e.c}">${esc(e.l)}${x.date_a_confirmer ? (en ? ' (to confirm)' : ' (à confirmer)') : ''}</p>`
     : `<p class="j" style="margin-top:0">${esc(e.l || (en ? 'No date published yet' : 'Pas encore de date publiée'))}</p>${per ? `<p>${esc(per)}</p>` : ''}`) + verifier;
-  const partage = 'https://wa.me/?text=' + encodeURIComponent(nom + '\n' + SITE + chemin(en, rub, o.slug));
+  const partage = 'https://wa.me/?text=' + encodeURIComponent(nom + '\n' + SITE + chemin(en, rub, o.slug) + '?de=whatsapp');
   const titre = nom + (vivant && dl && nom.length < 45 ? (en ? ': deadline ' : ' : date limite ') + fmt(dl, en) : nom.length < 45 ? (en ? ': conditions and dates' : ' : conditions et dates') : '') + ' · SYX Africa';
   return {titre, desc: cut((vivant && dl ? limite(x, en) + '. ' : '') + texte, 158), corps: `<div class="fi"><div class="bl tx">${logoDe(x, 1)}<h1>${esc(nom)}</h1><p>${esc(texte)}</p></div>
 <aside class="bl cote" aria-label="${en ? 'Deadline and links' : 'Date limite et liens'}">${quand}${off ? `<a class="bt" href="${esc(off)}" target="_blank" rel="noopener">${PRESSE.test(off) ? (en ? 'See the source page' : 'Voir la page source') : (en ? 'See the official page' : 'Voir la page officielle')} ↗</a>${PRESSE.test(off) ? `<p>${en ? 'Source: press or listings site' : 'Source : presse ou site d’annonces'}</p>` : ''}` : ''}<p class="l"><a href="${app(en, rub + '/' + o.slug)}">${en ? 'Save and track on SYX Africa' : 'Enregistrer et suivre sur SYX Africa'}</a></p><p class="l"><a href="${esc(partage)}" target="_blank" rel="noopener">${en ? 'Share on WhatsApp' : 'Partager sur WhatsApp'}</a></p></aside></div>
@@ -495,7 +497,7 @@ ${proches.length ? `<h2>${B ? (en ? 'Similar scholarships' : 'Bourses proches') 
 const actus = j => { const vus = new Set(); return liste(j).filter(x => x && x.titre_fr).map(x => ({x, slug: slugOf(x.titre_fr)})).filter(o => o.slug && !vus.has(o.slug) && vus.add(o.slug)); };
 function article(o, en) {
   const x = o.x, titre = champ(x, 'titre', en), txt = champ(x, 'texte', en), src = lien(x.lien), dl = iso(x.date_limite);
-  const partage = 'https://wa.me/?text=' + encodeURIComponent(titre + '\n' + SITE + chemin(en, 'actualites', o.slug));
+  const partage = 'https://wa.me/?text=' + encodeURIComponent(titre + '\n' + SITE + chemin(en, 'actualites', o.slug) + '?de=whatsapp');
   return {titre: titre + ' · SYX Africa', desc: cut(txt, 190), corps: `<article class="ar">${etiquettes([[champ(x, 'date', en)], [champ(x, 'secteur', en)], [dl && limite(x, en), dl && dl < auj() ? '' : 'open']])}<h1>${esc(titre)}</h1>
 <p class="dek">${esc(txt)}</p>${(x.dossier || []).map(d => `<section class="pa"><h2>${esc(champ(d, 'titre', en))}</h2><p>${esc(champ(d, 'texte', en))}</p></section>`).join('')}
 <div class="ac">${src ? `<a class="bt" href="${esc(src)}" target="_blank" rel="noopener">${en ? 'Read the source' : 'Lire la source'}${x.source ? (en ? ': ' : ' : ') + esc(x.source) : ''} ↗</a>` : ''}<a class="bt g" href="${esc(partage)}" target="_blank" rel="noopener">${en ? 'Share on WhatsApp' : 'Partager sur WhatsApp'}</a></div>

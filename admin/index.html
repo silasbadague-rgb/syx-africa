@@ -458,6 +458,10 @@ html.dark .akpis .hl,html.dark .kpis .hl{background:var(--card);border-color:#2b
 html.dark .topm{background:#0f1520}
 
 /* ===== Votre journée ===== */
+.matin{margin-top:24px;position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:18px;overflow:hidden}.matin[hidden]{display:none}
+.matin>div{flex:1 1 250px;min-width:0;background:var(--card);padding:16px 18px}.matin h3{font-size:16px;font-weight:750;display:flex;align-items:center;gap:8px;color:var(--ink)}.matin ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px;font-size:14px;color:var(--soft);line-height:1.4}.matin li{overflow-wrap:anywhere}.matin b{color:var(--ink)}.matin a{color:var(--info);text-decoration:none}.matin a:hover{text-decoration:underline}
+.hrs{display:flex;align-items:flex-end;gap:3px;height:140px;border-bottom:1px solid var(--rule);margin-top:14px}.hrs div{flex:1;height:100%;display:flex;align-items:flex-end}.hrs i{display:block;width:100%;min-height:2px;border-radius:4px 4px 0 0;background:var(--bar);opacity:.45}.hrs div.fort i{opacity:1}.hrs div:hover i{opacity:.8}.hrx{display:flex;justify-content:space-between;font-size:12px;color:var(--soft);margin-top:6px}
+.lkc{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin-top:12px}.lkc button{display:flex;justify-content:space-between;gap:10px;align-items:center;text-align:left;background:var(--tint);border:1px solid var(--rule);border-radius:12px;padding:11px 13px;font:600 14px system-ui,sans-serif;color:var(--ink);cursor:pointer}.lkc small{color:var(--info);font-weight:600}
 .jour{margin-top:24px;position:relative;z-index:1}
 .jour .jh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 .jour h2{font-size:17px;color:var(--navy);text-transform:uppercase;letter-spacing:.06em}
@@ -686,6 +690,7 @@ html.dark .nav a.on{background:#18243d}
      <a class="btn glass" href="rapport.html"><svg class="i"><use href="#i-files"/></svg>Rapport du mois</a>
      <a class="btn glass" href="../" target="_blank" rel="noopener"><svg class="i"><use href="#i-ext"/></svg>Voir le site</a>
     </div>
+    <div class="matin" id="matin" hidden></div>
     <div class="jour" id="jour"></div>
    </section>
 
@@ -699,7 +704,7 @@ html.dark .nav a.on{background:#18243d}
 
    <section class="blk" id="audience">
     <div class="sh"><div><h2><span class="dot"></span>Audience</h2><p>Qui vient, ce que les gens cherchent, ce qu'ils demandent à l'assistant, et ce qu'ils n'ont pas trouvé. Mesure anonyme, sans cookie, robots écartés.</p></div>
-     <div class="ract" data-v="audience pays manques recherches questions croissance"><div class="seg" id="aseg"><button data-d="7">7 jours</button><button data-d="30" class="on">30 jours</button><button data-d="90">3 mois</button><button data-d="365">1 an</button></div>
+     <div class="ract" data-v="audience pays canaux manques recherches questions croissance"><div class="seg" id="aseg"><button data-d="7">7 jours</button><button data-d="30" class="on">30 jours</button><button data-d="90">3 mois</button><button data-d="365">1 an</button></div>
      <button class="btn line" type="button" id="a-reload"><svg class="i"><use href="#i-clock"/></svg>Actualiser</button></div></div>
     <div id="aud"><div class="card load">Chargement…</div></div>
     <div id="manq" data-v="manques"></div>
@@ -891,6 +896,7 @@ const TABS = [
   ['audience', 'Audience et croissance', 'i-eye', [
     ['audience', 'Vue d\'ensemble', 'audience', 'Combien de personnes viennent, et ce qu\'elles regardent. Mesure anonyme, sans cookie, robots écartés.'],
     ['pays', 'Pays', 'audience croissance', 'D\'où viennent vos visiteurs, sur la période choisie.'],
+    ['canaux', 'D\'où ils viennent', 'audience', 'WhatsApp, Facebook, LinkedIn, Google : quelle publication vous amène du monde, et à quelle heure.'],
     ['manques', 'À ajouter au site', 'audience', 'Ce que les visiteurs ont cherché ou demandé sans trouver de réponse. De quoi renforcer le site.'],
     ['recherches', 'Recherches', 'audience', 'Ce que les gens cherchent sur le site, et ce qu\'ils n\'ont pas trouvé.'],
     ['questions', 'Questions à l\'assistant', 'audience', 'Ce que les visiteurs demandent à l\'assistant, sans nom ni e-mail.'],
@@ -1047,7 +1053,7 @@ addEventListener('hashchange', showTab); showTab();
 /* Pastilles : chaque sous-rubrique a la sienne, la rubrique affiche leur somme */
 const CNTS = {};
 const navCntSet = (cle, n) => { CNTS[cle] = n || 0; const tab = VUES[cle].tab;
-  const sum = TABS.find(t => t[0] === tab)[3].reduce((s, v) => s + (CNTS[v[0]] || 0), 0);
+  const sum = TABS.find(t => t[0] === tab)[3].reduce((s, v) => s + (v[0] === 'echeances' ? 0 : CNTS[v[0]] || 0), 0); // une date limite qui approche n'est pas une tâche
   document.querySelectorAll(`[data-c="v-${cle}"]`).forEach(el => el.textContent = n || '');
   document.querySelectorAll(`[data-c="${tab}"]`).forEach(el => el.textContent = sum || ''); };
 
@@ -1183,7 +1189,7 @@ function render(D) {
 
   /* Résumé du jour */
   const wk = upcoming(7).length;
-  CONT.urgent = urgent; CONT.wk = wk; CONT.ready = true; if (typeof drawJour === 'function') drawJour();
+  CONT.urgent = urgent; CONT.wk = wk; CONT.dl = upcoming(7); CONT.ready = true; if (typeof drawJour === 'function') drawJour();
 
   /* Indicateurs */
   const K = [
@@ -1381,7 +1387,17 @@ function drawManques(j) {
     const [st, r] = await madmin({quoi: 'manque', type: x.type, texte: x.texte, decision: b.dataset.t !== undefined ? 'traite' : 'rouvrir'}).catch(() => [0, {}]);
     if (st === 200) loadAud(true); else { b.disabled = false; toast('Action impossible : ' + (r.erreur || st), true); } };
 }
+/* Canaux d'arrivée (functions/_provenance.js) et heures de visite */
+const CANL = {whatsapp: 'WhatsApp', facebook: 'Facebook', linkedin: 'LinkedIn', instagram: 'Instagram', tiktok: 'TikTok', telegram: 'Telegram', x: 'X (Twitter)', youtube: 'YouTube', email: 'E-mail', ia: 'Assistants IA', moteur: 'Google et autres moteurs', affiche: 'Affiches', autre: 'Autres sites', direct: 'Accès direct'};
+const LIENS_CANAL = ['whatsapp', 'facebook', 'linkedin', 'instagram', 'tiktok', 'telegram', 'youtube', 'affiche'];
+function heuresHtml(j) {
+  const H = Array.from({length: 24}, (_, h) => ((j.heures || []).find(x => x.h === h) || {}).n || 0), max = Math.max(...H), tot = H.reduce((a, b) => a + b, 0);
+  let b = 0; for (let i = 1; i < 22; i++) if (H[i] + H[i + 1] + H[i + 2] > H[b] + H[b + 1] + H[b + 2]) b = i;
+  return `<div class="card alist wide" data-v="canaux"><h3>${ico('i-clock')}À quelle heure ils viennent</h3><div class="sub">Heure de Douala et de N'Djamena, sur les ${periode()}. ${tot >= 50 ? `Le meilleur moment pour publier : <b style="color:var(--ink)">un peu avant ${b} h</b>, car c'est entre ${b} h et ${b + 3} h que l'on vient le plus.` : 'Il faut encore quelques visites pour vous conseiller une heure.'}</div>
+    ${tot ? `<div class="hrs" role="img" aria-label="Visites par heure. Le plus fort : de ${b} h à ${b + 3} h.">${H.map((n, h) => `<div class="${tot >= 50 && h >= b && h < b + 3 ? 'fort' : ''}" data-tip="<b>De ${h} h à ${h + 1} h</b>${plural(n, 'visite', 'visites')}"><i style="height:${(n / max * 100).toFixed(1)}%"></i></div>`).join('')}</div><div class="hrx"><span>0 h</span><span>6 h</span><span>12 h</span><span>18 h</span><span>24 h</span></div>` : '<p class="muted sm">Rien pour cette période.</p>'}</div>`;
+}
 function drawAud(j) {
+  if (aDays >= 7) AUDJ = j;
   const t = j.total || {}, n = v => nf(v || 0);
   const per = periode(), days = joursDe(j);
   const byDay = new Map((j.parJour || []).map(d => [d.jour, d]));
@@ -1401,12 +1417,16 @@ function drawAud(j) {
     <div class="agrid">
       ${courbeHtml('cb-aud', 'Jour après jour', 'Passez le curseur ou le doigt sur la courbe : la date et les chiffres du jour s\'affichent. Un clic garde le jour en dessous. Une visite = un visiteur sur une journée.', 'audience')}
       ${camembert('Pays des visiteurs', 'i-globe', `Les cinq premiers pays, sur les ${per}.`, (j.pays || []).map(x => [paysV(x.pays), x.confirmees]), ['visite', 'visites'], 'audience pays')}
+      ${camembert('D\'où ils viennent', 'i-share', 'Le canal d\'arrivée. « Accès direct » : adresse tapée, favori, ou lien ouvert dans une application qui ne dit pas son nom, ce que fait souvent WhatsApp.', (j.canaux || []).map(x => [CANL[x.source] || x.source, x.n]), ['visite', 'visites'], 'audience canaux')}
       ${camembert('Langue de lecture', 'i-msg', 'La langue choisie par les visiteurs.', [['Français', langs.fr || 0], ['Anglais', langs.en || 0]], ['visite', 'visites'], 'audience')}
       <div class="card alist wide" data-v="audience"><h3>${ico('i-users')}De vraies personnes ?</h3><div class="sub">Une visite est confirmée quand la personne touche l'écran, bouge la souris ou tape au clavier.</div>
         <div class="fia"><div><b>${n(F.confirmees)}</b><span>visites confirmées par un geste</span></div><div><b>${n(F.sans_geste)}</b><span>pages ouvertes sans aucun geste, non comptées</span></div><div><b>${nf(ecartes)}</b><span>robots et serveurs écartés</span></div></div>
         <p>${F.depuis ? `Compteur remis à zéro le ${fmtD(new Date(F.depuis + 'T00:00:00'))}. ` : 'Le comptage commencera à la prochaine visite. '}Un robot très élaboré peut imiter un geste : ces chiffres sont fiables, pas infaillibles.</p></div>
       <div class="card alist wide" data-v="pays"><h3>${ico('i-globe')}Pays des visiteurs</h3><div class="sub">Tous les pays des ${per}, d'après la connexion. Un nouveau pays s'ajoute tout seul dès sa première visite. Un VPN peut afficher un autre pays que le vrai.</div>
         ${j.pays && j.pays.length ? `<ol class="pays">${j.pays.map(x => `<li><span>${esc(paysV(x.pays))}<small>${detail(x)}</small></span><em>${nf(x.confirmees)}</em></li>`).join('')}</ol>` : '<p class="muted sm">Rien pour cette période.</p>'}</div>
+      <div class="card alist" data-v="canaux"><h3>${ico('i-chart')}Le détail</h3><div class="sub">Tous les canaux de la période.</div>${(j.canaux || []).length ? `<ol>${j.canaux.map(x => `<li><span>${esc(CANL[x.source] || x.source)}</span><em>${nf(x.n)}</em></li>`).join('')}</ol>` : '<p class="muted sm">La mesure commence à la mise en ligne de cette page.</p>'}</div>
+      <div class="card alist wide" data-v="canaux"><h3>${ico('i-share')}Vos liens à partager</h3><div class="sub">Utilisez le lien qui correspond à l'endroit où vous publiez : vous saurez exactement combien de personnes viennent de là. Pour le visiteur, c'est le même site.</div><div class="lkc" id="lkc">${LIENS_CANAL.map(c => `<button type="button" data-lk="${c}">${CANL[c]}<small>Copier le lien</small></button>`).join('')}</div></div>
+      ${heuresHtml(j)}
       ${list('Introuvables : à ajouter au site', 'i-alert', 'Recherches qui n\'ont donné aucun résultat. Ce sont les manques à combler en priorité.', j.introuvables, x => `<li><span>${esc(x.texte)}<small>dernière fois le ${fd(x.jour)}</small></span><em>${x.n}×</em></li>`, 'recherches')}
       ${list('Recherches les plus fréquentes', 'i-search', 'Ce que les visiteurs tapent le plus souvent, avec le nombre moyen de résultats.', j.recherches, x => `<li><span>${esc(x.texte)}<small>${x.resultats == null ? '' : plural(x.resultats, 'résultat', 'résultats') + ' en moyenne'}</small></span><em>${x.n}×</em></li>`, 'recherches')}
       ${list('Questions fréquentes à l\'assistant', 'i-msg', 'Les questions posées plusieurs fois. De bonnes idées de pages ou de guides.', j.questionsFrequentes, x => `<li><span>${esc(x.texte)}</span><em>${x.n}×</em></li>`, 'questions')}
@@ -1420,7 +1440,8 @@ function drawAud(j) {
   const D = days.filter(d => !F.depuis || d >= F.depuis), J = D.length ? D : days.slice(-1), de = c => J.map(d => (byDay.get(d) || {})[c] || 0);
   courbe('cb-aud', J, [{k: 'visiteurs', nom: 'Visites', unite: ['visite', 'visites'], vals: de('visiteurs')}, {k: 'vues', nom: 'Pages vues', unite: ['page vue', 'pages vues'], vals: de('vues')}, {k: 'recherches', nom: 'Recherches', unite: ['recherche', 'recherches'], vals: de('recherches')}, {k: 'questions', nom: 'Questions', unite: ['question', 'questions'], vals: de('questions')}],
     F.depuis && F.depuis > j.debut ? `Le comptage a commencé le ${fmtD(new Date(F.depuis + 'T12:00:00'))}.` : '');
-  drawManques(j);
+  drawManques(j); drawMatin();
+  $('#lkc').onclick = e => { const b = e.target.closest('[data-lk]'); if (!b) return; const u = 'https://syxafrica.com/?de=' + b.dataset.lk; navigator.clipboard.writeText(u).then(() => { b.querySelector('small').textContent = 'Copié'; setTimeout(() => { const s = b.querySelector('small'); if (s) s.textContent = 'Copier le lien'; }, 2500); }).catch(() => prompt('Copiez ce lien :', u)); };
   $('#nostat').onclick = () => { try { noStats() ? localStorage.setItem('syx-no-stats', '0') : localStorage.setItem('syx-no-stats', '1'); } catch (e) {} drawAud(j); };
   const compteur = async (quoi, msg) => { const [st, r] = await pfetch({quoi}); if (st === 200) { toast(msg); loadAud(true); } else alert('Action impossible : ' + (r.erreur || r.etat || st)); };
   $('#czero').onclick = () => { if (confirm('Remettre le compteur de visites à zéro ?\n\nLes visites, recherches et questions enregistrées jusqu\'à maintenant ne s\'afficheront plus dans l\'Audience, la Croissance et les rapports, même ceux des mois passés.\n\nRien n\'est effacé : un bouton permettra de les afficher de nouveau.')) compteur('compteur-zero', 'Compteur remis à zéro.'); };
@@ -2074,15 +2095,28 @@ function drawJour() {
     ['premium', 'i-coin', pre, 'préinscription Premium à confirmer', 'préinscriptions Premium à confirmer'],
     ['partenaires', 'i-msg', rel, 'partenaire à contacter ou relancer', 'partenaires à contacter ou relancer'],
     ['sponsors', 'i-cal', fins, 'contrat sponsor finit sous 30 jours', 'contrats sponsors finissent sous 30 jours'],
-    ['avalider', 'i-star', CONT.nouv, 'nouveauté du robot à valider', 'nouveautés du robot à valider'],
+    ['avalider', 'i-star', CONT.nouv, 'nouveauté à voir en premier', `nouveautés à voir en premier${CONT.nouvTot > CONT.nouv ? ', sur ' + nf(CONT.nouvTot) : ''}`],
+    ['comptes', 'i-lock', M ? M.comptes.filter(aSurveiller).length : null, 'compte à surveiller', 'comptes à surveiller'],
     ['echeances', 'i-clock', CONT.ready ? CONT.wk : null, 'date limite cette semaine', 'dates limites cette semaine'],
     ['verifier', 'i-alert', CONT.ready ? CONT.urgent : null, 'point du site à corriger', 'points du site à corriger']
   ];
-  const todo = tiles.reduce((s, x) => s + (x[2] || 0), 0);
+  const todo = tiles.reduce((s, x) => s + (x[0] === 'echeances' ? 0 : x[2] || 0), 0);
   $('#jour').innerHTML = `<div class="jh"><h2>Votre journée</h2><p>${nouv == null ? 'Les comptes s\'afficheront ici une fois la clé entrée. ' : `${nouv ? plural(nouv, 'nouveau membre', 'nouveaux membres') : 'Aucun nouveau membre'} ces dernières 24 heures · `}${todo ? `<b style="color:var(--ink)">${plural(todo, 'chose vous attend', 'choses vous attendent')}</b>` : 'Tout est à jour'}</p></div>
-    <div class="jt">${tiles.map(([k, ic, n, one, many]) => `<a href="${adresse(VUES[k])}" class="${n ? 'on' : ''}"><span class="ic">${ico(ic)}</span><b>${n == null ? '—' : nf(n)}</b><span>${n === 1 ? one : many}</span></a>`).join('')}</div>`;
+    <div class="jt">${[...tiles].sort((a, b) => !!b[2] - !!a[2]).map(([k, ic, n, one, many]) => `<a href="${adresse(VUES[k])}" class="${n ? 'on' : ''}"><span class="ic">${ico(ic)}</span><b>${n == null ? '—' : nf(n)}</b><span>${n === 1 ? one : many}</span></a>`).join('')}</div>`;
   navCntSet('premium', pre); navCntSet('sponsors', fins); navCntSet('partenaires', rel);
-  navCntSet('accueil', todo);
+  navCntSet('accueil', todo); TUILES = tiles; drawMatin();
+}
+/* Le point du jour : trois petites colonnes, en phrases. Les chiffres d'hier viennent de l'audience déjà lue (AUDJ), sans nouvelle demande au serveur */
+let TUILES = [], AUDJ = null;
+function drawMatin() {
+  const box = $('#matin'); if (!box) return; const j = AUDJ, C = [], F = (j && j.fiabilite) || {};
+  if (j) { const D = joursDe(j), h = D[D.length - 2], v = D[D.length - 3], m = new Map((j.parJour || []).map(d => [d.jour, d])), n = (m.get(h) || {}).visiteurs || 0, p = (m.get(v) || {}).visiteurs || 0, nb = ((j.comptesParJour || []).find(x => x.jour === h) || {}).n || 0, top = (j.canaux || []).filter(c => c.source !== 'direct')[0], M = j.manques || [];
+    if (h && !(F.depuis && F.depuis > h)) C.push(['i-eye', 'Hier, ' + fmtD(new Date(h + 'T12:00:00'), {day: 'numeric', month: 'long'}), [`<b>${plural(n, 'visite', 'visites')}</b>${F.depuis && F.depuis > v ? '' : n === p ? ', autant que la veille' : `, ${nf(Math.abs(n - p))} de ${n > p ? 'plus' : 'moins'} que la veille`}`, `<b>${nb ? plural(nb, 'nouveau membre', 'nouveaux membres') : 'Aucun nouveau membre'}</b>`, top && `Sur la période, on vient surtout de <b>${esc(CANL[top.source] || top.source)}</b>`, M.length && `<a href="${adresse(VUES.manques)}">${plural(M.length, 'demande sans réponse', 'demandes sans réponse')}</a>, la première : «\u00a0${esc(M[0].texte)}\u00a0»`]]); }
+  const ordre = ['comptes', 'signalements', 'msgrecus', 'candidatures', 'premium', 'avalider', 'fichesecoles', 'opportunites', 'propositions', 'contributions', 'mentors', 'temrecus', 'avis', 'partenaires', 'verifier', 'sponsors'], T = ordre.map(k => TUILES.find(t => t[0] === k)).filter(t => t && t[2]).slice(0, 4);
+  if (TUILES.some(t => t[2] != null)) C.push(['i-check', 'À décider d\'abord', T.length ? T.map(t => `<a href="${adresse(VUES[t[0]])}"><b>${nf(t[2])}</b> ${t[2] === 1 ? t[3] : t[4]}</a>`) : ['Rien ne vous attend. Profitez-en.']]);
+  if (CONT.dl) C.push(['i-clock', 'Ferme cette semaine', CONT.dl.length ? [...CONT.dl.slice(0, 3).map(x => `<b>${left(days(x.d)).replace(/^./, c => c.toUpperCase())}</b> : ${esc(x.t)}`), CONT.dl.length > 3 && `<a href="${adresse(VUES.echeances)}">Voir les ${nf(CONT.dl.length)} dates, et les partager</a>`] : ['Aucune date limite dans les sept jours.']]);
+  const t = C.map(([ic, h, L]) => `<div><h3>${ico(ic)}${h}</h3><ul>${L.filter(Boolean).map(x => `<li>${x}</li>`).join('')}</ul></div>`).join('');
+  if (box.dataset.t !== t) { box.dataset.t = t; box.innerHTML = t; box.hidden = !C.length; }
 }
 const sponsorsEnding = (n) => ((SPONS && SPONS.liste) || []).filter(s => s.actif !== false && parse(s.fin) && days(parse(s.fin)) >= 0 && days(parse(s.fin)) <= n);
 
@@ -2529,7 +2563,7 @@ addEventListener('storage', e => { if (e.key === KT) drawT(); if (e.key === KN2)
 </script>
 <script src="visuels.js?v=125"></script>
 <script src="messages.js?v=139"></script>
-<script src="nouveautes.js?v=131"></script>
+<script src="nouveautes.js?v=140"></script>
 <script src="historique.js?v=131"></script>
 </body>
 </html>

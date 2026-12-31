@@ -11,6 +11,7 @@
 
 import {json, ensure, sha} from './_base.js';
 import {nomRobot, nomServeur} from './_robots.js';
+import {CANAUX} from '../_provenance.js';
 
 const TYPES = ['vue', 'recherche', 'question', 'manque', 'humain'];
 const PAGES_MAX = 300;  // au-delà, en un seul jour, ce n'est plus une lecture humaine
@@ -62,10 +63,10 @@ export async function onRequestPost({request, env}) {
       .bind(now, jour, page, texte, langue, pays).run();
     return new Response(null, {status: 204});
   }
-  const ecrire = [env.DB.prepare(`INSERT INTO visiteurs (jour, visiteur, pays, humain, robot, serveur, vues, derniere_vue) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-    ON CONFLICT (jour, visiteur) DO UPDATE SET humain = MAX(humain, excluded.humain), vues = vues + excluded.vues, derniere_vue = COALESCE(excluded.derniere_vue, derniere_vue),
+  const ecrire = [env.DB.prepare(`INSERT INTO visiteurs (jour, visiteur, pays, humain, robot, serveur, vues, derniere_vue, source) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+    ON CONFLICT (jour, visiteur) DO UPDATE SET humain = MAX(humain, excluded.humain), vues = vues + excluded.vues, derniere_vue = COALESCE(excluded.derniere_vue, derniere_vue), source = COALESCE(source, excluded.source),
       robot = COALESCE(robot, excluded.robot, CASE WHEN vues + excluded.vues > ${PAGES_MAX} THEN 'Rythme anormal' END)`)
-    .bind(jour, visiteur, pays, humain, robot, serveur, type === 'vue' ? 1 : 0, type === 'vue' ? now : null)];
+    .bind(jour, visiteur, pays, humain, robot, serveur, type === 'vue' ? 1 : 0, type === 'vue' ? now : null, type === 'vue' && CANAUX.includes(b.s) ? b.s : null)];
   if (type !== 'humain' && !robot) ecrire.push(env.DB.prepare('INSERT INTO evenements (ts, jour, type, page, texte, nb, langue, pays, visiteur) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)')
     .bind(now, jour, type, page, texte, nb, langue, pays, visiteur));
   // Ménage de temps en temps : on ne garde que 13 mois.

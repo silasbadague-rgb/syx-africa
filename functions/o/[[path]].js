@@ -3,6 +3,7 @@
    (titre, date limite, image). Le visiteur, lui, est aussitôt envoyé sur l'offre dans le site. */
 
 import {SECURITE} from '../_securite.js';
+import {PROVENANCE} from '../_provenance.js';
 
 const SOURCES = {
   bourses: [['bourses', 'nom', 'texte', 'bourse']],
@@ -66,6 +67,6 @@ export async function onRequestGet({request, env, params}) {
 <meta property="og:url" content="${esc(url.href)}"><meta property="og:image" content="${esc(im)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="${en ? 'en_GB' : 'fr_FR'}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${esc(im)}">
 <meta http-equiv="refresh" content="0;url=${esc(target)}"><link rel="canonical" href="${esc(target)}">
-</head><body style="font-family:system-ui,sans-serif;padding:24px"><p><a href="${esc(target)}">${esc(title)}</a></p><script>location.replace(${JSON.stringify(target).replace(/</g, '\\u003c')})</script></body></html>`;
+</head><body style="font-family:system-ui,sans-serif;padding:24px"><p><a href="${esc(target)}">${esc(title)}</a></p><script>${PROVENANCE};(function(){var c=${JSON.stringify(target).replace(/</g, '\\u003c')};try{var s=syxDe();if(s){var u=new URL(c);u.searchParams.set('de',s);c=u.href}}catch(e){}location.replace(c)})()</script></body></html>`;
   return new Response(html, {headers: {...SECURITE, 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=600'}});
 }

@@ -17,9 +17,21 @@
   // Ce qui ferme dans cinq jours ou moins passe en premier
   const encore = () => J ? [...J.liste, ...R0].filter(x => revu(x) || (!(S && S.decisions && S.decisions[x.id]) && (!x.date || x.date >= todayIso))).map(x => revu(x) && x.date && x.date < todayIso ? {...x, date: ''} : x).map((x, i) => [bientot(x) ? reste(x) : 99, i, x]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(x => x[2]) : [];
   const dans = l => l.filter(x => !filtre || (filtre === 'autres' ? !['actualites', 'offres', 'bourses'].includes(x.rubrique) : x.rubrique === filtre));
-  // Trois groupes : prêtes à publier, à compléter, à écarter (conseil)
-  const GROUPES = [['prete', 'Prêtes à publier'], ['suite', 'À compléter'], ['non', 'À écarter']];
-  const groupeDe = x => G.pretes[x.id] ? 'prete' : G.ecarter[x.id] && !revu(x) ? 'non' : 'suite';
+  /* « À faire en premier » : dix fiches au plus, choisies parmi celles qui valent le coup. Une fiche y est en plus de son groupe habituel */
+  const conseil = x => revu(x) || G.pretes[x.id] ? '' : G.ecarter[x.id] || (x.genre === 'actualite' && x.date_iso && (parse(todayIso) - parse(x.date_iso)) / 864e5 > 7 ? 'Cette actualité a plus de sept jours' : '');
+  /* Moins de deux jours : trop court pour un lecteur, la fiche ne passe pas devant */
+  const pourquoi = x => { const n = reste(x), P = [], f = (p, t) => P.push([p, t]);
+    if (G.pretes[x.id]) f(70, 'déjà traduite et complétée'); if (n !== null) n < 2 ? f(5, n ? 'ferme demain' : 'ferme aujourd\'hui') : n <= 6 ? f(40, `ferme dans ${n} jours`) : n <= 14 ? f(25, `ferme dans ${n} jours`) : n <= 31 && f(12, `ferme dans ${n} jours`);
+    if (['bourse', 'concours', 'formation', 'jeunes', 'stage'].includes(x.genre)) f(30, 'utile aux étudiants'); if (x.langue === 'fr' && !G.pretes[x.id]) f(10, 'texte déjà en français'); if (!x.relais && x.genre !== 'actualite') f(5, 'lien officiel');
+    if (x.genre === 'actualite') P.push([-15, '']); return {total: P.reduce((s, p) => s + p[0], 0), mots: P.filter(p => p[1]).sort((a, b) => b[0] - a[0]).slice(0, 3).map(p => p[1])}; };
+  let PR = new Set();
+  // Pas plus de trois emplois ni de trois actualités, pour que bourses, concours et programmes aient leur place
+  const choisir = L => { const nb = {}; PR = new Set(L.filter(x => !conseil(x)).map(x => [pourquoi(x).total, x]).filter(x => x[0] >= 25).sort((a, b) => b[0] - a[0])
+    .filter(([, x]) => { nb[x.genre] = (nb[x.genre] || 0) + 1; return !['emploi', 'actualite'].includes(x.genre) || nb[x.genre] <= 3; }).slice(0, 10).map(x => x[1].id)); };
+  const dansGr = (x, g) => g === 'urgent' ? PR.has(x.id) : groupeDe(x) === g;
+  // Quatre groupes : à faire en premier, prêtes à publier, à compléter, à écarter (conseil)
+  const GROUPES = [['urgent', 'À faire en premier'], ['prete', 'Prêtes à publier'], ['suite', 'À compléter'], ['non', 'À écarter']];
+  const groupeDe = x => G.pretes[x.id] ? 'prete' : conseil(x) ? 'non' : 'suite';
   const quand = iso => { const d = new Date(iso); return d.toLocaleDateString('fr-FR', {weekday: 'long', day: 'numeric', month: 'long'}) + ' à ' + d.toLocaleTimeString('fr-FR', {hour: '2-digit', minute: '2-digit'}); };
 
   /* Fiche préremplie. Les textes anglais vont dans les champs anglais : le français reste à écrire. */
@@ -51,9 +63,9 @@
   /* Réponse du serveur en mots simples */
   const raison = (st, j) => { const d = String(j.detail || j.erreur || ''); return st === 401 ? 'Entrez d\'abord votre clé dans la rubrique « Audience ».' : st === 0 ? 'Pas de connexion. Vérifiez Internet, puis réessayez : votre texte est toujours là.'
     : /GitHub 40[134]/.test(d) ? `GitHub refuse la publication (${d}). L'autorisation GITHUB_TOKEN réglée dans Cloudflare a expiré ou n'a pas le droit d'écrire.` : /GitHub 409/.test(d) ? 'Une autre publication était en cours. Attendez quelques secondes, puis réessayez.' : 'Publication impossible : ' + (d || 'réponse ' + st) + '.'; };
-  const carte = x => { const pr = G.pretes[x.id], non = !revu(x) && G.ecarter[x.id], n = reste(x), f = pr && pr.fiche, titre = f ? f.titre_fr || f.nom_fr || f.nom : x.titre, date = f ? f.date_limite || '' : x.date, rub = pr ? pr.rubrique : x.rubrique, lien = f ? f.lien : x.lien, texte = f ? f.texte_fr || f.conditions_fr : '';
+  const carte = x => { const pr = G.pretes[x.id], non = conseil(x), n = reste(x), f = pr && pr.fiche, titre = f ? f.titre_fr || f.nom_fr || f.nom : x.titre, date = f ? f.date_limite || '' : x.date, rub = pr ? pr.rubrique : x.rubrique, lien = f ? f.lien : x.lien, texte = f ? f.texte_fr || f.conditions_fr : '';
     return `<div class="card mc" data-nv="${x.id}"><h3>${esc(titre)}</h3><div class="meta">${bientot(x) ? `<span class="pill bad">Dernière chance : ${n === 0 ? 'ferme aujourd\'hui' : n === 1 ? 'ferme demain' : 'plus que ' + n + ' jours'}</span> ` : ''}${pr ? '<span class="pill ok">Prête</span> ' : ''}${revu(x) ? '<span class="pill mute">Remise depuis l\'historique</span> ' : ''}${f && LG[f.langue_travail] ? `<span class="pill mute">${LG[f.langue_travail]}</span> ` : ''}${esc(GN[x.genre] || 'Autre')} · ${esc(x.source)}${(x.pays || []).length ? ' · ' + x.pays.map(p => esc(country(p))).join(', ') : ''}${date ? ' · <b>date limite : ' + esc(fmtD(parse(date))) + '</b>' : x.genre === 'actualite' ? '' : f && f.en_continu ? ' · toute l\'année' : ' · date limite non trouvée'}</div>
-    ${non ? `<p class="warnb"><b>Je conseille d'écarter.</b> ${esc(non)}.</p>` : ''}${x.organisation && !f ? `<p class="sm" style="margin:6px 0 0"><b>${esc(x.organisation)}</b></p>` : ''}${texte ? `<p class="sm" style="margin:6px 0 0">${esc(texte)}</p>` : x.resume ? `<p class="sm" style="margin:6px 0 0">« ${esc(x.resume)} »</p>` : ''}<p class="sm" style="margin:6px 0 0;overflow-wrap:anywhere">${lienExt(lien)}</p>
+    ${groupe === 'urgent' ? `<p class="sm" style="margin:6px 0 0"><b>Pourquoi d'abord :</b> ${pourquoi(x).mots.join(', ')}.</p>` : ''}${non ? `<p class="warnb"><b>Je conseille d'écarter.</b> ${esc(non)}.</p>` : ''}${x.organisation && !f ? `<p class="sm" style="margin:6px 0 0"><b>${esc(x.organisation)}</b></p>` : ''}${texte ? `<p class="sm" style="margin:6px 0 0">${esc(texte)}</p>` : x.resume ? `<p class="sm" style="margin:6px 0 0">« ${esc(x.resume)} »</p>` : ''}<p class="sm" style="margin:6px 0 0;overflow-wrap:anywhere">${lienExt(lien)}</p>
     ${pr && pr.note ? `<p class="warnb"><b>À vérifier.</b> ${esc(pr.note)}</p>` : ''}
     ${x.relais && !pr && !non ? '<p class="warnb">Ce lien est un site d\'annonces, pas la source officielle. Ouvrez-le, cherchez la page de l\'organisme et mettez son lien dans la fiche.</p>' : ''}
     <details class="opd"><summary>Relire la fiche et publier</summary>${x.langue === 'en' && !pr ? '<p class="warnb">Texte en anglais : écrivez les champs « français » avant de publier.</p>' : ''}${x.genre === 'actualite' && !pr ? '<p class="muted sm">Réécrivez le résumé avec vos mots, en deux à quatre phrases : l\'extrait appartient au média.</p>' : ''}
@@ -62,14 +74,14 @@
     <p class="nb-m err" data-dit role="status" hidden></p><div class="dec"><button class="btn line" type="button" data-n="ecarter">Écarter</button></div></div>`; };
 
   function montrer() {
-    const L = encore(), nb = g => L.filter(x => groupeDe(x) === g).length; if (!groupe || (!nb(groupe) && L.length)) groupe = (GROUPES.find(([g]) => nb(g)) || ['prete'])[0];
-    const T = L.filter(x => groupeDe(x) === groupe), V = dans(T), src = (J && J.sources) || [], nl = src.filter(s => !s.lue), ps = (J && J.pays_sans_offre) || [];
-    navCntSet('avalider', L.length); CONT.nouv = J ? L.length : null; if (typeof drawJour === 'function' && CONT.ready) drawJour();
+    const L = encore(); choisir(L); const nb = g => L.filter(x => dansGr(x, g)).length; if (!groupe || (!nb(groupe) && L.length)) groupe = (GROUPES.find(([g]) => nb(g)) || ['prete'])[0];
+    const T = L.filter(x => dansGr(x, groupe)), V = dans(T); if (groupe === 'urgent') V.sort((a, b) => pourquoi(b).total - pourquoi(a).total); const src = (J && J.sources) || [], nl = src.filter(s => !s.lue), ps = (J && J.pays_sans_offre) || [];
+    navCntSet('avalider', PR.size); CONT.nouv = J ? PR.size : null; CONT.nouvTot = L.length; if (typeof drawJour === 'function' && CONT.ready) drawJour();
     dit.textContent = J && J.passe_le ? `Dernier passage : ${quand(J.passe_le)}.${Date.now() - new Date(J.passe_le) > 2 * 864e5 ? ' Attention : le robot n\'est pas passé depuis plus de deux jours.' : ''}` : 'Le robot n\'est pas encore passé.';
     if (!RUBS) { box.innerHTML = '<div class="card load">Chargement…</div>'; return; }
     box.innerHTML = `${S ? '' : '<div class="warnb">Entrez votre clé dans la rubrique « Audience » pour publier ou écarter.</div>'}${S && !S.publication ? '<div class="warnb">GITHUB_TOKEN manque dans Cloudflare : la publication en un clic ne marche pas encore.</div>' : ''}
       <div class="seg" style="flex-wrap:wrap;margin-bottom:10px">${GROUPES.map(([g, l]) => `<button type="button" data-gr="${g}" class="${g === groupe ? 'on' : ''}" aria-pressed="${g === groupe}">${l} (${nb(g)})</button>`).join('')}</div>
-      <p class="muted sm" style="margin:0 0 12px">${{prete: 'Traduites et complétées pour vous. Ouvrez la page officielle, relisez, cochez la case, puis publiez.', suite: 'Il manque encore des informations. Les cases à remplir sont en rouge quand vous ouvrez la fiche.', non: 'Je vous conseille de ne pas les publier. La raison est écrite sur chaque fiche, et vous décidez.'}[groupe]}</p>
+      <p class="muted sm" style="margin:0 0 12px">${{urgent: 'Dix fiches au plus, choisies pour vous. Traitez celles-ci : quand elles sont faites, les dix suivantes arrivent. Le reste peut attendre.', prete: 'Traduites et complétées pour vous. Ouvrez la page officielle, relisez, cochez la case, puis publiez.', suite: 'Il manque encore des informations. Les cases à remplir sont en rouge quand vous ouvrez la fiche.', non: 'Je vous conseille de ne pas les publier. La raison est écrite sur chaque fiche, et vous décidez.'}[groupe]}</p>
       ${groupe === 'non' && V.length > 1 ? `<p style="margin:0 0 14px"><button class="btn line" type="button" data-tout>Écarter ces ${V.length} fiches</button> <span class="nb-m" data-tdit role="status"></span></p>` : ''}
       <div class="seg" style="flex-wrap:wrap;margin-bottom:14px">${FILTRES.map(([k, l]) => { const g = filtre; filtre = k; const n = dans(T).length; filtre = g; return `<button type="button" data-fl="${k}" class="${k === filtre ? 'on' : ''}">${l} (${n})</button>`; }).join('')}</div>
       ${V.slice(0, long).map(carte).join('') || '<div class="card empty" style="padding:22px">Rien à valider ici.</div>'}${V.length > long ? `<button class="more" type="button" data-suite>Afficher la suite (${V.length - long})</button>` : ''}
@@ -88,8 +100,8 @@
     for (const x of L) { const [st, j] = await api({quoi: 'ecarter', id: x.id, titre: x.titre}); if (st !== 200) { err = raison(st, j); break; } if (!S) S = {decisions: {}, publication: true}; S.decisions[x.id] = 'ecarte'; n++; m.textContent = `${n} sur ${L.length}`; }
     occupe = false; if (!err) groupe = null; filtre = ''; long = 15; montrer(); if (err) alert(`${n} fiches écartées. ${err}`); else if (window.SYXVert) SYXVert.info(`${n} fiches écartées.`);
   };
-  const compter = () => { const L = encore(); box.querySelectorAll('[data-gr]').forEach(b => { b.textContent = `${GROUPES.find(g => g[0] === b.dataset.gr)[1]} (${L.filter(x => groupeDe(x) === b.dataset.gr).length})`; });
-    box.querySelectorAll('[data-fl]').forEach(b => { const g = filtre; filtre = b.dataset.fl; b.textContent = `${FILTRES.find(x => x[0] === filtre)[1]} (${dans(L.filter(x => groupeDe(x) === groupe)).length})`; filtre = g; }); };
+  const compter = () => { const L = encore(); box.querySelectorAll('[data-gr]').forEach(b => { b.textContent = `${GROUPES.find(g => g[0] === b.dataset.gr)[1]} (${L.filter(x => dansGr(x, b.dataset.gr)).length})`; });
+    box.querySelectorAll('[data-fl]').forEach(b => { const g = filtre; filtre = b.dataset.fl; b.textContent = `${FILTRES.find(x => x[0] === filtre)[1]} (${dans(L.filter(x => dansGr(x, groupe))).length})`; filtre = g; }); };
   box.addEventListener('click', async e => {
     const g = e.target.closest('[data-gr]'); if (g) { groupe = g.dataset.gr; filtre = ''; long = 15; return montrer(); }
     const tt = e.target.closest('[data-tout]'); if (tt) return toutEcarter(tt);
@@ -104,7 +116,7 @@
     if (st !== 200) { b.disabled = false; return message(c, raison(st, j)); }
     if (!S) S = {decisions: {}, publication: true}; S.decisions[x.id] = quoi === 'publier' ? 'publie' : 'ecarte';
     c.remove(); // les autres fiches en cours de relecture restent ouvertes
-    navCntSet('avalider', encore().length); CONT.nouv = encore().length; drawJour(); if (!box.querySelector('[data-nv]')) montrer(); else compter();
+    CONT.nouvTot = encore().length; CONT.nouv = encore().filter(x => PR.has(x.id)).length; navCntSet('avalider', CONT.nouv); drawJour(); if (!box.querySelector('[data-nv]')) montrer(); else compter();
     if (window.SYXVert) quoi === 'publier' ? SYXVert.info('Publié. La fiche apparaît sur le site dans une à deux minutes.') : SYXVert.fait();
   });
   const lire = async () => { const r = await fetch('nouveautes.json?x=' + Date.now(), {cache: 'no-store'}).then(r => r.ok ? r.json() : null).catch(() => null); if (r && Array.isArray(r.liste)) J = r; };
