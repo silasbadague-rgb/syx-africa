@@ -293,14 +293,15 @@ html.dark .cc .top .ic{color:var(--gold)}
 .cb-g{position:relative;margin-top:8px;touch-action:pan-y;cursor:pointer;border-radius:10px}.cb-g svg{display:block;width:100%;height:auto;overflow:visible}
 .cb-g:focus-visible{outline:3px solid var(--bar);outline-offset:4px}
 .cb-g text{fill:var(--soft);font:500 12px system-ui,sans-serif}.cb-g .gr{stroke:var(--rule);stroke-width:1}
-.cb-j{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;margin-top:14px;padding:14px;border-radius:14px;background:var(--tint);border:1px solid var(--rule)}
-.cb-j>button{width:44px;height:44px;border-radius:50%;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer;font-size:20px;line-height:1}.cb-j>button:disabled{opacity:.35;cursor:default}
+.cb-j{margin-top:14px;padding:14px;border-radius:14px;background:var(--tint);border:1px solid var(--rule)}
+.cb-g{user-select:none;-webkit-user-select:none}.cb-b{position:absolute;top:0;left:0;pointer-events:none;background:var(--card);color:var(--ink);border:1px solid var(--rule);border-radius:12px;box-shadow:0 10px 30px -8px rgba(10,26,61,.35);padding:10px 13px;font-size:13px;min-width:172px;z-index:2}
+.cb-b strong{display:block;font:750 14px var(--disp);margin-bottom:6px;white-space:nowrap}.cb-b div{display:flex;justify-content:space-between;gap:16px;color:var(--soft);line-height:1.6}.cb-b div b{color:var(--ink);font-variant-numeric:tabular-nums}.cb-b div.ici{color:var(--info);font-weight:700}.cb-b div.ici b{color:var(--info)}
 .cb-j h4{margin:0 0 8px;font:750 16px var(--disp);text-align:center}.cb-j h4 small{font:500 13px system-ui,sans-serif;color:var(--soft)}
 .cb-v{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px;text-align:center}.cb-v b{display:block;font:800 24px/1.15 var(--disp)}.cb-v span{font-size:13px;color:var(--soft)}.cb-v em{display:block;font-style:normal;font-size:12px;color:var(--soft)}.cb-v em.up{color:var(--ok)}.cb-v em.down{color:var(--bad)}
 .cb-d{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--soft)}.cb-d input{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:7px 9px}
 .dn{display:grid;grid-template-columns:170px 1fr;gap:18px;align-items:center}.dn svg{width:100%;height:auto;display:block}.dn svg text{fill:var(--ink)}
 .dn ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14px}.dn li{display:grid;grid-template-columns:12px 1fr auto;gap:9px;align-items:center}.dn li i{width:12px;height:12px;border-radius:4px}.dn li b{font-variant-numeric:tabular-nums}.dn li small{display:inline;color:var(--soft);font-weight:500;margin-left:4px}.alist .dn li{padding:5px 0;align-items:center;border:0}
-@media (max-width:520px){.dn{grid-template-columns:1fr}.dn svg{max-width:180px;margin:0 auto}.cb-j{padding:12px 8px;gap:4px}.cb-v{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.dn{grid-template-columns:1fr}.dn svg{max-width:180px;margin:0 auto}.cb-j{padding:12px 8px}.cb-v{grid-template-columns:1fr 1fr}}
 .mq li{grid-template-columns:auto 1fr auto!important;align-items:center!important}.mq li>em{min-width:40px;text-align:center;background:var(--tint);border-radius:10px;padding:6px 8px}
 .susp{border:0;border-radius:18px;padding:22px;max-width:520px;width:calc(100% - 24px);background:var(--card);color:var(--ink);box-shadow:0 24px 70px rgba(10,26,61,.35)}.susp::backdrop{background:rgba(10,26,61,.55)}
 .susp h3{font-size:20px}.susp fieldset{border:0;margin:16px 0 0;padding:0}.susp legend{font-weight:700;padding:0;margin-bottom:8px}.susp .ch{display:flex;flex-wrap:wrap;gap:8px}
@@ -1304,6 +1305,10 @@ const CB = {}; // ce que le fondateur a choisi (mesure, jour, cumul), gardé qua
 const fjl = d => fmtD(new Date(d + 'T12:00:00'), {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'});
 const fjc = d => fmtD(new Date(d + 'T12:00:00'), {day: 'numeric', month: 'short'});
 const palier = m => { if (m <= 4) return 1; const b = 10 ** Math.floor(Math.log10(m / 4)); return [1, 2, 5, 10].map(x => x * b).find(x => m / x <= 4); };
+/* Tracé arrondi qui passe par tous les points, sans jamais dépasser leurs valeurs (pente bornée entre deux points) */
+const trace = P => { const n = P.length; if (n < 3) return P.map((p, i) => (i ? 'L' : 'M') + p.map(v => v.toFixed(1))).join('');
+  const s = P.slice(1).map((p, i) => (p[1] - P[i][1]) / (p[0] - P[i][0])), m = P.map((p, i) => i === 0 ? s[0] : i === n - 1 ? s[n - 2] : s[i - 1] * s[i] <= 0 ? 0 : 2 * s[i - 1] * s[i] / (s[i - 1] + s[i]));
+  return P.map((p, i) => { if (!i) return `M${p[0].toFixed(1)},${p[1].toFixed(1)}`; const q = P[i - 1], d = (p[0] - q[0]) / 3; return `C${(q[0] + d).toFixed(1)},${(q[1] + m[i - 1] * d).toFixed(1)} ${(p[0] - d).toFixed(1)},${(p[1] - m[i] * d).toFixed(1)} ${p[0].toFixed(1)},${p[1].toFixed(1)}`; }).join(''); };
 const courbeHtml = (id, titre, sub, v) => `<div class="card alist wide" data-v="${v}"><h3>${ico('i-chart')}${titre}</h3><div class="sub">${sub}</div><div id="${id}"></div></div>`;
 function courbe(id, D, series, note = '') {
   const box = $('#' + id); if (!box) return;
@@ -1312,30 +1317,37 @@ function courbe(id, D, series, note = '') {
     const s = series.find(x => x.k === E.k) || series[0]; let i = D.indexOf(E.jour); if (i < 0) i = n - 1;
     let c = 0; const V = E.cumul ? s.vals.map(x => c += x) : s.vals, pas = palier(Math.max(...V, 0)), max = pas * Math.max(1, Math.ceil(Math.max(...V, 0) / pas));
     const W = Math.max(300, Math.round(box.clientWidth || 700)), H = W < 520 ? 210 : 260, L = 14 + String(nf(max)).length * 7.5, R = 14, haut = 16, bas = 26;
-    const x = k => n < 2 ? (L + W - R) / 2 : L + k * (W - L - R) / (n - 1), y = v => haut + (1 - v / max) * (H - haut - bas), P = V.map((v, k) => `${x(k).toFixed(1)},${y(v).toFixed(1)}`);
+    const x = k => n < 2 ? (L + W - R) / 2 : L + k * (W - L - R) / (n - 1), y = v => haut + (1 - v / max) * (H - haut - bas), P = V.map((v, k) => [x(k), y(v)]);
     const nx = Math.min(n, W < 520 ? 4 : 7), reps = [...new Set(Array.from({length: nx}, (_, k) => Math.round(k * (n - 1) / Math.max(1, nx - 1))))];
-    const plein = n > 1 ? P.slice(0, -1).join(' ') : '', veille = i ? i - 1 : null;
+    const plein = trace(P), veille = i ? i - 1 : null;
     const ecart = v => { if (veille === null || i === n - 1) return ''; // une journée en cours ne se compare pas à une journée entière
       const d = v[i] - v[veille]; return `<em class="${d > 0 ? 'up' : d < 0 ? 'down' : ''}">${d ? (d > 0 ? '+' : '−') + nf(Math.abs(d)) + ' par rapport à la veille' : 'autant que la veille'}</em>`; };
     box.innerHTML = `<div class="cb-t"><div class="cb-m" role="group" aria-label="Chiffre affiché">${series.length > 1 ? series.map(z => `<button type="button" data-k="${z.k}" class="${z === s ? 'on' : ''}" aria-pressed="${z === s}">${z.nom}</button>`).join('') : ''}</div>
         <div class="seg"><button type="button" data-c="0" class="${E.cumul ? '' : 'on'}" aria-pressed="${!E.cumul}">Par jour</button><button type="button" data-c="1" class="${E.cumul ? 'on' : ''}" aria-pressed="${E.cumul}">Cumulé</button></div></div>
-      <div class="cb-g" tabindex="0" role="slider" aria-label="${esc(s.nom)}, jour choisi. Flèches gauche et droite pour changer de jour." aria-valuemin="0" aria-valuemax="${n - 1}" aria-valuenow="${i}" aria-valuetext="${fjl(D[i])} : ${plural(V[i], ...s.unite)}"><svg viewBox="0 0 ${W} ${H}" aria-hidden="true">
+      <div class="cb-g" tabindex="0" role="slider" aria-label="${esc(s.nom)}, jour choisi. Les touches gauche et droite du clavier changent de jour." aria-valuemin="0" aria-valuemax="${n - 1}" aria-valuenow="${i}" aria-valuetext="${fjl(D[i])} : ${plural(V[i], ...s.unite)}"><svg viewBox="0 0 ${W} ${H}" aria-hidden="true">
         ${Array.from({length: max / pas + 1}, (_, k) => `<line class="gr" x1="${L}" x2="${W - R}" y1="${y(k * pas)}" y2="${y(k * pas)}"/><text x="${L - 8}" y="${y(k * pas) + 4}" text-anchor="end">${nf(k * pas)}</text>`).join('')}
         ${reps.map(k => `<text x="${x(k)}" y="${H - 6}" text-anchor="${n < 2 ? 'middle' : k === 0 ? 'start' : k === n - 1 ? 'end' : 'middle'}">${fjc(D[k])}</text>`).join('')}
-        ${n > 1 ? `<polygon points="${x(0)},${y(0)} ${P.join(' ')} ${x(n - 1)},${y(0)}" fill="var(--bar)" opacity=".1"/><polyline points="${plein}" fill="none" stroke="var(--bar)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><polyline points="${P.slice(-2).join(' ')}" fill="none" stroke="var(--bar)" stroke-width="2.4" stroke-dasharray="5 5" stroke-linecap="round"/>` : ''}
-        ${n <= 31 ? V.map((v, k) => `<circle cx="${x(k)}" cy="${y(v)}" r="3.2" fill="var(--bar)"/>`).join('') : ''}
-        <line x1="${x(i)}" x2="${x(i)}" y1="${haut - 6}" y2="${y(0)}" stroke="var(--gold)" stroke-width="2"/><circle cx="${x(i)}" cy="${y(V[i])}" r="7" fill="var(--gold)" stroke="var(--card)" stroke-width="3"/></svg></div>
-      <div class="cb-j"><button type="button" data-p="-1" aria-label="Jour d'avant" ${i ? '' : 'disabled'}>‹</button><div aria-live="polite"><h4>${fjl(D[i])}${i === n - 1 ? ' <small>(journée en cours)</small>' : ''}</h4><div class="cb-v">${series.map(z => `<div><b>${nf(z.vals[i])}</b><span>${z.vals[i] > 1 ? z.unite[1] : z.unite[0]}</span>${ecart(z.vals)}</div>`).join('')}</div>
-        ${E.cumul ? `<p class="sm muted" style="text-align:center;margin:10px 0 0">Depuis le ${fjc(D[0])}, cela fait ${plural(V[i], ...s.unite)} en tout.</p>` : ''}</div><button type="button" data-p="1" aria-label="Jour d'après" ${i < n - 1 ? '' : 'disabled'}>›</button></div>
+        ${n > 1 ? `<defs><linearGradient id="${id}-f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--bar)" stop-opacity=".28"/><stop offset="1" stop-color="var(--bar)" stop-opacity=".02"/></linearGradient></defs><path d="${plein}L${x(n - 1)},${y(0)}L${x(0)},${y(0)}Z" fill="url(#${id}-f)"/><path d="${plein}" fill="none" stroke="var(--bar)" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>` : ''}
+        <circle cx="${x(i)}" cy="${y(V[i])}" r="6" fill="var(--gold)" stroke="var(--card)" stroke-width="2.5"/>
+        <g class="cb-s" visibility="hidden"><line y1="${haut}" y2="${y(0)}" stroke="var(--soft)" stroke-width="1" stroke-dasharray="3 4"/><circle r="6" fill="var(--bar)" stroke="var(--card)" stroke-width="2.5"/></g></svg><div class="cb-b" hidden></div></div>
+      <div class="cb-j"><div aria-live="polite"><h4>${fjl(D[i])}${i === n - 1 ? ' <small>(journée en cours)</small>' : ''}</h4><div class="cb-v">${series.map(z => `<div><b>${nf(z.vals[i])}</b><span>${z.vals[i] > 1 ? z.unite[1] : z.unite[0]}</span>${ecart(z.vals)}</div>`).join('')}</div>
+        ${E.cumul ? `<p class="sm muted" style="text-align:center;margin:10px 0 0">Depuis le ${fjc(D[0])}, cela fait ${plural(V[i], ...s.unite)} en tout.</p>` : ''}</div></div>
       <div class="cb-t"><label class="cb-d">Aller à une date <input type="date" min="${D[0]}" max="${D[n - 1]}" value="${D[i]}"></label><span class="sm muted">${note}</span></div>`;
     const g = box.querySelector('.cb-g'), aller = k => { E.jour = D[Math.max(0, Math.min(n - 1, k))]; dessine(true); };
     if (garde) g.focus({preventScroll: true});
     const vers = e => { const r = g.getBoundingClientRect(); return n < 2 ? 0 : Math.round(((e.clientX - r.left) / r.width * W - L) / (W - L - R) * (n - 1)); };
-    g.onclick = e => aller(vers(e));
+    // Sous le curseur ou le doigt : la date et les valeurs du jour, en suivant la courbe
+    const S0 = g.querySelector('.cb-s'), B = g.querySelector('.cb-b');
+    const suivre = e => { const k = Math.max(0, Math.min(n - 1, vers(e))), r = g.getBoundingClientRect(), z = r.width / W;
+      S0.setAttribute('visibility', 'visible'); const [l, c] = S0.children; l.setAttribute('x1', x(k)); l.setAttribute('x2', x(k)); c.setAttribute('cx', x(k)); c.setAttribute('cy', y(V[k]));
+      B.hidden = false; B.innerHTML = `<strong>${fmtD(new Date(D[k] + 'T12:00:00'), {weekday: 'short', day: 'numeric', month: 'long', year: 'numeric'})}</strong>${E.cumul ? `<div class="ici"><span>Total depuis le ${fjc(D[0])}</span><b>${nf(V[k])}</b></div>` : ''}${series.map(q => `<div class="${q === s && !E.cumul ? 'ici' : ''}"><span>${q.nom}</span><b>${nf(q.vals[k])}</b></div>`).join('')}`;
+      const w = B.offsetWidth, h = B.offsetHeight, px = x(k) * z, py = y(V[k]) * z; B.style.left = Math.max(0, Math.min(r.width - w, px + 16 + w > r.width ? px - w - 16 : px + 16)) + 'px'; B.style.top = Math.max(-6, Math.min(r.height - h - 24, py - h / 2)) + 'px'; };
+    const cacher = () => { S0.setAttribute('visibility', 'hidden'); B.hidden = true; };
+    g.onpointermove = g.onpointerdown = suivre; g.onpointerleave = e => { if (e.pointerType === 'mouse') cacher(); };
+    g.onclick = e => { aller(vers(e)); const h = box.querySelector('.cb-g'); if (h && e.pointerType !== 'mouse') h.onpointermove(e); };
     g.onkeydown = e => { const k = {ArrowLeft: i - 1, ArrowDown: i - 1, ArrowRight: i + 1, ArrowUp: i + 1, Home: 0, End: n - 1}[e.key]; if (k !== undefined) { e.preventDefault(); aller(k); } };
     box.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { E.k = b.dataset.k; dessine(); });
     box.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { E.cumul = b.dataset.c === '1'; dessine(); });
-    box.querySelectorAll('[data-p]').forEach(b => b.onclick = () => aller(i + +b.dataset.p));
     box.querySelector('input').onchange = e => { const k = D.indexOf(e.target.value); if (k >= 0) aller(k); };
   };
   dessine();
@@ -1387,7 +1399,7 @@ function drawAud(j) {
       <div class="card"><b>${n(t.sans_resultat)}</b><span>recherches sans résultat</span></div>
     </div>
     <div class="agrid">
-      ${courbeHtml('cb-aud', 'Jour après jour', 'Touchez la courbe pour lire les chiffres d\'un jour précis. Une visite = un visiteur sur une journée.', 'audience')}
+      ${courbeHtml('cb-aud', 'Jour après jour', 'Passez le curseur ou le doigt sur la courbe : la date et les chiffres du jour s\'affichent. Un clic garde le jour en dessous. Une visite = un visiteur sur une journée.', 'audience')}
       ${camembert('Pays des visiteurs', 'i-globe', `Les cinq premiers pays, sur les ${per}.`, (j.pays || []).map(x => [paysV(x.pays), x.confirmees]), ['visite', 'visites'], 'audience pays')}
       ${camembert('Langue de lecture', 'i-msg', 'La langue choisie par les visiteurs.', [['Français', langs.fr || 0], ['Anglais', langs.en || 0]], ['visite', 'visites'], 'audience')}
       <div class="card alist wide" data-v="audience"><h3>${ico('i-users')}De vraies personnes ?</h3><div class="sub">Une visite est confirmée quand la personne touche l'écran, bouge la souris ou tape au clavier.</div>
@@ -1902,7 +1914,7 @@ function mCarteEq() {
       <p class="meta">Ici la carte s'affiche sans photo : la personne ajoute la sienne dans son espace. La photo reste sur son téléphone ou son ordinateur.</p>
       <canvas id="cq-cv" style="width:100%;max-width:760px;height:auto;display:block;margin:6px auto 0;border-radius:18px;box-shadow:0 14px 34px rgba(80,58,20,.16)"></canvas></div>
     <h3 style="margin:22px 0 10px;font-size:16px">Cartes délivrées</h3>
-    ${K.length ? `<div class="card" style="padding:6px 10px"><div class="tw"><table class="mt"><tr><th>Numéro</th><th>Personne</th><th>Poste</th><th>Validité</th><th>Délivrée le</th><th></th></tr>${K.map(x => `<tr><td><b>${esc(x.code)}</b><br>${etat(x)}</td><td>${esc(fullName(x))}<br><span class="muted sm">${esc(x.email || '')}</span></td><td>${esc(x.poste_label)}${x.nationalite ? `<br><span class="muted sm">${esc(natNom(x.nationalite))}</span>` : ''}</td><td class="sm">${dd(new Date(x.depuis + 'T12:00:00'))} → ${dd(new Date(x.jusqu_au + 'T12:00:00'))}</td><td>${dd(x.delivree_le)}</td>
+    ${K.length ? `<div class="card" style="padding:6px 10px"><div class="tw"><table class="mt"><tr><th>Numéro</th><th>Personne</th><th>Poste</th><th>Validité</th><th>Délivrée le</th><th></th></tr>${K.map(x => `<tr><td><b>${esc(x.code)}</b><br>${etat(x)}</td><td>${esc(fullName(x))}<br><span class="muted sm">${esc(x.email || '')}</span></td><td>${esc(x.poste_label)}${x.nationalite ? `<br><span class="muted sm">${esc(natNom(x.nationalite))}</span>` : ''}</td><td class="sm">du ${dd(new Date(x.depuis + 'T12:00:00'))} au ${dd(new Date(x.jusqu_au + 'T12:00:00'))}</td><td>${dd(x.delivree_le)}</td>
       <td style="white-space:nowrap"><button class="btn line" style="padding:6px 10px;font-size:13px" data-cqv="${x.id}">Voir</button>${x.annulee ? '' : ` <button class="btn no" style="padding:6px 10px;font-size:13px" data-cqx="${x.id}">Annuler</button>`}</td></tr>`).join('')}</table></div></div>`
       : '<div class="card empty" style="padding:22px">Aucune carte d\'équipe délivrée pour l\'instant.</div>'}`;
   const form = () => { const c = E.find(x => x.compte_id === +$('#cq-c').value) || {}, k = $('#cq-p').value;
@@ -2110,7 +2122,7 @@ function drawEvo(j) {
   const F = j.fiabilite || {}, P = j.precedent || {}, sombre = DARK();
   const filtre = F.depuis && F.depuis > j.debut ? `<p class="muted sm" data-v="croissance" style="margin:0 0 12px">Le compteur de visites est parti de zéro le ${fmtD(new Date(F.depuis + 'T00:00:00'))}. Les jours d'avant sont donc vides.</p>` : '';
   $('#evo').innerHTML = `${filtre}<div class="g3" data-v="croissance">${evoChart('Visites', 'i-eye', j, j.parJour.map(d => ({jour: d.jour, n: d.visiteurs})), P.visites, ['visite', 'visites'], 'var(--bar)')}${evoChart('Nouveaux membres', 'i-users', j, j.comptesParJour, P.comptes, ['membre', 'membres'], sombre ? '#00a888' : '#00b894')}${evoChart('Nouveaux ambassadeurs', 'i-star', j, j.ambassadeursParJour, P.ambassadeurs, ['ambassadeur', 'ambassadeurs'], sombre ? '#d28e05' : '#f2a600')}</div>
-    <div class="agrid" data-v="croissance">${courbeHtml('cb-evo', 'La croissance jour après jour', 'Touchez la courbe pour lire un jour précis. « Cumulé » additionne depuis le début de la période.', 'croissance')}</div>
+    <div class="agrid" data-v="croissance">${courbeHtml('cb-evo', 'La croissance jour après jour', 'Passez le curseur ou le doigt sur la courbe pour lire chaque jour. « Cumulé » additionne depuis le début de la période.', 'croissance')}</div>
     <div data-v="pays" style="margin-top:14px">${mapAfr(j.pays.map(x => ({pays: x.pays, n: x.confirmees})).filter(x => x.n))}</div>`;
   const D = joursDe(j), par = (L, c) => { const m = new Map((L || []).map(x => [x.jour, x[c]])); return D.map(d => m.get(d) || 0); };
   courbe('cb-evo', D, [{k: 'membres', nom: 'Nouveaux membres', unite: ['nouveau membre', 'nouveaux membres'], vals: par(j.comptesParJour, 'n')}, {k: 'amb', nom: 'Nouveaux ambassadeurs', unite: ['nouvel ambassadeur', 'nouveaux ambassadeurs'], vals: par(j.ambassadeursParJour, 'n')}, {k: 'visites', nom: 'Visites', unite: ['visite', 'visites'], vals: par(j.parJour, 'visiteurs')}]);
