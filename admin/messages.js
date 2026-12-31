@@ -171,7 +171,7 @@ async function source() {
 function monter() {
   const taille = 22;
   box.innerHTML = `<div class="qx">
-   <div><div class="card qx-prev"><canvas id="mg-c" role="img" aria-label="Aperçu de votre image"></canvas></div>
+   <div class="mg-g"><div class="card qx-prev"><canvas id="mg-c" role="img" aria-label="Aperçu de votre image"></canvas></div>
      <div class="seg" id="mg-pg" style="margin-top:10px" hidden><button type="button" data-pg="0">Image 1</button><button type="button" data-pg="1">Image 2</button></div>
      <div class="mg-st" role="group" aria-label="Style">${Object.entries(STYLES).map(([k, s]) => `<button type="button" data-vs="${k}" title="${esc(s.dit)}"><canvas width="216" height="216"></canvas><b>${s.nom}</b></button>`).join('')}</div></div>
    <div class="card qx-side">
@@ -222,6 +222,9 @@ box.addEventListener('input', e => { const k = {'mg-ti': 'titre', 'mg-tx': 'text
 
 const css = document.createElement('style'); css.textContent = `
 #msg-box [hidden]{display:none!important}
+/* L'image, les pages et les styles restent ensemble à l'écran : l'image ne passe plus par-dessus les styles */
+.mg-g{position:sticky;top:20px}.mg-g .qx-prev{position:static}.mg-g .qx-prev canvas{max-height:max(260px,calc(100vh - 270px))}
+@media(max-width:980px){.mg-g{position:static}.mg-g .qx-prev canvas{max-height:72vh}}
 .mg-st{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:14px}.mg-st button{border:0;background:none;padding:0;cursor:pointer;font:600 13px system-ui,sans-serif;color:var(--ink);display:grid;gap:6px;justify-items:center}.mg-st canvas{width:100%;height:auto;display:block;border-radius:8px;outline:1px solid var(--rule);outline-offset:0}.mg-st .on canvas{outline:3px solid var(--gold);outline-offset:2px}
 .mg-ty{display:flex;flex-wrap:wrap;gap:7px}.mg-ty button{font:600 13.5px system-ui,sans-serif;padding:8px 13px;border-radius:999px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer}.mg-ty .on{background:var(--navy);border-color:var(--navy);color:#fff}html.dark .mg-ty .on{background:var(--gold);border-color:var(--gold);color:#102653}
 #msg-box textarea{width:100%;font:inherit;font-size:15px;line-height:1.5;padding:10px 12px;border-radius:10px;border:1px solid var(--rule);background:var(--card);color:var(--ink);resize:vertical}
