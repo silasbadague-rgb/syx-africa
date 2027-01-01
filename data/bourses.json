@@ -7004,11 +7004,11 @@
    ],
    "public_fr": "Citoyens de pays africains, de 18 à 26 ans pour la licence et de moins de 40 ans après",
    "public_en": "Citizens of African countries, aged 18 to 26 for undergraduate study and under 40 for postgraduate",
-   "texte_fr": "Maurice finance des études dans ses établissements publics : frais, allocation mensuelle et billet d'avion. On ne postule pas directement. Le dossier passe par le ministère des bourses de votre pays, qui fixe sa propre date, plus tôt que celle de Maurice. Renseignez-vous dès maintenant.",
-   "texte_en": "Mauritius funds study at its public institutions: fees, monthly allowance and airfare. You cannot apply directly. Your file goes through your country's scholarship ministry, which sets its own date, earlier than the Mauritian one. Ask now.",
-   "lien": "https://education.govmu.org/",
-   "periode_fr": "Dossiers transmis par les pays jusqu'à fin mars 2027, date nationale plus tôt",
-   "periode_en": "Files sent by countries until the end of March 2027, national date earlier",
+   "texte_fr": "Maurice finance des études dans ses établissements publics : frais, allocation mensuelle et billet d'avion. On ne postule pas directement. Le dossier passe par le ministère des bourses de votre pays, qui fixe sa propre date, plus tôt que celle de Maurice. La page officielle donne la liste des organismes par pays et le formulaire 2027.",
+   "texte_en": "Mauritius funds study at its public institutions: fees, monthly allowance and airfare. You cannot apply directly. Your file goes through your country's scholarship ministry, which sets its own date, earlier than the Mauritian one. The official page gives the list of agencies by country and the 2027 form.",
+   "lien": "https://tertiaryeducation.govmu.org/te/index.php/mass/",
+   "periode_fr": "Dossiers transmis par les pays entre le 17 et le 31 mars 2027, date nationale plus tôt",
+   "periode_en": "Files sent by countries between 17 and 31 March 2027, national date earlier",
    "domaines": [
     "*"
    ],
@@ -7069,7 +7069,7 @@
     "ZW"
    ],
    "date_limite": "",
-   "lien_date_limite": "https://education.govmu.org/",
+   "lien_date_limite": "https://tertiaryeducation.govmu.org/te/index.php/mass/",
    "cloturee": false,
    "mois_ouverture": 0,
    "mois_cloture": 3
@@ -7581,6 +7581,508 @@
    "cloturee": false,
    "mois_ouverture": 11,
    "mois_cloture": 1
+  },
+  {
+   "nom": "EU-CORE, master Erasmus Mundus en énergies renouvelables",
+   "nom_en": "EU-CORE, Erasmus Mundus master's in renewable energy",
+   "logo": "",
+   "destination_fr": "France et Europe",
+   "destination_en": "France and Europe",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Licenciés en génie électrique, mécanique ou énergétique, de toutes nationalités",
+   "public_en": "Graduates in electrical, mechanical or energy engineering, of any nationality",
+   "texte_fr": "Vous apprenez à piloter des installations solaires, éoliennes et d'autres énergies propres, entre Nantes, Zagreb et Cottbus. Le même dossier sert pour la bourse Erasmus Mundus et pour celle du consortium. Aucun document n'est accepté après la date.",
+   "texte_en": "You learn to control solar, wind and other clean energy systems, between Nantes, Zagreb and Cottbus. The same file is used for the Erasmus Mundus scholarship and the consortium's own. No document is accepted after the deadline.",
+   "lien": "https://master-eu-core.ec-nantes.fr/en/admission",
+   "periode_fr": "Du 1er novembre 2026 au 31 janvier 2027, 23 h 59 (heure de Paris)",
+   "periode_en": "From 1 November 2026 to 31 January 2027, 11:59 pm (Paris time)",
+   "domaines": [
+    "sci"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "2027-01-31",
+   "lien_date_limite": "https://master-eu-core.ec-nantes.fr/admission/students/deadlines",
+   "cloturee": false,
+   "mois_ouverture": 11,
+   "mois_cloture": 1
+  },
+  {
+   "nom": "DIGICREA, master Erasmus Mundus en création numérique",
+   "nom_en": "DIGICREA, Erasmus Mundus master's in digital creativity",
+   "logo": "",
+   "destination_fr": "France et Europe",
+   "destination_en": "France and Europe",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Artistes et créateurs titulaires d'une licence, en son et musique ou en image",
+   "public_en": "Artists and creators with a bachelor's degree, in sound and music or in image",
+   "texte_fr": "Un master entre l'art et la technologie, porté par Saint-Étienne avec le Portugal et la Pologne. Jusqu'à 17 bourses par promotion. Il faut montrer de 3 à 5 œuvres de moins de cinq ans et une vidéo de deux minutes au lieu d'une lettre. La candidature passe par eCandidat, pas par Études en France.",
+   "texte_en": "A master's between art and technology, led by Saint-Étienne with Portugal and Poland. Up to 17 scholarships per intake. You must show 3 to 5 works less than five years old and a two-minute video instead of a letter. You apply through eCandidat, not through Études en France.",
+   "lien": "https://master-digicrea.univ-st-etienne.fr/en/join-digicrea/how-to-apply.html",
+   "periode_fr": "Du 16 novembre 2026 au 17 février 2027, 23 h (heure de Paris)",
+   "periode_en": "From 16 November 2026 to 17 February 2027, 11 pm (Paris time)",
+   "domaines": [
+    "*"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "2027-02-17",
+   "lien_date_limite": "https://master-digicrea.univ-st-etienne.fr/en/join-digicrea/how-to-apply.html",
+   "cloturee": false,
+   "mois_ouverture": 11,
+   "mois_cloture": 2
+  },
+  {
+   "nom": "InterMaths, master Erasmus Mundus en mathématiques appliquées",
+   "nom_en": "InterMaths, Erasmus Mundus master's in applied mathematics",
+   "logo": "",
+   "destination_fr": "Italie et Europe",
+   "destination_en": "Italy and Europe",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Licenciés en mathématiques, physique ou ingénierie, avec un très bon niveau en mathématiques",
+   "public_en": "Graduates in mathematics, physics or engineering with very strong mathematics",
+   "texte_fr": "Cinq universités d'Italie, d'Autriche, de France, d'Allemagne et d'Espagne se partagent ce master de deux ans. 18 bourses sont prévues, avec les frais payés et 1 400 euros par mois. La candidature est gratuite. Vos professeurs ont jusqu'au 3 mars pour leurs lettres, résultats le 30 avril.",
+   "texte_en": "Five universities in Italy, Austria, France, Germany and Spain share this two-year master's. 18 scholarships are planned, with fees paid and €1,400 a month. Applying is free. Your professors have until 3 March for their letters, with results on 30 April.",
+   "lien": "https://www.intermaths.eu/",
+   "periode_fr": "Du 6 novembre 2026 au 17 février 2027, 13 h (heure de Paris)",
+   "periode_en": "From 6 November 2026 to 17 February 2027, 1 pm (Paris time)",
+   "domaines": [
+    "sci"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "2027-02-17",
+   "lien_date_limite": "https://scholarshipunion.com/intermaths-erasmus-mundus-joint-master-scholarship/",
+   "cloturee": false,
+   "mois_ouverture": 11,
+   "mois_cloture": 2
+  },
+  {
+   "nom": "Bourses Atlas de la FMSH et de l'IRD, séjour de recherche en France",
+   "nom_en": "FMSH and IRD Atlas fellowships, research stay in France",
+   "logo": "",
+   "destination_fr": "France",
+   "destination_en": "France",
+   "niveaux": [
+    "Doctorat"
+   ],
+   "public_fr": "Jeunes docteurs en sciences humaines et sociales, rattachés à une institution d'un pays du Sud",
+   "public_en": "Recent PhD holders in humanities and social sciences, based at an institution in the Global South",
+   "texte_fr": "Deux ou trois mois de recherche en France avec 1 800 euros par mois et une aide pour le visa. La thèse doit avoir été soutenue depuis 2021. Il faut une lettre d'invitation d'un laboratoire français, donc écrivez-lui dès maintenant. Les places sont très peu nombreuses. Le dossier peut être en français.",
+   "texte_en": "Two or three months of research in France with €1,800 a month and help with the visa. Your thesis must have been defended since 2021. You need an invitation letter from a French research unit, so write to one now. There are very few places. The file can be in French.",
+   "lien": "https://www.fmsh.fr/en/funding/atlas-southern-countries-france-0",
+   "periode_fr": "Du 5 octobre 2026 au 8 février 2027, 17 h (heure de Paris)",
+   "periode_en": "From 5 October 2026 to 8 February 2027, 5 pm (Paris time)",
+   "domaines": [
+    "*"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "2027-02-08",
+   "lien_date_limite": "https://www.fmsh.fr/en/funding/atlas-southern-countries-france-0",
+   "cloturee": false,
+   "mois_ouverture": 10,
+   "mois_cloture": 2,
+   "pays_a_verifier": true
+  },
+  {
+   "nom": "Bourses du programme MEIG, Université de Genève",
+   "nom_en": "MEIG Programme scholarships, University of Geneva",
+   "logo": "",
+   "destination_fr": "Suisse",
+   "destination_en": "Switzerland",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Diplômés attirés par les organisations internationales et la diplomatie",
+   "public_en": "Graduates drawn to international organisations and diplomacy",
+   "texte_fr": "Ce master en gouvernance européenne et internationale est mené avec l'Office des Nations unies à Genève. Tout candidat peut demander une bourse pour les frais de scolarité. Le montant dépend de vos revenus, avec justificatifs. La demande de bourse part en même temps que l'admission. La vie à Genève reste chère et à votre charge.",
+   "texte_en": "This master's in European and international governance is run with the United Nations Office at Geneva. Any candidate can request a scholarship towards tuition. The amount depends on your income, with supporting documents. The scholarship request goes in with the admission application. Living in Geneva is expensive and remains your responsibility.",
+   "lien": "https://www.meig.ch/admissions/scholarships/",
+   "periode_fr": "Troisième session du 1er janvier au 15 février 2027",
+   "periode_en": "Third session from 1 January to 15 February 2027",
+   "domaines": [
+    "dev"
+   ],
+   "financement": "p",
+   "pays_eligibles": [],
+   "date_limite": "2027-02-15",
+   "lien_date_limite": "https://www.meig.ch/admissions/application/",
+   "cloturee": false,
+   "mois_ouverture": 1,
+   "mois_cloture": 2
+  },
+  {
+   "nom": "Bourse Ernst Mach pour les universités de sciences appliquées, Autriche",
+   "nom_en": "Ernst Mach Grant for universities of applied sciences, Austria",
+   "logo": "",
+   "destination_fr": "Autriche",
+   "destination_en": "Austria",
+   "niveaux": [
+    "Licence",
+    "Master"
+   ],
+   "public_fr": "Étudiants de 35 ans au plus, en master ou avec au moins quatre semestres de licence",
+   "public_en": "Students aged 35 or under, in a master's or with at least four semesters of a bachelor's",
+   "texte_fr": "L'Autriche paie 1 300 euros par mois pour un séjour d'études de 4 à 10 mois. Elle ne finance pas un diplôme entier. Il faut d'abord une lettre d'acceptation de l'établissement autrichien et deux recommandations de professeurs. Si vous utilisez l'intelligence artificielle pour le dossier, il faut le dire.",
+   "texte_en": "Austria pays €1,300 a month for a study stay of 4 to 10 months. It does not fund a full degree. You first need an acceptance letter from the Austrian institution and two recommendations from lecturers. If you use artificial intelligence for the file, you must say so.",
+   "lien": "https://oead.at/en/study-research-teaching/overview-grants-and-scholarships/ernst-mach-grant/faq-ernst-mach-grant-fachhochschule",
+   "periode_fr": "Jusqu'au 1er février 2027, 23 h 59 (heure de Paris)",
+   "periode_en": "Until 1 February 2027, 11:59 pm (Paris time)",
+   "domaines": [
+    "*"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "2027-02-01",
+   "lien_date_limite": "https://www.for9a.com/en/opportunity/ernst-mach-scholarship-austria",
+   "cloturee": false,
+   "mois_ouverture": 10,
+   "mois_cloture": 2
+  },
+  {
+   "nom": "Bourses de licence de l'Université de St Andrews",
+   "nom_en": "University of St Andrews undergraduate scholarships",
+   "logo": "",
+   "destination_fr": "Royaume-Uni",
+   "destination_en": "United Kingdom",
+   "niveaux": [
+    "Licence"
+   ],
+   "public_fr": "Étudiants étrangers qui commencent une licence à St Andrews en 2027",
+   "public_en": "International students starting a bachelor's at St Andrews in 2027",
+   "texte_fr": "Une seule demande donne accès à toutes les bourses de licence, en Écosse. La plupart réduisent les frais, par exemple de 10 000 livres par an, et une seule les couvre en entier. On peut postuler sans attendre la réponse de l'admission.",
+   "texte_en": "One application gives access to all the undergraduate awards, in Scotland. Most reduce fees, for example by £10,000 a year, and only one covers them in full. You can apply without waiting for your admission decision.",
+   "lien": "https://www.st-andrews.ac.uk/study/scholarships/scholarships-catalogue/undergraduate-scholarships/university-of-st-andrews-international-undergraduate-scholarships/",
+   "periode_fr": "Du 17 août 2026 au 27 janvier 2027, 23 h 59 (heure de Londres)",
+   "periode_en": "From 17 August 2026 to 27 January 2027, 11:59 pm (London time)",
+   "domaines": [
+    "*"
+   ],
+   "financement": "p",
+   "pays_eligibles": [],
+   "date_limite": "2027-01-27",
+   "lien_date_limite": "https://www.st-andrews.ac.uk/study/scholarships/scholarships-catalogue/undergraduate-scholarships/university-of-st-andrews-international-undergraduate-scholarships/",
+   "cloturee": false,
+   "mois_ouverture": 8,
+   "mois_cloture": 1
+  },
+  {
+   "nom": "Bourse de master St Leonard's, Université de St Andrews",
+   "nom_en": "St Leonard's Masters Scholarship, University of St Andrews",
+   "logo": "",
+   "destination_fr": "Royaume-Uni",
+   "destination_en": "United Kingdom",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Étudiants étrangers brillants qui demandent un master à St Andrews",
+   "public_en": "Outstanding international students applying for a master's at St Andrews",
+   "texte_fr": "Cette bourse récompense les meilleurs candidats au master, et aussi les sportifs qui ont un rôle de meneur. Faites d'abord la demande d'admission, puis celle de la bourse avec vos relevés de notes. Le montant est indiqué sur la page officielle. Réponse à la fin de mars.",
+   "texte_en": "This scholarship rewards the best master's candidates, and also athletes who show leadership. Apply for admission first, then for the scholarship with your transcripts. The amount is shown on the official page. Results in late March.",
+   "lien": "https://www.st-andrews.ac.uk/study/scholarships/scholarships-catalogue/postgraduate-scholarships/st-leonards-masters-scholarship-international",
+   "periode_fr": "Du 17 août 2026 au 3 février 2027",
+   "periode_en": "From 17 August 2026 to 3 February 2027",
+   "domaines": [
+    "*"
+   ],
+   "financement": "v",
+   "pays_eligibles": [],
+   "date_limite": "2027-02-03",
+   "lien_date_limite": "https://www.st-andrews.ac.uk/study/scholarships/scholarships-catalogue/postgraduate-scholarships/st-leonards-masters-scholarship-international",
+   "cloturee": false,
+   "mois_ouverture": 8,
+   "mois_cloture": 2
+  },
+  {
+   "nom": "Bourses de doctorat World-Leading, Université de St Andrews",
+   "nom_en": "World-Leading Doctoral Scholarships, University of St Andrews",
+   "logo": "",
+   "destination_fr": "Royaume-Uni",
+   "destination_en": "United Kingdom",
+   "niveaux": [
+    "Doctorat"
+   ],
+   "public_fr": "Futurs doctorants avec un projet de recherche solide",
+   "public_en": "Future PhD students with a strong research project",
+   "texte_fr": "La bourse paie tous les frais de scolarité et une allocation chaque année. Avant de postuler, trouvez un directeur de thèse et vérifiez que votre sujet correspond à un thème de la stratégie de l'université. Réponse à la fin de mars.",
+   "texte_en": "The scholarship pays full tuition and an allowance each year. Before applying, find a supervisor and check that your topic fits a theme of the university's strategy. Results in late March.",
+   "lien": "https://www.st-andrews.ac.uk/study/scholarships/scholarships-catalogue/postgraduate-scholarships/world-leading-scholarships-student-led/",
+   "periode_fr": "Du 19 août 2026 au 20 janvier 2027",
+   "periode_en": "From 19 August 2026 to 20 January 2027",
+   "domaines": [
+    "*"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "2027-01-20",
+   "lien_date_limite": "https://www.st-andrews.ac.uk/study/scholarships/scholarships-catalogue/postgraduate-scholarships/world-leading-scholarships-student-led/",
+   "cloturee": false,
+   "mois_ouverture": 8,
+   "mois_cloture": 1
+  },
+  {
+   "nom": "ITC Excellence, master en géographie numérique, Université de Twente",
+   "nom_en": "ITC Excellence Scholarship, geospatial master's, University of Twente",
+   "logo": "",
+   "destination_fr": "Pays-Bas",
+   "destination_en": "Netherlands",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Étudiants étrangers forts en cartographie, données spatiales ou environnement",
+   "public_en": "International students strong in mapping, spatial data or environment",
+   "texte_fr": "La faculté ITC forme aux cartes, aux satellites et à l'observation de la Terre, des métiers utiles pour l'agriculture et les villes africaines. La bourse vise les meilleurs dossiers qui s'inscrivent à Twente pour la première fois. Elle se combine avec la NL Scholarship, mais pas avec une autre bourse de l'université.",
+   "texte_en": "The ITC faculty trains you in maps, satellites and Earth observation, useful skills for African farming and cities. The scholarship targets the best candidates enrolling at Twente for the first time. It can be combined with the NL Scholarship, but not with another university award.",
+   "lien": "https://www.utwente.nl/en/education/scholarship-finder/itc-excellence-scholarship-programme/",
+   "periode_fr": "Jusqu'au 1er mars 2027",
+   "periode_en": "Until 1 March 2027",
+   "domaines": [
+    "sci",
+    "agri"
+   ],
+   "financement": "v",
+   "pays_eligibles": [],
+   "date_limite": "2027-03-01",
+   "lien_date_limite": "https://www.utwente.nl/en/education/scholarship-finder/itc-excellence-scholarship-programme/",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 3
+  },
+  {
+   "nom": "NL Scholarship, pour étudier aux Pays-Bas",
+   "nom_en": "NL Scholarship, to study in the Netherlands",
+   "logo": "",
+   "destination_fr": "Pays-Bas",
+   "destination_en": "Netherlands",
+   "niveaux": [
+    "Licence",
+    "Master"
+   ],
+   "public_fr": "Étudiants qui n'ont pas la nationalité d'un pays européen",
+   "public_en": "Students who do not hold a European nationality",
+   "texte_fr": "Le ministère néerlandais et les universités donnent 5 000 euros, une seule fois, en première année. C'est une aide, pas une bourse complète. On postule auprès de l'université choisie, parmi la liste officielle, et chacune fixe sa date. Groningue, Utrecht, Wageningen et Twente participent.",
+   "texte_en": "The Dutch ministry and universities give €5,000, once, in the first year. It is a contribution, not a full scholarship. You apply to your chosen university from the official list, and each one sets its own date. Groningen, Utrecht, Wageningen and Twente take part.",
+   "lien": "https://studyinnl.org/finances/nl-scholarship",
+   "periode_fr": "Appel 2027-2028 ouvert, date fixée par chaque université",
+   "periode_en": "2027-2028 call open, date set by each university",
+   "domaines": [
+    "*"
+   ],
+   "financement": "p",
+   "pays_eligibles": [],
+   "date_limite": "",
+   "lien_date_limite": "",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 0,
+   "appel_ouvert": true
+  },
+  {
+   "nom": "Programme TIGP, doctorat à l'Academia Sinica, Taïwan",
+   "nom_en": "TIGP, PhD at Academia Sinica, Taiwan",
+   "logo": "",
+   "destination_fr": "Taïwan",
+   "destination_en": "Taiwan",
+   "niveaux": [
+    "Doctorat"
+   ],
+   "public_fr": "Étudiants de toutes nationalités, en sciences surtout",
+   "public_en": "Students of any nationality, mostly in science",
+   "texte_fr": "Quatorze doctorats, presque tous en anglais : biodiversité, chimie, intelligence artificielle, agriculture. Chaque admis reçoit 40 000 dollars taïwanais par mois la première année, sans impôt. La suite dépend du directeur de thèse. Il n'y a pas de frais de dossier. Un seul programme par candidat, et trois lettres.",
+   "texte_en": "Fourteen PhD programmes, almost all in English: biodiversity, chemistry, artificial intelligence, agriculture. Every admitted student receives NT$40,000 a month in the first year, tax-free. What follows depends on the thesis supervisor. There is no application fee. One programme per applicant, and three letters.",
+   "lien": "https://tigp.sinica.edu.tw/",
+   "periode_fr": "Du 1er novembre 2026 au 1er février 2027, 23 h 59 (heure de Taïwan)",
+   "periode_en": "From 1 November 2026 to 1 February 2027, 11:59 pm (Taiwan time)",
+   "domaines": [
+    "sci",
+    "agri"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "2027-02-01",
+   "lien_date_limite": "https://tigp-biodiv.biodiv.tw/index.php/2019-admission-information/",
+   "cloturee": false,
+   "mois_ouverture": 11,
+   "mois_cloture": 2
+  },
+  {
+   "nom": "YES China, master pour jeunes cadres en Chine",
+   "nom_en": "YES China, master's for young leaders in China",
+   "logo": "",
+   "destination_fr": "Chine",
+   "destination_en": "China",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Professionnels de moins de 45 ans, titulaires d'une licence",
+   "public_en": "Professionals under 45 with a bachelor's degree",
+   "texte_fr": "La Chine finance 200 masters en anglais pour de futurs responsables, en gestion, économie, éducation ou politiques publiques. Il y a deux étapes. Obtenez d'abord la préadmission d'une université participante, souvent avant le 28 février. Déposez ensuite le dossier sur le site chinois, avec le code 1563.",
+   "texte_en": "China funds 200 master's places in English for future leaders, in management, economics, education or public policy. There are two steps. First get pre-admission from a participating university, often before 28 February. Then file your application on the Chinese website, with code 1563.",
+   "lien": "https://studyat.nwpu.edu.cn/info/1009/10601.htm",
+   "periode_fr": "Clôture annoncée le 29 mars 2027, préadmission à obtenir avant la fin de février",
+   "periode_en": "Closing announced for 29 March 2027, pre-admission needed by the end of February",
+   "domaines": [
+    "eco",
+    "dev"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "2027-03-29",
+   "lien_date_limite": "https://scholarwing.com/youth-of-excellence-scheme-china-scholarship/",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 3
+  },
+  {
+   "nom": "Bourse du président de la NPU, Xi'an",
+   "nom_en": "NPU President Scholarship, Xi'an",
+   "logo": "",
+   "destination_fr": "Chine",
+   "destination_en": "China",
+   "niveaux": [
+    "Licence",
+    "Master",
+    "Doctorat"
+   ],
+   "public_fr": "Étudiants non chinois candidats à la Northwestern Polytechnical University",
+   "public_en": "Non-Chinese students applying to Northwestern Polytechnical University",
+   "texte_fr": "Une grande université d'ingénierie, connue pour l'aéronautique. Il y a quatre niveaux : le plus haut offre les frais, le logement et une allocation mensuelle, les autres réduisent les frais de 25 à 100 %. Toutes les filières ouvertes aux étrangers sont acceptées. Pour la licence, la date va jusqu'au 20 mai 2027.",
+   "texte_en": "A leading engineering university, known for aeronautics. There are four levels: the highest offers tuition, housing and a monthly allowance, the others cut tuition by 25 to 100%. All programmes open to international students are accepted. For a bachelor's, the deadline is 20 May 2027.",
+   "lien": "https://studyat.nwpu.edu.cn/info/1011/2120.htm",
+   "periode_fr": "Jusqu'au 30 avril 2027, 17 h (heure de Chine) en master et doctorat, 20 mai en licence",
+   "periode_en": "Until 30 April 2027, 5 pm (China time) for master's and PhD, 20 May for bachelor's",
+   "domaines": [
+    "sci"
+   ],
+   "financement": "v",
+   "pays_eligibles": [],
+   "date_limite": "2027-04-30",
+   "lien_date_limite": "https://scholarwing.com/npu-president-elite-scholarship-china/",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 4
+  },
+  {
+   "nom": "Bourse de l'Université de Xiamen, Chine",
+   "nom_en": "Xiamen University scholarship, China",
+   "logo": "",
+   "destination_fr": "Chine",
+   "destination_en": "China",
+   "niveaux": [
+    "Licence",
+    "Master",
+    "Doctorat"
+   ],
+   "public_fr": "Nouveaux étudiants étrangers admis à l'Université de Xiamen",
+   "public_en": "New international students admitted to Xiamen University",
+   "texte_fr": "La première classe supprime les frais et ajoute de 2 500 à 3 500 yuans par mois selon le diplôme. Les autres réduisent les frais de moitié ou plus. Il faut d'abord être admis, puis demander la bourse, donc commencez par l'admission dès janvier.",
+   "texte_en": "The first class waives tuition and adds 2,500 to 3,500 yuan a month depending on the degree. The others cut tuition by half or more. You must be admitted first, then request the scholarship, so start your admission in January.",
+   "lien": "https://admissions.xmu.edu.cn/info/1061/3880.htm",
+   "periode_fr": "Du 1er décembre 2026 au 30 avril 2027",
+   "periode_en": "From 1 December 2026 to 30 April 2027",
+   "domaines": [
+    "*"
+   ],
+   "financement": "v",
+   "pays_eligibles": [],
+   "date_limite": "2027-04-30",
+   "lien_date_limite": "https://gradualin.com/xiamen-university-scholarships-2027-csc-fujian-guide/",
+   "cloturee": false,
+   "mois_ouverture": 12,
+   "mois_cloture": 4
+  },
+  {
+   "nom": "Bourses de la Chine pour les Marocains",
+   "nom_en": "China scholarships for Moroccans",
+   "logo": "",
+   "destination_fr": "Chine",
+   "destination_en": "China",
+   "niveaux": [
+    "Master",
+    "Doctorat"
+   ],
+   "public_fr": "Étudiants marocains qui visent un master ou un doctorat en Chine",
+   "public_en": "Moroccan students aiming for a master's or PhD in China",
+   "texte_fr": "Quatre bourses seulement pour 2027-2028. Il faut déposer deux dossiers : le premier sur la plateforme chinoise, le second sur la plateforme marocaine, avec le formulaire chinois joint en PDF. Prévoyez du temps pour le certificat médical et le casier judiciaire.",
+   "texte_en": "Only four scholarships for 2027-2028. You must file two applications: the first on the Chinese platform, the second on the Moroccan one, with the Chinese form attached as a PDF. Allow time for the medical certificate and the police record.",
+   "lien": "https://mabourse.enssup.gov.ma",
+   "periode_fr": "Du 11 novembre 2026 au 18 janvier 2027, midi (heure du Maroc)",
+   "periode_en": "From 11 November 2026 to 18 January 2027, noon (Morocco time)",
+   "domaines": [
+    "*"
+   ],
+   "financement": "v",
+   "pays_eligibles": [
+    "MA"
+   ],
+   "date_limite": "2027-01-18",
+   "lien_date_limite": "https://www.etudiant.ma/bourses/tudier-en-chine-4-bourses-de-master-et-de-doctorat-pour-les-tudiants-marocains",
+   "cloturee": false,
+   "mois_ouverture": 11,
+   "mois_cloture": 1
+  },
+  {
+   "nom": "Bourse du gouvernement de Brunei (BDGS)",
+   "nom_en": "Brunei Darussalam Government Scholarship (BDGS)",
+   "logo": "",
+   "destination_fr": "Brunei",
+   "destination_en": "Brunei",
+   "niveaux": [
+    "Licence",
+    "Master"
+   ],
+   "public_fr": "Étudiants étrangers qui n'ont jamais étudié à Brunei",
+   "public_en": "International students who have never studied in Brunei",
+   "texte_fr": "Peu de candidats africains connaissent cette bourse. Elle paie les études, une allocation et le logement dans les établissements publics du pays, du diplôme court au master. Tous les pays peuvent postuler, avec une préférence pour ceux du Commonwealth et de l'OCI. Le dossier se remplit en ligne, avec des copies certifiées.",
+   "texte_en": "Few African applicants know this scholarship. It pays for studies, an allowance and housing at the country's public institutions, from short diploma to master's. All countries can apply, with a preference for Commonwealth and OIC members. You complete the file online, with certified copies.",
+   "lien": "https://www.mfa.gov.bn/",
+   "periode_fr": "Du 15 décembre 2026 au 15 février 2027",
+   "periode_en": "From 15 December 2026 to 15 February 2027",
+   "domaines": [
+    "*"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "2027-02-15",
+   "lien_date_limite": "https://scholarshipunion.com/brunei-darussalam-government-scholarship-2027/",
+   "cloturee": false,
+   "mois_ouverture": 12,
+   "mois_cloture": 2
+  },
+  {
+   "nom": "Bourse de doctorat de l'Université d'Otago, Nouvelle-Zélande",
+   "nom_en": "University of Otago Doctoral Scholarship, New Zealand",
+   "logo": "",
+   "destination_fr": "Nouvelle-Zélande",
+   "destination_en": "New Zealand",
+   "niveaux": [
+    "Doctorat"
+   ],
+   "public_fr": "Étudiants de tous pays qui préparent leur premier doctorat, avec d'excellentes notes",
+   "public_en": "Students from any country preparing their first PhD, with excellent grades",
+   "texte_fr": "La bourse donne 34 128 dollars néo-zélandais par an pendant trois ans et supprime les frais au tarif local. L'assurance et les services étudiants restent à payer. On postule à tout moment, après la demande d'admission. Les dossiers sont étudiés en mars, juin, septembre et novembre. L'université revoit ses bourses, alors relisez la page avant de postuler.",
+   "texte_en": "The scholarship gives NZD 34,128 a year for three years and waives tuition at the domestic rate. Insurance and student services remain payable. You can apply at any time, after your admission application. Files are reviewed in March, June, September and November. The university is reviewing its scholarships, so read the page again before applying.",
+   "lien": "https://www.otago.ac.nz/postgraduate-study/scholarships/university-of-otago-doctoral-scholarship",
+   "periode_fr": "Toute l'année, avec quatre sélections par an",
+   "periode_en": "All year round, with four selection rounds a year",
+   "domaines": [
+    "*"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "",
+   "lien_date_limite": "",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 0,
+   "appel_ouvert": true
   }
  ]
 }
