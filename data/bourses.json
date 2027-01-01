@@ -1208,18 +1208,18 @@
    "texte_fr": "La Fondation mathématique Jacques Hadamard verse 11 000 euros nets par an à une cinquantaine d'étudiants, avec un studio meublé et jusqu'à 2 000 euros pour le voyage et le visa des étudiants étrangers. Les cours de première année existent en anglais, ce qui ouvre la bourse aux non-francophones.",
    "texte_en": "The Jacques Hadamard Mathematics Foundation pays 11,000 euros net a year to about fifty students, with a furnished studio and up to 2,000 euros for international students' travel and visa. First-year courses exist in English, opening the scholarship to non-French speakers.",
    "lien": "https://fondation-hadamard.fr/en/our-programs/transversal-programs/graduate-program/",
-   "periode_fr": "Selon le calendrier publié chaque année par la Fondation",
-   "periode_en": "According to the calendar the Foundation publishes each year",
+   "periode_fr": "Du 21 octobre 2026 au 24 janvier 2027",
+   "periode_en": "From 21 October 2026 to 24 January 2027",
    "domaines": [
     "sci"
    ],
    "financement": "c",
    "pays_eligibles": [],
-   "date_limite": "",
-   "lien_date_limite": "",
+   "date_limite": "2027-01-24",
+   "lien_date_limite": "https://www.mastere.tn/bourses-sophie-germain-pour-etudier-en-france/",
    "cloturee": false,
-   "mois_ouverture": 0,
-   "mois_cloture": 0
+   "mois_ouverture": 10,
+   "mois_cloture": 1
   },
   {
    "nom": "Bourses d'excellence de l'École d'économie de Paris (PSE)",
@@ -6498,6 +6498,667 @@
    "mois_cloture": 11,
    "pays_verifie_le": "2026-12-29",
    "pays_source": "https://edinburgh-global.ed.ac.uk/mastercard-foundation-scholars-program/apply-for-a-scholarship"
+  },
+  {
+   "nom": "Europubhealth+, master Erasmus Mundus en santé publique",
+   "nom_en": "Europubhealth+, Erasmus Mundus master's in public health",
+   "logo": "",
+   "destination_fr": "Europe",
+   "destination_en": "Europe",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Titulaires d'une licence, de toutes nationalités, attirés par la santé publique",
+   "public_en": "Bachelor's graduates of any nationality drawn to public health",
+   "texte_fr": "Deux ans d'études dans deux pays d'Europe. La bourse paie les frais et l'assurance, et verse jusqu'à 1 400 euros par mois. Vos deux pays d'études doivent être différents de celui où vous vivez. Résultats à la mi-mars.",
+   "texte_en": "Two years of study in two European countries. The scholarship pays fees and insurance and gives up to €1,400 a month. Both study countries must differ from the one you live in. Results in mid-March.",
+   "lien": "https://www.europubhealth.org/applications/application-procedure",
+   "periode_fr": "Jusqu'au 8 janvier 2027, 13 h (heure de Paris)",
+   "periode_en": "Until 8 January 2027, 1 pm (Paris time)",
+   "domaines": [
+    "sante"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "2027-01-08",
+   "lien_date_limite": "https://www.europubhealth.org/applications/application-procedure",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 1
+  },
+  {
+   "nom": "Mundus Journalism, master Erasmus Mundus en journalisme et médias",
+   "nom_en": "Mundus Journalism, Erasmus Mundus master's in journalism and media",
+   "logo": "",
+   "destination_fr": "Europe",
+   "destination_en": "Europe",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Futurs journalistes et spécialistes des médias, de toutes nationalités",
+   "public_en": "Future journalists and media specialists of any nationality",
+   "texte_fr": "Le programme réunit Aarhus, Amsterdam, Londres, Munich et Prague, et l'on étudie dans au moins deux pays. Il annonce 10 à 15 bourses Erasmus Mundus par promotion, donc la sélection est serrée.",
+   "texte_en": "The programme brings together Aarhus, Amsterdam, London, Munich and Prague, and you study in at least two countries. It announces 10 to 15 Erasmus Mundus scholarships per intake, so selection is tight.",
+   "lien": "https://mundusjournalism.com/",
+   "periode_fr": "Jusqu'au 10 janvier 2027, 13 h (heure de Paris)",
+   "periode_en": "Until 10 January 2027, 1 pm (Paris time)",
+   "domaines": [
+    "*"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "2027-01-10",
+   "lien_date_limite": "https://mundusjournalism.com/",
+   "cloturee": false,
+   "mois_ouverture": 11,
+   "mois_cloture": 1
+  },
+  {
+   "nom": "EDISS, master Erasmus Mundus en logiciels et données",
+   "nom_en": "EDISS, Erasmus Mundus master's in software and data",
+   "logo": "",
+   "destination_fr": "Finlande et Europe",
+   "destination_en": "Finland and Europe",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Licenciés en informatique, génie logiciel ou mathématiques appliquées",
+   "public_en": "Graduates in computer science, software engineering or applied mathematics",
+   "texte_fr": "Ce master forme aux logiciels intelligents qui traitent beaucoup de données. Un IELTS ou un TOEFL passé en centre est demandé, les versions en ligne sont refusées. Si vous manquez cette date, un second appel, pour une dispense de frais de scolarité, est prévu du 25 février au 11 mars 2027.",
+   "texte_en": "This master's trains you in intelligent software that handles large amounts of data. An IELTS or TOEFL taken at a test centre is required, online versions are refused. If you miss this date, a second call, for a tuition waiver, runs from 25 February to 11 March 2027.",
+   "lien": "https://www.master-ediss.eu/admission/",
+   "periode_fr": "Jusqu'au 12 janvier 2027, 15 h (heure d'Helsinki)",
+   "periode_en": "Until 12 January 2027, 3 pm (Helsinki time)",
+   "domaines": [
+    "sci"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "2027-01-12",
+   "lien_date_limite": "https://www.master-ediss.eu/admission/",
+   "cloturee": false,
+   "mois_ouverture": 11,
+   "mois_cloture": 1
+  },
+  {
+   "nom": "European Forestry, master Erasmus Mundus en foresterie",
+   "nom_en": "European Forestry, Erasmus Mundus master's in forestry",
+   "logo": "",
+   "destination_fr": "Finlande et Europe",
+   "destination_en": "Finland and Europe",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Licenciés en foresterie, environnement ou sciences proches, de toutes nationalités",
+   "public_en": "Graduates in forestry, environment or related sciences, of any nationality",
+   "texte_fr": "Le master porte sur la gestion durable des forêts face au changement climatique, avec des études et des visites dans plusieurs pays d'Europe. La bourse Erasmus Mundus se demande avec le dossier d'admission.",
+   "texte_en": "The master's covers sustainable forest management under climate change, with study and field visits in several European countries. The Erasmus Mundus scholarship is requested with the admission file.",
+   "lien": "https://www.europeanforestry.eu/",
+   "periode_fr": "Jusqu'au 13 janvier 2027",
+   "periode_en": "Until 13 January 2027",
+   "domaines": [
+    "agri",
+    "sci"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "2027-01-13",
+   "lien_date_limite": "https://www.europeanforestry.eu/",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 1
+  },
+  {
+   "nom": "GLOCAL, master Erasmus Mundus en économie mondiale et créativité locale",
+   "nom_en": "GLOCAL, Erasmus Mundus master's in global markets and local creativity",
+   "logo": "",
+   "destination_fr": "Royaume-Uni et Europe",
+   "destination_en": "United Kingdom and Europe",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Licenciés de toutes nationalités, en histoire, économie, gestion ou sciences sociales",
+   "public_en": "Graduates of any nationality in history, economics, business or social sciences",
+   "texte_fr": "Sept universités, de Glasgow à Kyoto, étudient ensemble l'économie mondiale, les entreprises et les villes. La bourse couvre les frais et l'assurance, et verse 1 400 euros par mois. On choisit un seul parcours dans le dossier.",
+   "texte_en": "Seven universities, from Glasgow to Kyoto, jointly study the world economy, firms and cities. The scholarship covers fees and insurance and pays €1,400 a month. You choose a single study track in your file.",
+   "lien": "https://globallocal-erasmusmundus.eu/how-to-apply/",
+   "periode_fr": "Jusqu'au 14 janvier 2027, 13 h (heure de Londres)",
+   "periode_en": "Until 14 January 2027, 1 pm (London time)",
+   "domaines": [
+    "eco"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "2027-01-14",
+   "lien_date_limite": "https://globallocal-erasmusmundus.eu/how-to-apply/",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 1
+  },
+  {
+   "nom": "Euroculture, master Erasmus Mundus en études européennes",
+   "nom_en": "Euroculture, Erasmus Mundus master's in European studies",
+   "logo": "",
+   "destination_fr": "Pays-Bas et Europe",
+   "destination_en": "Netherlands and Europe",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Licenciés en sciences humaines ou sociales : histoire, droit, relations internationales, sociologie, communication",
+   "public_en": "Humanities or social science graduates: history, law, international relations, sociology, communication",
+   "texte_fr": "Deux ans en anglais dans au moins deux universités, avec un stage ou un projet de recherche au troisième semestre. Il faut un test d'anglais (IELTS 6,5 par exemple), un travail écrit d'au moins 2 000 mots et deux référents, à prévenir tout de suite. Résultats fin mars.",
+   "texte_en": "Two years in English at two or more universities, with a placement or research project in the third semester. You need an English test (IELTS 6.5 for example), a written paper of at least 2,000 words and two referees, whom you should contact right away. Results at the end of March.",
+   "lien": "https://www.euroculturemaster.eu/application-procedure",
+   "periode_fr": "Jusqu'au 15 janvier 2027 pour la bourse",
+   "periode_en": "Until 15 January 2027 for the scholarship",
+   "domaines": [
+    "*"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "2027-01-15",
+   "lien_date_limite": "https://www.euroculturemaster.eu/application-procedure",
+   "cloturee": false,
+   "mois_ouverture": 10,
+   "mois_cloture": 1
+  },
+  {
+   "nom": "FIPDes, master Erasmus Mundus en innovation alimentaire",
+   "nom_en": "FIPDes, Erasmus Mundus master's in food innovation",
+   "logo": "",
+   "destination_fr": "France et Europe",
+   "destination_en": "France and Europe",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Licenciés en sciences des aliments, agronomie, biologie ou génie des procédés",
+   "public_en": "Graduates in food science, agronomy, biology or process engineering",
+   "texte_fr": "AgroParisTech porte ce master avec Dublin, Naples, Lund et l'université ghanéenne KNUST de Kumasi. On y apprend à créer et à améliorer des produits alimentaires, un métier utile partout en Afrique.",
+   "texte_en": "AgroParisTech runs this master's with Dublin, Naples, Lund and Ghana's KNUST in Kumasi. You learn to create and improve food products, a useful trade all over Africa.",
+   "lien": "https://www.fipdes.eu/",
+   "periode_fr": "Jusqu'au 25 janvier 2027",
+   "periode_en": "Until 25 January 2027",
+   "domaines": [
+    "agri",
+    "sci"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "2027-01-25",
+   "lien_date_limite": "https://www.fipdes.eu/",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 1
+  },
+  {
+   "nom": "EPOG-JM, master Erasmus Mundus en politiques économiques",
+   "nom_en": "EPOG-JM, Erasmus Mundus master's in economic policies",
+   "logo": "",
+   "destination_fr": "France et Europe",
+   "destination_en": "France and Europe",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Licenciés en économie ou en sciences sociales, de toutes nationalités",
+   "public_en": "Economics or social science graduates of any nationality",
+   "texte_fr": "Ce master d'économie étudie les transitions numérique, sociale et écologique, avec Paris, Turin, Berlin, Rome, et l'université du Witwatersrand à Johannesburg parmi ses partenaires. La bourse verse 1 400 euros par mois. Deux lettres de recommandation doivent arriver avant la date limite.",
+   "texte_en": "This economics master's studies the digital, social and ecological transitions, with Paris, Turin, Berlin, Rome, and the University of the Witwatersrand in Johannesburg among its partners. The scholarship pays €1,400 a month. Two recommendation letters must arrive before the deadline.",
+   "lien": "https://www.epog.eu/admission-and-scholarships/",
+   "periode_fr": "Jusqu'au 27 janvier 2027, 13 h (heure de Paris)",
+   "periode_en": "Until 27 January 2027, 1 pm (Paris time)",
+   "domaines": [
+    "eco",
+    "dev"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "2027-01-27",
+   "lien_date_limite": "https://www.epog.eu/admission-and-scholarships/",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 1
+  },
+  {
+   "nom": "SMARTS-UP, bourse de master de l'Université Paris Cité",
+   "nom_en": "SMARTS-UP, master's scholarship at Université Paris Cité",
+   "logo": "",
+   "destination_fr": "France",
+   "destination_en": "France",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Étudiants internationaux qui visent un master rattaché à une Graduate School de l'université",
+   "public_en": "International students aiming for a master's attached to one of the university's Graduate Schools",
+   "texte_fr": "L'université verse 10 000 euros pour une année de master. Les frais d'inscription restent à votre charge. La fermeture est à midi, pas à minuit.",
+   "texte_en": "The university pays €10,000 for one year of master's study. You still pay the registration fees. The call closes at noon, not midnight.",
+   "lien": "https://u-paris.fr/appels-a-candidatures-smarts-up-candidatez-pour-une-bourse-de-mobilite-entrante-en-master-et-rejoignez-une-graduate-school-de-luniversite-paris-cite/",
+   "periode_fr": "Jusqu'au 15 janvier 2027, midi (heure de Paris)",
+   "periode_en": "Until 15 January 2027, noon (Paris time)",
+   "domaines": [
+    "*"
+   ],
+   "financement": "p",
+   "pays_eligibles": [],
+   "date_limite": "2027-01-15",
+   "lien_date_limite": "https://u-paris.fr/appels-a-candidatures-smarts-up-candidatez-pour-une-bourse-de-mobilite-entrante-en-master-et-rejoignez-une-graduate-school-de-luniversite-paris-cite/",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 1
+  },
+  {
+   "nom": "Bourses Maryam Mirzakhani pour les femmes en mathématiques (Fondation Hadamard)",
+   "nom_en": "Maryam Mirzakhani scholarships for women in mathematics (Hadamard Foundation)",
+   "logo": "",
+   "destination_fr": "France",
+   "destination_en": "France",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Étudiantes de toutes nationalités qui visent un master de mathématiques à Paris-Saclay",
+   "public_en": "Women of any nationality aiming for a mathematics master's at Paris-Saclay",
+   "texte_fr": "La Fondation mathématique Jacques Hadamard donne 11 000 euros par an, pendant deux ans si vous entrez en première année de master, ou un an en deuxième année. Vos professeurs ont jusqu'au 31 janvier 2027 pour envoyer leurs lettres.",
+   "texte_en": "The Jacques Hadamard Mathematics Foundation gives €11,000 a year, for two years if you enter the first year of the master's, or one year for the second. Your professors have until 31 January 2027 to send their letters.",
+   "lien": "https://www.fondation-hadamard.fr/en/our-programs/transversal-programs/graduate-program/apply-for-a-maryam-mirzakhani-scholarship/",
+   "periode_fr": "Du 21 octobre 2026 au 24 janvier 2027, 23 h 59",
+   "periode_en": "From 21 October 2026 to 24 January 2027, 11:59 pm",
+   "domaines": [
+    "sci"
+   ],
+   "financement": "p",
+   "pays_eligibles": [],
+   "date_limite": "2027-01-24",
+   "lien_date_limite": "https://www.fondation-hadamard.fr/en/our-programs/transversal-programs/graduate-program/apply-for-a-maryam-mirzakhani-scholarship/",
+   "cloturee": false,
+   "mois_ouverture": 10,
+   "mois_cloture": 1
+  },
+  {
+   "nom": "KU Leuven, bourse Inspiring the Outstanding",
+   "nom_en": "KU Leuven Inspiring the Outstanding Scholarship",
+   "logo": "",
+   "destination_fr": "Belgique",
+   "destination_en": "Belgium",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Très bons étudiants de toutes nationalités, diplômés hors de Flandre",
+   "public_en": "Very strong students of any nationality with a degree from outside Flanders",
+   "texte_fr": "Une seule bourse : 13 200 euros par an pendant deux ans au plus, et les frais de scolarité supprimés sauf environ 140 euros. Le même dossier vous inscrit aussi aux bourses Master Mind et Scholarship for Africa. Deux étapes avant la date : la demande d'admission avec le formulaire en annexe, puis l'inscription en ligne à la bourse. Le test d'anglais doit être passé avant le 15 janvier.",
+   "texte_en": "One award: €13,200 a year for up to two years, with tuition waived except about €140. The same file also enters you for Master Mind and the Scholarship for Africa. Two steps before the deadline: the admission application with the form attached, then online registration for the scholarship. The English test must be taken before 15 January.",
+   "lien": "https://www.kuleuven.be/scholarships/year/2027-2028/inspiring-the-outstanding-scholarship",
+   "periode_fr": "Du 15 octobre 2026 au 15 janvier 2027, 23 h 59",
+   "periode_en": "From 15 October 2026 to 15 January 2027, 11:59 pm",
+   "domaines": [
+    "*"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "2027-01-15",
+   "lien_date_limite": "https://www.kuleuven.be/scholarships/year/2027-2028/inspiring-the-outstanding-scholarship",
+   "cloturee": false,
+   "mois_ouverture": 10,
+   "mois_cloture": 1
+  },
+  {
+   "nom": "KU Leuven, bourse Master Mind",
+   "nom_en": "KU Leuven Master Mind Scholarship",
+   "logo": "",
+   "destination_fr": "Belgique",
+   "destination_en": "Belgium",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Très bons étudiants internationaux candidats à un master de la KU Leuven",
+   "public_en": "Very strong international students applying to a KU Leuven master's",
+   "texte_fr": "Trois bourses de 10 750 euros par an, avec des frais de scolarité réduits à environ 1 200 euros. Il n'y a pas de dossier séparé : on y est inscrit avec la bourse Inspiring the Outstanding.",
+   "texte_en": "Three awards of €10,750 a year, with tuition reduced to about €1,200. There is no separate file: you are entered together with the Inspiring the Outstanding scholarship.",
+   "lien": "https://www.kuleuven.be/scholarships/year/2027-2028/master-mind-scholarship",
+   "periode_fr": "Jusqu'au 15 janvier 2027, 23 h 59",
+   "periode_en": "Until 15 January 2027, 11:59 pm",
+   "domaines": [
+    "*"
+   ],
+   "financement": "p",
+   "pays_eligibles": [],
+   "date_limite": "2027-01-15",
+   "lien_date_limite": "https://www.kuleuven.be/scholarships/year/2027-2028/inspiring-the-outstanding-scholarship",
+   "cloturee": false,
+   "mois_ouverture": 10,
+   "mois_cloture": 1
+  },
+  {
+   "nom": "Science@Leuven, masters de la Faculté des sciences",
+   "nom_en": "Science@Leuven Scholarships, Faculty of Science master's",
+   "logo": "",
+   "destination_fr": "Belgique",
+   "destination_en": "Belgium",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Étudiants internationaux candidats à un master de sciences de la KU Leuven",
+   "public_en": "International students applying to a science master's at KU Leuven",
+   "texte_fr": "La Faculté des sciences et ses anciens étudiants financent des boursiers en master. On demande d'abord l'admission au master, puis la bourse, sur une inscription à part. La page officielle affiche encore l'appel précédent, alors vérifiez la date avant de compter dessus.",
+   "texte_en": "The Faculty of Science and its alumni fund master's scholars. You apply for the master's first, then register separately for the scholarship. The official page still shows the previous call, so check the date before relying on it.",
+   "lien": "https://wet.kuleuven.be/english/scienceatleuvenscholarship",
+   "periode_fr": "Clôture annoncée le 15 février 2027, à confirmer sur le site",
+   "periode_en": "Closing announced for 15 February 2027, to be confirmed on the website",
+   "domaines": [
+    "sci"
+   ],
+   "financement": "v",
+   "pays_eligibles": [],
+   "date_limite": "2027-02-15",
+   "lien_date_limite": "https://wet.kuleuven.be/english/scienceatleuvenscholarship",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 2,
+   "date_a_confirmer": true
+  },
+  {
+   "nom": "Bourse Master IN de Wallonie-Bruxelles International",
+   "nom_en": "Master IN scholarship, Wallonia-Brussels International",
+   "logo": "",
+   "destination_fr": "Belgique",
+   "destination_en": "Belgium",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Diplômés d'une université étrangère, avec au moins une licence",
+   "public_en": "Graduates of a foreign university, with at least a bachelor's degree",
+   "texte_fr": "Cette bourse finance un master en Belgique francophone, à Bruxelles ou en Wallonie. Le dossier s'envoie à l'établissement choisi, qui présélectionne les candidats avant le choix final de WBI. Chaque université peut fixer ses propres critères.",
+   "texte_en": "This scholarship funds a master's in French-speaking Belgium, in Brussels or Wallonia. You send the file to your chosen institution, which shortlists candidates before WBI's final choice. Each university may set its own criteria.",
+   "lien": "https://www.studyinbelgium.be/fr/bourse-master-wbi",
+   "periode_fr": "Clôture annoncée le 31 mars 2027, à confirmer auprès de l'université choisie",
+   "periode_en": "Closing announced for 31 March 2027, to be confirmed with your chosen university",
+   "domaines": [
+    "*"
+   ],
+   "financement": "p",
+   "pays_eligibles": [],
+   "date_limite": "2027-03-31",
+   "lien_date_limite": "https://uclouvain.be/fr/bourse-wbi-master-in",
+   "cloturee": false,
+   "mois_ouverture": 12,
+   "mois_cloture": 3,
+   "date_a_confirmer": true
+  },
+  {
+   "nom": "Aide financière du Geneva Graduate Institute, master et doctorat",
+   "nom_en": "Geneva Graduate Institute financial aid, master's and PhD",
+   "logo": "",
+   "destination_fr": "Suisse",
+   "destination_en": "Switzerland",
+   "niveaux": [
+    "Master",
+    "Doctorat"
+   ],
+   "public_fr": "Étudiants de toutes nationalités en relations internationales, développement, économie, droit ou histoire",
+   "public_en": "Students of any nationality in international relations, development, economics, law or history",
+   "texte_fr": "L'institut accorde des bourses partielles ou complètes en master, et un financement aux doctorants admis. En master, l'aide se demande seulement à l'appel de janvier, dans le même formulaire que l'admission. Prévoyez 100 francs suisses de frais de dossier.",
+   "texte_en": "The institute grants partial or full master's scholarships, and funding for admitted PhD students. For a master's, aid can only be requested in the January round, on the same form as admission. Plan for a CHF 100 application fee.",
+   "lien": "https://www.graduateinstitute.ch/admissions",
+   "periode_fr": "Jusqu'au 14 janvier 2027 (heure de Genève)",
+   "periode_en": "Until 14 January 2027 (Geneva time)",
+   "domaines": [
+    "dev",
+    "eco"
+   ],
+   "financement": "v",
+   "pays_eligibles": [],
+   "date_limite": "2027-01-14",
+   "lien_date_limite": "https://www.graduateinstitute.ch/admissions",
+   "cloturee": false,
+   "mois_ouverture": 10,
+   "mois_cloture": 1
+  },
+  {
+   "nom": "Bourses d'entrée de l'Université de la Colombie-Britannique (IMES et OIS)",
+   "nom_en": "University of British Columbia entrance awards (IMES and OIS)",
+   "logo": "",
+   "destination_fr": "Canada",
+   "destination_en": "Canada",
+   "niveaux": [
+    "Licence"
+   ],
+   "public_fr": "Excellents lycéens étrangers qui demandent une première année de licence",
+   "public_en": "Outstanding international school leavers applying to start a bachelor's",
+   "texte_fr": "Il n'y a pas de dossier de bourse à remplir : toute demande d'admission envoyée à temps est étudiée d'office. L'une des bourses peut être renouvelée chaque année, l'autre est versée une seule fois. Elles ne couvrent pas tous les frais.",
+   "texte_en": "There is no scholarship form to fill in: every admission application sent on time is considered automatically. One award can be renewed each year, the other is paid once. They do not cover all costs.",
+   "lien": "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/",
+   "periode_fr": "Jusqu'au 15 janvier 2027, avec la demande d'admission",
+   "periode_en": "Until 15 January 2027, with the admission application",
+   "domaines": [
+    "*"
+   ],
+   "financement": "p",
+   "pays_eligibles": [],
+   "date_limite": "2027-01-15",
+   "lien_date_limite": "https://you.ubc.ca/financial-planning/scholarships-awards-international-students/",
+   "cloturee": false,
+   "mois_ouverture": 10,
+   "mois_cloture": 1
+  },
+  {
+   "nom": "Bourse internationale de master, Université américaine du Caire",
+   "nom_en": "International Graduate Fellowship, American University in Cairo",
+   "logo": "",
+   "destination_fr": "Égypte",
+   "destination_en": "Egypt",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Étudiants internationaux admis dans un master de l'université, qui ont besoin d'une aide",
+   "public_en": "International students admitted to a master's at the university who need financial help",
+   "texte_fr": "La bourse prend en charge les frais de scolarité, une allocation, l'assurance santé et le logement. En échange, le boursier aide l'université 12 heures par semaine. L'admission se demande au moins deux semaines avant la bourse. Si c'est trop court, un second appel ferme le 6 mai 2027.",
+   "texte_en": "The fellowship covers tuition, a stipend, health insurance and housing. In return, fellows work 12 hours a week for the university. Admission must be requested at least two weeks before the fellowship. If that is too short, a second round closes on 6 May 2027.",
+   "lien": "https://www.aucegypt.edu/admissions/fellowships/listings/international-graduate",
+   "periode_fr": "Premier appel jusqu'au 17 janvier 2027, second appel jusqu'au 6 mai 2027",
+   "periode_en": "First round until 17 January 2027, second round until 6 May 2027",
+   "domaines": [
+    "*"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "2027-01-17",
+   "lien_date_limite": "https://www.aucegypt.edu/admissions/fellowships/deadlines",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 1
+  },
+  {
+   "nom": "Bourse de master pour réfugiés, Université américaine du Caire",
+   "nom_en": "Refugee Fellowship, American University in Cairo",
+   "logo": "",
+   "destination_fr": "Égypte",
+   "destination_en": "Egypt",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Réfugiés qui demandent un master à l'Université américaine du Caire",
+   "public_en": "Refugees applying to a master's at the American University in Cairo",
+   "texte_fr": "Une bourse réservée aux réfugiés, pour un master à temps plein. La demande d'admission doit partir au moins deux semaines avant la date de la bourse. Un second appel ferme le 6 mai 2027. Les documents de statut demandés sont indiqués sur la page officielle.",
+   "texte_en": "A fellowship reserved for refugees, for a full-time master's. The admission application must be sent at least two weeks before the fellowship deadline. A second round closes on 6 May 2027. The status documents required are listed on the official page.",
+   "lien": "https://www.aucegypt.edu/admissions/fellowships/listings/refugees",
+   "periode_fr": "Premier appel jusqu'au 17 janvier 2027, second appel jusqu'au 6 mai 2027",
+   "periode_en": "First round until 17 January 2027, second round until 6 May 2027",
+   "domaines": [
+    "*"
+   ],
+   "financement": "v",
+   "pays_eligibles": [],
+   "date_limite": "2027-01-17",
+   "lien_date_limite": "https://www.aucegypt.edu/admissions/fellowships/deadlines",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 1
+  },
+  {
+   "nom": "Bourses de l'île Maurice pour l'Afrique (Mauritius-Africa Scholarship Scheme)",
+   "nom_en": "Mauritius-Africa Scholarship Scheme",
+   "logo": "",
+   "destination_fr": "Maurice",
+   "destination_en": "Mauritius",
+   "niveaux": [
+    "Licence",
+    "Master",
+    "Doctorat"
+   ],
+   "public_fr": "Citoyens de pays africains, de 18 à 26 ans pour la licence et de moins de 40 ans après",
+   "public_en": "Citizens of African countries, aged 18 to 26 for undergraduate study and under 40 for postgraduate",
+   "texte_fr": "Maurice finance des études dans ses établissements publics : frais, allocation mensuelle et billet d'avion. On ne postule pas directement. Le dossier passe par le ministère des bourses de votre pays, qui fixe sa propre date, plus tôt que celle de Maurice. Renseignez-vous dès maintenant.",
+   "texte_en": "Mauritius funds study at its public institutions: fees, monthly allowance and airfare. You cannot apply directly. Your file goes through your country's scholarship ministry, which sets its own date, earlier than the Mauritian one. Ask now.",
+   "lien": "https://education.govmu.org/",
+   "periode_fr": "Dossiers transmis par les pays jusqu'à fin mars 2027, date nationale plus tôt",
+   "periode_en": "Files sent by countries until the end of March 2027, national date earlier",
+   "domaines": [
+    "*"
+   ],
+   "financement": "c",
+   "pays_eligibles": [
+    "AO",
+    "BF",
+    "BI",
+    "BJ",
+    "BW",
+    "CD",
+    "CF",
+    "CG",
+    "CI",
+    "CM",
+    "CV",
+    "DJ",
+    "DZ",
+    "EG",
+    "ER",
+    "ET",
+    "GA",
+    "GH",
+    "GM",
+    "GN",
+    "GQ",
+    "GW",
+    "KE",
+    "KM",
+    "LR",
+    "LS",
+    "LY",
+    "MA",
+    "MG",
+    "ML",
+    "MR",
+    "MW",
+    "MZ",
+    "NA",
+    "NE",
+    "NG",
+    "RW",
+    "SC",
+    "SD",
+    "SL",
+    "SN",
+    "SO",
+    "SS",
+    "ST",
+    "SZ",
+    "TD",
+    "TG",
+    "TN",
+    "TZ",
+    "UG",
+    "ZA",
+    "ZM",
+    "ZW"
+   ],
+   "date_limite": "",
+   "lien_date_limite": "https://education.govmu.org/",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 3
+  },
+  {
+   "nom": "Bourse complète de Qatar University, master et doctorat",
+   "nom_en": "Qatar University full scholarship, master's and PhD",
+   "logo": "",
+   "destination_fr": "Qatar",
+   "destination_en": "Qatar",
+   "niveaux": [
+    "Master",
+    "Doctorat"
+   ],
+   "public_fr": "Étudiants internationaux qui demandent un master ou un doctorat à Qatar University",
+   "public_en": "International students applying for a master's or PhD at Qatar University",
+   "texte_fr": "L'université supprime les frais et ajoute une allocation, le logement, le billet d'avion et les soins. En master, elle annonce 6 000 riyals, plus 4 000 riyals de logement par mois.",
+   "texte_en": "The university waives fees and adds an allowance, housing, airfare and healthcare. For a master's, it announces QAR 6,000, plus QAR 4,000 a month for housing.",
+   "lien": "https://www.qu.edu.qa/en-us/newsroom/newsdetails/33938",
+   "periode_fr": "Jusqu'au 28 février 2027",
+   "periode_en": "Until 28 February 2027",
+   "domaines": [
+    "*"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "2027-02-28",
+   "lien_date_limite": "https://www.qu.edu.qa/en-us/newsroom/newsdetails/33938",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 2
+  },
+  {
+   "nom": "Bourses de l'USTC en Chine, master et doctorat (dont CAS-ANSO)",
+   "nom_en": "USTC scholarships in China, master's and PhD (including CAS-ANSO)",
+   "logo": "",
+   "destination_fr": "Chine",
+   "destination_en": "China",
+   "niveaux": [
+    "Master",
+    "Doctorat"
+   ],
+   "public_fr": "Étudiants non chinois candidats à l'Université des sciences et technologies de Chine",
+   "public_en": "Non-Chinese students applying to the University of Science and Technology of China",
+   "texte_fr": "Selon le niveau obtenu, la bourse paie seulement les frais de scolarité ou ajoute le logement, l'assurance et une allocation, annoncée à 3 000 yuans par mois en master avec CAS-ANSO. Ne demandez pas CAS-ANSO à la fois à l'USTC et à l'UCAS : le dossier serait écarté.",
+   "texte_en": "Depending on the level awarded, the scholarship pays tuition only or adds housing, insurance and an allowance, announced at 3,000 yuan a month for a CAS-ANSO master's. Do not request CAS-ANSO at both USTC and UCAS: your file would be rejected.",
+   "lien": "https://ic.ustc.edu.cn/en/v7info.php?Nav_x=15",
+   "periode_fr": "Clôture annoncée le 28 février 2027, à confirmer sur le site",
+   "periode_en": "Closing announced for 28 February 2027, to be confirmed on the website",
+   "domaines": [
+    "sci"
+   ],
+   "financement": "v",
+   "pays_eligibles": [],
+   "date_limite": "2027-02-28",
+   "lien_date_limite": "https://ic.ustc.edu.cn/en/v7info.php?Nav_x=15",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 2,
+   "date_a_confirmer": true
+  },
+  {
+   "nom": "International Scientia Coursework Scholarship, UNSW Sydney",
+   "nom_en": "International Scientia Coursework Scholarship, UNSW Sydney",
+   "logo": "",
+   "destination_fr": "Australie",
+   "destination_en": "Australia",
+   "niveaux": [
+    "Licence",
+    "Master"
+   ],
+   "public_fr": "Étudiants internationaux qui ont une offre d'admission à l'UNSW pour mai 2027",
+   "public_en": "International students holding a UNSW admission offer for May 2027",
+   "texte_fr": "La bourse couvre tous les frais de scolarité, ou 20 000 dollars australiens par an. Elle ne paie pas la vie sur place. Il faut avoir l'offre d'admission avant la date limite, puis remplir la demande en ligne. Les cours en ligne et le campus de Canberra sont exclus.",
+   "texte_en": "The scholarship covers full tuition, or AUD 20,000 a year. It does not pay living costs. You need the admission offer before the deadline, then complete the online application. Online programmes and the Canberra campus are excluded.",
+   "lien": "https://www.scholarships.unsw.edu.au/",
+   "periode_fr": "Du 1er décembre 2026 au 26 février 2027, 23 h 59 (heure de Sydney)",
+   "periode_en": "From 1 December 2026 to 26 February 2027, 11:59 pm (Sydney time)",
+   "domaines": [
+    "*"
+   ],
+   "financement": "p",
+   "pays_eligibles": [],
+   "date_limite": "2027-02-26",
+   "lien_date_limite": "https://www.scholarships.unsw.edu.au/",
+   "cloturee": false,
+   "mois_ouverture": 12,
+   "mois_cloture": 2
   }
  ]
 }

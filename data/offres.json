@@ -3318,6 +3318,54 @@
    "source": "officielle",
    "verifie_le": "2026-12-29",
    "ajoute_le": "2026-12-29"
+  },
+  {
+   "type": "stage",
+   "pays": [],
+   "langue_travail": "en",
+   "source": "officielle",
+   "verifie_le": "2027-01-01",
+   "ajoute_le": "2027-01-01",
+   "nom_fr": "Stage d'été 2027 au CERN, Genève",
+   "nom_en": "CERN Summer Student Programme 2027, Geneva",
+   "organisme": "CERN",
+   "conditions_fr": "Pour les étudiants de licence ou de master en physique, ingénierie, informatique ou mathématiques, avec au moins six semestres d'études et toujours inscrits à plein temps cet été. Les pays non membres du CERN peuvent postuler. Durée de 8 à 13 semaines, 94 francs suisses par jour, assurance santé comprise et aide pour trouver un logement. Il faut un CV, une lettre de recommandation, les relevés de notes et un certificat de scolarité.",
+   "conditions_en": "For bachelor's or master's students in physics, engineering, computer science or mathematics, with at least six semesters completed and still enrolled full-time this summer. Nationals of non-member states can apply. It lasts 8 to 13 weeks and pays 94 Swiss francs a day, with health insurance included and help finding housing. You need a CV, a recommendation letter, transcripts and proof of enrolment.",
+   "date_limite": "2027-01-21",
+   "en_continu": false,
+   "lien": "https://careers.cern/programmes/summer-studentship/"
+  },
+  {
+   "type": "stage",
+   "pays": [],
+   "langue_travail": "en",
+   "source": "officielle",
+   "verifie_le": "2027-01-01",
+   "ajoute_le": "2027-01-01",
+   "nom_fr": "Stage d'été 2027 CERN openlab en informatique, Genève",
+   "nom_en": "CERN openlab Summer Student Programme 2027 in computing, Geneva",
+   "organisme": "CERN openlab",
+   "conditions_fr": "Pour les étudiants de licence ou de master en informatique, mathématiques, ingénierie ou physique, à l'aise en programmation. Les doctorants ne sont pas admis. Le stage commence le 21 juin 2027 et donne une indemnité pour chaque jour passé à Genève. La candidature se fait sur le site de recrutement du CERN, jusqu'à 23 h 59 (heure de Genève).",
+   "conditions_en": "For bachelor's or master's students in computer science, mathematics, engineering or physics who are comfortable with programming. PhD students are not eligible. The internship starts on 21 June 2027 and pays an allowance for each day in Geneva. Apply on CERN's recruitment site, until 11:59 pm (Geneva time).",
+   "date_limite": "2027-01-21",
+   "en_continu": false,
+   "lien": "https://careers.cern/jobs/cern-openlab-summer-student-programme-2027/"
+  },
+  {
+   "type": "stage",
+   "pays": [],
+   "langue_travail": "en",
+   "source": "officielle",
+   "verifie_le": "2027-01-01",
+   "ajoute_le": "2027-01-01",
+   "nom_fr": "Stage de recherche à KAUST, Arabie saoudite (VSRP)",
+   "nom_en": "Research internship at KAUST, Saudi Arabia (VSRP)",
+   "organisme": "KAUST",
+   "conditions_fr": "Pour les étudiants en troisième ou quatrième année de licence, ou en master, en sciences, technologie, ingénierie ou mathématiques. Le stage dure de 3 à 6 mois dans un laboratoire. L'université verse 1 000 dollars par mois et prend en charge la chambre et le billet d'avion aller-retour. On postule toute l'année, sur un projet choisi dans la liste.",
+   "conditions_en": "For third- or fourth-year bachelor's students, or master's students, in science, technology, engineering or mathematics. The internship lasts 3 to 6 months in a laboratory. The university pays 1,000 dollars a month and covers the room and return airfare. You can apply all year round, for a project chosen from the list.",
+   "date_limite": "",
+   "en_continu": true,
+   "lien": "https://admissions.kaust.edu.sa/study/internships"
   }
  ]
 }
