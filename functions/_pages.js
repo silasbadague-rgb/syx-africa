@@ -310,7 +310,7 @@ const EXEMPLES_METIERS = {inge: ['ingénieur, technicien, chef de projet, respon
 const FIABILITE = {v: ['Vérifié 2026-2027', 'Checked 2026-27', 'ok'], s: ['Source secondaire', 'Secondary source', ''], a: ['À vérifier', 'To be checked', 'vx']};
 /* « Non publié », « à vérifier » : on n'affiche pas la ligne (même règle que nonPub dans index.html) */
 const nonPub = v => !v || /^\s*(non publiée?s?|à vérifier|à confirmer|not published|to be checked|to be confirmed)[^.]{0,70}\.?\s*$/i.test(v);
-const SITES_MINISTERES = /(^|\.)(minesup\.gov\.cm|mesrsfp\.gouv\.td|dg-enseignementsup\.ml)$/, SITES_RELAIS = /(^|\.)(alwihdainfo\.com|flashtchad\.com|lesdepechesdutchad\.com|hamama-media\.com|tchadinfos\.com|enseignementsuptchad\.net|unirank\.org|infospratiques\.cm|seneweb\.com|are\.mr|gabonreview\.com|gabonmediatime\.com)$/;
+const SITES_MINISTERES = /(^|\.)(minesup\.gov\.cm|enseignementsuptchad\.net|mindef\.gov\.cm|mesrsfp\.gouv\.td|dg-enseignementsup\.ml)$/, SITES_RELAIS = /(^|\.)(alwihdainfo\.com|flashtchad\.com|lesdepechesdutchad\.com|hamama-media\.com|tchadinfos\.com|enseignementsuptchad\.net|unirank\.org|infospratiques\.cm|seneweb\.com|are\.mr|gabonreview\.com|gabonmediatime\.com)$/;
 const hote = u => { try { return new URL(u).hostname; } catch (e) { return ''; } };
 const drapeau = c => PAYS[c] && c !== 'XX' ? `<img class="dr" src="/img/drapeaux/${c.toLowerCase()}.svg" alt="" width="22" height="16" loading="lazy">` : '';
 const regionEn = v => v.replace(/Région (?:du |de la |de l'|des )([^(]+) \(chef-lieu ([^)]+)\)/g, '$1 region (main town $2)');
