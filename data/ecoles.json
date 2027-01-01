@@ -926,6 +926,11 @@
      "texte_fr": "Avis officiel de l'ONECS, publié par l'ENASTIC (30 juillet 2026)",
      "texte_en": "Avis officiel de l'ONECS, publié par l'ENASTIC (30 juillet 2026)",
      "lien": "https://www.enastic.td/?p=12567"
+    },
+    {
+     "texte_fr": "Tchad Éducation, anciennes épreuves",
+     "texte_en": "Tchad Éducation, anciennes épreuves",
+     "lien": "https://tchadeducation.com/ecole-nationale-superieure-des-technologies-de-linformation-et-de-la-communication-de-ndjamena-enastic-ndjamena/"
     }
    ],
    "date_repere": "2026-08-24",
@@ -6618,8 +6623,8 @@
       [
        "Épreuves",
        "Exams",
-       "Les mêmes cinq matières. Selon Orni Preparation, le dessin y pèse le plus lourd (coefficient 3). Vérifiez sur la fiche de la filière.",
-       "The same five subjects. According to Orni Preparation, drawing counts most (weight 3). Check the programme sheet."
+       "Les mêmes cinq matières. Le dessin y pèse le plus lourd (coefficient 3, à confirmer). Vérifiez sur la fiche de la filière.",
+       "The same five subjects. Drawing counts most (weight 3, to be confirmed). Check the programme sheet."
       ]
      ]
     }
