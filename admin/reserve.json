@@ -8,7 +8,7 @@
   "lieu": "Gabon (à confirmer)",
   "date": "2027-01-06",
   "lien": "https://vacancy.asecna.aero/?page=liste_des_avps",
-  "raison": "Annonce complète pas encore relue.",
+  "raison": "L'avis officiel est une image : à lire sur votre téléphone avant de publier.",
   "trouve_le": "2027-01-01"
  },
  {
@@ -22,21 +22,7 @@
   "lieu": "RDC",
   "date": "2027-01-07",
   "lien": "https://reliefweb.int/job/4243483/coordinateur-de-projet-ebola-hf",
-  "raison": "Annonce complète pas encore relue.",
-  "trouve_le": "2027-01-01"
- },
- {
-  "id": "8d597aa33451",
-  "genre": "emploi",
-  "titre": "Chargé de programme (poste national)",
-  "organisation": "Appel de Genève",
-  "pays": [
-   "CD"
-  ],
-  "lieu": "RDC",
-  "date": "2027-01-08",
-  "lien": "https://reliefweb.int/job/4241929/programme-officer-drc-national",
-  "raison": "Annonce complète pas encore relue.",
+  "raison": "Presque le même poste que le coordinateur d'urgence ALIMA à Bunia, déjà publié.",
   "trouve_le": "2027-01-01"
  },
  {
@@ -54,48 +40,6 @@
   "trouve_le": "2027-01-01"
  },
  {
-  "id": "fe8552a0c1f9",
-  "genre": "emploi",
-  "titre": "Épidémiologiste régional (Abidjan)",
-  "organisation": "MSF Belgique",
-  "pays": [
-   "CI"
-  ],
-  "lieu": "Côte d'Ivoire",
-  "date": "2027-01-08",
-  "lien": "https://reliefweb.int/job/4243465/regional-epidemiologist-fmx-abidjan-msf-belgium",
-  "raison": "Annonce complète pas encore relue.",
-  "trouve_le": "2027-01-01"
- },
- {
-  "id": "ee8d207e82e9",
-  "genre": "emploi",
-  "titre": "Chargé de programme, santé communautaire",
-  "organisation": "SEED Madagascar",
-  "pays": [
-   "MG"
-  ],
-  "lieu": "Madagascar",
-  "date": "2027-01-08",
-  "lien": "https://reliefweb.int/job/4242779/programme-officer-community-health",
-  "raison": "Annonce complète pas encore relue.",
-  "trouve_le": "2027-01-01"
- },
- {
-  "id": "b680bb1fda6f",
-  "genre": "emploi",
-  "titre": "Responsable de programme, santé communautaire",
-  "organisation": "SEED Madagascar",
-  "pays": [
-   "MG"
-  ],
-  "lieu": "Madagascar",
-  "date": "2027-01-08",
-  "lien": "https://reliefweb.int/job/4242778/programme-manager-community-health",
-  "raison": "Annonce complète pas encore relue.",
-  "trouve_le": "2027-01-01"
- },
- {
   "id": "20828702811c",
   "genre": "emploi",
   "titre": "Directeur des programmes",
@@ -110,118 +54,6 @@
   "trouve_le": "2027-01-01"
  },
  {
-  "id": "a548e211a6dc",
-  "genre": "emploi",
-  "titre": "Chef de projet eau et assainissement (Nyala)",
-  "organisation": "Conseil norvégien pour les réfugiés",
-  "pays": [
-   "SD"
-  ],
-  "lieu": "Soudan",
-  "date": "2027-01-09",
-  "lien": "https://reliefweb.int/job/4244663/wash-project-manager-sudan-nyala",
-  "raison": "Annonce complète pas encore relue.",
-  "trouve_le": "2027-01-01"
- },
- {
-  "id": "20a7daf58616",
-  "genre": "emploi",
-  "titre": "Chef de projet protection (nationaux)",
-  "organisation": "Conseil norvégien pour les réfugiés",
-  "pays": [
-   "SD"
-  ],
-  "lieu": "Soudan",
-  "date": "2027-01-09",
-  "lien": "https://reliefweb.int/job/4244548/protection-project-manager-sudan-nyala-open-nationals-only",
-  "raison": "Annonce complète pas encore relue.",
-  "trouve_le": "2027-01-01"
- },
- {
-  "id": "308603aac0b5",
-  "genre": "emploi",
-  "titre": "Responsable d'activité, violences sexuelles (Tchad et 2 autres pays)",
-  "organisation": "MSF Suisse",
-  "pays": [
-   "TD"
-  ],
-  "lieu": "Tchad",
-  "date": "2027-01-10",
-  "lien": "https://reliefweb.int/job/4242644/sexual-violence-program-activity-manager",
-  "raison": "Annonce complète pas encore relue.",
-  "trouve_le": "2027-01-01"
- },
- {
-  "id": "fb97d804e7c5",
-  "genre": "emploi",
-  "titre": "Responsable du développement et des subventions",
-  "organisation": "Welthungerhilfe",
-  "pays": [
-   "CD"
-  ],
-  "lieu": "RDC",
-  "date": "2027-01-10",
-  "lien": "https://reliefweb.int/job/4244195/business-developer-and-grants-manager",
-  "raison": "Annonce complète pas encore relue.",
-  "trouve_le": "2027-01-01"
- },
- {
-  "id": "c9a1a43d570b",
-  "genre": "emploi",
-  "titre": "Spécialiste principal RH et genre",
-  "organisation": "One Acre Fund",
-  "pays": [
-   "CD"
-  ],
-  "lieu": "RDC",
-  "date": "2027-01-10",
-  "lien": "https://reliefweb.int/job/4233639/drc-people-gender-senior-specialist-fixed-term",
-  "raison": "Annonce complète pas encore relue.",
-  "trouve_le": "2027-01-01"
- },
- {
-  "id": "cb60b917d711",
-  "genre": "emploi",
-  "titre": "Coordinateur d'urgence (Ituri)",
-  "organisation": "ALIMA",
-  "pays": [
-   "CD"
-  ],
-  "lieu": "RDC",
-  "date": "2027-01-10",
-  "lien": "https://reliefweb.int/job/4241781/coordinateurrice-urgence-ituri-hf",
-  "raison": "Annonce complète pas encore relue.",
-  "trouve_le": "2027-01-01"
- },
- {
-  "id": "0e36560c75a0",
-  "genre": "emploi",
-  "titre": "Responsable de programme pays",
-  "organisation": "Médecins du Monde Belgique",
-  "pays": [
-   "ML"
-  ],
-  "lieu": "Mali",
-  "date": "2027-01-10",
-  "lien": "https://reliefweb.int/job/4244278/country-program-manager-mali-fhx",
-  "raison": "Annonce complète pas encore relue.",
-  "trouve_le": "2027-01-01"
- },
- {
-  "id": "156ae7f1e9a2",
-  "genre": "emploi",
-  "titre": "Responsable de la réponse locale",
-  "organisation": "Diakonie Katastrophenhilfe",
-  "pays": [
-   "SN"
-  ],
-  "lieu": "Sénégal",
-  "date": "2027-01-10",
-  "lien": "https://reliefweb.int/job/4243510/global-facility-locally-led-response-manager",
-  "raison": "Annonce complète pas encore relue.",
-  "trouve_le": "2027-01-01"
- },
- {
   "id": "85efee0d873f",
   "genre": "emploi",
   "titre": "Directeur du développement et de la qualité des programmes",
@@ -233,20 +65,6 @@
   "date": "2027-01-10",
   "lien": "https://reliefweb.int/job/4242920/program-development-and-quality-assurance-director",
   "raison": "Poste de direction, peu utile à nos membres.",
-  "trouve_le": "2027-01-01"
- },
- {
-  "id": "00509b471f7f",
-  "genre": "emploi",
-  "titre": "Responsable approvisionnement",
-  "organisation": "World Vision",
-  "pays": [
-   "SD"
-  ],
-  "lieu": "Soudan",
-  "date": "2027-01-10",
-  "lien": "https://reliefweb.int/job/4244256/supply-chain-emergency-procurement-manager",
-  "raison": "Annonce complète pas encore relue.",
   "trouve_le": "2027-01-01"
  },
  {
@@ -288,7 +106,7 @@
   "lieu": "Bénin",
   "date": "2027-01-11",
   "lien": "https://reliefweb.int/job/4243897/senior-programme-lead-conflict-sensitive-conservation-and-green-economy",
-  "raison": "Annonce complète pas encore relue.",
+  "raison": "L'annonce ne dit pas l'expérience demandée : lire la fiche complète chez Saferworld.",
   "trouve_le": "2027-01-01"
  },
  {
@@ -302,7 +120,7 @@
   "lieu": "Côte d'Ivoire",
   "date": "2027-01-11",
   "lien": "https://reliefweb.int/job/4244236/supply-coordinator-e-pool",
-  "raison": "Annonce complète pas encore relue.",
+  "raison": "Réservé à ceux qui ont déjà 18 mois de terrain avec MSF.",
   "trouve_le": "2027-01-01"
  },
  {
@@ -316,7 +134,7 @@
   "lieu": "Côte d'Ivoire",
   "date": "2027-01-11",
   "lien": "https://reliefweb.int/job/4244234/project-pharmacy-manager",
-  "raison": "Annonce complète pas encore relue.",
+  "raison": "Il faut déjà un an comme pharmacien chez MSF.",
   "trouve_le": "2027-01-01"
  },
  {
@@ -330,21 +148,7 @@
   "lieu": "Côte d'Ivoire",
   "date": "2027-01-11",
   "lien": "https://reliefweb.int/job/4244228/mental-health-activity-manager-epool",
-  "raison": "Annonce complète pas encore relue.",
-  "trouve_le": "2027-01-01"
- },
- {
-  "id": "6ab3388b2da6",
-  "genre": "emploi",
-  "titre": "Responsable administration, projet Liptako",
-  "organisation": "ALIMA",
-  "pays": [
-   "BF"
-  ],
-  "lieu": "Burkina Faso",
-  "date": "2027-01-12",
-  "lien": "https://reliefweb.int/job/4244032/responsable-administration-projet-liptako-burkina-faso-hf",
-  "raison": "Annonce complète pas encore relue.",
+  "raison": "Réservé à ceux qui ont déjà deux ans avec MSF.",
   "trouve_le": "2027-01-01"
  },
  {
@@ -494,7 +298,7 @@
   "lieu": "Plusieurs pays",
   "date": "2027-01-16",
   "lien": "https://vacancy.asecna.aero/?page=liste_des_avps",
-  "raison": "Annonce complète pas encore relue.",
+  "raison": "L'avis officiel est une image : à lire sur votre téléphone avant de publier.",
   "trouve_le": "2027-01-01"
  },
  {
@@ -1336,7 +1140,7 @@
   "lieu": "En ligne",
   "date": "",
   "lien": "https://learning.sap.com/students",
-  "raison": "Trouvée le 1er janvier. À ouvrir avec une adresse d'université pour confirmer.",
+  "raison": "Vérifié : il faut être inscrit dans une université. Gratuit un an, renouvelable. Prêt à publier si vous dites oui.",
   "trouve_le": "2027-01-01"
  },
  {
@@ -1348,7 +1152,7 @@
   "lieu": "En ligne",
   "date": "",
   "lien": "https://training.linuxfoundation.org/about/scholarships/",
-  "raison": "Trouvée le 1er janvier. Dates de l'appel 2027 à confirmer.",
+  "raison": "Les candidatures 2027 ouvrent en avril.",
   "trouve_le": "2027-01-01"
  },
  {
@@ -1557,6 +1361,508 @@
   "date": "2027-01-07",
   "lien": "https://reliefweb.int/job/4241844/adjointe-directeurtrice-programmes-madagascar",
   "raison": "Annonce complète pas encore relue.",
+  "trouve_le": "2027-01-01"
+ },
+ {
+  "id": "67b2ec509354",
+  "genre": "emploi",
+  "titre": "Auditeur de terrain (Nord, Adamaoua ou Extrême-Nord)",
+  "organisation": "Wave",
+  "pays": [
+   "CM"
+  ],
+  "lieu": "Cameroun",
+  "date": "",
+  "lien": "https://www.wave.com/en/careers/job/6200357004/",
+  "raison": "Vérifié : six mois, deux ans d'expérience en finance ou comptabilité, français et bon anglais. Sans date limite. Prêt à publier.",
+  "trouve_le": "2027-01-01"
+ },
+ {
+  "id": "21ebfb1616f7",
+  "genre": "emploi",
+  "titre": "Conseiller clientèle à Douala",
+  "organisation": "Wave",
+  "pays": [
+   "CM"
+  ],
+  "lieu": "Cameroun",
+  "date": "",
+  "lien": "https://www.wave.com/en/careers/job/6248401004/",
+  "raison": "Vérifié : six mois, trois ans d'expérience, français, anglais et fulfuldé. Sans date limite. Prêt à publier.",
+  "trouve_le": "2027-01-01"
+ },
+ {
+  "id": "fe9a20d27be2",
+  "genre": "emploi",
+  "titre": "Agent de terrain, Kinshasa, Bandundu et Kongo Central",
+  "organisation": "Wave",
+  "pays": [
+   "CD"
+  ],
+  "lieu": "RDC",
+  "date": "",
+  "lien": "https://www.wave.com/en/careers/job/6252428004/",
+  "raison": "Vérifié : deux à trois ans de vente ou de terrain, français et anglais. Sans date limite. Prêt à publier.",
+  "trouve_le": "2027-01-01"
+ },
+ {
+  "id": "8c35bafb7f4e",
+  "genre": "emploi",
+  "titre": "Agent de terrain à Labé, Kindia ou Kissidougou",
+  "organisation": "Wave",
+  "pays": [
+   "GN"
+  ],
+  "lieu": "Guinée",
+  "date": "",
+  "lien": "https://www.wave.com/en/careers/job/6275295004/",
+  "raison": "Vérifié : six mois, licence en banque ou finance, un an d'expérience. Sans date limite. Prêt à publier.",
+  "trouve_le": "2027-01-01"
+ },
+ {
+  "id": "cc975934f027",
+  "genre": "emploi",
+  "titre": "Coordinateur marketing digital à Niamey",
+  "organisation": "Wave",
+  "pays": [
+   "NE"
+  ],
+  "lieu": "Niger",
+  "date": "",
+  "lien": "https://www.wave.com/en/careers/job/6297798004/",
+  "raison": "Vérifié : poste permanent, licence ou master, cinq ans d'expérience. Sans date limite. Prêt à publier.",
+  "trouve_le": "2027-01-01"
+ },
+ {
+  "id": "4da0956eb6a7",
+  "genre": "emploi",
+  "titre": "Recruteur",
+  "organisation": "Wave",
+  "pays": [
+   "CM"
+  ],
+  "lieu": "Cameroun",
+  "date": "",
+  "lien": "https://www.wave.com/en/careers/job/6291137004/",
+  "raison": "Poste privé, sans date limite. Annonce complète pas encore relue.",
+  "trouve_le": "2027-01-01"
+ },
+ {
+  "id": "4a7cfe27466b",
+  "genre": "emploi",
+  "titre": "Responsable d'équipe, service client",
+  "organisation": "Wave",
+  "pays": [
+   "CM"
+  ],
+  "lieu": "Cameroun",
+  "date": "",
+  "lien": "https://www.wave.com/en/careers/job/6309383004/",
+  "raison": "Poste privé, sans date limite. Annonce complète pas encore relue.",
+  "trouve_le": "2027-01-01"
+ },
+ {
+  "id": "b5cb8b57baf5",
+  "genre": "emploi",
+  "titre": "Responsable de zone, réseau d'agents",
+  "organisation": "Wave",
+  "pays": [
+   "CM"
+  ],
+  "lieu": "Cameroun",
+  "date": "",
+  "lien": "https://www.wave.com/en/careers/job/6292926004/",
+  "raison": "Poste privé, sans date limite. Annonce complète pas encore relue.",
+  "trouve_le": "2027-01-01"
+ },
+ {
+  "id": "140071f78553",
+  "genre": "emploi",
+  "titre": "Responsable régional, croissance",
+  "organisation": "Wave",
+  "pays": [
+   "CM"
+  ],
+  "lieu": "Cameroun",
+  "date": "",
+  "lien": "https://www.wave.com/en/careers/job/6279580004/",
+  "raison": "Poste privé, sans date limite. Annonce complète pas encore relue.",
+  "trouve_le": "2027-01-01"
+ },
+ {
+  "id": "98c8597b5568",
+  "genre": "emploi",
+  "titre": "Responsable régional de la formation",
+  "organisation": "Wave",
+  "pays": [
+   "CM"
+  ],
+  "lieu": "Cameroun",
+  "date": "",
+  "lien": "https://www.wave.com/en/careers/job/6291179004/",
+  "raison": "Poste privé, sans date limite. Annonce complète pas encore relue.",
+  "trouve_le": "2027-01-01"
+ },
+ {
+  "id": "4de099a25f41",
+  "genre": "emploi",
+  "titre": "Chargé d'administration RH à Kinshasa",
+  "organisation": "Wave",
+  "pays": [
+   "CD"
+  ],
+  "lieu": "RDC",
+  "date": "",
+  "lien": "https://www.wave.com/en/careers/job/6260996004/",
+  "raison": "Poste privé, sans date limite. Annonce complète pas encore relue.",
+  "trouve_le": "2027-01-01"
+ },
+ {
+  "id": "13eef76ea4bb",
+  "genre": "emploi",
+  "titre": "Assistant de caisse à Kinshasa",
+  "organisation": "Wave",
+  "pays": [
+   "CD"
+  ],
+  "lieu": "RDC",
+  "date": "",
+  "lien": "https://www.wave.com/en/careers/job/6272428004/",
+  "raison": "Poste privé, sans date limite. Annonce complète pas encore relue.",
+  "trouve_le": "2027-01-01"
+ },
+ {
+  "id": "125bf9175585",
+  "genre": "emploi",
+  "titre": "Assistant distribution à Kinshasa",
+  "organisation": "Wave",
+  "pays": [
+   "CD"
+  ],
+  "lieu": "RDC",
+  "date": "",
+  "lien": "https://www.wave.com/en/careers/job/6264858004/",
+  "raison": "Poste privé, sans date limite. Annonce complète pas encore relue.",
+  "trouve_le": "2027-01-01"
+ },
+ {
+  "id": "d8da278454c2",
+  "genre": "emploi",
+  "titre": "Chargé des opérations de caisse à Kinshasa",
+  "organisation": "Wave",
+  "pays": [
+   "CD"
+  ],
+  "lieu": "RDC",
+  "date": "",
+  "lien": "https://www.wave.com/en/careers/job/6272391004/",
+  "raison": "Poste privé, sans date limite. Annonce complète pas encore relue.",
+  "trouve_le": "2027-01-01"
+ },
+ {
+  "id": "3c176eba4ffc",
+  "genre": "emploi",
+  "titre": "Auditeur de terrain à Kinshasa",
+  "organisation": "Wave",
+  "pays": [
+   "CD"
+  ],
+  "lieu": "RDC",
+  "date": "",
+  "lien": "https://www.wave.com/en/careers/job/6271829004/",
+  "raison": "Poste privé, sans date limite. Annonce complète pas encore relue.",
+  "trouve_le": "2027-01-01"
+ },
+ {
+  "id": "5c815a3a1fc4",
+  "genre": "emploi",
+  "titre": "Responsable du risque de fraude à Kinshasa",
+  "organisation": "Wave",
+  "pays": [
+   "CD"
+  ],
+  "lieu": "RDC",
+  "date": "",
+  "lien": "https://www.wave.com/en/careers/job/6281638004/",
+  "raison": "Poste privé, sans date limite. Annonce complète pas encore relue.",
+  "trouve_le": "2027-01-01"
+ },
+ {
+  "id": "6ee46429d7e3",
+  "genre": "emploi",
+  "titre": "Chargé de formation à Abidjan",
+  "organisation": "Wave",
+  "pays": [
+   "CI"
+  ],
+  "lieu": "Côte d'Ivoire",
+  "date": "",
+  "lien": "https://www.wave.com/en/careers/job/6273637004/",
+  "raison": "Poste privé, sans date limite. Annonce complète pas encore relue.",
+  "trouve_le": "2027-01-01"
+ },
+ {
+  "id": "19d33132f919",
+  "genre": "emploi",
+  "titre": "Chargé du contrôle interne à Abidjan",
+  "organisation": "Wave",
+  "pays": [
+   "CI"
+  ],
+  "lieu": "Côte d'Ivoire",
+  "date": "",
+  "lien": "https://www.wave.com/en/careers/job/6222489004/",
+  "raison": "Poste privé, sans date limite. Annonce complète pas encore relue.",
+  "trouve_le": "2027-01-01"
+ },
+ {
+  "id": "67fd520c56c0",
+  "genre": "emploi",
+  "titre": "Recruteur à Abidjan",
+  "organisation": "Wave",
+  "pays": [
+   "CI"
+  ],
+  "lieu": "Côte d'Ivoire",
+  "date": "",
+  "lien": "https://www.wave.com/en/careers/job/6262303004/",
+  "raison": "Poste privé, sans date limite. Annonce complète pas encore relue.",
+  "trouve_le": "2027-01-01"
+ },
+ {
+  "id": "b71e65590c44",
+  "genre": "emploi",
+  "titre": "Responsable d'équipe, service client à Bouaké",
+  "organisation": "Wave",
+  "pays": [
+   "CI"
+  ],
+  "lieu": "Côte d'Ivoire",
+  "date": "",
+  "lien": "https://www.wave.com/en/careers/job/6306884004/",
+  "raison": "Poste privé, sans date limite. Annonce complète pas encore relue.",
+  "trouve_le": "2027-01-01"
+ },
+ {
+  "id": "16e29675dc5a",
+  "genre": "emploi",
+  "titre": "Juriste à Dakar",
+  "organisation": "Wave",
+  "pays": [
+   "SN"
+  ],
+  "lieu": "Sénégal",
+  "date": "",
+  "lien": "https://www.wave.com/en/careers/job/6272379004/",
+  "raison": "Poste privé, sans date limite. Annonce complète pas encore relue.",
+  "trouve_le": "2027-01-01"
+ },
+ {
+  "id": "f3a4f3e0c1d4",
+  "genre": "emploi",
+  "titre": "Juriste à Bamako",
+  "organisation": "Wave",
+  "pays": [
+   "ML"
+  ],
+  "lieu": "Mali",
+  "date": "",
+  "lien": "https://www.wave.com/en/careers/job/6121085004/",
+  "raison": "Poste privé, sans date limite. Annonce complète pas encore relue.",
+  "trouve_le": "2027-01-01"
+ },
+ {
+  "id": "15b9db523742",
+  "genre": "emploi",
+  "titre": "Chargé de formation à Bamako",
+  "organisation": "Wave",
+  "pays": [
+   "ML"
+  ],
+  "lieu": "Mali",
+  "date": "",
+  "lien": "https://www.wave.com/en/careers/job/6281775004/",
+  "raison": "Poste privé, sans date limite. Annonce complète pas encore relue.",
+  "trouve_le": "2027-01-01"
+ },
+ {
+  "id": "2a8be0e6e987",
+  "genre": "emploi",
+  "titre": "Responsable d'équipe, service client à Bamako",
+  "organisation": "Wave",
+  "pays": [
+   "ML"
+  ],
+  "lieu": "Mali",
+  "date": "",
+  "lien": "https://www.wave.com/en/careers/job/6306893004/",
+  "raison": "Poste privé, sans date limite. Annonce complète pas encore relue.",
+  "trouve_le": "2027-01-01"
+ },
+ {
+  "id": "403bea872695",
+  "genre": "emploi",
+  "titre": "Responsable de la trésorerie à Ouagadougou",
+  "organisation": "Wave",
+  "pays": [
+   "BF"
+  ],
+  "lieu": "Burkina Faso",
+  "date": "",
+  "lien": "https://www.wave.com/en/careers/job/6279720004/",
+  "raison": "Poste privé, sans date limite. Annonce complète pas encore relue.",
+  "trouve_le": "2027-01-01"
+ },
+ {
+  "id": "eddfdf391993",
+  "genre": "emploi",
+  "titre": "Chargé de la qualité et de la formation à Ouagadougou",
+  "organisation": "Wave",
+  "pays": [
+   "BF"
+  ],
+  "lieu": "Burkina Faso",
+  "date": "",
+  "lien": "https://www.wave.com/en/careers/job/6309347004/",
+  "raison": "Poste privé, sans date limite. Annonce complète pas encore relue.",
+  "trouve_le": "2027-01-01"
+ },
+ {
+  "id": "0095783617c9",
+  "genre": "emploi",
+  "titre": "Responsable d'équipe, service client à Ouagadougou",
+  "organisation": "Wave",
+  "pays": [
+   "BF"
+  ],
+  "lieu": "Burkina Faso",
+  "date": "",
+  "lien": "https://www.wave.com/en/careers/job/6306900004/",
+  "raison": "Poste privé, sans date limite. Annonce complète pas encore relue.",
+  "trouve_le": "2027-01-01"
+ },
+ {
+  "id": "dec018a54fa3",
+  "genre": "emploi",
+  "titre": "Auditeur de terrain à Niamey",
+  "organisation": "Wave",
+  "pays": [
+   "NE"
+  ],
+  "lieu": "Niger",
+  "date": "",
+  "lien": "https://www.wave.com/en/careers/job/6268310004/",
+  "raison": "Poste privé, sans date limite. Annonce complète pas encore relue.",
+  "trouve_le": "2027-01-01"
+ },
+ {
+  "id": "77d43a613001",
+  "genre": "emploi",
+  "titre": "Responsable d'équipe, service client à Niamey",
+  "organisation": "Wave",
+  "pays": [
+   "NE"
+  ],
+  "lieu": "Niger",
+  "date": "",
+  "lien": "https://www.wave.com/en/careers/job/6211364004/",
+  "raison": "Poste privé, sans date limite. Annonce complète pas encore relue.",
+  "trouve_le": "2027-01-01"
+ },
+ {
+  "id": "e1ece83a4ac1",
+  "genre": "stage",
+  "titre": "Stage, agent enregistrement à Abidjan",
+  "organisation": "Heetch",
+  "pays": [
+   "CI"
+  ],
+  "lieu": "Côte d'Ivoire",
+  "date": "",
+  "lien": "https://jobs.lever.co/heetch/f64889de-3b35-4a32-95d2-8c5dbfa31410",
+  "raison": "Stage dans le privé. Indemnité, durée et date à lire sur l'annonce.",
+  "trouve_le": "2027-01-01"
+ },
+ {
+  "id": "9323de80998d",
+  "genre": "stage",
+  "titre": "Stage, gestion des réseaux sociaux à Abidjan",
+  "organisation": "Heetch",
+  "pays": [
+   "CI"
+  ],
+  "lieu": "Côte d'Ivoire",
+  "date": "",
+  "lien": "https://jobs.lever.co/heetch/a3f9bfe6-4460-4e07-945b-61708115b105",
+  "raison": "Stage dans le privé. Indemnité, durée et date à lire sur l'annonce.",
+  "trouve_le": "2027-01-01"
+ },
+ {
+  "id": "a5d292b5435e",
+  "genre": "stage",
+  "titre": "Stage, développement commercial à Abidjan",
+  "organisation": "Heetch",
+  "pays": [
+   "CI"
+  ],
+  "lieu": "Côte d'Ivoire",
+  "date": "",
+  "lien": "https://jobs.lever.co/heetch/b8cbc164-a0aa-4f69-bc83-83383357563d",
+  "raison": "Stage dans le privé. Indemnité, durée et date à lire sur l'annonce.",
+  "trouve_le": "2027-01-01"
+ },
+ {
+  "id": "0fbda44476c8",
+  "genre": "stage",
+  "titre": "Stage, gestion de flotte de véhicules à Abidjan",
+  "organisation": "Heetch",
+  "pays": [
+   "CI"
+  ],
+  "lieu": "Côte d'Ivoire",
+  "date": "",
+  "lien": "https://jobs.lever.co/heetch/9423fae2-b334-4bdd-9f53-3e45aa05dc5c",
+  "raison": "Stage dans le privé. Indemnité, durée et date à lire sur l'annonce.",
+  "trouve_le": "2027-01-01"
+ },
+ {
+  "id": "0aaf3901f43c",
+  "genre": "emploi",
+  "titre": "Chef de secteur maintenance et sécurité, Centre et Sud",
+  "organisation": "TotalEnergies Marketing Cameroun",
+  "pays": [
+   "CM"
+  ],
+  "lieu": "Cameroun",
+  "date": "",
+  "lien": "https://jobs.totalenergies.com/fr_FR/careers/JobDetail/Chef-Secteur-S-curit-Centre-Sud-H-F/75036",
+  "raison": "Contrat à durée déterminée, trois ans d'expérience. Date limite à trouver.",
+  "trouve_le": "2027-01-01"
+ },
+ {
+  "id": "040f1ba01d21",
+  "genre": "emploi",
+  "titre": "Conseiller principal en information stratégique à Yaoundé",
+  "organisation": "FHI 360",
+  "pays": [
+   "CM"
+  ],
+  "lieu": "Cameroun",
+  "date": "2027-01-06",
+  "lien": "https://fhi.wd1.myworkdayjobs.com/FHI_360_External_Career_Portal/job/Yaounde-Cameroon/Senior-Strategic-Information-Advisor_Requisition-2026201808",
+  "raison": "Ferme le 6 janvier. L'expérience demandée n'est pas lisible depuis ici : à ouvrir sur votre téléphone.",
+  "trouve_le": "2027-01-01"
+ },
+ {
+  "id": "a3fbb8d67b2d",
+  "genre": "formation",
+  "titre": "Méthodes de sondage et d'enquête, cours en français avec attestation gratuite",
+  "organisation": "FUN MOOC",
+  "pays": [],
+  "lieu": "En ligne",
+  "date": "",
+  "lien": "https://www.fun-mooc.fr/fr/cours/methodes-de-sondage-et-denquete/",
+  "raison": "Cours de 9 semaines. Vérifier que la session est ouverte.",
   "trouve_le": "2027-01-01"
  }
 ]
