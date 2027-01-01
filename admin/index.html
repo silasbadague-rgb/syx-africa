@@ -175,14 +175,15 @@ html.dark .cc .top .ic{color:var(--gold)}
 .dra{width:24px;height:18px;border-radius:4px;object-fit:cover;box-shadow:0 1px 4px rgba(10,20,50,.3);display:inline-block;vertical-align:-3px;margin-right:9px;flex:none}span.dra{box-shadow:none}
 /* Relief : un cylindre éclairé du haut (barres) ou de la gauche (colonnes). Le bout est centré sur la valeur exacte. */
 .bar .fl,.eb i{display:block;position:relative;border-radius:99px;background:linear-gradient(180deg,var(--k2) 0,var(--k1) 24%,var(--k2) 54%,var(--k3) 100%);box-shadow:0 4px 8px -3px rgba(8,18,48,.4)}
-.bar .fl:after{content:"";position:absolute;right:0;top:0;height:100%;width:7px;border-radius:50%;background:color-mix(in srgb,var(--k1) 60%,#fff)}
+.bar .fl:after{content:"";position:absolute;right:0;top:0;height:100%;width:5px;border-radius:50%;background:color-mix(in srgb,var(--k1) 60%,#fff)}
 .k3{background:linear-gradient(135deg,var(--k1),var(--k2) 60%,var(--k3))!important;box-shadow:0 2px 4px -1px rgba(8,18,48,.4)}
 .hrs i[style^="height:0.0%"],.wk i[style^="height:0.0%"]{background:var(--rule);min-height:2px;border-radius:2px}.hrs i[style^="height:0.0%"]:before,.wk i[style^="height:0.0%"]:before{content:none}html.dark .gc .big b{color:var(--ink)}
+.hrs div{justify-content:center}.hrs i{max-width:20px}.stk>div i{max-width:40px;margin:0 auto}
 .hrs{--k1:#7cb8ff;--k2:#2b7cf0;--k3:#1549a8}.hrs .fort{--k1:#ffb37a;--k2:#f5702a;--k3:#b8450c}
 .bar{display:grid;grid-template-columns:minmax(90px,150px) 1fr 50px;gap:10px;align-items:center;font-size:13px;padding:2px 0;border-radius:6px}
 .bar:hover{background:var(--tint)}
 .bar .lb{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bar .tr{height:18px;background:var(--tint);border-radius:99px}
+.bar .tr{height:14px;background:var(--tint);border-radius:99px}
 .bar .fl{height:100%;min-width:9px}
 .bar .v{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
 
@@ -283,7 +284,7 @@ html.dark .cc .top .ic{color:var(--gold)}
 .alist li em{font-style:normal;font-weight:700;font-variant-numeric:tabular-nums}
 .alist li small{display:block;color:var(--soft);font-size:12px}
 .alist.wide{grid-column:1/-1}
-.eb{display:block;height:11px;border-radius:99px;background:var(--tint);margin-top:6px}.eb i{height:100%}
+.eb{display:block;height:6px;border-radius:99px;background:var(--tint);margin-top:6px}.eb i{height:100%}
 .etm{padding:12px 6px;border-bottom:1px dashed var(--rule);font-size:14px}.etm:last-child{border-bottom:0}.etm p{margin:0 0 4px;white-space:pre-wrap}.etm small{color:var(--soft)}
 .etag{display:inline-block;font-size:11px;font-weight:700;border-radius:99px;padding:1px 8px;margin-left:6px;background:var(--gold-soft);color:#8a5d0c}.etag.no{background:#eef1f6;color:var(--soft)}
 .efl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 12px}.efl select{border:1px solid var(--rule);border-radius:10px;padding:8px 10px;background:var(--card,#fff);font:inherit;font-size:14px}
@@ -471,7 +472,7 @@ html.dark .topm{background:#0f1520}
 /* ===== Votre journée ===== */
 .matin{margin-top:24px;position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:18px;overflow:hidden}.matin[hidden]{display:none}
 .matin>div{flex:1 1 250px;min-width:0;background:var(--card);padding:16px 18px}.matin h3{font-size:16px;font-weight:750;display:flex;align-items:center;gap:8px;color:var(--ink)}.matin ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px;font-size:14px;color:var(--soft);line-height:1.4}.matin li{overflow-wrap:anywhere}.matin b{color:var(--ink)}.matin a{color:var(--info);text-decoration:none}.matin a:hover{text-decoration:underline}
-.hrg{display:grid;grid-template-columns:auto 1fr;gap:10px;margin-top:30px}.hry{display:flex;flex-direction:column;justify-content:space-between;font-size:12px;line-height:1;color:var(--soft);text-align:right;transform:translateY(-6px);height:172px}.hrs{display:flex;align-items:flex-end;gap:3px;height:160px;border-bottom:1px solid var(--rule);background:linear-gradient(var(--rule),var(--rule)) 0 0/100% 1px no-repeat,linear-gradient(var(--rule),var(--rule)) 0 50%/100% 1px no-repeat}
+.hrg{display:grid;grid-template-columns:auto 1fr;gap:10px;margin-top:30px}.hry{display:flex;flex-direction:column;justify-content:space-between;font-size:12px;line-height:1;color:var(--soft);text-align:right;transform:translateY(-6px);height:152px}.hrs{display:flex;align-items:flex-end;gap:3px;height:140px;border-bottom:1px solid var(--rule);background:linear-gradient(var(--rule),var(--rule)) 0 0/100% 1px no-repeat,linear-gradient(var(--rule),var(--rule)) 0 50%/100% 1px no-repeat}
 .hrl{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:13px;color:var(--soft)}.hrl span{display:flex;align-items:center;gap:7px}.hrl i{width:14px;height:14px;border-radius:4px;background:linear-gradient(135deg,#7cb8ff,#2b7cf0 60%,#1549a8)}.hrl i.f{background:linear-gradient(135deg,#ffb37a,#f5702a 60%,#b8450c)}.hrs div{flex:1;height:100%;display:flex;align-items:flex-end}.hrg{--hr2:color-mix(in srgb,var(--bar) 45%,var(--card))}.hrl{--hr2:color-mix(in srgb,var(--bar) 45%,var(--card))}.hrs i,.wk i{position:relative;display:block;width:100%;min-height:3px;background:linear-gradient(90deg,var(--k2) 0,var(--k1) 26%,var(--k2) 58%,var(--k3) 100%);border-radius:0 0 50%/0 0 3px}.hrs i:before,.wk i:before{content:"";position:absolute;left:0;top:-4px;width:100%;height:8px;border-radius:50%;background:linear-gradient(135deg,color-mix(in srgb,var(--k1) 55%,#fff),var(--k2))}.hrs div:hover i{filter:brightness(.92)}.hrs em{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);font:700 12px system-ui,sans-serif;color:var(--ink);white-space:nowrap}.hrx{display:flex;justify-content:space-between;font-size:12px;color:var(--soft);margin-top:6px}
 .lkc{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin-top:12px}.lkc button{display:flex;justify-content:space-between;gap:10px;align-items:center;text-align:left;background:var(--tint);border:1px solid var(--rule);border-radius:12px;padding:11px 13px;font:600 14px system-ui,sans-serif;color:var(--ink);cursor:pointer}.lkc small{color:var(--info);font-weight:600}
 .jour{margin-top:24px;position:relative;z-index:1}
@@ -518,9 +519,9 @@ html.dark .jt a.on b{color:var(--ink)}
 html.dark .tip{background:#eef1f6;color:#0f1b33}
 
 /* Carte de l'Afrique */
-.afr{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:center;margin-top:12px}.afr svg{display:block;width:100%;max-width:470px;margin:0 auto;height:auto;filter:drop-shadow(0 14px 16px rgba(8,18,48,.24))}
+.afr{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:center;margin-top:12px}.afr svg{display:block;width:100%;max-width:330px;margin:0 auto;height:auto;filter:drop-shadow(0 9px 10px rgba(8,18,48,.24))}
 .afr path,.afr circle{fill:#e3e9f3;stroke:var(--card);stroke-width:1.2;stroke-linejoin:round}.afr .v{cursor:default}.afr svg>path:hover,.afr svg>circle:hover{filter:brightness(1.1)}.afr .bas path{fill:#a9b5ca;stroke:none}html.dark .afr path,html.dark .afr circle{fill:#2b3854}html.dark .afr .bas path{fill:#121a2b}
-.top{list-style:none;margin:0;padding:0;display:grid;gap:14px}.top li{display:grid;grid-template-columns:auto 1fr auto;align-items:center;font-size:15px;font-weight:600}.top b{font:800 19px var(--disp)}.top .eb{grid-column:2/-1;margin-top:3px}
+.top{list-style:none;margin:0;padding:0;display:grid;gap:9px}.top li{display:grid;grid-template-columns:auto 1fr auto;align-items:center;font-size:14px;font-weight:500}.top b{font:700 14px system-ui,sans-serif;font-variant-numeric:tabular-nums}.top .eb{grid-column:2/-1;margin-top:3px}
 @media (max-width:640px){.afr{grid-template-columns:1fr}}
 .scale{display:flex;align-items:center;gap:6px;justify-content:center;font-size:12px;color:var(--soft);margin-top:12px}
 .scale i{width:22px;height:10px;border-radius:3px;display:inline-block}
@@ -1390,10 +1391,10 @@ function camembert(titre, ic, sub, rows, unite, v, sous, titreImage) {
   let a = -Math.PI / 2; const arc = (x, k) => { const f = x / tot, b = a + f * 2 * Math.PI, g = parts.length > 1 ? .012 : 0, pt = (r, t) => `${(80 + r * Math.cos(t)).toFixed(2)} ${(80 + r * Math.sin(t)).toFixed(2)}`, d = a + Math.min(g, f), e = b - Math.min(g, f), G = e - d > Math.PI ? 1 : 0; a = b;
     const tip = `data-tip="<b>${esc(parts[k][0])}</b>${plural(x, ...unite)}, ${pc(x)}"`, forme = f > .9999 ? (dy, c) => `<circle cx="80" cy="${80 + dy}" r="61" fill="none" stroke="${c}" stroke-width="30"/>` : null, chemin = f > .9999 ? '' : `M${pt(76, d)}A76 76 0 ${G} 1 ${pt(76, e)}L${pt(46, e)}A46 46 0 ${G} 0 ${pt(46, d)}Z`;
     // L'épaisseur : la même part, plus sombre, répétée un peu plus bas. La face garde les angles exacts.
-    for (let q = 11; q > 0; q--) (D[q] = D[q] || []).push(forme ? forme(q, C[k][2]) : `<path transform="translate(0 ${q})" d="${chemin}" fill="${C[k][2]}"/>`);
+    for (let q = 7; q > 0; q--) (D[q] = D[q] || []).push(forme ? forme(q, C[k][2]) : `<path transform="translate(0 ${q})" d="${chemin}" fill="${C[k][2]}"/>`);
     return forme ? `<g ${tip}>${forme(0, `url(#${idg}-${k})`)}</g>` : `<path d="${chemin}" fill="url(#${idg}-${k})" ${tip}/>`; };
   const faces = parts.map((r, k) => arc(r[1], k)).join(''), relief = `<defs>${C.map((c, k) => `<radialGradient id="${idg}-${k}" gradientUnits="userSpaceOnUse" cx="52" cy="38" r="112"><stop offset="0" stop-color="${c[0]}"/><stop offset=".6" stop-color="${c[1]}"/><stop offset="1" stop-color="${SYXGraph.melange(c[1], c[2], .4)}"/></radialGradient>`).join('')}</defs>${D.filter(Boolean).reverse().map(x => x.join('')).join('')}`;
-  return `<div class="card alist" data-v="${v}"><h3>${ico(ic)}${titre}</h3><div class="sub">${sub}</div>${tot ? `<div class="dn"><svg viewBox="0 0 160 174" class="vol" role="img" aria-label="${esc(titre)} : ${esc(parts.map(r => r[0] + ' ' + pc(r[1])).join(', '))}">${relief}${faces}<text x="80" y="84" text-anchor="middle" style="font:800 24px var(--disp)">${nf(tot)}</text><text x="80" y="100" text-anchor="middle" style="font:500 11px system-ui,sans-serif;fill:var(--soft)">${tot > 1 ? unite[1] : unite[0]}</text></svg>
+  return `<div class="card alist" data-v="${v}"><h3>${ico(ic)}${titre}</h3><div class="sub">${sub}</div>${tot ? `<div class="dn"><svg viewBox="0 0 160 168" class="vol" role="img" aria-label="${esc(titre)} : ${esc(parts.map(r => r[0] + ' ' + pc(r[1])).join(', '))}">${relief}${faces}<text x="80" y="84" text-anchor="middle" style="font:800 24px var(--disp)">${nf(tot)}</text><text x="80" y="100" text-anchor="middle" style="font:500 11px system-ui,sans-serif;fill:var(--soft)">${tot > 1 ? unite[1] : unite[0]}</text></svg>
     <ul>${parts.map((r, k) => `<li><i class="k3" style="${teinte(C[k])}"></i><span>${SYXGraph.drapeauHtml(r[2])}${esc(r[0])}</span><b>${SYXGraph.val(r[1], tot)}</b></li>`).join('')}</ul></div>${SYXGraph.outils('c-' + titre, {type: 'anneau', titre: titreImage || titre, sous, unite, rows: parts, base: tot, toutes: L})}` : '<p class="muted sm">Rien pour cette période.</p>'}</div>`;
 }
 /* « À ajouter au site » : recherches sans résultat et questions restées sans réponse, les plus demandées d'abord */
@@ -2170,7 +2171,7 @@ function mapAfr(rows, sous) {
     const totAf = L.filter(r => P[r.pays]).reduce((s, r) => s + r.n, 0), mx = Math.max(1, ...Object.keys(P).map(k => m.get(k) || 0)), R = DARK() ? SYXGraph.RAMPE.slice().reverse() : SYXGraph.RAMPE, ton = n => R[Math.min(4, Math.floor(Math.sqrt(n / mx) * 5 - 1e-9))], E = Object.entries(P);
     if (tot) $('#afr-s').textContent = `${Math.round(totAf / tot * 100)} % des visites des ${periode()} viennent d'Afrique.`;
     const terre = E.filter(([, p]) => p.d).map(([k, p]) => `<path d="${p.d}"/>`).join('');
-    box.innerHTML = `<svg viewBox="-12 -8 590 632" role="img" aria-label="Carte des visites par pays d'Afrique">${[12, 9, 6, 3].map(d => `<g class="bas" transform="translate(0 ${d})">${terre}</g>`).join('')}${E.map(([k, p]) => { const n = m.get(k) || 0, at = `class="${n ? 'v' : ''}" style="${n ? `fill:${ton(n)}` : ''}" data-tip="<b>${esc(country(k))}</b>${plural(n, 'visite', 'visites')}"`; return p.d ? `<path d="${p.d}" ${at}/>` : p.p ? `<circle cx="${p.p[0]}" cy="${p.p[1]}" r="${n ? 7 : 4.5}" ${at}/>` : ''; }).join('')}</svg>
+    box.innerHTML = `<svg viewBox="-12 -8 590 632" role="img" aria-label="Carte des visites par pays d'Afrique">${[9, 6, 3].map(d => `<g class="bas" transform="translate(0 ${d})">${terre}</g>`).join('')}${E.map(([k, p]) => { const n = m.get(k) || 0, at = `class="${n ? 'v' : ''}" style="${n ? `fill:${ton(n)}` : ''}" data-tip="<b>${esc(country(k))}</b>${plural(n, 'visite', 'visites')}"`; return p.d ? `<path d="${p.d}" ${at}/>` : p.p ? `<circle cx="${p.p[0]}" cy="${p.p[1]}" r="${n ? 7 : 4.5}" ${at}/>` : ''; }).join('')}</svg>
       <div class="scale"><span>moins</span>${R.map(c => `<i style="background:${c}"></i>`).join('')}<span>plus</span></div>`; });
   return `<div class="card gc"><h3>${ico('i-globe')}D'où viennent vos visiteurs</h3><div class="sub" id="afr-s">${tot ? '' : `Aucune visite sur les ${periode()}.`}</div>
     <div class="afr"><div id="afr-m"></div>${L.length ? `<ol class="top">${L.slice(0, 8).map((r, i) => `<li>${SYXGraph.drapeauHtml(r.pays) || '<span class="dra"></span>'}<span>${esc(paysV(r.pays))}</span><b>${SYXGraph.val(r.n, tot)}</b><i class="eb"><i style="width:${(r.n / max * 100).toFixed(1)}%;${teinte(i)}"></i></i></li>`).join('')}</ol>` : ''}</div>
