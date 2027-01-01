@@ -166,20 +166,6 @@
   "trouve_le": "2027-01-01"
  },
  {
-  "id": "23ba82eba937",
-  "genre": "emploi",
-  "titre": "Responsable de programme ECHO",
-  "organisation": "INTERSOS",
-  "pays": [
-   "TD"
-  ],
-  "lieu": "Tchad",
-  "date": "2027-01-13",
-  "lien": "https://reliefweb.int/job/4244218/responsable-de-programme-echo-tchad",
-  "raison": "Annonce complète pas encore relue.",
-  "trouve_le": "2027-01-01"
- },
- {
   "id": "e420916678af",
   "genre": "emploi",
   "titre": "Responsable de zone",
@@ -190,7 +176,7 @@
   "lieu": "Soudan",
   "date": "2027-01-13",
   "lien": "https://reliefweb.int/job/4244876/area-manager",
-  "raison": "Annonce complète pas encore relue.",
+  "raison": "Lue : sept ans d'expérience demandés, poste de direction.",
   "trouve_le": "2027-01-01"
  },
  {
@@ -204,7 +190,7 @@
   "lieu": "Burundi",
   "date": "2027-01-14",
   "lien": "https://reliefweb.int/job/4242787/coordinateurtrice-des-services-support-burundi",
-  "raison": "Annonce complète pas encore relue.",
+  "raison": "Lue : l'annonce donne deux dates limites différentes, le 3 et le 14 janvier. À confirmer avant de publier.",
   "trouve_le": "2027-01-01"
  },
  {
@@ -222,34 +208,6 @@
   "trouve_le": "2027-01-01"
  },
  {
-  "id": "22d846cf6d2d",
-  "genre": "emploi",
-  "titre": "Chef de projet eau et assainissement (Goma)",
-  "organisation": "Conseil norvégien pour les réfugiés",
-  "pays": [
-   "CD"
-  ],
-  "lieu": "RDC",
-  "date": "2027-01-15",
-  "lien": "https://reliefweb.int/job/4244922/wash-project-manager-dr-congo-goma-nord-kivu",
-  "raison": "Annonce complète pas encore relue.",
-  "trouve_le": "2027-01-01"
- },
- {
-  "id": "7b9e5973ed81",
-  "genre": "emploi",
-  "titre": "Spécialiste suivi budgétaire et conformité",
-  "organisation": "International Medical Corps",
-  "pays": [
-   "CD"
-  ],
-  "lieu": "RDC",
-  "date": "2027-01-15",
-  "lien": "https://reliefweb.int/job/4244592/specialist-programs-budget-monitoring-compliance-deliverables",
-  "raison": "Annonce complète pas encore relue.",
-  "trouve_le": "2027-01-01"
- },
- {
   "id": "fcc7784765ae",
   "genre": "emploi",
   "titre": "Responsable protection des personnes et inclusion",
@@ -261,18 +219,6 @@
   "date": "2027-01-15",
   "lien": "https://reliefweb.int/job/4244239/head-people-safeguarding-and-inclusionre-advertisement",
   "raison": "Poste de direction, peu utile à nos membres.",
-  "trouve_le": "2027-01-01"
- },
- {
-  "id": "abaed3290743",
-  "genre": "emploi",
-  "titre": "Responsable adjoint, subventions et opérations",
-  "organisation": "BaoBab",
-  "pays": [],
-  "lieu": "Kenya et 1 autre pays",
-  "date": "2027-01-15",
-  "lien": "https://reliefweb.int/job/4244097/assistant-manager-grants-and-operations",
-  "raison": "Annonce complète pas encore relue.",
   "trouve_le": "2027-01-01"
  },
  {
@@ -299,20 +245,6 @@
   "date": "2027-01-16",
   "lien": "https://vacancy.asecna.aero/?page=liste_des_avps",
   "raison": "L'avis officiel est une image : à lire sur votre téléphone avant de publier.",
-  "trouve_le": "2027-01-01"
- },
- {
-  "id": "d871fa9fb127",
-  "genre": "emploi",
-  "titre": "Chargé des opérations RH (RDC et 2 autres pays)",
-  "organisation": "One Acre Fund",
-  "pays": [
-   "CD"
-  ],
-  "lieu": "RDC",
-  "date": "2027-01-17",
-  "lien": "https://reliefweb.int/job/4235942/drc-people-operations-duty-care-associate-fixed-term",
-  "raison": "Annonce complète pas encore relue.",
   "trouve_le": "2027-01-01"
  },
  {
@@ -358,20 +290,6 @@
   "trouve_le": "2027-01-01"
  },
  {
-  "id": "737b9a411194",
-  "genre": "emploi",
-  "titre": "Coordinateur communication",
-  "organisation": "Conseil danois pour les réfugiés",
-  "pays": [
-   "SD"
-  ],
-  "lieu": "Soudan",
-  "date": "2027-01-18",
-  "lien": "https://reliefweb.int/job/4244676/communications-coordinator",
-  "raison": "Annonce complète pas encore relue.",
-  "trouve_le": "2027-01-01"
- },
- {
   "id": "92dc04726d2a",
   "genre": "emploi",
   "titre": "Missions pour consultants et cabinets (18 et 20 janvier)",
@@ -398,20 +316,6 @@
   "trouve_le": "2027-01-01"
  },
  {
-  "id": "26a66a12c01c",
-  "genre": "emploi",
-  "titre": "Chargé de développement",
-  "organisation": "Terre des hommes",
-  "pays": [
-   "BI"
-  ],
-  "lieu": "Burundi",
-  "date": "2027-01-21",
-  "lien": "https://reliefweb.int/job/4244030/chargee-de-developpement",
-  "raison": "Annonce complète pas encore relue.",
-  "trouve_le": "2027-01-01"
- },
- {
   "id": "c4d7fbb14d00",
   "genre": "emploi",
   "titre": "Administrateur informatique (5 pays)",
@@ -420,35 +324,7 @@
   "lieu": "Plusieurs pays",
   "date": "2027-01-24",
   "lien": "https://reliefweb.int/job/4242847/ics-administrator-endpoint-management",
-  "raison": "Annonce complète pas encore relue.",
-  "trouve_le": "2027-01-01"
- },
- {
-  "id": "0c95b05e9f05",
-  "genre": "emploi",
-  "titre": "Coordinateur de site et de consortium",
-  "organisation": "Médecins du Monde",
-  "pays": [
-   "CF"
-  ],
-  "lieu": "Centrafrique",
-  "date": "2027-01-27",
-  "lien": "https://reliefweb.int/job/4235785/coordinateur-de-site-et-du-consortium-fonds-humanitaire-fh-republique-centrafricaine",
-  "raison": "Annonce complète pas encore relue.",
-  "trouve_le": "2027-01-01"
- },
- {
-  "id": "228a839b7dda",
-  "genre": "emploi",
-  "titre": "Coordinateur administratif adjoint",
-  "organisation": "Médecins du Monde",
-  "pays": [
-   "CF"
-  ],
-  "lieu": "Centrafrique",
-  "date": "2027-01-27",
-  "lien": "https://reliefweb.int/job/4235783/coordinateur-administratif-adjoint-mdm-fh-consortium-fonds-humanitaire",
-  "raison": "Annonce complète pas encore relue.",
+  "raison": "Lue : postes en Asie seulement.",
   "trouve_le": "2027-01-01"
  },
  {
@@ -462,20 +338,6 @@
   "lieu": "Cameroun",
   "date": "2027-01-31",
   "lien": "https://reliefweb.int/job/4236636/associate-designer",
-  "raison": "Annonce complète pas encore relue.",
-  "trouve_le": "2027-01-01"
- },
- {
-  "id": "6f44358ede98",
-  "genre": "emploi",
-  "titre": "Responsable approvisionnement et opérations (Tchad et Soudan)",
-  "organisation": "Relief International",
-  "pays": [
-   "TD"
-  ],
-  "lieu": "Tchad",
-  "date": "2027-01-31",
-  "lien": "https://reliefweb.int/job/4244313/responsable-supply-chain-et-operations-sco-tchad-et-soudan",
   "raison": "Annonce complète pas encore relue.",
   "trouve_le": "2027-01-01"
  },
@@ -536,76 +398,6 @@
   "trouve_le": "2027-01-01"
  },
  {
-  "id": "6d05341f76d1",
-  "genre": "emploi",
-  "titre": "Coordination médicale d'urgence (Haut Uélé)",
-  "organisation": "Médicos del Mundo",
-  "pays": [
-   "CD"
-  ],
-  "lieu": "RDC",
-  "date": "2027-01-31",
-  "lien": "https://reliefweb.int/job/4242222/coordination-medicale-durgence-lieu-haut-uele-rdc",
-  "raison": "Annonce complète pas encore relue.",
-  "trouve_le": "2027-01-01"
- },
- {
-  "id": "fd0db4c6db3c",
-  "genre": "emploi",
-  "titre": "Référent technique régional, Afrique du Nord et de l'Ouest",
-  "organisation": "Croix-Rouge française",
-  "pays": [
-   "TG"
-  ],
-  "lieu": "Togo",
-  "date": "2027-01-31",
-  "lien": "https://reliefweb.int/job/4244701/referent-technique-sdsn-regional-afrique-du-nord-et-de-louest-togo-hfx",
-  "raison": "Annonce complète pas encore relue.",
-  "trouve_le": "2027-01-01"
- },
- {
-  "id": "5f2f7ed59453",
-  "genre": "emploi",
-  "titre": "Coordinateur administratif, financier et RH",
-  "organisation": "Secours Islamique France",
-  "pays": [
-   "TD"
-  ],
-  "lieu": "Tchad",
-  "date": "2027-02-28",
-  "lien": "https://reliefweb.int/job/4241195/coordinateur-administratif-financier-et-rh-tchad-hf",
-  "raison": "Annonce complète pas encore relue.",
-  "trouve_le": "2027-01-01"
- },
- {
-  "id": "a91ad167a04d",
-  "genre": "emploi",
-  "titre": "Administrateur (Uvira)",
-  "organisation": "Première Urgence Internationale",
-  "pays": [
-   "CD"
-  ],
-  "lieu": "RDC",
-  "date": "2027-02-28",
-  "lien": "https://reliefweb.int/job/4244809/administrateurtrice-republique-democratique-du-congo-base-rdc-uvira",
-  "raison": "Annonce complète pas encore relue.",
-  "trouve_le": "2027-01-01"
- },
- {
-  "id": "46db0bea9109",
-  "genre": "emploi",
-  "titre": "Administrateur financier (Goma)",
-  "organisation": "Première Urgence Internationale",
-  "pays": [
-   "CD"
-  ],
-  "lieu": "RDC",
-  "date": "2027-02-28",
-  "lien": "https://reliefweb.int/job/4244811/administrateurtrice-financierere-rdc-base-goma",
-  "raison": "Annonce complète pas encore relue.",
-  "trouve_le": "2027-01-01"
- },
- {
   "id": "74be9d02e58d",
   "genre": "emploi",
   "titre": "Coordinateur général, chef de mission",
@@ -620,20 +412,6 @@
   "trouve_le": "2027-01-01"
  },
  {
-  "id": "d14205f27d0d",
-  "genre": "emploi",
-  "titre": "Chargé de financements bailleurs",
-  "organisation": "Médecins du Monde",
-  "pays": [
-   "CF"
-  ],
-  "lieu": "Centrafrique",
-  "date": "2027-03-13",
-  "lien": "https://reliefweb.int/job/4242635/charge-de-financements-bailleurs-fh-republique-centrafricaine",
-  "raison": "Annonce complète pas encore relue.",
-  "trouve_le": "2027-01-01"
- },
- {
   "id": "ce32dc71c862",
   "genre": "emploi",
   "titre": "Chef de projet",
@@ -644,7 +422,7 @@
   "lieu": "Burundi",
   "date": "2027-03-15",
   "lien": "https://reliefweb.int/job/4242862/project-manager",
-  "raison": "Annonce complète pas encore relue.",
+  "raison": "Lue : le recrutement n'aura lieu que si l'organisation gagne le marché. À reprendre si c'est confirmé.",
   "trouve_le": "2027-01-01"
  },
  {
@@ -658,7 +436,7 @@
   "lieu": "Burundi",
   "date": "2027-03-22",
   "lien": "https://reliefweb.int/job/4244129/community-mobilization-and-complaints-manager",
-  "raison": "Annonce complète pas encore relue.",
+  "raison": "Lue : le recrutement n'aura lieu que si l'organisation gagne le marché. À reprendre si c'est confirmé.",
   "trouve_le": "2027-01-01"
  },
  {
@@ -672,7 +450,7 @@
   "lieu": "Burundi",
   "date": "2027-03-22",
   "lien": "https://reliefweb.int/job/4244128/protection-and-safeguards-specialist",
-  "raison": "Annonce complète pas encore relue.",
+  "raison": "Lue : le recrutement n'aura lieu que si l'organisation gagne le marché. À reprendre si c'est confirmé.",
   "trouve_le": "2027-01-01"
  },
  {
@@ -686,7 +464,7 @@
   "lieu": "Burundi",
   "date": "2027-03-22",
   "lien": "https://reliefweb.int/job/4244124/education-specialist-emergency-situations",
-  "raison": "Annonce complète pas encore relue.",
+  "raison": "Lue : le recrutement n'aura lieu que si l'organisation gagne le marché. À reprendre si c'est confirmé.",
   "trouve_le": "2027-01-01"
  },
  {
@@ -701,20 +479,6 @@
   "date": "2027-03-23",
   "lien": "https://reliefweb.int/job/4244393/adjoint-au-coordinateur-general-en-charge-des-programmes-fh-republique-democratique-du-congo",
   "raison": "Poste de direction, peu utile à nos membres.",
-  "trouve_le": "2027-01-01"
- },
- {
-  "id": "7060caafd8f6",
-  "genre": "emploi",
-  "titre": "Coordinateur logistique",
-  "organisation": "Secours Islamique France",
-  "pays": [
-   "MG"
-  ],
-  "lieu": "Madagascar",
-  "date": "2027-03-31",
-  "lien": "https://reliefweb.int/job/4243058/cooordinateur-logistique-madagascar-hf",
-  "raison": "Annonce complète pas encore relue.",
   "trouve_le": "2027-01-01"
  },
  {
@@ -760,18 +524,6 @@
   "trouve_le": "2027-01-01"
  },
  {
-  "id": "d6908c751a09",
-  "genre": "stage",
-  "titre": "Assistant partenariats entreprises",
-  "organisation": "Action contre la Faim",
-  "pays": [],
-  "lieu": "France",
-  "date": "2027-01-14",
-  "lien": "https://reliefweb.int/job/4242895/assistante-ou-assistant-partenariats-entreprises-france",
-  "raison": "Annonce complète pas encore relue.",
-  "trouve_le": "2027-01-01"
- },
- {
   "id": "32938c2f3fe7",
   "genre": "stage",
   "titre": "Stage de recherche en économie et gestion (sur la Syrie)",
@@ -781,30 +533,6 @@
   "date": "2027-01-14",
   "lien": "https://reliefweb.int/job/4244443/research-internship-masters-and-phd-students-business-and-economics-syria-business-economics-private-sector-development-investment",
   "raison": "Rémunération et lieu à vérifier.",
-  "trouve_le": "2027-01-01"
- },
- {
-  "id": "3ff111d8e906",
-  "genre": "stage",
-  "titre": "Assistant développeur",
-  "organisation": "Action contre la Faim",
-  "pays": [],
-  "lieu": "France",
-  "date": "2027-01-15",
-  "lien": "https://reliefweb.int/job/4243148/assistante-ou-assistant-developpeurse-france",
-  "raison": "Annonce complète pas encore relue.",
-  "trouve_le": "2027-01-01"
- },
- {
-  "id": "6139def56891",
-  "genre": "stage",
-  "titre": "Assistant, unité de réponse aux urgences",
-  "organisation": "Action contre la Faim",
-  "pays": [],
-  "lieu": "France",
-  "date": "2027-01-15",
-  "lien": "https://reliefweb.int/job/4243092/assistante-unite-de-preparation-et-de-reponses-aux-urgences-france",
-  "raison": "Annonce complète pas encore relue.",
   "trouve_le": "2027-01-01"
  },
  {
@@ -880,18 +608,6 @@
   "trouve_le": "2027-01-01"
  },
  {
-  "id": "e104514b0b42",
-  "genre": "bourse",
-  "titre": "Financement de doctorat en mathématiques",
-  "organisation": "Université d'Édimbourg",
-  "pays": [],
-  "lieu": "Royaume-Uni",
-  "date": "2027-01-18",
-  "lien": "https://maths.ed.ac.uk/studying-here/pgr/phd-application/funding",
-  "raison": "Conditions pas encore relues sur la page officielle.",
-  "trouve_le": "2027-01-01"
- },
- {
   "id": "d57758b4c82f",
   "genre": "bourse",
   "titre": "Masters, candidature des étudiants hors Europe",
@@ -948,7 +664,7 @@
   "lieu": "Royaume-Uni",
   "date": "2027-02-02",
   "lien": "https://registryservices.ed.ac.uk/student-funding/postgraduate/international/other-funding/doctoral-college",
-  "raison": "Conditions pas encore relues sur la page officielle.",
+  "raison": "La bourse est citée dans la fiche des mathématiques d'Édimbourg. Dates des autres filières à vérifier.",
   "trouve_le": "2027-01-01"
  },
  {
@@ -972,7 +688,7 @@
   "lieu": "Plusieurs pays",
   "date": "2027-02-24",
   "lien": "https://www.oneyoungworld.com/funding-young-leaders",
-  "raison": "Conditions à lire.",
+  "raison": "Lue : réservé aux organisations du Canada et des États-Unis. Un prix pour l'Afrique du Sud doit ouvrir plus tard.",
   "trouve_le": "2027-01-01"
  },
  {
@@ -1009,18 +725,6 @@
   "date": "2027-03-01",
   "lien": "",
   "raison": "Admission seulement ; bourse à vérifier, lien officiel à relever.",
-  "trouve_le": "2027-01-01"
- },
- {
-  "id": "c055214ad9af",
-  "genre": "bourse",
-  "titre": "Masters avec bourses pour étudiants hors Europe",
-  "organisation": "Université de Trente",
-  "pays": [],
-  "lieu": "Italie",
-  "date": "2027-03-04",
-  "lien": "https://corsi.unitn.it/en/computer-science-master/enrollment/admission-extra-europeans",
-  "raison": "Conditions pas encore relues sur la page officielle.",
   "trouve_le": "2027-01-01"
  },
  {
@@ -1156,118 +860,6 @@
   "trouve_le": "2027-01-01"
  },
  {
-  "id": "cf35df2202c0",
-  "genre": "emploi",
-  "titre": "Jeune scientifique des sols agricoles",
-  "organisation": "One Acre Fund",
-  "pays": [
-   "RW"
-  ],
-  "lieu": "",
-  "date": "2027-02-24",
-  "lien": "https://reliefweb.int/job/4242450/rwanda-agricultural-soil-junior-scientist-fixed-term",
-  "raison": "Annonce complète pas encore relue.",
-  "trouve_le": "2027-01-01"
- },
- {
-  "id": "fe68869f2a17",
-  "genre": "emploi",
-  "titre": "Superviseur de secteur",
-  "organisation": "One Acre Fund",
-  "pays": [
-   "RW"
-  ],
-  "lieu": "",
-  "date": "2027-02-19",
-  "lien": "https://reliefweb.int/job/4242390/rwanda-sector-supervisor-fixed-term",
-  "raison": "Annonce complète pas encore relue.",
-  "trouve_le": "2027-01-01"
- },
- {
-  "id": "d4ddde6c296a",
-  "genre": "emploi",
-  "titre": "Coordinateur régional, matières premières durables",
-  "organisation": "Wildlife Conservation Society",
-  "pays": [
-   "RW"
-  ],
-  "lieu": "",
-  "date": "2027-01-31",
-  "lien": "https://reliefweb.int/job/4242387/regional-sustainable-commodities-coordinator",
-  "raison": "Annonce complète pas encore relue.",
-  "trouve_le": "2027-01-01"
- },
- {
-  "id": "d9263b18b779",
-  "genre": "emploi",
-  "titre": "Spécialiste des enquêtes internes",
-  "organisation": "One Acre Fund",
-  "pays": [
-   "RW"
-  ],
-  "lieu": "",
-  "date": "2027-03-08",
-  "lien": "https://reliefweb.int/job/4242384/rwanda-investigations-specialistsenior-specialist-fixed-term",
-  "raison": "Annonce complète pas encore relue.",
-  "trouve_le": "2027-01-01"
- },
- {
-  "id": "fb9fd74aa8d4",
-  "genre": "emploi",
-  "titre": "Spécialiste des achats (Rwanda et 2 autres pays)",
-  "organisation": "One Acre Fund",
-  "pays": [
-   "RW"
-  ],
-  "lieu": "",
-  "date": "2027-02-15",
-  "lien": "https://reliefweb.int/job/4240833/rwanda-procurement-specialist",
-  "raison": "Annonce complète pas encore relue.",
-  "trouve_le": "2027-01-01"
- },
- {
-  "id": "adb74ab1fe58",
-  "genre": "emploi",
-  "titre": "Chargé principal des achats",
-  "organisation": "One Acre Fund",
-  "pays": [
-   "RW"
-  ],
-  "lieu": "",
-  "date": "2027-02-08",
-  "lien": "https://reliefweb.int/job/4240458/global-procurement-senior-associate",
-  "raison": "Annonce complète pas encore relue.",
-  "trouve_le": "2027-01-01"
- },
- {
-  "id": "83087d2b446b",
-  "genre": "emploi",
-  "titre": "Responsable du site, parc national de Loango",
-  "organisation": "Wildlife Conservation Society",
-  "pays": [
-   "GA"
-  ],
-  "lieu": "",
-  "date": "2027-01-07",
-  "lien": "https://reliefweb.int/job/4241907/site-manager-loango-national-park",
-  "raison": "Annonce complète pas encore relue.",
-  "trouve_le": "2027-01-01"
- },
- {
-  "id": "5109759ffff5",
-  "genre": "emploi",
-  "titre": "Responsable du site, parc national de la Lopé",
-  "organisation": "Wildlife Conservation Society",
-  "pays": [
-   "GA"
-  ],
-  "lieu": "",
-  "date": "2027-01-07",
-  "lien": "https://reliefweb.int/job/4241895/site-manager-lope-national-park",
-  "raison": "Annonce complète pas encore relue.",
-  "trouve_le": "2027-01-01"
- },
- {
   "id": "843825da87be",
   "genre": "emploi",
   "titre": "Responsable du programme gorilles de Loango",
@@ -1278,63 +870,7 @@
   "lieu": "",
   "date": "2027-01-07",
   "lien": "https://reliefweb.int/job/4241754/loango-gorilla-programme-manager",
-  "raison": "Annonce complète pas encore relue.",
-  "trouve_le": "2027-01-01"
- },
- {
-  "id": "74b5c0d48a0d",
-  "genre": "emploi",
-  "titre": "Responsable des opérations de terrain",
-  "organisation": "Wildlife Conservation Society",
-  "pays": [
-   "GA"
-  ],
-  "lieu": "",
-  "date": "2027-01-07",
-  "lien": "https://reliefweb.int/job/4241721/field-operations-manager",
-  "raison": "Annonce complète pas encore relue.",
-  "trouve_le": "2027-01-01"
- },
- {
-  "id": "19f5f7a52978",
-  "genre": "emploi",
-  "titre": "Conseiller juridique",
-  "organisation": "MSF",
-  "pays": [
-   "CI"
-  ],
-  "lieu": "",
-  "date": "2027-01-15",
-  "lien": "https://reliefweb.int/job/4241466/legal-advisor",
-  "raison": "Annonce complète pas encore relue.",
-  "trouve_le": "2027-01-01"
- },
- {
-  "id": "1f5844d7993f",
-  "genre": "emploi",
-  "titre": "Chargé des opérations et de l'administration",
-  "organisation": "SEED Madagascar",
-  "pays": [
-   "MG"
-  ],
-  "lieu": "",
-  "date": "2027-01-08",
-  "lien": "https://reliefweb.int/job/4239591/operations-and-administration-officer",
-  "raison": "Annonce complète pas encore relue.",
-  "trouve_le": "2027-01-01"
- },
- {
-  "id": "214519260094",
-  "genre": "emploi",
-  "titre": "Assistant de recherche en conservation",
-  "organisation": "SEED Madagascar",
-  "pays": [
-   "MG"
-  ],
-  "lieu": "",
-  "date": "2027-01-08",
-  "lien": "https://reliefweb.int/job/4239587/senior-conservation-research-assistant-madagascar",
-  "raison": "Annonce complète pas encore relue.",
+  "raison": "Il faut avoir déjà dirigé un programme d'habituation de grands singes : trop rare pour nos membres.",
   "trouve_le": "2027-01-01"
  },
  {
@@ -1348,77 +884,7 @@
   "lieu": "",
   "date": "2027-01-07",
   "lien": "https://reliefweb.int/job/4241844/adjointe-directeurtrice-programmes-madagascar",
-  "raison": "Annonce complète pas encore relue.",
-  "trouve_le": "2027-01-01"
- },
- {
-  "id": "4da0956eb6a7",
-  "genre": "emploi",
-  "titre": "Recruteur",
-  "organisation": "Wave",
-  "pays": [
-   "CM"
-  ],
-  "lieu": "Cameroun",
-  "date": "",
-  "lien": "https://www.wave.com/en/careers/job/6291137004/",
-  "raison": "Poste privé, sans date limite. Annonce complète pas encore relue.",
-  "trouve_le": "2027-01-01"
- },
- {
-  "id": "4a7cfe27466b",
-  "genre": "emploi",
-  "titre": "Responsable d'équipe, service client",
-  "organisation": "Wave",
-  "pays": [
-   "CM"
-  ],
-  "lieu": "Cameroun",
-  "date": "",
-  "lien": "https://www.wave.com/en/careers/job/6309383004/",
-  "raison": "Poste privé, sans date limite. Annonce complète pas encore relue.",
-  "trouve_le": "2027-01-01"
- },
- {
-  "id": "b5cb8b57baf5",
-  "genre": "emploi",
-  "titre": "Responsable de zone, réseau d'agents",
-  "organisation": "Wave",
-  "pays": [
-   "CM"
-  ],
-  "lieu": "Cameroun",
-  "date": "",
-  "lien": "https://www.wave.com/en/careers/job/6292926004/",
-  "raison": "Poste privé, sans date limite. Annonce complète pas encore relue.",
-  "trouve_le": "2027-01-01"
- },
- {
-  "id": "140071f78553",
-  "genre": "emploi",
-  "titre": "Responsable régional, croissance",
-  "organisation": "Wave",
-  "pays": [
-   "CM"
-  ],
-  "lieu": "Cameroun",
-  "date": "",
-  "lien": "https://www.wave.com/en/careers/job/6279580004/",
-  "raison": "Poste privé, sans date limite. Annonce complète pas encore relue.",
-  "trouve_le": "2027-01-01"
- },
- {
-  "id": "98c8597b5568",
-  "genre": "emploi",
-  "titre": "Responsable régional de la formation",
-  "organisation": "Wave",
-  "pays": [
-   "CM"
-  ],
-  "lieu": "Cameroun",
-  "date": "",
-  "lien": "https://www.wave.com/en/careers/job/6291179004/",
-  "raison": "Poste privé, sans date limite. Annonce complète pas encore relue.",
+  "raison": "Lue : huit à dix ans d'expérience demandés, poste de direction.",
   "trouve_le": "2027-01-01"
  },
  {
@@ -1432,62 +898,6 @@
   "lieu": "RDC",
   "date": "",
   "lien": "https://www.wave.com/en/careers/job/6260996004/",
-  "raison": "Poste privé, sans date limite. Annonce complète pas encore relue.",
-  "trouve_le": "2027-01-01"
- },
- {
-  "id": "13eef76ea4bb",
-  "genre": "emploi",
-  "titre": "Assistant de caisse à Kinshasa",
-  "organisation": "Wave",
-  "pays": [
-   "CD"
-  ],
-  "lieu": "RDC",
-  "date": "",
-  "lien": "https://www.wave.com/en/careers/job/6272428004/",
-  "raison": "Poste privé, sans date limite. Annonce complète pas encore relue.",
-  "trouve_le": "2027-01-01"
- },
- {
-  "id": "125bf9175585",
-  "genre": "emploi",
-  "titre": "Assistant distribution à Kinshasa",
-  "organisation": "Wave",
-  "pays": [
-   "CD"
-  ],
-  "lieu": "RDC",
-  "date": "",
-  "lien": "https://www.wave.com/en/careers/job/6264858004/",
-  "raison": "Poste privé, sans date limite. Annonce complète pas encore relue.",
-  "trouve_le": "2027-01-01"
- },
- {
-  "id": "d8da278454c2",
-  "genre": "emploi",
-  "titre": "Chargé des opérations de caisse à Kinshasa",
-  "organisation": "Wave",
-  "pays": [
-   "CD"
-  ],
-  "lieu": "RDC",
-  "date": "",
-  "lien": "https://www.wave.com/en/careers/job/6272391004/",
-  "raison": "Poste privé, sans date limite. Annonce complète pas encore relue.",
-  "trouve_le": "2027-01-01"
- },
- {
-  "id": "3c176eba4ffc",
-  "genre": "emploi",
-  "titre": "Auditeur de terrain à Kinshasa",
-  "organisation": "Wave",
-  "pays": [
-   "CD"
-  ],
-  "lieu": "RDC",
-  "date": "",
-  "lien": "https://www.wave.com/en/careers/job/6271829004/",
   "raison": "Poste privé, sans date limite. Annonce complète pas encore relue.",
   "trouve_le": "2027-01-01"
  },
@@ -1506,20 +916,6 @@
   "trouve_le": "2027-01-01"
  },
  {
-  "id": "6ee46429d7e3",
-  "genre": "emploi",
-  "titre": "Chargé de formation à Abidjan",
-  "organisation": "Wave",
-  "pays": [
-   "CI"
-  ],
-  "lieu": "Côte d'Ivoire",
-  "date": "",
-  "lien": "https://www.wave.com/en/careers/job/6273637004/",
-  "raison": "Poste privé, sans date limite. Annonce complète pas encore relue.",
-  "trouve_le": "2027-01-01"
- },
- {
   "id": "19d33132f919",
   "genre": "emploi",
   "titre": "Chargé du contrôle interne à Abidjan",
@@ -1534,20 +930,6 @@
   "trouve_le": "2027-01-01"
  },
  {
-  "id": "67fd520c56c0",
-  "genre": "emploi",
-  "titre": "Recruteur à Abidjan",
-  "organisation": "Wave",
-  "pays": [
-   "CI"
-  ],
-  "lieu": "Côte d'Ivoire",
-  "date": "",
-  "lien": "https://www.wave.com/en/careers/job/6262303004/",
-  "raison": "Poste privé, sans date limite. Annonce complète pas encore relue.",
-  "trouve_le": "2027-01-01"
- },
- {
   "id": "b71e65590c44",
   "genre": "emploi",
   "titre": "Responsable d'équipe, service client à Bouaké",
@@ -1558,20 +940,6 @@
   "lieu": "Côte d'Ivoire",
   "date": "",
   "lien": "https://www.wave.com/en/careers/job/6306884004/",
-  "raison": "Poste privé, sans date limite. Annonce complète pas encore relue.",
-  "trouve_le": "2027-01-01"
- },
- {
-  "id": "16e29675dc5a",
-  "genre": "emploi",
-  "titre": "Juriste à Dakar",
-  "organisation": "Wave",
-  "pays": [
-   "SN"
-  ],
-  "lieu": "Sénégal",
-  "date": "",
-  "lien": "https://www.wave.com/en/careers/job/6272379004/",
   "raison": "Poste privé, sans date limite. Annonce complète pas encore relue.",
   "trouve_le": "2027-01-01"
  },
@@ -1698,7 +1066,7 @@
   "lieu": "Côte d'Ivoire",
   "date": "",
   "lien": "https://jobs.lever.co/heetch/f64889de-3b35-4a32-95d2-8c5dbfa31410",
-  "raison": "Stage dans le privé. Indemnité, durée et date à lire sur l'annonce.",
+  "raison": "Page lue, mais ancienne : impossible de vérifier d'ici que le stage est encore ouvert. Indemnité non précisée.",
   "trouve_le": "2027-01-01"
  },
  {
@@ -1712,7 +1080,7 @@
   "lieu": "Côte d'Ivoire",
   "date": "",
   "lien": "https://jobs.lever.co/heetch/a3f9bfe6-4460-4e07-945b-61708115b105",
-  "raison": "Stage dans le privé. Indemnité, durée et date à lire sur l'annonce.",
+  "raison": "Page lue, mais ancienne : impossible de vérifier d'ici que le stage est encore ouvert. Indemnité non précisée.",
   "trouve_le": "2027-01-01"
  },
  {
@@ -1726,7 +1094,7 @@
   "lieu": "Côte d'Ivoire",
   "date": "",
   "lien": "https://jobs.lever.co/heetch/b8cbc164-a0aa-4f69-bc83-83383357563d",
-  "raison": "Stage dans le privé. Indemnité, durée et date à lire sur l'annonce.",
+  "raison": "Page lue, mais ancienne : impossible de vérifier d'ici que le stage est encore ouvert. Indemnité annoncée : 100 000 FCFA par mois.",
   "trouve_le": "2027-01-01"
  },
  {
@@ -1740,7 +1108,7 @@
   "lieu": "Côte d'Ivoire",
   "date": "",
   "lien": "https://jobs.lever.co/heetch/9423fae2-b334-4bdd-9f53-3e45aa05dc5c",
-  "raison": "Stage dans le privé. Indemnité, durée et date à lire sur l'annonce.",
+  "raison": "Page lue, mais ancienne : impossible de vérifier d'ici que le stage est encore ouvert. Indemnité non précisée.",
   "trouve_le": "2027-01-01"
  },
  {

@@ -9389,6 +9389,60 @@
    "cloturee": false,
    "mois_ouverture": 0,
    "mois_cloture": 3
+  },
+  {
+   "nom": "Doctorat en mathématiques à l'Université d'Édimbourg",
+   "nom_en": "PhD in mathematics at the University of Edinburgh",
+   "logo": "",
+   "destination_fr": "Royaume-Uni",
+   "destination_en": "United Kingdom",
+   "niveaux": [
+    "Doctorat"
+   ],
+   "public_fr": "Candidats de tous les pays ayant un très bon dossier en mathématiques",
+   "public_en": "Applicants from all countries with a very strong record in mathematics",
+   "texte_fr": "L'école de mathématiques paie les frais de scolarité et une allocation pendant quatre ans à plusieurs doctorants. La demande d'admission suffit pour être étudié, sans autre dossier. Une bourse du collège doctoral est aussi ouverte aux étrangers jusqu'au 1er février 2027, avec une demande à part : demandez votre admission au moins dix jours ouvrés avant.",
+   "texte_en": "The School of Mathematics covers tuition fees and a stipend for four years for several PhD students. Your admission application is enough, with no separate form. A Doctoral College scholarship is also open to overseas applicants until 1 February 2027, with a separate application: apply for admission at least ten working days before.",
+   "lien": "https://maths.ed.ac.uk/studying-here/pgr/phd-application/funding",
+   "periode_fr": "Jusqu'au 18 janvier 2027",
+   "periode_en": "Until 18 January 2027",
+   "domaines": [
+    "sci"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "2027-01-18",
+   "lien_date_limite": "https://maths.ed.ac.uk/studying-here/pgr/phd-application/funding",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 1
+  },
+  {
+   "nom": "Master en informatique à l'Université de Trente, bourses au mérite",
+   "nom_en": "Master's in Computer Science at the University of Trento, merit scholarships",
+   "logo": "",
+   "destination_fr": "Italie",
+   "destination_en": "Italy",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Étudiants non européens vivant hors d'Italie, titulaires ou bientôt titulaires d'une licence",
+   "public_en": "Non-European students living outside Italy who hold or will soon hold a bachelor's",
+   "texte_fr": "Le master compte 60 places pour les étudiants non européens. Les bourses sont limitées et données selon la note d'admission, sans demande à part : être admis ne garantit donc pas la bourse. Une chambre sur le campus est garantie contre un loyer. Les frais de dossier sont de 30 euros.",
+   "texte_en": "The master's has 60 places for non-European students. Scholarships are limited and awarded on the admission score, with no separate application, so admission does not guarantee a scholarship. On-campus housing is guaranteed for a rent. The application fee is 30 euros.",
+   "lien": "https://corsi.unitn.it/en/computer-science-master/enrollment/admission-extra-europeans",
+   "periode_fr": "Du 14 janvier au 4 mars 2027, 12 h (heure de Rome)",
+   "periode_en": "From 14 January to 4 March 2027, noon (Rome time)",
+   "domaines": [
+    "sci"
+   ],
+   "financement": "v",
+   "pays_eligibles": [],
+   "date_limite": "2027-03-04",
+   "lien_date_limite": "https://corsi.unitn.it/en/computer-science-master/enrollment/admission-extra-europeans",
+   "cloturee": false,
+   "mois_ouverture": 1,
+   "mois_cloture": 3
   }
  ]
 }
