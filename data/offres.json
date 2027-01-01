@@ -3430,6 +3430,38 @@
    "date_limite": "2027-01-15",
    "en_continu": false,
    "lien": "https://tigp.sinica.edu.tw/pages/3127"
+  },
+  {
+   "type": "stage",
+   "pays": [],
+   "langue_travail": "en",
+   "source": "officielle",
+   "verifie_le": "2027-01-01",
+   "ajoute_le": "2027-01-01",
+   "nom_fr": "Stage de recherche à l'Université nationale de Singapour (IRIS@NUS)",
+   "nom_en": "Research internship at the National University of Singapore (IRIS@NUS)",
+   "organisme": "National University of Singapore",
+   "conditions_fr": "Pour les étudiants inscrits à plein temps en licence, après deux années terminées, ou en master, dans tous les domaines, avec une moyenne d'au moins 3,5 sur 4. Le stage se fait entre mai et octobre 2027. L'université verse 1 200 dollars de Singapour par mois, 600 pour le voyage, et loge gratuitement sur le campus. La priorité va aux étudiants d'Asie du Sud-Est. Les lettres de recommandation peuvent arriver jusqu'au 15 janvier.",
+   "conditions_en": "For students enrolled full-time in a bachelor's degree, with two years completed, or in a master's, in any field, with a GPA of at least 3.5 out of 4. The internship takes place between May and October 2027. The university pays S$1,200 a month, S$600 for travel, and gives free campus housing. Priority goes to students from Southeast Asia. Recommendation letters can arrive until 15 January.",
+   "date_limite": "2027-01-08",
+   "en_continu": false,
+   "lien": "https://nusgs.nus.edu.sg/page/irisnus/"
+  },
+  {
+   "type": "stage",
+   "pays": [],
+   "langue_travail": "en",
+   "source": "officielle",
+   "verifie_le": "2027-01-01",
+   "ajoute_le": "2027-01-01",
+   "nom_fr": "Stage NIMS en science des matériaux, Japon",
+   "nom_en": "NIMS internship in materials science, Japan",
+   "organisme": "NIMS, Japon",
+   "conditions_fr": "Pour les étudiants de licence, master ou doctorat qui restent inscrits pendant tout le stage. Il dure 90 jours au plus, entre avril 2027 et mars 2028, avec une indemnité par jour et le logement payé, hors charges. L'aide pour le billet d'avion ne concerne que la licence. Il faut d'abord trouver un chercheur du NIMS qui vous accepte, car c'est lui qui dépose le dossier. Écrivez à un seul chercheur à la fois, dès maintenant.",
+   "conditions_en": "For bachelor's, master's or PhD students who stay enrolled throughout the internship. It lasts up to 90 days, between April 2027 and March 2028, with a daily allowance and housing paid, utilities excluded. Help with airfare is for bachelor's students only. You must first find a NIMS researcher who accepts you, because the researcher submits the file. Write to one researcher at a time, starting now.",
+   "date_limite": "2027-01-29",
+   "en_continu": false,
+   "lien": "https://www.nims.go.jp/eng/hr-development/internship.html"
   }
  ]
 }

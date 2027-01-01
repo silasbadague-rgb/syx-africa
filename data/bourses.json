@@ -8492,6 +8492,362 @@
    "cloturee": false,
    "mois_ouverture": 1,
    "mois_cloture": 0
+  },
+  {
+   "nom": "ILSPSD, master Erasmus Mundus en droit international, paix et sécurité",
+   "nom_en": "ILSPSD, Erasmus Mundus master's in international law, peace and security",
+   "logo": "",
+   "destination_fr": "Allemagne, Espagne, Belgique, Portugal, Estonie, Royaume-Uni",
+   "destination_en": "Germany, Spain, Belgium, Portugal, Estonia, United Kingdom",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Licenciés en droit ou dans une discipline proche, selon les conditions du site",
+   "public_en": "Graduates in law or a related field, subject to the entry requirements on the site",
+   "texte_fr": "Le droit international appliqué aux conflits, à la paix et au développement durable, avec l'université Leuphana comme coordinatrice. Les boursiers ne paient pas de frais et reçoivent 1 400 euros par mois. Une partie des bourses est réservée à des régions ciblées, dont l'Afrique. Le dossier demande des lettres de recommandation et une preuve d'anglais, et il reste très peu de jours.",
+   "texte_en": "International law applied to conflict, peace and sustainable development, coordinated by Leuphana University. Scholarship holders pay no fees and receive €1,400 a month. Some scholarships are set aside for targeted regions, including Africa. The file needs reference letters and proof of English, and very few days are left.",
+   "lien": "https://master-international-law-erasmusmundus.eu/step-by-step-application-guide/",
+   "periode_fr": "Du 1er octobre 2026 au 4 janvier 2027, 23 h 59 (heure de Berlin)",
+   "periode_en": "From 1 October 2026 to 4 January 2027, 11:59 pm (Berlin time)",
+   "domaines": [
+    "dev"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "2027-01-04",
+   "lien_date_limite": "https://master-international-law-erasmusmundus.eu/step-by-step-application-guide/",
+   "cloturee": false,
+   "mois_ouverture": 10,
+   "mois_cloture": 1
+  },
+  {
+   "nom": "STEPS, master Erasmus Mundus en transport électrique et énergie",
+   "nom_en": "STEPS, Erasmus Mundus master's in electric transport and power systems",
+   "logo": "",
+   "destination_fr": "Espagne, Allemagne, Italie, Portugal",
+   "destination_en": "Spain, Germany, Italy, Portugal",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Licenciés en génie électrique ou dans une spécialité proche",
+   "public_en": "Graduates in electrical engineering or a related field",
+   "texte_fr": "Une formation d'ingénieur sur les réseaux électriques et les véhicules propres, dans au moins trois pays. La bourse complète paie les frais et ajoute 1 400 euros par mois. Il existe aussi une dispense de frais seule. Deux boursiers au plus par nationalité, donc soignez le dossier.",
+   "texte_en": "Engineering training on power grids and clean vehicles, in at least three countries. The full scholarship pays the fees and adds €1,400 a month. A fee waiver alone also exists. No more than two holders share a nationality, so take care with your file.",
+   "lien": "https://www.emjmdstepsrock.eu/",
+   "periode_fr": "Jusqu'au 8 janvier 2027",
+   "periode_en": "Until 8 January 2027",
+   "domaines": [
+    "sci"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "2027-01-08",
+   "lien_date_limite": "https://www.emjmdstepsrock.eu/",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 1
+  },
+  {
+   "nom": "TELME, master Erasmus Mundus pour enseigner les langues",
+   "nom_en": "TELME, Erasmus Mundus master's in language teaching",
+   "logo": "",
+   "destination_fr": "Europe",
+   "destination_en": "Europe",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Licenciés attirés par l'enseignement des langues étrangères",
+   "public_en": "Graduates drawn to teaching foreign languages",
+   "texte_fr": "Ce master prépare des enseignants et des concepteurs de cours de langues pour des classes où se mêlent plusieurs cultures. On étudie dans plusieurs pays d'Europe. L'admission et la bourse Erasmus Mundus se demandent ensemble. Résultats avant la fin de mars.",
+   "texte_en": "This master's trains teachers and designers of language courses for classes that mix several cultures. You study in several European countries. Admission and the Erasmus Mundus scholarship are requested together. Results by the end of March.",
+   "lien": "https://telme.hypotheses.org/application",
+   "periode_fr": "Du 3 octobre 2026 au 10 janvier 2027, midi (heure de Paris)",
+   "periode_en": "From 3 October 2026 to 10 January 2027, noon (Paris time)",
+   "domaines": [
+    "*"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "2027-01-10",
+   "lien_date_limite": "https://www.mastere.tn/en/?p=19023",
+   "cloturee": false,
+   "mois_ouverture": 10,
+   "mois_cloture": 1
+  },
+  {
+   "nom": "ReSound, master Erasmus Mundus en création sonore",
+   "nom_en": "ReSound, Erasmus Mundus master's in sound",
+   "logo": "",
+   "destination_fr": "Portugal et Europe",
+   "destination_en": "Portugal and Europe",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Licenciés en son, musique, cinéma ou médias, ou autres diplômés avec une vraie expérience du domaine",
+   "public_en": "Graduates in sound, music, film or media, or other graduates with real experience in the field",
+   "texte_fr": "Pour ceux qui travaillent le son au cinéma, en musique ou dans les médias. Il y a 24 places au plus par an, et seule une partie est financée, avec les frais payés et 1 400 euros par mois. Joignez trois réalisations au maximum et un IELTS de 6.0 ou équivalent. La lettre doit être écrite sans intelligence artificielle.",
+   "texte_en": "For people who work with sound in film, music or media. There are at most 24 places a year and only some are funded, with fees paid and €1,400 a month. Attach no more than three works and an IELTS of 6.0 or equivalent. The letter must be written without artificial intelligence.",
+   "lien": "https://resound-ma.eu/application/",
+   "periode_fr": "Jusqu'au 12 janvier 2027",
+   "periode_en": "Until 12 January 2027",
+   "domaines": [
+    "*"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "2027-01-12",
+   "lien_date_limite": "https://resound-ma.eu/application/",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 1
+  },
+  {
+   "nom": "Choreomundus, master Erasmus Mundus en danse et patrimoine",
+   "nom_en": "Choreomundus, Erasmus Mundus master's in dance and heritage",
+   "logo": "",
+   "destination_fr": "Lituanie, Grèce, France, Royaume-Uni",
+   "destination_en": "Lithuania, Greece, France, United Kingdom",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Licenciés intéressés par la danse, l'anthropologie ou le patrimoine culturel",
+   "public_en": "Graduates interested in dance, anthropology or cultural heritage",
+   "texte_fr": "Les danses traditionnelles y sont étudiées comme un savoir à transmettre, un beau sujet pour l'Afrique. Tous les admis sont dispensés de frais, et 17 d'entre eux reçoivent en plus 1 400 euros par mois pendant deux ans. Aucune demande de bourse séparée à faire. Entretiens à la mi-février, réponse avant le 23 février.",
+   "texte_en": "Traditional dances are studied here as knowledge to pass on, a fine subject for Africa. Everyone admitted is exempt from fees, and 17 of them also receive €1,400 a month for two years. No separate scholarship request is needed. Interviews in mid-February, answer by 23 February.",
+   "lien": "https://choreomundus.org/for-applicants/how-to-apply/",
+   "periode_fr": "Du 15 octobre 2026 au 15 janvier 2027, 23 h 59 (heure de Vilnius)",
+   "periode_en": "From 15 October 2026 to 15 January 2027, 11:59 pm (Vilnius time)",
+   "domaines": [
+    "*"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "2027-01-15",
+   "lien_date_limite": "https://choreomundus.org/for-applicants/deadlines/",
+   "cloturee": false,
+   "mois_ouverture": 10,
+   "mois_cloture": 1
+  },
+  {
+   "nom": "EMABG, master Erasmus Mundus en génétique animale",
+   "nom_en": "EMABG, Erasmus Mundus master's in animal breeding and genetics",
+   "logo": "",
+   "destination_fr": "Autriche, Pays-Bas, Allemagne, France, Suède, Norvège",
+   "destination_en": "Austria, Netherlands, Germany, France, Sweden, Norway",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Licenciés en sciences animales, biologie ou génétique",
+   "public_en": "Graduates in animal science, biology or genetics",
+   "texte_fr": "On y apprend à améliorer les races d'élevage grâce à la génétique, utile pour le lait, la viande et la résistance aux maladies. Une quinzaine de bourses par promotion, avec 1 400 euros par mois pendant 24 mois.",
+   "texte_en": "You learn to improve livestock breeds through genetics, useful for milk, meat and disease resistance. About fifteen scholarships per intake, with €1,400 a month for 24 months.",
+   "lien": "https://www.emabg.eu/",
+   "periode_fr": "Jusqu'au 15 janvier 2027",
+   "periode_en": "Until 15 January 2027",
+   "domaines": [
+    "agri",
+    "sci"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "2027-01-15",
+   "lien_date_limite": "https://www.emabg.eu/",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 1
+  },
+  {
+   "nom": "QuBiD, master Erasmus Mundus en biodiversité et données",
+   "nom_en": "QuBiD, Erasmus Mundus master's in quantitative biodiversity",
+   "logo": "",
+   "destination_fr": "Pologne, Italie et un troisième pays d'Europe",
+   "destination_en": "Poland, Italy and a third European country",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Licenciés en biologie, environnement ou sciences proches, très à l'aise en anglais",
+   "public_en": "Graduates in biology, environment or related sciences, very comfortable in English",
+   "texte_fr": "Varsovie puis Milan, avant une spécialisation à Prague, Paris, Copenhague ou Tartu. La bourse paie les frais et 1 400 euros par mois. L'anglais demandé est élevé, niveau C1, soit un IELTS de 7.0. Ce premier tour n'offre que cinq places hors Europe. Une page du site cite le 1er janvier, le calendrier officiel le 15 : déposez au plus vite.",
+   "texte_en": "Warsaw then Milan, before a specialisation in Prague, Paris, Copenhagen or Tartu. The scholarship pays the fees and €1,400 a month. The English level is high, C1, meaning an IELTS of 7.0. This first round has only five places for non-Europeans. One page of the site mentions 1 January, the official calendar 15 January: apply as soon as you can.",
+   "lien": "https://qubid.eu/application/",
+   "periode_fr": "Premier tour du 15 novembre 2026 au 15 janvier 2027, pour les candidats hors d'Europe",
+   "periode_en": "First round from 15 November 2026 to 15 January 2027, for applicants outside Europe",
+   "domaines": [
+    "sci",
+    "agri"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "2027-01-15",
+   "lien_date_limite": "https://qubid.eu/application/",
+   "cloturee": false,
+   "mois_ouverture": 11,
+   "mois_cloture": 1,
+   "date_a_confirmer": true
+  },
+  {
+   "nom": "MITRA, master Erasmus Mundus sur les migrations, avec Dakar",
+   "nom_en": "MITRA, Erasmus Mundus master's on migration, with Dakar",
+   "logo": "",
+   "destination_fr": "France, Sénégal et Europe",
+   "destination_en": "France, Senegal and Europe",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Licenciés en sciences humaines et sociales, qui parlent français et anglais",
+   "public_en": "Humanities and social science graduates who speak French and English",
+   "texte_fr": "Un master en français et en anglais, piloté par l'université de Lille, avec Dakar parmi les villes partenaires. Il faut un niveau B2 dans les deux langues. La bourse vaut 1 400 euros par mois pendant 24 mois. Le site ferme à minuit, donc envoyez tout le 16 janvier au plus tard. Résultats en avril.",
+   "texte_en": "A master's taught in French and English, led by the University of Lille, with Dakar among the partner cities. You need a B2 level in both languages. The scholarship is worth €1,400 a month for 24 months. The site closes at midnight, so send everything by 16 January at the latest. Results in April.",
+   "lien": "https://www.master-mitra.eu/fr/",
+   "periode_fr": "Jusqu'au 17 janvier 2027, 0 h (heure de Paris)",
+   "periode_en": "Until 17 January 2027, 12 am (Paris time)",
+   "domaines": [
+    "dev"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "2027-01-17",
+   "lien_date_limite": "https://www.mastere.tn/en/?p=19023",
+   "cloturee": false,
+   "mois_ouverture": 10,
+   "mois_cloture": 1
+  },
+  {
+   "nom": "EESIC, master Erasmus Mundus en génie de l'environnement",
+   "nom_en": "EESIC, Erasmus Mundus master's in environmental engineering",
+   "logo": "",
+   "destination_fr": "Italie, Portugal, Espagne",
+   "destination_en": "Italy, Portugal, Spain",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Licenciés en génie civil, environnement ou ingénierie proche",
+   "public_en": "Graduates in civil, environmental or related engineering",
+   "texte_fr": "Trois universités, Trente, Lisbonne et Valence, forment des ingénieurs de l'environnement. Les boursiers reçoivent 1 400 euros par mois sans payer de frais. Certaines bourses peuvent être gardées pour des régions ciblées, dont l'Afrique subsaharienne. Les meilleurs candidats sans bourse paient 2 000 euros par an au lieu de 8 000.",
+   "texte_en": "Three universities, Trento, Lisbon and Valencia, train environmental engineers. Scholarship holders receive €1,400 a month and pay no fees. Some scholarships may be kept for targeted regions, including sub-Saharan Africa. The best candidates without one pay €2,000 a year instead of €8,000.",
+   "lien": "https://eesic.eu/admission",
+   "periode_fr": "Jusqu'au 18 janvier 2027, 23 h 59 (heure de Rome)",
+   "periode_en": "Until 18 January 2027, 11:59 pm (Rome time)",
+   "domaines": [
+    "sci"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "2027-01-18",
+   "lien_date_limite": "https://eesic.eu/admission",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 1
+  },
+  {
+   "nom": "DENSYS 2.0, master Erasmus Mundus en énergie décentralisée",
+   "nom_en": "DENSYS 2.0, Erasmus Mundus master's in decentralised energy",
+   "logo": "",
+   "destination_fr": "France, Suède, Italie, Espagne",
+   "destination_en": "France, Sweden, Italy, Spain",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Licenciés en génie énergétique, mécanique, électrique ou chimique",
+   "public_en": "Graduates in energy, mechanical, electrical or chemical engineering",
+   "texte_fr": "Comment alimenter un village ou un quartier sans dépendre du grand réseau : c'est le cœur de ce master. La première année se passe à Nancy, puis à Stockholm, Turin ou Barcelone. La bourse paie les frais et 1 400 euros par mois. Le programme dit accueillir volontiers les dossiers d'Afrique et offre aussi des réductions de frais.",
+   "texte_en": "How to power a village or a district without relying on the main grid: that is the heart of this master's. The first year is in Nancy, then Stockholm, Turin or Barcelona. The scholarship pays the fees and €1,400 a month. The programme says it welcomes files from Africa and also offers reduced fees.",
+   "lien": "https://densys.univ-lorraine.fr/",
+   "periode_fr": "Du 12 octobre 2026 au 27 janvier 2027, 18 h (heure de Paris)",
+   "periode_en": "From 12 October 2026 to 27 January 2027, 6 pm (Paris time)",
+   "domaines": [
+    "sci"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "2027-01-27",
+   "lien_date_limite": "https://densys.univ-lorraine.fr/",
+   "cloturee": false,
+   "mois_ouverture": 10,
+   "mois_cloture": 1
+  },
+  {
+   "nom": "AMASE, master Erasmus Mundus en science des matériaux",
+   "nom_en": "AMASE, Erasmus Mundus master's in materials science",
+   "logo": "",
+   "destination_fr": "Europe",
+   "destination_en": "Europe",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Licenciés en matériaux, physique, chimie ou ingénierie",
+   "public_en": "Graduates in materials, physics, chemistry or engineering",
+   "texte_fr": "On étudie dans deux universités et dans deux langues, parmi l'anglais, le français, l'allemand et l'espagnol. Attention au choix de l'université d'entrée : pour Luleå, en Suède, la date est le 15 janvier, et pour les autres le 15 février. Des bourses Erasmus Mundus complètes et partielles sont prévues, sans demande séparée.",
+   "texte_en": "You study at two universities and in two languages, from English, French, German and Spanish. Mind your entrance university: for Luleå, in Sweden, the date is 15 January, and for the others 15 February. Full and partial Erasmus Mundus scholarships are planned, with no separate request.",
+   "lien": "https://www.eusmat.net/international-studies/master/amase/application/",
+   "periode_fr": "Jusqu'au 15 janvier 2027 pour Luleå, jusqu'au 15 février 2027 pour les autres universités",
+   "periode_en": "Until 15 January 2027 for Luleå, until 15 February 2027 for the other universities",
+   "domaines": [
+    "sci"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "2027-02-15",
+   "lien_date_limite": "https://www.eusmat.net/international-studies/master/amase/application/deadlines/",
+   "cloturee": false,
+   "mois_ouverture": 10,
+   "mois_cloture": 2
+  },
+  {
+   "nom": "Bourse de l'UCAS, Académie chinoise des sciences",
+   "nom_en": "UCAS Scholarship, Chinese Academy of Sciences",
+   "logo": "",
+   "destination_fr": "Chine",
+   "destination_en": "China",
+   "niveaux": [
+    "Master",
+    "Doctorat"
+   ],
+   "public_fr": "Nés après le 1er janvier 1997 pour le master, après le 1er janvier 1992 pour le doctorat",
+   "public_en": "Born after 1 January 1997 for a master's, after 1 January 1992 for a PhD",
+   "texte_fr": "La bourse complète paie les frais, l'assurance et le logement de base à Pékin. Elle garantit au moins 3 000 yuans par mois en master et 3 500 en doctorat, pendant trois ans au plus. Il existe aussi une bourse partielle, sans allocation mensuelle. Ne présentez pas deux encadreurs à la fois, le dossier serait écarté.",
+   "texte_en": "The full scholarship pays fees, insurance and basic housing in Beijing. It guarantees at least 3,000 yuan a month for a master's and 3,500 for a PhD, for up to three years. A partial scholarship, without the monthly allowance, also exists. Do not apply with two supervisors at once, or your file will be rejected.",
+   "lien": "https://english.ucas.ac.cn/index.php/admission/international-students/financial-aid/6827-ucas-scholarship-for-international-students-2027-call-for-applications",
+   "periode_fr": "Jusqu'au 28 février 2027 (heure de Pékin)",
+   "periode_en": "Until 28 February 2027 (Beijing time)",
+   "domaines": [
+    "sci"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "2027-02-28",
+   "lien_date_limite": "https://english.ucas.ac.cn/index.php/admission/international-students/financial-aid/6827-ucas-scholarship-for-international-students-2027-call-for-applications",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 2
+  },
+  {
+   "nom": "Bourse Michael Wong Pakshong, master à Bristol",
+   "nom_en": "Michael Wong Pakshong Bursary, master's in Bristol",
+   "logo": "",
+   "destination_fr": "Royaume-Uni",
+   "destination_en": "United Kingdom",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Futurs étudiants en master d'un an en économie, éducation, politique, gestion ou droit",
+   "public_en": "Future students on a one-year master's in economics, education, politics, business or law",
+   "texte_fr": "Une seule aide de 5 000 livres est offerte chaque année pour les dépenses de vie. Elle ne paie pas les frais de scolarité, à financer autrement. On peut la demander avant même d'avoir une offre d'admission.",
+   "texte_en": "Only one award of £5,000 is given each year for living costs. It does not pay tuition, which must be funded another way. You can apply even before you have an admission offer.",
+   "lien": "https://www.bristol.ac.uk/students/support/finances/scholarships/wong-pakshong-bursary/",
+   "periode_fr": "Jusqu'au 19 mars 2027, 13 h (heure de Londres)",
+   "periode_en": "Until 19 March 2027, 1 pm (London time)",
+   "domaines": [
+    "eco",
+    "dev"
+   ],
+   "financement": "p",
+   "pays_eligibles": [],
+   "date_limite": "2027-03-19",
+   "lien_date_limite": "https://www.bristol.ac.uk/students/support/finances/scholarships/wong-pakshong-bursary/",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 3
   }
  ]
 }
