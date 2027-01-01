@@ -3366,6 +3366,54 @@
    "date_limite": "",
    "en_continu": true,
    "lien": "https://admissions.kaust.edu.sa/study/internships"
+  },
+  {
+   "type": "stage",
+   "pays": [],
+   "langue_travail": "en",
+   "source": "officielle",
+   "verifie_le": "2027-01-01",
+   "ajoute_le": "2027-01-01",
+   "nom_fr": "École d'été de recherche 2027 du Vienna BioCenter, Autriche",
+   "nom_en": "Vienna BioCenter Summer School 2027, Austria",
+   "organisme": "Vienna BioCenter",
+   "conditions_fr": "Pour les étudiants en sciences de la vie, en licence ou en début de master, avec au moins deux années d'université. Le programme ouvert à tous les pays dure neuf semaines, du 1er juillet au 31 août 2027, dans un laboratoire de Vienne. Il offre environ 820 euros nets par mois, le logement, le voyage et les frais de visa. Les places sont peu nombreuses : 13 pour ce programme.",
+   "conditions_en": "For life-science students at bachelor's or early master's level, with at least two years of university. The programme open to all countries lasts nine weeks, from 1 July to 31 August 2027, in a Vienna laboratory. It offers about €820 net a month, housing, travel and visa costs. Places are few: 13 for this programme.",
+   "date_limite": "2027-01-11",
+   "en_continu": false,
+   "lien": "https://training.vbc.ac.at/summer-school/"
+  },
+  {
+   "type": "stage",
+   "pays": [],
+   "langue_travail": "en",
+   "source": "officielle",
+   "verifie_le": "2027-01-01",
+   "ajoute_le": "2027-01-01",
+   "nom_fr": "Stage d'été 2027 à l'Institut Max Planck d'astronomie, Heidelberg",
+   "nom_en": "Max Planck Institute for Astronomy Summer Internship 2027, Heidelberg",
+   "organisme": "Max Planck Institute for Astronomy",
+   "conditions_fr": "Pour les étudiants de licence ou de master du monde entier qui veulent découvrir la recherche en astronomie. Le stage dure jusqu'à trois mois, à plein temps et en anglais, avec une aide d'environ 1 000 euros par mois. Il faut classer ses projets préférés dans le formulaire et fournir une lettre de référence. Envoyez votre dossier la veille, car la clôture est annoncée en fin de matinée.",
+   "conditions_en": "For bachelor's or master's students from anywhere in the world who want to discover research in astronomy. The internship lasts up to three months, full-time and in English, with support of about €1,000 a month. You rank your preferred projects on the form and provide a reference letter. Send your file the day before, as closing is announced for late morning.",
+   "date_limite": "2027-01-14",
+   "en_continu": false,
+   "lien": "https://www.mpia.de/en/careers/internships/summer"
+  },
+  {
+   "type": "stage",
+   "pays": [],
+   "langue_travail": "en",
+   "source": "officielle",
+   "verifie_le": "2027-01-01",
+   "ajoute_le": "2027-01-01",
+   "nom_fr": "Stage d'été UTSIP Kashiwa 2027, Université de Tokyo",
+   "nom_en": "UTSIP Kashiwa 2027 summer internship, University of Tokyo",
+   "organisme": "Université de Tokyo",
+   "conditions_fr": "Pour les étudiants de licence inscrits dans une université hors du Japon. Le programme va du 21 juin au 6 août 2027, avec un travail en laboratoire, des cours et du japonais, pour environ 14 participants. L'université donne 130 000 yens et le logement, mais demande 70 000 yens de participation. Vérifiez qui paie le billet d'avion. Clôture à 17 h, heure du Japon.",
+   "conditions_en": "For bachelor's students enrolled at a university outside Japan. The programme runs from 21 June to 6 August 2027, with laboratory work, lectures and Japanese classes, for about 14 participants. The university gives 130,000 yen and housing, but charges a 70,000 yen participation fee. Check who pays the airfare. Closes at 5 pm, Japan time.",
+   "date_limite": "2027-01-13",
+   "en_continu": false,
+   "lien": "https://www.ilo.k.u-tokyo.ac.jp/utsip-apply/ilo/application/form"
   }
  ]
 }

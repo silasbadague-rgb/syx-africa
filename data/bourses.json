@@ -7158,6 +7158,429 @@
    "cloturee": false,
    "mois_ouverture": 12,
    "mois_cloture": 2
+  },
+  {
+   "nom": "Bourse KAIST pour la licence, Corée du Sud",
+   "nom_en": "KAIST undergraduate scholarship, South Korea",
+   "logo": "",
+   "destination_fr": "Corée du Sud",
+   "destination_en": "South Korea",
+   "niveaux": [
+    "Licence"
+   ],
+   "public_fr": "Lycéens et bacheliers étrangers, forts en sciences",
+   "public_en": "International school leavers who are strong in science",
+   "texte_fr": "KAIST est une grande université de sciences et de technologie. Sa bourse paie les frais de scolarité pendant huit semestres, l'assurance maladie et 350 000 wons par mois. Il n'y a pas de dossier à part : on choisit la bourse KAIST dans la demande d'admission. Les lettres de recommandation sont acceptées jusqu'au 21 janvier. Frais de dossier : 80 dollars.",
+   "texte_en": "KAIST is a leading science and technology university. Its scholarship pays tuition for eight semesters, health insurance and 350,000 won a month. There is no separate form: you select the KAIST scholarship in the admission application. Recommendation letters are accepted until 21 January. Application fee: 80 dollars.",
+   "lien": "https://admission.kaist.ac.kr/intl-undergraduate/application",
+   "periode_fr": "Du 10 novembre 2026 au 14 janvier 2027, 18 h (heure de Corée)",
+   "periode_en": "From 10 November 2026 to 14 January 2027, 6 pm (Korea time)",
+   "domaines": [
+    "sci"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "2027-01-14",
+   "lien_date_limite": "https://admission.kaist.ac.kr/intl-undergraduate/application",
+   "cloturee": false,
+   "mois_ouverture": 11,
+   "mois_cloture": 1
+  },
+  {
+   "nom": "Bourse KAIST pour le master et le doctorat, Corée du Sud",
+   "nom_en": "KAIST graduate scholarship, South Korea",
+   "logo": "",
+   "destination_fr": "Corée du Sud",
+   "destination_en": "South Korea",
+   "niveaux": [
+    "Master",
+    "Doctorat"
+   ],
+   "public_fr": "Étudiants étrangers qui demandent un master ou un doctorat à KAIST",
+   "public_en": "International students applying for a master's or PhD at KAIST",
+   "texte_fr": "La bourse couvre tous les frais de scolarité et l'assurance maladie. On coche la bourse KAIST dans la demande d'admission et le dossier est étudié d'office. Le dépôt ouvre le 7 janvier, donc préparez dès maintenant vos relevés et vos lettres. Réponse le 28 mai 2027.",
+   "texte_en": "The scholarship covers full tuition and health insurance. You tick the KAIST scholarship in the admission application and are considered automatically. Submission opens on 7 January, so prepare your transcripts and letters now. Results on 28 May 2027.",
+   "lien": "https://admission.kaist.ac.kr/",
+   "periode_fr": "Du 7 janvier au 5 février 2027, 17 h (heure de Corée)",
+   "periode_en": "From 7 January to 5 February 2027, 5 pm (Korea time)",
+   "domaines": [
+    "sci"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "2027-02-05",
+   "lien_date_limite": "https://admission.kaist.ac.kr/wz/api/board/44/2279/download/0",
+   "cloturee": false,
+   "mois_ouverture": 1,
+   "mois_cloture": 2,
+   "date_ouverture": "2027-01-07"
+  },
+  {
+   "nom": "Bourses de licence de l'UNIST, Corée du Sud",
+   "nom_en": "UNIST undergraduate scholarships, South Korea",
+   "logo": "",
+   "destination_fr": "Corée du Sud",
+   "destination_en": "South Korea",
+   "niveaux": [
+    "Licence"
+   ],
+   "public_fr": "Bacheliers étrangers en ingénierie ou en gestion, dont aucun parent n'est coréen",
+   "public_en": "International school leavers in engineering or business, with no Korean parent",
+   "texte_fr": "L'UNIST, à Ulsan, supprime les frais de scolarité d'une partie de ses étudiants étrangers et donne aux meilleurs une aide mensuelle pour vivre. Le formulaire, les documents et les frais de dossier doivent tous arriver avant la date limite.",
+   "texte_en": "UNIST, in Ulsan, waives tuition for some of its international students and gives the best ones a monthly living allowance. The form, the documents and the application fee must all arrive before the deadline.",
+   "lien": "https://admu-intl.unist.ac.kr/",
+   "periode_fr": "Du 2 décembre 2026 au 22 janvier 2027",
+   "periode_en": "From 2 December 2026 to 22 January 2027",
+   "domaines": [
+    "sci",
+    "eco"
+   ],
+   "financement": "v",
+   "pays_eligibles": [],
+   "date_limite": "2027-01-22",
+   "lien_date_limite": "https://borderless.so/scholarships/unist/unist-global-uni-star-living-scholarship",
+   "cloturee": false,
+   "mois_ouverture": 12,
+   "mois_cloture": 1
+  },
+  {
+   "nom": "Bourses de la National Taiwan University (NTU)",
+   "nom_en": "National Taiwan University scholarships (NTU)",
+   "logo": "",
+   "destination_fr": "Taïwan",
+   "destination_en": "Taiwan",
+   "niveaux": [
+    "Licence",
+    "Master",
+    "Doctorat"
+   ],
+   "public_fr": "Étudiants étrangers qui demandent un diplôme à la NTU pour septembre 2027",
+   "public_en": "International students applying for a degree at NTU for September 2027",
+   "texte_fr": "La NTU propose plusieurs aides à ses nouveaux étudiants étrangers, de la réduction des frais à une allocation. La bourse suit la demande d'admission, donc les deux se préparent ensemble. Le montant dépend du niveau et de la faculté.",
+   "texte_en": "NTU offers several kinds of support to new international students, from reduced fees to an allowance. The scholarship follows the admission application, so prepare both together. The amount depends on the level and the faculty.",
+   "lien": "https://admissions.ntu.edu.tw/",
+   "periode_fr": "Second appel du 1er décembre 2026 au 28 janvier 2027, 16 h (heure de Taïwan)",
+   "periode_en": "Second round from 1 December 2026 to 28 January 2027, 4 pm (Taiwan time)",
+   "domaines": [
+    "*"
+   ],
+   "financement": "v",
+   "pays_eligibles": [],
+   "date_limite": "2027-01-28",
+   "lien_date_limite": "https://opportunityinside.com/scholarships/ntu-scholarship-taiwan-2027.html",
+   "cloturee": false,
+   "mois_ouverture": 12,
+   "mois_cloture": 1
+  },
+  {
+   "nom": "Bourse de licence de la National Tsing Hua University (NTHU)",
+   "nom_en": "National Tsing Hua University undergraduate scholarship (NTHU)",
+   "logo": "",
+   "destination_fr": "Taïwan",
+   "destination_en": "Taiwan",
+   "niveaux": [
+    "Licence"
+   ],
+   "public_fr": "Bacheliers étrangers qui visent une licence à la NTHU pour la rentrée 2027",
+   "public_en": "International school leavers aiming for a bachelor's at NTHU for autumn 2027",
+   "texte_fr": "Selon le dossier, la bourse réduit ou supprime les frais, et les meilleurs reçoivent aussi une allocation. Elle se demande dans le même formulaire que l'admission. Il faut deux lettres de recommandation.",
+   "texte_en": "Depending on your file, the scholarship reduces or waives fees, and the best candidates also receive an allowance. You request it on the same form as admission. Two recommendation letters are needed.",
+   "lien": "https://oga.site.nthu.edu.tw/?Lang=en",
+   "periode_fr": "Clôture annoncée le 25 janvier 2027, à confirmer sur le site",
+   "periode_en": "Closing announced for 25 January 2027, to be confirmed on the website",
+   "domaines": [
+    "*"
+   ],
+   "financement": "v",
+   "pays_eligibles": [],
+   "date_limite": "2027-01-25",
+   "lien_date_limite": "https://daadscholarship.com/nthu-international-student-scholarship-for-fall-2027-offers-fee-waivers-and-a-type-a-stipend/",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 1,
+   "date_a_confirmer": true
+  },
+  {
+   "nom": "Bourses de Taiwan Tech (NTUST), master et doctorat",
+   "nom_en": "Taiwan Tech (NTUST) scholarships, master's and PhD",
+   "logo": "",
+   "destination_fr": "Taïwan",
+   "destination_en": "Taiwan",
+   "niveaux": [
+    "Master",
+    "Doctorat"
+   ],
+   "public_fr": "Étudiants étrangers qui visent un master ou un doctorat enseigné en anglais",
+   "public_en": "International students aiming for a master's or PhD taught in English",
+   "texte_fr": "L'université nationale des sciences et technologies de Taïwan aide ses nouveaux étudiants étrangers. La demande de bourse est dans le formulaire d'admission. Chaque département fixe son niveau de langue et ses documents, à vérifier en premier.",
+   "texte_en": "Taiwan's National University of Science and Technology supports new international students. The scholarship request is inside the admission form. Each department sets its own language level and documents, so check those first.",
+   "lien": "https://admissions.ntust.edu.tw/",
+   "periode_fr": "Du 1er janvier au 9 mars 2027, midi (heure de Taïwan)",
+   "periode_en": "From 1 January to 9 March 2027, noon (Taiwan time)",
+   "domaines": [
+    "sci",
+    "eco"
+   ],
+   "financement": "p",
+   "pays_eligibles": [],
+   "date_limite": "2027-03-09",
+   "lien_date_limite": "https://opportunityinside.com/scholarships/ntust-scholarship-taiwan-2027.html",
+   "cloturee": false,
+   "mois_ouverture": 1,
+   "mois_cloture": 3
+  },
+  {
+   "nom": "President's International Scholarship of Excellence, Université York",
+   "nom_en": "President's International Scholarship of Excellence, York University",
+   "logo": "",
+   "destination_fr": "Canada",
+   "destination_en": "Canada",
+   "niveaux": [
+    "Licence"
+   ],
+   "public_fr": "Lycéens étrangers brillants, engagés dans le bénévolat ou les activités de leur école",
+   "public_en": "Outstanding international high-school students, active in volunteering or school activities",
+   "texte_fr": "York, à Toronto, donne 180 000 dollars canadiens sur quatre ans, soit 45 000 par an. Il faut demander l'admission, puis remplir le dossier de bourse. Votre école doit aussi vous présenter et envoyer sa lettre avant le 4 février 2027, donc parlez-en tout de suite à votre proviseur.",
+   "texte_en": "York, in Toronto, gives CAD 180,000 over four years, or 45,000 a year. You apply for admission, then complete the scholarship file. Your school must also nominate you and send its letter by 4 February 2027, so speak to your head teacher right away.",
+   "lien": "https://futurestudents.yorku.ca/presidents-international-scholarship-excellence-application-guides",
+   "periode_fr": "Jusqu'au 27 janvier 2027, 23 h 59 (heure de Toronto)",
+   "periode_en": "Until 27 January 2027, 11:59 pm (Toronto time)",
+   "domaines": [
+    "*"
+   ],
+   "financement": "p",
+   "pays_eligibles": [],
+   "date_limite": "2027-01-27",
+   "lien_date_limite": "https://futurestudents.yorku.ca/presidents-international-scholarship-excellence-application-guides",
+   "cloturee": false,
+   "mois_ouverture": 11,
+   "mois_cloture": 1
+  },
+  {
+   "nom": "Bourses d'entrée de l'Université de l'Alberta",
+   "nom_en": "University of Alberta entrance scholarships",
+   "logo": "",
+   "destination_fr": "Canada",
+   "destination_en": "Canada",
+   "niveaux": [
+    "Licence"
+   ],
+   "public_fr": "Étudiants étrangers qui entrent en première année de licence en septembre 2027",
+   "public_en": "International students entering the first year of a bachelor's in September 2027",
+   "texte_fr": "Un seul dossier donne accès à la plupart des bourses, dont l'International Leader, jusqu'à 15 000 dollars canadiens. La plus forte atteint 120 000 dollars sur quatre ans. Aucune ne paie tout. Demandez d'abord l'admission pour obtenir l'accès au portail. Une page du site parle aussi du 15 février : retenez la date la plus proche.",
+   "texte_en": "One file gives access to most awards, including the International Leader award of up to CAD 15,000. The largest reaches CAD 120,000 over four years. None pays everything. Apply for admission first to get access to the portal. One page of the site also mentions 15 February: work to the earlier date.",
+   "lien": "https://www.ualberta.ca/en/admissions/tuition-and-scholarships/international-entrance-scholarships/index.html",
+   "periode_fr": "Jusqu'au 10 janvier 2027",
+   "periode_en": "Until 10 January 2027",
+   "domaines": [
+    "*"
+   ],
+   "financement": "p",
+   "pays_eligibles": [],
+   "date_limite": "2027-01-10",
+   "lien_date_limite": "https://www.ualberta.ca/awards/scholarships",
+   "cloturee": false,
+   "mois_ouverture": 10,
+   "mois_cloture": 1
+  },
+  {
+   "nom": "Bourses Citoyennes et citoyens du monde, Université Laval",
+   "nom_en": "Citizens of the World scholarships, Université Laval",
+   "logo": "",
+   "destination_fr": "Canada",
+   "destination_en": "Canada",
+   "niveaux": [
+    "Licence",
+    "Master",
+    "Doctorat"
+   ],
+   "public_fr": "Étudiants étrangers qui demandent une nouvelle admission à l'Université Laval, à Québec",
+   "public_en": "International students making a new admission application to Université Laval, in Quebec City",
+   "texte_fr": "Une bonne option en français. La dernière édition donnait 20 000 dollars canadiens en licence ou en master, et 30 000 en doctorat. Il y a deux volets : l'excellence, parfois sans dossier à remplir, et l'engagement, avec une candidature. Sur le site, vérifiez le volet et la date de votre programme.",
+   "texte_en": "A good option in French. The last edition gave CAD 20,000 for a bachelor's or master's, and 30,000 for a PhD. There are two strands: excellence, sometimes with no form to fill in, and commitment, with an application. Check the strand and the date for your programme on the website.",
+   "lien": "https://www.ulaval.ca/espace-etudiant/bourses-et-aide-financiere/bourses-detudes/bourses-citoyennes-et-citoyens-du-monde-volets-excellence-et-engagement",
+   "periode_fr": "Clôture annoncée le 15 janvier 2027, à confirmer sur le site",
+   "periode_en": "Closing announced for 15 January 2027, to be confirmed on the website",
+   "domaines": [
+    "*"
+   ],
+   "financement": "p",
+   "pays_eligibles": [],
+   "date_limite": "2027-01-15",
+   "lien_date_limite": "https://www.ulaval.ca/espace-etudiant/bourses-et-aide-financiere/bourses-detudes/bourses-citoyennes-et-citoyens-du-monde-volets-excellence-et-engagement",
+   "cloturee": false,
+   "mois_ouverture": 11,
+   "mois_cloture": 1,
+   "date_a_confirmer": true
+  },
+  {
+   "nom": "Bourses UNESCO et Chine, la Grande Muraille",
+   "nom_en": "UNESCO and China Great Wall fellowships",
+   "logo": "",
+   "destination_fr": "Chine",
+   "destination_en": "China",
+   "niveaux": [
+    "Licence",
+    "Master",
+    "Doctorat"
+   ],
+   "public_fr": "Ressortissants des pays en développement invités, dont la plupart des pays d'Afrique",
+   "public_en": "Nationals of invited developing countries, including most African countries",
+   "texte_fr": "L'UNESCO et la Chine offrent 75 bourses pour étudier ou faire de la recherche dans une université chinoise, avec l'assurance et le voyage. On ne postule pas seul : le dossier passe par la Commission nationale pour l'UNESCO de votre pays. Elle peut fixer une date plus tôt, alors appelez-la cette semaine.",
+   "texte_en": "UNESCO and China offer 75 fellowships to study or do research at a Chinese university, with insurance and travel. You cannot apply alone: the file goes through your country's National Commission for UNESCO. It may set an earlier date, so call them this week.",
+   "lien": "https://www.unesco.org/en/fellowships/greatwall",
+   "periode_fr": "Jusqu'au 28 janvier 2027 auprès de la Commission nationale, qui transmet à l'UNESCO avant le 15 février",
+   "periode_en": "Until 28 January 2027 with the National Commission, which sends files to UNESCO by 15 February",
+   "domaines": [
+    "*"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "2027-01-28",
+   "lien_date_limite": "https://fellowshipsguide.com/unesco-china-fellowships-programme/",
+   "cloturee": false,
+   "mois_ouverture": 11,
+   "mois_cloture": 1,
+   "pays_a_verifier": true
+  },
+  {
+   "nom": "MBZUAI, master et doctorat en biologie computationnelle",
+   "nom_en": "MBZUAI, master's and PhD in computational biology",
+   "logo": "",
+   "destination_fr": "Émirats arabes unis",
+   "destination_en": "United Arab Emirates",
+   "niveaux": [
+    "Master",
+    "Doctorat"
+   ],
+   "public_fr": "Diplômés en sciences, informatique ou biologie, de toutes nationalités",
+   "public_en": "Graduates in science, computing or biology, of any nationality",
+   "texte_fr": "L'université d'intelligence artificielle d'Abou Dhabi garde cet appel ouvert alors que ses autres masters sont fermés. Les boursiers ont les frais payés et une allocation mensuelle. En master, l'admission ne donne pas toujours la bourse : lisez bien les règles. Une seule candidature par an est acceptée.",
+   "texte_en": "Abu Dhabi's artificial intelligence university keeps this call open while its other master's are closed. Funded students get fees paid and a monthly allowance. For a master's, admission does not always bring funding: read the rules carefully. Only one application a year is accepted.",
+   "lien": "https://mbzuai.ac.ae/study/admission-process",
+   "periode_fr": "Jusqu'au 22 janvier 2027, 17 h (heure d'Abou Dhabi)",
+   "periode_en": "Until 22 January 2027, 5 pm (Abu Dhabi time)",
+   "domaines": [
+    "sci",
+    "sante"
+   ],
+   "financement": "v",
+   "pays_eligibles": [],
+   "date_limite": "2027-01-22",
+   "lien_date_limite": "https://scholarwing.com/mbzuai-computational-biology-scholarship/",
+   "cloturee": false,
+   "mois_ouverture": 9,
+   "mois_cloture": 1
+  },
+  {
+   "nom": "M3EP, master Erasmus Mundus en économie et politique de l'environnement",
+   "nom_en": "M3EP, Erasmus Mundus master's in environmental economics and policy",
+   "logo": "",
+   "destination_fr": "Danemark et Europe",
+   "destination_en": "Denmark and Europe",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Licenciés en économie, science politique ou environnement",
+   "public_en": "Graduates in economics, political science or environment",
+   "texte_fr": "La première année se passe à Copenhague, la deuxième à Copenhague, Heidelberg, Milan, Prague ou Varsovie. Les cours sont en anglais. La lettre de motivation est à joindre seulement si vous demandez la bourse Erasmus Mundus. Ne l'oubliez pas.",
+   "texte_en": "The first year is in Copenhagen, the second in Copenhagen, Heidelberg, Milan, Prague or Warsaw. Courses are in English. The motivation letter is attached only if you are requesting the Erasmus Mundus scholarship. Do not forget it.",
+   "lien": "https://m3ep.eu/admission-scholarships/",
+   "periode_fr": "Jusqu'au 15 janvier 2027, 23 h 59 (heure de Paris) pour les candidats hors Europe",
+   "periode_en": "Until 15 January 2027, 11:59 pm (Paris time) for non-European applicants",
+   "domaines": [
+    "eco",
+    "dev"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "2027-01-15",
+   "lien_date_limite": "https://study.fsv.cuni.cz/study-programs/master-programs/m3ep",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 1
+  },
+  {
+   "nom": "Bioceb, master Erasmus Mundus en bioéconomie",
+   "nom_en": "Bioceb, Erasmus Mundus master's in the bioeconomy",
+   "logo": "",
+   "destination_fr": "France et Europe",
+   "destination_en": "France and Europe",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Licenciés en biologie, chimie, biotechnologie ou génie des procédés",
+   "public_en": "Graduates in biology, chemistry, biotechnology or process engineering",
+   "texte_fr": "On apprend à transformer des plantes et des déchets agricoles en produits utiles, entre la France, la Belgique, l'Estonie et la Finlande. Environ 12 bourses sont données par an, avec les frais payés et 1 400 euros par mois. La clôture est le matin, pas à minuit.",
+   "texte_en": "You learn to turn plants and farm waste into useful products, across France, Belgium, Estonia and Finland. About 12 scholarships are awarded a year, with fees paid and €1,400 a month. The call closes in the morning, not at midnight.",
+   "lien": "https://www.bioceb.eu/",
+   "periode_fr": "Jusqu'au 19 janvier 2027, 11 h 30 (heure de Paris)",
+   "periode_en": "Until 19 January 2027, 11:30 am (Paris time)",
+   "domaines": [
+    "sci",
+    "agri"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "2027-01-19",
+   "lien_date_limite": "https://www.careershelpdesk.com/bioceb-erasmus-mundus-scholarship/",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 1
+  },
+  {
+   "nom": "ME3-4S, master Erasmus Mundus en énergie et environnement",
+   "nom_en": "ME3-4S, Erasmus Mundus master's in energy and environment",
+   "logo": "",
+   "destination_fr": "France et Europe",
+   "destination_en": "France and Europe",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Licenciés en génie mécanique, chimique, civil ou environnemental, avec mention",
+   "public_en": "Graduates in mechanical, chemical, civil or environmental engineering, with honours",
+   "texte_fr": "IMT Atlantique ouvre la première promotion de ce master avec cinq universités d'Europe. Les meilleurs reçoivent la bourse Erasmus Mundus, d'autres une réduction des frais. Il faut le niveau B2 en anglais, deux lettres de référence et un justificatif de domicile. Une attestation de votre université suffit si vous avez étudié en anglais.",
+   "texte_en": "IMT Atlantique is opening the first intake of this master's with five European universities. The best candidates receive the Erasmus Mundus scholarship, others a fee reduction. You need B2 English, two reference letters and proof of address. A letter from your university is enough if you studied in English.",
+   "lien": "https://www.imt-atlantique.fr/en/study/masters/emjmd/me3-4s/apply-me3-4s",
+   "periode_fr": "Jusqu'au 24 janvier 2027, 23 h 59",
+   "periode_en": "Until 24 January 2027, 11:59 pm",
+   "domaines": [
+    "sci"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "2027-01-24",
+   "lien_date_limite": "https://www.imt-atlantique.fr/en/study/masters/emjmd/me3-4s/apply-me3-4s",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 1
+  },
+  {
+   "nom": "QuanTEdu-France, bourse de master à l'ENS de Lyon",
+   "nom_en": "QuanTEdu-France master's scholarship at ENS de Lyon",
+   "logo": "",
+   "destination_fr": "France",
+   "destination_en": "France",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Étudiants internationaux en physique, mathématiques ou informatique, attirés par le quantique",
+   "public_en": "International students in physics, mathematics or computer science drawn to quantum science",
+   "texte_fr": "La bourse verse 1 000 euros par mois pendant un master en sciences de la matière, en mathématiques avancées ou en informatique fondamentale. Elle se demande dans le même dossier que les bourses Ampère et GRADUATE+. Résultats dans la semaine du 22 mars 2027.",
+   "texte_en": "The scholarship pays €1,000 a month during a master's in physics, advanced mathematics or fundamental computer science. You request it in the same file as the Ampère and GRADUATE+ scholarships. Results in the week of 22 March 2027.",
+   "lien": "https://www.ens-lyon.fr/actualite/formation/appel-candidatures-bourses-dexcellence-2027-2028",
+   "periode_fr": "Du 30 novembre 2026 au 22 janvier 2027, 23 h 59",
+   "periode_en": "From 30 November 2026 to 22 January 2027, 11:59 pm",
+   "domaines": [
+    "sci"
+   ],
+   "financement": "p",
+   "pays_eligibles": [],
+   "date_limite": "2027-01-22",
+   "lien_date_limite": "https://www.ens-lyon.fr/actualite/formation/appel-candidatures-bourses-dexcellence-2027-2028",
+   "cloturee": false,
+   "mois_ouverture": 11,
+   "mois_cloture": 1
   }
  ]
 }
