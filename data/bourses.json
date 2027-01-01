@@ -6863,24 +6863,23 @@
    "niveaux": [
     "Master"
    ],
-   "public_fr": "Diplômés d'une université étrangère, avec au moins une licence",
-   "public_en": "Graduates of a foreign university, with at least a bachelor's degree",
-   "texte_fr": "Cette bourse finance un master en Belgique francophone, à Bruxelles ou en Wallonie. Le dossier s'envoie à l'établissement choisi, qui présélectionne les candidats avant le choix final de WBI. Chaque université peut fixer ses propres critères.",
-   "texte_en": "This scholarship funds a master's in French-speaking Belgium, in Brussels or Wallonia. You send the file to your chosen institution, which shortlists candidates before WBI's final choice. Each university may set its own criteria.",
+   "public_fr": "Diplômés d'une université étrangère, avec une licence ou un master obtenu depuis cinq ans au plus",
+   "public_en": "Graduates of a foreign university, with a bachelor's or master's obtained within the last five years",
+   "texte_fr": "Cette aide partielle finance un master en Belgique francophone, à Bruxelles ou en Wallonie, pendant un ou deux ans. Les boursiers paient 1 194 euros de frais d'inscription, comme les Belges. Il faut demander l'admission au master, puis envoyer le dossier de bourse à l'établissement choisi. Ceux qui étudient déjà en Belgique sont exclus.",
+   "texte_en": "This partial grant funds a master's in French-speaking Belgium, in Brussels or Wallonia, for one or two years. Scholars pay €1,194 in registration fees, the same as Belgian students. You apply for the master's, then send the scholarship file to your chosen institution. Those already studying in Belgium are excluded.",
    "lien": "https://www.studyinbelgium.be/fr/bourse-master-wbi",
-   "periode_fr": "Clôture annoncée le 31 mars 2027, à confirmer auprès de l'université choisie",
-   "periode_en": "Closing announced for 31 March 2027, to be confirmed with your chosen university",
+   "periode_fr": "Jusqu'au 31 mars 2027, minuit (heure de Bruxelles)",
+   "periode_en": "Until 31 March 2027, midnight (Brussels time)",
    "domaines": [
     "*"
    ],
    "financement": "p",
    "pays_eligibles": [],
    "date_limite": "2027-03-31",
-   "lien_date_limite": "https://uclouvain.be/fr/bourse-wbi-master-in",
+   "lien_date_limite": "https://www.studyinbelgium.be/fr/bourse-master-wbi",
    "cloturee": false,
    "mois_ouverture": 12,
-   "mois_cloture": 3,
-   "date_a_confirmer": true
+   "mois_cloture": 3
   },
   {
    "nom": "Aide financière du Geneva Graduate Institute, master et doctorat",
