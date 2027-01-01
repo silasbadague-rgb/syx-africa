@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-16",
+ "maj": "2027-01-01",
  "filieres": [
   {
    "id": "informatique",
@@ -231,24 +231,32 @@
    ],
    "sal": [
     [
-     "Technicien (BTS, DUT, HND)",
-     "150 000 – 300 000",
-     "300 000 – 500 000"
+     "Administrateur de réseau informatique",
+     "112 000 à 305 000"
     ],
     [
-     "Développeur ou analyste (licence)",
-     "250 000 – 500 000",
-     "500 000 – 1 000 000"
+     "Développeur (back-end)",
+     "125 000 à 514 000"
     ],
     [
-     "Ingénieur (bac + 5)",
-     "350 000 – 700 000",
-     "700 000 – 1 500 000"
+     "Chef de projet informatique",
+     "165 000 à 478 000"
     ],
     [
-     "Cybersécurité, cloud, chef de projet senior",
-     "450 000 – 700 000",
-     "1 200 000 – 3 000 000"
+     "Architecte informatique",
+     "186 000 à 753 000"
+    ],
+    [
+     "Ingénieur de la fonction publique (salaire de base, sans les primes)",
+     "179 000 à 321 000"
+    ],
+    [
+     "Développeur web au Sénégal, de débutant à très expérimenté",
+     "300 000 à 2 200 000"
+    ],
+    [
+     "Cybersécurité au Sénégal, de débutant à très expérimenté",
+     "450 000 à 3 200 000"
     ]
    ],
    "plaf": [
@@ -282,8 +290,8 @@
    ],
    "src": [
     [
-     "Africarrières, grille des salaires au Cameroun, août 2026",
-     "https://africarrieres.com/cameroun/fr/guide/marche-emploi/grille-salaires"
+     "Paylab, enquête de salaires au Cameroun, décembre 2026",
+     "https://www.paylab.com/cm/salaires/technologie-de-l-information?lang=fr"
     ],
     [
      "Kolonell, grille des salaires tech au Sénégal, 2026",
@@ -300,6 +308,14 @@
     [
      "IFC (Banque mondiale), Digital Skills in Sub-Saharan Africa, 2019",
      "https://www.ifc.org/en/pressroom/2019/ifc-report-finds-130-billion-opportunity-in-digital-skills-across-sub-saharan-africa"
+    ],
+    [
+     "Présidence du Cameroun, décret 2024/057 sur les salaires de l'État, février 2024",
+     "https://www.prc.cm/files/78/02/0f/622c89d991ed65cfd481d822e9cc73d2.pdf"
+    ],
+    [
+     "Le Fisk, catégories et salaires de la fonction publique au Cameroun, 2026",
+     "https://lefisk.cm/blog/salaire-au-cameroun-2026-bareme-fonction-publique-metiers-brut-net-plus-eleves"
     ]
    ],
    "bd": "sci",
@@ -357,10 +373,10 @@
     },
     {
      "n": 1,
-     "s": 1,
+     "s": 0,
      "p": [
-      "Sénégal",
-      "Senegal"
+      "Cameroun",
+      "Cameroon"
      ],
      "y": 2026
     },
@@ -375,6 +391,33 @@
     },
     {
      "n": 1,
+     "s": 0,
+     "p": [
+      "Cameroun",
+      "Cameroon"
+     ],
+     "y": 2026
+    },
+    {
+     "n": 4,
+     "s": 5,
+     "p": [
+      "Cameroun",
+      "Cameroon"
+     ],
+     "y": 2024
+    },
+    {
+     "n": 1,
+     "s": 1,
+     "p": [
+      "Sénégal",
+      "Senegal"
+     ],
+     "y": 2026
+    },
+    {
+     "n": 1,
      "s": 1,
      "p": [
       "Sénégal",
@@ -382,7 +425,9 @@
      ],
      "y": 2026
     }
-   ]
+   ],
+   "une": true,
+   "maj": "01/01/2027"
   },
   {
    "id": "sante",
@@ -935,24 +980,28 @@
    ],
    "sal": [
     [
-     "Technicien agricole (BTS, bac + 2)",
-     "120 000 – 250 000",
-     "200 000 – 400 000"
+     "Technicien en agriculture",
+     "92 000 à 219 000"
     ],
     [
-     "Ingénieur agronome débutant",
-     "250 000 – 380 000",
-     "400 000 – 650 000"
+     "Ingénieur agronome",
+     "103 000 à 243 000"
     ],
     [
-     "Cadre en agro-industrie ou projet international",
-     "400 000 – 700 000",
-     "800 000 – 1 500 000"
+     "Ingénieur alimentaire",
+     "98 000 à 230 000"
+    ],
+    [
+     "Technicien d'agriculture de la fonction publique (salaire de base, sans les primes)",
+     "138 000 à 208 000"
+    ],
+    [
+     "Ingénieur d'agriculture de la fonction publique (salaire de base, sans les primes)",
+     "179 000 à 321 000"
     ],
     [
      "Entrepreneur agricole",
-     "Très variable, souvent faible les 2 premières années",
-     "De rien à plusieurs millions par an selon la taille"
+     "Très variable, souvent faible les 2 premières années"
     ]
    ],
    "plaf": [
@@ -986,8 +1035,16 @@
    ],
    "src": [
     [
-     "Africarrières, grille des salaires au Cameroun, août 2026",
-     "https://africarrieres.com/cameroun/fr/guide/marche-emploi/grille-salaires"
+     "Paylab, enquête de salaires au Cameroun, décembre 2026",
+     "https://www.paylab.com/cm/salaires/agriculture-industrie-alimentaire?lang=fr"
+    ],
+    [
+     "Présidence du Cameroun, décret 2024/057 sur les salaires de l'État, février 2024",
+     "https://www.prc.cm/files/78/02/0f/622c89d991ed65cfd481d822e9cc73d2.pdf"
+    ],
+    [
+     "Le Fisk, catégories et salaires de la fonction publique au Cameroun, 2026",
+     "https://lefisk.cm/blog/salaire-au-cameroun-2026-bareme-fonction-publique-metiers-brut-net-plus-eleves"
     ]
    ],
    "bd": "agri",
@@ -1026,9 +1083,6 @@
    ],
    "rel": [
     {
-     "n": 3
-    },
-    {
      "n": 1,
      "s": 0,
      "p": [
@@ -1045,11 +1099,40 @@
       "Cameroon"
      ],
      "y": 2026
+    },
+    {
+     "n": 1,
+     "s": 0,
+     "p": [
+      "Cameroun",
+      "Cameroon"
+     ],
+     "y": 2026
+    },
+    {
+     "n": 4,
+     "s": 1,
+     "p": [
+      "Cameroun",
+      "Cameroon"
+     ],
+     "y": 2024
+    },
+    {
+     "n": 4,
+     "s": 1,
+     "p": [
+      "Cameroun",
+      "Cameroon"
+     ],
+     "y": 2024
     },
     {
      "n": 3
     }
-   ]
+   ],
+   "une": true,
+   "maj": "01/01/2027"
   },
   {
    "id": "droit",
@@ -1526,24 +1609,32 @@
    ],
    "sal": [
     [
-     "Comptable ou agent de banque (BTS, bac + 2)",
-     "120 000 – 250 000",
-     "200 000 – 400 000"
+     "Comptable",
+     "78 000 à 228 000"
     ],
     [
-     "Chargé de clientèle, commercial (licence)",
-     "200 000 – 400 000",
-     "350 000 – 700 000"
+     "Chargé de clientèle en banque",
+     "80 000 à 211 000"
     ],
     [
-     "Auditeur, contrôleur de gestion (bac + 5)",
-     "300 000 – 500 000",
-     "900 000 – 1 600 000"
+     "Auditeur",
+     "115 000 à 356 000"
     ],
     [
-     "Directeur d'agence, directeur financier",
-     "—",
-     "1 000 000 – 2 500 000"
+     "Contrôleur de gestion",
+     "119 000 à 361 000"
+    ],
+    [
+     "Directeur financier",
+     "169 000 à 823 000"
+    ],
+    [
+     "Attaché de la fonction publique (salaire de base, sans les primes)",
+     "168 000 à 282 000"
+    ],
+    [
+     "Auditeur financier au Sénégal, après 5 à 10 ans",
+     "900 000 à 1 644 000"
     ]
    ],
    "plaf": [
@@ -1578,8 +1669,8 @@
    ],
    "src": [
     [
-     "Africarrières, grille des salaires au Cameroun, août 2026",
-     "https://africarrieres.com/cameroun/fr/guide/marche-emploi/grille-salaires"
+     "Paylab, enquête de salaires au Cameroun, décembre 2026",
+     "https://www.paylab.com/cm/salaires/economie-finance-comptabilite?lang=fr"
     ],
     [
      "Le360 Afrique, salaires d'un bac + 5 au Sénégal, novembre 2023",
@@ -1588,6 +1679,14 @@
     [
      "Forum économique mondial, Future of Jobs Report, janvier 2025",
      "https://www.weforum.org/stories/2025/01/future-of-jobs-report-2025-the-fastest-growing-and-declining-jobs/"
+    ],
+    [
+     "Présidence du Cameroun, décret 2024/057 sur les salaires de l'État, février 2024",
+     "https://www.prc.cm/files/78/02/0f/622c89d991ed65cfd481d822e9cc73d2.pdf"
+    ],
+    [
+     "Le Fisk, catégories et salaires de la fonction publique au Cameroun, 2026",
+     "https://lefisk.cm/blog/salaire-au-cameroun-2026-bareme-fonction-publique-metiers-brut-net-plus-eleves"
     ]
    ],
    "bd": "eco",
@@ -1648,13 +1747,13 @@
      "y": 2026
     },
     {
-     "n": 2,
-     "s": 1,
+     "n": 1,
+     "s": 0,
      "p": [
-      "Sénégal",
-      "Senegal"
+      "Cameroun",
+      "Cameroon"
      ],
-     "y": 2023
+     "y": 2026
     },
     {
      "n": 1,
@@ -1664,8 +1763,37 @@
       "Cameroon"
      ],
      "y": 2026
+    },
+    {
+     "n": 1,
+     "s": 0,
+     "p": [
+      "Cameroun",
+      "Cameroon"
+     ],
+     "y": 2026
+    },
+    {
+     "n": 4,
+     "s": 3,
+     "p": [
+      "Cameroun",
+      "Cameroon"
+     ],
+     "y": 2024
+    },
+    {
+     "n": 2,
+     "s": 1,
+     "p": [
+      "Sénégal",
+      "Senegal"
+     ],
+     "y": 2023
     }
-   ]
+   ],
+   "une": true,
+   "maj": "01/01/2027"
   },
   {
    "id": "ingenierie",
@@ -1842,24 +1970,32 @@
    ],
    "sal": [
     [
-     "Technicien (BTS, DUT, bac + 2)",
-     "120 000 – 300 000",
-     "250 000 – 500 000"
+     "Technicien en bâtiment",
+     "82 000 à 274 000"
     ],
     [
-     "Ingénieur débutant (génie civil, électricité)",
-     "150 000 – 450 000",
-     "350 000 – 900 000"
+     "Ingénieur électrique",
+     "108 000 à 305 000"
     ],
     [
-     "Ingénieur énergies renouvelables",
-     "450 000 – 750 000",
-     "800 000 – 1 500 000"
+     "Ingénieur en génie civil",
+     "93 000 à 330 000"
     ],
     [
-     "Ingénieur pétrole ou mines",
-     "800 000 – 1 500 000",
-     "1 500 000 et plus"
+     "Ingénieur des mines",
+     "146 000 à 390 000"
+    ],
+    [
+     "Ingénieur pétrolier",
+     "185 000 à 432 000"
+    ],
+    [
+     "Technicien du génie civil de la fonction publique (salaire de base, sans les primes)",
+     "138 000 à 208 000"
+    ],
+    [
+     "Ingénieur de la fonction publique (salaire de base, sans les primes)",
+     "179 000 à 321 000"
     ]
    ],
    "plaf": [
@@ -1893,16 +2029,24 @@
    ],
    "src": [
     [
-     "Africarrières, grille des salaires au Cameroun, août 2026",
-     "https://africarrieres.com/cameroun/fr/guide/marche-emploi/grille-salaires"
+     "Paylab, enquête de salaires au Cameroun, décembre 2026",
+     "https://www.paylab.com/cm/salaires?lang=fr"
     ],
     [
-     "Paylab Cameroun, salaire d'un ingénieur en génie civil (enquête)",
-     "https://www.paylab.com/cm/salaryinfo/construction-real-estate/civil-engineer?lang=en"
+     "Paylab, salaire d'un ingénieur en génie civil au Cameroun, décembre 2026",
+     "https://www.paylab.com/cm/salaires/construction-immobilier/ingenieur-civil?lang=fr"
     ],
     [
      "Forum économique mondial, Future of Jobs Report, janvier 2025",
      "https://www.weforum.org/stories/2025/01/future-of-jobs-report-2025-the-fastest-growing-and-declining-jobs/"
+    ],
+    [
+     "Présidence du Cameroun, décret 2024/057 sur les salaires de l'État, février 2024",
+     "https://www.prc.cm/files/78/02/0f/622c89d991ed65cfd481d822e9cc73d2.pdf"
+    ],
+    [
+     "Le Fisk, catégories et salaires de la fonction publique au Cameroun, 2026",
+     "https://lefisk.cm/blog/salaire-au-cameroun-2026-bareme-fonction-publique-metiers-brut-net-plus-eleves"
     ]
    ],
    "bd": "sci",
@@ -1955,7 +2099,16 @@
     },
     {
      "n": 1,
-     "s": 1,
+     "s": 0,
+     "p": [
+      "Cameroun",
+      "Cameroon"
+     ],
+     "y": 2026
+    },
+    {
+     "n": 1,
+     "s": 0,
      "p": [
       "Cameroun",
       "Cameroon"
@@ -1979,8 +2132,28 @@
       "Cameroon"
      ],
      "y": 2026
+    },
+    {
+     "n": 4,
+     "s": 3,
+     "p": [
+      "Cameroun",
+      "Cameroon"
+     ],
+     "y": 2024
+    },
+    {
+     "n": 4,
+     "s": 3,
+     "p": [
+      "Cameroun",
+      "Cameroon"
+     ],
+     "y": 2024
     }
-   ]
+   ],
+   "une": true,
+   "maj": "01/01/2027"
   },
   {
    "id": "enseignement",

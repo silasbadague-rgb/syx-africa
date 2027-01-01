@@ -177,24 +177,32 @@
    ],
    "sal": [
     [
-     "Technician (2-year diploma: BTS, DUT, HND)",
-     "150,000 – 300,000",
-     "300,000 – 500,000"
+     "Network administrator",
+     "112,000 to 305,000"
     ],
     [
-     "Developer or analyst (bachelor's)",
-     "250,000 – 500,000",
-     "500,000 – 1,000,000"
+     "Developer (back-end)",
+     "125,000 to 514,000"
     ],
     [
-     "Engineer (5-year degree)",
-     "350,000 – 700,000",
-     "700,000 – 1,500,000"
+     "IT project manager",
+     "165,000 to 478,000"
     ],
     [
-     "Cybersecurity, cloud, senior project manager",
-     "450,000 – 700,000",
-     "1,200,000 – 3,000,000"
+     "IT architect",
+     "186,000 to 753,000"
+    ],
+    [
+     "Civil service engineer (basic pay, without allowances)",
+     "179,000 to 321,000"
+    ],
+    [
+     "Web developer in Senegal, from beginner to very experienced",
+     "300,000 to 2,200,000"
+    ],
+    [
+     "Cybersecurity in Senegal, from beginner to very experienced",
+     "450,000 to 3,200,000"
     ]
    ],
    "plaf": [
@@ -256,8 +264,8 @@
    ],
    "src": [
     [
-     "Africarrières, salary grid for Cameroon, August 2026 (in French)",
-     "https://africarrieres.com/cameroun/fr/guide/marche-emploi/grille-salaires"
+     "Paylab, salary survey for Cameroon, December 2026 (in French)",
+     "https://www.paylab.com/cm/salaires/technologie-de-l-information?lang=fr"
     ],
     [
      "Kolonell, grille des salaires tech au Sénégal, 2026",
@@ -274,6 +282,14 @@
     [
      "IFC (World Bank Group), Digital Skills in Sub-Saharan Africa, 2019",
      "https://www.ifc.org/en/pressroom/2019/ifc-report-finds-130-billion-opportunity-in-digital-skills-across-sub-saharan-africa"
+    ],
+    [
+     "Presidency of Cameroon, decree 2024/057 on State salaries, February 2024",
+     "https://www.prc.cm/files/78/02/0f/622c89d991ed65cfd481d822e9cc73d2.pdf"
+    ],
+    [
+     "Le Fisk, civil service categories and pay in Cameroon, 2026 (in French)",
+     "https://lefisk.cm/blog/salaire-au-cameroun-2026-bareme-fonction-publique-metiers-brut-net-plus-eleves"
     ]
    ],
    "rt": [
@@ -660,24 +676,28 @@
    ],
    "sal": [
     [
-     "Agricultural technician (2-year diploma)",
-     "120,000 – 250,000",
-     "200,000 – 400,000"
+     "Agricultural technician",
+     "92,000 to 219,000"
     ],
     [
-     "Newly qualified agronomist",
-     "250,000 – 380,000",
-     "400,000 – 650,000"
+     "Agronomist",
+     "103,000 to 243,000"
     ],
     [
-     "Manager in agro-industry or an international project",
-     "400,000 – 700,000",
-     "800,000 – 1,500,000"
+     "Food engineer",
+     "98,000 to 230,000"
+    ],
+    [
+     "Agricultural technician in the civil service (basic pay, without allowances)",
+     "138,000 to 208,000"
+    ],
+    [
+     "Agricultural engineer in the civil service (basic pay, without allowances)",
+     "179,000 to 321,000"
     ],
     [
      "Farming entrepreneur",
-     "Very variable, often low for the first 2 years",
-     "From nothing to several million a year depending on size"
+     "Very variable, often low for the first 2 years"
     ]
    ],
    "plaf": [
@@ -735,8 +755,16 @@
    ],
    "src": [
     [
-     "Africarrières, salary grid for Cameroon, August 2026 (in French)",
-     "https://africarrieres.com/cameroun/fr/guide/marche-emploi/grille-salaires"
+     "Paylab, salary survey for Cameroon, December 2026 (in French)",
+     "https://www.paylab.com/cm/salaires/agriculture-industrie-alimentaire?lang=fr"
+    ],
+    [
+     "Presidency of Cameroon, decree 2024/057 on State salaries, February 2024",
+     "https://www.prc.cm/files/78/02/0f/622c89d991ed65cfd481d822e9cc73d2.pdf"
+    ],
+    [
+     "Le Fisk, civil service categories and pay in Cameroon, 2026 (in French)",
+     "https://lefisk.cm/blog/salaire-au-cameroun-2026-bareme-fonction-publique-metiers-brut-net-plus-eleves"
     ]
    ],
    "rt": [
@@ -1085,24 +1113,32 @@
    ],
    "sal": [
     [
-     "Accountant or bank clerk (2-year diploma)",
-     "120,000 – 250,000",
-     "200,000 – 400,000"
+     "Accountant",
+     "78,000 to 228,000"
     ],
     [
-     "Relationship manager, salesperson (bachelor's)",
-     "200,000 – 400,000",
-     "350,000 – 700,000"
+     "Bank customer adviser",
+     "80,000 to 211,000"
     ],
     [
-     "Auditor, management controller (5-year degree)",
-     "300,000 – 500,000",
-     "900,000 – 1,600,000"
+     "Auditor",
+     "115,000 to 356,000"
     ],
     [
-     "Branch manager, finance director",
-     "—",
-     "1,000,000 – 2,500,000"
+     "Financial controller",
+     "119,000 to 361,000"
+    ],
+    [
+     "Finance director",
+     "169,000 to 823,000"
+    ],
+    [
+     "Civil service attaché (basic pay, without allowances)",
+     "168,000 to 282,000"
+    ],
+    [
+     "Financial auditor in Senegal, after 5 to 10 years",
+     "900,000 to 1,644,000"
     ]
    ],
    "plaf": [
@@ -1161,8 +1197,8 @@
    ],
    "src": [
     [
-     "Africarrières, salary grid for Cameroon, August 2026 (in French)",
-     "https://africarrieres.com/cameroun/fr/guide/marche-emploi/grille-salaires"
+     "Paylab, salary survey for Cameroon, December 2026 (in French)",
+     "https://www.paylab.com/cm/salaires/economie-finance-comptabilite?lang=fr"
     ],
     [
      "Le360 Afrique, salaries for a master's graduate in Senegal, November 2023 (in French)",
@@ -1171,6 +1207,14 @@
     [
      "World Economic Forum, Future of Jobs Report, January 2025",
      "https://www.weforum.org/stories/2025/01/future-of-jobs-report-2025-the-fastest-growing-and-declining-jobs/"
+    ],
+    [
+     "Presidency of Cameroon, decree 2024/057 on State salaries, February 2024",
+     "https://www.prc.cm/files/78/02/0f/622c89d991ed65cfd481d822e9cc73d2.pdf"
+    ],
+    [
+     "Le Fisk, civil service categories and pay in Cameroon, 2026 (in French)",
+     "https://lefisk.cm/blog/salaire-au-cameroun-2026-bareme-fonction-publique-metiers-brut-net-plus-eleves"
     ]
    ],
    "rt": [
@@ -1293,24 +1337,32 @@
    ],
    "sal": [
     [
-     "Technician (2-year diploma)",
-     "120,000 – 300,000",
-     "250,000 – 500,000"
+     "Building technician",
+     "82,000 to 274,000"
     ],
     [
-     "Newly qualified engineer (civil, electrical)",
-     "150,000 – 450,000",
-     "350,000 – 900,000"
+     "Electrical engineer",
+     "108,000 to 305,000"
     ],
     [
-     "Renewable energy engineer",
-     "450,000 – 750,000",
-     "800,000 – 1,500,000"
+     "Civil engineer",
+     "93,000 to 330,000"
     ],
     [
-     "Petroleum or mining engineer",
-     "800,000 – 1,500,000",
-     "1,500,000 and more"
+     "Mining engineer",
+     "146,000 to 390,000"
+    ],
+    [
+     "Petroleum engineer",
+     "185,000 to 432,000"
+    ],
+    [
+     "Civil engineering technician in the civil service (basic pay, without allowances)",
+     "138,000 to 208,000"
+    ],
+    [
+     "Civil service engineer (basic pay, without allowances)",
+     "179,000 to 321,000"
     ]
    ],
    "plaf": [
@@ -1368,16 +1420,24 @@
    ],
    "src": [
     [
-     "Africarrières, salary grid for Cameroon, August 2026 (in French)",
-     "https://africarrieres.com/cameroun/fr/guide/marche-emploi/grille-salaires"
+     "Paylab, salary survey for Cameroon, December 2026 (in French)",
+     "https://www.paylab.com/cm/salaires?lang=fr"
     ],
     [
-     "Paylab Cameroon, civil engineer salary (survey)",
-     "https://www.paylab.com/cm/salaryinfo/construction-real-estate/civil-engineer?lang=en"
+     "Paylab, civil engineer salary in Cameroon, December 2026 (in French)",
+     "https://www.paylab.com/cm/salaires/construction-immobilier/ingenieur-civil?lang=fr"
     ],
     [
      "World Economic Forum, Future of Jobs Report, January 2025",
      "https://www.weforum.org/stories/2025/01/future-of-jobs-report-2025-the-fastest-growing-and-declining-jobs/"
+    ],
+    [
+     "Presidency of Cameroon, decree 2024/057 on State salaries, February 2024",
+     "https://www.prc.cm/files/78/02/0f/622c89d991ed65cfd481d822e9cc73d2.pdf"
+    ],
+    [
+     "Le Fisk, civil service categories and pay in Cameroon, 2026 (in French)",
+     "https://lefisk.cm/blog/salaire-au-cameroun-2026-bareme-fonction-publique-metiers-brut-net-plus-eleves"
     ]
    ],
    "rt": [
