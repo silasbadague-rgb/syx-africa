@@ -27,9 +27,9 @@ def passees():
             if x.get('cloturee') or (d and d < JOUR):
                 if not (f == 'offres' and x.get('type') == 'emploi'): vieux[N.cle(u)] = u
             else: ouverts.add(N.cle(u))
-    for f in glob.glob('admin/historique/20*.json'):
+    for f in glob.glob('admin/historique/20*.json') + glob.glob('admin/reserve.json'):
         for x in json.load(open(f, encoding='utf-8')):
-            if x['genre'] != 'emploi' and x.get('date') and x['date'] < JOUR: vieux[N.cle(x['lien'])] = x['lien']
+            if x['genre'] != 'emploi' and x.get('lien') and x.get('date') and x['date'] < JOUR: vieux[N.cle(x['lien'])] = x['lien']
     return {k: u for k, u in vieux.items() if k not in ouverts}
 
 def dates_limites(t):

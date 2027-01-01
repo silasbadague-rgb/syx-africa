@@ -4,13 +4,13 @@
 (() => {
   const box = $('#histo-l'), sec = $('#historique'); if (!box) return;
   const TYPES = {bourse: 'Bourse', concours: 'Concours ou prix', stage: 'Stage', jeunes: 'Programme pour jeunes', emploi: 'Emploi', formation: 'Formation', agriculture: 'Agriculture'};
-  const ETATS = {ouverte: ['Ouverte sur le site', 'ok'], passee: ['Passée, sur le site', 'mute'], attente: ['À valider', 'warn'], ecartee: ['Écartée', 'mute'], publiee: ['Publiée, puis retirée', 'mute'], perdue: ['Passée sans décision', 'mute']};
+  const ETATS = {ouverte: ['Ouverte sur le site', 'ok'], passee: ['Passée, sur le site', 'mute'], attente: ['À valider', 'warn'], ecartee: ['Écartée', 'mute'], publiee: ['Publiée, puis retirée', 'mute'], perdue: ['Passée sans décision', 'mute'], reserve: ['En réserve', 'warn']};
   const SIGNES = {rouverte: ['Peut-être rouverte', 'Peut-être rouvertes'], modifiee: ['Page modifiée', 'Pages modifiées'], mort: ['Page introuvable', 'Pages introuvables']};
   const cle = u => String(u || '').trim().replace(/[?#](utm_|at_|fbclid|xtor).*$/, '').replace(/^https?:\/\/(www\.)?/i, '').replace(/\/$/, '').toLowerCase();
   const plat = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const lit = u => fetch(u, {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).catch(() => null);
   const jourDe = v => { const d = new Date(v); return isNaN(d) ? '' : fmtD(d); };
-  let L = null, H = null, mois = [], lus = 0, S = null, F = {q: '', etat: '', type: '', pays: '', an: '', signe: ''}, long = 30, site = [], robot = [];
+  let L = null, H = null, mois = [], lus = 0, S = null, F = {q: '', etat: '', type: '', pays: '', an: '', signe: ''}, long = 30, site = [], robot = [], reserve = [];
 
   /* Les fiches du site : c'est leur date qui dit si elles sont passées */
   const duSite = (rub, x) => { const d = x.date_limite || '', fini = !!x.cloturee || (d && d < todayIso);
@@ -22,6 +22,8 @@
       if (s) { s.trouve = x.trouve_le; s.robot = x.source; return; }
       const passe = x.date && x.date < todayIso;
       reste.push({id: x.id, titre: x.titre, org: x.organisation || '', lien: x.lien, type: x.genre, pays: x.pays || [], date: x.date || '', quand: x.trouve_le, trouve: x.trouve_le, robot: x.source, decide: Q[x.id] || 0, etat: d === 'ecarte' ? 'ecartee' : d === 'publie' ? 'publiee' : d === 'revoir' ? 'attente' : passe || x.trouve_le < new Date(Date.now() - 14 * 864e5).toISOString().slice(0, 10) ? 'perdue' : 'attente'}); });
+    /* La réserve (admin/reserve.json) : trouvées, pas assez sûres pour le site. Une fiche publiée depuis sort d'ici toute seule. */
+    reserve.forEach(x => { if (x.lien && x.genre !== 'bourse' && parLien.has(cle(x.lien))) return; reste.push({id: x.id, titre: x.titre, org: x.organisation || '', lien: x.lien, type: x.genre, pays: x.pays || [], date: x.date || '', quand: x.trouve_le, trouve: '', robot: '', decide: 0, etat: 'reserve', raison: x.raison || ''}); });
     L = [...site, ...reste]; const C = (H && H.liens) || {};
     L.forEach(x => { const c = C[cle(x.lien)]; x.signe = c && c.signal && x.etat !== 'ouverte' ? c.signal : ''; x.ctl = c || null; x.an = (x.date || x.quand || '').slice(0, 4); x.cherche = plat([x.titre, x.org, x.robot, ...x.pays.map(p => country(p))].join(' ')); });
     L.sort((a, b) => (b.date || b.quand || '').localeCompare(a.date || a.quand || ''));
@@ -31,7 +33,7 @@
   const carte = x => { const [l, k] = ETATS[x.etat], n = x.pays.length;
     return `<div class="card mc" ${x.id ? `data-h="${x.id}"` : ''}><h3>${esc(x.titre)}</h3><div class="meta"><span class="pill ${k}">${l}</span> ${esc(TYPES[x.type] || 'Autre')}${x.org ? ' · ' + esc(x.org) : ''}${n ? ' · ' + (n > 4 ? n + ' pays' : x.pays.map(p => esc(country(p))).join(', ')) : ''}</div>
       <p class="sm" style="margin:6px 0 0">${x.date ? `Date limite : <b>${esc(jourDe(x.date))}</b>. ` : 'Sans date limite connue. '}${x.robot ? `Trouvée par Jojo le ${esc(jourDe(x.trouve))} (${esc(x.robot)}).` : ''}${x.etat === 'ecartee' && x.decide ? ` Écartée le ${esc(jourDe(x.decide))}.` : ''}${x.ctl ? ` Page contrôlée le ${esc(jourDe(x.ctl.vu))}.` : ''}</p>
-      ${signe(x)}<div class="dec">${/^https?:/.test(x.lien || '') ? `<a class="btn line" href="${esc(x.lien)}" target="_blank" rel="noopener">Ouvrir la page</a>` : ''}${x.rub ? `<a class="btn line" href="contenus.html#/collections/${x.rub}/entries/${x.rub}">Mettre à jour la fiche</a>` : x.etat === 'attente' ? '<a class="btn line" href="#contenus/avalider">Voir dans « À valider »</a>' : '<button class="btn line" type="button" data-revoir>Remettre à valider</button>'}</div><p class="nb-m err" role="status" hidden></p></div>`; };
+      ${x.raison ? `<p class="sm" style="margin:4px 0 0"><b>Pourquoi en réserve :</b> ${esc(x.raison)}</p>` : ''}${signe(x)}<div class="dec">${/^https?:/.test(x.lien || '') ? `<a class="btn line" href="${esc(x.lien)}" target="_blank" rel="noopener">Ouvrir la page</a>` : ''}${x.rub ? `<a class="btn line" href="contenus.html#/collections/${x.rub}/entries/${x.rub}">Mettre à jour la fiche</a>` : x.etat === 'attente' ? '<a class="btn line" href="#contenus/avalider">Voir dans « À valider »</a>' : x.etat === 'reserve' ? '' : '<button class="btn line" type="button" data-revoir>Remettre à valider</button>'}</div><p class="nb-m err" role="status" hidden></p></div>`; };
   const choix = (k, titre, O) => `<select data-hf="${k}" aria-label="${titre}"><option value="">${titre}</option>${O.map(([v, l]) => `<option value="${esc(v)}" ${v === F[k] ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>`;
   function montrer() {
     const P = [...new Set(L.flatMap(x => x.pays))].filter(p => country(p) !== p).map(p => [p, country(p)]).sort((a, b) => a[1].localeCompare(b[1], 'fr')), A = [...new Set(L.map(x => x.an).filter(Boolean))].sort().reverse().map(a => [a, a]);
@@ -50,8 +52,8 @@
   let ouvert = false;
   const api = body => fetch('../api/admin/nouveautes', {method: body ? 'POST' : 'GET', cache: 'no-store', headers: {'content-type': 'application/json', 'x-cle-admin': getKey()}, ...(body ? {body: JSON.stringify(body)} : {})}).then(async r => [r.status, await r.json().catch(() => ({}))]).catch(() => [0, {}]);
   async function charger() {
-    const R = ['bourses', 'concours', 'offres', 'agriculture', 'formations'], [D, h, m, s] = await Promise.all([Promise.all(R.map(r => lit(`../data/${r}.json`))), lit('historique-controle.json'), lit('historique/index.json'), getKey() ? api() : [0, {}]]);
-    site = R.flatMap((r, i) => ((D[i] && D[i].liste) || []).filter(x => !x.doublon_de).map(x => duSite(r, x))); H = h && h.liens ? h : null; mois = Array.isArray(m) ? m : []; lus = 0; robot = []; S = s[0] === 200 ? s[1] : null;
+    const R = ['bourses', 'concours', 'offres', 'agriculture', 'formations'], [D, h, m, v, s] = await Promise.all([Promise.all(R.map(r => lit(`../data/${r}.json`))), lit('historique-controle.json'), lit('historique/index.json'), lit('reserve.json'), getKey() ? api() : [0, {}]]);
+    site = R.flatMap((r, i) => ((D[i] && D[i].liste) || []).filter(x => !x.doublon_de).map(x => duSite(r, x))); H = h && h.liens ? h : null; mois = Array.isArray(m) ? m : []; lus = 0; robot = []; reserve = Array.isArray(v) ? v : []; S = s[0] === 200 ? s[1] : null;
     if (!site.length) { ouvert = false; box.innerHTML = '<div class="card empty" style="padding:22px">L\'historique ne s\'est pas chargé. Vérifiez votre connexion, puis rechargez la page.</div>'; return; }
     await lireMois(3); assembler(); montrer();
   }
