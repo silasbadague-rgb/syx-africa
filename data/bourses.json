@@ -4143,8 +4143,8 @@
    ],
    "public_fr": "Titulaires d'une licence ou d'un master, toutes nationalités",
    "public_en": "Holders of a bachelor's or master's degree, any nationality",
-   "texte_fr": "Cet institut de recherche près de Vienne embauche ses doctorants : contrat de cinq ans, salaire et sécurité sociale. Mathématiques, informatique, physique, chimie, biologie, sciences de la terre. Aucun frais de dossier ni de scolarité.",
-   "texte_en": "This research institute near Vienna employs its PhD students: a five-year contract, a salary and social security. Mathematics, computing, physics, chemistry, biology, earth sciences. No application or tuition fees.",
+   "texte_fr": "Cet institut de recherche près de Vienne embauche ses doctorants : contrat de cinq ans, salaire et sécurité sociale. Mathématiques, informatique, physique, chimie, biologie, sciences de la terre. Aucun frais de dossier ni de scolarité. Prévenez vite vos trois référents : ils ont jusqu'au 12 janvier pour envoyer leur lettre. Le visa et le déménagement restent à votre charge.",
+   "texte_en": "This research institute near Vienna employs its PhD students: a five-year contract, a salary and social security. Mathematics, computing, physics, chemistry, biology, earth sciences. No application or tuition fees. Tell your three referees quickly: they have until 12 January to send their letters. Visa and moving costs are yours to pay.",
    "lien": "https://phd.pages.ista.ac.at/apply/",
    "periode_fr": "Jusqu'au 8 janvier 2027, 15 h, heure de Vienne",
    "periode_en": "Until 8 January 2027, 3 pm Vienna time",
@@ -9140,33 +9140,6 @@
    "cloturee": false,
    "mois_ouverture": 0,
    "mois_cloture": 4
-  },
-  {
-   "nom": "Doctorat en sciences à l'ISTA, près de Vienne",
-   "nom_en": "PhD in science at ISTA, near Vienna",
-   "logo": "",
-   "destination_fr": "Autriche",
-   "destination_en": "Austria",
-   "niveaux": [
-    "Doctorat"
-   ],
-   "public_fr": "Titulaires d'une licence ou d'un master en biologie, chimie, physique, mathématiques, informatique, astronomie ou sciences de la Terre",
-   "public_en": "Bachelor's or master's graduates in biology, chemistry, physics, mathematics, computer science, astronomy or earth science",
-   "texte_fr": "Ici, le doctorant est un salarié : contrat de cinq ans, couverture sociale complète, aucuns frais d'études ni de dossier. Une licence suffit pour postuler. Préparez un CV, une lettre, vos relevés et trois référents, qui ont jusqu'au 12 janvier pour envoyer leur lettre. Le visa et le déménagement restent à votre charge.",
-   "texte_en": "Here a PhD student is an employee: a five-year contract, full social security, no tuition and no application fee. A bachelor's degree is enough to apply. Prepare a CV, a statement, your transcripts and three referees, who have until 12 January to send their letters. Visa and moving costs are yours to pay.",
-   "lien": "https://phd.pages.ista.ac.at/phd-application-admission/",
-   "periode_fr": "Jusqu'au 8 janvier 2027, 15 h (heure de Vienne)",
-   "periode_en": "Until 8 January 2027, 3 pm (Vienna time)",
-   "domaines": [
-    "sci"
-   ],
-   "financement": "c",
-   "pays_eligibles": [],
-   "date_limite": "2027-01-08",
-   "lien_date_limite": "https://phd.pages.ista.ac.at/phd-application-admission/",
-   "cloturee": false,
-   "mois_ouverture": 10,
-   "mois_cloture": 1
   },
   {
    "nom": "Doctorat en mathématiques au GSSI de L'Aquila",
