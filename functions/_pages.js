@@ -471,6 +471,7 @@ function fiche(rub, o, toutes, en) {
     [en ? 'Exams' : 'Épreuves', iso(x.date_epreuves) && fmt(iso(x.date_epreuves), en)], [B ? (en ? 'Usual period' : 'Période habituelle') : (en ? 'Period' : 'Période'), champ(x, 'periode', en)]);
   if (!B && x.fiche) table.push(...LIGNES_CONCOURS(x, en));
   const dates = lien(B ? x.lien_date_limite : x.lien_communique), l2 = lien(x.lien2);
+  const sansSource = B && vivant && dl && !dates && x.date_a_verifier; // date relevée ailleurs que sur le site officiel
   const commun = p => B ? (p.x.niveaux || []).filter(n => (x.niveaux || []).includes(n)).length + ((p.x.domaines || []).some(k => k !== '*' && (x.domaines || []).includes(k)) ? 2 : 0)
     : (p.x.type === x.type ? 2 : 0) + ((p.x.pays || []).some(c => (x.pays || []).includes(c)) ? 3 : 0);
   const proches = trier(rub, toutes.filter(p => p.slug !== o.slug), en).map(p => ({p, n: commun(p)})).filter(q => q.n).sort((a, b) => b.n - a.n).slice(0, 3).map(q => resume(rub, q.p, en));
@@ -488,7 +489,7 @@ function fiche(rub, o, toutes, en) {
 <aside class="bl cote" aria-label="${en ? 'Deadline and links' : 'Date limite et liens'}">${quand}${off ? `<a class="bt" href="${esc(off)}" target="_blank" rel="noopener">${PRESSE.test(off) ? (en ? 'See the source page' : 'Voir la page source') : (en ? 'See the official page' : 'Voir la page officielle')} ↗</a>${PRESSE.test(off) ? `<p>${en ? 'Source: press or listings site' : 'Source : presse ou site d’annonces'}</p>` : ''}` : ''}<p class="l"><a href="${app(en, rub + '/' + o.slug)}">${en ? 'Save and track on SYX Africa' : 'Enregistrer et suivre sur SYX Africa'}</a></p><p class="l"><a href="${esc(partage)}" target="_blank" rel="noopener">${en ? 'Share on WhatsApp' : 'Partager sur WhatsApp'}</a></p></aside></div>
 ${tuiles.length ? `<div class="tu">${tuiles.map(([k, v]) => `<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}</div>` : ''}
 ${reste2.length ? `<h2>${en ? 'Key facts' : 'L’essentiel'}</h2><div class="fa">${faits(reste2)}</div>` : ''}${voies(!B && x.fiche && x.fiche.voies, en)}
-<div class="note"><p>${avis}${dates || l2 ? ' ' + [dates && `<a href="${esc(dates)}" target="_blank" rel="noopener">${en ? 'Source of the dates' : 'Source des dates'}</a>`, l2 && `<a href="${esc(l2)}" target="_blank" rel="noopener">${esc(champ(x, 'lien2_texte', en) || (en ? 'Useful link' : 'Lien utile'))}</a>`].filter(Boolean).join(' · ') : ''}</p></div>
+<div class="note"><p>${avis}${dates || l2 || sansSource ? ' ' + [sansSource && (en ? 'Check the date on the official page.' : 'Date à vérifier sur la page officielle.'), dates && `<a href="${esc(dates)}" target="_blank" rel="noopener">${en ? 'Source of the dates' : 'Source des dates'}</a>`, l2 && `<a href="${esc(l2)}" target="_blank" rel="noopener">${esc(champ(x, 'lien2_texte', en) || (en ? 'Useful link' : 'Lien utile'))}</a>`].filter(Boolean).join(' · ') : ''}</p></div>
 ${proches.length ? `<h2>${B ? (en ? 'Similar scholarships' : 'Bourses proches') : (en ? 'Similar competitions' : 'Concours proches')}</h2><ul class="li">${proches.join('')}</ul>` : ''}
 <p style="margin-top:24px"><a href="${chemin(en, rub)}">${B ? (en ? 'See all scholarships' : 'Voir toutes les bourses') : (en ? 'See all competitions' : 'Voir tous les concours')}</a></p>`};
 }

@@ -1216,10 +1216,11 @@
    "financement": "c",
    "pays_eligibles": [],
    "date_limite": "2027-01-24",
-   "lien_date_limite": "https://www.mastere.tn/bourses-sophie-germain-pour-etudier-en-france/",
+   "lien_date_limite": "",
    "cloturee": false,
    "mois_ouverture": 10,
-   "mois_cloture": 1
+   "mois_cloture": 1,
+   "date_a_verifier": true
   },
   {
    "nom": "Bourses d'excellence de l'École d'économie de Paris (PSE)",
@@ -7238,10 +7239,11 @@
    "financement": "v",
    "pays_eligibles": [],
    "date_limite": "2027-01-22",
-   "lien_date_limite": "https://borderless.so/scholarships/unist/unist-global-uni-star-living-scholarship",
+   "lien_date_limite": "",
    "cloturee": false,
    "mois_ouverture": 12,
-   "mois_cloture": 1
+   "mois_cloture": 1,
+   "date_a_verifier": true
   },
   {
    "nom": "Bourses de la National Taiwan University (NTU)",
@@ -7267,10 +7269,11 @@
    "financement": "v",
    "pays_eligibles": [],
    "date_limite": "2027-01-28",
-   "lien_date_limite": "https://opportunityinside.com/scholarships/ntu-scholarship-taiwan-2027.html",
+   "lien_date_limite": "",
    "cloturee": false,
    "mois_ouverture": 12,
-   "mois_cloture": 1
+   "mois_cloture": 1,
+   "date_a_verifier": true
   },
   {
    "nom": "Bourse de licence de la National Tsing Hua University (NTHU)",
@@ -7294,11 +7297,12 @@
    "financement": "v",
    "pays_eligibles": [],
    "date_limite": "2027-01-25",
-   "lien_date_limite": "https://daadscholarship.com/nthu-international-student-scholarship-for-fall-2027-offers-fee-waivers-and-a-type-a-stipend/",
+   "lien_date_limite": "",
    "cloturee": false,
    "mois_ouverture": 0,
    "mois_cloture": 1,
-   "date_a_confirmer": true
+   "date_a_confirmer": true,
+   "date_a_verifier": true
   },
   {
    "nom": "Bourses de Taiwan Tech (NTUST), master et doctorat",
@@ -7324,10 +7328,11 @@
    "financement": "p",
    "pays_eligibles": [],
    "date_limite": "2027-03-09",
-   "lien_date_limite": "https://opportunityinside.com/scholarships/ntust-scholarship-taiwan-2027.html",
+   "lien_date_limite": "",
    "cloturee": false,
    "mois_ouverture": 1,
-   "mois_cloture": 3
+   "mois_cloture": 3,
+   "date_a_verifier": true
   },
   {
    "nom": "President's International Scholarship of Excellence, Université York",
@@ -7437,11 +7442,12 @@
    "financement": "c",
    "pays_eligibles": [],
    "date_limite": "2027-01-28",
-   "lien_date_limite": "https://fellowshipsguide.com/unesco-china-fellowships-programme/",
+   "lien_date_limite": "",
    "cloturee": false,
    "mois_ouverture": 11,
    "mois_cloture": 1,
-   "pays_a_verifier": true
+   "pays_a_verifier": true,
+   "date_a_verifier": true
   },
   {
    "nom": "MBZUAI, master et doctorat en biologie computationnelle",
@@ -7467,10 +7473,11 @@
    "financement": "v",
    "pays_eligibles": [],
    "date_limite": "2027-01-22",
-   "lien_date_limite": "https://scholarwing.com/mbzuai-computational-biology-scholarship/",
+   "lien_date_limite": "",
    "cloturee": false,
    "mois_ouverture": 9,
-   "mois_cloture": 1
+   "mois_cloture": 1,
+   "date_a_verifier": true
   },
   {
    "nom": "M3EP, master Erasmus Mundus en économie et politique de l'environnement",
@@ -7523,10 +7530,11 @@
    "financement": "c",
    "pays_eligibles": [],
    "date_limite": "2027-01-19",
-   "lien_date_limite": "https://www.careershelpdesk.com/bioceb-erasmus-mundus-scholarship/",
+   "lien_date_limite": "",
    "cloturee": false,
    "mois_ouverture": 0,
-   "mois_cloture": 1
+   "mois_cloture": 1,
+   "date_a_verifier": true
   },
   {
    "nom": "ME3-4S, master Erasmus Mundus en énergie et environnement",
@@ -7658,10 +7666,11 @@
    "financement": "c",
    "pays_eligibles": [],
    "date_limite": "2027-02-17",
-   "lien_date_limite": "https://scholarshipunion.com/intermaths-erasmus-mundus-joint-master-scholarship/",
+   "lien_date_limite": "",
    "cloturee": false,
    "mois_ouverture": 11,
-   "mois_cloture": 2
+   "mois_cloture": 2,
+   "date_a_verifier": true
   },
   {
    "nom": "Bourses Atlas de la FMSH et de l'IRD, séjour de recherche en France",
@@ -7741,10 +7750,11 @@
    "financement": "c",
    "pays_eligibles": [],
    "date_limite": "2027-02-01",
-   "lien_date_limite": "https://www.for9a.com/en/opportunity/ernst-mach-scholarship-austria",
+   "lien_date_limite": "",
    "cloturee": false,
    "mois_ouverture": 10,
-   "mois_cloture": 2
+   "mois_cloture": 2,
+   "date_a_verifier": true
   },
   {
    "nom": "Bourses de licence de l'Université de St Andrews",
@@ -7935,10 +7945,11 @@
    "financement": "c",
    "pays_eligibles": [],
    "date_limite": "2027-03-29",
-   "lien_date_limite": "https://scholarwing.com/youth-of-excellence-scheme-china-scholarship/",
+   "lien_date_limite": "",
    "cloturee": false,
    "mois_ouverture": 0,
-   "mois_cloture": 3
+   "mois_cloture": 3,
+   "date_a_verifier": true
   },
   {
    "nom": "Bourse du président de la NPU, Xi'an",
@@ -7964,10 +7975,11 @@
    "financement": "v",
    "pays_eligibles": [],
    "date_limite": "2027-04-30",
-   "lien_date_limite": "https://scholarwing.com/npu-president-elite-scholarship-china/",
+   "lien_date_limite": "",
    "cloturee": false,
    "mois_ouverture": 0,
-   "mois_cloture": 4
+   "mois_cloture": 4,
+   "date_a_verifier": true
   },
   {
    "nom": "Bourse de l'Université de Xiamen, Chine",
@@ -7993,10 +8005,11 @@
    "financement": "v",
    "pays_eligibles": [],
    "date_limite": "2027-04-30",
-   "lien_date_limite": "https://gradualin.com/xiamen-university-scholarships-2027-csc-fujian-guide/",
+   "lien_date_limite": "",
    "cloturee": false,
    "mois_ouverture": 12,
-   "mois_cloture": 4
+   "mois_cloture": 4,
+   "date_a_verifier": true
   },
   {
    "nom": "Bourses de la Chine pour les Marocains",
@@ -8023,10 +8036,11 @@
     "MA"
    ],
    "date_limite": "2027-01-18",
-   "lien_date_limite": "https://www.etudiant.ma/bourses/tudier-en-chine-4-bourses-de-master-et-de-doctorat-pour-les-tudiants-marocains",
+   "lien_date_limite": "",
    "cloturee": false,
    "mois_ouverture": 11,
-   "mois_cloture": 1
+   "mois_cloture": 1,
+   "date_a_verifier": true
   },
   {
    "nom": "Bourse du gouvernement de Brunei (BDGS)",
@@ -8051,10 +8065,11 @@
    "financement": "c",
    "pays_eligibles": [],
    "date_limite": "2027-02-15",
-   "lien_date_limite": "https://scholarshipunion.com/brunei-darussalam-government-scholarship-2027/",
+   "lien_date_limite": "",
    "cloturee": false,
    "mois_ouverture": 12,
-   "mois_cloture": 2
+   "mois_cloture": 2,
+   "date_a_verifier": true
   },
   {
    "nom": "Bourse de doctorat de l'Université d'Otago, Nouvelle-Zélande",
@@ -8133,10 +8148,11 @@
    "financement": "c",
    "pays_eligibles": [],
    "date_limite": "2027-01-03",
-   "lien_date_limite": "https://greatyop.com/erasmus-mundus-scholarship-flood-risk-management/",
+   "lien_date_limite": "",
    "cloturee": false,
    "mois_ouverture": 10,
-   "mois_cloture": 1
+   "mois_cloture": 1,
+   "date_a_verifier": true
   },
   {
    "nom": "GLOBE, master Erasmus Mundus en écologie et biodiversité",
@@ -8569,10 +8585,11 @@
    "financement": "c",
    "pays_eligibles": [],
    "date_limite": "2027-01-10",
-   "lien_date_limite": "https://www.mastere.tn/en/?p=19023",
+   "lien_date_limite": "",
    "cloturee": false,
    "mois_ouverture": 10,
-   "mois_cloture": 1
+   "mois_cloture": 1,
+   "date_a_verifier": true
   },
   {
    "nom": "ReSound, master Erasmus Mundus en création sonore",
@@ -8707,10 +8724,11 @@
    "financement": "c",
    "pays_eligibles": [],
    "date_limite": "2027-01-17",
-   "lien_date_limite": "https://www.mastere.tn/en/?p=19023",
+   "lien_date_limite": "",
    "cloturee": false,
    "mois_ouverture": 10,
-   "mois_cloture": 1
+   "mois_cloture": 1,
+   "date_a_verifier": true
   },
   {
    "nom": "EESIC, master Erasmus Mundus en génie de l'environnement",

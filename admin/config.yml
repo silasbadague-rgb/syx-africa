@@ -59,6 +59,7 @@ collections:
               - {name: date_a_confirmer, label: "Date à confirmer", widget: boolean, default: false, required: false, hint: "À cocher si la date n'a pas été lue sur le site officiel. La bourse n'est alors pas comptée comme ouverte."}
               - {name: date_ouverture, label: "Date d'ouverture de l'appel", widget: string, required: false, hint: "Facultatif, par exemple 2027-01-10. Avant cette date, la bourse n'est pas comptée comme ouverte."}
               - {name: lien_date_limite, label: "Lien de la page qui donne la date", widget: string, required: false}
+              - {name: date_a_verifier, label: "Date à vérifier sur la page officielle", widget: boolean, default: false, required: false}
               - {name: pays_a_verifier, label: "Conditions de pays à vérifier", widget: boolean, default: false, required: false, hint: "À cocher si l'organisme ne publie pas de liste de pays claire."}
               - {name: pays_verifie_le, label: "Pays vérifiés le", widget: string, required: false, hint: "Date de la dernière vérification, par exemple 2026-12-25."}
               - {name: pays_source, label: "Page officielle qui donne la liste des pays", widget: string, required: false}
