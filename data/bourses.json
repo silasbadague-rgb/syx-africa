@@ -8866,6 +8866,280 @@
    "cloturee": false,
    "mois_ouverture": 0,
    "mois_cloture": 3
+  },
+  {
+   "nom": "MESPOM, master Erasmus Mundus en politiques de l'environnement",
+   "nom_en": "MESPOM, Erasmus Mundus master's in environmental policy",
+   "logo": "",
+   "destination_fr": "Autriche, Grèce, Suède, Royaume-Uni",
+   "destination_en": "Austria, Greece, Sweden, United Kingdom",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Licenciés en environnement, sciences, économie, droit ou ingénierie, avec une moyenne d'au moins 3,5 sur 4",
+   "public_en": "Graduates in environment, science, economics, law or engineering, with a GPA of at least 3.5 out of 4",
+   "texte_fr": "On commence à Vienne, on passe par l'île de Lesbos, puis par Lund ou Manchester. L'aide proposée est partielle : une réduction des frais et une allocation pour vivre, réservées aux meilleurs dossiers. Calculez ce qui restera à payer avant d'accepter. Il reste très peu de jours.",
+   "texte_en": "You start in Vienna, move to the island of Lesbos, then to Lund or Manchester. The aid is partial: a fee reduction and a living stipend, kept for the best files. Work out what you would still have to pay before accepting. Very few days are left.",
+   "lien": "https://mespom.eu/call-applications-2027-2029",
+   "periode_fr": "Jusqu'au 7 janvier 2027 pour demander une aide",
+   "periode_en": "Until 7 January 2027 to request financial aid",
+   "domaines": [
+    "sci",
+    "dev"
+   ],
+   "financement": "p",
+   "pays_eligibles": [],
+   "date_limite": "2027-01-07",
+   "lien_date_limite": "https://mespom.eu/call-applications-2027-2029",
+   "cloturee": false,
+   "mois_ouverture": 10,
+   "mois_cloture": 1
+  },
+  {
+   "nom": "CDE, master Erasmus Mundus en données satellites",
+   "nom_en": "CDE, Erasmus Mundus master's in satellite data",
+   "logo": "",
+   "destination_fr": "Autriche, France, Tchéquie",
+   "destination_en": "Austria, France, Czechia",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Licenciés en géographie, informatique, environnement ou sciences proches",
+   "public_en": "Graduates in geography, computer science, environment or related sciences",
+   "texte_fr": "Les images des satellites Copernicus servent à suivre les cultures, les villes et le climat, et ce master apprend à les lire. Le cursus réunit Salzbourg, Bretagne Sud et Olomouc. Les boursiers ne paient pas de frais et touchent 1 400 euros par mois pendant 24 mois. D'autres admis obtiennent seulement la dispense de frais.",
+   "texte_en": "Copernicus satellite images help track crops, cities and the climate, and this master's teaches you to read them. The course brings together Salzburg, South Brittany and Olomouc. Scholarship holders pay no fees and get €1,400 a month for 24 months. Other admitted students receive only the fee waiver.",
+   "lien": "https://master-cde.eu/admission/procedures-deadlines/calls/",
+   "periode_fr": "Jusqu'au 22 janvier 2027",
+   "periode_en": "Until 22 January 2027",
+   "domaines": [
+    "sci"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "2027-01-22",
+   "lien_date_limite": "https://master-cde.eu/",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 1
+  },
+  {
+   "nom": "SMACCs, master Erasmus Mundus en villes intelligentes",
+   "nom_en": "SMACCs, Erasmus Mundus master's in smart cities",
+   "logo": "",
+   "destination_fr": "Belgique, Grèce, Espagne, Finlande",
+   "destination_en": "Belgium, Greece, Spain, Finland",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Licenciés en ingénierie, architecture ou sciences",
+   "public_en": "Graduates in engineering, architecture or science",
+   "texte_fr": "Énergie, transports, bâtiments, urbanisme et numérique : tout ce qui fait tourner une ville est au programme. Il y a 40 places au plus, avec des bourses complètes et des bourses partielles. Un dossier complet avant la date compte aussi comme demande de bourse. Entretiens en avril, réponse vers le 9 mai.",
+   "texte_en": "Energy, transport, buildings, planning and digital tools: everything that keeps a city running is covered. There are at most 40 places, with full and partial scholarships. A complete file before the date also counts as a scholarship request. Interviews in April, answer around 9 May.",
+   "lien": "https://www.smaccs.eu/practical/application/",
+   "periode_fr": "Jusqu'au 1er février 2027 pour la bourse",
+   "periode_en": "Until 1 February 2027 for the scholarship",
+   "domaines": [
+    "sci"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "2027-02-01",
+   "lien_date_limite": "https://www.smaccs.eu/admissions/deadlines/",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 2
+  },
+  {
+   "nom": "EMSSE, master Erasmus Mundus en ingénierie des systèmes durables",
+   "nom_en": "EMSSE, Erasmus Mundus master's in sustainable systems engineering",
+   "logo": "",
+   "destination_fr": "France, Italie, Espagne, Albanie",
+   "destination_en": "France, Italy, Spain, Albania",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Licenciés en informatique, électronique, automatique, génie industriel, mécanique ou mathématiques appliquées",
+   "public_en": "Graduates in computing, electronics, control, industrial or mechanical engineering, or applied mathematics",
+   "texte_fr": "Compiègne, Gênes, Barcelone et Tirana se partagent la formation. Des bourses Erasmus Mundus supplémentaires existent pour les pays d'Afrique. La bourse règle les frais et donne 1 400 euros par mois, et une bourse de mobilité de 850 euros par mois est prévue pour quelques autres. Si votre test d'anglais n'est pas prêt, une déclaration suffit, à compléter avant le 10 juin.",
+   "texte_en": "Compiègne, Genoa, Barcelona and Tirana share the teaching. Additional Erasmus Mundus scholarships exist for African countries. The scholarship settles the fees and gives €1,400 a month, and a mobility scholarship of €850 a month is planned for a few others. If your English test is not ready, a signed statement is enough, to be completed by 10 June.",
+   "lien": "https://emsse.eu/admission-and-scholarships/admission/",
+   "periode_fr": "Du 15 novembre 2026 au 15 février 2027, 23 h 59 (heure de Paris)",
+   "periode_en": "From 15 November 2026 to 15 February 2027, 11:59 pm (Paris time)",
+   "domaines": [
+    "sci"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "2027-02-15",
+   "lien_date_limite": "https://emsse.eu/admission-and-scholarships/admission/",
+   "cloturee": false,
+   "mois_ouverture": 11,
+   "mois_cloture": 2
+  },
+  {
+   "nom": "EDU_MIG, master Erasmus Mundus en éducation et migrations",
+   "nom_en": "EDU_MIG, Erasmus Mundus master's in education and migration",
+   "logo": "",
+   "destination_fr": "Allemagne, Suède, Italie",
+   "destination_en": "Germany, Sweden, Italy",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Licenciés en sciences de l'éducation, sciences sociales, histoire, langues ou enseignement, avec un anglais de niveau C1",
+   "public_en": "Graduates in education, social sciences, history, languages or teaching, with C1 English",
+   "texte_fr": "Former à l'école et à la formation dans des sociétés où plusieurs langues et religions se croisent, avec l'université d'Abomey-Calavi, au Bénin, parmi les partenaires. Une dizaine de bourses vont aux candidats hors d'Europe, et l'Afrique subsaharienne fait partie des régions visées. Comptez 1 400 euros par mois pendant 24 mois, sans frais. Deux admis au plus par pays.",
+   "texte_en": "Training for schools and adult education in societies where several languages and religions meet, with the University of Abomey-Calavi in Benin among the partners. About ten scholarships go to candidates from outside Europe, and sub-Saharan Africa is one of the targeted regions. Expect €1,400 a month for 24 months, with no fees. At most two people are admitted per country.",
+   "lien": "https://www.edumig.org/copy-of-experience",
+   "periode_fr": "Du 15 décembre 2026 au 15 février 2027 pour la bourse",
+   "periode_en": "From 15 December 2026 to 15 February 2027 for the scholarship",
+   "domaines": [
+    "*"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "2027-02-15",
+   "lien_date_limite": "https://www.edumig.org/copy-of-experience",
+   "cloturee": false,
+   "mois_ouverture": 12,
+   "mois_cloture": 2
+  },
+  {
+   "nom": "MAIA, master Erasmus Mundus en imagerie médicale et IA",
+   "nom_en": "MAIA, Erasmus Mundus master's in medical imaging and AI",
+   "logo": "",
+   "destination_fr": "France, Italie, Espagne",
+   "destination_en": "France, Italy, Spain",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Licenciés en informatique, mathématiques, robotique ou ingénierie, avec un anglais de niveau B2",
+   "public_en": "Graduates in computer science, mathematics, robotics or engineering, with B2 English",
+   "texte_fr": "Ce master apprend à faire lire des radios et des scanners par l'intelligence artificielle. La promotion étudie en France, puis en Italie, puis en Espagne. Les candidats les mieux classés reçoivent une bourse Erasmus Mundus. Le diplôme doit venir après au moins 15 ans d'études en tout, école comprise.",
+   "texte_en": "This master's teaches how to have X-rays and scans read by artificial intelligence. The class studies in France, then Italy, then Spain. The best-ranked applicants receive an Erasmus Mundus scholarship. Your degree must follow at least 15 years of education in total, school included.",
+   "lien": "https://maiamaster.org/admission/",
+   "periode_fr": "Ouvert depuis le 24 novembre 2026, clôture annoncée le 19 février 2027",
+   "periode_en": "Open since 24 November 2026, closing announced for 19 February 2027",
+   "domaines": [
+    "sci",
+    "sante"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "2027-02-19",
+   "lien_date_limite": "",
+   "cloturee": false,
+   "mois_ouverture": 11,
+   "mois_cloture": 2,
+   "date_a_verifier": true
+  },
+  {
+   "nom": "Thèse Cifre à la Ville de Paris",
+   "nom_en": "Cifre PhD with the City of Paris",
+   "logo": "",
+   "destination_fr": "France",
+   "destination_en": "France",
+   "niveaux": [
+    "Doctorat"
+   ],
+   "public_fr": "Titulaires d'un master qui veulent préparer une thèse, dans toutes les disciplines",
+   "public_en": "Master's graduates who want to prepare a PhD, in any field",
+   "texte_fr": "Dix doctorants sont recrutés pour trois ans et travaillent entre un service de la Ville et leur laboratoire. C'est un vrai contrat de travail, payé 29 046 euros brut par an en 2026. La Ville publie une liste de sujets, mais vous pouvez proposer le vôtre. Début au 1er novembre 2027.",
+   "texte_en": "Ten PhD students are hired for three years and work between a city department and their laboratory. It is a real employment contract, paid €29,046 gross a year in 2026. The City publishes a list of topics, but you can suggest your own. Starts on 1 November 2027.",
+   "lien": "https://www.paris.fr/pages/cifre-un-dispositif-d-accueil-de-doctorants-a-paris-candidatez-en-ligne-4222",
+   "periode_fr": "Jusqu'au 1er mars 2027, midi (heure de Paris)",
+   "periode_en": "Until 1 March 2027, noon (Paris time)",
+   "domaines": [
+    "*"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "2027-03-01",
+   "lien_date_limite": "https://www.paris.fr/pages/cifre-un-dispositif-d-accueil-de-doctorants-a-paris-candidatez-en-ligne-4222",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 3
+  },
+  {
+   "nom": "Bourses de doctorat INPhINIT Retaining (Fondation la Caixa)",
+   "nom_en": "INPhINIT Retaining PhD fellowships (la Caixa Foundation)",
+   "logo": "",
+   "destination_fr": "Espagne, Portugal",
+   "destination_en": "Spain, Portugal",
+   "niveaux": [
+    "Doctorat"
+   ],
+   "public_fr": "Ceux qui vivent déjà en Espagne ou au Portugal, depuis plus de douze mois sur les trois dernières années",
+   "public_en": "People already living in Spain or Portugal, for more than twelve months over the last three years",
+   "texte_fr": "Trente bourses de thèse, dans toutes les matières et toutes les universités des deux pays, ouvertes à toutes les nationalités. Elles paient le salaire, la recherche et les frais d'inscription pendant quatre ans au plus. La thèse doit se faire dans une autre université que celle de votre licence. Si vous vivez en Afrique, regardez plutôt la bourse INPhINIT Incoming.",
+   "texte_en": "Thirty PhD fellowships, in every subject and at any university in both countries, open to all nationalities. They pay salary, research and enrolment fees for up to four years. The PhD must be done at a different university from your bachelor's. If you live in Africa, look at the INPhINIT Incoming fellowship instead.",
+   "lien": "https://lacaixafoundation.org/en/doctoral-inphinit-fellowships-retaining-call",
+   "periode_fr": "Jusqu'au 2 mars 2027, 14 h (heure de Madrid)",
+   "periode_en": "Until 2 March 2027, 2 pm (Madrid time)",
+   "domaines": [
+    "*"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "2027-03-02",
+   "lien_date_limite": "https://lacaixafoundation.org/en/doctoral-inphinit-fellowships-retaining-call",
+   "cloturee": false,
+   "mois_ouverture": 12,
+   "mois_cloture": 3
+  },
+  {
+   "nom": "TPTI, master Erasmus Mundus en patrimoine industriel",
+   "nom_en": "TPTI, Erasmus Mundus master's in industrial heritage",
+   "logo": "",
+   "destination_fr": "France, Italie, Portugal",
+   "destination_en": "France, Italy, Portugal",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Licenciés en histoire, archéologie, anthropologie, architecture ou géographie, avec un français B2 et un anglais B1",
+   "public_en": "Graduates in history, archaeology, anthropology, architecture or geography, with B2 French and B1 English",
+   "texte_fr": "Les cours se donnent surtout en français, à Paris 1, Padoue puis Évora. L'université Cheikh Anta Diop de Dakar et celle de Sfax sont partenaires, et l'on peut y passer cinq semaines. Le dossier contient un projet d'étude sur un patrimoine technique, qui compte pour un quart de la note : commencez par là. Résultats en mai.",
+   "texte_en": "Classes are mostly in French, at Paris 1, Padua then Évora. Cheikh Anta Diop University in Dakar and the University of Sfax are partners, and you can spend five weeks there. The file includes a study project on a technical heritage, worth a quarter of the mark: start with that. Results in May.",
+   "lien": "https://www.tpti.eu/fr/candidater/pour-candidater",
+   "periode_fr": "Du 2 novembre 2026 au 15 mars 2027 pour la bourse",
+   "periode_en": "From 2 November 2026 to 15 March 2027 for the scholarship",
+   "domaines": [
+    "*"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "2027-03-15",
+   "lien_date_limite": "https://www.tpti.eu/fr/candidater/pour-candidater",
+   "cloturee": false,
+   "mois_ouverture": 11,
+   "mois_cloture": 3
+  },
+  {
+   "nom": "Paris Region PhD 2027, thèses sur la santé des femmes",
+   "nom_en": "Paris Region PhD 2027, doctorates on women's health",
+   "logo": "",
+   "destination_fr": "France",
+   "destination_en": "France",
+   "niveaux": [
+    "Doctorat"
+   ],
+   "public_fr": "Titulaires d'un master 2, sans condition de nationalité ni d'âge",
+   "public_en": "Holders of a second-year master's, with no nationality or age condition",
+   "texte_fr": "La Région Île-de-France paie une grande partie du salaire de thèse, entre 100 000 et 120 000 euros sur trois ans, pour des sujets numériques liés à la santé des femmes. Vous ne déposez pas vous-même : c'est le directeur de thèse qui le fait, avec un partenaire de la région. Cherchez donc un laboratoire dès janvier. Le site de dépôt ferme du 8 au 26 mars.",
+   "texte_en": "The Île-de-France Region pays a large part of the PhD salary, between €100,000 and €120,000 over three years, for digital topics linked to women's health. You do not apply yourself: the thesis supervisor does, with a partner from the region. So look for a laboratory from January. The submission site is closed from 8 to 26 March.",
+   "lien": "https://www.iledefrance.fr/aides-et-appels-a-projets/paris-region-phd-2027",
+   "periode_fr": "Jusqu'au 9 avril 2027",
+   "periode_en": "Until 9 April 2027",
+   "domaines": [
+    "sante",
+    "sci"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "2027-04-09",
+   "lien_date_limite": "https://www.iledefrance.fr/aides-et-appels-a-projets/paris-region-phd-2027",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 4
   }
  ]
 }
