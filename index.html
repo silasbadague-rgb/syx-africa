@@ -6625,7 +6625,7 @@ const drawTick = () => {
   // Seulement ce qui est déjà ouvert et qui ferme dans les 30 jours
   const items = BOURSES.filter(b => bOuv(b) && daysLeft(b.dl) <= 30).sort((a, b) => a.dl.localeCompare(b.dl));
   $('#tick').hidden = !items.length;
-  let one = items.map(b => { const n = daysLeft(b.dl); return `<a href="${esc(b.dlu || b.u)}" target="_blank" rel="noopener">${esc(bNom(b))}<i>${n === 0 ? (lang === 'en' ? 'today' : "aujourd'hui") : (lang === 'en' ? n + (n > 1 ? ' days' : ' day') : n + (n > 1 ? ' jours' : ' jour'))}</i></a>`; }).join('');
+  let one = items.map(b => { const n = daysLeft(b.dl); return `<a href="${lang === 'en' ? '/en' : ''}/bourses/${slugOf(b.n)}">${esc(bNom(b))}<i>${n === 0 ? (lang === 'en' ? 'today' : "aujourd'hui") : (lang === 'en' ? n + (n > 1 ? ' days' : ' day') : n + (n > 1 ? ' jours' : ' jour'))}</i></a>`; }).join('');
   const bt = $('#btick'); if (bt) { bt.hidden = !items.length; $('#btick-tr').innerHTML = `<span style="display:flex;gap:36px">${one}</span><span style="display:flex;gap:36px" aria-hidden="true">${one}</span>`; }
   try { const P = (typeof pays === 'string' && pays) || ''; const offs = OFFRES.filter(o => o.dl && daysTo(o.dl) >= 0 && daysTo(o.dl) <= 10 && (!o.pays || !o.pays.length || (P && o.pays.includes(P)))).sort((a, b) => a.dl.localeCompare(b.dl)).slice(0, 8);
     if (offs.length) { $('#tick').hidden = false; one += offs.map(o => { const n = daysTo(o.dl); return `<a href="#emplois">${lang === 'en' ? 'Job · ' : 'Emploi · '}${esc(T(o.n))}<i>${n === 0 ? (lang === 'en' ? 'today' : "aujourd'hui") : (lang === 'en' ? n + (n > 1 ? ' days' : ' day') : n + (n > 1 ? ' jours' : ' jour'))}</i></a>`; }).join(''); } } catch (e) {}
