@@ -471,7 +471,7 @@ function fiche(rub, o, toutes, en) {
     [en ? 'Exams' : 'Épreuves', iso(x.date_epreuves) && fmt(iso(x.date_epreuves), en)], [B ? (en ? 'Usual period' : 'Période habituelle') : (en ? 'Period' : 'Période'), champ(x, 'periode', en)]);
   if (!B && x.fiche) table.push(...LIGNES_CONCOURS(x, en));
   const dates = lien(B ? x.lien_date_limite : x.lien_communique), l2 = lien(x.lien2);
-  const sansSource = B && vivant && dl && !dates && x.date_a_verifier; // date relevée ailleurs que sur le site officiel
+  const sansSource = vivant && dl && !dates && x.date_a_verifier; // date relevée ailleurs que sur le site officiel
   const commun = p => B ? (p.x.niveaux || []).filter(n => (x.niveaux || []).includes(n)).length + ((p.x.domaines || []).some(k => k !== '*' && (x.domaines || []).includes(k)) ? 2 : 0)
     : (p.x.type === x.type ? 2 : 0) + ((p.x.pays || []).some(c => (x.pays || []).includes(c)) ? 3 : 0);
   const proches = trier(rub, toutes.filter(p => p.slug !== o.slug), en).map(p => ({p, n: commun(p)})).filter(q => q.n).sort((a, b) => b.n - a.n).slice(0, 3).map(q => resume(rub, q.p, en));

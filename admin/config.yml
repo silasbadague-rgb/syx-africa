@@ -176,6 +176,7 @@ collections:
               - {name: lien, label: "Lien officiel", widget: string}
               - {name: annee_dates, label: "Année des dates", widget: number, value_type: int, required: false, hint: "L'année de la session dont viennent les dates. Une fois cette année ou la date des épreuves passée, le site affiche tout seul « Dates à titre indicatif, communiqué de l'année suivante en attente »."}
               - {name: lien_communique, label: "Lien du communiqué officiel", widget: string, required: false}
+              - {name: date_a_verifier, label: "Date à vérifier sur la page officielle", widget: boolean, default: false, required: false}
   - name: evenements
     label: "Journées et portes ouvertes"
     description: "Journées internationales et nationales, portes ouvertes des écoles et universités, et événements des organisations (Banque mondiale, ONU…). Une journée qui revient chaque année à la même date se remplit avec « Jour fixe » : elle passe toute seule à l'année suivante. Un événement daté qui est passé est reporté tout seul à la même date l'année suivante, avec la mention « date estimée » : remplacez sa date dès que la nouvelle est annoncée. Les concours des écoles sont repris tout seuls depuis l'annuaire des écoles."

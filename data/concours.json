@@ -6164,7 +6164,7 @@
    "periode_fr": "Session 2026 : dossiers du 17 août au 11 septembre, écrit le 30 septembre 2026",
    "periode_en": "2026 session: files from 17 August to 11 September, written exam on 30 September 2026",
    "annee_dates": 2026,
-   "lien": "https://edunews.tg/info/2026/08/11/togo-le-concours-dentree-a-lecole-nationale-polytechnique-2026-est-ouvert/",
+   "lien": "https://www.enp.tg/admission",
    "fiche": {
     "cond": [
      "Bac de l'année ou de l'année d'avant. Séries C, D ou E pour les ingénieurs, et aussi F1 à F4 et TI pour les techniciens supérieurs.",
@@ -6232,14 +6232,9 @@
       ]
      }
     ],
-    "src": [
-     [
-      "Edunews, avis des ministères du 11 août 2026",
-      "https://edunews.tg/info/2026/08/11/togo-le-concours-dentree-a-lecole-nationale-polytechnique-2026-est-ouvert/"
-     ]
-    ],
     "le": "2026-12-29"
-   }
+   },
+   "date_a_verifier": true
   },
   {
    "nom": "Entrée en médecine, pharmacie et odontologie (Université de Lomé)",
@@ -7096,7 +7091,7 @@
    "periode_fr": "Session 2026 : dossiers du 11 mai au 10 juillet 2026, dates des épreuves fixées ensuite",
    "periode_en": "2026 session: files from 11 May to 10 July 2026, exam dates set later",
    "annee_dates": 2026,
-   "lien": "https://www.emploitogo.info/concours-cfpj-2026/",
+   "lien": "https://justice.gouv.tg/actualites/",
    "fiche": {
     "cond": [
      "Être togolais, avoir une licence en droit et entre 18 et 40 ans au 31 décembre. Pour les fonctionnaires, 45 ans au plus et cinq ans de service. Trois essais au plus.",
@@ -7151,14 +7146,9 @@
       ]
      }
     ],
-    "src": [
-     [
-      "Emploi Togo, arrêté du ministère de la Justice",
-      "https://www.emploitogo.info/concours-cfpj-2026/"
-     ]
-    ],
     "le": "2026-12-29"
-   }
+   },
+   "date_a_verifier": true
   },
   {
    "nom": "Concours de la magistrature, CFPJ (Togo)",
@@ -7520,7 +7510,7 @@
    "periode_fr": "Session 2026 : dossiers du 17 au 28 août, épreuves le 1er septembre 2026",
    "periode_en": "2026 session: files from 17 to 28 August, exams on 1 September 2026",
    "annee_dates": 2026,
-   "lien": "https://www.emploitogo.info/togo-concours-lycees-scientifiques-2026-640-places-a-pourvoir-conditions-et-dates/",
+   "lien": "https://education.gouv.tg/actualites/categorie/avis-et-annonces",
    "fiche": {
     "cond": [
      "Être togolais, avoir 17 ans au plus et au moins 16 sur 20 de moyenne au BEPC de l'année.",
@@ -7565,14 +7555,9 @@
       ]
      }
     ],
-    "src": [
-     [
-      "Emploi Togo, arrêté du ministre de l'Éducation nationale",
-      "https://www.emploitogo.info/togo-concours-lycees-scientifiques-2026-640-places-a-pourvoir-conditions-et-dates/"
-     ]
-    ],
     "le": "2026-12-29"
-   }
+   },
+   "date_a_verifier": true
   },
   {
    "nom": "Concours de l'IAI-Togo, informatique (Lomé)",
@@ -7588,7 +7573,7 @@
    "periode_fr": "Session 2026 : dossiers jusqu'au 21 août, épreuves le 1er septembre 2026",
    "periode_en": "2026 session: files until 21 August, exams on 1 September 2026",
    "annee_dates": 2026,
-   "lien": "https://www.emploitogo.info/concours-iai-togo-2026/",
+   "lien": "https://new.iai-togo.tg/officiel/admission",
    "fiche": {
     "cond": [
      "Bac C, D, E, F1 ou F2.",
@@ -7643,18 +7628,9 @@
       ]
      }
     ],
-    "src": [
-     [
-      "Emploi Togo, avis de l'IAI-Togo",
-      "https://www.emploitogo.info/concours-iai-togo-2026/"
-     ],
-     [
-      "Termes du concours, PDF",
-      "https://www.emploitogo.info/wp-content/uploads/2026/07/1783704595943.pdf"
-     ]
-    ],
     "le": "2026-12-29"
-   }
+   },
+   "date_a_verifier": true
   },
   {
    "nom": "Recrutement des élèves-professeurs d'école, ENFPE (Togo)",
@@ -7669,7 +7645,7 @@
    "periode_fr": "Session 2026 : dossiers du 27 juillet au 21 août 2026",
    "periode_en": "2026 session: files from 27 July to 21 August 2026",
    "annee_dates": 2026,
-   "lien": "https://www.emploitogo.info/togo-recrutement-deleves-professeurs-2026-2028-les-candidatures-sont-ouvertes/",
+   "lien": "https://education.gouv.tg/actualites/categorie/avis-et-annonces",
    "fiche": {
     "cond": [
      "Être togolais, avoir entre 18 et 35 ans, et le BAC II ou un CAP.",
@@ -7678,16 +7654,6 @@
     "dates": [
      "Session 2026 : dossiers du 27 juillet au 21 août, dans les directions régionales de l'éducation ou dans les écoles normales. Entretien le 5 octobre pour les présélectionnés.",
      "2026 session: files from 27 July to 21 August, at regional education offices or at the colleges. Interview on 5 October for shortlisted candidates."
-    ],
-    "src": [
-     [
-      "Emploi Togo, communiqué du ministre du 21 juillet 2026",
-      "https://www.emploitogo.info/togo-recrutement-deleves-professeurs-2026-2028-les-candidatures-sont-ouvertes/"
-     ],
-     [
-      "Emploi Togo, convocation à l'entretien",
-      "https://www.emploitogo.info/concours-enfpe-2026-2028-les-candidats-preselectionnes-convoques-pour-lentretien/"
-     ]
     ],
     "le": "2026-12-29",
     "dos": [
@@ -7698,7 +7664,8 @@
      "5 000 F CFA pour l'étude du dossier.",
      "5,000 CFA francs for the file review."
     ]
-   }
+   },
+   "date_a_verifier": true
   },
   {
    "nom": "Entrée à l'ENS d'Atakpamé, professeurs de collège (Togo)",
@@ -7713,7 +7680,7 @@
    "periode_fr": "Session 2026 : dossiers du 14 au 29 septembre 2026",
    "periode_en": "2026 session: files from 14 to 29 September 2026",
    "annee_dates": 2026,
-   "lien": "https://www.emploitogo.info/ens-datakpame-appel-a-candidatures-pour-la-promotion-2026-2029/",
+   "lien": "https://education.gouv.tg/actualites/categorie/avis-et-annonces",
    "fiche": {
     "cond": [
      "Bac A, C, D ou E, avec au moins 10 sur 20 dans la matière choisie.",
@@ -7735,14 +7702,9 @@
      "Cette voie recrute des élèves non fonctionnaires : le diplôme ne donne pas un poste automatique.",
      "This route takes students who are not civil servants: the diploma does not bring an automatic post."
     ],
-    "src": [
-     [
-      "Emploi Togo, communiqué du 7 septembre 2026",
-      "https://www.emploitogo.info/ens-datakpame-appel-a-candidatures-pour-la-promotion-2026-2029/"
-     ]
-    ],
     "le": "2026-12-29"
-   }
+   },
+   "date_a_verifier": true
   },
   {
    "nom": "Concours directs de la fonction publique (Mali)",
@@ -7883,7 +7845,7 @@
    "periode_fr": "Session 2027 : dossier jusqu'au 6 janvier 2027 à 16 h, épreuves les 9 et 10 janvier 2027 à Yaoundé",
    "periode_en": "2027 session: file by 6 January 2027 at 4 pm, exams on 9 and 10 January 2027 in Yaoundé",
    "annee_dates": 2027,
-   "lien": "https://infospratiques.cm/concours-ecoles-militaires-francaises-2027-cameroun/",
+   "lien": "https://www.mindef.gov.cm/",
    "fiche": {
     "cond": [
      "Être camerounais, célibataire sans enfant à charge, médicalement apte, jouir de ses droits civiques et bien maîtriser le français.",
@@ -7963,18 +7925,9 @@
       ]
      }
     ],
-    "src": [
-     [
-      "Infos Pratiques, communiqué du MINDEF du 3 décembre 2026",
-      "https://infospratiques.cm/concours-ecoles-militaires-francaises-2027-cameroun/"
-     ],
-     [
-      "Minajobs, concours ouverts",
-      "https://education.minajobs.net/fr/concours"
-     ]
-    ],
     "le": "2026-12-28"
-   }
+   },
+   "date_a_verifier": true
   },
   {
    "nom": "Concours de l'ENAM (Cameroun)",
@@ -8533,7 +8486,7 @@
    "periode_fr": "Session 2026 : dossiers jusqu'au 27 décembre 2025, écrits les 17 et 18 janvier 2026 à Yaoundé",
    "periode_en": "2026 session: files until 27 December 2025, papers on 17 and 18 January 2026 in Yaoundé",
    "annee_dates": 2026,
-   "lien": "https://kamerpower.com/fr/events/concours-emia-cameroun-yaounde-forces-de-defense/",
+   "lien": "https://www.mindef.gov.cm/",
    "fiche": {
     "cond": [
      "Être camerounais, en bonne santé et de bonne moralité. Les civils sont célibataires, sans enfant à charge. Taille minimale citée par Infos Pratiques : 1,68 m pour les hommes, 1,60 m pour les femmes.",
@@ -8613,18 +8566,9 @@
       ]
      }
     ],
-    "src": [
-     [
-      "Kamerpower, communiqué du MINDEF",
-      "https://kamerpower.com/fr/cameroun-le-gouvernement-lance-le-concours-dentree-en-emia-yaounde/3"
-     ],
-     [
-      "Infos Pratiques, épreuves et aptitude",
-      "https://infospratiques.cm/concours-emia-cameroun/"
-     ]
-    ],
     "le": "2026-12-28"
-   }
+   },
+   "date_a_verifier": true
   },
   {
    "nom": "Concours de la Police nationale (Cameroun)",
@@ -8940,7 +8884,7 @@
    "periode_fr": "Session 2026 : inscriptions jusqu'au 6 juillet 2026, épreuves à partir du 28 juillet 2026",
    "periode_en": "2026 session: registration until 6 July 2026, exams from 28 July 2026",
    "annee_dates": 2026,
-   "lien": "https://kamerpower.com/fr/events/dates-enieg-concours-ecoles-normales-dinstituteurs-de-lenseignement-general/",
+   "lien": "https://www.minesec.gov.cm/",
    "fiche": {
     "cond": [
      "Être camerounais et avoir de 17 à 32 ans au 1er janvier 2026. Le diplôme fixe votre année d'entrée, donc la durée des études. Vous pouvez composer avant d'avoir le diplôme, mais il est exigé pour l'admission définitive.",
@@ -9074,18 +9018,9 @@
       ]
      }
     ],
-    "src": [
-     [
-      "Kamerpower, session 2026",
-      "https://kamerpower.com/fr/events/dates-enieg-concours-ecoles-normales-dinstituteurs-de-lenseignement-general/"
-     ],
-     [
-      "Kamerpower, règlement du concours",
-      "https://kamerpower.com/fr/concours-enieg-au-cameroun-epreuves-resultats"
-     ]
-    ],
     "le": "2026-12-28"
-   }
+   },
+   "date_a_verifier": true
   },
   {
    "nom": "Examen d'aptitude au stage d'avocat (Cameroun)",
@@ -9101,7 +9036,7 @@
    "periode_fr": "Session 2026 : inscriptions jusqu'au 16 mars 2026, écrits reportés aux 9 et 10 mai 2026",
    "periode_en": "2026 session: registration until 16 March 2026, written papers moved to 9 and 10 May 2026",
    "annee_dates": 2026,
-   "lien": "https://kamerpower.com/fr/events/examen-daptitude-au-stage-avocat-cameroun/",
+   "lien": "https://barreaucameroun.org/fr/",
    "fiche": {
     "cond": [
      "Être camerounais, avoir au moins 21 ans le jour de l'examen, une licence en droit ou un diplôme équivalent, et jouir de ses droits civiques. Un avocat inscrit depuis cinq ans au moins doit vous parrainer par écrit.",
@@ -9181,16 +9116,13 @@
       "https://www.237online.com/?p=187956"
      ],
      [
-      "Cameroon Desks, déroulement",
-      "https://www.cameroondesks.com/2026/03/examen-d-aptitude-stage-avocat-sty.html"
-     ],
-     [
       "Journal du Cameroun, résultats",
       "https://fr.journalducameroun.com/cameroun-les-resultats-definitifs-des-examens-daptitude-au-stage-davocat-sont-disponibles-plus-de-1000-admis/"
      ]
     ],
     "le": "2026-12-28"
-   }
+   },
+   "date_a_verifier": true
   },
   {
    "nom": "Concours de l'ESSTIC, journalisme et communication (Yaoundé)",
@@ -11192,7 +11124,7 @@
    "periode_fr": "Session 2026 : dossiers jusqu'au 14 août pour les ingénieurs, épreuves le 6 septembre 2026",
    "periode_en": "2026 session: files until 14 August for engineers, exams on 6 September 2026",
    "annee_dates": 2026,
-   "lien": "https://infospratiques.cm/?p=486",
+   "lien": "https://www.minesup.gov.cm/index.php/category/concours/",
    "fiche": {
     "cond": [
      "Bac C, D, E, F ou TI, ou GCE A/L équivalent.",
@@ -11280,26 +11212,9 @@
       ]
      }
     ],
-    "src": [
-     [
-      "Infos Pratiques, cycle ingénieur 2026",
-      "https://infospratiques.cm/?p=486"
-     ],
-     [
-      "Infos Pratiques, architecture et urbanisme 2026",
-      "https://infospratiques.cm/?p=487"
-     ],
-     [
-      "Infos Pratiques, techniciens supérieurs 2026",
-      "https://infospratiques.cm/?p=478"
-     ],
-     [
-      "Calendrier officiel des concours 2026-2027 (décision du 17 février 2026)",
-      "https://education.minajobs.net/fr/concours/calendrier-2026-2027-des-concours-grandes-ecoles-et-etablissements-des"
-     ]
-    ],
     "le": "2026-12-28"
-   }
+   },
+   "date_a_verifier": true
   },
   {
    "nom": "Concours des ENSET et des autres ENS (Cameroun)",
@@ -11315,7 +11230,7 @@
    "periode_fr": "Session 2026 : dossiers jusqu'à la mi-février, épreuves du 12 au 15 mars 2026",
    "periode_en": "2026 session: files until mid-February, exams from 12 to 15 March 2026",
    "annee_dates": 2026,
-   "lien": "https://education.minajobs.net/fr/concours/calendrier-2026-2027-des-concours-grandes-ecoles-et-etablissements-des",
+   "lien": "https://www.minesup.gov.cm/index.php/category/concours/",
    "fiche": {
     "cond": [
      "Le diplôme demandé dépend du cycle et de la filière. Lisez l'arrêté de l'école visée.",
@@ -11363,14 +11278,9 @@
       ]
      }
     ],
-    "src": [
-     [
-      "Calendrier officiel des concours 2026-2027 (décision du 17 février 2026)",
-      "https://education.minajobs.net/fr/concours/calendrier-2026-2027-des-concours-grandes-ecoles-et-etablissements-des"
-     ]
-    ],
     "le": "2026-12-28"
-   }
+   },
+   "date_a_verifier": true
   },
   {
    "nom": "Concours de l'ESIGN, génie numérique (Sangmélima)",
@@ -12673,7 +12583,7 @@
    "periode_fr": "Session 2026 : inscriptions jusqu'au 12 février 2026, épreuves à partir du 14 février 2026",
    "periode_en": "2026 session: registration until 12 February 2026, exams from 14 February 2026",
    "annee_dates": 2026,
-   "lien": "https://kamerpower.com/fr/events/dates-essal-ecole-service-de-sante-des-armees-lome/",
+   "lien": "https://www.mindef.gov.cm/",
    "fiche": {
     "cond": [
      "L'avis camerounais de 2026 visait des candidats de 18 à 21 ans au 31 décembre, avec une présélection écrite puis des épreuves le 15 mai à Yaoundé.",
@@ -12713,7 +12623,8 @@
      }
     ]
    },
-   "commun": true
+   "commun": true,
+   "date_a_verifier": true
   },
   {
    "nom": "Nigerian Defence Academy (NDA), 79e promotion",
