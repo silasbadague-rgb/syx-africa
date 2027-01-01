@@ -1362,5 +1362,201 @@
   "lien": "https://phd.ist.ac.at/scientific-internships/",
   "raison": "Trouvée le 1er janvier. Montant à confirmer, la page est ancienne.",
   "trouve_le": "2027-01-01"
+ },
+ {
+  "id": "cf35df2202c0",
+  "genre": "emploi",
+  "titre": "Jeune scientifique des sols agricoles",
+  "organisation": "One Acre Fund",
+  "pays": [
+   "RW"
+  ],
+  "lieu": "",
+  "date": "2027-02-24",
+  "lien": "https://reliefweb.int/job/4242450/rwanda-agricultural-soil-junior-scientist-fixed-term",
+  "raison": "Annonce complète pas encore relue.",
+  "trouve_le": "2027-01-01"
+ },
+ {
+  "id": "fe68869f2a17",
+  "genre": "emploi",
+  "titre": "Superviseur de secteur",
+  "organisation": "One Acre Fund",
+  "pays": [
+   "RW"
+  ],
+  "lieu": "",
+  "date": "2027-02-19",
+  "lien": "https://reliefweb.int/job/4242390/rwanda-sector-supervisor-fixed-term",
+  "raison": "Annonce complète pas encore relue.",
+  "trouve_le": "2027-01-01"
+ },
+ {
+  "id": "d4ddde6c296a",
+  "genre": "emploi",
+  "titre": "Coordinateur régional, matières premières durables",
+  "organisation": "Wildlife Conservation Society",
+  "pays": [
+   "RW"
+  ],
+  "lieu": "",
+  "date": "2027-01-31",
+  "lien": "https://reliefweb.int/job/4242387/regional-sustainable-commodities-coordinator",
+  "raison": "Annonce complète pas encore relue.",
+  "trouve_le": "2027-01-01"
+ },
+ {
+  "id": "d9263b18b779",
+  "genre": "emploi",
+  "titre": "Spécialiste des enquêtes internes",
+  "organisation": "One Acre Fund",
+  "pays": [
+   "RW"
+  ],
+  "lieu": "",
+  "date": "2027-03-08",
+  "lien": "https://reliefweb.int/job/4242384/rwanda-investigations-specialistsenior-specialist-fixed-term",
+  "raison": "Annonce complète pas encore relue.",
+  "trouve_le": "2027-01-01"
+ },
+ {
+  "id": "fb9fd74aa8d4",
+  "genre": "emploi",
+  "titre": "Spécialiste des achats (Rwanda et 2 autres pays)",
+  "organisation": "One Acre Fund",
+  "pays": [
+   "RW"
+  ],
+  "lieu": "",
+  "date": "2027-02-15",
+  "lien": "https://reliefweb.int/job/4240833/rwanda-procurement-specialist",
+  "raison": "Annonce complète pas encore relue.",
+  "trouve_le": "2027-01-01"
+ },
+ {
+  "id": "adb74ab1fe58",
+  "genre": "emploi",
+  "titre": "Chargé principal des achats",
+  "organisation": "One Acre Fund",
+  "pays": [
+   "RW"
+  ],
+  "lieu": "",
+  "date": "2027-02-08",
+  "lien": "https://reliefweb.int/job/4240458/global-procurement-senior-associate",
+  "raison": "Annonce complète pas encore relue.",
+  "trouve_le": "2027-01-01"
+ },
+ {
+  "id": "83087d2b446b",
+  "genre": "emploi",
+  "titre": "Responsable du site, parc national de Loango",
+  "organisation": "Wildlife Conservation Society",
+  "pays": [
+   "GA"
+  ],
+  "lieu": "",
+  "date": "2027-01-07",
+  "lien": "https://reliefweb.int/job/4241907/site-manager-loango-national-park",
+  "raison": "Annonce complète pas encore relue.",
+  "trouve_le": "2027-01-01"
+ },
+ {
+  "id": "5109759ffff5",
+  "genre": "emploi",
+  "titre": "Responsable du site, parc national de la Lopé",
+  "organisation": "Wildlife Conservation Society",
+  "pays": [
+   "GA"
+  ],
+  "lieu": "",
+  "date": "2027-01-07",
+  "lien": "https://reliefweb.int/job/4241895/site-manager-lope-national-park",
+  "raison": "Annonce complète pas encore relue.",
+  "trouve_le": "2027-01-01"
+ },
+ {
+  "id": "843825da87be",
+  "genre": "emploi",
+  "titre": "Responsable du programme gorilles de Loango",
+  "organisation": "Wildlife Conservation Society",
+  "pays": [
+   "GA"
+  ],
+  "lieu": "",
+  "date": "2027-01-07",
+  "lien": "https://reliefweb.int/job/4241754/loango-gorilla-programme-manager",
+  "raison": "Annonce complète pas encore relue.",
+  "trouve_le": "2027-01-01"
+ },
+ {
+  "id": "74b5c0d48a0d",
+  "genre": "emploi",
+  "titre": "Responsable des opérations de terrain",
+  "organisation": "Wildlife Conservation Society",
+  "pays": [
+   "GA"
+  ],
+  "lieu": "",
+  "date": "2027-01-07",
+  "lien": "https://reliefweb.int/job/4241721/field-operations-manager",
+  "raison": "Annonce complète pas encore relue.",
+  "trouve_le": "2027-01-01"
+ },
+ {
+  "id": "19f5f7a52978",
+  "genre": "emploi",
+  "titre": "Conseiller juridique",
+  "organisation": "MSF",
+  "pays": [
+   "CI"
+  ],
+  "lieu": "",
+  "date": "2027-01-15",
+  "lien": "https://reliefweb.int/job/4241466/legal-advisor",
+  "raison": "Annonce complète pas encore relue.",
+  "trouve_le": "2027-01-01"
+ },
+ {
+  "id": "1f5844d7993f",
+  "genre": "emploi",
+  "titre": "Chargé des opérations et de l'administration",
+  "organisation": "SEED Madagascar",
+  "pays": [
+   "MG"
+  ],
+  "lieu": "",
+  "date": "2027-01-08",
+  "lien": "https://reliefweb.int/job/4239591/operations-and-administration-officer",
+  "raison": "Annonce complète pas encore relue.",
+  "trouve_le": "2027-01-01"
+ },
+ {
+  "id": "214519260094",
+  "genre": "emploi",
+  "titre": "Assistant de recherche en conservation",
+  "organisation": "SEED Madagascar",
+  "pays": [
+   "MG"
+  ],
+  "lieu": "",
+  "date": "2027-01-08",
+  "lien": "https://reliefweb.int/job/4239587/senior-conservation-research-assistant-madagascar",
+  "raison": "Annonce complète pas encore relue.",
+  "trouve_le": "2027-01-01"
+ },
+ {
+  "id": "cefe6740eaf9",
+  "genre": "emploi",
+  "titre": "Adjoint au directeur des programmes",
+  "organisation": "Action contre la Faim",
+  "pays": [
+   "MG"
+  ],
+  "lieu": "",
+  "date": "2027-01-07",
+  "lien": "https://reliefweb.int/job/4241844/adjointe-directeurtrice-programmes-madagascar",
+  "raison": "Annonce complète pas encore relue.",
+  "trouve_le": "2027-01-01"
  }
 ]
