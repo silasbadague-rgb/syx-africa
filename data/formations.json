@@ -515,6 +515,18 @@
    "niveau_fr": "Débutant",
    "niveau_en": "Beginner",
    "certificat": "g"
+  },
+  {
+   "nom": "SAP Learning Hub, édition étudiante",
+   "categorie_fr": "Certificats",
+   "categorie_en": "Certificates",
+   "texte_fr": "SAP, un logiciel de gestion utilisé par de nombreuses entreprises, offre aux étudiants ses cours en ligne et deux essais d'examen de certification par an. Il faut être inscrit dans une université et avoir une adresse e-mail liée à elle. L'accès dure un an et se renouvelle tant que vous êtes étudiant.",
+   "texte_en": "SAP, business management software used by many companies, gives students its online courses and two certification exam attempts a year. You must be enrolled at a university and have an email address linked to it. Access lasts one year and can be renewed while you are a student.",
+   "lien": "https://learning.sap.com/students",
+   "langues": "EN",
+   "niveau_fr": "Université",
+   "niveau_en": "University",
+   "certificat": "g"
   }
  ]
 }

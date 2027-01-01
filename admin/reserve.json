@@ -1132,18 +1132,6 @@
   "trouve_le": "2027-01-01"
  },
  {
-  "id": "bec36eeec3cd",
-  "genre": "formation",
-  "titre": "SAP Learning Hub, édition étudiante : deux examens de certification gratuits par an",
-  "organisation": "SAP",
-  "pays": [],
-  "lieu": "En ligne",
-  "date": "",
-  "lien": "https://learning.sap.com/students",
-  "raison": "Vérifié : il faut être inscrit dans une université. Gratuit un an, renouvelable. Prêt à publier si vous dites oui.",
-  "trouve_le": "2027-01-01"
- },
- {
   "id": "f772bc8cac54",
   "genre": "formation",
   "titre": "Bourses LiFT : cours et certifications Linux payés",
@@ -1361,76 +1349,6 @@
   "date": "2027-01-07",
   "lien": "https://reliefweb.int/job/4241844/adjointe-directeurtrice-programmes-madagascar",
   "raison": "Annonce complète pas encore relue.",
-  "trouve_le": "2027-01-01"
- },
- {
-  "id": "67b2ec509354",
-  "genre": "emploi",
-  "titre": "Auditeur de terrain (Nord, Adamaoua ou Extrême-Nord)",
-  "organisation": "Wave",
-  "pays": [
-   "CM"
-  ],
-  "lieu": "Cameroun",
-  "date": "",
-  "lien": "https://www.wave.com/en/careers/job/6200357004/",
-  "raison": "Vérifié : six mois, deux ans d'expérience en finance ou comptabilité, français et bon anglais. Sans date limite. Prêt à publier.",
-  "trouve_le": "2027-01-01"
- },
- {
-  "id": "21ebfb1616f7",
-  "genre": "emploi",
-  "titre": "Conseiller clientèle à Douala",
-  "organisation": "Wave",
-  "pays": [
-   "CM"
-  ],
-  "lieu": "Cameroun",
-  "date": "",
-  "lien": "https://www.wave.com/en/careers/job/6248401004/",
-  "raison": "Vérifié : six mois, trois ans d'expérience, français, anglais et fulfuldé. Sans date limite. Prêt à publier.",
-  "trouve_le": "2027-01-01"
- },
- {
-  "id": "fe9a20d27be2",
-  "genre": "emploi",
-  "titre": "Agent de terrain, Kinshasa, Bandundu et Kongo Central",
-  "organisation": "Wave",
-  "pays": [
-   "CD"
-  ],
-  "lieu": "RDC",
-  "date": "",
-  "lien": "https://www.wave.com/en/careers/job/6252428004/",
-  "raison": "Vérifié : deux à trois ans de vente ou de terrain, français et anglais. Sans date limite. Prêt à publier.",
-  "trouve_le": "2027-01-01"
- },
- {
-  "id": "8c35bafb7f4e",
-  "genre": "emploi",
-  "titre": "Agent de terrain à Labé, Kindia ou Kissidougou",
-  "organisation": "Wave",
-  "pays": [
-   "GN"
-  ],
-  "lieu": "Guinée",
-  "date": "",
-  "lien": "https://www.wave.com/en/careers/job/6275295004/",
-  "raison": "Vérifié : six mois, licence en banque ou finance, un an d'expérience. Sans date limite. Prêt à publier.",
-  "trouve_le": "2027-01-01"
- },
- {
-  "id": "cc975934f027",
-  "genre": "emploi",
-  "titre": "Coordinateur marketing digital à Niamey",
-  "organisation": "Wave",
-  "pays": [
-   "NE"
-  ],
-  "lieu": "Niger",
-  "date": "",
-  "lien": "https://www.wave.com/en/careers/job/6297798004/",
-  "raison": "Vérifié : poste permanent, licence ou master, cinq ans d'expérience. Sans date limite. Prêt à publier.",
   "trouve_le": "2027-01-01"
  },
  {

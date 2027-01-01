@@ -15,11 +15,11 @@ ENTETES = {
     'Accept-Language': 'fr,en;q=0.8',
 }
 
-def ouvrir(url):
+def ouvrir(url, taille=200000):
     urllib_url = urllib.parse.quote(url, safe=":/?#[]@!$&'()*+,;=%~")
     nav = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
     with nav.open(urllib.request.Request(urllib_url, headers=ENTETES), timeout=25) as r:
-        return r.status, r.geturl(), r.read(200000).decode('utf-8', 'replace')
+        return r.status, r.geturl(), r.read(taille).decode('utf-8', 'replace')
 
 sites, verrou = {}, threading.Lock()
 
@@ -56,6 +56,28 @@ def examiner(url):
         time.sleep(4 * (n + 1))
     return essai
 
+# Offres sans date limite : l'employeur peut laisser la page en ligne après la fermeture.
+# On vérifie donc aussi que l'offre est encore dans sa liste de recrutement.
+LISTES = {r'https://www\.wave\.com/en/careers/job/(\d+)': 'https://www.wave.com/en/careers/'}
+
+def retirees(liens, res):
+    for motif, page in LISTES.items():
+        mes = {u: m.group(1) for u in liens if (m := re.match(motif, u))}
+        if not mes:
+            continue
+        try:
+            ouvertes = set(re.findall(r'/careers/job/(\d+)', ouvrir(page, 3000000)[2]))
+        except Exception:
+            ouvertes = set()
+        for u, n in mes.items():
+            if res[u][0] != 'ok':
+                continue
+            if not ouvertes:
+                res[u] = ('verifier', "La liste des offres de l'employeur n'a pas pu être lue", u)
+            elif n not in ouvertes:
+                res[u] = ('mort', "L'offre n'est plus dans la liste de l'employeur : elle est sans doute fermée", u)
+        print('Liste', page, ':', len(ouvertes), 'offres ouvertes')
+
 def adresses(o, cle=''):
     """Tous les liens d'une fiche, avec leur rôle."""
     if isinstance(o, dict):
@@ -89,6 +111,7 @@ def principal():
         rubriques.append((rub, vus))
     with ThreadPoolExecutor(24) as p:
         res = dict(zip(liens, p.map(controler, liens)))
+    retirees(liens, res)
     pannes = [{'url': u, 'etat': res[u][0], 'raison': res[u][1], 'arrivee': res[u][2], 'fiches': liens[u]} for u in liens if res[u][0] != 'ok']
     ordre = {'mort': 0, 'deplace': 1, 'verifier': 2}
     pannes.sort(key=lambda x: (ordre[x['etat']], min(f['date_limite'] or '9999' for f in x['fiches'])))
