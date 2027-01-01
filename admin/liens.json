@@ -1,16 +1,16 @@
 {
- "controle_le": "2027-01-01T13:48:57+00:00",
- "total": 1475,
- "ok": 1266,
+ "controle_le": "2027-01-01T22:37:21+00:00",
+ "total": 1523,
+ "ok": 1320,
  "rubriques": [
   {
    "nom": "Bourses",
-   "total": 288,
+   "total": 295,
    "a_reparer": 1
   },
   {
    "nom": "Stages et emplois",
-   "total": 169,
+   "total": 209,
    "a_reparer": 1
   },
   {
@@ -21,11 +21,11 @@
   {
    "nom": "Écoles",
    "total": 717,
-   "a_reparer": 8
+   "a_reparer": 9
   },
   {
    "nom": "Formations",
-   "total": 42,
+   "total": 43,
    "a_reparer": 0
   },
   {
@@ -238,6 +238,20 @@
    ]
   },
   {
+   "url": "https://ifaa.sn",
+   "etat": "mort",
+   "raison": "Adresse du site inconnue",
+   "arrivee": "https://ifaa.sn",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "IFAA, Institut de formation en administration des affaires",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
    "url": "https://songhai.org/iv-who-is-elligible-for-songhai-training/",
    "etat": "mort",
    "raison": "Page introuvable (erreur 404)",
@@ -438,6 +452,26 @@
     {
      "rubrique": "Bourses",
      "nom": "GLOCAL, master Erasmus Mundus en économie mondiale et créativité locale",
+     "ou": "Preuve de la date limite",
+     "date_limite": "2027-01-14"
+    }
+   ]
+  },
+  {
+   "url": "https://admission.kaist.ac.kr/intl-undergraduate/application",
+   "etat": "verifier",
+   "raison": "Pas de réponse (TimeoutError)",
+   "arrivee": "https://admission.kaist.ac.kr/intl-undergraduate/application",
+   "fiches": [
+    {
+     "rubrique": "Bourses",
+     "nom": "Bourse KAIST pour la licence, Corée du Sud",
+     "ou": "Lien principal",
+     "date_limite": "2027-01-14"
+    },
+    {
+     "rubrique": "Bourses",
+     "nom": "Bourse KAIST pour la licence, Corée du Sud",
      "ou": "Preuve de la date limite",
      "date_limite": "2027-01-14"
     }
@@ -660,6 +694,34 @@
    ]
   },
   {
+   "url": "https://admission.kaist.ac.kr/",
+   "etat": "verifier",
+   "raison": "Pas de réponse (TimeoutError)",
+   "arrivee": "https://admission.kaist.ac.kr/",
+   "fiches": [
+    {
+     "rubrique": "Bourses",
+     "nom": "Bourse KAIST pour le master et le doctorat, Corée du Sud",
+     "ou": "Lien principal",
+     "date_limite": "2027-02-05"
+    }
+   ]
+  },
+  {
+   "url": "https://admission.kaist.ac.kr/wz/api/board/44/2279/download/0",
+   "etat": "verifier",
+   "raison": "Pas de réponse (TimeoutError)",
+   "arrivee": "https://admission.kaist.ac.kr/wz/api/board/44/2279/download/0",
+   "fiches": [
+    {
+     "rubrique": "Bourses",
+     "nom": "Bourse KAIST pour le master et le doctorat, Corée du Sud",
+     "ou": "Preuve de la date limite",
+     "date_limite": "2027-02-05"
+    }
+   ]
+  },
+  {
    "url": "https://lacaixafoundation.org/en/doctoral-inphinit-fellowships-retaining-call",
    "etat": "verifier",
    "raison": "Le site refuse le robot ou répond mal (erreur 403)",
@@ -702,26 +764,6 @@
      "nom": "CAFOP, Centres d'animation et de formation pédagogique",
      "ou": "Lien principal",
      "date_limite": ""
-    }
-   ]
-  },
-  {
-   "url": "https://www.iledefrance.fr/aides-et-appels-a-projets/paris-region-phd-2027",
-   "etat": "verifier",
-   "raison": "Le site refuse le robot ou répond mal (erreur 403)",
-   "arrivee": "https://www.iledefrance.fr/aides-et-appels-a-projets/paris-region-phd-2027",
-   "fiches": [
-    {
-     "rubrique": "Bourses",
-     "nom": "Paris Region PhD 2027, thèses sur la santé des femmes",
-     "ou": "Lien principal",
-     "date_limite": "2027-04-09"
-    },
-    {
-     "rubrique": "Bourses",
-     "nom": "Paris Region PhD 2027, thèses sur la santé des femmes",
-     "ou": "Preuve de la date limite",
-     "date_limite": "2027-04-09"
     }
    ]
   },
@@ -900,7 +942,7 @@
   {
    "url": "https://www.dfat.gov.au/geo/africa-middle-east/development-assistance-in-sub-saharan-africa/australia-awards-africa",
    "etat": "verifier",
-   "raison": "Le site refuse le robot ou répond mal (erreur 403)",
+   "raison": "Pas de réponse (TimeoutError)",
    "arrivee": "https://www.dfat.gov.au/geo/africa-middle-east/development-assistance-in-sub-saharan-africa/australia-awards-africa",
    "fiches": [
     {
@@ -1162,20 +1204,6 @@
    ]
   },
   {
-   "url": "https://agenceemploijeunes.ci/offres-emploi",
-   "etat": "verifier",
-   "raison": "Pas de réponse (TimeoutError)",
-   "arrivee": "https://agenceemploijeunes.ci/offres-emploi",
-   "fiches": [
-    {
-     "rubrique": "Stages et emplois",
-     "nom": "Agence Emploi Jeunes (AEJ)",
-     "ou": "Lien principal",
-     "date_limite": ""
-    }
-   ]
-  },
-  {
    "url": "https://anapec.ma/accueil/services-aux-chercheurs-demploi/",
    "etat": "verifier",
    "raison": "Pas de réponse (TimeoutError)",
@@ -1226,20 +1254,6 @@
     {
      "rubrique": "Stages et emplois",
      "nom": "Nestlé Afrique centrale et de l'Ouest",
-     "ou": "Lien principal",
-     "date_limite": ""
-    }
-   ]
-  },
-  {
-   "url": "https://anzishaprize.org/",
-   "etat": "verifier",
-   "raison": "Pas de réponse (TimeoutError)",
-   "arrivee": "https://anzishaprize.org/",
-   "fiches": [
-    {
-     "rubrique": "Concours",
-     "nom": "Anzisha Prize",
      "ou": "Lien principal",
      "date_limite": ""
     }
@@ -1564,34 +1578,6 @@
    ]
   },
   {
-   "url": "https://www.ucad.sn",
-   "etat": "verifier",
-   "raison": "Pas de réponse (TimeoutError)",
-   "arrivee": "https://www.ucad.sn",
-   "fiches": [
-    {
-     "rubrique": "Écoles",
-     "nom": "UCAD, Université Cheikh Anta Diop de Dakar",
-     "ou": "Lien principal",
-     "date_limite": ""
-    }
-   ]
-  },
-  {
-   "url": "https://www.ucad.sn/preinscription-en-ligne",
-   "etat": "verifier",
-   "raison": "Pas de réponse (TimeoutError)",
-   "arrivee": "https://www.ucad.sn/preinscription-en-ligne",
-   "fiches": [
-    {
-     "rubrique": "Écoles",
-     "nom": "UCAD, Université Cheikh Anta Diop de Dakar",
-     "ou": "Lien principal",
-     "date_limite": ""
-    }
-   ]
-  },
-  {
    "url": "https://orientationsup.net",
    "etat": "verifier",
    "raison": "Pas de réponse (ConnectionRefusedError)",
@@ -1842,7 +1828,7 @@
   {
    "url": "https://paul.univ-lome.tg/",
    "etat": "verifier",
-   "raison": "Pas de réponse (SSLCertVerificationError)",
+   "raison": "Pas de réponse (gaierror)",
    "arrivee": "https://paul.univ-lome.tg/",
    "fiches": [
     {
@@ -2078,6 +2064,40 @@
     {
      "rubrique": "Écoles",
      "nom": "Universités tanzaniennes : admissions encadrées par la TCU",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://www.unam.edu.na",
+   "etat": "verifier",
+   "raison": "Pas de réponse (TimeoutError)",
+   "arrivee": "https://www.unam.edu.na",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "UNAM, University of Namibia",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://www.unam.edu.na/application-information-general/",
+   "etat": "verifier",
+   "raison": "Pas de réponse (TimeoutError)",
+   "arrivee": "https://www.unam.edu.na/application-information-general/",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "UNAM, University of Namibia",
+     "ou": "Page des admissions",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "UNAM, University of Namibia",
      "ou": "Lien principal",
      "date_limite": ""
     }
@@ -2488,6 +2508,20 @@
    ]
   },
   {
+   "url": "https://www.ulbu.bi",
+   "etat": "verifier",
+   "raison": "Pas de réponse (TimeoutError)",
+   "arrivee": "https://www.ulbu.bi",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "ULBU, Université Lumière de Bujumbura",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
    "url": "https://www.unilus.ac.zm",
    "etat": "verifier",
    "raison": "Pas de réponse (TimeoutError)",
@@ -2614,20 +2648,6 @@
    ]
   },
   {
-   "url": "https://concours.esatic.ci",
-   "etat": "verifier",
-   "raison": "Le site refuse le robot ou répond mal (erreur 500)",
-   "arrivee": "https://concours.esatic.ci",
-   "fiches": [
-    {
-     "rubrique": "Écoles",
-     "nom": "ESATIC, École supérieure africaine des technologies de l'information et de la communication",
-     "ou": "Page des admissions",
-     "date_limite": ""
-    }
-   ]
-  },
-  {
    "url": "https://www.auf.org/membre/gut-management-school-group-centrafrique-2/",
    "etat": "verifier",
    "raison": "Le site refuse le robot ou répond mal (erreur 403)",
@@ -2664,6 +2684,1174 @@
     {
      "rubrique": "Écoles",
      "nom": "EPCA, École de préparation aux carrières administratives",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://anaqsup.sn/habilitations/",
+   "etat": "verifier",
+   "raison": "Le site refuse le robot ou répond mal (erreur 500)",
+   "arrivee": "https://anaqsup.sn/habilitations/",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "2IM, Institut international de management",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "AFI, L'Université de l'entreprise",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "AMDI, African Millenium Development Institute, institut du millénaire africain pour le développement",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "Akadémia Dakar, École de droit et de sciences politiques",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "BATISUP, École supérieure du bâtiment",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "BBC, British Business College",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "BEM Dakar, Dakar-Bordeaux Management School",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "BJI, Bill Jobs Institute",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "CASR3PM, Centre d'études avancées et de recherche en management de projet, programme et portefeuille",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "CAT, Colombe Academy of Technology",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "CEFAS, Centre de formation africain du Sénégal",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "CEFER, Centre européen de formation en énergies renouvelables",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "CIGA, Centre d'informatique et de gestion appliquée",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "CUAD, Collège universitaire d'architecture de Dakar",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "DAUST, Dakar American University of Science and Technology",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "DIT, Dakar Institute of Technology",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "EC2LT, École centrale des logiciels libres et de télécommunications",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "Institut EDGE, école supérieure d'excellence",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "EDI, École dentaire internationale",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "EHES, École des hautes études en science",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "EIA, École internationale des affaires",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "EJICOM, École supérieure de journalisme, des métiers de l'internet et de la communication",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "Élite Santé de Keur Massar",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "EMIA de Dakar",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "ENSUP Afrique, Enseignement supérieur de la gestion, des finances et de l'administration",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "EPF Africa, École polytechnique féminine Africa",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "ESAEI, École supérieure africaine d'études islamiques",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "ESCA, École supérieure de commerce et des affaires",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "ESCOA, École supérieure de commerce et de l'administration",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "ESEBAT, École supérieure d'électricité, du bâtiment et des travaux publics",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "ESGE, École supérieure de génie",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "ESGIB, École supérieure de génie industriel et biologique",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "ESMP, École supérieure de management de projet",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "ESMS, École supérieure de management stratégique",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "ESP 221, École supérieure professionnelle",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "ESSEN, École supérieure des sciences et de l'entrepreneuriat",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "ESTEL, École supérieure des métiers de tourisme, du management et des langues",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "ESTG, École supérieure des techniques de gestion",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "ESTI Thiès, École des sciences et techniques de l'ingénieur de Thiès",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "ESTM, École supérieure de technologie et de management",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "ESUP Dakar, École supérieure de commerce et de gestion",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "ESUP Santé, École supérieure de formation professionnelle en santé",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "Université EUROMED de Dakar",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "HEC, Hautes études de commerce",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "HECM, École des hautes études de coaching et de management de Dakar",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "HEG, École des hautes études de gestion",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "Hekima Santé, Institut supérieur de formation professionnelle",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "HEMI, Haute école de management et de l'informatique",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "HEPO, École des hautes études polytechniques de Dakar",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "I3T, Institut des ingénieurs en informatique et télécommunications",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "IACD Barack Obama, Institut africain pour le commerce et le développement",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "IADL, Institut africain de développement local",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "IAM, Institut africain de management",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "IASM, Institut africain de santé moderne",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "IASS MDB, Institut africain des sciences de la santé Mame Diarra Bousso",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "ICAGI, Institut communautaire africain de gestion et d'ingénierie Amadou Makhtar Mbow",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "IDT, Institut Dakar Tech",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "IESMD, Institut d'études supérieures de management et de droit",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "IFAA, Institut de formation en administration des affaires",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "IFAGE, Institut interafricain de formation en assurance et en gestion des entreprises",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "IFMEN, Institut de formation aux métiers de l'enseignement",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "IHED, Institut des hautes études de Dakar",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "IHEE, Institut des hautes études en énergie",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "2IST, Institut international des sciences et de technologie",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "IMEM, Institut des métiers de l'environnement et de la métrologie",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "IMES / UCAO, Institut mariste d'enseignement supérieur",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "IMTECH Nelson Mandela, Institut de management et de technologie",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "IPAF-SRDH, Institut panafricain de formation en santé de la reproduction et du développement humain",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "IPAIM, Institut privé africain en informatique et management de Thiès",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "IPD Thomas Sankara, Institut polytechnique de Dakar",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "IPE, Institut professionnel de l'entreprise",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "IPFORMED, Institut privé de formation et de recherches médicales de Dakar",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "IPG-ISTI, Institut privé de gestion et Institut supérieur de technologies industrielles",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "IPJI, Institut des professions juridiques et immobilières",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "IPP, Institut polytechnique panafricain",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "IPROSI, Institut professionnel pour la sécurité informatique",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "UCAO Saint-Michel, Institut supérieur de gestion Saint-Michel (Université catholique de l'Afrique de l'Ouest)",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "UCAO-ISAET, Institut supérieur d'administration des entreprises de Thiès",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "UCAO-ISCG, Institut supérieur catholique de gestion Mgr Maixent Coly de Ziguinchor",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "ISCOM, Institut supérieur de commerce et de management",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "ISDB, Institut supérieur Dakar Banlieue",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "ISDD, Institut supérieur de droit de Dakar",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "ISDL, Institut supérieur de développement local",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "ISEG, Institut supérieur d'entrepreneurship et de gestion",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "ISF, Institut supérieur de finance",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "ISI, Institut supérieur d'informatique",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "ISIF-BS, Institut supérieur d'ingénierie et de formation, Business School",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "ISJA, Institution Sainte-Jeanne-d'Arc post-bac de Dakar",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "ISM Dakar, Institut supérieur de management",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "ISM Mbour, Institut supérieur de management de Mbour",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "ISM Kaolack, Institut supérieur de management de Kaolack",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "ISM Thiès, Institut supérieur de management de Thiès",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "ISM Ziguinchor, Institut supérieur de management de Ziguinchor",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "ISM Louga, Institut supérieur de management de Louga",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "ISM Saint-Louis, Institut supérieur de management de Saint-Louis",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "ISMEC-ISST, Institut supérieur de management et d'études commerciales et Institut supérieur des sciences et techniques",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "ISMO, Institut supérieur de management des organisations",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "ISPP, Institut Santé Plus Privé",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "ISQT, Institut supérieur de la qualité totale",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "ISS, Institut Santé Services",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "ISS Mbour, Institut supérieur de santé de Mbour",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "ITECOM, Institut technique de commerce",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "IUP Santé, Institut universitaire professionnel de santé",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "MBS Dakar, Montpellier Business School",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "NIIT, National Institute of Information Technology",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "Perform ISMAA, Institut supérieur des métiers de l'automobile et de l'aviation",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "Performics de Thiès",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "SMI Thiès, Sup' Management Intelligentsia",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "SOGA, Senegal Oil and Gas Academy",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "École Sun Hi-Tech3 Africa",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "Sup de Santé, Institut supérieur des sciences de la santé",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "SUP TP, École supérieure des travaux publics",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "Sup'Info, École supérieure d'informatique",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "Sup de Co Dakar, Groupe École supérieure de commerce de Dakar",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "SUP'IMAX, Institut supérieur des arts et métiers du numérique",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "THELMA, Institut Tourism, Hospitality, Event and Luxury Management",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "UCAB, Université Cheikh Ahmadou Bamba",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "UCAK, Université Cheikh Ahmadoul Khadim",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "UDB, Université Dakar-Bourguiba",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "UEIN, Université El Hadj Ibrahima Niasse, école de médecine Saint-Christopher",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "UKB, Université Kocc Barma de Saint-Louis",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "UNIPRO, Univers professionnel",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "UNIS, Université du Sahel",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "UPOA, Université polytechnique de l'Ouest africain",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "USSD, Université des sciences de la santé de Dakar",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "CHEDS, Centre des hautes études de défense et de sécurité",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "EMAN, École nationale de la Marine",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://anaqsup.sn/acreditations/",
+   "etat": "verifier",
+   "raison": "Le site refuse le robot ou répond mal (erreur 500)",
+   "arrivee": "https://anaqsup.sn/acreditations/",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "AFI, L'Université de l'entreprise",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "Akadémia Dakar, École de droit et de sciences politiques",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "BEM Dakar, Dakar-Bordeaux Management School",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "CEFAS, Centre de formation africain du Sénégal",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "CTD, Centre Trainmar de Dakar",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "DAUST, Dakar American University of Science and Technology",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "DIT, Dakar Institute of Technology",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "EC2LT, École centrale des logiciels libres et de télécommunications",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "Institut EDGE, école supérieure d'excellence",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "EDI, École dentaire internationale",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "EMIA de Dakar",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "ENSUP Afrique, Enseignement supérieur de la gestion, des finances et de l'administration",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "ESAEI, École supérieure africaine d'études islamiques",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "ESEBAT, École supérieure d'électricité, du bâtiment et des travaux publics",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "ESGE, École supérieure de génie",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "ESGIB, École supérieure de génie industriel et biologique",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "ESMP, École supérieure de management de projet",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "ESTM, École supérieure de technologie et de management",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "ESUP Dakar, École supérieure de commerce et de gestion",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "Université EUROMED de Dakar",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "HEPO, École des hautes études polytechniques de Dakar",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "IAM, Institut africain de management",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "IASS MDB, Institut africain des sciences de la santé Mame Diarra Bousso",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "ICAGI, Institut communautaire africain de gestion et d'ingénierie Amadou Makhtar Mbow",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "IESMD, Institut d'études supérieures de management et de droit",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "IFAA, Institut de formation en administration des affaires",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "IFAGE, Institut interafricain de formation en assurance et en gestion des entreprises",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "IFMEN, Institut de formation aux métiers de l'enseignement",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "IMEM, Institut des métiers de l'environnement et de la métrologie",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "IMES / UCAO, Institut mariste d'enseignement supérieur",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "IMTECH Nelson Mandela, Institut de management et de technologie",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "IPAIM, Institut privé africain en informatique et management de Thiès",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "IPD Thomas Sankara, Institut polytechnique de Dakar",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "IPFORMED, Institut privé de formation et de recherches médicales de Dakar",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "IPG-ISTI, Institut privé de gestion et Institut supérieur de technologies industrielles",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "IPJI, Institut des professions juridiques et immobilières",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "IPP, Institut polytechnique panafricain",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "IPROSI, Institut professionnel pour la sécurité informatique",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "UCAO Saint-Michel, Institut supérieur de gestion Saint-Michel (Université catholique de l'Afrique de l'Ouest)",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "UCAO-ISAET, Institut supérieur d'administration des entreprises de Thiès",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "UCAO-ISCG, Institut supérieur catholique de gestion Mgr Maixent Coly de Ziguinchor",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "ISCOM, Institut supérieur de commerce et de management",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "ISDD, Institut supérieur de droit de Dakar",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "ISDL, Institut supérieur de développement local",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "ISF, Institut supérieur de finance",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "ISI, Institut supérieur d'informatique",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "ISJA, Institution Sainte-Jeanne-d'Arc post-bac de Dakar",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "ISM Dakar, Institut supérieur de management",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "ISMO, Institut supérieur de management des organisations",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "ISS Mbour, Institut supérieur de santé de Mbour",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "IUP Santé, Institut universitaire professionnel de santé",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "NIIT, National Institute of Information Technology",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "École Sun Hi-Tech3 Africa",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "Sup de Santé, Institut supérieur des sciences de la santé",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "Sup de Co Dakar, Groupe École supérieure de commerce de Dakar",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "THELMA, Institut Tourism, Hospitality, Event and Luxury Management",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "UAHB, Université Amadou Hampaté Bâ",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "UDB, Université Dakar-Bourguiba",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "UNIPRO, Univers professionnel",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "UNIS, Université du Sahel",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "UPOA, Université polytechnique de l'Ouest africain",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "USSD, Université des sciences de la santé de Dakar",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "ESP Dakar, École supérieure polytechnique",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "EBAD, École de bibliothécaires, archivistes et documentalistes",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "CHEDS, Centre des hautes études de défense et de sécurité",
      "ou": "Lien principal",
      "date_limite": ""
     }
@@ -2768,164 +3956,6 @@
    ]
   },
   {
-   "url": "https://fastef.ucad.sn",
-   "etat": "verifier",
-   "raison": "Pas de réponse (TimeoutError)",
-   "arrivee": "https://fastef.ucad.sn",
-   "fiches": [
-    {
-     "rubrique": "Écoles",
-     "nom": "FASTEF, Faculté des sciences et technologies de l'éducation et de la formation",
-     "ou": "Lien principal",
-     "date_limite": ""
-    }
-   ]
-  },
-  {
-   "url": "https://ensetp.ucad.sn",
-   "etat": "verifier",
-   "raison": "Pas de réponse (TimeoutError)",
-   "arrivee": "https://ensetp.ucad.sn",
-   "fiches": [
-    {
-     "rubrique": "Écoles",
-     "nom": "ENSETP, École normale supérieure d'enseignement technique et professionnel",
-     "ou": "Lien principal",
-     "date_limite": ""
-    }
-   ]
-  },
-  {
-   "url": "https://ensetp.ucad.sn/sites/default/files/Avis_concours_1ere%20Anne%CC%81e%202025_VMS_0.pdf",
-   "etat": "verifier",
-   "raison": "Pas de réponse (TimeoutError)",
-   "arrivee": "https://ensetp.ucad.sn/sites/default/files/Avis_concours_1ere%20Anne%CC%81e%202025_VMS_0.pdf",
-   "fiches": [
-    {
-     "rubrique": "Écoles",
-     "nom": "ENSETP, École normale supérieure d'enseignement technique et professionnel",
-     "ou": "Lien principal",
-     "date_limite": ""
-    }
-   ]
-  },
-  {
-   "url": "https://inseps.ucad.sn",
-   "etat": "verifier",
-   "raison": "Pas de réponse (TimeoutError)",
-   "arrivee": "https://inseps.ucad.sn",
-   "fiches": [
-    {
-     "rubrique": "Écoles",
-     "nom": "INSEPS, Institut national supérieur de l'éducation populaire et du sport",
-     "ou": "Lien principal",
-     "date_limite": ""
-    }
-   ]
-  },
-  {
-   "url": "https://esea.ucad.sn",
-   "etat": "verifier",
-   "raison": "Pas de réponse (TimeoutError)",
-   "arrivee": "https://esea.ucad.sn",
-   "fiches": [
-    {
-     "rubrique": "Écoles",
-     "nom": "ESEA, École supérieure d'économie appliquée",
-     "ou": "Lien principal",
-     "date_limite": ""
-    }
-   ]
-  },
-  {
-   "url": "https://concours.ucad.sn",
-   "etat": "verifier",
-   "raison": "Pas de réponse (TimeoutError)",
-   "arrivee": "https://concours.ucad.sn",
-   "fiches": [
-    {
-     "rubrique": "Écoles",
-     "nom": "ESEA, École supérieure d'économie appliquée",
-     "ou": "Page des admissions",
-     "date_limite": ""
-    }
-   ]
-  },
-  {
-   "url": "https://esea.ucad.sn/sites/default/files/FMPO_documentsTelecharges/Avis%20concours%20direct%20ESEA%202025-2026.pdf",
-   "etat": "verifier",
-   "raison": "Pas de réponse (TimeoutError)",
-   "arrivee": "https://esea.ucad.sn/sites/default/files/FMPO_documentsTelecharges/Avis%20concours%20direct%20ESEA%202025-2026.pdf",
-   "fiches": [
-    {
-     "rubrique": "Écoles",
-     "nom": "ESEA, École supérieure d'économie appliquée",
-     "ou": "Lien principal",
-     "date_limite": ""
-    }
-   ]
-  },
-  {
-   "url": "https://concours.ucad.sn/endss",
-   "etat": "verifier",
-   "raison": "Pas de réponse (TimeoutError)",
-   "arrivee": "https://concours.ucad.sn/endss",
-   "fiches": [
-    {
-     "rubrique": "Écoles",
-     "nom": "ENDSS, École nationale de développement sanitaire et social",
-     "ou": "Lien principal",
-     "date_limite": ""
-    },
-    {
-     "rubrique": "Écoles",
-     "nom": "ENDSS, École nationale de développement sanitaire et social",
-     "ou": "Page des admissions",
-     "date_limite": ""
-    }
-   ]
-  },
-  {
-   "url": "https://concours.ucad.sn/ENSMG",
-   "etat": "verifier",
-   "raison": "Pas de réponse (TimeoutError)",
-   "arrivee": "https://concours.ucad.sn/ENSMG",
-   "fiches": [
-    {
-     "rubrique": "Écoles",
-     "nom": "ENSMG, École nationale supérieure des mines et de la géologie",
-     "ou": "Lien principal",
-     "date_limite": ""
-    },
-    {
-     "rubrique": "Écoles",
-     "nom": "ENSMG, École nationale supérieure des mines et de la géologie",
-     "ou": "Page des admissions",
-     "date_limite": ""
-    }
-   ]
-  },
-  {
-   "url": "https://concours.ucad.sn/iupa",
-   "etat": "verifier",
-   "raison": "Pas de réponse (TimeoutError)",
-   "arrivee": "https://concours.ucad.sn/iupa",
-   "fiches": [
-    {
-     "rubrique": "Écoles",
-     "nom": "IUPA, Institut universitaire de pêche et d'aquaculture",
-     "ou": "Lien principal",
-     "date_limite": ""
-    },
-    {
-     "rubrique": "Écoles",
-     "nom": "IUPA, Institut universitaire de pêche et d'aquaculture",
-     "ou": "Page des admissions",
-     "date_limite": ""
-    }
-   ]
-  },
-  {
    "url": "https://www.ena.sn",
    "etat": "verifier",
    "raison": "Pas de réponse (SSLCertVerificationError)",
@@ -2962,6 +3992,20 @@
     {
      "rubrique": "Écoles",
      "nom": "Université Rose Dieng France-Sénégal",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://cheds.gouv.sn",
+   "etat": "verifier",
+   "raison": "Le site refuse le robot ou répond mal (erreur 500)",
+   "arrivee": "https://cheds.gouv.sn",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "CHEDS, Centre des hautes études de défense et de sécurité",
      "ou": "Lien principal",
      "date_limite": ""
     }
@@ -3174,6 +4218,20 @@
    ]
   },
   {
+   "url": "https://africacdc.org/",
+   "etat": "verifier",
+   "raison": "Pas de réponse (SSLCertVerificationError)",
+   "arrivee": "https://africacdc.org/",
+   "fiches": [
+    {
+     "rubrique": "Filières",
+     "nom": "Santé",
+     "ou": "Lien utile",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
    "url": "https://www.ifrc.org/",
    "etat": "verifier",
    "raison": "Le site refuse le robot ou répond mal (erreur 403)",
@@ -3272,20 +4330,6 @@
     {
      "rubrique": "Filières",
      "nom": "Métiers techniques et artisanat",
-     "ou": "Lien utile",
-     "date_limite": ""
-    }
-   ]
-  },
-  {
-   "url": "https://www.unesco.org/en/education",
-   "etat": "verifier",
-   "raison": "Pas de réponse (ConnectionResetError)",
-   "arrivee": "https://www.unesco.org/en/education",
-   "fiches": [
-    {
-     "rubrique": "Filières",
-     "nom": "Enseignement et éducation",
      "ou": "Lien utile",
      "date_limite": ""
     }
