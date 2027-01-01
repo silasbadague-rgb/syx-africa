@@ -8083,6 +8083,415 @@
    "mois_ouverture": 0,
    "mois_cloture": 0,
    "appel_ouvert": true
+  },
+  {
+   "nom": "GroundwatCh, master Erasmus Mundus sur les eaux souterraines",
+   "nom_en": "GroundwatCh, Erasmus Mundus master's on groundwater",
+   "logo": "",
+   "destination_fr": "Portugal, Pays-Bas, Allemagne",
+   "destination_en": "Portugal, Netherlands, Germany",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Licenciés en géologie, hydrologie, génie civil ou environnement",
+   "public_en": "Graduates in geology, hydrology, civil or environmental engineering",
+   "texte_fr": "Deux ans entre Lisbonne, Delft et Dresde pour apprendre à protéger l'eau du sous-sol face au climat. Les frais sont payés, avec 1 400 euros par mois. Si votre test d'anglais n'est pas prêt, il peut suivre jusqu'au 1er février. Choisissez bien la bourse Erasmus Mundus comme source de financement dans le formulaire.",
+   "texte_en": "Two years between Lisbon, Delft and Dresden learning to protect underground water as the climate changes. Fees are paid, with €1,400 a month. If your English test is not ready, it can follow until 1 February. Make sure you choose the Erasmus Mundus scholarship as your funding source in the form.",
+   "lien": "https://www.groundwatermaster.eu/",
+   "periode_fr": "Du 1er octobre 2026 au 3 janvier 2027, 23 h 59 (heure de Paris), pour les candidats hors d'Europe",
+   "periode_en": "From 1 October 2026 to 3 January 2027, 11:59 pm (Paris time), for applicants outside Europe",
+   "domaines": [
+    "sci"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "2027-01-03",
+   "lien_date_limite": "https://www.groundwatermaster.eu/",
+   "cloturee": false,
+   "mois_ouverture": 10,
+   "mois_cloture": 1
+  },
+  {
+   "nom": "Flood Risk Management, master Erasmus Mundus sur les inondations",
+   "nom_en": "Flood Risk Management, Erasmus Mundus master's",
+   "logo": "",
+   "destination_fr": "Allemagne, Pays-Bas, Espagne, Slovénie",
+   "destination_en": "Germany, Netherlands, Spain, Slovenia",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Licenciés en génie civil, hydraulique, environnement ou géographie",
+   "public_en": "Graduates in civil engineering, hydraulics, environment or geography",
+   "texte_fr": "Un master pour prévoir les crues et protéger les villes, un métier utile dans beaucoup de pays africains. La bourse paie les frais et 1 400 euros par mois. Après le 3 janvier, une aide qui réduit seulement les frais reste ouverte jusqu'au 15 avril.",
+   "texte_en": "A master's on predicting floods and protecting cities, useful work in many African countries. The scholarship pays the fees and €1,400 a month. After 3 January, an award that only reduces the fees stays open until 15 April.",
+   "lien": "https://www.floodriskmaster.org/",
+   "periode_fr": "Jusqu'au 3 janvier 2027, 23 h 59 (heure de Paris), pour les candidats hors d'Europe",
+   "periode_en": "Until 3 January 2027, 11:59 pm (Paris time), for applicants outside Europe",
+   "domaines": [
+    "sci"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "2027-01-03",
+   "lien_date_limite": "https://greatyop.com/erasmus-mundus-scholarship-flood-risk-management/",
+   "cloturee": false,
+   "mois_ouverture": 10,
+   "mois_cloture": 1
+  },
+  {
+   "nom": "GLOBE, master Erasmus Mundus en écologie et biodiversité",
+   "nom_en": "GLOBE, Erasmus Mundus master's in ecology and biodiversity",
+   "logo": "",
+   "destination_fr": "Espagne, Royaume-Uni, Portugal, Mexique",
+   "destination_en": "Spain, United Kingdom, Portugal, Mexico",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Licenciés en biologie, agriculture, environnement, foresterie ou géographie",
+   "public_en": "Graduates in biology, agriculture, environment, forestry or geography",
+   "texte_fr": "La première étape est un simple formulaire en ligne, sans document à joindre. Il demande vos notes, un niveau B2 en anglais prouvé par un test et le lien d'une vidéo d'une à deux minutes. Seuls les candidats retenus envoient ensuite leur dossier. La bourse donne 1 400 euros par mois et paie les frais.",
+   "texte_en": "The first stage is a simple online form, with no documents to attach. It asks for your grades, a B2 level in English proved by a test, and a link to a one- to two-minute video. Only shortlisted candidates then send their file. The scholarship gives €1,400 a month and pays the fees.",
+   "lien": "https://globe-master.eu/apply/",
+   "periode_fr": "Première étape du 28 septembre 2026 au 4 janvier 2027",
+   "periode_en": "First stage from 28 September 2026 to 4 January 2027",
+   "domaines": [
+    "sci",
+    "agri"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "2027-01-04",
+   "lien_date_limite": "https://globe-master.eu/apply/",
+   "cloturee": false,
+   "mois_ouverture": 9,
+   "mois_cloture": 1
+  },
+  {
+   "nom": "CYBERSURE, master Erasmus Mundus en cybersécurité",
+   "nom_en": "CYBERSURE, Erasmus Mundus master's in cybersecurity",
+   "logo": "",
+   "destination_fr": "Europe",
+   "destination_en": "Europe",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Licenciés en informatique ou mathématiques, diplôme déjà en main",
+   "public_en": "Graduates in computer science or mathematics, degree already in hand",
+   "texte_fr": "Sept universités européennes, dont celles de Norvège, de Finlande et du Danemark, forment de 25 à 35 étudiants par an. Hors d'Europe, il faut déjà avoir le diplôme final au moment de postuler. Le dossier comprend une vidéo d'une minute et une lettre de 500 mots au plus. Le résultat d'anglais peut arriver jusqu'au 18 janvier.",
+   "texte_en": "Seven European universities, including those in Norway, Finland and Denmark, train 25 to 35 students a year. Outside Europe, you must already hold your final degree when you apply. The file includes a one-minute video and a letter of 500 words at most. The English result can arrive until 18 January.",
+   "lien": "https://www.cybersure-master.eu/admission",
+   "periode_fr": "Du 16 novembre 2026 au 4 janvier 2027, 23 h 59 (heure de Paris)",
+   "periode_en": "From 16 November 2026 to 4 January 2027, 11:59 pm (Paris time)",
+   "domaines": [
+    "sci"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "2027-01-04",
+   "lien_date_limite": "https://www.cybersure-master.eu/admission",
+   "cloturee": false,
+   "mois_ouverture": 11,
+   "mois_cloture": 1
+  },
+  {
+   "nom": "IMSISS, master Erasmus Mundus en sécurité et renseignement",
+   "nom_en": "IMSISS, Erasmus Mundus master's in security and intelligence",
+   "logo": "",
+   "destination_fr": "Royaume-Uni et Europe",
+   "destination_en": "United Kingdom and Europe",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Licenciés en science politique, droit, relations internationales ou domaine proche",
+   "public_en": "Graduates in political science, law, international relations or a related field",
+   "texte_fr": "Ce master de Glasgow et de quatre universités partenaires étudie les conflits, le terrorisme et la stratégie des États. La lettre personnelle compte pour 40 % de la note, plus que les résultats scolaires. Tout doit être déposé à la date limite, y compris la preuve du niveau d'anglais. Réponse en avril.",
+   "texte_en": "This master's from Glasgow and four partner universities studies conflict, terrorism and state strategy. The personal statement counts for 40% of the score, more than academic results. Everything must be in by the deadline, including proof of English. Results in April.",
+   "lien": "https://www.securityintelligence-erasmusmundus.eu/apply/",
+   "periode_fr": "Jusqu'au 7 janvier 2027, 13 h (heure de Londres)",
+   "periode_en": "Until 7 January 2027, 1 pm (London time)",
+   "domaines": [
+    "dev"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "2027-01-07",
+   "lien_date_limite": "https://www.securityintelligence-erasmusmundus.eu/apply/",
+   "cloturee": false,
+   "mois_ouverture": 10,
+   "mois_cloture": 1
+  },
+  {
+   "nom": "GeoTech, master Erasmus Mundus en géomatique",
+   "nom_en": "GeoTech, Erasmus Mundus master's in geospatial technologies",
+   "logo": "",
+   "destination_fr": "Allemagne, Espagne, Portugal",
+   "destination_en": "Germany, Spain, Portugal",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Licenciés en géographie, informatique, environnement ou aménagement, avec des bases en informatique",
+   "public_en": "Graduates in geography, computing, environment or planning, with basic computing skills",
+   "texte_fr": "En 18 mois, vous apprenez à travailler avec les cartes numériques et les images satellites. La bourse donne 1 400 euros par mois et paie les frais. Attention à l'inscription : choisissez la catégorie « Partner Country » si vous venez d'Afrique.",
+   "texte_en": "In 18 months you learn to work with digital maps and satellite images. The scholarship gives €1,400 a month and pays the fees. Take care when registering: choose the \"Partner Country\" category if you come from Africa.",
+   "lien": "https://mastergeotech.info/how-to-apply/dates-and-deadlines/",
+   "periode_fr": "Jusqu'au 7 janvier 2027, 18 h (heure de Paris)",
+   "periode_en": "Until 7 January 2027, 6 pm (Paris time)",
+   "domaines": [
+    "sci"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "2027-01-07",
+   "lien_date_limite": "https://mastergeotech.info/how-to-apply/dates-and-deadlines/",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 1
+  },
+  {
+   "nom": "GEM, master Erasmus Mundus en observation de la Terre",
+   "nom_en": "GEM, Erasmus Mundus master's in Earth observation",
+   "logo": "",
+   "destination_fr": "Suède, Estonie, Pays-Bas, Belgique",
+   "destination_en": "Sweden, Estonia, Netherlands, Belgium",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Licenciés avec de très bonnes notes en géographie, environnement, agronomie ou informatique",
+   "public_en": "Graduates with very good grades in geography, environment, agronomy or computing",
+   "texte_fr": "Quatre parcours au choix, un seul par candidat, et une année dans chacun de deux pays. Une seule demande suffit pour l'admission et la bourse, sans frais ni lettre de motivation. Le CV doit suivre le modèle officiel, en deux pages. Le test d'anglais doit être passé avant la date limite. Les meilleurs sont invités à un entretien enregistré.",
+   "texte_en": "Four tracks to choose from, only one per applicant, with a year in each of two countries. One application covers admission and scholarship, with no fee or motivation letter. Your CV must follow the official template, in two pages. The English test must be taken before the deadline. The best candidates are invited to a recorded interview.",
+   "lien": "https://www.gem-msc.eu/apply-to-gem/",
+   "periode_fr": "Du 1er octobre 2026 au 15 janvier 2027, 23 h 59 (heure de Paris)",
+   "periode_en": "From 1 October 2026 to 15 January 2027, 11:59 pm (Paris time)",
+   "domaines": [
+    "sci",
+    "agri"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "2027-01-15",
+   "lien_date_limite": "https://www.gem-msc.eu/apply-to-gem/",
+   "cloturee": false,
+   "mois_ouverture": 10,
+   "mois_cloture": 1
+  },
+  {
+   "nom": "CLMCE, master Erasmus Mundus en littérature jeunesse et médias",
+   "nom_en": "CLMCE, Erasmus Mundus master's in children's literature and media",
+   "logo": "",
+   "destination_fr": "Royaume-Uni et Europe",
+   "destination_en": "United Kingdom and Europe",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Diplômés en lettres, éducation, communication, arts ou édition",
+   "public_en": "Graduates in literature, education, communication, arts or publishing",
+   "texte_fr": "Livres, films et jeux pour enfants, et création d'entreprise culturelle : Glasgow dirige ce master avec Aarhus, Tilburg et Wroclaw. Une belle porte pour ceux qui veulent écrire ou publier pour les enfants africains. La bourse donne 1 400 euros par mois et paie les frais. Le certificat d'anglais est exigé à la date limite.",
+   "texte_en": "Books, films and games for children, plus cultural entrepreneurship: Glasgow leads this master's with Aarhus, Tilburg and Wroclaw. A good door for those who want to write or publish for African children. The scholarship gives €1,400 a month and pays the fees. The English certificate is required by the deadline.",
+   "lien": "https://www.gla.ac.uk/postgraduate/erasmusmundus/clmce/",
+   "periode_fr": "Du 1er octobre 2026 au 22 janvier 2027, 13 h (heure de Londres)",
+   "periode_en": "From 1 October 2026 to 22 January 2027, 1 pm (London time)",
+   "domaines": [
+    "*"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "2027-01-22",
+   "lien_date_limite": "https://www.gla.ac.uk/postgraduate/erasmusmundus/clmce/",
+   "cloturee": false,
+   "mois_ouverture": 10,
+   "mois_cloture": 1
+  },
+  {
+   "nom": "CYBERUS, bourse de master en cybersécurité",
+   "nom_en": "CYBERUS, master's scholarship in cybersecurity",
+   "logo": "",
+   "destination_fr": "France, Belgique, Luxembourg",
+   "destination_en": "France, Belgium, Luxembourg",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Licenciés en informatique, réseaux ou électronique",
+   "public_en": "Graduates in computing, networks or electronics",
+   "texte_fr": "Pour 2027, cinq bourses paient les frais de scolarité, soit 9 000 euros sur deux ans. Elles ne donnent pas d'argent pour vivre : le loyer et la nourriture restent à votre charge. Deux bourses au plus vont à un même pays. Les cours sont en anglais, avec des leçons de français.",
+   "texte_en": "For 2027, five scholarships pay the tuition fees, €9,000 over two years. They give no money to live on: rent and food remain your responsibility. At most two scholarships go to any one country. Courses are in English, with French lessons.",
+   "lien": "https://master-cyberus.eu/",
+   "periode_fr": "Du 1er décembre 2026 au 31 mars 2027",
+   "periode_en": "From 1 December 2026 to 31 March 2027",
+   "domaines": [
+    "sci"
+   ],
+   "financement": "p",
+   "pays_eligibles": [],
+   "date_limite": "2027-03-31",
+   "lien_date_limite": "https://master-cyberus.eu/",
+   "cloturee": false,
+   "mois_ouverture": 12,
+   "mois_cloture": 3
+  },
+  {
+   "nom": "Bourses de master de l'ANRS, recherche en santé",
+   "nom_en": "ANRS master's grants, health research",
+   "logo": "",
+   "destination_fr": "France, Afrique ou autre pays",
+   "destination_en": "France, Africa or another country",
+   "niveaux": [
+    "Master"
+   ],
+   "public_fr": "Étudiants et jeunes professionnels des pays à revenu faible ou intermédiaire, en santé ou sciences",
+   "public_en": "Students and young professionals from low- and middle-income countries, in health or science",
+   "texte_fr": "Cette agence française aide à payer une année de master 1, de master 2 ou de mastère spécialisé sur les maladies infectieuses. Vous devez choisir un des stages proposés, par exemple au Cameroun, au Burkina Faso, en Côte d'Ivoire ou au Sénégal. Il n'y a qu'un lauréat par stage. L'admission au master reste à obtenir vous-même. Le formulaire existe en français.",
+   "texte_en": "This French agency helps pay for one year of a master's on infectious diseases. You must choose one of the internships on offer, for example in Cameroon, Burkina Faso, Côte d'Ivoire or Senegal. There is only one winner per internship. You still have to obtain admission to the master's yourself. The form is available in French.",
+   "lien": "https://anrs.fr/financements/tous-les-appels-a-projets/appel-candidatures-programme-start-2027-bourses-master/",
+   "periode_fr": "Du 4 novembre 2026 au 18 janvier 2027",
+   "periode_en": "From 4 November 2026 to 18 January 2027",
+   "domaines": [
+    "sante"
+   ],
+   "financement": "v",
+   "pays_eligibles": [],
+   "date_limite": "2027-01-18",
+   "lien_date_limite": "https://anrs.fr/financements/tous-les-appels-a-projets/appel-candidatures-programme-start-2027-bourses-master/",
+   "cloturee": false,
+   "mois_ouverture": 11,
+   "mois_cloture": 1,
+   "pays_a_verifier": true
+  },
+  {
+   "nom": "Bourses postdoctorales EMBO, sciences de la vie",
+   "nom_en": "EMBO Postdoctoral Fellowships, life sciences",
+   "logo": "",
+   "destination_fr": "Europe",
+   "destination_en": "Europe",
+   "niveaux": [
+    "Doctorat"
+   ],
+   "public_fr": "Docteurs en biologie depuis moins de deux ans, toutes nationalités",
+   "public_en": "PhD holders in biology for less than two years, any nationality",
+   "texte_fr": "Jusqu'à deux ans de recherche dans un laboratoire d'un pays membre, avec un contrat de travail. Un diplôme africain est accepté. Il faut au moins un article en anglais, comme premier auteur, déjà accepté par une revue. Le laboratoire doit être dans un autre pays que celui de la thèse. Une deuxième session est prévue en juillet.",
+   "texte_en": "Up to two years of research in a laboratory in a member country, with an employment contract. An African degree is accepted. You need at least one English-language article as first author, already accepted by a journal. The laboratory must be in a different country from your PhD. A second round is planned for July.",
+   "lien": "https://www.embo.org/funding/fellowships-grants-and-career-support/postdoctoral-fellowships/",
+   "periode_fr": "Session de printemps jusqu'au 22 janvier 2027, 14 h (heure de Paris)",
+   "periode_en": "Spring round until 22 January 2027, 2 pm (Paris time)",
+   "domaines": [
+    "sci",
+    "sante"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "2027-01-22",
+   "lien_date_limite": "https://www.embo.org/fellowships/postdoctoral-fellowships/",
+   "cloturee": false,
+   "mois_ouverture": 0,
+   "mois_cloture": 1
+  },
+  {
+   "nom": "Doctorat en biologie de l'évolution, Institut Max Planck de Plön",
+   "nom_en": "PhD in evolutionary biology, Max Planck Institute in Plön",
+   "logo": "",
+   "destination_fr": "Allemagne",
+   "destination_en": "Germany",
+   "niveaux": [
+    "Doctorat"
+   ],
+   "public_fr": "Titulaires d'un master en biologie, génétique ou biochimie, ou qui le finissent avant septembre 2027",
+   "public_en": "Holders of a master's in biology, genetics or biochemistry, or finishing it before September 2027",
+   "texte_fr": "Six projets de thèse financés, à partir du 1er septembre 2027. Choisissez-en deux au plus et envoyez un dossier différent pour chacun, par courriel, en un seul PDF. La lettre doit expliquer pourquoi ce projet précis. Aucun certificat d'anglais n'est demandé, mais l'entretien se passe en anglais.",
+   "texte_en": "Six funded PhD projects, starting on 1 September 2027. Choose two at most and send a different file for each, by email, as a single PDF. The letter must explain why this exact project. No English certificate is required, but the interview is in English.",
+   "lien": "https://www.evolbio.mpg.de/3017297/application",
+   "periode_fr": "Du 22 octobre 2026 au 10 janvier 2027",
+   "periode_en": "From 22 October 2026 to 10 January 2027",
+   "domaines": [
+    "sci"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "2027-01-10",
+   "lien_date_limite": "https://www.evolbio.mpg.de/3017297/application",
+   "cloturee": false,
+   "mois_ouverture": 10,
+   "mois_cloture": 1
+  },
+  {
+   "nom": "Doctorat en génomique, école Max Planck de Göttingen",
+   "nom_en": "PhD in genome science, Max Planck School in Göttingen",
+   "logo": "",
+   "destination_fr": "Allemagne",
+   "destination_en": "Germany",
+   "niveaux": [
+    "Doctorat"
+   ],
+   "public_fr": "Étudiants en biologie moléculaire, génétique ou bio-informatique",
+   "public_en": "Students in molecular biology, genetics or bioinformatics",
+   "texte_fr": "Des postes de doctorat entièrement financés, en laboratoire ou sur ordinateur, à partir de l'automne 2027. L'inscription se fait en ligne. Vos deux professeurs reçoivent un questionnaire et ont deux ou trois jours après la clôture pour répondre, donc prévenez-les avant.",
+   "texte_en": "Fully funded PhD positions, in the lab or on the computer, from autumn 2027. You register online. Your two professors receive a questionnaire and have two or three days after the deadline to answer, so warn them beforehand.",
+   "lien": "https://www.uni-goettingen.de/en/application/558412.html",
+   "periode_fr": "Du 15 novembre 2026 au 15 janvier 2027",
+   "periode_en": "From 15 November 2026 to 15 January 2027",
+   "domaines": [
+    "sci"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "2027-01-15",
+   "lien_date_limite": "https://www.uni-goettingen.de/en/application/558412.html",
+   "cloturee": false,
+   "mois_ouverture": 11,
+   "mois_cloture": 1
+  },
+  {
+   "nom": "Bourses de la Faculté des sciences, Université de Waterloo",
+   "nom_en": "Faculty of Science scholarships, University of Waterloo",
+   "logo": "",
+   "destination_fr": "Canada",
+   "destination_en": "Canada",
+   "niveaux": [
+    "Licence"
+   ],
+   "public_fr": "Étudiants étrangers candidats à une licence de sciences à Waterloo",
+   "public_en": "International students applying for a science bachelor's at Waterloo",
+   "texte_fr": "Dix bourses de 80 000 dollars canadiens, versées sur quatre ans, et cinq de 25 000 dollars. Elles réduisent le coût sans tout couvrir. Faites d'abord la demande d'admission, puis remplissez le formulaire dans votre espace candidat. Pour garder la bourse, il faut 80 % de moyenne.",
+   "texte_en": "Ten scholarships of CAD 80,000, paid over four years, and five of CAD 25,000. They reduce the cost without covering everything. Apply for admission first, then fill in the form in your applicant portal. To keep the scholarship you need an 80% average.",
+   "lien": "https://uwaterloo.ca/future-students/financing/science",
+   "periode_fr": "De la fin de décembre 2026 au 15 février 2027, après la demande d'admission",
+   "periode_en": "From late December 2026 to 15 February 2027, after the admission application",
+   "domaines": [
+    "sci"
+   ],
+   "financement": "p",
+   "pays_eligibles": [],
+   "date_limite": "2027-02-15",
+   "lien_date_limite": "https://uwaterloo.ca/future-students/financing/science",
+   "cloturee": false,
+   "mois_ouverture": 12,
+   "mois_cloture": 2
+  },
+  {
+   "nom": "Bourse de doctorat du vice-chancelier, AUT, Nouvelle-Zélande",
+   "nom_en": "Vice-Chancellor's Doctoral Scholarship, AUT, New Zealand",
+   "logo": "",
+   "destination_fr": "Nouvelle-Zélande",
+   "destination_en": "New Zealand",
+   "niveaux": [
+    "Doctorat"
+   ],
+   "public_fr": "Candidats au doctorat avec d'excellents résultats",
+   "public_en": "PhD applicants with excellent results",
+   "texte_fr": "À l'université de technologie d'Auckland, on peut demander cette bourse presque toute l'année, sans attendre une session. La plateforme est fermée du 1er décembre au 15 janvier. Profitez de cette pause pour trouver un directeur de thèse et préparer votre projet.",
+   "texte_en": "At Auckland University of Technology, you can request this scholarship almost all year, without waiting for a round. The portal is closed from 1 December to 15 January. Use this break to find a supervisor and prepare your project.",
+   "lien": "https://www.aut.ac.nz/study/fees-and-scholarships/scholarships-and-awards-at-aut/doctoral-scholarships",
+   "periode_fr": "Toute l'année, sauf du 1er décembre au 15 janvier",
+   "periode_en": "All year, except from 1 December to 15 January",
+   "domaines": [
+    "*"
+   ],
+   "financement": "c",
+   "pays_eligibles": [],
+   "date_limite": "",
+   "lien_date_limite": "",
+   "cloturee": false,
+   "mois_ouverture": 1,
+   "mois_cloture": 0
   }
  ]
 }

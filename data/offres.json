@@ -3414,6 +3414,22 @@
    "date_limite": "2027-01-13",
    "en_continu": false,
    "lien": "https://www.ilo.k.u-tokyo.ac.jp/utsip-apply/ilo/application/form"
+  },
+  {
+   "type": "stage",
+   "pays": [],
+   "langue_travail": "en",
+   "source": "officielle",
+   "verifie_le": "2027-01-01",
+   "ajoute_le": "2027-01-01",
+   "nom_fr": "Stage de recherche à l'Academia Sinica, Taïwan (TIIP)",
+   "nom_en": "Research internship at Academia Sinica, Taiwan (TIIP)",
+   "organisme": "Academia Sinica",
+   "conditions_fr": "Pour les étudiants en dernière année de licence, en master, ou déjà titulaires de l'un de ces diplômes. Les doctorants ne sont pas admis. Le stage dure deux mois, entre mai et août 2027. L'institut verse 30 000 dollars taïwanais par mois avant impôt et rembourse la moitié du billet d'avion, dans la limite de 15 000. Le logement sur le campus est à payer, à prix modéré.",
+   "conditions_en": "For final-year bachelor's students, master's students, or people who already hold one of these degrees. PhD students are not eligible. The internship lasts two months, between May and August 2027. The institute pays NT$30,000 a month before tax and refunds half the airfare, up to NT$15,000. Campus housing is paid by the intern, at a moderate price.",
+   "date_limite": "2027-01-15",
+   "en_continu": false,
+   "lien": "https://tigp.sinica.edu.tw/pages/3127"
   }
  ]
 }
