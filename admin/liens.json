@@ -1,16 +1,16 @@
 {
- "controle_le": "2027-01-01T22:37:21+00:00",
- "total": 1523,
- "ok": 1320,
+ "controle_le": "2027-01-02T12:24:02+00:00",
+ "total": 1565,
+ "ok": 1359,
  "rubriques": [
   {
    "nom": "Bourses",
-   "total": 295,
+   "total": 297,
    "a_reparer": 1
   },
   {
    "nom": "Stages et emplois",
-   "total": 209,
+   "total": 249,
    "a_reparer": 1
   },
   {
@@ -238,14 +238,14 @@
    ]
   },
   {
-   "url": "https://ifaa.sn",
+   "url": "https://afi-ue.sn",
    "etat": "mort",
    "raison": "Adresse du site inconnue",
-   "arrivee": "https://ifaa.sn",
+   "arrivee": "https://afi-ue.sn",
    "fiches": [
     {
      "rubrique": "Écoles",
-     "nom": "IFAA, Institut de formation en administration des affaires",
+     "nom": "AFI, L'Université de l'entreprise",
      "ou": "Lien principal",
      "date_limite": ""
     }
@@ -722,6 +722,20 @@
    ]
   },
   {
+   "url": "https://www.mfa.gov.bn/",
+   "etat": "verifier",
+   "raison": "Pas de réponse (TimeoutError)",
+   "arrivee": "https://www.mfa.gov.bn/",
+   "fiches": [
+    {
+     "rubrique": "Bourses",
+     "nom": "Bourse du gouvernement de Brunei (BDGS)",
+     "ou": "Lien principal",
+     "date_limite": "2027-02-15"
+    }
+   ]
+  },
+  {
    "url": "https://lacaixafoundation.org/en/doctoral-inphinit-fellowships-retaining-call",
    "etat": "verifier",
    "raison": "Le site refuse le robot ou répond mal (erreur 403)",
@@ -788,34 +802,6 @@
    ]
   },
   {
-   "url": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=10000486",
-   "etat": "verifier",
-   "raison": "Le site refuse le robot ou répond mal (erreur 403)",
-   "arrivee": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=10000486",
-   "fiches": [
-    {
-     "rubrique": "Bourses",
-     "nom": "DAAD In-Country/In-Region",
-     "ou": "Lien principal",
-     "date_limite": ""
-    }
-   ]
-  },
-  {
-   "url": "https://www.daad-ghana.org/en/2025/10/02/in-country-in-region-scholarship-programme-2026-27/",
-   "etat": "verifier",
-   "raison": "Le site refuse le robot ou répond mal (erreur 403)",
-   "arrivee": "https://www.daad-ghana.org/en/2025/10/02/in-country-in-region-scholarship-programme-2026-27/",
-   "fiches": [
-    {
-     "rubrique": "Bourses",
-     "nom": "DAAD In-Country/In-Region",
-     "ou": "Source des pays",
-     "date_limite": ""
-    }
-   ]
-  },
-  {
    "url": "https://www.campuschina.org/",
    "etat": "verifier",
    "raison": "Le site refuse le robot ou répond mal (erreur 412)",
@@ -839,40 +825,6 @@
      "rubrique": "Bourses",
      "nom": "Fulbright Foreign Student Program",
      "ou": "Lien principal",
-     "date_limite": ""
-    }
-   ]
-  },
-  {
-   "url": "https://daad.de/epos-info",
-   "etat": "verifier",
-   "raison": "Le site refuse le robot ou répond mal (erreur 403)",
-   "arrivee": "https://daad.de/epos-info",
-   "fiches": [
-    {
-     "rubrique": "Bourses",
-     "nom": "DAAD EPOS",
-     "ou": "Lien principal",
-     "date_limite": ""
-    }
-   ]
-  },
-  {
-   "url": "https://daad.de/en/the-daad/what-we-do/sustainable-development/funding-programmes/funding-programmes-for-students-a-z/leadership-for-africa/scholarship-west-and-central-africa",
-   "etat": "verifier",
-   "raison": "Le site refuse le robot ou répond mal (erreur 403)",
-   "arrivee": "https://daad.de/en/the-daad/what-we-do/sustainable-development/funding-programmes/funding-programmes-for-students-a-z/leadership-for-africa/scholarship-west-and-central-africa",
-   "fiches": [
-    {
-     "rubrique": "Bourses",
-     "nom": "DAAD Leadership for Africa",
-     "ou": "Lien principal",
-     "date_limite": ""
-    },
-    {
-     "rubrique": "Bourses",
-     "nom": "DAAD Leadership for Africa",
-     "ou": "Source des pays",
      "date_limite": ""
     }
    ]
@@ -942,7 +894,7 @@
   {
    "url": "https://www.dfat.gov.au/geo/africa-middle-east/development-assistance-in-sub-saharan-africa/australia-awards-africa",
    "etat": "verifier",
-   "raison": "Pas de réponse (TimeoutError)",
+   "raison": "Le site refuse le robot ou répond mal (erreur 403)",
    "arrivee": "https://www.dfat.gov.au/geo/africa-middle-east/development-assistance-in-sub-saharan-africa/australia-awards-africa",
    "fiches": [
     {
@@ -1018,6 +970,20 @@
     {
      "rubrique": "Bourses",
      "nom": "INAGBE, bourses de l'État angolais",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://cdn.gulbenkian.pt/wp-content/uploads/2023/03/Regulamento-Palop_2026-v2.pdf",
+   "etat": "verifier",
+   "raison": "Le site refuse le robot ou répond mal (erreur 403)",
+   "arrivee": "https://cdn.gulbenkian.pt/wp-content/uploads/2023/03/Regulamento-Palop_2026-v2.pdf",
+   "fiches": [
+    {
+     "rubrique": "Bourses",
+     "nom": "Bourses Gulbenkian PALOP (master au Portugal)",
      "ou": "Lien principal",
      "date_limite": ""
     }
@@ -1260,6 +1226,20 @@
    ]
   },
   {
+   "url": "https://anzishaprize.org/",
+   "etat": "verifier",
+   "raison": "Pas de réponse (TimeoutError)",
+   "arrivee": "https://anzishaprize.org/",
+   "fiches": [
+    {
+     "rubrique": "Concours",
+     "nom": "Anzisha Prize",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
    "url": "https://specialite.msante.tn",
    "etat": "verifier",
    "raison": "Pas de réponse (TimeoutError)",
@@ -1269,6 +1249,32 @@
      "rubrique": "Concours",
      "nom": "Concours d'accès au troisième cycle des études médicales (résidanat, Tunisie)",
      "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://polytechnique.cm/concours-dentree-a-lenspy-2026-2027",
+   "etat": "verifier",
+   "raison": "Pas de réponse (SSLError)",
+   "arrivee": "https://polytechnique.cm/concours-dentree-a-lenspy-2026-2027",
+   "fiches": [
+    {
+     "rubrique": "Concours",
+     "nom": "Concours de Polytechnique Yaoundé (ENSPY)",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Concours",
+     "nom": "Concours de Polytechnique Yaoundé (ENSPY)",
+     "ou": "Lien utile",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "ENSPY, École Nationale Supérieure Polytechnique de Yaoundé",
+     "ou": "Page des admissions",
      "date_limite": ""
     }
    ]
@@ -1348,6 +1354,20 @@
    ]
   },
   {
+   "url": "https://polytechnique.cm",
+   "etat": "verifier",
+   "raison": "Pas de réponse (SSLError)",
+   "arrivee": "https://polytechnique.cm",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "ENSPY, École Nationale Supérieure Polytechnique de Yaoundé",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
    "url": "https://enspm.univ-maroua.cm",
    "etat": "verifier",
    "raison": "Pas de réponse (SSLCertVerificationError)",
@@ -1378,7 +1398,7 @@
   {
    "url": "https://www.ensae.sn/",
    "etat": "verifier",
-   "raison": "Pas de réponse (SSLCertVerificationError)",
+   "raison": "Pas de réponse (gaierror)",
    "arrivee": "https://www.ensae.sn/",
    "fiches": [
     {
@@ -1392,7 +1412,7 @@
   {
    "url": "https://www.ansd.sn/actualite/proces-verbaux-dadmission-aux-concours",
    "etat": "verifier",
-   "raison": "Pas de réponse (SSLCertVerificationError)",
+   "raison": "Pas de réponse (gaierror)",
    "arrivee": "https://www.ansd.sn/actualite/proces-verbaux-dadmission-aux-concours",
    "fiches": [
     {
@@ -1406,7 +1426,7 @@
   {
    "url": "https://www.ensae.sn/admission/concours-ingenieur-statisticien-economiste-ise-cycle-long",
    "etat": "verifier",
-   "raison": "Pas de réponse (SSLCertVerificationError)",
+   "raison": "Pas de réponse (gaierror)",
    "arrivee": "https://www.ensae.sn/admission/concours-ingenieur-statisticien-economiste-ise-cycle-long",
    "fiches": [
     {
@@ -1426,7 +1446,7 @@
   {
    "url": "https://www.ensae.sn/cursus/ingenieur-statisticien-economiste-ise",
    "etat": "verifier",
-   "raison": "Pas de réponse (SSLCertVerificationError)",
+   "raison": "Pas de réponse (gaierror)",
    "arrivee": "https://www.ensae.sn/cursus/ingenieur-statisticien-economiste-ise",
    "fiches": [
     {
@@ -1440,7 +1460,7 @@
   {
    "url": "https://www.ensae.sn/cursus/analyste-statisticien",
    "etat": "verifier",
-   "raison": "Pas de réponse (SSLCertVerificationError)",
+   "raison": "Pas de réponse (gaierror)",
    "arrivee": "https://www.ensae.sn/cursus/analyste-statisticien",
    "fiches": [
     {
@@ -1454,7 +1474,7 @@
   {
    "url": "https://www.ensae.sn/par-quelles-voies-peut-integrer-lensae",
    "etat": "verifier",
-   "raison": "Pas de réponse (SSLCertVerificationError)",
+   "raison": "Pas de réponse (gaierror)",
    "arrivee": "https://www.ensae.sn/par-quelles-voies-peut-integrer-lensae",
    "fiches": [
     {
@@ -1826,9 +1846,23 @@
    ]
   },
   {
+   "url": "https://www.aip.ci/cote-divoire-aip-inter-cinquante-candidats-nigeriens-composent-au-concours-dentree-aux-formations-en-economie-numerique-a-lemsp-dabidjan/",
+   "etat": "verifier",
+   "raison": "Pas de réponse (TimeoutError)",
+   "arrivee": "https://www.aip.ci/cote-divoire-aip-inter-cinquante-candidats-nigeriens-composent-au-concours-dentree-aux-formations-en-economie-numerique-a-lemsp-dabidjan/",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "EMSP, École Multinationale Supérieure des Postes",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
    "url": "https://paul.univ-lome.tg/",
    "etat": "verifier",
-   "raison": "Pas de réponse (gaierror)",
+   "raison": "Pas de réponse (SSLCertVerificationError)",
    "arrivee": "https://paul.univ-lome.tg/",
    "fiches": [
     {
@@ -1874,20 +1908,32 @@
    ]
   },
   {
-   "url": "https://etu.univkara.tg",
+   "url": "https://www.lexpress.mg/2025/08/etudes-superieures-lacces-aux.html",
    "etat": "verifier",
-   "raison": "Le site refuse le robot ou répond mal (erreur 522)",
-   "arrivee": "https://etu.univkara.tg",
+   "raison": "Le site refuse le robot ou répond mal (erreur 429)",
+   "arrivee": "https://www.lexpress.mg/2025/08/etudes-superieures-lacces-aux.html",
    "fiches": [
     {
      "rubrique": "Écoles",
-     "nom": "UK, Université de Kara",
-     "ou": "Page des admissions",
+     "nom": "UA, Université d'Antananarivo",
+     "ou": "Lien principal",
      "date_limite": ""
     },
     {
      "rubrique": "Écoles",
-     "nom": "UK, Université de Kara",
+     "nom": "UI, Université d'Itasy",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "UV, Université de Vakinankaratra",
+     "ou": "Lien principal",
+     "date_limite": ""
+    },
+    {
+     "rubrique": "Écoles",
+     "nom": "US, Université de la Sava",
      "ou": "Lien principal",
      "date_limite": ""
     }
@@ -2064,40 +2110,6 @@
     {
      "rubrique": "Écoles",
      "nom": "Universités tanzaniennes : admissions encadrées par la TCU",
-     "ou": "Lien principal",
-     "date_limite": ""
-    }
-   ]
-  },
-  {
-   "url": "https://www.unam.edu.na",
-   "etat": "verifier",
-   "raison": "Pas de réponse (TimeoutError)",
-   "arrivee": "https://www.unam.edu.na",
-   "fiches": [
-    {
-     "rubrique": "Écoles",
-     "nom": "UNAM, University of Namibia",
-     "ou": "Lien principal",
-     "date_limite": ""
-    }
-   ]
-  },
-  {
-   "url": "https://www.unam.edu.na/application-information-general/",
-   "etat": "verifier",
-   "raison": "Pas de réponse (TimeoutError)",
-   "arrivee": "https://www.unam.edu.na/application-information-general/",
-   "fiches": [
-    {
-     "rubrique": "Écoles",
-     "nom": "UNAM, University of Namibia",
-     "ou": "Page des admissions",
-     "date_limite": ""
-    },
-    {
-     "rubrique": "Écoles",
-     "nom": "UNAM, University of Namibia",
      "ou": "Lien principal",
      "date_limite": ""
     }
@@ -2382,6 +2394,62 @@
    ]
   },
   {
+   "url": "https://www.unima.ac.mw",
+   "etat": "verifier",
+   "raison": "Pas de réponse (gaierror)",
+   "arrivee": "https://www.unima.ac.mw",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "UNIMA, University of Malawi",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://mubas.ac.mw",
+   "etat": "verifier",
+   "raison": "Pas de réponse (gaierror)",
+   "arrivee": "https://mubas.ac.mw",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "MUBAS, Malawi University of Business and Applied Sciences",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://www.kuhes.ac.mw",
+   "etat": "verifier",
+   "raison": "Pas de réponse (gaierror)",
+   "arrivee": "https://www.kuhes.ac.mw",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "KUHeS, Kamuzu University of Health Sciences",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://luanar.ac.mw",
+   "etat": "verifier",
+   "raison": "Pas de réponse (gaierror)",
+   "arrivee": "https://luanar.ac.mw",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "LUANAR, Lilongwe University of Agriculture and Natural Resources",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
    "url": "https://www.um5.ac.ma",
    "etat": "verifier",
    "raison": "Pas de réponse (SSLCertVerificationError)",
@@ -2418,6 +2486,20 @@
     {
      "rubrique": "Écoles",
      "nom": "UIR, Université Internationale de Rabat",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "http://www.inpt.ac.ma",
+   "etat": "verifier",
+   "raison": "Pas de réponse (gaierror)",
+   "arrivee": "http://www.inpt.ac.ma",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "INPT, Institut National des Postes et Télécommunications",
      "ou": "Lien principal",
      "date_limite": ""
     }
@@ -2508,20 +2590,6 @@
    ]
   },
   {
-   "url": "https://www.ulbu.bi",
-   "etat": "verifier",
-   "raison": "Pas de réponse (TimeoutError)",
-   "arrivee": "https://www.ulbu.bi",
-   "fiches": [
-    {
-     "rubrique": "Écoles",
-     "nom": "ULBU, Université Lumière de Bujumbura",
-     "ou": "Lien principal",
-     "date_limite": ""
-    }
-   ]
-  },
-  {
    "url": "https://www.unilus.ac.zm",
    "etat": "verifier",
    "raison": "Pas de réponse (TimeoutError)",
@@ -2558,6 +2626,20 @@
     {
      "rubrique": "Écoles",
      "nom": "Limkokwing University of Creative Technology, Lesotho",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
+   "url": "https://must.ac.mw/",
+   "etat": "verifier",
+   "raison": "Pas de réponse (gaierror)",
+   "arrivee": "https://must.ac.mw/",
+   "fiches": [
+    {
+     "rubrique": "Écoles",
+     "nom": "MUST, Malawi University of Science and Technology",
      "ou": "Lien principal",
      "date_limite": ""
     }
@@ -3872,23 +3954,9 @@
    ]
   },
   {
-   "url": "https://www.esebat.com",
-   "etat": "verifier",
-   "raison": "Pas de réponse (TimeoutError)",
-   "arrivee": "https://www.esebat.com",
-   "fiches": [
-    {
-     "rubrique": "Écoles",
-     "nom": "ESEBAT, École supérieure d'électricité, du bâtiment et des travaux publics",
-     "ou": "Lien principal",
-     "date_limite": ""
-    }
-   ]
-  },
-  {
    "url": "https://www.ipd.sn",
    "etat": "verifier",
-   "raison": "Pas de réponse (TimeoutError)",
+   "raison": "Le site refuse le robot ou répond mal (erreur 503)",
    "arrivee": "https://www.ipd.sn",
    "fiches": [
     {
@@ -3922,20 +3990,6 @@
     {
      "rubrique": "Écoles",
      "nom": "UCAO Saint-Michel, Institut supérieur de gestion Saint-Michel (Université catholique de l'Afrique de l'Ouest)",
-     "ou": "Lien principal",
-     "date_limite": ""
-    }
-   ]
-  },
-  {
-   "url": "https://upoa.edu.sn",
-   "etat": "verifier",
-   "raison": "Pas de réponse (TimeoutError)",
-   "arrivee": "https://upoa.edu.sn",
-   "fiches": [
-    {
-     "rubrique": "Écoles",
-     "nom": "UPOA, Université polytechnique de l'Ouest africain",
      "ou": "Lien principal",
      "date_limite": ""
     }
@@ -4096,6 +4150,20 @@
    ]
   },
   {
+   "url": "https://www.unesco.org/fr",
+   "etat": "verifier",
+   "raison": "Pas de réponse (ConnectionResetError)",
+   "arrivee": "https://www.unesco.org/fr",
+   "fiches": [
+    {
+     "rubrique": "Agenda",
+     "nom": "Journée mondiale du livre et du droit d'auteur",
+     "ou": "Lien principal",
+     "date_limite": ""
+    }
+   ]
+  },
+  {
    "url": "https://www.unv.org/fr",
    "etat": "verifier",
    "raison": "Le site refuse le robot ou répond mal (erreur 403)",
@@ -4208,20 +4276,6 @@
    "etat": "verifier",
    "raison": "Le site refuse le robot ou répond mal (erreur 403)",
    "arrivee": "https://internationalmidwives.org/",
-   "fiches": [
-    {
-     "rubrique": "Filières",
-     "nom": "Santé",
-     "ou": "Lien utile",
-     "date_limite": ""
-    }
-   ]
-  },
-  {
-   "url": "https://africacdc.org/",
-   "etat": "verifier",
-   "raison": "Pas de réponse (SSLCertVerificationError)",
-   "arrivee": "https://africacdc.org/",
    "fiches": [
     {
      "rubrique": "Filières",
@@ -4350,10 +4404,10 @@
    ]
   },
   {
-   "url": "https://unevoc.unesco.org/",
+   "url": "https://www.unesco.org/en/digital-education",
    "etat": "verifier",
    "raison": "Pas de réponse (ConnectionResetError)",
-   "arrivee": "https://unevoc.unesco.org/",
+   "arrivee": "https://www.unesco.org/en/digital-education",
    "fiches": [
     {
      "rubrique": "Filières",
