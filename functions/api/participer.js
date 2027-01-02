@@ -47,7 +47,7 @@ export async function onRequestPost({request, env, waitUntil}) {
   const d = T.lire(b);
   if (T.requis.some(k => !d[k] || !d[k].length)) return json({erreur: 'champs'}, 400);
   if (T.accord && b[T.accord] !== 'oui') return json({erreur: 'accord'}, 400);
-  if (b.type === 'ambassadeur' && b.charte !== 'oui') return json({erreur: 'accord'}, 400);
+  if (b.type === 'ambassadeur' && (b.charte !== 'oui' || b.majeur !== 'oui')) return json({erreur: 'accord'}, 400);
   let email = null, telephone = null;
   // Le contact est facultatif pour une opportunité, mais il doit être juste s'il est donné
   if (b.type !== 'opportunite' || clean(b.email, 254) || clean(b.numero, 30)) {

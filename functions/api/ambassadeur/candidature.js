@@ -11,7 +11,7 @@ export async function onRequestPost({request, env}) {
   await ensure(env.DB);
   const me = await readSession(request, env);
   if (!me) return json({connecte: false}, 401);
-  if (b.charte !== 'oui' || b.reglement !== 'oui') return json({erreur: 'charte'}, 400);
+  if (b.majeur !== 'oui' || b.charte !== 'oui' || b.reglement !== 'oui') return json({erreur: 'charte'}, 400);
   const form = {}; FIELDS.forEach(k => { const v = cleanLong(b[k], 1500); if (v) form[k] = v; });
   if (!form.nom || !form.motivation) return json({erreur: 'champs'}, 400);
   const prev = await env.DB.prepare('SELECT statut FROM ambassadeurs WHERE compte_id = ?').bind(me.id).first();
