@@ -25,6 +25,7 @@ import {json, ensure, adminCheck, readBody, now, clean, nomSansLien, HEURE, JOUR
 import {repondre, dejaRepondu} from '../_messages.js';
 import {lettre} from '../_mail.js';
 import {actionFondateur} from '../equipe/_consultant.js';
+import {accepterAmbassadeur, inviterAmbassadeur, refuserAmbassadeur, rattacherCandidature} from '../ambassadeur/_accepter.js';
 import {bureauFondateur} from '../equipe/_bureau.js';
 import {actionFil, FONDATEUR} from '../equipe/_fil.js';
 import {enregistrePhoto} from '../equipe/_fichiers.js';
@@ -32,8 +33,6 @@ import {enregistrePhoto} from '../equipe/_fichiers.js';
 // Rubriques où le fondateur peut publier une opportunité proposée par un visiteur
 const RUB_OPP = ['bourses', 'offres', 'concours', 'formations', 'evenements'];
 const ROLES = ['contributeur', 'gestionnaire'];
-// Accès donné automatiquement à chaque ambassadeur accepté : les fiches de son pays, en mode validation
-export const AMB_RUBRIQUES = ['evenements', 'ecoles'];
 // Une mise à jour publiée, proposée par un ambassadeur actif, compte comme une contribution validée (et rapporte ses points)
 const creditAmb = async (DB, p, label, t) => {
   if (!await DB.prepare("SELECT 1 FROM ambassadeurs WHERE compte_id = ? AND statut = 'accepte'").bind(p.compte_id).first()) return;
@@ -85,38 +84,12 @@ export async function onRequestPost({request, env}) {
       if (!a || a.statut !== 'candidature') return json({erreur: 'introuvable'}, 404);
       const c = await compte(b.id);
       if (b.decision === 'accepter') {
-        const cc = /^[A-Z]{2}$/.test(c.pays || '') ? c.pays : 'AF';
-        let code; for (let i = 0; i < 8; i++) { code = `SYX-${cc}-${randCode(4)}`; if (!await DB.prepare('SELECT 1 FROM ambassadeurs WHERE code = ?').bind(code).first()) break; }
-        await DB.prepare("UPDATE ambassadeurs SET statut = 'accepte', code = ?, decide_le = ?, accepte_le = ?, message = ? WHERE compte_id = ?").bind(code, t, t, msg || null, b.id).run();
-        // Accès automatique aux événements et aux écoles de son pays, chaque proposition passant par le fondateur
-        const acces = /^[A-Z]{2}$/.test(c.pays || '') && !await DB.prepare('SELECT 1 FROM equipe WHERE compte_id = ?').bind(b.id).first();
-        if (acces) await DB.prepare("INSERT INTO equipe (compte_id, role, rubriques, mode, ajoute_le, note, poste, pays) VALUES (?, 'contributeur', ?, 'validation', ?, ?, NULL, ?)")
-          .bind(b.id, JSON.stringify(AMB_RUBRIQUES), t, 'Accès automatique d\'ambassadeur', c.pays).run();
-        await ecrire(c,
-          {sujet: 'Bienvenue parmi les ambassadeurs SYX Africa', titre: 'Bienvenue parmi les ambassadeurs', apercu: 'Votre candidature est acceptée. Voici votre code d’ambassadeur.', blocs: [
-            'Merci pour votre candidature. Nous avons le plaisir de vous annoncer qu’elle est acceptée : vous faites désormais partie des ambassadeurs SYX Africa.', msg,
-            {recap: [['Votre code', code], ['Votre lien de parrainage', `${site}/?ref=${code}`]], titre: 'Vos informations d’ambassadeur'},
-            'Votre carte, vos filleuls et vos points vous attendent dans votre espace.', espace().fr,
-            acces ? 'Vous pouvez aussi mettre à jour les événements, les portes ouvertes et les écoles de votre pays depuis la rubrique « Contribuer » de votre espace. Chaque mise à jour publiée après validation vous rapporte les points d’une contribution.' : '',
-            {avis: 'Pour rappel, un ambassadeur ne demande jamais d’argent, à personne.'}]},
-          {sujet: 'Welcome to the SYX Africa ambassadors', titre: 'Welcome to the ambassadors', apercu: 'Your application has been accepted. Here is your ambassador code.', blocs: [
-            'Thank you for your application. We are pleased to tell you that it has been accepted: you are now a SYX Africa ambassador.', msg,
-            {recap: [['Your code', code], ['Your referral link', `${site}/?ref=${code}`]], titre: 'Your ambassador details'},
-            'Your card, your referrals and your points are waiting for you in your space.', espace().en,
-            acces ? 'You can also update the events, open days and schools of your country from the "Contribute" section of your space. Each update published after review earns you the points of a contribution.' : '',
-            {avis: 'As a reminder, an ambassador never asks anyone for money.'}]});
-        await J('Ambassadeur accepté', `${c.prenom} ${c.nom || ''} · ${code}`);
+        const code = await accepterAmbassadeur(env, c, msg); if (!code) return json({erreur: 'introuvable'}, 404);
         return json({ok: true, code});
       }
       if (b.decision === 'refuser') {
         await DB.prepare("UPDATE ambassadeurs SET statut = 'refuse', decide_le = ?, message = ? WHERE compte_id = ?").bind(t, msg || null, b.id).run();
-        await ecrire(c,
-          {sujet: 'Votre candidature au programme Ambassadeurs', titre: 'Merci pour votre candidature', blocs: [
-            'Merci sincèrement pour votre candidature et pour l’intérêt que vous portez à SYX Africa. Après examen, nous ne pouvons pas la retenir pour le moment.', msg,
-            'Cette décision n’enlève rien à votre engagement. Vous pourrez déposer une nouvelle candidature plus tard depuis votre espace, et nous la lirons avec la même attention.', espace().fr]},
-          {sujet: 'Your application to the Ambassadors programme', titre: 'Thank you for your application', blocs: [
-            'Thank you sincerely for your application and for your interest in SYX Africa. After careful review, we are unable to accept it at this time.', msg,
-            'This decision takes nothing away from your commitment. You may apply again later from your space, and we will read your application with the same care.', espace().en]});
+        await refuserAmbassadeur(env, c, msg);
         await J('Candidature refusée', `${c.prenom} ${c.nom || ''}`);
         return json({ok: true});
       }
@@ -413,7 +386,7 @@ export async function onRequestPost({request, env}) {
     case 'participation': {
       const p = await DB.prepare('SELECT * FROM participations WHERE id = ?').bind(b.id).first();
       if (!p) return json({erreur: 'introuvable'}, 404);
-      const d = JSON.parse(p.donnees), nom = d.nom && p.type === 'mentor' ? d.nom : p.type === 'ecole' ? d.ecole : d.prenom || d.titre || d.nom || 'Visiteur';
+      const d = JSON.parse(p.donnees), nom = d.nom && (p.type === 'mentor' || p.type === 'ambassadeur') ? d.nom : p.type === 'ecole' ? d.ecole : d.prenom || d.titre || d.nom || 'Visiteur';
       const statut = (st, m = msg) => DB.prepare('UPDATE participations SET statut = ?, message = ?, decide_le = ? WHERE id = ?').bind(st, m || null, t, p.id).run();
       if (b.decision === 'effacer') {
         await DB.prepare('DELETE FROM participations WHERE id = ?').bind(p.id).run();
@@ -443,6 +416,16 @@ export async function onRequestPost({request, env}) {
         }
       }
       if (p.statut !== 'nouveau') return json({erreur: 'introuvable'}, 404);
+      // Candidature d'ambassadeur envoyée depuis la page publique : la carte attend le compte, créé avec la même adresse
+      if (p.type === 'ambassadeur' && (b.decision === 'accepter' || b.decision === 'refuser')) {
+        const oui = b.decision === 'accepter', c = {email: p.email, langue: p.langue, prenom: d.nom};
+        await statut(oui ? 'accepte' : 'refuse');
+        const cpt = oui && await DB.prepare('SELECT * FROM comptes WHERE email = ?').bind(p.email).first();
+        if (cpt) { await rattacherCandidature(env, cpt); const a = await DB.prepare('SELECT code FROM ambassadeurs WHERE compte_id = ?').bind(cpt.id).first(); return json({ok: true, code: a && a.code, envoye: true}); }
+        await J(oui ? 'Candidature acceptée, compte à créer' : 'Candidature refusée', nom);
+        const envoye = await (oui ? inviterAmbassadeur : refuserAmbassadeur)(env, c, msg).catch(() => false);
+        return json({ok: true, envoye: !!envoye});
+      }
       if (p.type === 'mentor' && (b.decision === 'accepter' || b.decision === 'refuser')) {
         const oui = b.decision === 'accepter';
         // Des mineurs utilisent le site : pas d'accord sans vérification déclarée de l'identité et du parcours

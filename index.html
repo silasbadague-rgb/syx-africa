@@ -7444,8 +7444,17 @@ if (location.protocol === 'https:' || location.hostname === 'localhost') fetch('
   const af = document.querySelector('.pf[data-k="amb"]');
   if (af) af.addEventListener('submit', e => {
     e.preventDefault(); e.stopImmediatePropagation();
-    try { localStorage.setItem('syx-amb-form', JSON.stringify({...Object.fromEntries(new FormData(af)), t: Date.now()})); } catch (x) {}
-    location.href = 'espace/#ambassadeur';
+    const en = lang === 'en', o = af.querySelector('.pf-out'), btn = af.querySelector('button[type=submit]'), d = Object.fromEntries(new FormData(af));
+    const env = (u, x) => fetch(u, {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify(x)});
+    btn.disabled = true; o.textContent = en ? 'Sending…' : 'Envoi en cours…';
+    /* avec un compte ouvert, la candidature y est rattachée ; sans compte, elle part quand même */
+    env('api/ambassadeur/candidature', d).then(r => r.status === 401 ? env('api/participer', {...d, type: 'ambassadeur', langue: en ? 'en' : 'fr'}).then(x => [x, true]) : [r, false]).then(async ([r, sans]) => {
+      const j = await r.json().catch(() => ({}));
+      if (r.ok) { const m = d.email; af.reset(); auVert(btn); o.innerHTML = `<p class="syx-ok">${en ? 'Application sent. Thank you.' : 'Candidature envoyée. Merci.'}</p><p>${en ? 'We will reply by email.' : 'Nous vous répondrons par e-mail.'} ${sans ? (en ? `To save time, you can already <a href="espace/?creer=1">create your account</a> with the same address, ${esc(m)}: it will hold your card and your personal link if you are accepted.` : `Pour gagner du temps, vous pouvez déjà <a href="espace/?creer=1">créer votre compte</a> avec la même adresse, ${esc(m)} : il portera votre carte et votre lien personnel si vous êtes accepté.`) : (en ? 'Follow it in <a href="espace/#ambassadeur">My space</a>.' : 'Suivez-la dans <a href="espace/#ambassadeur">Mon espace</a>.')}</p>`; return; }
+      o.innerHTML = j.erreur === 'deja' ? (en ? 'You already have an application or an ambassador account. See <a href="espace/#ambassadeur">My space</a>.' : 'Vous avez déjà une candidature ou un compte d’ambassadeur. Voyez <a href="espace/#ambassadeur">Mon espace</a>.')
+        : j.erreur === 'contact' ? (en ? 'Please check your email address.' : 'Vérifiez votre adresse e-mail.') : r.status === 429 ? (en ? 'Too many messages today. Please try again tomorrow.' : 'Trop d’envois aujourd’hui. Réessayez demain.')
+        : (en ? 'The application was not sent. Please check the form and try again.' : 'La candidature n’est pas partie. Vérifiez le formulaire, puis réessayez.');
+    }).catch(() => { o.textContent = en ? 'No connection. Your answers are still here: please try again.' : 'Pas de connexion. Vos réponses sont toujours là : réessayez.'; }).finally(() => { btn.disabled = false; });
   }, true);
 }).catch(() => {});
 /* lien de parrainage : ?ref=CODE est gardé et joint aux inscriptions et aux messages */

@@ -1,7 +1,7 @@
 // Page Participer : candidature de mentor, témoignage de réussite ou opportunité proposée par un visiteur. Page Compléter la fiche de mon école : informations envoyées par une école.
 // Page Contact : message d'un visiteur.
 // Tout arrive chez le fondateur (/admin › Boîte de réception). Rien n'est publié ni transmis à un jeune sans sa décision.
-// POST /api/participer {type: 'mentor' | 'temoignage' | 'opportunite' | 'ecole' | 'message', langue, …champs du formulaire}
+// POST /api/participer {type: 'mentor' | 'ambassadeur' | 'temoignage' | 'opportunite' | 'ecole' | 'message', langue, …champs du formulaire}
 
 import {json, ensure, ficheEcole, readBody, now, empreinteVisiteur, clean, cleanLong, validEmail, notify, logJ} from './_base.js';
 import {lireTel} from './compte/_identifiants.js';
@@ -16,6 +16,11 @@ const TYPES = {
     nom: clean(b.nom, 100), domaine: clean(b.domaine, 120), pays: pays(b.pays), disponibilite: parmi(b.disponibilite, DISPOS)[0] || '', langues: parmi(b.langues, LANGUES), aide: parmi(b.aide, AIDES),
     experience: cleanLong(b.experience, 1500), motivation: cleanLong(b.motivation, 1500), linkedin: url(b.linkedin)}),
     requis: ['nom', 'domaine', 'pays', 'disponibilite', 'langues', 'aide', 'experience', 'motivation'], accord: 'engagement'},
+  // Page Ambassadeurs, pour une personne sans compte : la candidature rejoint son compte dès qu'il existe (voir ambassadeur/_accepter.js)
+  ambassadeur: {notif: 'candidatures', titre: 'Nouvelle candidature ambassadeur', vue: 'candidatures', nom: d => d.nom, page: 'Ambassadeurs', lire: b => ({
+    nom: clean(b.nom, 100), pays: clean(b.pays, 120), communaute: clean(b.communaute, 200), reseaux: cleanLong(b.reseaux, 600), motivation: cleanLong(b.motivation, 1500),
+    promotion: cleanLong(b.promotion, 1500), disponibilite: clean(b.disponibilite, 40), langue_documents: clean(b.langue_documents, 20)}),
+    requis: ['nom', 'pays', 'communaute', 'motivation', 'promotion'], accord: 'reglement'},
   temoignage: {notif: 'propositions', titre: 'Nouveau témoignage', vue: 'temrecus', nom: d => d.prenom, lire: b => ({
     prenom: clean(b.prenom, 60), nom: clean(b.nom, 60), pays: pays(b.pays), quoi: clean(b.quoi, 160), etapes: cleanLong(b.etapes, 1500), difficultes: cleanLong(b.difficultes, 1500),
     conseil: cleanLong(b.conseil, 800), preuve: clean(b.preuve, 200), anonyme: b.anonyme === 'oui'}),
@@ -42,10 +47,11 @@ export async function onRequestPost({request, env, waitUntil}) {
   const d = T.lire(b);
   if (T.requis.some(k => !d[k] || !d[k].length)) return json({erreur: 'champs'}, 400);
   if (T.accord && b[T.accord] !== 'oui') return json({erreur: 'accord'}, 400);
+  if (b.type === 'ambassadeur' && b.charte !== 'oui') return json({erreur: 'accord'}, 400);
   let email = null, telephone = null;
   // Le contact est facultatif pour une opportunité, mais il doit être juste s'il est donné
   if (b.type !== 'opportunite' || clean(b.email, 254) || clean(b.numero, 30)) {
-    if (!['temoignage', 'ecole', 'message'].includes(b.type) && b.contact === 'telephone') { const t = lireTel(b.indicatif, b.numero); telephone = t && t.telephone; }
+    if (!['temoignage', 'ecole', 'message'].includes(b.type) && b.type !== 'ambassadeur' && b.contact === 'telephone') { const t = lireTel(b.indicatif, b.numero); telephone = t && t.telephone; }
     else { const e = clean(b.email, 254).toLowerCase(); email = validEmail(e) ? e : null; }
     if (!email && !telephone) return json({erreur: 'contact'}, 400);
   }

@@ -2,6 +2,7 @@
 // (filleuls par état et par catégorie, points, niveaux, contributions et attestations).
 // GET pour lire, POST pour modifier son profil.
 
+import {rattacherCandidature} from '../ambassadeur/_accepter.js';
 import {resumeFil, nonLus} from '../equipe/_fil.js';
 import {guidesPour} from '../equipe/_guides.js';
 import {json, ensure, readBody, readSession, now, today, clean, CATEGORIES, ambRules, FILLEULS_SQL, PENDING_SQL, summarize, tachesDe, POSTES, civilite, nomSansLien} from '../_base.js';
@@ -20,7 +21,10 @@ export async function onRequestGet({request, env}) {
   const out = {connecte: true, compte: {civilite: me.civilite || null, prenom: me.prenom, nom: me.nom, email: me.email, pays: me.pays, ville: me.ville, categorie: me.categorie, cree_le: me.cree_le, ref: me.ref}};
   const acces = await env.DB.prepare('SELECT telephone, mdp IS NOT NULL AS a_mdp FROM identifiants WHERE compte_id = ?').bind(me.id).first();
   out.compte.telephone = (acces && acces.telephone) || null; out.compte.mot_de_passe = !!(acces && acces.a_mdp);
-  const amb = await env.DB.prepare('SELECT * FROM ambassadeurs WHERE compte_id = ?').bind(me.id).first();
+  const lireAmb = () => env.DB.prepare('SELECT * FROM ambassadeurs WHERE compte_id = ?').bind(me.id).first();
+  let amb = await lireAmb();
+  // Candidature envoyée avant la création du compte, avec la même adresse
+  if ((!amb || amb.statut === 'refuse') && await rattacherCandidature(env, {...me, id: me.compte_id}).catch(() => false)) amb = await lireAmb();
   if (amb) {
     out.ambassadeur = {statut: amb.statut, code: amb.statut === 'accepte' ? amb.code : null, candidate_le: amb.candidate_le, accepte_le: amb.accepte_le, message: amb.message};
     if (amb.statut === 'accepte') {

@@ -1508,7 +1508,7 @@ function drawMem() {
   const props = j.propositions.filter(p => p.statut === 'en_attente'), contr = j.contributions.filter(c => c.statut === 'en_attente');
   const sigs = (j.signalements || []).filter(x => x.statut === 'nouveau');
   const partNew = ty => (j.participations || []).filter(x => x.type === ty && x.statut === 'nouveau').length;
-  const attente = [['candidatures', 'i-star', cand.length, 'candidature à traiter', 'candidatures à traiter'], ['propositions', 'i-edit', props.length, 'proposition à valider', 'propositions à valider'],
+  const attente = [['candidatures', 'i-star', cand.length + partNew('ambassadeur'), 'candidature à traiter', 'candidatures à traiter'], ['propositions', 'i-edit', props.length, 'proposition à valider', 'propositions à valider'],
     ['contributions', 'i-check', contr.length, 'action déclarée à vérifier', 'actions déclarées à vérifier'], ['signalements', 'i-alert', sigs.length, 'offre signalée', 'offres signalées'],
     ['avis', 'i-msg', (j.avis_site || []).filter(x => x.statut === 'nouveau').length, 'avis à lire', 'avis à lire'],
     ['mentors', 'i-users', partNew('mentor'), 'mentor à examiner', 'mentors à examiner'], ['temrecus', 'i-msg', partNew('temoignage'), 'témoignage à vérifier', 'témoignages à vérifier'], ['msgrecus', 'i-msg', partNew('message'), 'message à lire', 'messages à lire'], ['opportunites', 'i-star', partNew('opportunite'), 'opportunité proposée', 'opportunités proposées'], ['fichesecoles', 'i-edit', partNew('ecole'), 'fiche d\'école à vérifier', 'fiches d\'écoles à vérifier'],
@@ -1537,12 +1537,21 @@ const posteL = k => ((MEM.postes || {})[k] || {}).label || 'Équipe';
 const avisHtml = (cible, id) => { const L = (MEM.avis || []).filter(a => a.cible === cible && a.cible_id === id); return L.length ? `<div class="avl"><b>Avis de l'équipe :</b>${L.map(a => `<span class="pill ${AVISL[a.avis][0]}" title="${esc(a.note || '')}">${esc(AVISL[a.avis][1])} · ${esc(a.prenom || '')} (${esc(posteL(a.poste))})</span>${a.note ? `<span class="muted">« ${esc(a.note)} »</span>` : ''}`).join('')}</div>` : ''; };
 const FORM_L = {nom: 'Nom complet', pays: 'Pays et ville', communaute: 'Université, école ou communauté', reseaux: 'Réseaux', telephone: 'Téléphone', motivation: 'Motivation', promotion: 'Comment faire connaître le site', disponibilite: 'Disponibilité', langue_documents: 'Langue des documents'};
 function mCand(list) {
-  $('#mpane').innerHTML = list.length ? list.map(a => `<div class="card mc"><h3>${esc(a.formulaire.nom || fullName(a))}</h3><div class="meta">${esc(a.email)} · candidature du ${dd(a.candidate_le)}${a.pays ? ' · ' + esc(country(a.pays)) : ''}</div>${avisHtml('candidature', a.compte_id)}
+  // Candidatures envoyées depuis la page publique, sans compte : la carte est créée quand la personne ouvre son compte avec la même adresse
+  const sans = parts('ambassadeur'), pend = sans.filter(x => x.statut === 'nouveau'), nomS = x => `<b>${esc(x.donnees.nom)}</b> · ${esc(x.email)}`;
+  const libre = pend.map(x => `<div class="card mc"><h3>${esc(x.donnees.nom)}</h3><div class="meta">${contactHtml(x)} · candidature du ${dd(x.cree_le)} · <span class="pill">pas encore de compte</span></div>
+      ${qa(Object.entries(x.donnees).map(([k, v]) => [esc(FORM_L[k] || k), esc(v)]))}
+      <div class="dec"><textarea placeholder="Message joint à votre réponse (facultatif)" data-pm="${x.id}"></textarea><button class="btn ok" data-pacc="${x.id}">Accepter</button><button class="btn no" data-pref="${x.id}">Refuser</button></div></div>`).join('');
+  const suite = partFin(sans.filter(x => x.statut === 'accepte'), 'Acceptés, compte à créer', nomS) + partFin(sans.filter(x => x.statut === 'refuse'), 'Refusés', nomS);
+  $('#mpane').innerHTML = (list.length || pend.length ? '' : '<div class="card empty" style="padding:22px">Aucune candidature en attente.</div>') + libre + list.map(a => `<div class="card mc"><h3>${esc(a.formulaire.nom || fullName(a))}</h3><div class="meta">${esc(a.email)} · candidature du ${dd(a.candidate_le)}${a.pays ? ' · ' + esc(country(a.pays)) : ''}</div>${avisHtml('candidature', a.compte_id)}
       <dl class="qa">${Object.entries(a.formulaire).map(([k, v]) => `<dt>${esc(FORM_L[k] || k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
-      <div class="dec"><textarea placeholder="Message joint à votre réponse (facultatif)" data-msg="${a.compte_id}"></textarea><button class="btn ok" data-acc="${a.compte_id}">Accepter et délivrer la carte</button><button class="btn no" data-ref="${a.compte_id}">Refuser</button></div></div>`).join('')
-    : '<div class="card empty" style="padding:22px">Aucune candidature en attente.</div>';
+      <div class="dec"><textarea placeholder="Message joint à votre réponse (facultatif)" data-msg="${a.compte_id}"></textarea><button class="btn ok" data-acc="${a.compte_id}">Accepter et délivrer la carte</button><button class="btn no" data-ref="${a.compte_id}">Refuser</button></div></div>`).join('') + suite;
   const msg = id => (document.querySelector(`[data-msg="${id}"]`) || {}).value || '';
   $('#mpane').onclick = e => { const b = e.target.closest('button'); if (!b) return;
+    const pid = b.dataset.pacc || b.dataset.pref;
+    if (pid) { if (b.dataset.pref && !confirm('Refuser cette candidature ?')) return; b.disabled = true;
+      return act({quoi: 'participation', id: +pid, decision: b.dataset.pacc ? 'accepter' : 'refuser', message: document.querySelector(`[data-pm="${pid}"]`).value}, j => alert(j.code ? 'Accepté. Code de la carte : ' + j.code + '. La personne est prévenue par e-mail.' : j.envoye ? (b.dataset.pacc ? 'Accepté. La personne est invitée par e-mail à créer son compte : sa carte y apparaîtra toute seule.' : 'C\'est noté. La personne est prévenue par e-mail.') : 'C\'est noté, mais l\'e-mail n\'est pas parti : prévenez la personne vous-même.')).finally(() => { b.disabled = false; }); }
+    if (b.dataset.pd === 'effacer') { if (confirm('Effacer définitivement cet envoi ?')) act({quoi: 'participation', id: +b.dataset.id, decision: 'effacer'}); return; }
     if (b.dataset.acc) act({quoi: 'candidature', id: +b.dataset.acc, decision: 'accepter', message: msg(b.dataset.acc)}, j => alert('Accepté. Code de la carte : ' + j.code + '. La personne est prévenue par e-mail.'));
     if (b.dataset.ref && confirm('Refuser cette candidature ?')) act({quoi: 'candidature', id: +b.dataset.ref, decision: 'refuser', message: msg(b.dataset.ref)}); };
 }
@@ -2111,7 +2120,7 @@ function drawJour() {
   const rel = P ? P.partenaires.filter(aRelancer).length : null;
   const fins = sponsorsEnding(30).length;
   const tiles = [
-    ['candidatures', 'i-star', cand, 'candidature à traiter', 'candidatures à traiter'],
+    ['candidatures', 'i-star', M ? cand + recu('ambassadeur') : null, 'candidature à traiter', 'candidatures à traiter'],
     ['propositions', 'i-edit', props, 'proposition à valider', 'propositions à valider'],
     ['contributions', 'i-check', contr, 'action d\'ambassadeur à vérifier', 'actions d\'ambassadeurs à vérifier'],
     ['signalements', 'i-alert', sig, 'offre signalée', 'offres signalées'],
